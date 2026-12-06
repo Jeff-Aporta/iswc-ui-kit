@@ -1,6 +1,6 @@
 // Prueba de la vista admin-agentes: (1) el template solo usa iswc-* y HTML base, (2) sus {{vars}} están
 // documentadas, (3) el mock respeta el contrato Zod, (4) renderiza sin errores en Playwright (capturas a 1400 y 480).
-import { chromium, type Page } from 'playwright';
+import { chromium } from 'playwright';
 import {
   AdminJsonSchema,
   EscenarioDemoSchema,
@@ -55,16 +55,6 @@ Deno.test('mock: respeta el contrato Zod en todos los escenarios', () => {
   for (const e of EscenarioDemoSchema.options) AdminJsonSchema.parse(mockAdminJson('demo', 'Demo', e));
 });
 
-/**
- * Workaround de PRUEBAS (no del template): el plugin iswc-datos publicado importa del kit rutas `.js` que ya no
- * existen en el CDN (el kit solo publica `.min.mjs`; pendiente "Alinear iswc-datos" en ESTADO-ECOSISTEMA).
- * Se reescriben a `.min.mjs` para poder probar el iswc-data-grid real.
- */
-async function repararRutasDatos(pagina: Page): Promise<void> {
-  await pagina.route(/is-webcomponents@[0-9a-f]{40}\/dist\/cdn\/(?:components\/.+|.+\.js)$/, (ruta) =>
-    ruta.continue({ url: ruta.request().url().replace('/dist/cdn/components/', '/dist/cdn/').replace(/\.js$/, '.min.mjs') }));
-}
-
 const TIPOS: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
 };
@@ -103,8 +93,7 @@ Deno.test({
         for (const caso of CASOS) {
           const etiqueta = `[${caso.nombre}@${ancho}]`;
           const pagina = await navegador.newPage({ viewport: { width: ancho, height: alto } });
-          if (caso.gridCaido) await pagina.route(/iswc-datos@/, (ruta) => ruta.abort());
-          else await repararRutasDatos(pagina);
+          if (caso.gridCaido) await pagina.route(/iswc-datos[@/]/, (ruta) => ruta.abort());
           const fallos: string[] = [];
           pagina.on('pageerror', (e) => fallos.push('pageerror: ' + e.message));
           pagina.on('console', (m) => {
