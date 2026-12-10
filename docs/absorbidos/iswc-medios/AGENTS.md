@@ -46,7 +46,6 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 
 - [010-Que-es](docs/010-General/010-Que-es.md) — Qué es iswc-medios
 - [README](docs/README.md) — iswc-medios · Documentación
-- [README](labs/README.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
 - [README](src/js/components/iswm/files/README.md) — Archivos: visores y editores de texto, CSV, DOCX, PPTX y PDF.
 - [csv-edit](src/js/components/iswm/files/csv-edit.md) — tag: iswc-csv-edit
 - [csv-view](src/js/components/iswm/files/csv-view.md) — tag: iswc-csv-view

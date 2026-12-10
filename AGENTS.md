@@ -37,7 +37,6 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 
 ## Subproyectos
 
-- [README](labs/README.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
 
 ## Documentación
 
