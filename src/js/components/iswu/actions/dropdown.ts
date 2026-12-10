@@ -215,6 +215,9 @@ import css from 'iswc:css';
 
     #onDocKey = (e: KeyboardEvent) => {
       if (!this.open) return;
+      // Un control que usa las flechas (slider, campo, spinbutton, combobox…) dentro del panel se queda con ellas.
+      const usaFlechas = e.composedPath().some((n) => n instanceof Element && (/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName) || (n as HTMLElement).isContentEditable || /^(slider|spinbutton|textbox|combobox|listbox|grid|tree)$/.test(n.getAttribute('role') ?? '')));
+      if (usaFlechas) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         this.#focusItem(e.key === 'ArrowDown' ? 1 : -1);
