@@ -66,3 +66,7 @@
   25% { transform: translateX(-.2em); }
   75% { transform: translateX(.2em); }
 }
+
+/* Rótulo y ayuda: los de iswc-input. */
+.label { display: block; margin-block-end: 0.35em; font-size: 0.875em; font-weight: 500; color: var(--iswc-text-soft, inherit); &[hidden] { display: none; } }
+.hint { display: block; margin-block-start: 0.35em; font-size: 0.8em; color: var(--iswc-text-dim, inherit); &[hidden] { display: none; } }

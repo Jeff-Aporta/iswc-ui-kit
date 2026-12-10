@@ -114,6 +114,16 @@ No expone.
 
 No declara integración form-associated propia en este módulo.
 
+### Acciones y promesas
+
+```js
+const t = document.querySelector("iswc-toast");
+t.create("Factura eliminada", { color: "neutral", actions: [{ label: "Deshacer", onClick: () => restaurar() }] });
+t.promise(guardar(), { loading: "Guardando…", success: "Guardado", error: (e) => `Falló: ${e.message}` });
+```
+
+Cada acción es un `iswc-button` en el slot `actions` (texto, pequeño). Cierra el toast tras `onClick` salvo `dismiss: false`. También se pueden proyectar botones propios con `slot="actions"` en un `iswc-toast-item`.
+
 ## Comportamiento
 
 Cada color trae su ícono por defecto. El ícono `mdi:loading` gira solo (también en `IswcToast.loading()`), con `icon: false` no se reserva columna, y un mensaje larguísimo se limita a `--iswc-toast-lineas` líneas (default 6). Si hay más avisos que pantalla, la pila se desplaza.

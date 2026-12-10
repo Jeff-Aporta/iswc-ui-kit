@@ -1,7 +1,8 @@
 @use 'kit' as *;
 :host { display: block; font-family: var(--iswc-font-family); font-size: inherit; color: var(--iswc-text); box-sizing: border-box; }
 .base { @include columna-flex(.4em); }
-.label { font-weight: 600; font-size: 0.95em; &[hidden] { @include oculto; }; }
+/* Etiqueta igual a la de iswc-input (tamaño, peso y color). */
+.label { font-size: 0.875em; font-weight: 500; color: var(--iswc-text-soft, inherit); &[hidden] { @include oculto; }; }
 .hint { font-size: 0.85em; color: var(--iswc-text-soft); &[hidden] { @include oculto; }; }
 
 .dropzone {

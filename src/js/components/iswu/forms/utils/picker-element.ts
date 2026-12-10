@@ -296,6 +296,14 @@ export function definePickerInput({
       panelWrap.append(toolbar, content, actions);
       dialog.appendChild(panelWrap);
 
+      // En un rango, `label` rotula el par (como el de iswc-input); start-label/end-label siguen en cada campo.
+      if (range) {
+        const grupo = document.createElement('span');
+        grupo.className = 'group-label';
+        grupo.setAttribute('part', 'label');
+        grupo.hidden = true;
+        frag.appendChild(grupo);
+      }
       frag.appendChild(wrap);
       frag.appendChild(dialog);
       return frag;
@@ -310,6 +318,12 @@ export function definePickerInput({
     }
 
     #syncFields(): void {
+      const grupo = this.shadowRoot?.querySelector<HTMLElement>('.group-label');
+      if (grupo) {
+        const texto = this.getAttribute('label') ?? '';
+        grupo.textContent = texto;
+        grupo.hidden = !texto;
+      }
       const [a, b] = this.#parts();
       this.#fields.forEach((field: PickerField, i: number) => {
         const v = range ? (i === 0 ? a : b) : a;

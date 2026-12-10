@@ -23,18 +23,27 @@ import type { PaginationEventos } from './schemas/pagination.schemas.js';
  *   disabled, compact                bloquea la navegación · versión baja para columnas estrechas
  *   variant, color                   apariencia del número actual (los de `iswc-button`)
  *   label                            aria-label de la navegación
+ *   layout                           numbers (default: pista de números) | range (tabla: «Filas por página»,
+ *                                    «1–30 de 106» y botones primera/anterior/siguiente/última; usa `total`)
+ *   hide-first-last                  (range) sin los botones de primera y última página
  *
  * Propiedad `textos`: textos para lectores de pantalla.
  * Eventos: iswc-page-change { page }, iswc-page-size-change { pageSize }.
  * CSS parts: base, resumen, carril, pista, tamano.
  */
 
-const OBSERVED = ['page', 'pages', 'page-size', 'elements-per-page', 'hide-page-size', 'total', 'disabled', 'compact', 'variant', 'color', 'label'] as const;
+const OBSERVED = ['layout', 'page', 'pages', 'page-size', 'elements-per-page', 'hide-page-size', 'total', 'disabled', 'compact', 'variant', 'color', 'label'] as const;
 const TAMANOS = [15, 30, 50];
 registrarTerminos('es', {
   desplazarPaginasDerecha: 'Desplazar páginas a la derecha',
   desplazarPaginasIzquierda: 'Desplazar páginas a la izquierda',
   elementosPorPagina: 'Elementos por página',
+  filasPorPagina: 'Filas por página:',
+  rangoDeTotal: '{desde}–{hasta} de {total}',
+  primeraPagina: 'Primera página',
+  paginaAnterior: 'Página anterior',
+  paginaSiguiente: 'Página siguiente',
+  ultimaPagina: 'Última página',
   irAPaginaN: 'Ir a la página {n}',
   paginacion: 'Paginación',
   paginaDeTotal: 'Página {n} de {total}',
@@ -95,8 +104,12 @@ class IswcPagination extends IswcReactive {
   get page(): number { return Math.max(1, getNumberAttr(this, 'page', 1) || 1); }
   set page(v: number) { this.setAttribute('page', String(Math.max(1, Number(v) || 1))); }
 
-  /** Total de páginas (mínimo 1). */
-  get pages(): number { return Math.max(1, getNumberAttr(this, 'pages', 1) || 1); }
+  /** Total de páginas (mínimo 1). En `layout="range"` con `total`, se deriva de total / page-size. */
+  get pages(): number {
+    const total = this.total;
+    if (this.getAttribute('layout') === 'range' && total != null) return Math.max(1, Math.ceil(total / this.pageSize));
+    return Math.max(1, getNumberAttr(this, 'pages', 1) || 1);
+  }
   set pages(v: number) { this.setAttribute('pages', String(Math.max(1, Number(v) || 1))); }
 
   /** Tamaño efectivo: `page-size` si es una de las opciones; si no, la primera opción. */
@@ -181,7 +194,38 @@ class IswcPagination extends IswcReactive {
     return select;
   }
 
+  /** Modo tabla: tamaño con rótulo visible, rango y cuatro botones de ícono cuadrados. */
+  #pintarRango(): void {
+    const { page, pages, disabled, pageSize } = this;
+    const total = this.total ?? pages * pageSize;
+    const desde = total ? (page - 1) * pageSize + 1 : 0;
+    const hasta = Math.min(total, page * pageSize);
+    const ico = (icon: string): HTMLElement => crearNodo('iswc-icon', { icon, 'aria-hidden': 'true' });
+    const nav = (clase: string, label: string, icon: string, destino: number, off: boolean): HTMLElement =>
+      this.#boton('flecha ' + clase, { variant: 'text', padding: 'square', shape: null, 'aria-label': label, disabled: disabled || off }, () => this.#ir(destino), ico(icon));
+    const select = this.#selector();
+    const tamano = select ? crearNodo('label', { class: 'tamano-caja', part: 'tamano-caja' }, crearNodo('span', { class: 'tamano-rotulo' }, this.t('filasPorPagina')), select) : null;
+    const sinExtremos = this.hasAttribute('hide-first-last');
+    this.#root.replaceChildren(crearNodo(
+      'nav',
+      { class: 'base rango', part: 'base', 'aria-label': this.getAttribute('label') || this.t('paginacion') },
+      tamano,
+      crearNodo('span', { class: 'rango-texto', part: 'resumen', 'aria-live': 'polite', 'aria-atomic': 'true' },
+        this.t('rangoDeTotal').replace('{desde}', String(desde)).replace('{hasta}', String(hasta)).replace('{total}', String(total))),
+      crearNodo('div', { class: 'botones', part: 'carril' },
+        sinExtremos ? null : nav('primera', this.t('primeraPagina'), 'mdi:page-first', 1, page <= 1),
+        nav('anterior', this.t('paginaAnterior'), 'mdi:chevron-left', page - 1, page <= 1),
+        nav('siguiente', this.t('paginaSiguiente'), 'mdi:chevron-right', page + 1, page >= pages),
+        sinExtremos ? null : nav('ultima', this.t('ultimaPagina'), 'mdi:page-last', pages, page >= pages)),
+    ));
+  }
+
   #pintar(): void {
+    if (this.getAttribute('layout') === 'range') {
+      this.#abort?.abort();
+      this.#pintarRango();
+      return;
+    }
     const { page, pages, disabled } = this;
     const t = this.textos;
     const variante = this.getAttribute('variant') || 'filled';

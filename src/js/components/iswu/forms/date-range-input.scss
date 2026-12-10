@@ -1,2 +1,5 @@
 /* Reexporta la hoja compartida de campo+panel (date/time/datetime/range). */
 @import url('./date-input.css');
+
+/* Rótulo del par: mismo tamaño, peso y color que la etiqueta de iswc-input. */
+.group-label { display: block; margin-block-end: 0.35em; font-size: 0.875em; font-weight: 500; color: var(--iswc-text-soft, inherit); &[hidden] { display: none; } }

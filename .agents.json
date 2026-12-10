@@ -1,4 +1,0 @@
-{
-  "excepciones": ["scripts"],
-  "nota": "scripts/ es el pipeline del producto (build, gate, vendor, sync) sembrado del kit iswc-base: su ruta es contrato con las tareas de deno.json y usa rutas relativas a src/, view/ y assets/"
-}

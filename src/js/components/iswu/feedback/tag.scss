@@ -90,5 +90,5 @@
 .tag { background: transparent; border-color: var(--_border); color: var(--_text); }
 }
 :host([variant="accent"]) {
-.tag { border-inline-start-width: .1875em; border-inline-start-color: var(--_border); }
+.tag { border-inline-start-width: .1875em; border-inline-start-color: var(--_border); border-start-start-radius: 0; border-end-start-radius: 0; }
 }

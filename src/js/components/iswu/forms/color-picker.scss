@@ -39,6 +39,10 @@
     min-inline-size: 0;
   }
 
+  /* Alto = el de los demás campos: el botón interno no suma su propio alto al del marco. */
+  .trigger::part(button) { justify-content: flex-start; height: auto; min-height: 0; padding: 0; }
+  .trigger::part(label) { display: inline-flex; align-items: center; flex: 1 1 auto; min-inline-size: 0; }
+
   .trigger {
     display: inline-flex;
     align-items: center;
@@ -46,8 +50,10 @@
     flex: 1 1 auto;
     inline-size: 100%;
     min-inline-size: 0;
-    min-block-size: 2.5em;
-    padding: 0.25em 0.45em 0.25em 0.55em;
+    block-size: var(--iswc-control-height);
+    min-block-size: var(--iswc-control-height);
+    box-sizing: border-box;
+    padding: 0 0.45em 0 0.55em;
     background: var(--iswc-picker-bg);
     border: 1px solid var(--iswc-picker-border);
     border-radius: var(--iswc-picker-radius);
@@ -62,7 +68,11 @@
     }
   }
 
+  /* Va proyectado en la etiqueta del botón (caja de línea): inline-block para que tome su tamaño. */
   .swatch {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline-end: 0.5em;
     flex: none;
     inline-size: 1.5em;
     block-size: 1.5em;

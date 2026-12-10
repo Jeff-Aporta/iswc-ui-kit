@@ -99,7 +99,7 @@
 
 /* accent: fondo soft + barra lateral marcada */
 :host([variant="accent"]) {
-.badge { border-color: transparent; border-inline-start: 0.28em solid var(--_border); padding-inline-start: 0.55em; }
+.badge { border-color: transparent; border-inline-start: 0.28em solid var(--_border); padding-inline-start: 0.55em; border-start-start-radius: 0; border-end-start-radius: 0; }
 }
 
 /* filled: sólido de marca */

@@ -37,7 +37,7 @@
   border: 1px solid var(--_border);
   border-inline-start-width: .1875em;
   border-inline-start-color: var(--_accent);
-  border-radius: 0.5em;
+  border-radius: 0.5em; border-start-start-radius: 0; border-end-start-radius: 0;
   color: var(--_text);
   box-shadow: 0 0.35em 1em color-mix(in srgb, #000 18%, transparent);
   overflow: hidden;
@@ -50,6 +50,10 @@
 /* Un mensaje larguísimo no se come la pantalla; el detalle queda en iswc-after-show. */
 .title { display: -webkit-box; overflow: hidden; font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: var(--iswc-toast-lineas, 6); }
 .caption { margin-top: 0.25em; font-size: 0.8em; font-weight: 400; line-height: 1.35; opacity: 0.82; &[hidden] { display: none; }; }
+
+/* Acciones (Deshacer, Reintentar, Ver…): botones de texto compactos bajo el mensaje, alineados al inicio. */
+.actions { display: flex; flex-wrap: wrap; gap: 0.25em; margin-top: 0.45em; margin-inline-start: -0.5em; &[hidden] { display: none; }; }
+::slotted([slot="actions"]) { font-size: 0.875em; }
 
 :host(:has([slot="caption"])) {
   .caption { display: block; }

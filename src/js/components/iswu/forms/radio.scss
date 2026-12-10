@@ -1,13 +1,14 @@
 @use 'kit' as *;
 :host {
-  --_size: var(--iswc-radio-size);
+  /* Mismo tamaño que el checkbox: sin token, el control colapsaba a un punto. */
+  --_size: var(--iswc-radio-size, var(--iswc-checkbox-size, 1.15em));
   --_bg: var(--iswc-radio-bg, var(--iswc-control-bg));
   --_bg-hover: var(--iswc-radio-bg-hover, var(--iswc-control-bg-hover));
   --_border: var(--iswc-radio-border, var(--iswc-control-border));
   --_accent: var(--iswc-radio-accent, var(--iswc-accent, var(--iswc-color-brand)));
   --_dot: var(--iswc-radio-dot, var(--iswc-on-brand));
   --_focus: var(--iswc-radio-focus, var(--_accent));
-  --_halo: var(--iswc-radio-halo-size);
+  --_halo: var(--iswc-radio-halo-size, 0.25em);
   display: inline-flex;
   font-family: var(--iswc-sans, inherit);
   color: var(--iswc-text, inherit);
@@ -38,8 +39,8 @@
   }
 
   .dot {
-    inline-size: 0.4em;
-    block-size: 0.4em;
+    inline-size: 42%;
+    block-size: 42%;
     border-radius: 50%;
     background: var(--_dot);
     transform: scale(0);

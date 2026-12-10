@@ -3,7 +3,7 @@
  * muestras.ts — los datos de muestra de la vista «estudio» (dominio sin DOM).
  *
  * Aquí vive lo que la vista enseña: una figura, una persona y un código QR. Sin DOM y sin
- * navegador: se puede importar y probar en Deno (los tests de `tests/vistas/`).
+ * navegador: se puede importar y probar en Deno (los tests de `agents/tests/vistas/`).
  *
  * La imagen es un SVG en línea (data URI): la vista no depende de la red ni de un fichero
  * externo para verse.

@@ -40,6 +40,7 @@ import type { ToastItemEventos } from './schemas/toast-item.schemas.js';
       <div part="message" class="message">
         <div part="title" class="title"><slot></slot></div>
         <div part="caption" class="caption" hidden><slot name="caption"></slot></div>
+        <div part="actions" class="actions"><slot name="actions"></slot></div>
       </div>
       <iswc-button
         class="close"
@@ -83,7 +84,7 @@ import type { ToastItemEventos } from './schemas/toast-item.schemas.js';
       super();
       const shadow = this.shadowRoot!;
       shadow.appendChild(TEMPLATE.content.cloneNode(true));
-      ocultarSlotsVacios(shadow, '.icon > slot, .caption > slot');
+      ocultarSlotsVacios(shadow, '.icon > slot, .caption > slot, .actions > slot');
       this.#base = shadow.querySelector<HTMLElement>('.base')!;
       this.#progress = shadow.querySelector<HTMLElement>('.progress')!;
       this.#progressBar = shadow.querySelector<HTMLElement>('.progress-bar')!;

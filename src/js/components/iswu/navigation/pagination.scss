@@ -1,6 +1,6 @@
 @use 'kit' as *;
 /* <iswc-pagination> — fila de páginas numeradas. */
-:host { display: block; width: 100%; max-width: 100%; min-width: 0; color: inherit; font-size: 1em; }
+:host { container-type: inline-size; display: block; width: 100%; max-width: 100%; min-width: 0; color: inherit; font-size: 1em; }
 :host([hidden]) { @include oculto; }
 :host([disabled]) { opacity: 0.55; pointer-events: none; }
 .base { --_alto: 2.15em; --_hueco: 0.15em; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55em 0.85em; width: 100%; min-width: 0; padding: 0.35em 0; }
@@ -43,3 +43,16 @@
     text-decoration: none;
   }
 }
+
+/* layout="range" (tabla): todo a la derecha, texto suave del contexto, controles de ícono cuadrados.
+   Escala con font-size y toma currentColor, así se adapta al pie de cualquier tabla o tema. */
+.base.rango { flex-wrap: nowrap; justify-content: flex-end; gap: 0.5em 1.5em; padding: 0.25em 0; color: inherit; font-variant-numeric: tabular-nums; }
+.tamano-caja { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; }
+.tamano-rotulo { opacity: 0.75; }
+.rango .tamano { font-size: 1em; min-width: 4.5em; &::part(base) { min-height: 2em; border-color: transparent; background: transparent; } }
+.rango-texto { white-space: nowrap; }
+.botones { display: inline-flex; align-items: center; gap: 0.15em; }
+.botones .flecha { --iswc-control-height: 1.8em; color: inherit; font-size: 1.1em; }
+/* Angosto: se va el rótulo del tamaño y luego los botones de extremos; rango y flechas siempre quedan. */
+@container (max-width: 30em) { .tamano-rotulo { display: none; } .base.rango { gap: 0.25em 0.75em; } }
+@container (max-width: 22em) { .flecha.primera, .flecha.ultima { display: none; } }

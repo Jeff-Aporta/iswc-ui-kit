@@ -51,7 +51,7 @@
     width: 100%;
     min-height: var(--_height);
     height: var(--_height);
-    padding: 0 var(--_hpad);
+    padding: var(--iswc-button-padding, 0 var(--_hpad));
     margin: 0;
     background: var(--_bg);
     color: var(--_text);
@@ -348,7 +348,9 @@
 /* disabled: el host lleva `disabled` atributo (sincronizado por el JS),
    así que :host([disabled]) matchea lo mismo que :state(disabled). */
 :host([disabled]) {
-  opacity: 0.55;
+  /* Deshabilitado = apagado: sin saturación de marca y con menos contraste, en cualquier variante. */
+  opacity: 0.5;
+  filter: grayscale(0.85);
   cursor: not-allowed;
   .btn { pointer-events: none; }
 }
@@ -388,5 +390,21 @@
 
 /* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5), única medida en px a propósito; el escritorio no cambia. */
 @media (pointer: coarse) {
-  :host(:not([variant~="glyph"])) .btn { min-block-size: 44px; min-inline-size: 44px; }
+  :host(:not([variant~="glyph"], [padding="unset"])) .btn { min-block-size: 44px; min-inline-size: 44px; }
+}
+
+/* padding: regular (default, más aire a los lados) | square (mismo padding en los 4 lados; con solo un
+   ícono el botón queda cuadrado) | unset (sin padding ni alto: lo define quien consume, con
+   --iswc-button-padding, ::part(button) o el tamaño de su contenido). */
+:host([padding="square"]) .btn {
+  padding: var(--iswc-button-padding, 0 calc((var(--_height) - 1em) / 2));
+  min-inline-size: var(--_height);
+}
+/* Solo ícono + square: cuadrado exacto (el modo solo ícono por defecto es una píldora de 1.6×). */
+:host([padding="square"]) .btn.btn { inline-size: var(--_height); }
+:host([padding="square"]:not([shape])) { --iswc-button-border-radius: var(--iswc-radius-sm, 0.375em); }
+:host([padding="unset"]) .btn {
+  padding: var(--iswc-button-padding, 0);
+  height: auto;
+  min-height: 0;
 }

@@ -69,11 +69,14 @@
     outline: none;
   }
 
+  /* Mismo glifo, color y caja que el caret de iswc-select: los dos campos se leen iguales. */
   .clear, .trigger {
     flex: none;
+    --iswc-text: var(--iswc-text-dim);
+    --iswc-control-height: 1.6em;
     color: var(--iswc-text-dim);
     line-height: 0;
-    font-size: 1.05em;
+    font-size: 1em;
   }
 
   .clear {

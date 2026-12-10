@@ -46,6 +46,7 @@ import './button.js';
 
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
+| `padding` | `regular` / `square` / `unset` | Default `regular` (más aire lateral). `square`: el mismo padding en los cuatro lados (un ícono queda cuadrado). `unset`: sin padding ni alto; lo pone quien consume con `--iswc-button-padding` o `::part(button)`. |
 | `color` | string/según contrato | Fuente define default/restricción. |
 | `variant` | `filled` / `outlined` / `plain` / `ghost` / `soft` / `soft-filled` / `text` / `glyph` / `row` | Default `filled`. Ortogonal a `color`. `glyph`: cuadrado sin borde para un solo signo (emoji, letra o icono). `row`: fila a todo el ancho con contenido rico. |
 | `shape` | `round` / `rect` / `pill` | Default `round`. Ortogonal a `color` y `variant`. |

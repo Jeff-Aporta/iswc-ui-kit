@@ -37,7 +37,7 @@ import type { DemoEventos } from './schemas/demo.schemas.js';
     override connectedCallback(): void {
       this.classList.add('demo');
       this.#syncHeading();
-      // Un componente no puede importar de `scripts/`, así que el aviso va por
+      // Un componente no puede importar de `agents/scripts/`, así que el aviso va por
       // evento: `demo-code.js` escucha `iswc-demo-connected` en `document` y
       // añade el botón "Ver código" a los <iswc-demo> conectados tarde. Si
       // demo-code.js aún no cargó, su barrido inicial nos recogerá igual.

@@ -20,7 +20,7 @@ view/estudio/
 - **Shell**: `<iswm-estudio-medios>`; es el único tag de la vista.
 - **Registro**: `VIEW_TAGS.estudio` en `src/js/kit-tags.ts` (el registro único de tags).
 - **Galería**: su línea en `view/demo/manifest.json` (el guardián de demos falla si falta).
-- **Pruebas**: en `tests/vistas/` (el shell y sus datos, sin navegador).
+- **Pruebas**: en `agents/tests/vistas/` (el shell y sus datos, sin navegador).
 - Una vista no importa componentes de otra; lo compartido sube a `src/js/components/iswm/`.
 
 ## Contrato

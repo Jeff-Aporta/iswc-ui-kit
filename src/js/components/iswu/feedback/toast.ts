@@ -18,7 +18,8 @@ import css from 'iswc:css';
  *
  * Métodos
  *   create(message, options?) → Promise<iswc-toast-item>
- *     options: { color, icon, duration, allowHtml, caption, log } — sin size
+ *     options: { color, icon, duration, allowHtml, caption, log, actions } — sin size
+ *     actions: [{ label, onClick?, color?, variant?, dismiss? }] — botones bajo el mensaje (Deshacer…)
  *     color: brand | info | success | warning | danger | error | neutral | text
  *     caption: texto menor bajo el título (slot caption)
  *     log: payload de consola; viaja en iswc-after-show, no se pinta
@@ -73,6 +74,17 @@ import css from 'iswc:css';
     allowHtml?: boolean;
     caption?: string;
     log?: unknown;
+    /** Botones bajo el mensaje (Deshacer, Reintentar…). Por defecto cierran el toast tras `onClick`. */
+    actions?: ToastAction[];
+  }
+
+  interface ToastAction {
+    label: string;
+    onClick?: (item: HTMLElement) => unknown;
+    color?: string;
+    variant?: string;
+    /** false = el toast sigue abierto después del clic. */
+    dismiss?: boolean;
   }
 
   interface ToastPromiseCallbacks {
@@ -226,6 +238,19 @@ import css from 'iswc:css';
       if (options.allowHtml) item.insertAdjacentHTML('afterbegin', String(message ?? ''));
       else item.insertBefore(document.createTextNode(String(message ?? '')), item.firstChild);
       item.log = options.log;
+      for (const a of options.actions ?? []) {
+        const b = document.createElement('iswc-button');
+        b.slot = 'actions';
+        b.setAttribute('variant', a.variant ?? 'text');
+        b.setAttribute('color', a.color ?? 'brand');
+        b.setAttribute('size', 'small');
+        b.textContent = a.label;
+        b.addEventListener('click', async () => {
+          await a.onClick?.(item);
+          if (a.dismiss !== false) (item as unknown as { hide?: () => void }).hide?.();
+        });
+        item.appendChild(b);
+      }
       const caption = String(options.caption ?? '').trim();
       if (caption) {
         const el = document.createElement('span');

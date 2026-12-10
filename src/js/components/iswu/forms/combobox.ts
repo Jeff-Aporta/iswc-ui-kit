@@ -38,6 +38,7 @@ import type { ComboboxEventos } from './schemas/combobox.schemas.js';
           class="clear"
           variant="text"
           color="text"
+          padding="square"
           tabindex="-1"
           hidden
         >

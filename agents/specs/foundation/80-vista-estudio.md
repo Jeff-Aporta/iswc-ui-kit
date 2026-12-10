@@ -58,15 +58,15 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 ## 6. Pruebas (WHAT / HOW WEAK)
 
 - [W-VIEW-02] La vista tiene su `index.html`, su `README.md`, su `demo/` y su `components/` con el
-  shell (`tests/vistas/estudio.test.ts`).
+  shell (`agents/tests/vistas/estudio.test.ts`).
 - [W-VIEW-03] El shell está en `VIEW_TAGS` y en el catálogo de la galería
-  (`tests/vistas/estudio.test.ts`).
-- [W-VIEW-04] Las dos páginas llevan las marcas de precarga (`tests/vistas/estudio.test.ts`).
+  (`agents/tests/vistas/estudio.test.ts`).
+- [W-VIEW-04] Las dos páginas llevan las marcas de precarga (`agents/tests/vistas/estudio.test.ts`).
 - [W-COMP-08] El shell tiene sus cuatro archivos, su ficha con las seis secciones y su demo con
-  playground en la galería (`tests/vistas/contrato-componentes.test.ts`).
+  playground en la galería (`agents/tests/vistas/contrato-componentes.test.ts`).
 
 ## 7. Notas
 
-- La vista se comprueba con pruebas de estructura (`tests/vistas/estudio.test.ts`) y con los
-  guardianes del kit; esta LIB no tiene todavía e2e de navegador (`scripts/gate/e2e/run.ts` corre
-  sin casos: `tests/e2e/` está vacío).
+- La vista se comprueba con pruebas de estructura (`agents/tests/vistas/estudio.test.ts`) y con los
+  guardianes del kit; esta LIB no tiene todavía e2e de navegador (`agents/scripts/gate/e2e/run.ts` corre
+  sin casos: `agents/tests/e2e/` está vacío).

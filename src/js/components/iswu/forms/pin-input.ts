@@ -29,6 +29,8 @@ import type { PinInputEventos } from './schemas/pin-input.schemas.js';
  *   iswc-pin-complete detail: { value }
  *   iswc-pin-invalid detail: { value }
  *
+ * Atributos de texto: label, hint (mismo estilo que iswc-input).
+ *
  * API
  *   .value         string
  *   .reset()       void
@@ -37,13 +39,15 @@ import type { PinInputEventos } from './schemas/pin-input.schemas.js';
 (() => {
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
-    <div class="pin" part="base" role="group">
+    <span class="label" part="label" id="pin-label" hidden></span>
+    <div class="pin" part="base" role="group" aria-labelledby="pin-label">
       <input type="text" class="hidden-input" aria-hidden="true" tabindex="-1" autocomplete="one-time-code" inputmode="numeric" />
       <div class="cells" part="cells"></div>
     </div>
+    <span class="hint" part="hint" hidden></span>
   `;
 
-  const OBSERVED: string[] = ['length', 'type', 'mask', 'disabled', 'invalid', 'placeholder', 'value', 'autocomplete'];
+  const OBSERVED: string[] = ['label', 'hint', 'length', 'type', 'mask', 'disabled', 'invalid', 'placeholder', 'value', 'autocomplete'];
 
   class IswcPinInput extends IswcElement {
     static override tag = 'iswc-pin-input';
@@ -88,6 +92,7 @@ import type { PinInputEventos } from './schemas/pin-input.schemas.js';
       this.#onPaste = (e: ClipboardEvent) => this.#handlePaste(e);
       this.addEventListener('paste', this.#onPaste);
       this.#syncState();
+      this.#syncTextos();
       this.#listenOtp();
     }
 
@@ -97,7 +102,19 @@ import type { PinInputEventos } from './schemas/pin-input.schemas.js';
       this.#otpAbort = null;
     }
 
+    /** Rótulo y ayuda como en iswc-input. */
+    #syncTextos(): void {
+      for (const cls of ['label', 'hint']) {
+        const el = this.shadowRoot?.querySelector<HTMLElement>('.' + cls);
+        if (!el) continue;
+        const txt = this.getAttribute(cls) ?? '';
+        el.textContent = txt;
+        el.hidden = !txt;
+      }
+    }
+
     override onAttributeChanged(name: string, _oldVal: string | null, _newVal: string | null): void {
+      if (name === 'label' || name === 'hint') this.#syncTextos();
       if (name === 'length' || name === 'type' || name === 'placeholder' || name === 'mask') {
         this.#render();
       }

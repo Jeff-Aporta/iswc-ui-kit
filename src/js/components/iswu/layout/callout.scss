@@ -153,6 +153,8 @@
   color: var(--iswc-callout-text);
   border: 0;
   box-shadow: inset .1875em 0 0 var(--iswc-callout-border);
+  /* Lado del acento recto: la barra no se curva. */
+  border-start-start-radius: 0; border-end-start-radius: 0;
 }
 
 /* Cuando no hay icono (text-only), saltamos la primera columna. La

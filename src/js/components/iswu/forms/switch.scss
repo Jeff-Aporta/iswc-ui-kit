@@ -3,8 +3,9 @@
 
 :host {
   /* Track ~0.85em; host ~1em → legible junto a inputs 2.5em. */
-  --iswc-switch-height: 0.85em;
-  --iswc-switch-width: calc(0.85em * 1.75);
+  /* Proporción de los switches nativos (iOS/Material): alto ≈ checkbox, ancho ≈ 1.8×. */
+  --iswc-switch-height: 1.2em;
+  --iswc-switch-width: calc(1.2em * 1.8);
   --iswc-switch-bg: var(--iswc-control-bg);
   --iswc-switch-bg-hover: var(--iswc-control-bg-hover);
   --iswc-switch-border: var(--iswc-control-border);
