@@ -11,12 +11,17 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@692a88bd57aa8f83d3beccb83c7b74157e6f6cc3/dist/cdn/build/construir-app.ts';
-import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, tagsArranque } from '../js/kit-tags.ts';
+import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
 const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.ts`;
 // El módulo que el HTML importa al arrancar (`import('./dist/cdn/js/kit-tags.min.mjs')`).
 const MODULO_ARRANQUE = 'src/js/kit-tags.ts';
+// La vista «estudio» (absorbida de iswc-medios): los tags del kit que usa y los del plugin que pinta.
+const VISTA_KIT = ['iswc-card', 'iswc-tag', 'iswc-icon'];
+const VISTA_APP = ['iswm-estudio-medios', 'iswc-figure', 'iswc-person', 'iswc-qrcode'];
+// Registradores de los plugins absorbidos (iswc-medios → iswm, iswc-views → iswv): alias del loader único.
+const ALIAS_LOADERS = ['iswmLoader', 'iswvLoader'];
 const raiz = join(import.meta.dirname!, '..', '..');
 const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { version?: string }).version ?? '0.1.0';
 
@@ -28,10 +33,13 @@ const opts = {
   html: [
     // La demo del plugin es la raíz (index.html): el shell compartido del kit (iswc-doc-demo + montarGaleria).
     { archivo: 'index.html', kit: [...SHELL_CRITICO], app: [...tagsArranque(), MODULO_ARRANQUE] },
+    // La vista «estudio» y su demo: el shell de la vista y los componentes que pinta (del kit y del plugin).
+    { archivo: 'view/estudio/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
+    { archivo: 'view/estudio/demo/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
   ],
   // `registra`: los tags que publica la LIB y NO llevan su prefijo (los del kit: `iswc-*`). El loader del kit
   // los enruta con esta lista (protocolo 17, seccion 2.2). Se rellena sola: `APP_TAGS` es el registro de la LIB.
-  plugin: { app: 'iswc-ui', repo: 'Jeff-Aporta/iswc-ui', titulo: 'Interfaz ISWC', version, registra: [...APP_TAGS] },
+  plugin: { app: 'iswc-ui-kit', repo: 'Jeff-Aporta/iswc-ui-kit', titulo: 'Kit de interfaz ISWC', version, registra: [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()] },
 };
 
 /**
@@ -111,14 +119,28 @@ function zodPorUrlAbsoluta(): void {
   if (n) console.log(`[build] zod por URL absoluta en ${n} modulos (${url})`);
 }
 
+/**
+ * Alias de los registradores de los plugins absorbidos: `<prefijoViejo>Loader.min.mjs` importa el loader único
+ * (`iswuLoader.min.mjs`), que registra TODOS los tags (los de ui, medios y views), para que quien conserve el
+ * nombre del loader viejo siga resolviendo sus tags.
+ */
+function aliasLoaders(): void {
+  for (const alias of ALIAS_LOADERS) {
+    writeFileSync(join(raiz, `dist/cdn/${alias}.min.mjs`), `import "./${PREFIJO}Loader.min.mjs";
+`);
+  }
+}
+
 sellarManifiesto();
 await construirApp(opts);
 recursos();
+aliasLoaders();
 zodPorUrlAbsoluta();
 if (Deno.args.includes('--watch')) {
   await vigilarApp(opts, async () => {
     const r = await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output();
     recursos();
+    aliasLoaders();
     zodPorUrlAbsoluta();
     return r;
   });

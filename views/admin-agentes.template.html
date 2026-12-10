@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<!--
+  admin-agentes.template.html — panel del agente ADMINISTRADOR de UNA app (y de su vigilante).
+  Variables entre llaves dobles (texto y atributos): app_nombre, app_id, api_base, titulo. Contrato: ver README.md.
+  Solo componentes iswc-* y HTML base; kit por CDN con SHA pineado. Los valores de las variables viajan en
+  atributos data-* (el navegador los des-escapa solos): el script nunca interpola variables.
+-->
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{titulo}}</title>
+  <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7479434178b6162e4403c1e003412272f055fe7f/dist/cdn/core/loader.min.mjs"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: var(--iswc-bg-page, #111); color: var(--iswc-text, #eee); font: 14px/1.45 var(--iswc-sans, system-ui, sans-serif); overflow: hidden; }
+    #vista { display: grid; grid-template-rows: auto auto 1fr; height: 100vh; height: 100dvh; min-width: 0; }
+    header { display: flex; align-items: center; gap: .75rem; padding: .5rem .9rem; border-bottom: 1px solid var(--iswc-border, #444); background: var(--iswc-bg-elev, var(--iswc-bg-soft, #1b1b1b)); }
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    header .meta { color: var(--iswc-text-soft, #aaa); font-size: .8rem; white-space: nowrap; }
+    #banner { margin: 0; }
+    #banner[hidden] { display: none; }
+    #area { min-height: 0; min-width: 0; }
+    iswc-split-panel { width: 100%; height: 100%; --iswc-split-panel-min: 12%; --iswc-split-panel-max: 88%; }
+    .panel { height: 100%; min-height: 0; min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; }
+    .panel > h2 { margin: 0; padding: .45rem .8rem; font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--iswc-text-soft, #aaa); border-bottom: 1px solid var(--iswc-border, #444); flex: none; }
+    .scroll { flex: 1; min-height: 0; overflow: auto; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .5rem; }
+    .scroll[hidden], iswc-empty-state[hidden], .estado-cuerpo[hidden] { display: none; }
+    .accion { font: .78rem var(--iswc-mono, monospace); color: var(--iswc-text-soft, #aaa); overflow-wrap: anywhere; display: flex; gap: .4rem; align-items: baseline; }
+    .estado-cuerpo { padding: .7rem .8rem; display: grid; gap: .9rem; overflow: auto; flex: 1; min-height: 0; align-content: start; }
+    .bloque { display: grid; gap: .35rem; }
+    .bloque h3 { margin: 0; font-size: .95rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .dato { color: var(--iswc-text-soft, #aaa); font-size: .82rem; overflow-wrap: anywhere; }
+    .cuenta { font-variant-numeric: tabular-nums; font-size: .9rem; }
+    .errores-caja { flex: 1; min-height: 0; max-height: 30vh; overflow: auto; }
+    .errores-caja iswc-data-grid { width: 100%; }
+    #errores-respaldo { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    #errores-respaldo th, #errores-respaldo td { text-align: left; padding: .3rem .6rem; border-bottom: 1px solid var(--iswc-border, #444); }
+  </style>
+</head>
+<body>
+  <div id="vista" data-app-id="{{app_id}}" data-app-nombre="{{app_nombre}}" data-api-base="{{api_base}}">
+    <header>
+      <h1 id="titulo">{{titulo}}</h1>
+      <span class="meta" id="actualizado" aria-live="polite">cargando…</span>
+      <iswc-theme-toggle></iswc-theme-toggle>
+    </header>
+    <iswc-callout id="banner" color="danger" variant="outlined" icon="mdi:alert-circle-outline" role="alert" hidden></iswc-callout>
+    <main id="area">
+      <!-- vertical: arriba lo principal, abajo la franja de errores sin atender -->
+      <iswc-split-panel id="sp-vertical" orientation="vertical" position="74" storage-key="admin-agentes-v">
+        <div slot="start" style="height:100%;min-height:0">
+          <!-- horizontal: izquierda chat del admin; derecha (estado arriba + chat del vigilante abajo) -->
+          <iswc-split-panel id="sp-horizontal" position="48" storage-key="admin-agentes-h">
+            <section slot="start" class="panel" aria-label="Chat del administrador de {{app_nombre}} (48 h)">
+              <h2>Administrador de {{app_nombre}} · chat 48 h</h2>
+              <iswc-empty-state id="vacio-admin" icono="mdi:message-text" titulo="Sin actividad" texto="El administrador de {{app_nombre}} no ha dicho ni hecho nada en las últimas 48 h." estado="cargando"></iswc-empty-state>
+              <div id="chat-admin" class="scroll" hidden></div>
+            </section>
+            <div slot="end" style="height:100%;min-height:0">
+              <iswc-split-panel id="sp-derecha" orientation="vertical" position="48" storage-key="admin-agentes-d">
+                <section slot="start" class="panel" aria-label="Estado del administrador y del vigilante">
+                  <h2>Estado · admin y vigilante</h2>
+                  <div class="estado-cuerpo" id="estado" hidden>
+                    <div class="bloque">
+                      <h3>Administrador <iswc-tag id="adm-tag" color="neutral" pill>—</iswc-tag></h3>
+                      <div class="dato" id="adm-detalle"></div>
+                    </div>
+                    <div class="bloque">
+                      <h3>Vigilante <iswc-tag id="vig-tag" color="neutral" pill>—</iswc-tag></h3>
+                      <iswc-progress-bar id="vig-barra" value="0" color="info" label="Cuenta atrás de la próxima pasada del vigilante"></iswc-progress-bar>
+                      <div class="cuenta" id="vig-cuenta">—</div>
+                      <div class="dato" id="vig-detalle"></div>
+                    </div>
+                  </div>
+                  <iswc-empty-state id="vacio-estado" icono="mdi:heart-outline" titulo="Cargando estado" texto="" estado="cargando"></iswc-empty-state>
+                </section>
+                <section slot="end" class="panel" aria-label="Chat del vigilante">
+                  <h2>Vigilante · pasadas 48 h</h2>
+                  <iswc-empty-state id="vacio-vig" icono="mdi:eye-off-outline" titulo="El vigilante aún no ha pasado" texto="Cuando pase, sus informes aparecerán aquí." estado="cargando"></iswc-empty-state>
+                  <div id="chat-vig" class="scroll" hidden></div>
+                </section>
+              </iswc-split-panel>
+            </div>
+          </iswc-split-panel>
+        </div>
+        <section slot="end" class="panel" aria-label="Errores sin atender">
+          <h2>Errores sin atender · <span id="errores-n">0</span></h2>
+          <iswc-empty-state id="vacio-errores" icono="mdi:check-circle-outline" titulo="Sin errores pendientes" texto="El vigilante no tiene hallazgos abiertos para {{app_nombre}}." estado="cargando"></iswc-empty-state>
+          <div class="errores-caja" id="errores-caja" hidden>
+            <iswc-data-grid id="errores" auto-height hide-footer density="compact"></iswc-data-grid>
+          </div>
+        </section>
+      </iswc-split-panel>
+    </main>
+  </div>
+
+  <script type="module">
+    const raiz = document.getElementById('vista');
+    const APP = raiz.dataset.appId ?? '';
+    const NOMBRE = raiz.dataset.appNombre ?? APP;
+    const API = (raiz.dataset.apiBase ?? '').replace(/\/+$/, '');
+    const REFRESCO_MS = 10000;
+    const $ = (id) => document.getElementById(id);
+
+    // El kit por CDN: el loader resuelve cada tag a su plugin (ui, datos) por el registro del kit pineado.
+    const L = globalThis.iswcLoader;
+    await L.loadPageStyles(['iswc-palettes-default']);   // is-base.min.css lo pone el propio loader
+    // Cada grupo por separado: si el grid no carga, el resto de la vista sigue viva (y los errores caen a una tabla HTML).
+    await L.load('iswc-split-panel', 'iswc-progress-bar', 'iswc-empty-state', 'iswc-callout', 'iswc-tag', 'iswc-stream-bubble', 'iswc-theme-toggle')
+      .catch((e) => console.warn('[admin-agentes] componentes base', e));
+    // El grid carga aparte y sin bloquear los datos: mientras llega, los errores esperan; si falla, tabla HTML de respaldo.
+    let gridListo = 'pendiente';
+    let erroresUltimos = [];
+    Promise.race([
+      L.load('iswc-data-grid').then(() => customElements.whenDefined('iswc-data-grid')).then(() => true),
+      new Promise((ok) => setTimeout(() => ok(false), 20000)),
+    ]).catch((e) => { console.warn('[admin-agentes] iswc-data-grid', e); return false; }).then((ok) => {
+      gridListo = ok ? 'si' : 'no';
+      huella.err = '';
+      pintarErrores(erroresUltimos);
+    });
+
+    /* ─────────── sesión: JWT desde sessionStorage/localStorage (patrón del kit `iswc:<nombre>`) o cookie ─────────── */
+    function textoAToken(crudo) {
+      if (!crudo) return null;
+      try {
+        const o = JSON.parse(crudo);
+        if (typeof o === 'string' && o) return o;
+        if (o && typeof o.token === 'string' && o.token) return o.token;
+      } catch { /* no era JSON: token a pelo */ }
+      return crudo.split('.').length === 3 ? crudo : null;
+    }
+    function leerToken() {
+      const claves = ['iswc:sesion', 'iswc:session', 'iswc:server-api-docs:sesion', 'iswc:token', 'token', 'jwt'];
+      for (const almacen of ['sessionStorage', 'localStorage']) {
+        for (const k of claves) {
+          let crudo = null;
+          try { crudo = globalThis[almacen].getItem(k); } catch { /* sin storage */ }
+          const t = textoAToken(crudo);
+          if (t) return t;
+        }
+      }
+      for (const par of document.cookie.split(';')) {
+        const [n, ...v] = par.trim().split('=');
+        if (['token', 'jwt', 'access_token'].includes(n)) {
+          const t = textoAToken(decodeURIComponent(v.join('=')));
+          if (t) return t;
+        }
+      }
+      return null;
+    }
+
+    /* ─────────── utilidades de texto ─────────── */
+    const hora = (t) => (t ? new Date(t).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '—');
+    const fechaHora = (t) => (t ? new Date(t).toLocaleString('es', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
+    function duracion(ms) {
+      const m = Math.round(Math.abs(ms) / 60000);
+      if (m < 1) return 'menos de 1 min';
+      if (m < 60) return m + ' min';
+      const h = Math.floor(m / 60);
+      return h + ' h ' + String(m % 60).padStart(2, '0') + ' min';
+    }
+    const esObj = (v) => v !== null && typeof v === 'object';
+    const lista = (v) => (Array.isArray(v) ? v.filter(esObj) : []);
+    const num = (v, def = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : def);
+    const txt = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
+
+    /* ─────────── banner de error ─────────── */
+    function banner(mensaje) {
+      const b = $('banner');
+      b.textContent = mensaje ?? '';
+      b.hidden = !mensaje;
+    }
+
+    /* ─────────── chats (solo se repintan si cambian; no roban el scroll si el usuario subió) ─────────── */
+    const huella = { admin: '', vig: '', err: '' };
+    function pintarChat(caja, vacio, claveHuella, filas, crear) {
+      const h = filas.length + ':' + (filas.at(-1)?.t ?? 0) + ':' + txt(filas.at(-1)?.x ?? filas.at(-1)?.texto).length;
+      vacio.hidden = filas.length > 0;
+      caja.hidden = filas.length === 0;
+      if (huella[claveHuella] === h) return;
+      huella[claveHuella] = h;
+      const alFinal = caja.scrollHeight - caja.scrollTop - caja.clientHeight < 40;
+      caja.replaceChildren(...filas.map(crear));
+      if (alFinal) caja.scrollTop = caja.scrollHeight;
+    }
+    function burbuja(nombre, avatar, texto, estado) {
+      const el = document.createElement('iswc-stream-bubble');
+      el.setAttribute('name', nombre);
+      el.setAttribute('avatar', avatar);
+      el.setAttribute('state', estado);
+      el.setAttribute('text', texto);
+      return el;
+    }
+    function filaAdmin(it) {
+      const cuando = fechaHora(num(it.t));
+      if (it.k === 'accion') {
+        const d = document.createElement('div');
+        d.className = 'accion';
+        const tag = document.createElement('iswc-tag');
+        tag.setAttribute('color', 'neutral');
+        tag.textContent = 'acción';
+        const s = document.createElement('span');
+        s.textContent = cuando + ' · ' + txt(it.x);
+        d.append(tag, s);
+        return d;
+      }
+      if (it.k === 'evidencia') return burbuja('Evidencia · ' + cuando, 'E', txt(it.x), 'end');
+      return burbuja('Administrador · ' + cuando, 'A', txt(it.x), 'end');
+    }
+    function filaVigilante(p) {
+      return burbuja('Vigilante · ' + fechaHora(num(p.t)) + (p.nodo ? ' · ' + txt(p.nodo) : ''), 'V', txt(p.texto), p.ok === false ? 'error' : 'end');
+    }
+
+    /* ─────────── estado + cuenta atrás ─────────── */
+    let vig = null;
+    function pintarCuenta() {
+      const barra = $('vig-barra'), cuenta = $('vig-cuenta'), tag = $('vig-tag');
+      if (!vig || !num(vig.proxima)) {
+        barra.setAttribute('value', '0');
+        cuenta.textContent = 'El vigilante aún no ha pasado: aquí verás cuánto falta para su próxima pasada.';
+        tag.textContent = 'sin pasadas';
+        tag.setAttribute('color', 'neutral');
+        return;
+      }
+      const ahora = Date.now();
+      const falta = vig.proxima - ahora;
+      const ventana = num(vig.ventanaMs) || Math.max(1, vig.proxima - num(vig.ultimo));
+      const pct = Math.max(0, Math.min(100, Math.round(((ahora - num(vig.ultimo)) / ventana) * 100)));
+      barra.setAttribute('value', String(pct));
+      if (falta < 0) {
+        barra.setAttribute('color', 'warning');
+        tag.textContent = 'retrasado';
+        tag.setAttribute('color', 'warning');
+        cuenta.textContent = 'Tocaba a las ' + hora(vig.proxima) + ' (retrasado ' + duracion(falta) + ')';
+      } else {
+        barra.setAttribute('color', vig.pendiente || num(vig.hallazgos) > 0 ? 'danger' : 'info');
+        tag.textContent = 'al día';
+        tag.setAttribute('color', 'success');
+        cuenta.textContent = 'Próxima pasada a las ' + hora(vig.proxima) + ' · faltan ' + duracion(falta);
+      }
+    }
+    function pintarEstado(d) {
+      const adm = esObj(d.admin) ? d.admin : {};
+      const at = $('adm-tag');
+      const dormido = adm.enReposo !== false;
+      at.textContent = d.activo === false ? 'desactivado' : dormido ? 'en reposo' : 'trabajando';
+      at.setAttribute('color', d.activo === false ? 'neutral' : dormido ? 'info' : 'success');
+      $('adm-detalle').textContent = (adm.ultimo ? 'Última actividad ' + fechaHora(adm.ultimo) + (adm.minutos != null ? ' (hace ' + duracion(adm.minutos * 60000) + ')' : '') : 'Sin actividad registrada')
+        + (d.encargo ? ' · encargo ' + txt(d.encargo) : '') + (d.nodo && d.nodo !== '*' ? ' · nodo ' + txt(d.nodo) : '');
+      vig = esObj(d.vigilante) ? d.vigilante : null;
+      const v = vig ?? {};
+      $('vig-detalle').textContent = vig
+        ? 'Ventana ' + num(v.ventanaMin) + ' min' + (num(v.ventanaProximaMin) && v.ventanaProximaMin !== v.ventanaMin ? ' → ' + v.ventanaProximaMin + ' min' : '')
+          + ' · ' + num(v.hallazgos) + ' hallazgo(s) · ' + num(v.despertares) + ' despertar(es) del admin' + (v.aviso ? ' · ' + txt(v.aviso) : '')
+        : '';
+      $('estado').hidden = false;
+      $('vacio-estado').hidden = true;
+      pintarCuenta();
+    }
+
+    /* ─────────── errores sin atender ─────────── */
+    function pintarErrores(errs) {
+      $('errores-n').textContent = String(errs.length);
+      $('vacio-errores').hidden = errs.length > 0;
+      $('errores-caja').hidden = errs.length === 0;
+      const h = JSON.stringify(errs.map((e) => [e.id, e.desde, e.estado]));
+      if (huella.err === h) return;
+      huella.err = h;
+      erroresUltimos = errs;
+      if (gridListo === 'pendiente') return;
+      const filas = errs.map((e, i) => ({ id: txt(e.id ?? 'e' + i), desde: fechaHora(num(e.desde)), tipo: txt(e.tipo), problema: txt(e.problema), estado: txt(e.estado) }));
+      const g = $('errores');
+      if (gridListo === 'si') {
+        g.columns = [
+          { field: 'desde', headerName: 'Desde', width: 130 },
+          { field: 'tipo', headerName: 'Tipo', width: 130 },
+          { field: 'problema', headerName: 'Problema', flex: 1, minWidth: 260 },
+          { field: 'estado', headerName: 'Estado', width: 120 },
+        ];
+        g.rows = filas;
+        return;
+      }
+      // Respaldo si el grid no cargó por CDN: tabla HTML simple con el mismo contenido.
+      g.hidden = true;
+      let t = $('errores-respaldo');
+      if (!t) {
+        t = document.createElement('table');
+        t.id = 'errores-respaldo';
+        $('errores-caja').append(t);
+      }
+      const cab = document.createElement('tr');
+      for (const c of ['Desde', 'Tipo', 'Problema', 'Estado']) {
+        const th = document.createElement('th');
+        th.textContent = c;
+        cab.append(th);
+      }
+      t.replaceChildren(cab, ...filas.map((f) => {
+        const tr = document.createElement('tr');
+        for (const c of [f.desde, f.tipo, f.problema, f.estado]) {
+          const td = document.createElement('td');
+          td.textContent = c;
+          tr.append(td);
+        }
+        return tr;
+      }));
+    }
+
+    /* ─────────── ciclo de datos ─────────── */
+    const IDS_VACIOS = ['vacio-admin', 'vacio-vig', 'vacio-errores'];
+    const porDefecto = Object.fromEntries(IDS_VACIOS.map((id) => [id, { titulo: $(id).getAttribute('titulo') ?? '', texto: $(id).getAttribute('texto') ?? '' }]));
+    function vaciosAEstado(estado, titulo, texto) {
+      for (const id of IDS_VACIOS) {
+        const e = $(id);
+        e.setAttribute('estado', estado);
+        e.setAttribute('titulo', estado === 'error' ? titulo : porDefecto[id].titulo);
+        e.setAttribute('texto', estado === 'error' ? texto : porDefecto[id].texto);
+      }
+    }
+    let ultimoOk = 0;
+    let enCurso = false;
+    async function cargar() {
+      if (enCurso) return;
+      enCurso = true;
+      const token = leerToken();
+      const headers = { Accept: 'application/json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      try {
+        const r = await fetch(API + '/admin.json?app=' + encodeURIComponent(APP), { headers, cache: 'no-store', credentials: 'same-origin' });
+        if (r.status === 401) throw new Error('Sesión no válida o vencida (401). Vuelve a iniciar sesión.');
+        if (r.status === 403) throw new Error('Tu usuario no tiene permiso para ver el administrador de ' + NOMBRE + ' (403).');
+        if (!r.ok) throw new Error('El servidor respondió ' + r.status + '.');
+        const d = await r.json();
+        if (!esObj(d)) throw new Error('La respuesta no tiene la forma esperada (admin.json).');
+        // SOLO el administrador de esta app: si el EP devolviera otro, se descarta (nunca se lista a otros).
+        if (d.app && d.app !== APP && d.etiqueta !== NOMBRE) throw new Error('El EP devolvió datos de otra app (' + txt(d.app) + '): se descartan.');
+        ultimoOk = Date.now();
+        banner('');
+        vaciosAEstado('vacio');
+        if (d.existe === false) {
+          $('vacio-admin').setAttribute('titulo', 'Sin administrador');
+          $('vacio-admin').setAttribute('texto', txt(d.aviso) || 'No hay ningún administrador para esta app.');
+        }
+        pintarChat($('chat-admin'), $('vacio-admin'), 'admin', lista(d.items).filter((x) => !x.app || x.app === APP), filaAdmin);
+        pintarChat($('chat-vig'), $('vacio-vig'), 'vig', lista(esObj(d.vigilante) ? d.vigilante.lineas : []).slice().reverse(), filaVigilante);
+        pintarEstado(d);
+        pintarErrores(lista(d.errores));
+        if (d.nota) banner(txt(d.nota));
+        $('actualizado').textContent = 'actualizado ' + hora(ultimoOk);
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        const esRed = e instanceof TypeError;
+        banner((esRed ? 'No se pudo cargar el panel de ' + NOMBRE + ': sin conexión con la API (' + (API || 'misma origen') + '). ' : msg + ' ')
+          + (ultimoOk ? 'Se muestran los últimos datos (' + hora(ultimoOk) + ').' : ''));
+        if (!ultimoOk) {
+          vaciosAEstado('error', 'No se pudo cargar', esRed ? 'Sin conexión con la API.' : msg);
+          $('vacio-estado').setAttribute('estado', 'error');
+          $('vacio-estado').setAttribute('titulo', 'Sin datos');
+          $('vacio-estado').setAttribute('texto', 'No se pudo leer el estado.');
+        }
+        $('actualizado').textContent = 'sin actualizar';
+      } finally {
+        enCurso = false;
+      }
+    }
+
+    document.documentElement.setAttribute('data-app-ready', '');
+    await cargar();
+    setInterval(() => { if (!document.hidden) void cargar(); }, REFRESCO_MS);
+    setInterval(pintarCuenta, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) void cargar(); });
+  </script>
+</body>
+</html>

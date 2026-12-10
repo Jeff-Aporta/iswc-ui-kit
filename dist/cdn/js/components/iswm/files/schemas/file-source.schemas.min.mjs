@@ -1,0 +1,1 @@
+import{z as e}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@692a88bd57aa8f83d3beccb83c7b74157e6f6cc3/dist/cdn/lib/zod.min.mjs";var i=e.union([e.object({kind:e.literal("empty")}),e.object({kind:e.literal("content"),content:e.string()}),e.object({kind:e.literal("src"),src:e.string()})]);

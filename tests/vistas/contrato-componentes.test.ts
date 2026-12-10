@@ -36,6 +36,8 @@ const componentes = (): { tag: string; modulo: string; ficha: string | null }[] 
 ];
 
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(new URL(ruta, raiz)).catch(() => null);
+/** Fuente de un módulo: los de `js/…` viven en `src/`; los de vista (`view/…`) en la raíz. */
+const fuente = (modulo: string, ext: string): string => `${modulo.startsWith('view/') ? '' : 'src/'}${modulo}.${ext}`;
 
 export default definirPruebas([
   {
@@ -44,9 +46,9 @@ export default definirPruebas([
     async correr({ expect }) {
       const catalogo = fichas();
       for (const { tag, modulo } of componentes()) {
-        const ts = await leer(`src/${modulo}.ts`);
+        const ts = await leer(fuente(modulo, 'ts'));
         expect(`${tag}.ts`, ts !== null, 'no existe');
-        const scss = await leer(`src/${modulo}.scss`);
+        const scss = await leer(fuente(modulo, 'scss'));
         // El .scss está si el componente tiene estilo propio; hay componentes del kit sin hoja (iswc-demo).
         if (ts && ts.includes("iswc:css")) expect(`${tag}.scss`, scss !== null, 'no existe');
         const ficha = catalogo.get(tag);

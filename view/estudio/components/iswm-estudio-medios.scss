@@ -1,0 +1,37 @@
+@use 'kit' as *;
+/* <iswm-estudio-medios> — el shell de la vista «estudio»: cabecera + rejilla de tarjetas. */
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: var(--iswc-text);
+  background: var(--iswc-bg);
+}
+
+:host([hidden]) { @include oculto; }
+
+.cabecera { display: grid; gap: .5rem; margin-block-end: 1.5rem; }
+.titulo { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.2; }
+.lema { margin: 0; color: var(--iswc-text-dim); }
+.chips { display: flex; flex-wrap: wrap; gap: .375rem; margin-block-start: .25rem; }
+
+.rejilla {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+}
+
+.cab {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+}
+
+.nota { margin: .5rem 0 0; font-size: .82em; color: var(--iswc-text-dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rejilla { transition: none; }
+}

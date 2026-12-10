@@ -33,7 +33,7 @@ import {
 const RAIZ = process.cwd();
 const halt = process.argv.includes('--halt');
 const TRIGGER = process.argv.includes('--trigger');
-const APP = 'iswc-ui';
+const APP = 'iswc-ui-kit';
 const REPO = '__APP_REPO__';
 const banner = (s) => console.log(`\n${'='.repeat(72)}\n${s}\n${'='.repeat(72)}`);
 const paso = crearGate({ raiz: RAIZ, log: (m) => console.log(`[test:all] ${m}`), err: (m) => console.error(`[test:all] ${m}`) });

@@ -132,7 +132,7 @@ El control interno es `iswc-button`.
 ## Ejemplo avanzado
 
 ```html
-<iswc-share-button share-title="Demo" url="https://jeff-aporta.github.io/iswc-ui/"></iswc-share-button>
+<iswc-share-button share-title="Demo" url="https://jeff-aporta.github.io/iswc-ui-kit/"></iswc-share-button>
 ```
 
 ## Errores comunes

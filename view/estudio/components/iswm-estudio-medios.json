@@ -1,0 +1,63 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswm-estudio-medios",
+  "category": "vistas",
+  "title": "&lt;iswm-estudio-medios&gt;",
+  "titleHtml": false,
+  "description": "El shell de la vista «estudio»: los componentes de medios del plugin, juntos en una página.",
+  "storageKey": "docs-iswm-estudio-medios",
+  "loads": [
+    "iswc-figure",
+    "iswc-person",
+    "iswc-qrcode"
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": "La vista <code class=\"code\">estudio</code> del plugin: figura, persona y QR en la misma pantalla, con la maquetación de la vista.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswm-estudio-medios></iswm-estudio-medios>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:titulo",
+              "label": "titulo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "encabezado",
+      "title": "Otro encabezado",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswm-estudio-medios titulo=\"Prueba de medios\"></iswm-estudio-medios>"
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "<code class=\"code\">iswm-estudio-medios(#shadow-root) › header[part=cabecera] › div[part=rejilla] › iswc-card[part=tarjeta] × 3</code>."
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswm-estudio-medios titulo=\"Prueba de medios\"></iswm-estudio-medios>",
+          "```"
+        ]
+      }
+    },
+    "exclude": []
+  }
+}

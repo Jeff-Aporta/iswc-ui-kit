@@ -1,4 +1,6 @@
-# AGENTS.md — Interfaz ISWC
+# AGENTS.md — iswc-ui-kit (Kit de interfaz ISWC)
+
+> Consolida iswc-ui + iswc-medios + iswc-views (los AGENTS/README originales: `docs/absorbidos/`).
 
 Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
 `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc.

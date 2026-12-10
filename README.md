@@ -1,10 +1,12 @@
-# Interfaz ISWC
+# iswc-ui-kit — Kit de interfaz ISWC
 
 Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc.
 
 - **Kit**: `Jeff-Aporta/is-webcomponents` pineado a `95ee962f8a8d2458b98b741fb5ff024eec22e5a8`.
-- **Repo**: `Jeff-Aporta/iswc-ui` · **Prefijo de tags**: `iswu-`.
+- **Repo**: `Jeff-Aporta/iswc-ui-kit` · **Prefijos de tags**: `iswu-` (principal), `iswm-` (medios), `iswv-` (vistas). Los tags `iswc-*` no cambiaron de nombre.
+- **Publicación**: https://jeff-aporta.github.io/iswc-ui-kit/ · loader único `dist/cdn/iswuLoader.min.mjs` (alias `iswmLoader.min.mjs` e `iswvLoader.min.mjs`, que importan el loader único).
+- **Contenido (consolidación de dic-2026)**: este repo reúne `iswc-ui` (interfaz: actions, code, feedback, forms, isp, layout, navigation, overlays), `iswc-medios` (media, files, pdf-viewer, vista `estudio`) e `iswc-views` (vistas por template: `views/admin-agentes.template.html`). Los README/AGENTS originales de los absorbidos están en `docs/absorbidos/`.
 - **Demo**: la raíz (`index.html`) — el shell compartido del kit (`<iswc-doc-demo>` + `montarGaleria`).
 
 ## Comandos
@@ -25,7 +27,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 ## Layout
 
 ```
-iswc-ui/
+iswc-ui-kit/
 ├── index.html                  ← la demo (shell del kit + catálogo de la LIB)
 ├── deno.json · tsconfig.json   ← `iswc.host`: dónde se publica
 ├── assets/                     ← dl.js (rutas) · iconify/<set>/<n>.svg
@@ -36,11 +38,12 @@ iswc-ui/
 │   │   ├── boot.ts             ← tema antes del primer pintado (script plano)
 │   │   ├── base/               ← componente.ts, zod.ts, props-registro.ts
 │   │   ├── consts/schemas/     ← *.schemas.ts (Zod; los tipos salen de aquí)
-│   │   └── components/iswu/   ← componentes del plugin (por dominio)
+│   │   └── components/{iswu,iswm}/ ← componentes del plugin (por dominio)
 │   ├── styles/                 ← _tokens.scss, _mixins.scss, app.scss
 │   ├── utils/build.ts          ← build (construirApp con `plugin`)
 │   └── vendor/iswc-base/       ← tools del kit (no editar)
-├── view/demo/                  ← galería de componentes (manifest.json)
+├── views/                      ← vistas por template (ex iswc-views)
+├── view/{demo,estudio}/                  ← galería de componentes (manifest.json)
 ├── scripts/{build,gate,vendor}/
 ├── tests/<area>/*.test.ts      ← pruebas (formato común del kit)
 ├── specs/                      ← FOUNDATION, W2H, especificar-what, foundation/, iswc/

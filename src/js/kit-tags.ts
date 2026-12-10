@@ -38,10 +38,12 @@ export const SHELL_CRITICO = ['iswc-theme-toggle', 'iswc-toast'] as const satisf
 export const PREFIJO = 'iswu';
 
 /** Componentes transversales del plugin (los que no son de una vista concreta). */
-export const APP_TAGS: readonly string[] = ['iswc-button-group', 'iswc-button', 'iswc-check-icon-button', 'iswc-context-menu', 'iswc-copy-button', 'iswc-dropdown-item', 'iswc-dropdown', 'iswc-fab', 'iswc-opciones', 'iswc-share-button', 'iswc-speed-dial', 'iswc-code', 'iswc-badge', 'iswc-cdn-snippet', 'iswc-confirm-modal', 'iswc-empty-state', 'iswc-loading', 'iswc-palette-selector', 'iswc-popconfirm', 'iswc-prefs-clear', 'iswc-progress-bar', 'iswc-progress-ring', 'iswc-skeleton', 'iswc-spinner', 'iswc-status-pill', 'iswc-stream-bubble', 'iswc-tag', 'iswc-theme-toggle', 'iswc-toast-item', 'iswc-toast', 'iswc-tooltip', 'iswc-checkbox', 'iswc-color-picker', 'iswc-combobox', 'iswc-date-picker', 'iswc-date-range-picker', 'iswc-digital-clock', 'iswc-doc-editor', 'iswc-dropzone', 'iswc-duration-picker', 'iswc-file-input', 'iswc-full-calendar', 'iswc-inline-edit', 'iswc-input', 'iswc-masked-input', 'iswc-mention', 'iswc-month-calendar', 'iswc-option', 'iswc-pin-input', 'iswc-radio-group', 'iswc-radio', 'iswc-rating', 'iswc-rte', 'iswc-select', 'iswc-signature', 'iswc-slider', 'iswc-switch', 'iswc-tenant-selector', 'iswc-textarea', 'iswc-time-clock', 'iswc-time-range-dial', 'iswc-year-calendar', 'iswc-accordion-group', 'iswc-block-layout', 'iswc-btn-ref', 'iswc-catalogo-gen', 'iswc-confirm-delete', 'iswc-flex-layout', 'iswc-flex-options', 'iswc-float-card', 'iswc-form', 'iswc-grid-layout', 'iswc-heading', 'iswc-loading-overlay', 'iswc-modal-verificacion', 'iswc-text', 'iswc-tree-view', 'iswc-app-shell', 'iswc-callout', 'iswc-card', 'iswc-demo', 'iswc-details', 'iswc-dialog', 'iswc-divider', 'iswc-doc-demo', 'iswc-doc-layout', 'iswc-dock', 'iswc-drawer', 'iswc-login-dropdown', 'iswc-login-gate', 'iswc-login', 'iswc-main', 'iswc-md-docs-vault', 'iswc-page-header', 'iswc-preview-component', 'iswc-preview-controls', 'iswc-scrollspy', 'iswc-server-api-docs', 'iswc-session-menu', 'iswc-split-panel', 'iswc-app-nav', 'iswc-breadcrumb-item', 'iswc-breadcrumb', 'iswc-carousel', 'iswc-doc-index', 'iswc-mega-menu', 'iswc-pager', 'iswc-pagination', 'iswc-scroller', 'iswc-stepper', 'iswc-tab-group', 'iswc-tree', 'iswc-command-palette', 'iswc-json-dialog', 'iswc-semantic-search', 'iswc-window', 'iswc-opcion', 'iswc-speed-dial-action', 'iswc-date-field', 'iswc-date-input', 'iswc-date-range-input', 'iswc-date-time-field', 'iswc-date-time-input', 'iswc-time-field', 'iswc-time-input', 'iswc-dock-item', 'iswc-carousel-item', 'iswc-stepper-step', 'iswc-tab-panel', 'iswc-tab', 'iswc-tree-item'];
+export const APP_TAGS: readonly string[] = ['iswc-button-group', 'iswc-button', 'iswc-check-icon-button', 'iswc-context-menu', 'iswc-copy-button', 'iswc-dropdown-item', 'iswc-dropdown', 'iswc-fab', 'iswc-opciones', 'iswc-share-button', 'iswc-speed-dial', 'iswc-code', 'iswc-badge', 'iswc-cdn-snippet', 'iswc-confirm-modal', 'iswc-empty-state', 'iswc-loading', 'iswc-palette-selector', 'iswc-popconfirm', 'iswc-prefs-clear', 'iswc-progress-bar', 'iswc-progress-ring', 'iswc-skeleton', 'iswc-spinner', 'iswc-status-pill', 'iswc-stream-bubble', 'iswc-tag', 'iswc-theme-toggle', 'iswc-toast-item', 'iswc-toast', 'iswc-tooltip', 'iswc-checkbox', 'iswc-color-picker', 'iswc-combobox', 'iswc-date-picker', 'iswc-date-range-picker', 'iswc-digital-clock', 'iswc-doc-editor', 'iswc-dropzone', 'iswc-duration-picker', 'iswc-file-input', 'iswc-full-calendar', 'iswc-inline-edit', 'iswc-input', 'iswc-masked-input', 'iswc-mention', 'iswc-month-calendar', 'iswc-option', 'iswc-pin-input', 'iswc-radio-group', 'iswc-radio', 'iswc-rating', 'iswc-rte', 'iswc-select', 'iswc-signature', 'iswc-slider', 'iswc-switch', 'iswc-tenant-selector', 'iswc-textarea', 'iswc-time-clock', 'iswc-time-range-dial', 'iswc-year-calendar', 'iswc-accordion-group', 'iswc-block-layout', 'iswc-btn-ref', 'iswc-catalogo-gen', 'iswc-confirm-delete', 'iswc-flex-layout', 'iswc-flex-options', 'iswc-float-card', 'iswc-form', 'iswc-grid-layout', 'iswc-heading', 'iswc-loading-overlay', 'iswc-modal-verificacion', 'iswc-text', 'iswc-tree-view', 'iswc-app-shell', 'iswc-callout', 'iswc-card', 'iswc-demo', 'iswc-details', 'iswc-dialog', 'iswc-divider', 'iswc-doc-demo', 'iswc-doc-layout', 'iswc-dock', 'iswc-drawer', 'iswc-login-dropdown', 'iswc-login-gate', 'iswc-login', 'iswc-main', 'iswc-md-docs-vault', 'iswc-page-header', 'iswc-preview-component', 'iswc-preview-controls', 'iswc-scrollspy', 'iswc-server-api-docs', 'iswc-session-menu', 'iswc-split-panel', 'iswc-app-nav', 'iswc-breadcrumb-item', 'iswc-breadcrumb', 'iswc-carousel', 'iswc-doc-index', 'iswc-mega-menu', 'iswc-pager', 'iswc-pagination', 'iswc-scroller', 'iswc-stepper', 'iswc-tab-group', 'iswc-tree', 'iswc-command-palette', 'iswc-json-dialog', 'iswc-semantic-search', 'iswc-window', 'iswc-opcion', 'iswc-speed-dial-action', 'iswc-date-field', 'iswc-date-input', 'iswc-date-range-input', 'iswc-date-time-field', 'iswc-date-time-input', 'iswc-time-field', 'iswc-time-input', 'iswc-dock-item', 'iswc-carousel-item', 'iswc-stepper-step', 'iswc-tab-panel', 'iswc-tab', 'iswc-tree-item', 'iswc-ai-tool', 'iswc-avatar', 'iswc-barcode-scanner', 'iswc-barcode', 'iswc-figure', 'iswc-image-editor', 'iswc-media-recorder', 'iswc-parallax-collage', 'iswc-person', 'iswc-qrcode', 'iswc-speech', 'iswc-theme-img', 'iswc-video-playlist', 'iswc-video', 'iswc-csv-edit', 'iswc-csv-view', 'iswc-docx-view', 'iswc-file-edit', 'iswc-file-view', 'iswc-pptx-view', 'iswc-txt-edit', 'iswc-txt-view', 'iswc-pdf-viewer'];
 
 /** Componentes por vista del plugin. */
-export const VIEW_TAGS: Record<string, readonly string[]> = {};
+export const VIEW_TAGS: Record<string, readonly string[]> = {
+  estudio: ['iswm-estudio-medios'],
+};
 
 export type AppTag = string;
 export type Vista = string;
@@ -182,6 +184,29 @@ export const RUTAS: Record<string, string> = {
   'iswc-json-dialog': 'js/components/iswu/overlays/json-dialog',
   'iswc-semantic-search': 'js/components/iswu/overlays/semantic-search',
   'iswc-window': 'js/components/iswu/overlays/window',
+  'iswc-ai-tool': 'js/components/iswm/media/ai-tool',
+  'iswc-avatar': 'js/components/iswm/media/avatar',
+  'iswc-barcode-scanner': 'js/components/iswm/media/barcode-scanner',
+  'iswc-barcode': 'js/components/iswm/media/barcode',
+  'iswc-figure': 'js/components/iswm/media/figure',
+  'iswc-image-editor': 'js/components/iswm/media/image-editor',
+  'iswc-media-recorder': 'js/components/iswm/media/media-recorder',
+  'iswc-parallax-collage': 'js/components/iswm/media/parallax-collage',
+  'iswc-person': 'js/components/iswm/media/person',
+  'iswc-qrcode': 'js/components/iswm/media/qrcode',
+  'iswc-speech': 'js/components/iswm/media/speech',
+  'iswc-theme-img': 'js/components/iswm/media/theme-img',
+  'iswc-video-playlist': 'js/components/iswm/media/video-playlist',
+  'iswc-video': 'js/components/iswm/media/video',
+  'iswc-csv-edit': 'js/components/iswm/files/csv-edit',
+  'iswc-csv-view': 'js/components/iswm/files/csv-view',
+  'iswc-docx-view': 'js/components/iswm/files/docx-view',
+  'iswc-file-edit': 'js/components/iswm/files/file-edit',
+  'iswc-file-view': 'js/components/iswm/files/file-view',
+  'iswc-pptx-view': 'js/components/iswm/files/pptx-view',
+  'iswc-txt-edit': 'js/components/iswm/files/txt-edit',
+  'iswc-txt-view': 'js/components/iswm/files/txt-view',
+  'iswc-pdf-viewer': 'js/components/iswm/overlays/pdf-viewer',
 };
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es del plugin. */

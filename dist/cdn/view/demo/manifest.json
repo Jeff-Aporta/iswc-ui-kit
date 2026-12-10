@@ -37,7 +37,7 @@
   },
   {
     "tag": "iswc-share-button",
-    "file": "../../src/js/components/iswu/actions/share-button.json?v=6bc0f5d3"
+    "file": "../../src/js/components/iswu/actions/share-button.json?v=0afb278e"
   },
   {
     "tag": "iswc-speed-dial",
@@ -238,6 +238,10 @@
   {
     "tag": "iswc-time-clock",
     "file": "../../src/js/components/iswu/forms/time-clock.json?v=9528612e"
+  },
+  {
+    "tag": "iswc-time-range-dial",
+    "file": "../../src/js/components/iswu/forms/time-range-dial.json?v=cfb5090a"
   },
   {
     "tag": "iswc-year-calendar",
@@ -518,5 +522,101 @@
   {
     "tag": "iswc-tree-item",
     "file": "../../src/js/components/iswu/navigation/tree-item.json?v=d589533d"
+  },
+  {
+    "tag": "iswc-ai-tool",
+    "file": "../../src/js/components/iswm/media/ai-tool.json?v=50f6020f"
+  },
+  {
+    "tag": "iswc-avatar",
+    "file": "../../src/js/components/iswm/media/avatar.json?v=5f950c72"
+  },
+  {
+    "tag": "iswc-barcode-scanner",
+    "file": "../../src/js/components/iswm/media/barcode-scanner.json?v=deee3609"
+  },
+  {
+    "tag": "iswc-barcode",
+    "file": "../../src/js/components/iswm/media/barcode.json?v=d82adad5"
+  },
+  {
+    "tag": "iswc-figure",
+    "file": "../../src/js/components/iswm/media/figure.json?v=60170d93"
+  },
+  {
+    "tag": "iswc-image-editor",
+    "file": "../../src/js/components/iswm/media/image-editor.json?v=0cba449f"
+  },
+  {
+    "tag": "iswc-media-recorder",
+    "file": "../../src/js/components/iswm/media/media-recorder.json?v=01dbeb8d"
+  },
+  {
+    "tag": "iswc-parallax-collage",
+    "file": "../../src/js/components/iswm/media/parallax-collage.json?v=a88f6e8e"
+  },
+  {
+    "tag": "iswc-person",
+    "file": "../../src/js/components/iswm/media/person.json?v=01b90200"
+  },
+  {
+    "tag": "iswc-qrcode",
+    "file": "../../src/js/components/iswm/media/qrcode.json?v=017eafe4"
+  },
+  {
+    "tag": "iswc-speech",
+    "file": "../../src/js/components/iswm/media/speech.json?v=6464aaf1"
+  },
+  {
+    "tag": "iswc-theme-img",
+    "file": "../../src/js/components/iswm/media/theme-img.json?v=787b299d"
+  },
+  {
+    "tag": "iswc-video-playlist",
+    "file": "../../src/js/components/iswm/media/video-playlist.json?v=cfa74d56"
+  },
+  {
+    "tag": "iswc-video",
+    "file": "../../src/js/components/iswm/media/video.json?v=524d23ef"
+  },
+  {
+    "tag": "iswc-csv-edit",
+    "file": "../../src/js/components/iswm/files/csv-edit.json?v=01ce0298"
+  },
+  {
+    "tag": "iswc-csv-view",
+    "file": "../../src/js/components/iswm/files/csv-view.json?v=840e1c58"
+  },
+  {
+    "tag": "iswc-docx-view",
+    "file": "../../src/js/components/iswm/files/docx-view.json?v=91e4f180"
+  },
+  {
+    "tag": "iswc-file-edit",
+    "file": "../../src/js/components/iswm/files/file-edit.json?v=5c58241b"
+  },
+  {
+    "tag": "iswc-file-view",
+    "file": "../../src/js/components/iswm/files/file-view.json?v=32c49f62"
+  },
+  {
+    "tag": "iswc-pptx-view",
+    "file": "../../src/js/components/iswm/files/pptx-view.json?v=96ecbe2d"
+  },
+  {
+    "tag": "iswc-txt-edit",
+    "file": "../../src/js/components/iswm/files/txt-edit.json?v=b53ad8f3"
+  },
+  {
+    "tag": "iswc-txt-view",
+    "file": "../../src/js/components/iswm/files/txt-view.json?v=b7a47498"
+  },
+  {
+    "tag": "iswc-pdf-viewer",
+    "file": "../../src/js/components/iswm/overlays/pdf-viewer.json?v=aa7e86e7"
+  },
+  {
+    "tag": "iswm-estudio-medios",
+    "file": "../estudio/components/iswm-estudio-medios.json?v=638b1b23"
   }
 ]

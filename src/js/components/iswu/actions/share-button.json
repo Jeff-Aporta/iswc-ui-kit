@@ -26,7 +26,7 @@
       "blocks": [
         {
           "kind": "demo",
-          "html": "<iswc-share-button id=\"pg-share-button\" share-title=\"ISWC\" text=\"Galería is-*\" url=\"https://jeff-aporta.github.io/iswc-ui/\"></iswc-share-button>",
+          "html": "<iswc-share-button id=\"pg-share-button\" share-title=\"ISWC\" text=\"Galería is-*\" url=\"https://jeff-aporta.github.io/iswc-ui-kit/\"></iswc-share-button>",
           "target": "#pg-share-button",
           "controls": [
             {
@@ -45,7 +45,7 @@
               "control": "text",
               "prop": "attr:url",
               "label": "url",
-              "default": "https://jeff-aporta.github.io/iswc-ui/"
+              "default": "https://jeff-aporta.github.io/iswc-ui-kit/"
             },
             {
               "control": "boolean",
@@ -69,7 +69,7 @@
       "ejemplos": {
         "content": [
           "```html",
-          "<iswc-share-button share-title=\"ISWC\" text=\"Galería is-*\" url=\"https://jeff-aporta.github.io/iswc-ui/\"></iswc-share-button>",
+          "<iswc-share-button share-title=\"ISWC\" text=\"Galería is-*\" url=\"https://jeff-aporta.github.io/iswc-ui-kit/\"></iswc-share-button>",
           "```"
         ]
       }
