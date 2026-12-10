@@ -21,6 +21,8 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
  *   min-distance   separación mínima entre thumbs de un rango
  *   format         plantilla de la burbuja, ej. "{v}°C"
  *   range, disable-swap, disabled, readonly, required   (boolean)
+ *   level          nivel de fondo en la misma escala (p. ej. el consumo real detrás de una cota). Sin él no se pinta.
+ *   level-warn     desde qué nivel se tiñe de aviso (default 60) · level-danger: de peligro (default 90)
  *
  * Propiedades
  *   value              number | number[]
@@ -31,7 +33,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
  *   getAriaValueText   (v, index) => string
  *
  * Slots: label, hint
- * Parts: form-control, label, base, rail, track, mark, mark-label, thumb,
+ * Parts: form-control, label, base, rail, level, track, mark, mark-label, thumb,
  *        value-label, hint
  * Custom states: disabled, readonly, dragging, focused
  * Eventos: iswc-input (arrastre/tecla), iswc-change (al confirmar)
@@ -44,6 +46,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
       <label part="label" class="label" id="label" hidden><slot name="label"></slot></label>
       <div part="base" class="base" id="base">
         <div part="rail" class="rail"></div>
+        <div part="level" class="level" id="level" hidden></div>
         <div part="track" class="track" id="track"></div>
         <div part="track" class="track track-alt" id="trackAlt" hidden></div>
         <div class="marks" id="marks"></div>
@@ -63,7 +66,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
   const OBSERVED = [
     'value', 'min', 'max', 'step', 'shift-step', 'marks',
     'orientation', 'track', 'value-label', 'with-tooltip',
-    'min-distance', 'range',
+    'min-distance', 'range', 'level', 'level-warn', 'level-danger',
   ];
 
   const EXTRA_UPGRADE_PROPS = ['values', 'scale', 'valueLabelFormat', 'getAriaValueText'];
@@ -101,6 +104,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
 
     #base!: HTMLElement;
     #trackEl!: HTMLElement;
+    #levelEl!: HTMLElement;
     #trackAlt!: HTMLElement;
     #marksEl!: HTMLElement;
     #labelEl!: HTMLElement;
@@ -125,6 +129,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
 
       this.#base = shadow.getElementById('base')!;
       this.#trackEl = shadow.getElementById('track')!;
+      this.#levelEl = shadow.getElementById('level')!;
       this.#trackAlt = shadow.getElementById('trackAlt')!;
       this.#marksEl = shadow.getElementById('marks')!;
       this.#labelEl = shadow.getElementById('label')!;
@@ -522,6 +527,23 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
         el.style.bottom = '';
         el.style.width = '';
         el.style.height = '';
+      }
+
+      // level: el nivel de fondo (no interactivo), teñido según sus umbrales.
+      this.#levelEl.style.left = '';
+      this.#levelEl.style.bottom = '';
+      this.#levelEl.style.width = '';
+      this.#levelEl.style.height = '';
+      const nivel = this.getAttribute('level');
+      const hayNivel = nivel !== null && nivel !== '' && Number.isFinite(Number(nivel));
+      this.#levelEl.hidden = !hayNivel;
+      if (hayNivel) {
+        const n = Math.min(max, Math.max(min, Number(nivel)));
+        const warn = Number(this.getAttribute('level-warn') ?? 60);
+        const danger = Number(this.getAttribute('level-danger') ?? 90);
+        this.#levelEl.style[posProp] = '0%';
+        this.#levelEl.style[sizeProp] = `${this.#pct(n)}%`;
+        this.#levelEl.dataset.tone = n >= danger ? 'danger' : n >= warn ? 'warning' : 'success';
       }
 
       // rail / track (relleno)

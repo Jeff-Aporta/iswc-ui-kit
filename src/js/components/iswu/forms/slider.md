@@ -206,6 +206,26 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 
 Participa mediante ElementInternals/helpers form-associated; respetar name, value, disabled, reset, restore y validación.
 
+## Nivel de fondo (cota sobre un consumo)
+
+Con `level` el slider pinta, detrás del control, un **nivel** en la misma escala. Ese nivel no es interactivo. Sirve, por ejemplo, para fijar la **cota** de uso de una llave sobre su **consumo real**. El mango es la cota y la barra de color es lo ya gastado.
+
+- `level`: el nivel actual. Sin él no se pinta nada.
+- `level-warn` (60) y `level-danger` (90): desde qué nivel se tiñe de aviso o de peligro. Por debajo usa el color de éxito.
+- Tokens: `--iswc-slider-level`, `--iswc-slider-level-warning` y `--iswc-slider-level-danger`. Part: `level`.
+
+El teclado, el foco, el arrastre y los eventos son los de siempre: un clic da foco, las flechas mueven un `step` y Shift o PageUp/PageDown mueven `shift-step`. `iswc-input` se emite mientras se mueve y `iswc-change` al soltar.
+
+```html
+<iswc-slider label="Límite de 5 horas" min="0" max="100" step="5"
+  value="20" level="72" track="none" value-label="auto"></iswc-slider>
+<script type="module">
+  const s = document.querySelector('iswc-slider');
+  s.valueLabelFormat = (v) => (v >= 100 ? 'sin tope' : v + ' %');
+  s.addEventListener('iswc-change', () => guardarCota(s.value));
+</script>
+```
+
 ## Comportamiento
 
 Documentación de cabecera preservada desde fuente:
