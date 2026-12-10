@@ -408,3 +408,9 @@
   height: auto;
   min-height: 0;
 }
+
+/* Plain y text neutros: el texto es el color de letra del tema (no gris); el gris queda para el hover. */
+:host([color="neutral"]:is([variant~="plain"], [variant~="text"])) {
+  --_text: var(--iswc-text, CanvasText);
+  --_text-hover: var(--iswc-text, CanvasText);
+}

@@ -18,15 +18,15 @@
     "sloppy-imports"
   ],
   "imports": {
-    "@jeff-aporta/iswc-base/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e24fc5b9de5fd78037bcef4e09a8fe1edb973031/dist/cdn/",
+    "@jeff-aporta/iswc-base/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@71727885caceb0839ba1fd0cdaf91347874e0fff/dist/cdn/",
     "iswc:css": "./src/utils/iswc-css-vacio.ts",
     "esbuild": "npm:esbuild@0.28.1",
     "zod": "npm:zod@4.4.3",
     "sass": "npm:sass@1.105.1",
     "@std/http/file-server": "jsr:@std/http@1/file-server",
-    "@iswc/ai-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/e24fc5b9de5fd78037bcef4e09a8fe1edb973031/src/ai/schemas/ai.schemas.ts",
-    "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/e24fc5b9de5fd78037bcef4e09a8fe1edb973031/src/previews/_kit/schemas/component.schemas.ts",
-    "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/e24fc5b9de5fd78037bcef4e09a8fe1edb973031/src/cdn/schemas/loader.schemas.ts",
+    "@iswc/ai-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/71727885caceb0839ba1fd0cdaf91347874e0fff/src/ai/schemas/ai.schemas.ts",
+    "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/71727885caceb0839ba1fd0cdaf91347874e0fff/src/previews/_kit/schemas/component.schemas.ts",
+    "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/71727885caceb0839ba1fd0cdaf91347874e0fff/src/cdn/schemas/loader.schemas.ts",
     "playwright": "npm:playwright@1.64.1"
   },
   "tasks": {
