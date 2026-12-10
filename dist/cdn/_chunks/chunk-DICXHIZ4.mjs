@@ -13,6 +13,8 @@ import{a as s}from"./chunk-FWDOYSD7.mjs";import{a as r}from"./chunk-JAQH67RI.mjs
             part="close-button"
             variant="text"
             color="text"
+            padding="square"
+            shape="pill"
           >
             <iswc-icon icon="mdi:close" aria-hidden="true"></iswc-icon>
           </iswc-button>

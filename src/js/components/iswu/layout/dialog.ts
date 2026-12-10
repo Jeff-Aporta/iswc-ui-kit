@@ -71,6 +71,8 @@ import type { DialogEventos } from './schemas/dialog.schemas.js';
             part="close-button"
             variant="text"
             color="text"
+            padding="square"
+            shape="pill"
           >
             <iswc-icon icon="mdi:close" aria-hidden="true"></iswc-icon>
           </iswc-button>
