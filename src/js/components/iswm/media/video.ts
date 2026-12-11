@@ -2,7 +2,8 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import '@jeff-aporta/iswc-base/actions/check-icon-button.min.mjs';
+// El componente vive en esta LIB (no en el núcleo): se pide por su ruta RELATIVA.
+import '../../iswu/actions/check-icon-button';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
 import type { IswcCheckIconButton } from "./schemas/video.schemas.js";
 import css from 'iswc:css';

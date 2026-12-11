@@ -18,8 +18,8 @@
  * Los tags de la app (los que no son `iswc-*`: `iswd-`, `paty-`…) los carga la propia galería: pide el tag del
  * componente y los que aparecen en el markup de su demo, para que el playground se vea igual que en el kit.
  */
-import { collectCustomTags, collectIsTags, GALLERY_CHROME_TAGS } from '@jeff-aporta/iswc-base/cdn/collect-iswc-tags.js';
-import { montarAnatomia, resolverAnatomia } from '@jeff-aporta/iswc-base/previews/_kit/anatomia.js';
+import { collectCustomTags, collectIsTags, GALLERY_CHROME_TAGS } from '@jeff-aporta/iswc-base/cdn/collect-iswc-tags.min.mjs';
+import { montarAnatomia, resolverAnatomia } from '@jeff-aporta/iswc-base/previews/_kit/anatomia.min.mjs';
 import { codificarEstado, leerEstado, readPanelsCompactPref, writePanelsCompactPref } from './doc-demo-estado.js';
 import type { Definicion, HostPreview, Loader, Cajon, EstadoGaleria, OpcionesGaleria } from './doc-demo-galeria.schemas.js';
 

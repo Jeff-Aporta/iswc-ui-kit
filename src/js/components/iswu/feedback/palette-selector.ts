@@ -2,8 +2,8 @@
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { PALETTES, PALETTE_FAMILIES, paletteSeeds } from '@jeff-aporta/iswc-base/styles/palette-build.js';
-import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.js';
+import { PALETTES, PALETTE_FAMILIES, paletteSeeds } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
+import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
 import type { Palette, PaletteCruda, PaletteSelectorEventos } from "./schemas/palette-selector.schemas.js";
 import css from 'iswc:css';
 

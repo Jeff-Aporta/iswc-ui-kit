@@ -11,7 +11,7 @@
 
 import type { DocDemoBootOpts } from "../schemas/doc-demo-boot.schemas";
 import { leerAppCfg } from "@jeff-aporta/iswc-base/core/app-init.min.mjs";
-import { DEFAULT_PALETTE, PALETTES as CATALOGO } from "@jeff-aporta/iswc-base/styles/palette-build.js";
+import { DEFAULT_PALETTE, PALETTES as CATALOGO } from "@jeff-aporta/iswc-base/styles/palette-build.min.mjs";
 export function applyDocDemoBoot(opts: DocDemoBootOpts = {}): void {
   const defaultTheme = opts.defaultTheme || 'dark';
   const defaultPalette = opts.defaultPalette || DEFAULT_PALETTE;
