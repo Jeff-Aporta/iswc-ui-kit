@@ -9,13 +9,13 @@
 //   W-MEDIOS-03  el tag está en la galería (`demo/manifest.json`);
 //   W-MEDIOS-04  el manifiesto publicado del plugin lo declara en `registra`: es lo que el loader del kit usa para
 //               enrutar un tag que no lleva el prefijo de la app (los tags NO se renombran).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS as TODOS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { APP_TAGS as TODOS, RUTAS } from '../../src/js/kit-tags.ts';
 
 // Solo los tags que vinieron de iswc-medios (dominio iswm); el resto del kit lo cubren los guardianes comunes.
 const APP_TAGS = TODOS.filter((t) => RUTAS[t]?.includes('/iswm/'));
 
-const raiz = new URL('../../../', import.meta.url);
+const raiz = new URL('../../', import.meta.url);
 const leer = (url: URL): Promise<string | null> => Deno.readTextFile(url).catch(() => null);
 
 /** Base en el árbol fuente de un componente transversal: su ruta publicada (`js/…`) es `src/…` sin la extensión. */

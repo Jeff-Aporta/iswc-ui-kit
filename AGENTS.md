@@ -64,7 +64,7 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 | Documento | Para qué sirve |
 |---|---|
 | [docs/README.md](docs/README.md) | Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc. |
-| [docs/010-General/010-Que-es.md](docs/010-General/010-Que-es.md) | Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc. |
+| [docs/010-General/010-Que-es.md](docs/010-Que-es.md) | Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc. |
 
 ### `agents/` (material de los agentes)
 

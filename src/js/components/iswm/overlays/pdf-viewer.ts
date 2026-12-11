@@ -7,7 +7,7 @@ import {
   resolveFileSource,
 } from '../files/utils/file-source';
 import css from 'iswc:css';
-import type { PdfViewerEventos } from './schemas/pdf-viewer.schemas.js';
+import type { PdfViewerEventos } from './pdf-viewer.schemas.js';
 
 /**
  * <iswc-pdf-viewer> — Visor de PDF. Por defecto usa el visor nativo del navegador
