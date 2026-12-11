@@ -82,14 +82,24 @@
   box-shadow: none;
   border-radius: 0;
 
-  &::before {
+  /* Mismo alto que el círculo (el mango entero, con la punta en el centro de la pista) y con el mismo borde
+     que el círculo (::after = borde del color de la superficie, ::before = relleno), para que se distinga sobre
+     cualquier color de la barra. */
+  translate: -50% -100%;   /* la punta (borde inferior del mango) cae en el centro de la pista */
+  &::after, &::before {
     content: '';
     position: absolute;
-    inset-block: 0 50%;
-    inset-inline: 0;
-    background: var(--iswc-slider-thumb-bg);
     clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+  }
+  &::after {
+    inset: -.125em -.2em -.06em;
+    background: var(--iswc-bg-elev);
     filter: drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%));
+  }
+  &::before {
+    inset: 0;
+    z-index: 1;
+    background: var(--iswc-slider-thumb-bg);
   }
 
   &:hover::before {

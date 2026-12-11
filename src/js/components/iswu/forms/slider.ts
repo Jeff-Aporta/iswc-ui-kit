@@ -20,7 +20,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
  *   value-label    off (default) | auto | on | hover-thumb
  *   min-distance   separación mínima entre thumbs de un rango
  *   format         plantilla de la burbuja, ej. "{v}°C"
- *   range, disable-swap, disabled, readonly, required   (boolean)
+ *   range, disable-swap, independent, disabled, readonly, required   (boolean)
  *   level          nivel de fondo en la misma escala (p. ej. el consumo real detrás de una cota). Sin él no se pinta.
  *   level-warn     desde qué nivel se tiñe de aviso (default 60) · level-danger: de peligro (default 90)
  *   thumb-start-shape  forma del mango de inicio: circle (default) | arrow-down
@@ -294,6 +294,9 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
 
     @prop({ type: 'bool' }) accessor disableSwap: boolean = false;
 
+    /** Mangos independientes: cada uno es un indicador propio; pueden cruzarse y nunca se reordenan ni se limitan entre sí. */
+    @prop({ type: 'bool' }) accessor independent: boolean = false;
+
     @prop({ vacio: true }) accessor format: string = '';
 
     /** Escala no lineal: el valor mostrado es scale(value). */
@@ -432,7 +435,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
       const arr = (Array.isArray(list) ? list : [list])
         .map((n) => this.#snap(Number(n)));
       if (!arr.length) return [this.min];
-      return arr.length > 1 ? arr.slice().sort((a, b) => a - b) : arr;
+      return arr.length > 1 && !this.independent ? arr.slice().sort((a, b) => a - b) : arr;
     }
 
     #stepAmount(shift?: boolean): number | null {
@@ -676,7 +679,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
       const values = this.#values.slice();
       const gap = this.minDistance;
 
-      if (values.length > 1 && (this.disableSwap || gap > 0)) {
+      if (values.length > 1 && !this.independent && (this.disableSwap || gap > 0)) {
         const lower = index > 0 ? values[index - 1] + gap : this.min;
         const upper = index < values.length - 1 ? values[index + 1] - gap : this.max;
         values[index] = clampTo(next, Math.min(lower, upper), Math.max(lower, upper));
@@ -686,7 +689,7 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
 
       let sorted = values;
       let activeIndex = index;
-      if (values.length > 1 && !this.disableSwap) {
+      if (values.length > 1 && !this.disableSwap && !this.independent) {
         const target = values[index];
         sorted = values.slice().sort((a, b) => a - b);
         activeIndex = sorted.indexOf(target);

@@ -60,6 +60,7 @@ import './slider.js';
 | `with-tooltip` | string/según contrato | Alias de `value-label="auto"`. |
 | `min-distance` | string/según contrato | Fuente define default/restricción. |
 | `disable-swap` | boolean | Fuente define default/restricción. |
+| `independent` | boolean | Mangos independientes: cada mango es un indicador propio (p. ej. «low» y «cota»); pueden cruzarse y no se reordenan ni se limitan entre sí. El orden de `value` es el de los mangos. |
 | `range` | string/según contrato | Fuente define default/restricción. |
 | `format` | string/según contrato | Fuente define default/restricción. |
 | `level` | number | Nivel de fondo en la misma escala (sin él no se pinta). |

@@ -7,13 +7,30 @@
 //   W-SLIDER-02  la etiqueta de valor tiene un modo nuevo `hover-thumb`: la burbuja aparece SOLO con
 //                :hover o :focus-visible del propio mango (nunca al pasar por el control entero) y los
 //                modos anteriores (`off`, `auto`, `on`, `with-tooltip`) siguen intactos.
+//   W-SLIDER-04  `independent`: dos mangos que son indicadores propios (p. ej. low y cota): pueden cruzarse,
+//                no se reordenan ni se limitan entre sí; la flecha tiene el mismo alto y borde que el círculo.
 //   W-SLIDER-03  la ficha (.md) y la ficha de la galería (.json) documentan el API nuevo.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const raiz = new URL('../../../', import.meta.url);
+const raiz = new URL('../../', import.meta.url);
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(new URL(ruta, raiz)).catch(() => null);
 
 export default definirPruebas([
+  {
+    nombre: 'W-SLIDER-04 mangos independientes: se cruzan sin reordenarse; la flecha con borde y el alto del círculo',
+    categoria: 'what',
+    async correr({ expect }) {
+      const ts = (await leer('src/js/components/iswu/forms/slider.ts')) ?? '';
+      const scss = (await leer('src/js/components/iswu/forms/slider.scss')) ?? '';
+      const md = (await leer('src/js/components/iswu/forms/slider.md')) ?? '';
+      expect('prop independent', /accessor independent\b/.test(ts), 'no declara independent');
+      expect('sin reordenar al normalizar', ts.includes('!this.independent ? arr.slice().sort'), 'independent sigue ordenando');
+      expect('sin limitar entre mangos', ts.includes('!this.independent && (this.disableSwap'), 'independent sigue limitando');
+      expect('flecha del alto del mango', scss.includes('translate: -50% -100%'), 'la flecha no ocupa el alto del mango');
+      expect('flecha con borde', /arrow-down[\s\S]*::after[\s\S]*--iswc-bg-elev/.test(scss), 'la flecha no tiene borde');
+      expect('documentado', md.includes('independent'), 'la ficha no documenta independent');
+    },
+  },
   {
     nombre: 'W-SLIDER-01 la forma del mango se configura por thumb (thumb-start-shape / thumb-end-shape)',
     categoria: 'what',
