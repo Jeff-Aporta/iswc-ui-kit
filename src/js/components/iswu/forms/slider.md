@@ -56,12 +56,17 @@ import './slider.js';
 | `marks` | boolean | Fuente define default/restricción. |
 | `orientation` | string/según contrato | Fuente define default/restricción. |
 | `track` | string/según contrato | Fuente define default/restricción. |
-| `value-label` | string/según contrato | Fuente define default/restricción. |
-| `with-tooltip` | string/según contrato | Fuente define default/restricción. |
+| `value-label` | string/según contrato | `off` (default) · `auto` · `on` · `hover-thumb`. |
+| `with-tooltip` | string/según contrato | Alias de `value-label="auto"`. |
 | `min-distance` | string/según contrato | Fuente define default/restricción. |
 | `disable-swap` | boolean | Fuente define default/restricción. |
 | `range` | string/según contrato | Fuente define default/restricción. |
 | `format` | string/según contrato | Fuente define default/restricción. |
+| `level` | number | Nivel de fondo en la misma escala (sin él no se pinta). |
+| `level-warn` | number | Desde qué nivel se tiñe de aviso (default 60). |
+| `level-danger` | number | Desde qué nivel se tiñe de peligro (default 90). |
+| `thumb-start-shape` | string | `circle` (default) · `arrow-down`. |
+| `thumb-end-shape` | string | `circle` (default) · `arrow-down`. |
 | `disabled` | boolean | Fuente define default/restricción. |
 | `readonly` | boolean | Fuente define default/restricción. |
 | `required` | boolean | Fuente define default/restricción. |
@@ -82,6 +87,8 @@ import './slider.js';
 | `orientation` | lectura/escritura | Declarada por clase. |
 | `track` | lectura/escritura | Declarada por clase. |
 | `valueLabel` | lectura/escritura | Declarada por clase. |
+| `thumbStartShape` | lectura/escritura | Forma del mango de inicio. |
+| `thumbEndShape` | lectura/escritura | Forma del mango de fin. |
 | `minDistance` | lectura/escritura | Declarada por clase. |
 | `disableSwap` | lectura/escritura | Declarada por clase. |
 | `format` | lectura/escritura | Declarada por clase. |
@@ -162,9 +169,12 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | `track` | Personalizable con `::part(track)`. |
 | `hint` | Personalizable con `::part(hint)`. |
 | `thumb` | Personalizable con `::part(thumb)`. |
+| `thumb-start` | El mango de inicio del rango (o el único mango). |
+| `thumb-end` | El mango de fin del rango. |
 | `value-label` | Personalizable con `::part(value-label)`. |
 | `mark` | Pastilla con el color de la paleta activa. |
 | `mark-label` | Etiqueta de la marca bajo el thumb. |
+| `level` | Nivel de fondo (consumo real) bajo el control. |
 
 ### Custom states
 
@@ -206,6 +216,43 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 
 Participa mediante ElementInternals/helpers form-associated; respetar name, value, disabled, reset, restore y validación.
 
+## Forma del mango (por thumb)
+
+La forma del mango se configura **por mango**, con dos atributos:
+
+- `thumb-start-shape`: el mango de inicio del rango (el primero, o el único si el slider tiene un solo valor).
+- `thumb-end-shape`: el mango de fin del rango (el último).
+
+Valores: `circle` (por defecto) y `arrow-down` (triángulo que apunta hacia abajo, con la **punta sobre la pista**).
+
+```html
+<!-- rango: el primero círculo, el último flecha -->
+<iswc-slider range value="20,80" thumb-start-shape="circle" thumb-end-shape="arrow-down"></iswc-slider>
+
+<!-- un solo valor: el mango es el de inicio -->
+<iswc-slider value="40" thumb-start-shape="arrow-down"></iswc-slider>
+```
+
+Reglas:
+
+- con **un solo mango** manda `thumb-start-shape`; si no está declarado, se usa `thumb-end-shape`;
+- con **tres o más valores** los mangos intermedios son círculos;
+- el CSS se apoya en el atributo `data-shape` del mango (`circle` | `arrow-down`) y en las parts
+  `thumb-start` y `thumb-end` (además de `thumb`), para poder estilizar cada uno desde fuera.
+
+## Etiqueta de valor solo sobre el mango
+
+`value-label="hover-thumb"` muestra la burbuja **únicamente** cuando se pasa el cursor por encima del
+propio mango (`:hover`) o cuando ese mango tiene el foco de teclado (`:focus-visible`). Al pasar el
+cursor por el resto del control **no** aparece: cada mango enseña la suya.
+
+Los modos anteriores no cambian: `off` (por defecto) no pinta burbuja, `auto` la muestra al enfocar,
+arrastrar o pasar por encima del control, y `on` la deja siempre visible.
+
+```html
+<iswc-slider value="40" value-label="hover-thumb"></iswc-slider>
+```
+
 ## Nivel de fondo (cota sobre un consumo)
 
 Con `level` el slider pinta, detrás del control, un **nivel** en la misma escala. Ese nivel no es interactivo. Sirve, por ejemplo, para fijar la **cota** de uso de una llave sobre su **consumo real**. El mango es la cota y la barra de color es lo ya gastado.
@@ -239,10 +286,14 @@ Documentación de cabecera preservada desde fuente:
 >   marks          boolean (uno por step) | "0:0°C, 20:20°C" | "0,20,37"
 >   orientation    horizontal (default) | vertical
 >   track          normal (default) | none | inverted
->   value-label    off (default) | auto | on
+>   value-label    off (default) | auto | on | hover-thumb
 >   min-distance   separación mínima entre thumbs de un rango
 >   format         plantilla de la burbuja, ej. "{v}°C"
 >   range, disable-swap, disabled, readonly, required   (boolean)
+>   level          nivel de fondo en la misma escala (p. ej. el consumo real detrás de una cota). Sin él no se pinta.
+>   level-warn     desde qué nivel se tiñe de aviso (default 60) · level-danger: de peligro (default 90)
+>   thumb-start-shape  forma del mango de inicio: circle (default) | arrow-down
+>   thumb-end-shape    forma del mango de fin: circle (default) | arrow-down
 > Propiedades
 >   value              number | number[]
 >   values             number[]
@@ -250,9 +301,11 @@ Documentación de cabecera preservada desde fuente:
 >   scale              (v) => any — valor mostrado (escala no lineal)
 >   valueLabelFormat   (v, index) => string
 >   getAriaValueText   (v, index) => string
+>   thumbStartShape    circle | arrow-down
+>   thumbEndShape      circle | arrow-down
 > Slots: label, hint
-> Parts: form-control, label, base, rail, track, mark, mark-label, thumb,
->        value-label, hint
+> Parts: form-control, label, base, rail, level, track, mark, mark-label, thumb,
+>        thumb-start, thumb-end, value-label, hint
 > Custom states: disabled, readonly, dragging, focused
 > Eventos: iswc-input (arrastre/tecla), iswc-change (al confirmar)
 

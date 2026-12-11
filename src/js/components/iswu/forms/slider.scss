@@ -73,6 +73,38 @@
   }
 }
 
+/* ---- forma del mango: circle (default) | arrow-down -------------------- */
+/* La flecha es un triángulo que apunta hacia abajo con la punta SOBRE la pista:
+   ocupa la mitad de arriba del mango (el mango va centrado en la pista). */
+
+.thumb[data-shape="arrow-down"] {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0 50%;
+    inset-inline: 0;
+    background: var(--iswc-slider-thumb-bg);
+    clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+    filter: drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%));
+  }
+
+  &:hover::before {
+    filter:
+      drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%))
+      drop-shadow(0 0 .45em color-mix(in srgb, var(--iswc-slider-fill) 22%, transparent));
+  }
+
+  &:focus-visible::before {
+    filter:
+      drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%))
+      drop-shadow(0 0 .45em color-mix(in srgb, var(--iswc-slider-focus) 32%, transparent));
+  }
+}
+
 .value-label {
   position: absolute;
   padding: 0.15em 0.45em;
@@ -134,25 +166,32 @@
   }
 }
 
-/* ---- value-label: off | auto | on ------------------------------------- */
+/* ---- value-label: off | auto | on | hover-thumb ------------------------- */
 
-:host(:is([value-label="auto"], [value-label="on"], [with-tooltip])) {
+/* La burbuja existe (display) en auto, on, hover-thumb y con el alias with-tooltip. */
+:host(:is([value-label="auto"], [value-label="on"], [value-label="hover-thumb"], [with-tooltip])) {
   .value-label { display: block; }
 }
 
+/* «on»: siempre visible. */
 :host([value-label="on"]) {
   .value-label { opacity: 1; }
 }
 
-:host(:is(
-  [value-label="auto"]:state(dragging),
-  [value-label="auto"]:state(focused),
-  [with-tooltip]:state(dragging),
-  [with-tooltip]:state(focused)
-)) { .value-label { opacity: 1; }; }
+/* «auto»: al arrastrar, al enfocar o al pasar por encima del CONTROL (no solo del mango). */
+:host(:not([value-label="hover-thumb"]):is([value-label="auto"], [with-tooltip]):state(dragging)) .value-label,
+:host(:not([value-label="hover-thumb"]):is([value-label="auto"], [with-tooltip]):state(focused)) .value-label {
+  opacity: 1;
+}
 
-:host(:is([value-label="auto"], [with-tooltip])) {
+:host(:not([value-label="hover-thumb"]):is([value-label="auto"], [with-tooltip])) {
   .base:hover .value-label { opacity: 1; }
+}
+
+/* «hover-thumb»: la burbuja SOLO con :hover o :focus-visible del propio mango. */
+:host([value-label="hover-thumb"]) {
+  .thumb:hover .value-label,
+  .thumb:focus-visible .value-label { opacity: 1; }
 }
 
 :host(:state(dragging)) {

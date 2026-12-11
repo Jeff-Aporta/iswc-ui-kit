@@ -17,12 +17,14 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
  *   marks          boolean (uno por step) | "0:0°C, 20:20°C" | "0,20,37"
  *   orientation    horizontal (default) | vertical
  *   track          normal (default) | none | inverted
- *   value-label    off (default) | auto | on
+ *   value-label    off (default) | auto | on | hover-thumb
  *   min-distance   separación mínima entre thumbs de un rango
  *   format         plantilla de la burbuja, ej. "{v}°C"
  *   range, disable-swap, disabled, readonly, required   (boolean)
  *   level          nivel de fondo en la misma escala (p. ej. el consumo real detrás de una cota). Sin él no se pinta.
  *   level-warn     desde qué nivel se tiñe de aviso (default 60) · level-danger: de peligro (default 90)
+ *   thumb-start-shape  forma del mango de inicio: circle (default) | arrow-down
+ *   thumb-end-shape    forma del mango de fin: circle (default) | arrow-down
  *
  * Propiedades
  *   value              number | number[]
@@ -31,10 +33,12 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
  *   scale              (v) => any — valor mostrado (escala no lineal)
  *   valueLabelFormat   (v, index) => string
  *   getAriaValueText   (v, index) => string
+ *   thumbStartShape    circle | arrow-down
+ *   thumbEndShape      circle | arrow-down
  *
  * Slots: label, hint
  * Parts: form-control, label, base, rail, level, track, mark, mark-label, thumb,
- *        value-label, hint
+ *        thumb-start, thumb-end, value-label, hint
  * Custom states: disabled, readonly, dragging, focused
  * Eventos: iswc-input (arrastre/tecla), iswc-change (al confirmar)
  */
@@ -67,12 +71,15 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
     'value', 'min', 'max', 'step', 'shift-step', 'marks',
     'orientation', 'track', 'value-label', 'with-tooltip',
     'min-distance', 'range', 'level', 'level-warn', 'level-danger',
+    'thumb-start-shape', 'thumb-end-shape',
   ];
 
   const EXTRA_UPGRADE_PROPS = ['values', 'scale', 'valueLabelFormat', 'getAriaValueText'];
 
   const TRACKS = ['normal', 'none', 'inverted'];
-  const VALUE_LABELS = ['off', 'auto', 'on'];
+  const VALUE_LABELS = ['off', 'auto', 'on', 'hover-thumb'];
+  /** Formas del mango: círculo (por defecto) o flecha que apunta hacia abajo (la punta sobre la pista). */
+  const SHAPES = ['circle', 'arrow-down'];
 
   /** Quita el ruido float que dejan las sumas de steps decimales. */
 
@@ -265,6 +272,20 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
     }
     set valueLabel(v: string) { this.setAttribute('value-label', VALUE_LABELS.includes(v) ? v : 'off'); }
 
+    /** Forma del mango de inicio (`circle` por defecto). */
+    get thumbStartShape(): string {
+      const v = this.getAttribute('thumb-start-shape');
+      return v != null && SHAPES.includes(v) ? v : 'circle';
+    }
+    set thumbStartShape(v: string) { this.setAttribute('thumb-start-shape', SHAPES.includes(v) ? v : 'circle'); }
+
+    /** Forma del mango de fin (`circle` por defecto). */
+    get thumbEndShape(): string {
+      const v = this.getAttribute('thumb-end-shape');
+      return v != null && SHAPES.includes(v) ? v : 'circle';
+    }
+    set thumbEndShape(v: string) { this.setAttribute('thumb-end-shape', SHAPES.includes(v) ? v : 'circle'); }
+
     get minDistance(): number {
       const n = Number(this.getAttribute('min-distance'));
       return Number.isFinite(n) && n > 0 ? n : 0;
@@ -426,6 +447,38 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
       const max = Math.max(min, this.max);
       if (max === min) return 0;
       return ((value - min) / (max - min)) * 100;
+    }
+
+    /** Atributo de forma declarado (o null si no está o no es válido). */
+    #shapeAttr(nombre: 'thumb-start-shape' | 'thumb-end-shape'): string | null {
+      const v = this.getAttribute(nombre);
+      return v != null && SHAPES.includes(v) ? v : null;
+    }
+
+    /**
+     * Forma del mango `index`:
+     * - en un rango, el primero usa `thumb-start-shape` y el último `thumb-end-shape`;
+     * - con un solo mango manda el de inicio y, si no está, el de fin;
+     * - los mangos intermedios (tres o más valores) son círculos.
+     */
+    #shapeFor(index: number): string {
+      const total = this.#values.length;
+      const inicio = this.#shapeAttr('thumb-start-shape');
+      const fin = this.#shapeAttr('thumb-end-shape');
+      if (total <= 1) return inicio ?? fin ?? 'circle';
+      if (index === 0) return inicio ?? 'circle';
+      if (index === total - 1) return fin ?? 'circle';
+      return 'circle';
+    }
+
+    /** Part del mango: `thumb` más `thumb-start` / `thumb-end` (en un solo mango, el de inicio). */
+    #partFor(index: number): string {
+      const total = this.#values.length;
+      const partes = ['thumb'];
+      if (total <= 1) partes.push('thumb-start');
+      else if (index === 0) partes.push('thumb-start');
+      else if (index === total - 1) partes.push('thumb-end');
+      return partes.join(' ');
     }
 
     // ---- render ----------------------------------------------------------
@@ -590,6 +643,8 @@ import type { SliderEventos } from './schemas/slider.schemas.js';
         const v = this.#values[i];
         thumb.style[posProp] = `${pcts[i]}%`;
         thumb.dataset.index = String(i);
+        thumb.dataset.shape = this.#shapeFor(i);
+        thumb.setAttribute('part', this.#partFor(i));
         thumb.tabIndex = disabled ? -1 : 0;
         thumb.setAttribute('aria-disabled', String(disabled));
         thumb.setAttribute('aria-readonly', String(this.readonly));

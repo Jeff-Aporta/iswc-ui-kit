@@ -69,7 +69,26 @@
               "label": "value-label",
               "options": [
                 "auto",
-                "on"
+                "on",
+                "hover-thumb"
+              ]
+            },
+            {
+              "control": "select",
+              "prop": "attr:thumb-start-shape",
+              "label": "thumb-start-shape",
+              "options": [
+                "circle",
+                "arrow-down"
+              ]
+            },
+            {
+              "control": "select",
+              "prop": "attr:thumb-end-shape",
+              "label": "thumb-end-shape",
+              "options": [
+                "circle",
+                "arrow-down"
               ]
             },
             {
@@ -271,6 +290,46 @@
       ]
     },
     {
+      "id": "formas",
+      "title": "Formas del mango",
+      "lede": [
+        "<code class=\"code\">thumb-start-shape</code> y <code class=\"code\">thumb-end-shape</code> eligen la forma",
+        "          de cada mango del rango: <code class=\"code\">circle</code> (por defecto) o",
+        "          <code class=\"code\">arrow-down</code> (flecha que apunta hacia abajo, con la punta sobre la pista)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"stack\">",
+            "            <iswc-slider label=\"círculo (default)\" value=\"40\"></iswc-slider>",
+            "            <iswc-slider label=\"flecha hacia abajo\" value=\"40\" thumb-start-shape=\"arrow-down\"></iswc-slider>",
+            "            <iswc-slider label=\"rango: círculo y flecha\" range value=\"20,80\" thumb-start-shape=\"circle\" thumb-end-shape=\"arrow-down\"></iswc-slider>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etiqueta-sobre-el-mango",
+      "title": "Etiqueta solo sobre el mango",
+      "lede": [
+        "<code class=\"code\">value-label=\"hover-thumb\"</code> muestra la burbuja solo al pasar el cursor",
+        "          por el mango (o al enfocarlo con el teclado), no al pasar por el control entero."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"stack\">",
+            "            <iswc-slider label=\"hover-thumb\" value=\"40\" value-label=\"hover-thumb\"></iswc-slider>",
+            "            <iswc-slider label=\"hover-thumb · rango\" range value=\"20,80\" value-label=\"hover-thumb\"></iswc-slider>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
       "id": "color",
       "title": "Color",
       "lede": "<code class=\"code\">variant</code> cambia el color de pista, thumb y burbuja.",
@@ -427,7 +486,11 @@
             ],
             [
               "<code>value-label</code>",
-              "<code>off</code> (default) · <code>auto</code> · <code>on</code>"
+              "<code>off</code> (default) · <code>auto</code> · <code>on</code> · <code>hover-thumb</code> (solo sobre el mango)"
+            ],
+            [
+              "<code>thumb-start-shape</code> <code>thumb-end-shape</code>",
+              "forma de cada mango del rango: <code>circle</code> (default) · <code>arrow-down</code>"
             ],
             [
               "<code>min-distance</code> <code>disable-swap</code>",
@@ -455,7 +518,7 @@
             ],
             [
               "parts",
-              "<code>form-control</code> <code>label</code> <code>base</code> <code>rail</code> <code>track</code> <code>mark</code> <code>mark-label</code> <code>thumb</code> <code>value-label</code> <code>hint</code>"
+              "<code>form-control</code> <code>label</code> <code>base</code> <code>rail</code> <code>track</code> <code>mark</code> <code>mark-label</code> <code>thumb</code> <code>thumb-start</code> <code>thumb-end</code> <code>value-label</code> <code>hint</code>"
             ],
             [
               "states",

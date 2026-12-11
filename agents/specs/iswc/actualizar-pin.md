@@ -28,3 +28,18 @@ deno task build && deno task test:all           # el gate decide si el pin nuevo
 - `deno.json` (`@iswc/component-schemas`, `@iswc/loader-schemas`) también va por SHA: lo cubre el inventario.
 - Si el gate queda en rojo con el pin nuevo: se arregla la app o se vuelve al SHA anterior con
   `--nuevo=<sha anterior>`; no se deja la app a medias.
+
+## Si el build dice «<tag> no está en el deps.json del pin»
+
+No siempre es que el pin no lo publique. `construirApp` pregunta al pin por `plugins.json` (los tags que
+publica un plugin) y, si **ese `fetch` no sale**, contesta que el tag no está en el grafo del pin. Con
+`HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` en el entorno, el `fetch` de Deno **no** sale (los módulos por
+import sí) y el build da ese falso rojo. Se corre **sin esas variables**:
+
+```bash
+env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u all_proxy \
+  deno run -A src/utils/build.ts
+```
+
+Si sin proxy el error sigue, entonces sí es que el pin no publica ese tag: el tag es de la LIB (no del
+kit base) y va en `app:` del build, no en `kit:` (`src/utils/build.ts`).
