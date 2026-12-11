@@ -558,8 +558,8 @@ import css from 'iswc:css';
         addEventListener('resize', this.#ubicar);
         addEventListener('scroll', this.#ubicar, true);
         this.#dismiss.attach();
+        this.#desplazarActiva();
         const sel = this.#menu.querySelector<HTMLElement>('[aria-selected="true"]');
-        sel?.scrollIntoView?.({ block: 'nearest' });
         (this.#search.hidden ? sel : this.#search)?.focus?.({ preventScroll: true });
       } else {
         removeEventListener('resize', this.#ubicar);
@@ -568,8 +568,20 @@ import css from 'iswc:css';
       }
     }
 
+    /** Desplaza la opción activa DENTRO del menú (nunca la página: abrir el desplegable no mueve el scroll). */
+    #desplazarActiva(): void {
+      const sel = this.#menu.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!sel) return;
+      const menu = this.#menu.getBoundingClientRect();
+      const op = sel.getBoundingClientRect();
+      if (op.top < menu.top) this.#menu.scrollTop -= menu.top - op.top + 4;
+      else if (op.bottom > menu.bottom) this.#menu.scrollTop += op.bottom - menu.bottom + 4;
+    }
+
     /** Abre hacia el centro de la pantalla: nunca se sale de la página, esté donde esté el selector. */
-    #ubicar = (): void => {
+    #ubicar = (e?: Event): void => {
+      // Un scroll DENTRO del desplegable no reposiciona el panel (solo se mueve si se mueve la página).
+      if (e?.target instanceof Node && this.#panel.contains(e.target)) return;
       const r = computePosition({ anchor: this.#trigger, popupEl: this.#panel, placement: 'auto', distance: 6, flip: true, shift: true, flipPadding: 8, shiftPadding: 8, strategy: 'fixed' });
       if (!r) return;
       Object.assign(this.#panel.style, { top: `${r.top}px`, left: `${r.left}px` });
