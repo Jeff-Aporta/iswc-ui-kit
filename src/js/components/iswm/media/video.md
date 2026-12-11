@@ -231,5 +231,5 @@ src="video.mp4"
 
 - [JavaScript](./video.ts)
 - [CSS](./video.scss)
-- [Índice de categoría](../../../specs/componentes.md)
+- [Índice de categoría](../../../agents/specs/componentes.md)
 - [Preview](./video.json)

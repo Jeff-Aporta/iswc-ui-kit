@@ -173,4 +173,4 @@ teclado, labels y ARIA.
 
 - [JavaScript](./barcode.ts)
 - [CSS](./barcode.scss)
-- [Índice de categoría](../../../specs/componentes.md)
+- [Índice de categoría](../../../agents/specs/componentes.md)

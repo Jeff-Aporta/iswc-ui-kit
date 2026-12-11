@@ -174,4 +174,4 @@ una live region: el lector de pantalla anuncia el fallo de CDN.
 
 - [JavaScript](./qrcode.ts)
 - [CSS](./qrcode.scss)
-- [Índice de categoría](../../../specs/componentes.md)
+- [Índice de categoría](../../../agents/specs/componentes.md)

@@ -190,5 +190,5 @@ Preservar semántica, foco, teclado, labels y ARIA. Listeners globales solo en
 
 - [JavaScript](./pdf-viewer.ts)
 - [CSS](./pdf-viewer.scss)
-- [Índice de categoría](../../../specs/componentes.md)
+- [Índice de categoría](../../../agents/specs/componentes.md)
 - [Preview](./pdf-viewer.json)

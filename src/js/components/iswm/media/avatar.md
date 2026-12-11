@@ -186,5 +186,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./avatar.ts)
 - [CSS](./avatar.scss)
-- [Índice de categoría](../../../specs/componentes.md)
+- [Índice de categoría](../../../agents/specs/componentes.md)
 - [Preview](./avatar.json)

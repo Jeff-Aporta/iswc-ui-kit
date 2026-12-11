@@ -193,4 +193,4 @@ Los botones de la toolbar los aporta quien integra: usar `<iswc-button>` con
 
 - [JavaScript](./image-editor.ts)
 - [CSS](./image-editor.scss)
-- [Índice de categoría](../../../specs/componentes.md)
+- [Índice de categoría](../../../agents/specs/componentes.md)

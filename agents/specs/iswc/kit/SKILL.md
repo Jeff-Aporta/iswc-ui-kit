@@ -48,7 +48,7 @@ deno run -A --reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcompone
 ```
 
 Deja el esqueleto completo con un hola mundo, el pin fijo, las specs y skills sembradas
-(`specs/iswc/`) y los casos base de prueba.
+(`agents/specs/iswc/`) y los casos base de prueba.
 
 ## Cómo documentar un componente
 
@@ -683,7 +683,7 @@ Cada `.min.js` enlaza la guía de su fila y esta skill.
 Que documentos hay que leer cuando el encargo es de este dominio. La lista sale de
 `scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
 
-- **En este repo**: [src/components/README.md](../../../src/components/README.md) · [src/core/README.md](../../../src/core/README.md) · [src/cdn/README.md](../../../src/cdn/README.md) · [src/cdn/loader.md](../../../src/cdn/loader.md) · [src/cdn/build/README.md](../../../src/cdn/build/README.md) · [src/styles/README.md](../../../src/styles/README.md) · [src/utils/README.md](../../../src/utils/README.md) · [src/app/README.md](../../../src/app/README.md) · [src/pages/README.md](../../../src/pages/README.md) · [src/previews/README.md](../../../src/previews/README.md) · [src/ai/README.md](../../../src/ai/README.md) · [agents/skills/iswc-base/catalog.md](./catalog.md) · [agents/skills/iswc-base/inventario.md](./inventario.md) · [agents/skills/iswc-base/reference.md](./reference.md) · [agents/skills/iswc-base/tools/build.md](./tools/build.md) · [agents/skills/iswc-base/tools/local.md](./tools/local.md) · [agents/skills/iswc-base/tools/migrate.md](./tools/migrate.md) · [agents/skills/iswc-base/tools/runtime.md](./tools/runtime.md) · [agents/specs/componentes.md](../../specs/componentes.md) · [agents/specs/documentacion.md](../../specs/documentacion.md) · [agents/specs/iconos.md](../../specs/iconos.md) · [agents/specs/repo/spec.md](../../specs/repo/spec.md)
+- **En este repo**: [src/components/README.md](../../../src/components/README.md) · [src/core/README.md](../../../src/core/README.md) · [src/cdn/README.md](../../../src/cdn/README.md) · [src/cdn/loader.md](../../../src/cdn/loader.md) · [src/cdn/build/README.md](../../../src/cdn/build/README.md) · [src/styles/README.md](../../../src/styles/README.md) · [src/utils/README.md](../../../src/utils/README.md) · [src/app/README.md](../../../src/app/README.md) · [src/pages/README.md](../../../src/pages/README.md) · [src/previews/README.md](../../../src/previews/README.md) · [src/ai/README.md](../../../src/ai/README.md) · [agents/skills/iswc-base/catalog.md](./catalog.md) · [agents/skills/iswc-base/inventario.md](./inventario.md) · [agents/skills/iswc-base/reference.md](./reference.md) · [agents/skills/iswc-base/tools/build.md](./tools/build.md) · [agents/skills/iswc-base/tools/local.md](./tools/local.md) · [agents/skills/iswc-base/tools/migrate.md](./tools/migrate.md) · [agents/skills/iswc-base/tools/runtime.md](./tools/runtime.md) · [agents/specs/componentes.md](../../agents/specs/componentes.md) · [agents/specs/documentacion.md](../../agents/specs/documentacion.md) · [agents/specs/iconos.md](../../agents/specs/iconos.md) · [agents/specs/repo/spec.md](../../agents/specs/repo/spec.md)
 - **Las fichas de cada componente** (`src/components/<categoria>/<tag>.md`): las lista una a una el [catalogo](./catalog.md).
 - Cubre el kit entero: el catalogo de componentes, el loader y el runtime.
 <!-- eco:fin -->
