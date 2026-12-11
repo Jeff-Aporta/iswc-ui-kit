@@ -13,7 +13,7 @@
  *   el.preview = new SomeComponentPreview();
  */
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { renderDefinition } from '@jeff-aporta/iswc-base/previews/_kit/render.js';
+import { renderDefinition } from '@jeff-aporta/iswc-base/previews/_kit/render.min.mjs';
 import './drawer.js';
 import type {
   IswcComponentPreviewLike,
