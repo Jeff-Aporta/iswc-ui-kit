@@ -1,15 +1,15 @@
 // @contexto INDICE.md · skills/iswc-foundation/SKILL.md
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../src/js/base/componente.js';
-import type { IswmEstudioMediosProps } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import { ETIQUETAS, FIGURA, PERSONA, QR } from '../utils/muestras.js';
+import { Componente, html } from '../../../base/componente.js';
+import type { IswmEstudioMediosProps } from '../../../consts/schemas/componentes.schemas.js';
+import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
 
 /**
  * <iswm-estudio-medios> — el shell de la vista «estudio»: la página que junta los componentes de
  * medios del plugin para poder verlos trabajando juntos (no solo por separado en la galería).
  *
- * Los datos de muestra están en `view/estudio/utils/muestras.ts` (dominio sin DOM): el componente
+ * Los datos de muestra están en `src/js/components/iswm/estudio/muestras.ts` (dominio sin DOM): el componente
  * solo pinta. La única prop es `titulo` (el encabezado de la página); si la vista necesita más
  * datos, se añaden props con su schema Zod (`src/js/consts/schemas/componentes.schemas.ts`) y su
  * registro en `src/js/base/props-registro.ts`.

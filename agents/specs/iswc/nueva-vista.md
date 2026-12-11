@@ -1,6 +1,6 @@
 ---
 name: nueva-vista
-description: Crear una vista view/<v>/ en una app ISWC (shell, página aislada, demo, utils y registro). Úsala cuando nace un dominio nuevo de la app.
+description: Crear una vista view/<v>/ en una app ISWC (página aislada en view/, componentes en src/js/components/, playground en demo/). Úsala cuando nace un dominio nuevo de la app.
 ---
 
 # Nueva vista `view/<v>/`
@@ -10,11 +10,17 @@ Referencia viva: `view/hola/`. Cada vista es un mini-proyecto autocontenido.
 ```
 view/<v>/
 ├── index.html        ← la vista sola (QA aislado): mismo pin, carga KIT_TAGS + VIEW_TAGS.<v>
-├── README.md         ← alcance (dentro/fuera), shell, contrato, qué no hacer
-├── demo/index.html   ← cada sub-pieza aislada con datos de muestra
-├── components/       ← <tag>.ts/.scss/.md/.json de la vista + all.ts (hijos antes que el shell)
-└── utils/            ← dominio sin DOM: stores, modelos, cálculos (importable y probable sin navegador)
+└── README.md         ← alcance (dentro/fuera), shell, contrato, qué no hacer
+
+src/js/components/<prefijo>/<dominio>/
+├── <tag>.ts/.scss/.md/.json   ← los componentes de la vista (shell + piezas)
+├── all.ts                     ← barril (hijos antes que el shell)
+└── <utils>.ts                 ← dominio sin DOM: stores, modelos, cálculos
+
+demo/<v>/index.html    ← la vista en el playground (la página aislada con datos de muestra)
 ```
+
+> En `view/` SOLO hay vistas: ningún componente (ni `.ts`/`.scss`), ni `components/`, ni `utils/` de lógica.
 
 ## Pasos
 
@@ -24,8 +30,8 @@ view/<v>/
    les reasigna `props`. Los hijos nunca hablan con el store.
 4. Registro: `VIEW_TAGS.<v> = [hijos…, shell]` en `src/js/kit-tags.ts`, y el shell en `SHELLS` de
    `<iswu-app>`.
-5. Galería: cada componente de la vista en `view/demo/manifest.json`.
-6. Lo que usen dos vistas sube a `src/js/` (componentes a `src/js/components/iswu/`, lógica a
+5. Galería: cada componente de la vista en `demo/manifest.json`; la vista se presenta en el playground (`demo/<v>/index.html`).
+6. Lo que usen dos vistas sube a `src/js/` (componentes a `src/js/components/<prefijo>/<dominio>/`, lógica a
    `src/js/core` o `src/js/dominio`).
 7. Pruebas: `agents/tests/vistas/` (utils) y `tests/e2e/` (UI); `deno task test:all` en verde.
 

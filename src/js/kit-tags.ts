@@ -50,7 +50,8 @@ export type Vista = string;
 
 /**
  * Rutas publicadas de los tags propios (relativas a `dist/cdn/`, sin extensión): `js/components/<prefijo>/…`
- * para los transversales y `view/<vista>/components/…` para los de vista. Lo escribe `migrar-a-plugin`.
+ * para todos, también los de vista (los componentes de una vista ya no viven en `view/`: la vista es
+ * solo su página). Lo escribe `migrar-a-plugin`.
  */
 export const RUTAS: Record<string, string> = {
   'iswc-button-group': 'js/components/iswu/actions/button-group',
@@ -207,14 +208,14 @@ export const RUTAS: Record<string, string> = {
   'iswc-txt-edit': 'js/components/iswm/files/txt-edit',
   'iswc-txt-view': 'js/components/iswm/files/txt-view',
   'iswc-pdf-viewer': 'js/components/iswm/overlays/pdf-viewer',
+  // Componentes de las vistas: viven en su dominio, como los transversales (los módulos nuevos
+  // de `src/js/components/<prefijo>/<dominio>/`; la vista ya no define componentes en `view/`).
+  'iswm-estudio-medios': 'js/components/iswm/estudio/iswm-estudio-medios',
 };
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es del plugin. */
 export function rutaComponente(tag: string): string | null {
   if (RUTAS[tag]) return RUTAS[tag]!;
-  for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
-    if ((tags as readonly string[]).includes(tag)) return `view/${vista}/components/`;
-  }
   return null;
 }
 
@@ -222,9 +223,6 @@ export function rutaComponente(tag: string): string | null {
 export function mapaRutas(): Record<string, string> {
   const mapa: Record<string, string> = {};
   for (const [tag, ruta] of Object.entries(RUTAS)) mapa[tag] = ruta;
-  for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
-    for (const tag of tags) mapa[tag] = `view/${vista}/components/${tag}`;
-  }
   return mapa;
 }
 

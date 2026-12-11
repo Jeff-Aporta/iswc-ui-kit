@@ -32,9 +32,9 @@ const publicados = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).fla
 const propias = (): Set<string> => {
   const salida = new Set<string>();
   try {
-    const catalogo = JSON.parse(Deno.readTextFileSync(new URL('view/demo/manifest.json', `file://${RAIZ}/`))) as { tag: string; file: string }[];
+    const catalogo = JSON.parse(Deno.readTextFileSync(new URL('demo/manifest.json', `file://${RAIZ}/`))) as { tag: string; file: string }[];
     for (const e of catalogo) {
-      const md = new URL(e.file.split('?')[0]!.replace(/\.json$/, '.md'), `file://${RAIZ}/view/demo/`);
+      const md = new URL(e.file.split('?')[0]!.replace(/\.json$/, '.md'), `file://${RAIZ}/demo/`);
       const texto = Deno.readTextFileSync(md);
       if (/^---\r?\nname: /.test(texto)) salida.add(e.tag);
     }
@@ -47,7 +47,7 @@ export default definirPruebas([
     nombre: 'demo W-DEMO-01..04 la demo usa el armazón del kit y su catálogo está completo',
     categoria: 'what',
     async correr({ expect }) {
-      const r = await verificarDemoCompartida({ raiz: RAIZ });
+      const r = await verificarDemoCompartida({ raiz: RAIZ, html: 'demo/index.html', manifest: 'demo/manifest.json' });
       for (const aviso of r.avisos) console.warn(`[demo] ${aviso}`);
       // Sin componentes publicados, el catálogo vacío es el estado correcto: solo se descarta esa falla.
       const sinComponentes = publicados().length === 0;

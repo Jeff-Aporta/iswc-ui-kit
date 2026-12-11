@@ -44,7 +44,7 @@ componen bien entre sí (y no solo por separado).
 
 ## Cuándo no usarlo
 
-- Para ver un componente con su playground: eso es la galería (`view/demo/manifest.json`).
+- Para ver un componente con su playground: eso es la galería (`demo/manifest.json`).
 - Para componer una página de una app: ahí los componentes del plugin se piden al loader por su
   tag (`iswcLoader.load('iswc-figure')`), no con este shell.
 

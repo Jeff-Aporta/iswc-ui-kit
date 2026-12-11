@@ -5,7 +5,7 @@
  * Es el punto de entrada único (lo publica el build en `dist/cdn/preview/demo-compartida.min.mjs`):
  * una app que lo importa tiene la MISMA demo que la del kit (iswc-base/index.html) — el mismo shell
  * `<iswc-doc-demo>`, el mismo layout, la misma navegación, el mismo playground `iswc-preview/v1` — y
- * lo único que aporta es su catálogo de componentes (`view/demo/manifest.json`).
+ * lo único que aporta es su catálogo de componentes (`demo/manifest.json`).
  *
  *   <script type="module">
  *     // ALIAS = '@jeff-aporta/iswc-base/' (el build lo apunta al pin de la app).

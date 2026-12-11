@@ -1,9 +1,9 @@
 // @contexto INDICE.md · agents/skills/README.md
 /**
  * build.ts — `deno task build` (después de `build:scss`): el conversor del kit `construirApp`, al MISMO SHA que el pin
- * (`deno task pin` mueve esta URL con el resto). `src/js/**` y `view/**` → `dist/cdn/*.min.mjs` con splitting, `boot.ts`
+ * (`deno task pin` mueve esta URL con el resto). `src/js/**` → `dist/cdn/*.min.mjs` con splitting, `boot.ts`
  * en IIFE, `?v=`, `deps.json`, registrador `iswuLoader.min.mjs` y el manifiesto de plugin `plugin.json`
- * (contrato `iswc-plugin/v1` de `iswcLoader.loadPlugin`).
+ * (contrato `iswc-plugin/v1` de `iswcLoader.loadPlugin`). Las páginas (`demo/`, `view/`) solo se reescriben.
  * Guía: skills/iswc-foundation/references/02-deno-y-build.md del kit.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -31,11 +31,11 @@ const opts = {
   planos: ['src/js/boot.ts'],
   tags: Object.fromEntries(Object.entries(mapaRutas()).map(([t, r]) => [t, fuente(r)])),
   html: [
-    // La demo del plugin es la raíz (index.html): el shell compartido del kit (iswc-doc-demo + montarGaleria).
-    { archivo: 'index.html', kit: [...SHELL_CRITICO], app: [...tagsArranque(), MODULO_ARRANQUE] },
-    // La vista «estudio» y su demo: el shell de la vista y los componentes que pinta (del kit y del plugin).
+    // La demo del plugin es la raíz de `demo/` (el playground): el shell compartido del kit (iswc-doc-demo + montarGaleria).
+    { archivo: 'demo/index.html', kit: [...SHELL_CRITICO], app: [...tagsArranque(), MODULO_ARRANQUE] },
+    // La vista «estudio» (su página aislada) y su página de demo (la vista en el playground).
     { archivo: 'view/estudio/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
-    { archivo: 'view/estudio/demo/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
+    { archivo: 'demo/estudio/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
   ],
   // `registra`: los tags que publica la LIB y NO llevan su prefijo (los del kit: `iswc-*`). El loader del kit
   // los enruta con esta lista (protocolo 17, seccion 2.2). Se rellena sola: `APP_TAGS` es el registro de la LIB.
@@ -47,7 +47,7 @@ const opts = {
  * manifiesto de la galería (tag → ficha CON su `?v=`), que es de donde la demo saca la ruta y el sello de cada ficha.
  */
 function recursos(): void {
-  for (const carpeta of ['src/js/components', 'view']) {
+  for (const carpeta of ['src/js/components']) {
     const origen = join(raiz, carpeta);
     if (!existsSync(origen)) continue;
     const destino = join(raiz, 'dist/cdn', carpeta.replace(/^src\//, ''));
@@ -62,24 +62,24 @@ function recursos(): void {
       }
     }
   }
-  const manifiesto = join(raiz, 'view/demo/manifest.json');
+  const manifiesto = join(raiz, 'demo/manifest.json');
   if (existsSync(manifiesto)) {
-    mkdirSync(join(raiz, 'dist/cdn/view/demo'), { recursive: true });
-    cpSync(manifiesto, join(raiz, 'dist/cdn/view/demo/manifest.json'));
+    mkdirSync(join(raiz, 'dist/cdn/demo'), { recursive: true });
+    cpSync(manifiesto, join(raiz, 'dist/cdn/demo/manifest.json'));
   }
 }
 
 /**
- * Convención del kit «con `?v=` si el origen es mutable»: cada `file` de `view/demo/manifest.json` lleva el hash corto de su
+ * Convención del kit «con `?v=` si el origen es mutable»: cada `file` de `demo/manifest.json` lleva el hash corto de su
  * contenido, así un JSON de vista cambiado nunca se sirve desde la caché del navegador.
  */
 function sellarManifiesto(): void {
-  const ruta = join(raiz, 'view/demo/manifest.json');
+  const ruta = join(raiz, 'demo/manifest.json');
   if (!existsSync(ruta)) return;
   const lista = JSON.parse(readFileSync(ruta, 'utf8')) as { tag: string; file: string }[];
   for (const item of lista) {
     const limpio = item.file.replace(/\?v=.*$/, '');
-    const destino = join(raiz, 'view/demo', limpio);
+    const destino = join(raiz, 'demo', limpio);
     if (!existsSync(destino)) continue;
     const hash = createHash('sha1').update(readFileSync(destino)).digest('hex').slice(0, 8);
     item.file = `${limpio}?v=${hash}`;

@@ -16,23 +16,23 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 ## 2. Requisitos WHAT
 
 - [W-VIEW-02] La vista se abre sola (`view/estudio/index.html`) y muestra su shell con los datos de
-  ejemplo, sin pedir nada a nadie. Su demo (`view/estudio/demo/index.html`) muestra lo mismo.
+  ejemplo, sin pedir nada a nadie. En el playground se presenta en `demo/estudio/index.html` (lo mismo).
 - [W-VIEW-03] El shell de la vista está registrado una sola vez (`VIEW_TAGS.estudio` en
-  `src/js/kit-tags.ts`) y tiene su línea en el catálogo de la galería (`view/demo/manifest.json`).
+  `src/js/kit-tags.ts`) y tiene su línea en el catálogo de la galería (`demo/manifest.json`).
 - [W-VIEW-04] La página de la vista y su demo llevan las marcas de precarga: el build escribe ahí el
   import map, los modulepreload y el registrador del plugin.
 - [W-ESTUDIO-01] El shell muestra tres piezas, en este orden: la figura (con su pie), la persona y
   el código QR.
 - [W-ESTUDIO-02] El encabezado sale del atributo `titulo`; si no viene, es «Estudio de medios».
 - [W-ESTUDIO-03] Los datos de muestra viven en el dominio sin DOM de la vista
-  (`view/estudio/utils/muestras.ts`): el shell solo pinta.
+  (`src/js/components/iswm/estudio/muestras.ts`): el shell solo pinta.
 - [W-ESTUDIO-04] La vista no interactúa: no tiene botones ni campos propios. Es de lectura.
 - [W-ESTUDIO-05] En claro y en oscuro se ve igual (los colores salen de los tokens `--iswc-*`) y con
   «reducir movimiento» nada anima.
 
 ## 3. Guía HOW WEAK
 
-- [HW-ESTUDIO-01] El shell es un componente más de la vista (`view/<vista>/components/`), con sus
+- [HW-ESTUDIO-01] El shell es un componente más de la vista (`src/js/components/iswm/estudio/`), con sus
   cuatro archivos y su demo en la galería.
 - [HW-ESTUDIO-02] Los hijos que la vista pinta son piezas del kit (`iswc-card`, `iswc-tag`,
   `iswc-icon`) y de la LIB (`iswc-figure`, `iswc-person`, `iswc-qrcode`); el shell los pide al
@@ -40,8 +40,9 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 
 ## 4. Contratos HOW STRONG
 
-- [HS-ESTUDIO-01] La vista tiene esta forma: `view/estudio/` con `index.html`, `README.md`,
-  `demo/index.html`, `components/` (el shell y su barril `all.ts`) y `utils/` (los datos).
+- [HS-ESTUDIO-01] La vista tiene esta forma: `view/estudio/` con `index.html` y `README.md` (nada más);
+  sus componentes (el shell y su barril `all.ts`) y sus datos (los `utils/`) en
+  `src/js/components/iswm/estudio/`; y su página en el playground, `demo/estudio/index.html`.
 - [HS-ESTUDIO-02] Las dos páginas de la vista están en el build (`src/utils/build.ts`), con el
   shell y los tags que la vista pinta.
 - [HS-ESTUDIO-03] El shell tiene los cuatro archivos (`iswm-estudio-medios.ts`, `.scss`, `.md`,
@@ -57,16 +58,17 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 
 ## 6. Pruebas (WHAT / HOW WEAK)
 
-- [W-VIEW-02] La vista tiene su `index.html`, su `README.md`, su `demo/` y su `components/` con el
-  shell (`agents/tests/vistas/estudio.test.ts`).
+- [W-VIEW-02] La vista tiene su `index.html` y su `README.md`, y sus componentes viven fuera de
+  `view/` (`agents/tests/vistas/vistas-y-demo.test.ts`).
 - [W-VIEW-03] El shell está en `VIEW_TAGS` y en el catálogo de la galería
-  (`agents/tests/vistas/estudio.test.ts`).
-- [W-VIEW-04] Las dos páginas llevan las marcas de precarga (`agents/tests/vistas/estudio.test.ts`).
+  (`agents/tests/vistas/vistas-y-demo.test.ts`).
+- [W-VIEW-04] Las dos páginas (`view/estudio/index.html` y `demo/estudio/index.html`) llevan las marcas
+  de precarga (`agents/tests/vistas/vistas-y-demo.test.ts`).
 - [W-COMP-08] El shell tiene sus cuatro archivos, su ficha con las seis secciones y su demo con
-  playground en la galería (`agents/tests/vistas/contrato-componentes.test.ts`).
+  playground en la galería (`agents/tests/vistas/vistas-y-demo.test.ts`).
 
 ## 7. Notas
 
-- La vista se comprueba con pruebas de estructura (`agents/tests/vistas/estudio.test.ts`) y con los
+- La vista se comprueba con pruebas de estructura (`agents/tests/vistas/vistas-y-demo.test.ts`) y con los
   guardianes del kit; esta LIB no tiene todavía e2e de navegador (`agents/scripts/gate/e2e/run.ts` corre
   sin casos: `agents/tests/e2e/` está vacío).

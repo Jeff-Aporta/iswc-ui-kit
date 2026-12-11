@@ -7,14 +7,14 @@ Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `cre
 - **Repo**: `Jeff-Aporta/iswc-ui-kit` · **Prefijos de tags**: `iswu-` (principal), `iswm-` (medios), `iswv-` (vistas). Los tags `iswc-*` no cambiaron de nombre.
 - **Publicación**: https://jeff-aporta.github.io/iswc-ui-kit/ · loader único `dist/cdn/iswuLoader.min.mjs` (alias `iswmLoader.min.mjs` e `iswvLoader.min.mjs`, que importan el loader único).
 - **Contenido (consolidación de dic-2026)**: este repo reúne `iswc-ui` (interfaz: actions, code, feedback, forms, isp, layout, navigation, overlays), `iswc-medios` (media, files, pdf-viewer, vista `estudio`) e `iswc-views` (vistas por template: `views/admin-agentes.template.html`). Los README/AGENTS originales de los absorbidos están en `docs/absorbidos/`.
-- **Demo**: la raíz (`index.html`) — el shell compartido del kit (`<iswc-doc-demo>` + `montarGaleria`).
+- **Demo**: la raíz (`demo/`) — el playground de TODO (componentes y vistas): `demo/index.html` (el shell compartido del kit, `<iswc-doc-demo>` + `montarGaleria`), `demo/manifest.json` (el catálogo) y `demo/<v>/index.html` (la página de cada vista). La raíz `index.html` redirige a `demo/` conservando `?s=` y el ancla.
 
 ## Comandos
 
 ```bash
 deno install                 # dependencias (npm: por deno.json; sin package.json)
 deno task icons              # íconos usados → assets/iconify/<set>/<n>.svg
-deno task build              # icons + src/ + view/ → dist/cdn/ (SCSS, ?v=<hash>, registrador, plugin.json)
+deno task build              # icons + src/ → dist/cdn/ (SCSS, ?v=<hash>, registrador, plugin.json)
 deno task dev                # build en vigilancia
 deno task serve              # http://127.0.0.1:4300/
 deno task check              # typecheck
@@ -28,7 +28,8 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 
 ```
 iswc-ui-kit/
-├── index.html                  ← la demo (shell del kit + catálogo de la LIB)
+├── index.html                  ← redirige a demo/ (conserva ?s= y el ancla)
+├── demo/                       ← el playground de TODO: index.html, manifest.json y <v>/index.html
 ├── deno.json · tsconfig.json   ← `iswc.host`: dónde se publica
 ├── assets/                     ← dl.js (rutas) · iconify/<set>/<n>.svg
 ├── src/
@@ -43,7 +44,7 @@ iswc-ui-kit/
 │   ├── utils/build.ts          ← build (construirApp con `plugin`)
 │   └── vendor/iswc-base/       ← tools del kit (no editar)
 ├── views/                      ← vistas por template (ex iswc-views)
-├── view/{demo,estudio}/                  ← galería de componentes (manifest.json)
+├── view/estudio/               ← la vista: solo index.html + README.md (sin componentes)
 ├── agents/scripts/{build,gate,vendor}/
 ├── agents/tests/<area>/*.test.ts      ← pruebas (formato común del kit)
 ├── specs/                      ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
@@ -56,7 +57,7 @@ iswc-ui-kit/
 2. UI con el kit (`iswc-*`): no reinventar botones, campos, diálogos, tablas, toasts, iconos ni formatos.
 3. Colores solo por tokens `--iswc-*`; estilos en `.scss` hermano del componente.
 4. Cada componente: `.ts` + `.scss` + `.md` + `.json`, registrado UNA vez en `src/js/kit-tags.ts` (`APP_TAGS` +
-   `RUTAS`) y en `view/demo/manifest.json`.
+   `RUTAS`) y en `demo/manifest.json`.
 5. Tipos con Zod en `src/js/consts/schemas/*.schemas.ts`; datos externos se parsean, nunca `as`.
 6. Pines fijos: un SHA de 40 hex del kit en toda la LIB; tools vendorizadas al mismo SHA. Nunca `@main`.
 7. `src/vendor/` no se edita: se cambia en el kit y se re-vendoriza (`deno task vendor:ISWC`).
