@@ -18,8 +18,8 @@ const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.t
 // El módulo que el HTML importa al arrancar (`import('./dist/cdn/js/kit-tags.min.mjs')`).
 const MODULO_ARRANQUE = 'src/js/kit-tags.ts';
 // La vista «estudio» (absorbida de iswc-medios): los tags del kit que usa y los del plugin que pinta.
-const VISTA_KIT = ['iswc-card', 'iswc-tag', 'iswc-icon'];
-const VISTA_APP = ['iswm-estudio-medios', 'iswc-figure', 'iswc-person', 'iswc-qrcode'];
+const VISTA_KIT = ['iswc-icon'];
+const VISTA_APP = ['iswm-estudio-medios', 'iswc-card', 'iswc-tag', 'iswc-figure', 'iswc-person', 'iswc-qrcode'];
 // Registradores de los plugins absorbidos (iswc-medios → iswm, iswc-views → iswv): alias del loader único.
 const ALIAS_LOADERS = ['iswmLoader', 'iswvLoader'];
 const raiz = join(import.meta.dirname!, '..', '..');
