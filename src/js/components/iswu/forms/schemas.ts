@@ -22,6 +22,41 @@ export type ApiCredentialsEventos = {
 };
 
 /**
+ * btn-ref.schemas.ts — tipos de `<iswc-btn-ref>`.
+ */
+
+/** Una fila de la entidad (el dato crudo del motor DER). */
+export type BtnRefRegistro = Record<string, unknown>;
+
+/** La definicion de la entidad DER que el componente recibe (`esquema`). */
+export type BtnRefEsquema = {
+  plural: string;
+  singular?: string;
+  schema?: { columns?: Record<string, { type?: string; pk?: boolean; listar?: boolean }> };
+};
+
+/**
+ * El motor DER de navegador (lo que el componente usa para leer y dar de alta).
+ * Es el contrato minimo del motor (`crearMotorNavegador`): consultar, obtener e insertar.
+ */
+export type BtnRefMotor = {
+  abrir(): Promise<void>;
+  consultar(plural: string, spec?: { where?: unknown; page?: number; pageSize?: number }): Promise<BtnRefRegistro[]>;
+  obtener(plural: string, pk: unknown): Promise<BtnRefRegistro | null>;
+  insertar(plural: string, fila: BtnRefRegistro): Promise<BtnRefRegistro>;
+};
+
+/** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
+export type BtnRefEventos = IswcFormControlEventos & {
+  'iswc-btn-ref-pick': { value: string; label: string; record: BtnRefRegistro };
+  'iswc-btn-ref-create': { value: string; label: string; record: BtnRefRegistro };
+  'iswc-selected-record': { record: BtnRefRegistro; records: BtnRefRegistro[]; value: string; label: string };
+  'iswc-change': { value: string };
+  'iswc-input': { value: string };
+  'iswc-typing-end': { value: string };
+};
+
+/**
  * checkbox.schemas.ts — tipos de `<iswc-checkbox>`.
  */
 

@@ -126,6 +126,8 @@ const opts = {
     // La pagina de prueba de la anulacion de orden (el motivo obligatorio, el aviso y el reinicio de los pagos).
     { archivo: 'view/order-void/index.html', kit: VISTA_KIT, app: ['iswc-order-void', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
+    // La pagina de testing de `iswc-btn-ref` (el picker): su HTML propio, con los datos sembrados por DER.
+    { archivo: 'view/btn-ref/index.html', kit: [...SHELL_CRITICO], app: ['iswc-btn-ref', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo

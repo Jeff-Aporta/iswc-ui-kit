@@ -1,0 +1,119 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-btn-ref",
+  "category": "forms",
+  "title": "&lt;iswc-btn-ref&gt;",
+  "titleHtml": false,
+  "styles": [
+    ".btn-ref-wrap { padding: 1.25rem; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }",
+    "    .btn-ref-wrap > iswc-btn-ref { width: 100%; }",
+    "    pre.log {",
+    "      font-family: ui-monospace, monospace; font-size: .8rem;",
+    "      background: var(--iswc-bg-elev); border: 1px solid var(--iswc-border);",
+    "      border-radius: var(--iswc-radius); padding: .55rem .75rem;",
+    "      max-height: 9rem; overflow: auto;",
+    "    }"
+  ],
+  "storageKey": "docs-iswc-btn-ref",
+  "hasBehavior": true,
+  "events": [
+    {
+      "name": "iswc-invalid",
+      "detail": "{ message: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-btn-ref-pick",
+      "detail": "{ value: string; label: string; record: Record<string, unknown> }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-btn-ref-create",
+      "detail": "{ value: string; label: string; record: Record<string, unknown> }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-selected-record",
+      "detail": "{ record: Record<string, unknown>; records: Record<string, unknown>[]; value: string; label: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-change",
+      "detail": "{ value: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-input",
+      "detail": "{ value: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-typing-end",
+      "detail": "{ value: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Campo de referencia con modo <code class=\"code\">picker</code>: busca por texto en la entidad DER del navegador, muestra los resultados, elige uno y emite <code class=\"code\">iswc-btn-ref-pick</code>. Con <code class=\"code\">allow-create</code> ofrece el alta rápida.",
+      "blocks": []
+    },
+    {
+      "id": "basico",
+      "title": "Básico",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"btn-ref-wrap\">",
+            "  <iswc-btn-ref id=\"br-demo\" label=\"Cliente\" entity=\"clientes\" pk=\"id\" columns=\"nombre\" allow-create>",
+            "    <script type=\"application/json\">",
+            "      {",
+            "        \"plural\": \"clientes\",",
+            "        \"singular\": \"cliente\",",
+            "        \"schema\": { \"columns\": {",
+            "          \"id\": { \"type\": \"string\", \"pk\": true },",
+            "          \"nombre\": { \"type\": \"string\" }",
+            "        } }",
+            "      }",
+            "    </script>",
+            "  </iswc-btn-ref>",
+            "  <pre class=\"log\" id=\"br-log\">Sin elecciones todavia.</pre>",
+            "</div>",
+            "<script type=\"application/json\" id=\"br-demo-datos\">",
+            "  [",
+            "    { \"id\": \"c1\", \"nombre\": \"Ana Ramírez\" },",
+            "    { \"id\": \"c2\", \"nombre\": \"Pedro Castaño\" },",
+            "    { \"id\": \"c3\", \"nombre\": \"Sofía Velez\" }",
+            "  ]",
+            "</script>"
+          ],
+          "controls": [
+            {
+              "control": "bool",
+              "prop": "attr:allow-create",
+              "label": "allow-create"
+            },
+            {
+              "control": "bool",
+              "prop": "attr:required",
+              "label": "required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notas",
+      "title": "Notas",
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "El texto tecleado es la busqueda: el valor del campo es siempre la clave del registro elegido. Sin `esquema` ni `motor` el campo no tiene fuente de datos y lo dice en la lista."
+        }
+      ]
+    }
+  ]
+}

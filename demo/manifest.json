@@ -124,6 +124,10 @@
     "file": "../src/js/components/iswu/feedback/tooltip.json?v=f0242f64"
   },
   {
+    "tag": "iswc-btn-ref",
+    "file": "../src/js/components/iswu/forms/btn-ref.json?v=cee56dd9"
+  },
+  {
     "tag": "iswc-checkbox",
     "file": "../src/js/components/iswu/forms/checkbox.json?v=a44b3f07"
   },

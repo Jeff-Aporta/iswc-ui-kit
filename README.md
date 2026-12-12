@@ -46,6 +46,7 @@ iswc-ui-kit/
 ├── views/                      ← vistas por template (ex iswc-views)
 ├── view/estudio/               ← la vista: solo index.html + README.md (sin componentes)
 ├── view/tree-view/             ← la pagina de prueba de `iswc-tree-view` (arrastre y estado por mesa)
+├── view/btn-ref/               ← la pagina de testing de `iswc-btn-ref` (el picker, con datos DER)
 ├── agents/scripts/{build,gate,vendor}/
 ├── agents/tests/<area>/*.test.ts      ← pruebas (formato común del kit)
 ├── specs/                      ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
