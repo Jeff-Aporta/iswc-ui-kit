@@ -18,7 +18,6 @@ Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 | `iswc-drawer` | Drawer | [drawer.md](drawer.md) |
 | `iswc-login` | Login | [login.md](login.md) |
 | `iswc-login-gate` | Login Gate | [login-gate.md](login-gate.md) |
-| `iswc-login-dropdown` | Login Dropdown | [login-dropdown.md](login-dropdown.md) |
 | `iswc-session-menu` | Session Menu | [session-menu.md](session-menu.md) |
 | `iswc-app-shell` | App Shell | [app-shell.md](app-shell.md) |
 | `iswc-divider` | Divider | [divider.md](divider.md) |
@@ -34,19 +33,22 @@ Los contenedores son DOS piezas (grupo 19 del plan del ecosistema): el flexible 
 modo bloque `display="block"`) y la rejilla (`iswc-grid-layout`). El motor de breakpoints, la memoria de
 scroll y la geometria viven UNA vez, en `utils/breakpoint-host.ts`.
 
-El tag viejo del layout en bloque sigue enrutando y conserva su ficha y su demo (el puente minimo, con
-fecha: se retira del registro el 12-dic-2027), pero no hay copia del codigo: es el mismo flexible con el modo
-bloque ya fijado.
-
-| Tag | Pieza | Documento |
-|---|---|---|
-| `iswc-block-layout` | alias del flexible (`display="block"`) | [block-layout.md](block-layout.md) |
-| `iswc-demo` | alias del shell de la demo (`iswc-doc-demo`) | [demo.md](demo.md) |
+La sesion en la barra es UNA pieza con dos modos (grupo 20 del plan del ecosistema): `iswc-session-menu` es
+el modo `login` (el acceso) y el modo `session` (el menu de la sesion activa).
 
 La demo de una app tiene UNA pieza (grupo 21 del plan del ecosistema): el shell de documentacion
 (`iswc-doc-demo`). La caja de ejemplo (`iswc-demo`) es su parte interna: vive en el modulo del shell
 (una sola implementacion de la familia) y su tag queda como alias (el puente minimo, con fecha: se
 retira del registro el 12-dic-2027), conservando su ficha y su demo.
+
+Los tags viejos siguen enrutando y conservan su ficha y su demo (el puente minimo, con fecha: se retiran
+del registro el 12-dic-2027), pero no hay copia del codigo: son la misma pieza con su modo ya fijado.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-block-layout` | alias del flexible (`display="block"`) | [block-layout.md](block-layout.md) |
+| `iswc-demo` | alias del shell de la demo (`iswc-doc-demo`) | [demo.md](demo.md) |
+| `iswc-login-dropdown` | alias de la sesion en la barra (`mode="login"`) | [login-dropdown.md](login-dropdown.md) |
 
 El motor de la demo (host, boot y galeria) es del nucleo (`is-webcomponents`, `previews/doc-demo/*`): el
 plugin lo consume por CDN con pin SHA y no lo copia.

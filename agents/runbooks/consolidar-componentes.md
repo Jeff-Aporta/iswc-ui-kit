@@ -37,6 +37,10 @@ Y lo hizo `consolidar-file-view` (12-dic-2026, grupo 15): `iswc-file-view` e `is
 públicas de "ver y editar ficheros"; las hojas por tipo (`iswc-txt-view`, `iswc-txt-edit`, `iswc-csv-view`,
 `iswc-csv-edit`, `iswc-docx-view`, `iswc-pptx-view`) son hojas INTERNAS del despachador.
 
+Y lo hizo `consolidar-login` (12-dic-2026, grupo 20): la sesión en la barra es UNA pieza con dos modos:
+`iswc-session-menu` (modo `login` = el acceso, modo `session` = el menú de la sesión) e `iswc-login-dropdown`
+es su alias (el puente mínimo, con fecha).
+
 ## Rutas por equipo
 
 | Recurso | PC (Windows) | VPS (Linux) |
@@ -259,6 +263,33 @@ era un contenedor: era un ancla con panel, asi que no entra (su funcion la cubre
 6. **La ficha del alias**: conserva su `.json` (ficha y demo) y su `.md` con `status: alias`, la linea que
    dice de que pieza es alias y la fecha de retirada.
 
+## El caso de la SESION EN LA BARRA: una pieza con dos modos (grupo 20)
+
+Lo hizo `consolidar-login` (12-dic-2026, grupo 20): el acceso compacto (`iswc-login-dropdown`) y el menu de
+la sesion (`iswc-session-menu`) son la MISMA pieza con dos modos. Ahora `iswc-session-menu` es la entrada
+publica (modo `login` = el acceso, modo `session` = el menu de la sesion activa) y `iswc-login-dropdown` es
+su alias (el puente minimo, con fecha). La cortina (`iswc-login-gate`, encima de `iswc-login`) y el selector
+de tenant (`iswc-tenant-selector`, de dominio) NO entran: siguen siendo componentes publicos.
+
+### Las reglas que salen de ese caso
+
+1. **El alias se queda con el modo FIJADO**: `class IswcLoginDropdown extends IswcSessionMenu` que en el
+   constructor pone `this.setAttribute('mode', 'login')` y sobrescribe `mode` y `logged` para que no se
+   muevan de modo. El alias se registra en el modulo canonico (`define(IswcLoginDropdown, true)`).
+2. **El atributo del modo manda sobre el estado**: `mode` (`login`|`session`) es el interruptor; el atributo
+   viejo `logged` es el PUENTE (si esta presente y no hay `mode`, la pieza esta en modo `session`). El setter
+   de `logged` quita el `mode` explicito para que el puente siga mandando.
+3. **El DOM de los dos modos vive en el mismo shadow**: los dos desplegables (`iswc-dropdown`) conviven y el
+   modo solo conmuta su visibilidad (`hidden`): no se recrea el arbol ni los iconos al cambiar de modo.
+4. **Las hojas se fusionan con prefijo por modo**: al fusionar dos `.scss` en uno, las clases que se repiten
+   (`.trigger`, `.login`, `.choice`...) se prefijan (`.acc-` para el acceso, `.ses-` para la sesion): sin
+   prefijo, la regla de una pieza pisa a la otra. Las variables `--iswc-*` de cada modo se conservan con su
+   nombre viejo (no se renombran: son el API publico).
+5. **Los tipos van a un solo fichero de esquemas**: `schemas/session-menu.schemas.ts` lleva los tipos de los
+   dos modos; el fichero del alias se borra (no hay codigo muerto).
+6. **La ficha del alias conserva su demo**: su `.json` sigue en `demo/manifest.json` y su demo sigue
+   funcionando (el alias es el mismo tag con el modo fijado). Su `.md` pasa a `status: alias`.
+
 ## El caso de los DOS tags que son la MISMA pieza con otro contexto (grupo 16: el editor de texto)
 
 Lo hizo `consolidar-doc-editor` (12-dic-2026, grupo 16): `iswc-inline-edit` (el valor se muestra y se
@@ -349,6 +380,13 @@ se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
    sirve `.min.mjs`, sin tipos). Para el gate, el check va con el `.min.mjs` local (mismo pin, mismos bytes).
 5. **Una prueba que abre el CDN en el navegador sale en rojo por el entorno**: se comprueba en la base
    (`git worktree add --detach /tmp/base-check HEAD`) y se reporta; **no se salta ni se desactiva**.
+6. **`deno task build` se cae en `vendor:scss`** (sin red): el gate se corre por pasos, con el equivalente
+   local: `deno task build:scss` y luego `deno run -A src/utils/build.ts` (el `build.ts` sale de la cache
+   de Deno, sin red). `deno task icons` degrada solo (avisa y conserva lo que hay en disco).
+7. **Los parciales SCSS se vendorizan del núcleo local** (los mismos ficheros que baja `vendor-scss.mjs`,
+   del commit pineado): `_kit.scss`, `kit/_familias.scss`, `kit/_funciones.scss`, `kit/_mixins.scss`,
+   `_mixins.scss`, `diagram-kit.scss`, `popover-panel.scss`, `modal-chrome.scss` y `focus-ring.scss` en
+   `.cache/iswc-base/scss/`.
 
 ## Informe
 

@@ -4,10 +4,15 @@
   "category": "layout",
   "title": "&lt;iswc-session-menu&gt;",
   "titleHtml": false,
-  "description": "Sesión en la barra: acceso sin sesión; con logged, avatar, perfil, items propios y Cerrar sesión (iswc-logout).",
+  "description": "La sesión en la barra: una pieza con dos modos (login = el acceso; session = avatar, perfil, items propios y Cerrar sesión con iswc-logout).",
   "storageKey": "docs-iswc-session-menu",
   "hasBehavior": false,
   "events": [
+    {
+      "name": "iswc-login-submit",
+      "detail": "{ username: string; password: string }",
+      "cancelable": false
+    },
     {
       "name": "iswc-logout",
       "detail": "Record<string, never>",
@@ -18,7 +23,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Activa logged para ver el menú de sesión.",
+      "lede": "Una pieza con dos modos: login (el acceso) y session (el menú de la sesión activa).",
       "blocks": [
         {
           "kind": "demo",
@@ -28,6 +33,15 @@
               "control": "boolean",
               "prop": "attr:logged",
               "label": "logged"
+            },
+            {
+              "control": "select",
+              "prop": "attr:mode",
+              "label": "mode",
+              "options": [
+                "login",
+                "session"
+              ]
             },
             {
               "control": "text",

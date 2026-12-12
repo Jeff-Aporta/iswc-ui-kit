@@ -3,41 +3,32 @@ tag: iswc-login-dropdown
 tags:
   - iswc-login-dropdown
 category: layout
-status: public
-source: ./login-dropdown.ts
-style: ./login-dropdown.css
+status: alias
+source: ./session-menu.ts
+style: ./session-menu.scss
 preview: ./login-dropdown.json
 ---
 # `<iswc-login-dropdown>`
 
 ## Propósito
 
-Acceso compacto para la barra: un botón "Entrar" que despliega usuario/contraseña (y opcionalmente
-pegar un token), con paso de elección entre opciones (p. ej. empresas de un usuario multi-empresa).
-No autentica, no hace fetch y no guarda credenciales ni tokens: emite `iswc-login-submit` y la app
-responde con `loading`, `error`, `choices` o `reset()`. Reusa `<iswc-login compact>` y
-`<iswc-dropdown>`. Contrato WHAT: [`agents/specs/app-shell/spec.md`](../../../agents/specs/app-shell/spec.md)
-(S-AP12…S-AP16).
+Puente del nombre viejo: es el MISMO acceso de la barra, no una pieza aparte (grupo 20 del plan del
+ecosistema). La sesión en la barra es **una sola pieza con dos modos**: [`iswc-session-menu`](./session-menu.md)
+es el modo `login` (este acceso) y el modo `session` (el menú de la sesión activa).
+
+Su implementación vive en [`iswc-session-menu`](./session-menu.md): una sola pieza por función.
+
+El tag sigue enrutando y conserva su ficha y su demo; se retira del registro el 12-dic-2027.
 
 ## Cuándo usarlo
 
-- Acceso en la barra de una app (normalmente dentro de `<iswc-session-menu>`).
-- Login con token pegado para entornos de soporte o pruebas (`modes="password token"`).
-
-## Cuándo no usarlo
-
-- Pantalla de login a página completa o con multi-cuenta/sesiones: usa `<iswc-login>`.
-- Zona pública + protegida: `<iswc-login-gate>`.
+Solo por compatibilidad con el nombre viejo: use `iswc-session-menu` con `mode="login"` (o sin `mode`).
 
 ## Importación
 
 ```js
-await L.load('iswc-login-dropdown');
+import './session-menu.js';
 ```
-
-Dentro de `<iswc-app-shell>` la paleta de marca se carga sola. Usado sin shell, pide la paleta
-(`await L.loadPageStyles(['iswc-palettes-default'])`) o los botones quedan en la base neutra.
-Iconos locales (sin api.iconify.design): ver `app-shell.md` → «Iconos sin depender de api.iconify.design».
 
 ## Ejemplo mínimo
 
@@ -47,7 +38,7 @@ Iconos locales (sin api.iconify.design): ver `app-shell.md` → «Iconos sin dep
   acceso.addEventListener('iswc-login-submit', async (e) => {
     acceso.loading = true;
     try {
-      await miApi.login(e.detail);          // la app decide cómo autenticar
+      await miApi.login(e.detail);
       acceso.reset();
     } catch (err) {
       acceso.error = err.message;
@@ -60,9 +51,10 @@ Iconos locales (sin api.iconify.design): ver `app-shell.md` → «Iconos sin dep
 
 ## API
 
-### Atributos y propiedades
+Los atributos y las propiedades son los de [`iswc-session-menu`](./session-menu.md), con `mode="login"`
+ya fijado (este alias NO cambia de modo: `logged` no lo mueve).
 
-#### Atributos observados
+### Atributos observados
 
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
@@ -77,7 +69,7 @@ Iconos locales (sin api.iconify.design): ver `app-shell.md` → «Iconos sin dep
 | `choices-heading` | string | Texto sobre la lista (default "Elige con cuál entrar"). |
 | `back-label` | string | Default "Volver". |
 
-#### Propiedades públicas
+### Propiedades públicas
 
 | Propiedad | Tipo | Notas |
 | --- | --- | --- |
@@ -88,24 +80,15 @@ Iconos locales (sin api.iconify.design): ver `app-shell.md` → «Iconos sin dep
 
 ### Slots
 
-Ninguno.
+| Slot | Contenido |
+| --- | --- |
+| `extra` | Segunda pestaña del acceso; sin él no hay pestañas. |
 
 ### Eventos
-
-<!-- eventos: generado por scripts/sondas/eventos.ts desde declare static events -->
-
-| Evento | detail | cancelable |
-| --- | --- | --- |
-| `iswc-login-submit` | `{ username: string; password: string }` | no |
-
-<!-- /eventos -->
 
 | Evento | `detail` | Cuándo |
 | --- | --- | --- |
 | `iswc-login-submit` | `{ mode, username, password, remember, provider?, token?, choice? }` | Envío válido (botón o Enter; en token, Ctrl/Cmd+Enter). Uno por envío. |
-
-`mode` es `'password'` o `'token'`. Al elegir una opción de `choices` se reemite con las
-credenciales del envío anterior más `choice`.
 
 ### Métodos y propiedades públicas
 
@@ -116,14 +99,9 @@ credenciales del envío anterior más `choice`.
 
 ### CSS parts
 
-| Part | Nodo |
-| --- | --- |
-| `trigger` | Botón "Entrar". |
-| `panel`, `heading` | Contenido del desplegable y su título. |
-| `modes`, `mode` | Selector de modo y cada opción. |
-| `login` | El `<iswc-login compact>` interno. |
-| `token`, `token-input`, `error` | Modo token, su campo y su error. |
-| `choices`, `choice`, `back` | Lista de opciones, cada opción y "Volver". |
+Los del modo `login` de [`iswc-session-menu`](./session-menu.md): `trigger`, `panel`, `heading`, `tabs`,
+`tab-main`, `tab-extra`, `modes`, `mode`, `login`, `token`, `token-input`, `error`, `choices`, `choice`,
+`back`, `extra`.
 
 ### Custom states
 
@@ -137,7 +115,7 @@ credenciales del envío anterior más `choice`.
 
 | Variable | Default |
 | --- | --- |
-| `--iswc-login-dropdown-width` | `20em` |
+| `--iswc-login-dropdown-width` | `17em` |
 | `--iswc-login-dropdown-surface`, `--iswc-login-dropdown-border` | `--iswc-surface`, `--iswc-border` |
 | `--iswc-login-dropdown-radius`, `--iswc-login-dropdown-shadow` | radio y sombra del panel |
 
@@ -150,8 +128,8 @@ credenciales del envío anterior más `choice`.
 
 ## Dependencias y componentes relacionados
 
-`<iswc-dropdown>`, `<iswc-login>`, `<iswc-button>`, `<iswc-icon>`, `<iswc-callout>`. Lo usa
-`<iswc-session-menu>`.
+`<iswc-dropdown>`, `<iswc-login>`, `<iswc-button>`, `<iswc-icon>`, `<iswc-callout>`. La pieza
+canónica es [`iswc-session-menu`](./session-menu.md).
 
 ## Accesibilidad
 
@@ -159,28 +137,21 @@ credenciales del envío anterior más `choice`.
 - El selector de modo es `tablist` con flechas/Home/End.
 - Los errores son `role="alert"`. Escape cierra y devuelve el foco al disparador.
 
-## Ejemplo avanzado
-
-```js
-acceso.addEventListener('iswc-login-submit', async ({ detail }) => {
-  const r = await miApi.login(detail);
-  if (r.empresas) acceso.choices = r.empresas.map((x) => ({ id: x.id, label: x.nombre }));
-  else acceso.reset();
-});
-```
-
 ## Errores comunes
 
-- Escuchar el evento de `<iswc-login>` interno: no sale; el host emite uno solo, ya completo.
-- Guardar la contraseña en `localStorage`/`sessionStorage` "para recordar": no lo hagas.
+- Tratarlo como una pieza aparte: es el modo `login` de `iswc-session-menu`.
+- Importar `./login-dropdown.js`: el módulo es `session-menu.js`.
+- Esperar `iswc-logout` en este tag: el alias es solo el acceso.
 
 ## Reglas para LLM
 
+- Usar la pieza canónica (`iswc-session-menu`) en código nuevo.
 - Nada de fetch ni tokens dentro del tag; la app resuelve con el evento.
 - Mismo nombre de evento que `<iswc-login>` (`iswc-login-submit`); distingue por `detail.mode`.
 - `choices` generaliza "terceros/empresas": no añadas campos de dominio.
 
 ## Fuentes
 
-- `src/components/layout/login-dropdown.ts`, `login-dropdown.scss`.
-- Spec: [`agents/specs/app-shell/spec.md`](../../../agents/specs/app-shell/spec.md).
+- [JavaScript](./session-menu.ts)
+- [CSS](./session-menu.scss)
+- [Preview](./login-dropdown.json)
