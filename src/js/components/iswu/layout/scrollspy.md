@@ -22,7 +22,7 @@ Resaltar en un índice propio la sección visible al desplazarse.
 
 ## Cuándo no usarlo
 
-Una página documental completa: `iswc-doc-layout` ya lo trae resuelto.
+Una página documental completa: el layout del plugin `iswc-docs-kit` ya lo trae resuelto.
 
 ## Importación
 

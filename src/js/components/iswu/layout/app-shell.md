@@ -24,7 +24,7 @@ ningún backend. Contrato WHAT: [`agents/specs/app-shell/spec.md`](../../../agen
 
 ## Cuándo no usarlo
 
-- Páginas de documentación con índice lateral: usa `<iswc-doc-layout>`.
+- Páginas de documentación con índice lateral: usa `<docs-layout>` (plugin `iswc-docs-kit`).
 - Contenido que debe scrollear con el documento (landing larga, artículo): no hace falta armazón.
 - Un panel dentro de otra página: el shell asume el alto completo del viewport (cámbialo con
   `--iswc-shell-height` si de verdad lo necesitas).

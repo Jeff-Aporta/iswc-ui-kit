@@ -30,7 +30,7 @@ export const SHELL_CRITICO = ['iswc-icon'] as const satisfies readonly (typeof K
 export const PREFIJO = 'iswu';
 
 /** Componentes transversales del plugin (los que no son de una vista concreta). */
-export const APP_TAGS: readonly string[] = ['iswc-button-group', 'iswc-button', 'iswc-check-icon-button', 'iswc-context-menu', 'iswc-copy-button', 'iswc-dropdown-item', 'iswc-dropdown', 'iswc-fab', 'iswc-opciones', 'iswc-share-button', 'iswc-speed-dial', 'iswc-code', 'iswc-badge', 'iswc-cdn-snippet', 'iswc-confirm-modal', 'iswc-empty-state', 'iswc-loading', 'iswc-palette-selector', 'iswc-popconfirm', 'iswc-prefs-clear', 'iswc-progress-bar', 'iswc-progress-ring', 'iswc-skeleton', 'iswc-spinner', 'iswc-status-pill', 'iswc-stream-bubble', 'iswc-tag', 'iswc-theme-toggle', 'iswc-toast-item', 'iswc-toast', 'iswc-tooltip', 'iswc-checkbox', 'iswc-color-picker', 'iswc-combobox', 'iswc-doc-editor', 'iswc-dropzone', 'iswc-duration-picker', 'iswc-file-input', 'iswc-full-calendar', 'iswc-inline-edit', 'iswc-input', 'iswc-masked-input', 'iswc-mention', 'iswc-option', 'iswc-pin-input', 'iswc-radio-group', 'iswc-radio', 'iswc-rating', 'iswc-rte', 'iswc-select', 'iswc-signature', 'iswc-slider', 'iswc-switch', 'iswc-tenant-selector', 'iswc-textarea', 'iswc-time-range-dial', 'iswc-heading', 'iswc-app-shell', 'iswc-callout', 'iswc-card', 'iswc-demo', 'iswc-details', 'iswc-dialog', 'iswc-divider', 'iswc-doc-demo', 'iswc-doc-layout', 'iswc-dock', 'iswc-drawer', 'iswc-login-dropdown', 'iswc-login-gate', 'iswc-login', 'iswc-main', 'iswc-md-docs-vault', 'iswc-page-header', 'iswc-preview-component', 'iswc-preview-controls', 'iswc-scrollspy', 'iswc-session-menu', 'iswc-split-panel', 'iswc-app-nav', 'iswc-breadcrumb-item', 'iswc-breadcrumb', 'iswc-carousel', 'iswc-doc-index', 'iswc-mega-menu', 'iswc-pager', 'iswc-pagination', 'iswc-scroller', 'iswc-stepper', 'iswc-tab-group', 'iswc-tree', 'iswc-command-palette', 'iswc-json-dialog', 'iswc-semantic-search', 'iswc-window', 'iswc-opcion', 'iswc-speed-dial-action', 'iswc-date-input', 'iswc-date-range-input', 'iswc-time-input', 'iswc-dock-item', 'iswc-carousel-item', 'iswc-stepper-step', 'iswc-tab-panel', 'iswc-tab', 'iswc-tree-item', 'iswc-ai-tool', 'iswc-avatar', 'iswc-barcode-scanner', 'iswc-barcode', 'iswc-figure', 'iswc-image-editor', 'iswc-media-recorder', 'iswc-parallax-collage', 'iswc-person', 'iswc-qrcode', 'iswc-speech', 'iswc-theme-img', 'iswc-video-playlist', 'iswc-video', 'iswc-csv-edit', 'iswc-csv-view', 'iswc-docx-view', 'iswc-file-edit', 'iswc-file-view', 'iswc-pptx-view', 'iswc-txt-edit', 'iswc-txt-view', 'iswc-pdf-viewer'];
+export const APP_TAGS: readonly string[] = ['iswc-button-group', 'iswc-button', 'iswc-check-icon-button', 'iswc-context-menu', 'iswc-copy-button', 'iswc-dropdown-item', 'iswc-dropdown', 'iswc-fab', 'iswc-opciones', 'iswc-share-button', 'iswc-speed-dial', 'iswc-code', 'iswc-badge', 'iswc-cdn-snippet', 'iswc-confirm-modal', 'iswc-empty-state', 'iswc-loading', 'iswc-palette-selector', 'iswc-popconfirm', 'iswc-prefs-clear', 'iswc-progress-bar', 'iswc-progress-ring', 'iswc-skeleton', 'iswc-spinner', 'iswc-status-pill', 'iswc-stream-bubble', 'iswc-tag', 'iswc-theme-toggle', 'iswc-toast-item', 'iswc-toast', 'iswc-tooltip', 'iswc-checkbox', 'iswc-color-picker', 'iswc-combobox', 'iswc-doc-editor', 'iswc-dropzone', 'iswc-duration-picker', 'iswc-file-input', 'iswc-full-calendar', 'iswc-inline-edit', 'iswc-input', 'iswc-masked-input', 'iswc-mention', 'iswc-option', 'iswc-pin-input', 'iswc-radio-group', 'iswc-radio', 'iswc-rating', 'iswc-rte', 'iswc-select', 'iswc-signature', 'iswc-slider', 'iswc-switch', 'iswc-tenant-selector', 'iswc-textarea', 'iswc-time-range-dial', 'iswc-heading', 'iswc-app-shell', 'iswc-callout', 'iswc-card', 'iswc-demo', 'iswc-details', 'iswc-dialog', 'iswc-divider', 'iswc-doc-demo', 'iswc-dock', 'iswc-drawer', 'iswc-login-dropdown', 'iswc-login-gate', 'iswc-login', 'iswc-main', 'iswc-page-header', 'iswc-preview-component', 'iswc-preview-controls', 'iswc-scrollspy', 'iswc-session-menu', 'iswc-split-panel', 'iswc-app-nav', 'iswc-breadcrumb-item', 'iswc-breadcrumb', 'iswc-carousel', 'iswc-mega-menu', 'iswc-pager', 'iswc-pagination', 'iswc-scroller', 'iswc-stepper', 'iswc-tab-group', 'iswc-tree', 'iswc-command-palette', 'iswc-json-dialog', 'iswc-semantic-search', 'iswc-window', 'iswc-opcion', 'iswc-speed-dial-action', 'iswc-date-input', 'iswc-date-range-input', 'iswc-time-input', 'iswc-dock-item', 'iswc-carousel-item', 'iswc-stepper-step', 'iswc-tab-panel', 'iswc-tab', 'iswc-tree-item', 'iswc-ai-tool', 'iswc-avatar', 'iswc-barcode-scanner', 'iswc-barcode', 'iswc-figure', 'iswc-image-editor', 'iswc-media-recorder', 'iswc-parallax-collage', 'iswc-person', 'iswc-qrcode', 'iswc-speech', 'iswc-theme-img', 'iswc-video-playlist', 'iswc-video', 'iswc-csv-edit', 'iswc-csv-view', 'iswc-docx-view', 'iswc-file-edit', 'iswc-file-view', 'iswc-pptx-view', 'iswc-txt-edit', 'iswc-txt-view', 'iswc-pdf-viewer'];
 
 /**
  * Tags que YA NO son componentes publicos: son el puente de los nombres viejos (el picker, el
@@ -132,7 +132,6 @@ export const RUTAS: Record<string, string> = {
   'iswc-dialog': 'js/components/iswu/layout/dialog',
   'iswc-divider': 'js/components/iswu/layout/divider',
   'iswc-doc-demo': 'js/components/iswu/layout/doc-demo',
-  'iswc-doc-layout': 'js/components/iswu/layout/doc-layout',
   'iswc-dock-item': 'js/components/iswu/layout/dock',
   'iswc-dock': 'js/components/iswu/layout/dock',
   'iswc-drawer': 'js/components/iswu/layout/drawer',
@@ -141,7 +140,6 @@ export const RUTAS: Record<string, string> = {
   'iswc-login-gate': 'js/components/iswu/layout/login-gate',
   'iswc-login': 'js/components/iswu/layout/login',
   'iswc-main': 'js/components/iswu/layout/main',
-  'iswc-md-docs-vault': 'js/components/iswu/layout/md-docs-vault',
   'iswc-page-header': 'js/components/iswu/layout/page-header',
   'iswc-preview-component': 'js/components/iswu/layout/preview-component',
   'iswc-preview-controls': 'js/components/iswu/layout/preview-controls',
@@ -153,7 +151,6 @@ export const RUTAS: Record<string, string> = {
   'iswc-breadcrumb': 'js/components/iswu/navigation/breadcrumb',
   'iswc-carousel-item': 'js/components/iswu/navigation/carousel',
   'iswc-carousel': 'js/components/iswu/navigation/carousel',
-  'iswc-doc-index': 'js/components/iswu/navigation/doc-index',
   'iswc-mega-menu': 'js/components/iswu/navigation/mega-menu',
   'iswc-pager': 'js/components/iswu/navigation/pager',
   'iswc-pagination': 'js/components/iswu/navigation/pagination',

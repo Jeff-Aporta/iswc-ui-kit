@@ -25,8 +25,6 @@ Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 | `iswc-page-header` | Page Header | [page-header.md](page-header.md) |
 | `iswc-dock` | Dock | [dock.md](dock.md) |
 | `iswc-dock-item` | Dock Item | [dock-item.md](dock-item.md) |
-| `iswc-doc-layout` | Doc Layout | [doc-layout.md](doc-layout.md) |
-| `iswc-md-docs-vault` | MD Docs Vault | [md-docs-vault.md](md-docs-vault.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio

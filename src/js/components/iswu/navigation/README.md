@@ -9,7 +9,6 @@ Navegacion: menus, migas, pestañas, paginacion y arboles.
 |---|---|---|
 | `iswc-breadcrumb` | Breadcrumb | [breadcrumb.md](breadcrumb.md) |
 | `iswc-pager` | Pager | [pager.md](pager.md) |
-| `iswc-doc-index` | Doc Index | [doc-index.md](doc-index.md) |
 | `iswc-breadcrumb-item` | Breadcrumb Item | [breadcrumb-item.md](breadcrumb-item.md) |
 | `iswc-app-nav` | App Nav | [app-nav.md](app-nav.md) |
 | `iswc-tab-group` | Tab Group | [tab-group.md](tab-group.md) |

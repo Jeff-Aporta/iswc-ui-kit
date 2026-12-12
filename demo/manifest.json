@@ -284,10 +284,6 @@
     "file": "../src/js/components/iswu/layout/doc-demo.json?v=eb81d9e6"
   },
   {
-    "tag": "iswc-doc-layout",
-    "file": "../src/js/components/iswu/layout/doc-layout.json?v=5b8ab8bd"
-  },
-  {
     "tag": "iswc-dock",
     "file": "../src/js/components/iswu/layout/dock.json?v=22e584b5"
   },
@@ -310,10 +306,6 @@
   {
     "tag": "iswc-main",
     "file": "../src/js/components/iswu/layout/main.json?v=800e026e"
-  },
-  {
-    "tag": "iswc-md-docs-vault",
-    "file": "../src/js/components/iswu/layout/md-docs-vault.json?v=276e9275"
   },
   {
     "tag": "iswc-page-header",
@@ -354,10 +346,6 @@
   {
     "tag": "iswc-carousel",
     "file": "../src/js/components/iswu/navigation/carousel.json?v=0630d2b9"
-  },
-  {
-    "tag": "iswc-doc-index",
-    "file": "../src/js/components/iswu/navigation/doc-index.json?v=646c170e"
   },
   {
     "tag": "iswc-mega-menu",

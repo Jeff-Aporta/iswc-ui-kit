@@ -1,1 +1,0 @@
-import{z as t}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs";var e=t.record(t.string(),t.union([t.string(),t.array(t.string())])),o=t.object({ruta:t.string(),titulo:t.string(),meta:e}),r=t.array(t.string().regex(/\.md$/i,"cada hoja es un .md"));export{r as MdDocsVaultListaSchema};
