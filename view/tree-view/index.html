@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de iswc-tree-view · Kit de interfaz ISWC</title>
+<meta name="robots" content="noindex">
+<!-- Vista aislada (QA): mismo kit, mismo pin y mismo arranque que la demo de la raíz. -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-IWTBF5BV.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RH7WVA37.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WBWRZRBB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/navigation/tree-view.min.mjs?v=9vm593">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=wsqoah">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=tz949p"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // Mismo arranque que la demo: marca `data-app-ready` al terminar (watchdog de 6 s).
+  const L = globalThis.iswcLoader;
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 6000);
+  try {
+    // 1. La base de datos de la prueba: el motor de navegador de DER (IndexedDB, con respaldo en localStorage),
+    //    importado por CDN con el SHA pinado y resuelto por el import map de esta pagina.
+    const { crearMotorNavegador } = await import('@der/navegador');
+    const ENTIDADES = [{
+      plural: 'nodos',
+      singular: 'nodo',
+      schema: {
+        columns: {
+          id: { type: 'string', pk: true, length: 40 },
+          etiqueta: { type: 'string', length: 80 },
+          tipo: { type: 'string', length: 20 },
+          padre: { type: 'string', length: 40 },
+          orden: { type: 'int' },
+          estado: { type: 'string', length: 20 },
+        },
+      },
+    }];
+    const SEMILLA = [
+      { id: 'terraza', etiqueta: 'Terraza', tipo: 'sector', padre: null, orden: 0, estado: null },
+      { id: 'm1', etiqueta: 'Mesa 1', tipo: 'mesa', padre: 'terraza', orden: 0, estado: 'ocupada' },
+      { id: 'm2', etiqueta: 'Mesa 2', tipo: 'mesa', padre: 'terraza', orden: 1, estado: 'libre' },
+      { id: 'barra', etiqueta: 'Barra', tipo: 'sector', padre: null, orden: 1, estado: null },
+      { id: 'm4', etiqueta: 'Mesa 4', tipo: 'mesa', padre: 'barra', orden: 0, estado: 'libre' },
+      { id: 'balcon', etiqueta: 'Balcón', tipo: 'sector', padre: null, orden: 2, estado: null },
+      { id: 'salon', etiqueta: 'Salón', tipo: 'sector', padre: null, orden: 3, estado: null },
+      { id: 'm6', etiqueta: 'Mesa 6', tipo: 'mesa', padre: 'salon', orden: 0, estado: 'reservada' },
+    ];
+    const motor = crearMotorNavegador({ base: 'prueba-tree-view', entidades: ENTIDADES });
+    await motor.abrir();
+    const filas = await motor.listar('nodos');
+    if (!filas.length) for (const fila of SEMILLA) await motor.insertar('nodos', fila);
+
+    // 2. El componente: la jerarquia con arrastre y el estado por mesa.
+    const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=wsqoah');
+    await L.load(...KIT_TAGS, 'iswc-tree-view');
+
+    // 3. El registro de lo que pasa (los eventos del componente).
+    const registro = document.getElementById('registro');
+    const anotar = (texto) => {
+      if (!registro) return;
+      registro.textContent = texto;
+    };
+    const arbol = document.getElementById('arbol');
+    arbol?.addEventListener('iswc-tree-view-move', (e) => {
+      const d = e.detail ?? {};
+      anotar(`movida: ${d.etiqueta} · ${d.from ?? 'raíz'} → ${d.to || 'raíz'} · estado: ${d.estado ?? 'sin estado'}`);
+    });
+    arbol?.addEventListener('iswc-tree-view-state', (e) => {
+      const d = e.detail ?? {};
+      anotar(`estado: ${d.etiqueta} · ${d.anterior ?? 'sin estado'} → ${d.estado ?? 'sin estado'}`);
+    });
+    window.__arbolListo = true;
+  } catch (error) {
+    console.error('[prueba tree-view]', error);
+  } finally {
+    clearTimeout(watchdog);
+    listo();
+  }
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 1.5em; max-inline-size: 60em; }
+  h1 { font-size: 1.25em; }
+  h2 { font-size: 1em; margin-block-start: 1.5em; }
+  .nota { opacity: 0.75; font-size: 0.875em; }
+  .registro { font-family: ui-monospace, monospace; font-size: 0.875em; opacity: 0.85; }
+</style>
+</head>
+<body>
+  <h1>iswc-tree-view · arrastre de mesa entre sectores y estado por mesa</h1>
+  <p class="nota">
+    Arrastra una mesa de un sector a otro (con el puntero: suéltala en el sector de destino).
+    La mesa conserva su estado (libre, ocupada, reservada) y la base de datos del navegador lo recuerda.
+  </p>
+
+  <h2>Salón</h2>
+  <iswc-tree-view id="arbol" base="prueba-tree-view" selection="single"></iswc-tree-view>
+  <p class="registro" id="registro">—</p>
+</body>
+</html>

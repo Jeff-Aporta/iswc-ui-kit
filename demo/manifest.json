@@ -392,6 +392,10 @@
     "file": "../src/js/components/iswu/navigation/tree.json?v=b2bad41b"
   },
   {
+    "tag": "iswc-tree-view",
+    "file": "../src/js/components/iswu/navigation/tree-view.json?v=2bd6c526"
+  },
+  {
     "tag": "iswc-command-palette",
     "file": "../src/js/components/iswu/overlays/command-palette.json?v=14643fc3"
   },

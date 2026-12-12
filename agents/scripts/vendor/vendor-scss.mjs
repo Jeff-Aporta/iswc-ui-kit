@@ -26,12 +26,24 @@ const ARCHIVOS = {
   'src/core/focus-ring.scss': 'focus-ring.scss',
 };
 const sello = new Date().toISOString();
+let deCaché = 0;
 for (const [origen, destino] of Object.entries(ARCHIVOS)) {
+  const salida = join(RAIZ, '.cache', 'iswc-base', 'scss', destino);
+  // El parcial de un SHA es inmutable: si la caché ya lo tiene de ESE pin, no se vuelve a bajar (y el build
+  // sigue funcionando sin red). Con otro pin, se vuelve a traer.
+  try {
+    const cabecera = readFileSync(salida, 'utf8').split('\n', 1)[0] ?? '';
+    if (cabecera.includes(`${repo}@${sha}`)) {
+      deCaché++;
+      continue;
+    }
+  } catch {
+    /* no hay caché: se trae */
+  }
   const url = `https://cdn.jsdelivr.net/gh/${repo}@${sha}/${origen}`;
   const r = await fetch(url);
   if (!r.ok) throw new Error(`vendor-scss: ${r.status} ${url}`);
-  const salida = join(RAIZ, '.cache', 'iswc-base', 'scss', destino);
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, `// @vendor ${sello} ${repo}@${sha} ${origen}\n${await r.text()}`);
 }
-console.log(`[vendor:scss] ${Object.keys(ARCHIVOS).length} parciales <- ${repo}@${sha.slice(0, 12)}`);
+console.log(`[vendor:scss] ${Object.keys(ARCHIVOS).length} parciales <- ${repo}@${sha.slice(0, 12)}${deCaché ? ` (${deCaché} de caché)` : ''}`);
