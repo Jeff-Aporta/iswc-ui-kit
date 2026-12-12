@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El cliente activo, su jerarquía y su alcance de datos · iswc-tenant-selector</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del selector de cliente: las cadenas, las zonas y los locales se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=td8y03">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=kmychu"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del selector de cliente: siembra las cadenas, las zonas y los locales en la base de datos
+  // del navegador (motor de DER por CDN, con el SHA pinado) y pinta el selector con su jerarquía y su alcance.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-tenant-selector');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador del selector (la jerarquía: cadena → zona → local).
+    const BASE = 'iswc-demo-tenant-selector';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      nombre: { type: 'string', length: 60 },
+      padre_id: { type: 'string', length: 40 },
+      alcance: { type: 'string', length: 120 },
+      datos: { type: 'string', length: 80 },
+    };
+    const ENTIDADES = [
+      { plural: 'cadenas', singular: 'cadena', schema: { columns: { ...COLUMNAS } } },
+      { plural: 'zonas', singular: 'zona', schema: { columns: { ...COLUMNAS } } },
+      { plural: 'locales', singular: 'local', schema: { columns: { ...COLUMNAS } } },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const FILAS = [
+      { tabla: 'cadenas', id: 'c1', nombre: 'Cadena Norte', padre_id: '', alcance: 'Todos los locales de la cadena', datos: '12 locales' },
+      { tabla: 'zonas', id: 'z1', nombre: 'Zona Centro', padre_id: 'c1', alcance: 'Los locales de la zona', datos: '4 locales' },
+      { tabla: 'locales', id: 'l1', nombre: 'Local Centro', padre_id: 'z1', alcance: 'Solo este local', datos: 'ventas, mesas y caja' },
+      { tabla: 'locales', id: 'l2', nombre: 'Local Norte', padre_id: 'z1', alcance: 'Solo este local', datos: 'ventas y delivery' },
+      { tabla: 'cadenas', id: 'c2', nombre: 'Cadena Sur', padre_id: '', alcance: 'Todos los locales de la cadena', datos: '6 locales' },
+      { tabla: 'locales', id: 'l3', nombre: 'Local Sur', padre_id: 'c2', alcance: 'Solo este local', datos: 'ventas, mesas y caja' },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las cadenas, las zonas y los locales.
+    const sembradas = await motor.listar('cadenas');
+    if (!sembradas.length) {
+      for (const fila of FILAS) {
+        await motor.insertar(fila.tabla, {
+          id: fila.id,
+          nombre: fila.nombre,
+          padre_id: fila.padre_id,
+          alcance: fila.alcance,
+          datos: fila.datos,
+        });
+      }
+    }
+
+    // Las opciones del selector: la jerarquía tal como está en la base de datos del navegador.
+    const opciones = [];
+    for (const tabla of ['cadenas', 'zonas', 'locales']) {
+      const filas = await motor.listar(tabla);
+      for (const fila of filas) {
+        opciones.push({
+          id: fila.id,
+          nombre: fila.nombre,
+          padreId: fila.padre_id || undefined,
+          alcance: fila.alcance,
+          datos: fila.datos,
+        });
+      }
+    }
+
+    // El log (lo que ve el usuario: el cambio de cliente y lo que avisa).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+
+    // El selector principal: el de la app, con su jerarquía y su alcance.
+    const principal = document.querySelector('#selector');
+    principal.props = { opciones, activa: 'l1' };
+    principal.addEventListener('iswc-tenant-change', (e) => {
+      anotar(`cambio: ${e.detail.id} · ${(e.detail.jerarquia || []).join(' › ')}`);
+      principal.props = { activa: e.detail.id };
+    });
+
+    // Las variantes: sin jerarquía, sin alcance, sin opciones y sin jerarquía pero con alcance.
+    const sinJerarquia = document.querySelector('#sin-jerarquia');
+    sinJerarquia.props = { opciones, activa: 'l1', jerarquia: 'oculta' };
+    const sinAlcance = document.querySelector('#sin-alcance');
+    sinAlcance.props = { opciones, activa: 'l1', alcance: 'oculta' };
+    const sinOpciones = document.querySelector('#sin-opciones');
+    sinOpciones.props = { opciones: [], activa: null };
+    const simple = document.querySelector('#simple');
+    simple.props = { opciones: [{ id: 'u1', nombre: 'Demo S.A.S.' }], activa: 'u1' };
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseTenant = BASE;
+    globalThis.selectorTenant = principal;
+    globalThis.opcionesTenant = opciones;
+    globalThis.leerLocalesTenant = async () => await motor.listar('locales');
+
+    document.documentElement.dataset.tenantSelectorReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-tenant-selector&gt;</code>: el cliente activo, su jerarquía y qué datos cambian</h1>
+    <p>Las cadenas, las zonas y los locales viven en la base de datos del navegador (motor de DER). El selector elige el cliente activo, muestra el camino (cadena › zona › local) y dice qué datos cambian con él.</p>
+  </header>
+
+  <section>
+    <h2>El selector de la app (con jerarquía y alcance)</h2>
+    <div class="fila">
+      <iswc-tenant-selector id="selector"></iswc-tenant-selector>
+    </div>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Variantes</h2>
+    <div class="fila">
+      <div>
+        <p>Sin jerarquía:</p>
+        <iswc-tenant-selector id="sin-jerarquia"></iswc-tenant-selector>
+      </div>
+      <div>
+        <p>Sin alcance:</p>
+        <iswc-tenant-selector id="sin-alcance"></iswc-tenant-selector>
+      </div>
+      <div>
+        <p>Sin opciones:</p>
+        <iswc-tenant-selector id="sin-opciones"></iswc-tenant-selector>
+      </div>
+      <div>
+        <p>Sin jerarquía en los datos (el selector simple):</p>
+        <iswc-tenant-selector id="simple"></iswc-tenant-selector>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

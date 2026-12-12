@@ -1,5 +1,9 @@
 @use 'kit' as *;
-/* <iswc-tenant-selector> — select compacto para la barra de la app. */
+/* <iswc-tenant-selector> — el cliente activo: el select, su jerarquía y el alcance de datos. */
 :host { display: inline-block; min-width: 0; font-family: var(--iswc-sans); }
 :host([hidden]) { @include oculto; }
+.contenedor { display: grid; gap: var(--iswc-space-2xs, .25em); justify-items: start; }
 .selector { --iswc-field-width: 100%; min-width: 10em; font-size: 0.9em; }
+.jerarquia { font-size: 0.8125em; }
+.alcance { display: flex; align-items: center; gap: var(--iswc-space-2xs, .25em); margin: 0; font-size: 0.8125em; color: var(--iswc-text-soft); }
+.alcance-titulo { font-weight: 600; }

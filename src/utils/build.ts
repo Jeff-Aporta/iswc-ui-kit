@@ -43,7 +43,9 @@ const opts = {
     // La página de prueba del QR (el QR de cada mesa o caja, con su enlace y su caducidad).
     { archivo: 'view/qrcode/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // La página de prueba del calendario (la ficha de la reserva y la «R» de mesa reservada).
-    { archivo: 'view/full-calendar/index.html', kit: [...VISTA_KIT, 'iswc-button'], app: [MODULO_ARRANQUE] },
+    { archivo: 'view/full-calendar/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
+    // La página de prueba del selector de cliente (la jerarquía de locales y el alcance de datos).
+    { archivo: 'view/tenant-selector/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

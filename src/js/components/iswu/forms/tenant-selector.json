@@ -4,7 +4,7 @@
   "category": "forms",
   "title": "&lt;iswc-tenant-selector&gt;",
   "titleHtml": false,
-  "description": "Selector del cliente activo en apps con varios clientes.",
+  "description": "Selector del cliente activo: elige el cliente y dice su jerarquía y qué datos cambian.",
   "storageKey": "docs-iswc-tenant-selector",
   "events": [
     {
@@ -17,7 +17,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Selector del cliente activo (empresa, organización, espacio) para apps con varios clientes. Solo elige: la app guarda la elección y recarga lo que dependa de ella.",
+      "lede": "Selector del cliente activo (empresa, organización, espacio) para apps con varios clientes. Con las opciones en jerarquía (las que declaran padreId) muestra el camino del nodo activo y dice qué datos cambian con él.",
       "blocks": [
         {
           "kind": "demo",
@@ -30,16 +30,26 @@
               "control": "json",
               "prop": "props:opciones",
               "label": "opciones",
-              "default": "[\n  {\n    \"id\": 1,\n    \"nombre\": \"Demo S.A.S.\"\n  },\n  {\n    \"id\": 2,\n    \"nombre\": \"Otra empresa\"\n  }\n]"
+              "default": "[\n  {\n    \"id\": \"c1\",\n    \"nombre\": \"Cadena Norte\",\n    \"alcance\": \"Todos los locales de la cadena\",\n    \"datos\": \"12 locales\"\n  },\n  {\n    \"id\": \"z1\",\n    \"nombre\": \"Zona Centro\",\n    \"padreId\": \"c1\",\n    \"alcance\": \"Los locales de la zona\",\n    \"datos\": \"4 locales\"\n  },\n  {\n    \"id\": \"l1\",\n    \"nombre\": \"Local Centro\",\n    \"padreId\": \"z1\",\n    \"alcance\": \"Solo este local\",\n    \"datos\": \"ventas, mesas y caja\"\n  }\n]"
             },
             {
-              "control": "number",
+              "control": "text",
               "prop": "props:activa",
-              "label": "activa",
-              "default": 1,
-              "min": 1,
-              "max": 2,
-              "step": 1
+              "label": "activa"
+            },
+            {
+              "control": "select",
+              "prop": "props:jerarquia",
+              "label": "jerarquia",
+              "options": ["auto", "visible", "oculta"],
+              "default": "auto"
+            },
+            {
+              "control": "select",
+              "prop": "props:alcance",
+              "label": "alcance",
+              "options": ["auto", "visible", "oculta"],
+              "default": "auto"
             },
             {
               "control": "text",
