@@ -79,7 +79,9 @@
 .tip {
   position: absolute; z-index: 2; translate: -50% calc(-100% - 0.9em);
   padding: 0.25em 0.55em; border-radius: var(--iswc-radius-sm, 0.3em);
-  background: var(--iswc-tooltip-bg, #1f2328); color: var(--iswc-tooltip-fg, #fff);
+  /* Invertido respecto al tema (como el globo del <iswc-tooltip>): el fondo es el texto del tema y el
+     texto, el fondo elevado. Asi el globo se lee igual en oscuro y en claro. */
+  background: var(--iswc-tooltip-bg, var(--iswc-text)); color: var(--iswc-tooltip-fg, var(--iswc-bg-elev));
   font-size: max(0.75rem, 0.75em); font-weight: 600; white-space: nowrap; pointer-events: none;
   box-shadow: var(--iswc-shadow, 0 .3em 1em rgb(0 0 0 / 30%));
   &[data-lado="abajo"] { translate: -50% 0.9em; }
