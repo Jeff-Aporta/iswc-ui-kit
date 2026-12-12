@@ -332,10 +332,6 @@
     "file": "../src/js/components/iswu/layout/scrollspy.json?v=8afee742"
   },
   {
-    "tag": "iswc-server-api-docs",
-    "file": "../src/js/components/iswu/layout/server-api-docs.json?v=136e310b"
-  },
-  {
     "tag": "iswc-session-menu",
     "file": "../src/js/components/iswu/layout/session-menu.json?v=10802a02"
   },

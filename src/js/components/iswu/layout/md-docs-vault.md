@@ -26,7 +26,7 @@ compartibles. Es el `docs/index.html` de cualquier proyecto: la app solo pone la
 
 - Una sola página de markdown: usa `iswc-md-render`.
 - Un layout documental con contenido propio (no markdown): usa `iswc-doc-layout`.
-- La documentación de la API de un server (`GET /api/docs`): usa `iswc-server-api-docs`.
+- La documentación de la API de un server (`GET /api/docs`): usa el visor del plugin `iswc-docs-kit` (`<docs-app>`).
 
 ## Importación
 
