@@ -31,22 +31,22 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/props-element.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-D2YMXY3J.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-BFYXP3UF.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-N437IWH2.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-IHFIXIHE.mjs">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswm/estudio/iswm-estudio-medios.min.mjs?v=uka8sr">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=ccs131">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/person.min.mjs?v=vg5ol7">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=2b7gj8">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/person.min.mjs?v=wcyyge">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/qrcode.min.mjs?v=610afj">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/tag.min.mjs?v=dcbz23">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/layout/card.min.mjs?v=90kjdu">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=y8cb6s">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=t7ha5r">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=el75g4"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=moj44c"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">
   // Mismo arranque que la demo: marca `data-app-ready` al terminar (watchdog de 6 s).
@@ -54,7 +54,7 @@
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 6000);
   try {
-    const { KIT_TAGS, VIEW_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=y8cb6s');
+    const { KIT_TAGS, VIEW_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=t7ha5r');
     await L.load(...KIT_TAGS, ...VIEW_TAGS.estudio);
   } finally {
     clearTimeout(watchdog);

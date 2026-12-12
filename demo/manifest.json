@@ -137,11 +137,11 @@
   },
   {
     "tag": "iswc-date-picker",
-    "file": "../src/js/components/iswu/forms/date-picker.json?v=4c9b1c3e"
+    "file": "../src/js/components/iswu/forms/date-picker.json?v=fe5cef11"
   },
   {
     "tag": "iswc-date-range-picker",
-    "file": "../src/js/components/iswu/forms/date-range-picker.json?v=a7a531dd"
+    "file": "../src/js/components/iswu/forms/date-range-picker.json?v=958f0f3e"
   },
   {
     "tag": "iswc-digital-clock",
@@ -185,7 +185,7 @@
   },
   {
     "tag": "iswc-month-calendar",
-    "file": "../src/js/components/iswu/forms/month-calendar.json?v=fcd809f2"
+    "file": "../src/js/components/iswu/forms/month-calendar.json?v=f5026d5a"
   },
   {
     "tag": "iswc-option",
@@ -245,7 +245,7 @@
   },
   {
     "tag": "iswc-year-calendar",
-    "file": "../src/js/components/iswu/forms/year-calendar.json?v=954c396b"
+    "file": "../src/js/components/iswu/forms/year-calendar.json?v=21651672"
   },
   {
     "tag": "iswc-heading",
@@ -417,11 +417,11 @@
   },
   {
     "tag": "iswc-date-field",
-    "file": "../src/js/components/iswu/forms/date-field.json?v=2011e6f4"
+    "file": "../src/js/components/iswu/forms/date-field.json?v=d5e8c5d3"
   },
   {
     "tag": "iswc-date-input",
-    "file": "../src/js/components/iswu/forms/date-input.json?v=de72fac9"
+    "file": "../src/js/components/iswu/forms/date-input.json?v=c17f40c1"
   },
   {
     "tag": "iswc-date-range-input",
@@ -429,11 +429,11 @@
   },
   {
     "tag": "iswc-date-time-field",
-    "file": "../src/js/components/iswu/forms/date-time-field.json?v=43d9ef6e"
+    "file": "../src/js/components/iswu/forms/date-time-field.json?v=0ac65a07"
   },
   {
     "tag": "iswc-date-time-input",
-    "file": "../src/js/components/iswu/forms/date-time-input.json?v=06e4762a"
+    "file": "../src/js/components/iswu/forms/date-time-input.json?v=3b828060"
   },
   {
     "tag": "iswc-time-field",
