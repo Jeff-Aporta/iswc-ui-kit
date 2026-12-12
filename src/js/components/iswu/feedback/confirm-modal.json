@@ -4,9 +4,19 @@
   "category": "feedback",
   "title": "&lt;iswc-confirm-modal&gt;",
   "titleHtml": false,
-  "description": "Diálogo de confirmación con mensaje y botones de aceptar y cancelar que resuelve la decisión del usuario.",
+  "description": "Alias de <iswc-dialog> en modo confirmación: el mensaje, los botones de aceptar y cancelar y la verificación de texto los pone el diálogo (grupo 9 del plan del ecosistema, 11-dic-2026). Puente hasta el 11-dic-2027.",
   "storageKey": "docs-iswc-confirm-modal",
   "events": [
+    {
+      "name": "iswc-dialog-confirm",
+      "detail": "{ trigger: HTMLElement | null }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-dialog-cancel",
+      "detail": "{ trigger: HTMLElement | null }",
+      "cancelable": false
+    },
     {
       "name": "iswc-confirm-show",
       "detail": "{ trigger: HTMLElement | null }",
@@ -138,6 +148,14 @@
           ],
           "rows": [
             [
+              "<code>mode</code>",
+              "El alias es la confirmación: no hace falta ponerlo."
+            ],
+            [
+              "<code>verify-text</code>",
+              "Texto que hay que escribir para poder aceptar."
+            ],
+            [
               "<code>for</code>",
               "id del trigger que abre el modal."
             ],
@@ -167,6 +185,14 @@
           ],
           "rows": [
             [
+              "<code>iswc-dialog-confirm</code>",
+              "El usuario acepta (evento del diálogo)."
+            ],
+            [
+              "<code>iswc-dialog-cancel</code>",
+              "El usuario cancela (evento del diálogo)."
+            ],
+            [
               "<code>iswc-confirm-show</code>",
               "Modal visible."
             ],
@@ -191,9 +217,8 @@
     "sections": {
       "anatomia": {
         "content": [
-          "Confirmación en modal centrado con backdrop. Para decisiones que",
-          "          merecen foco total. Si prefieres confirmar en línea sin tapar la",
-          "          pantalla, usa <code class=\"code\">&lt;iswc-popconfirm&gt;</code>."
+          "Alias de <code class=\"code\">&lt;iswc-dialog&gt;</code> en modo confirmación: una sola implementación",
+          "          (el diálogo). Puente hasta el 11-dic-2027; lo nuevo es <code class=\"code\">mode=\"confirm\"</code>."
         ]
       },
       "atributos": {

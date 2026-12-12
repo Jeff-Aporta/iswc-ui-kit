@@ -12,10 +12,14 @@ preview: ./confirm-modal.json
 
 ## Propósito
 
-Confirmación en modal centrado con backdrop. Es el complemento de
-`<iswc-popconfirm>`: donde el popconfirm ancla un popover al disparador y no
-bloquea el fondo, este abre un diálogo centrado, oscurece la página y exige
-una respuesta antes de seguir.
+Alias de `<iswc-dialog>` en modo confirmación: la implementación (mensaje,
+botones de aceptar y cancelar, verificación de texto) vive en el diálogo.
+Grupo 9 del plan del ecosistema (11-dic-2026): las confirmaciones son una
+sola pieza.
+
+El alias traduce los nombres viejos (`heading` → `label`, `iswc-confirm-*` →
+`iswc-dialog-*`) y se retira el 11-dic-2027. Lo nuevo es
+`<iswc-dialog mode="confirm">`.
 
 Este módulo registra `<iswc-confirm-modal>`.
 
@@ -51,8 +55,10 @@ import './confirm-modal.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `for` | string | Id del elemento disparador; al hacer click abre el modal. |
-| `heading` | string | Título del modal. Si falta, la cabecera se oculta. |
+| `heading` | string | Título del modal (el `label` del diálogo). Si falta, la cabecera se oculta. |
 | `message` | string | Texto principal; los saltos de línea se respetan. El slot `message` lo sustituye. |
+| `mode` | `dialog` / `confirm` | El alias es la confirmación: no hace falta ponerlo. |
+| `verify-text` | string | Texto que hay que escribir para poder aceptar. |
 | `open` | boolean | Controlado: presencia = visible. |
 | `color` | intent | Color del botón de aceptar por defecto (default `brand`; `danger` para borrar). |
 | `confirm-label` | string | Texto del botón de aceptar por defecto (default `Aceptar`). |
@@ -76,6 +82,8 @@ No declara propiedades reflejadas propias; se opera por atributos y métodos.
 
 | Evento | detail | cancelable |
 | --- | --- | --- |
+| `iswc-dialog-confirm` | `{ trigger: HTMLElement \| null }` | no |
+| `iswc-dialog-cancel` | `{ trigger: HTMLElement \| null }` | no |
 | `iswc-confirm-show` | `{ trigger: HTMLElement \| null }` | no |
 | `iswc-confirm-hide` | `{ trigger: HTMLElement \| null }` | no |
 | `iswc-confirm-confirm` | `{ trigger: HTMLElement \| null }` | no |
@@ -119,9 +127,12 @@ el.addEventListener('iswc-confirm-show', (e) => {
 | Part | Uso |
 | --- | --- |
 | `backdrop` | El fondo oscurecido a pantalla completa. |
-| `base` | La caja del modal. |
-| `heading` | El título. |
+| `dialog` | La caja del modal. |
+| `header` | La cabecera. |
+| `title` | El título. |
+| `body` | El cuerpo. |
 | `message` | El bloque de texto. |
+| `verify` | El campo de verificación de texto. |
 | `actions` | La fila de botones. |
 
 ### Custom states
@@ -148,7 +159,10 @@ No declara integración form-associated propia en este módulo.
 
 ## Comportamiento
 
-Al abrir, el foco va a Cancelar (WAI-APG alertdialog) y Tab da la vuelta dentro del modal sin salir a la página. Escape y el click en el velo cancelan. Un mensaje largo se desplaza dentro del modal y el pie queda siempre visible.
+Es el diálogo del kit en modo confirmación: modal con velo, foco atrapado,
+Escape que cancela y foco devuelto al cerrar. Al abrir, el foco va a Cancelar
+(o al campo de verificación, si la hay); el botón de aceptar solo se habilita
+cuando el texto escrito es el que hay que escribir.
 
 - Es una capa modal de la pila de `core/position.ts` (`abrirCapaModal`): el
   resto de la página queda `inert`, Tab no sale y Escape solo actúa si es la
@@ -162,10 +176,8 @@ Al abrir, el foco va a Cancelar (WAI-APG alertdialog) y Tab da la vuelta dentro 
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/popup-dismiss.js`](../../core/position.js)
+- [`../layout/dialog.js`](../layout/dialog.js) — la implementación (una sola).
 - [`../actions/button.js`](../actions/button.js)
-- [`./popconfirm.md`](./popconfirm.md) — la variante anclada, sin backdrop.
 
 Tags del módulo: `<iswc-confirm-modal>`.
 

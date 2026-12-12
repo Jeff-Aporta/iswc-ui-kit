@@ -4,9 +4,19 @@
   "category": "feedback",
   "title": "&lt;iswc-popconfirm&gt;",
   "titleHtml": false,
-  "description": "Confirmación ligera en un globo anclado al botón que la dispara, con aceptar y cancelar.",
+  "description": "Alias de <iswc-dialog> en modo confirmación: el mensaje, los botones de aceptar y cancelar y la verificación de texto los pone el diálogo (grupo 9 del plan del ecosistema, 11-dic-2026). Desde el 11-dic-2026 la confirmación es un diálogo, no un globo anclado. Puente hasta el 11-dic-2027.",
   "storageKey": "docs-iswc-popconfirm",
   "events": [
+    {
+      "name": "iswc-dialog-confirm",
+      "detail": "{ trigger: HTMLElement | null }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-dialog-cancel",
+      "detail": "{ trigger: HTMLElement | null }",
+      "cancelable": false
+    },
     {
       "name": "iswc-popconfirm-show",
       "detail": "{ trigger: HTMLElement | null }",
@@ -186,6 +196,14 @@
           ],
           "rows": [
             [
+              "<code>mode</code>",
+              "El alias es la confirmación: no hace falta ponerlo."
+            ],
+            [
+              "<code>verify-text</code>",
+              "Texto que hay que escribir para poder aceptar."
+            ],
+            [
               "<code>for</code>",
               "id del trigger."
             ],
@@ -219,6 +237,14 @@
           ],
           "rows": [
             [
+              "<code>iswc-dialog-confirm</code>",
+              "El usuario acepta (evento del diálogo)."
+            ],
+            [
+              "<code>iswc-dialog-cancel</code>",
+              "El usuario cancela (evento del diálogo)."
+            ],
+            [
               "<code>iswc-popconfirm-show</code>",
               "Popconfirm visible."
             ],
@@ -243,8 +269,8 @@
     "sections": {
       "anatomia": {
         "content": [
-          "Cuadro de confirmación rápido anclado a un botón. Sin modal, sin tapar",
-          "          la pantalla. Perfecto para \"¿Seguro que quieres borrar?\" en línea."
+          "Alias de <code class=\"code\">&lt;iswc-dialog&gt;</code> en modo confirmación: una sola implementación",
+          "          (el diálogo). Desde el 11-dic-2026 ya no es un globo anclado. Puente hasta el 11-dic-2027."
         ]
       },
       "atributos": {

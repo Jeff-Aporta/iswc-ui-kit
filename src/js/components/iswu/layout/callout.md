@@ -25,7 +25,7 @@ Avisos dentro del contenido que el usuario no debe pasar por alto: consejos, adv
 
 ## Cuándo no usarlo
 
-Confirmación momentánea de una acción: `iswc-toast`. Decisión que bloquea: `iswc-confirm-modal`.
+Confirmación momentánea de una acción: `iswc-toast`. Decisión que bloquea: `iswc-dialog` con `mode="confirm"`.
 
 ## Importación
 

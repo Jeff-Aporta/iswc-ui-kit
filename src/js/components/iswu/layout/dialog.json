@@ -27,6 +27,16 @@
       "name": "iswc-after-hide",
       "detail": "Record<string, never>",
       "cancelable": false
+    },
+    {
+      "name": "iswc-dialog-confirm",
+      "detail": "{ trigger: HTMLElement | null }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-dialog-cancel",
+      "detail": "{ trigger: HTMLElement | null }",
+      "cancelable": false
     }
   ],
   "sections": [
@@ -335,6 +345,46 @@
       ]
     },
     {
+      "id": "confirm",
+      "title": "Confirmación",
+      "lede": [
+        "Con <code class=\"code\">mode=\"confirm\"</code> el diálogo es LA pieza de confirmación del kit:",
+        "          mensaje, botones de aceptar y cancelar y, si se le pide, la verificación de texto.",
+        "          Los tags que antes la duplicaban (<code class=\"code\">&lt;iswc-confirm-modal&gt;</code>,",
+        "          <code class=\"code\">&lt;iswc-popconfirm&gt;</code>) son alias de este."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-button id=\"btnConfirmar\" color=\"danger\">Eliminar cuenta</iswc-button>",
+            "        <iswc-dialog id=\"dlgConfirmar\" for=\"btnConfirmar\" mode=\"confirm\" label=\"Eliminar cuenta\"",
+            "          message=\"Se borrarán todos tus datos. Esta acción no se puede deshacer.\"",
+            "          color=\"danger\" confirm-label=\"Sí, eliminar\">",
+            "        </iswc-dialog>"
+          ]
+        },
+        {
+          "kind": "html",
+          "html": [
+            "<iswc-button id=\"btnVerificar\" color=\"danger\">Borrar el registro</iswc-button>",
+            "        <iswc-dialog id=\"dlgVerificar\" for=\"btnVerificar\" mode=\"confirm\" label=\"Borrar el registro\"",
+            "          message=\"Escribe el nombre del registro para confirmar el borrado.\"",
+            "          verify-text=\"factura-2026-014\" color=\"danger\" confirm-label=\"Borrar\">",
+            "        </iswc-dialog>"
+          ]
+        },
+        {
+          "kind": "html",
+          "html": [
+            "<pre><code>const dlg = document.getElementById('dlgConfirmar');",
+            "  dlg.addEventListener('iswc-dialog-confirm', () => console.log('aceptado'));",
+            "  dlg.addEventListener('iswc-dialog-cancel', () => console.log('cancelado'));</code></pre>"
+          ]
+        }
+      ]
+    },
+    {
       "id": "reference",
       "title": "Referencia completa",
       "blocks": [
@@ -364,6 +414,38 @@
             [
               "<code>light-dismiss</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
               "Cierra al click fuera. (valor por defecto)"
+            ],
+            [
+              "<code>mode</code>",
+              "<code>dialog</code> (normal) o <code>confirm</code> (confirmación: mensaje, aceptar/cancelar y verificación)."
+            ],
+            [
+              "<code>message</code>",
+              "Texto de la confirmación (modo confirm)."
+            ],
+            [
+              "<code>confirm-label</code>",
+              "Texto del botón de aceptar (modo confirm)."
+            ],
+            [
+              "<code>cancel-label</code>",
+              "Texto del botón de cancelar (modo confirm)."
+            ],
+            [
+              "<code>color</code>",
+              "Color del botón de aceptar (modo confirm)."
+            ],
+            [
+              "<code>verify-text</code>",
+              "Texto que hay que escribir para poder aceptar (modo confirm)."
+            ],
+            [
+              "<code>verify-case-sensitive</code>",
+              "La verificación distingue mayúsculas."
+            ],
+            [
+              "<code>for</code>",
+              "Id del disparador: su click abre (o cierra) el diálogo."
             ]
           ]
         },
@@ -393,6 +475,18 @@
             [
               "<code>footer</code>",
               "Pie del diálogo."
+            ],
+            [
+              "<code>message</code>",
+              "Mensaje de la confirmación (modo confirm): gana sobre el atributo."
+            ],
+            [
+              "<code>confirm</code>",
+              "Botón de aceptar (modo confirm)."
+            ],
+            [
+              "<code>cancel</code>",
+              "Botón de cancelar (modo confirm)."
             ]
           ]
         },
@@ -452,6 +546,16 @@
               "<code>iswc-after-hide</code>",
               "no",
               "Tras la animación de cierre."
+            ],
+            [
+              "<code>iswc-dialog-confirm</code>",
+              "no",
+              "El usuario acepta (modo confirm)."
+            ],
+            [
+              "<code>iswc-dialog-cancel</code>",
+              "no",
+              "El usuario cancela: botón, Escape, velo o aspa (modo confirm)."
             ]
           ]
         },
@@ -568,6 +672,54 @@
             "desc": "Cierra al click fuera."
           },
           {
+            "name": "<code>mode</code>",
+            "type": "string",
+            "default": "<code>dialog</code>",
+            "desc": "<code>dialog</code> (normal) o <code>confirm</code> (confirmación)."
+          },
+          {
+            "name": "<code>message</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Texto de la confirmación (modo confirm)."
+          },
+          {
+            "name": "<code>confirm-label</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Texto del botón de aceptar (modo confirm)."
+          },
+          {
+            "name": "<code>cancel-label</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Texto del botón de cancelar (modo confirm)."
+          },
+          {
+            "name": "<code>color</code>",
+            "type": "string",
+            "default": "<code>brand</code>",
+            "desc": "Color del botón de aceptar (modo confirm)."
+          },
+          {
+            "name": "<code>verify-text</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Texto que hay que escribir para poder aceptar (modo confirm)."
+          },
+          {
+            "name": "<code>verify-case-sensitive</code>",
+            "type": "boolean",
+            "default": "false",
+            "desc": "La verificación distingue mayúsculas."
+          },
+          {
+            "name": "<code>for</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Id del disparador que abre el diálogo."
+          },
+          {
             "name": "<code>--width</code>",
             "default": "<code>500px</code>",
             "desc": "Ancho preferido."
@@ -615,6 +767,16 @@
             "evento": "<code>iswc-after-hide</code>",
             "cancelable": "no",
             "cuando": "Tras la animación de cierre."
+          },
+          {
+            "evento": "<code>iswc-dialog-confirm</code>",
+            "cancelable": "no",
+            "cuando": "El usuario acepta (modo confirm)."
+          },
+          {
+            "evento": "<code>iswc-dialog-cancel</code>",
+            "cancelable": "no",
+            "cuando": "El usuario cancela: botón, Escape, velo o aspa (modo confirm)."
           }
         ]
       },
@@ -631,6 +793,18 @@
           {
             "slot": "<code>header-actions</code>",
             "desc": "Acciones adicionales en el header."
+          },
+          {
+            "slot": "<code>message</code>",
+            "desc": "Mensaje de la confirmación (modo confirm)."
+          },
+          {
+            "slot": "<code>confirm</code>",
+            "desc": "Botón de aceptar (modo confirm)."
+          },
+          {
+            "slot": "<code>cancel</code>",
+            "desc": "Botón de cancelar (modo confirm)."
           },
           {
             "slot": "<code>footer</code>",

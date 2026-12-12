@@ -12,8 +12,14 @@ preview: ./popconfirm.json
 
 ## Propósito
 
-Cuadro de confirmación rápido anclado a un botón. Sin modal, sin tapar
-la pantalla. Perfecto para "¿Seguro que quieres borrar?" en línea.
+Alias de `<iswc-dialog>` en modo confirmación: la implementación (mensaje,
+botones de aceptar y cancelar, verificación de texto) vive en el diálogo.
+Grupo 9 del plan del ecosistema (11-dic-2026): las confirmaciones son una
+sola pieza.
+
+Desde el 11-dic-2026 la confirmación es un **diálogo**, no un globo anclado al
+disparador: `placement` y `hide-arrow` se aceptan y se ignoran. El alias se
+retira el 11-dic-2027; lo nuevo es `<iswc-dialog mode="confirm">`.
 
 Este módulo registra `<iswc-popconfirm>`.
 
@@ -51,8 +57,10 @@ import './popconfirm.js';
 | --- | --- | --- |
 | `for` | string | id del disparador; se busca en el mismo árbol (documento o shadow). El click abre o cierra. |
 | `message` | string | Texto de la pregunta. Si cambia, el globo se actualiza. El slot `message` lo sustituye. |
-| `placement` | `top` / `bottom` / `start` / `end` / `top-start` / `top-end` / `bottom-start` / `bottom-end` | Lado preferido (default `top`); si no cabe, voltea y se desplaza para quedar en pantalla. |
-| `hide-arrow` | boolean | Oculta la flecha. |
+| `mode` | `dialog` / `confirm` | El alias es la confirmación: no hace falta ponerlo. |
+| `verify-text` | string | Texto que hay que escribir para poder aceptar. |
+| `placement` | ignorado | Se acepta por compatibilidad: el diálogo no se ancla al disparador. |
+| `hide-arrow` | ignorado | Se acepta por compatibilidad: el diálogo no lleva flecha. |
 | `open` | boolean | Controlado: presencia = visible. `show()` y `hide()` solo lo ponen y quitan. |
 | `color` | intent | Color del botón de aceptar por defecto (default `brand`; `danger` para borrar). |
 | `confirm-label` | string | Texto del botón de aceptar por defecto (default `Aceptar`). |
@@ -78,6 +86,8 @@ import './popconfirm.js';
 
 | Evento | detail | cancelable |
 | --- | --- | --- |
+| `iswc-dialog-confirm` | `{ trigger: HTMLElement \| null }` | no |
+| `iswc-dialog-cancel` | `{ trigger: HTMLElement \| null }` | no |
 | `iswc-popconfirm-show` | `{ trigger: HTMLElement \| null }` | no |
 | `iswc-popconfirm-hide` | `{ trigger: HTMLElement \| null }` | no |
 | `iswc-popconfirm-confirm` | `{ trigger: HTMLElement \| null }` | no |
@@ -119,9 +129,10 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 
 | Part | Uso |
 | --- | --- |
-| `base` | Personalizable con `::part(base)`. |
-| `arrow` | Personalizable con `::part(arrow)`. |
+| `dialog` | Personalizable con `::part(dialog)`. |
+| `backdrop` | Personalizable con `::part(backdrop)`. |
 | `message` | Personalizable con `::part(message)`. |
+| `verify` | Personalizable con `::part(verify)`. |
 | `actions` | Personalizable con `::part(actions)`. |
 
 ### Custom states
@@ -148,7 +159,12 @@ No declara integración form-associated propia en este módulo.
 
 ## Comportamiento
 
-Vive en la capa superior (`popover="manual"`): se ve también sobre un `iswc-dialog`. Al abrir, el foco va a Cancelar; al cerrar vuelve a donde estaba. Cierra con Escape, con click fuera y con cualquiera de los dos botones. Todo lo que se ponga en los slots `confirm` y `cancel` dispara su evento al hacer click, sin atributos extra. Un mensaje largo se desplaza dentro del globo.
+Es el diálogo del kit en modo confirmación: modal con velo, foco atrapado,
+Escape que cancela y foco devuelto al cerrar. Al abrir, el foco va a Cancelar
+(o al campo de verificación, si la hay); el botón de aceptar solo se habilita
+cuando el texto escrito es el que hay que escribir. Todo lo que se ponga en
+los slots `confirm` y `cancel` dispara su evento al hacer click, sin atributos
+extra.
 
 Documentación de cabecera preservada desde fuente:
 

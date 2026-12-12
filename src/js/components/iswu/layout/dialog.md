@@ -10,37 +10,55 @@ preview: ./dialog.json
 ---
 # `<iswc-dialog>`
 
-## PropÃ³sito
+## Propósito
 
-Modal accesible que requiere la atenciÃ³n inmediata del usuario. Equivalente
+Modal accesible que requiere la atención inmediata del usuario. Equivalente
 a <dialog> nativo, con header, footer, animaciones,
 light-dismiss y API declarativa data-dialog="close".
 
-Este mÃ³dulo registra `<iswc-dialog>`.
+También es **la pieza de confirmación del kit** (grupo 9 del plan del
+ecosistema, 11-dic-2026): con `mode="confirm"` pinta el mensaje, los botones
+de aceptar y cancelar y, si se le pide, la verificación de texto. Los tags que
+antes la duplicaban (`<iswc-confirm-modal>`, `<iswc-popconfirm>`) son alias de
+este: una sola implementación.
 
-## CuÃ¡ndo usarlo
+Este módulo registra `<iswc-dialog>`.
 
-Estructura, superficies, overlays y navegaciÃ³n por regiones de contenido.
+## Cuándo usarlo
 
-## CuÃ¡ndo no usarlo
+Estructura, superficies, overlays y navegación por regiones de contenido.
+Para confirmar una acción: `mode="confirm"`.
+
+## Cuándo no usarlo
 
 No crear size colors; escalar mediante font-size contextual y em.
 
-## ImportaciÃ³n
+## Importación
 
 ```js
 import './dialog.js';
 ```
 
-## Ejemplo mÃ­nimo
+## Ejemplo mínimo
 
 ```html
 <iswc-button onclick="document.getElementById('dlg').open = true">Abrir</iswc-button>
-<iswc-dialog id="dlg" label="TÃ­tulo">
+<iswc-dialog id="dlg" label="Título">
 Contenido.
 <div slot="footer">
 <iswc-button data-dialog="close">Cancelar</iswc-button>
 </div>
+</iswc-dialog>
+```
+
+## Ejemplo de confirmación
+
+```html
+<iswc-button id="borrar">Borrar</iswc-button>
+<iswc-dialog id="dlg" for="borrar" mode="confirm" label="Borrar registro"
+message="Esta acción no se puede deshacer." color="danger" confirm-label="Sí, borrar">
+<iswc-button slot="cancel">Cancelar</iswc-button>
+<iswc-button slot="confirm" color="danger">Sí, borrar</iswc-button>
 </iswc-dialog>
 ```
 
@@ -52,14 +70,22 @@ Contenido.
 
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
-| `open` | boolean | Fuente define default/restricciÃ³n. |
-| `label` | string/segÃºn contrato | Fuente define default/restricciÃ³n. |
-| `without-header` | boolean | Fuente define default/restricciÃ³n. |
-| `light-dismiss` | boolean | Fuente define default/restricciÃ³n. |
-| `no-backdrop` | boolean | Sin velo: el diÃ¡logo se abre sin oscurecer la pÃ¡gina. Es la Ãºnica forma de quitar el backdrop. |
-| `backdrop-variant` | `none` | `basic` | `dim` | `blur` |\| `basic` | Default `basic` (oscuro + blur); `dim` solo oscuro, `blur` solo blur, `none` sin velo. `basic` = oscuridad + blur. Otros looks vÃ­a style/class. |
+| `open` | boolean | Si está abierto (reflected). |
+| `label` | string | Título en el header (a11y). |
+| `without-header` | boolean | Oculta el header y el botón de cerrar. |
+| `light-dismiss` | boolean | Cierra al hacer click fuera del diálogo. |
+| `no-backdrop` | boolean | Sin velo: el diálogo se abre sin oscurecer la página. Es la única forma de quitar el backdrop. |
+| `backdrop-variant` | `none` \| `basic` \| `dim` \| `blur` | Default `basic` (oscuro + blur); `dim` solo oscuro, `blur` solo blur, `none` sin velo. |
+| `mode` | `dialog` \| `confirm` | Default `dialog`. `confirm` añade mensaje, botones aceptar/cancelar y verificación. |
+| `message` | string | Texto de la confirmación (modo confirm). |
+| `confirm-label` | string | Texto del botón de aceptar (modo confirm). |
+| `cancel-label` | string | Texto del botón de cancelar (modo confirm). |
+| `color` | intent | Color del botón de aceptar (modo confirm): `brand` por defecto, `danger` para lo destructivo. |
+| `verify-text` | string | Texto que el usuario debe escribir para poder aceptar (modo confirm). |
+| `verify-case-sensitive` | boolean | La verificación distingue mayúsculas (por defecto no). |
+| `for` | string | Id del disparador: su click abre (o cierra) el diálogo. |
 
-#### Propiedades pÃºblicas
+#### Propiedades públicas
 
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
@@ -68,15 +94,27 @@ Contenido.
 | `withoutHeader` | lectura/escritura | Declarada por clase. |
 | `lightDismiss` | lectura/escritura | Declarada por clase. |
 | `noBackdrop` | lectura/escritura | Sin velo: quita el backdrop y el clic fuera deja de cerrar. |
-| `backdropVariant` | lectura/escritura | `none` \| `basic`. |
+| `backdropVariant` | lectura/escritura | `none` \| `basic` \| `dim` \| `blur`. |
+| `modo` | lectura/escritura | `dialog` \| `confirm`. |
+| `message` | lectura/escritura | Texto de la confirmación. |
+| `confirmLabel` | lectura/escritura | Texto del botón de aceptar. |
+| `cancelLabel` | lectura/escritura | Texto del botón de cancelar. |
+| `color` | lectura/escritura | Color del botón de aceptar. |
+| `verifyText` | lectura/escritura | Texto que hay que escribir para aceptar. |
+| `verifyCaseSensitive` | lectura/escritura | La verificación distingue mayúsculas. |
+| `triggerFor` | lectura/escritura | Id del disparador. |
+| `trigger` | lectura | El disparador (`for`), si lo hay. Va en el `detail` de los eventos. |
 
 ### Slots
 
 | Slot | Uso |
 | --- | --- |
-| `label` | Contenido proyectado. |
+| `label` | Contenido proyectado (header). |
 | `header-actions` | Contenido proyectado. |
-| `default` | Contenido proyectado. |
+| `default` | Contenido proyectado (body). |
+| `message` | Mensaje de la confirmación (modo confirm): gana sobre el atributo. |
+| `confirm` | Botón de aceptar (modo confirm). |
+| `cancel` | Botón de cancelar (modo confirm). |
 | `footer` | Contenido proyectado. |
 
 ### Eventos
@@ -89,39 +127,39 @@ Contenido.
 | `iswc-after-show` | `Record<string, never>` | no |
 | `iswc-hide` | `{ source: Element \| null }` | sí |
 | `iswc-after-hide` | `Record<string, never>` | no |
+| `iswc-dialog-confirm` | `{ trigger: HTMLElement \| null }` | no |
+| `iswc-dialog-cancel` | `{ trigger: HTMLElement \| null }` | no |
 
 <!-- /eventos -->
 
-
-| Evento | DescripciÃ³n |
+| Evento | Descripción |
 | --- | --- |
 | `iswc-hide` | Emitido justo antes de ocultarse (cancelable). |
-| `iswc-show` | Emitido justo antes de mostrarse (cancelable). |
-| `iswc-after-show` | Emitido tras finalizar la animaciÃ³n de apertura. |
-| `iswc-after-hide` | Emitido tras finalizar la animaciÃ³n de cierre. |
-
+| `iswc-show` | Emitido justo antes de mostrarse. |
+| `iswc-after-show` | Emitido tras finalizar la animación de apertura. |
+| `iswc-after-hide` | Emitido tras finalizar la animación de cierre. |
+| `iswc-dialog-confirm` | El usuario acepta (modo confirm). |
+| `iswc-dialog-cancel` | El usuario cancela: botón, Escape, velo o aspa (modo confirm). |
 
 <details>
 <summary>Ejemplo en vivo</summary>
 
 ```js
 const el = document.querySelector('iswc-dialog');
-el.addEventListener('iswc-hide', (e) => {
-  console.log('iswc-hide', e.detail);
+el.addEventListener('iswc-dialog-confirm', (e) => {
+  console.log('iswc-dialog-confirm', e.detail);
 });
 ```
 
 </details>
 
-### MÃ©todos y propiedades pÃºblicas
+### Métodos y propiedades públicas
 
-| MÃ©todo | Uso |
+| Método | Uso |
 | --- | --- |
-| `show()` | MÃ©todo pÃºblico declarado. |
-| `hide()` | MÃ©todo pÃºblico declarado. |
-| `toggle()` | MÃ©todo pÃºblico declarado. |
-
-Propiedades pÃºblicas aparecen en tabla anterior; APIs heredadas se verifican en dependencia base.
+| `show()` | Abre el diálogo. |
+| `hide()` | Cierra el diálogo. |
+| `toggle()` | Alterna el estado. |
 
 ### CSS parts
 
@@ -134,6 +172,9 @@ Propiedades pÃºblicas aparecen en tabla anterior; APIs heredadas se verifican 
 | `header-actions` | Personalizable con `::part(header-actions)`. |
 | `close-button` | Personalizable con `::part(close-button)`. |
 | `body` | Personalizable con `::part(body)`. |
+| `message` | Personalizable con `::part(message)`. |
+| `verify` | Personalizable con `::part(verify)`. |
+| `actions` | Personalizable con `::part(actions)`. |
 | `footer` | Personalizable con `::part(footer)`. |
 
 ### Custom states
@@ -144,83 +185,61 @@ No expone.
 
 | Token | Uso |
 | --- | --- |
-| `--width` | Token leÃ­do o definido por componente. |
-| `--spacing` | Token leÃ­do o definido por componente. |
-| `--iswc-space-l` | Token leÃ­do o definido por componente. |
-| `--show-duration` | Token leÃ­do o definido por componente. |
-| `--hide-duration` | Token leÃ­do o definido por componente. |
-| `--backdrop-color` | Token leÃ­do o definido por componente. |
-| `--_radius` | Token leÃ­do o definido por componente. |
-| `--iswc-radius` | Token leÃ­do o definido por componente. |
-| `--_shadow` | Token leÃ­do o definido por componente. |
-| `--iswc-bg` | Token leÃ­do o definido por componente. |
-| `--iswc-text` | Token leÃ­do o definido por componente. |
-| `--iswc-border` | Token leÃ­do o definido por componente. |
-| `--iswc-font-family` | Token leÃ­do o definido por componente. |
-| `--iswc-text-muted` | Token leÃ­do o definido por componente. |
-| `--iswc-bg-elev` | Token leÃ­do o definido por componente. |
-| `--iswc-focus` | Token leÃ­do o definido por componente. |
+| `--width` | Ancho preferido (default 31.25em). |
+| `--spacing` | Padding interno (default var(--iswc-space-l, 1em)). |
+| `--show-duration` | Duración de la animación de apertura. |
+| `--hide-duration` | Duración de la animación de cierre. |
+| `--backdrop-color` | Color del backdrop (override fino; basic ya trae uno). |
+| `--backdrop-blur` | Radio de blur cuando variant=basic. |
 
-### IntegraciÃ³n con formularios
+### Integración con formularios
 
-No declara integraciÃ³n form-associated propia en este mÃ³dulo.
+No declara integración form-associated propia en este módulo.
 
 ## Comportamiento
 
-DocumentaciÃ³n de cabecera preservada desde fuente:
+Todo el ciclo de vida (focus-trap, Escape, backdrop light-dismiss, restore de
+foco, `data-dialog="close"`, eventos) vive en `utils/modal-base.js`. Aquí sólo
+queda el chrome propio y las animaciones.
 
-> <iswc-dialog> â€” Web Component (vanilla, zero dependencies).
-> Modal sobre la pÃ¡gina que requiere atenciÃ³n inmediata del usuario. Equivalente
-> accesible a <dialog> nativo + wa-dialog (Web Awesome).
-> Atributos
->   open              boolean â€” si estÃ¡ abierto (reflected).
->   label             string  â€” tÃ­tulo en el header (a11y).
->   without-header    boolean â€” oculta el header y el botÃ³n de cerrar.
->   light-dismiss     boolean â€” cierra al hacer click fuera del diÃ¡logo.
-> Slots
->   (default)        contenido principal (body).
->   label            header label propio (gana sobre el atributo label).
->   header-actions   acciones adicionales en el header.
->   footer           pie, normalmente con botones.
-> MÃ©todos
->   show() / hide() / toggle()
-> Eventos
->   iswc-show        detail: {} â€” antes de abrir.
->   iswc-after-show  detail: {} â€” tras la animaciÃ³n de apertura.
->   iswc-hide        detail: { source } â€” antes de cerrar (cancelable).
->                  source = null (Escape) | elemento que disparÃ³ el cierre.
->   iswc-after-hide  detail: {} â€” tras la animaciÃ³n de cierre.
-> CSS Parts
->   dialog, header, title, close-button, header-actions, body, footer
-> CSS custom properties
->   --width          ancho preferido (default 500px)
->   --spacing        padding interno (default var(--iswc-space-l, 1rem))
->   --show-duration  duraciÃ³n de la animaciÃ³n de apertura
->   --hide-duration  duraciÃ³n de la animaciÃ³n de cierre
->   --backdrop-color color del backdrop
+En modo `confirm`:
+
+- El mensaje sale del atributo `message` o del slot `message` (el slot gana).
+- Los botones de aceptar y cancelar salen de los slots `confirm` y `cancel`,
+  o son los del propio diálogo (`<iswc-button>` con `color` y las etiquetas
+  `confirm-label` / `cancel-label`).
+- Con `verify-text` aparece un campo: el botón de aceptar solo se habilita
+  cuando lo escrito coincide (sin distinguir mayúsculas, salvo
+  `verify-case-sensitive`).
+- Al abrir, el foco va al campo de verificación si lo hay; si no, al botón de
+  cancelar (WAI-APG alertdialog).
+- Cerrar con Escape, el velo o la aspa es **cancelar**: emite
+  `iswc-dialog-cancel`.
+- El rol del diálogo pasa de `dialog` a `alertdialog` en modo confirmación.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/modal-base.js`](./utils/modal-base.js) â€” clase base con el ciclo
-  completo del modal (focus-trap, `Escape`, backdrop light-dismiss, restore de foco,
-  `data-*="close"`, eventos). AquÃ­ sÃ³lo queda el chrome y las animaciones.
+- [`./utils/modal-base.js`](./utils/modal-base.js) — clase base con el ciclo
+  completo del modal (focus-trap, `Escape`, backdrop light-dismiss, restore de
+  foco, `data-*="close"`, eventos). Aquí sólo queda el chrome y las animaciones.
+- [`../../feedback/confirm-modal.md`](../../feedback/confirm-modal.md) — alias.
+- [`../../feedback/popconfirm.md`](../../feedback/popconfirm.md) — alias.
 
-Tags del mÃ³dulo: `<iswc-dialog>`.
+Tags del módulo: `<iswc-dialog>`.
 
 ## Accesibilidad
 
-Preservar semÃ¡ntica, foco, teclado, labels y ARIA. ARIA detectado: `aria-modal`, `aria-label`, `aria-hidden`.
+Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-modal`, `aria-label`, `aria-hidden`.
 
 ## Ejemplo avanzado
 
 ```html
-<iswc-dialog without-header>â€¦</iswc-dialog>
+<iswc-dialog without-header>…</iswc-dialog>
 ```
 
 ## Errores comunes
 
-- Usar tag sin importar mÃ³dulo primero.
+- Usar tag sin importar módulo primero.
 - Inventar API por similitud con otro componente.
 - Pasar objeto complejo por atributo cuando API exige propiedad/payload.
 - Copiar preview contra fuente actual; JS/CSS prevalecen.
@@ -228,15 +247,15 @@ Preservar semÃ¡ntica, foco, teclado, labels y ARIA. ARIA detectado: `aria-moda
 
 ## Reglas para LLM
 
-- Reusar componente y dependencias antes de implementaciÃ³n paralela.
+- Reusar componente y dependencias antes de implementación paralela.
 - Mantener nombres exactos de tags y API.
-- Booleano se activa por presencia; no usar `attr="false"` salvo contrato explÃ­cito.
-- Leer callers/shared antes de cambiar; corregir raÃ­z comÃºn.
-- No modificar API basÃ¡ndose solo en preview.
+- Booleano se activa por presencia; no usar `attr="false"` salvo contrato explícito.
+- Leer callers/shared antes de cambiar; corregir raíz común.
+- No modificar API basándose solo en preview.
 
 ## Fuentes
 
 - [JavaScript](./dialog.ts)
 - [CSS](./dialog.css)
-- [Ãndice de categorÃ­a](../../agents/specs/componentes.md)
+- [Índice de categoría](../../agents/specs/componentes.md)
 - [Preview](./dialog.json)
