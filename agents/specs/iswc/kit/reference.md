@@ -1,4 +1,4 @@
-<!-- Copia de agents/skills/iswc-base/reference.md del kit Jeff-Aporta/is-webcomponents@95ee962f8a8d2458b98b741fb5ff024eec22e5a8. No editar: se refresca con `deno task vendor:iswc`. -->
+<!-- Copia de agents/skills/iswc-base/reference.md del kit Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28. No editar: se refresca con `deno task vendor:iswc`. -->
 ---
 title: Intención → componente is-
 tags: [iswc-base, skills]
@@ -63,7 +63,7 @@ Usar este mapa al elegir tag. API exacta: MD del módulo en el repo.
 | Formato fecha/número/bytes | `iswc-format-*` / `iswc-relative-time` | Intl wrappers propios |
 | Form Acme | `iswc-form` (+ json2html/html2json) | form React |
 | Toolbar de acciones ISP | `iswc-flex-options` | flex de botones nativos / reinventar FlexOptions |
-| Tools hover ancladas | `iswc-float-card` | `display:none` + recrear DOM; `iswc-floating` interno; `iswc-popover` (es click) |
+| Tools hover ancladas | `iswc-popover` | `display:none` + recrear DOM; `iswc-floating` interno; `iswc-popover` (es click) |
 | Título / texto ISP | `iswc-heading` / `iswc-text` | typography casera en apps ISP |
 | Superficie contenido | `iswc-card` | card div |
 | Colapsable | `iswc-details` | accordion casero |

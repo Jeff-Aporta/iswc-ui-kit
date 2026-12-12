@@ -1,7 +1,7 @@
-<!-- Copia de agents/skills/iswc-base/catalog.md del kit Jeff-Aporta/is-webcomponents@95ee962f8a8d2458b98b741fb5ff024eec22e5a8. No editar: se refresca con `deno task vendor:iswc`. -->
+<!-- Copia de agents/skills/iswc-base/catalog.md del kit Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28. No editar: se refresca con `deno task vendor:iswc`. -->
 # Catálogo iswc-* (inventario completo)
 
-Fuente viva: regenerar con `node scripts/sondas/sync-skill-catalog.mjs`.
+Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
 Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools/runtime.md).
 
 ## Categorías
@@ -15,7 +15,6 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 | `feedback` | Toast, tag, skeleton, progress, CDN snippet |
 | `forms` | Captura y validación |
 | `helpers` | Formato, observers, MD, popover, APIs módulo |
-| `isp` | Layout/forms Acme (ISP) |
 | `layout` | Regiones, dialog, drawer, demo, dock |
 | `media` | Iconos, avatar, video |
 | `navigation` | Tabs, tree, stepper, breadcrumb, carousel |
@@ -27,60 +26,68 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 
 | API / módulo | CDN o ruta | Resumen | Guía |
 | --- | --- | --- | --- |
-| `iswcLoader` | `core/loader.min.mjs` | Entry CDN: loadCSS*, load/ensure/has, pin, configure, espejos jsDelivr -> githack -> Pages, sheets, registerApp, SHA quemado. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/cdn/loader.md) |
-| `IswcUi / Ui` | `helpers/ui.min.mjs` | html, adoptCss, define, css, el: primitivas de apps dominio. No es CE. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/components/helpers/ui.md) |
-| `mdToHtml` | `helpers/md-lite.min.mjs` | Markdown -> HTML sin npm; fences codigo e iswc-* (y los diagramas del plugin `iswd-`). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/components/helpers/utils/md-lite.md) |
-| `resolveIswcFenceTag` | `helpers/md-iswc-fences.min.mjs` | Lang fence iswc-<kind> -> tag del diagrama del plugin (iswd-flowchart, iswd-er-diagram, ...). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/components/helpers/utils/md-iswc-fences.md) |
-| `hydrateMdEmbeds` | `helpers/md-hydrate.min.mjs` | Carga perezosa de los iswc-* que pusieron los renders por defecto del markdown. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/components/helpers/utils/md-hydrate.md) |
-| `md-editor-api` | `helpers/md-editor-api.min.mjs` | CRUD/normalizacion para iswc-md-editor (endpoints, fieldMap, token). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/components/helpers/utils/md-editor-api.md) |
-| `IswcResponseCache` | `helpers/response-cache.min.mjs` | SWR IndexedDB: vivo/leer/guardar/invalidar; no bloquea el pintado. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/components/helpers/utils/response-cache.md) |
-| `ai/motores` | `lib/ai/motores.min.mjs` | IA en el navegador sin UI: ejecutar(herramienta, entrada); 13 motores runonweb fuera de los barriles. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/ai/ai.md) |
-| `ai/descarga` | `lib/ai/descarga.min.mjs` | conDescarga: regla única para bajar un modelo (hasta 20 MB toast; más, modal); pospuesta, medidor. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/ai/ai.md) |
-| `ai/vector-local` | `lib/ai/vector-local.min.mjs` | vectorLocal, cargarCorpus, ordenarPorSentido: buscar por significado con el modelo multilingüe; null si no está. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/ai/ai.md) |
-| `ai/orden` | `lib/ai/orden.min.mjs` | ordenarAplanado: exactas primero, luego embeddings y léxico tolerante. Puro. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/ai/ai.md) |
-| `ai/aplanado` | `lib/ai/aplanado.min.mjs` | Reducción de vectores: aplanar, abrirCorpus, empacar; ajustar (PCA/LDA) en aplanado-ajuste para el build. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/src/ai/ai.md) |
-| `url-corta` | `core/url-corta.min.mjs` | initUrlCorta, detectarUrlCorta, resolverUrlCorta: al abrir la app con un enlace corto (#u-<codigo>), pregunta al server de la app y lleva al destino; si no sirve, muestra el estado con <iswc-empty-state>. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/agents/specs/urls-cortas/spec.md) |
-| `sync-pins` | `scripts/sync-pins.mjs (repo)` | Tras commit del kit: propaga SHA a kit-pin / ISS / PIN (deno task sync:pins). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/scripts/sync-pins.mjs) |
+| `iswcLoader` | `core/loader.min.mjs` | Entry CDN: loadCSS*, load/ensure/has, pin, configure, espejos jsDelivr -> githack -> Pages, sheets, registerApp, SHA quemado. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/cdn/loader.md) |
+| `IswcUi / Ui` | `helpers/ui.min.mjs` | html, adoptCss, define, css, el: primitivas de apps dominio. No es CE. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/components/helpers/ui.md) |
+| `mdToHtml` | `helpers/md-lite.min.mjs` | Markdown -> HTML sin npm; fences codigo e iswc-* (y los diagramas del plugin `iswd-`). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/components/helpers/utils/md-lite.md) |
+| `resolveIswcFenceTag` | `helpers/md-iswc-fences.min.mjs` | Lang fence iswc-<kind> -> tag del diagrama del plugin (iswd-flowchart, iswd-er-diagram, ...). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/components/helpers/utils/md-iswc-fences.md) |
+| `hydrateMdEmbeds` | `helpers/md-hydrate.min.mjs` | Carga perezosa de los iswc-* que pusieron los renders por defecto del markdown. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/components/helpers/utils/md-hydrate.md) |
+| `md-editor-api` | `helpers/md-editor-api.min.mjs` | CRUD/normalizacion para iswc-md-editor (endpoints, fieldMap, token). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/components/helpers/utils/md-editor-api.md) |
+| `IswcResponseCache` | `helpers/response-cache.min.mjs` | SWR IndexedDB: vivo/leer/guardar/invalidar; no bloquea el pintado. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/components/helpers/utils/response-cache.md) |
+| `ai/motores` | `lib/ai/motores.min.mjs` | IA en el navegador sin UI: ejecutar(herramienta, entrada); 13 motores runonweb fuera de los barriles. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/ai/ai.md) |
+| `ai/descarga` | `lib/ai/descarga.min.mjs` | conDescarga: regla única para bajar un modelo (hasta 20 MB toast; más, modal); pospuesta, medidor. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/ai/ai.md) |
+| `ai/vector-local` | `lib/ai/vector-local.min.mjs` | vectorLocal, cargarCorpus, ordenarPorSentido: buscar por significado con el modelo multilingüe; null si no está. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/ai/ai.md) |
+| `ai/orden` | `lib/ai/orden.min.mjs` | ordenarAplanado: exactas primero, luego embeddings y léxico tolerante. Puro. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/ai/ai.md) |
+| `ai/aplanado` | `lib/ai/aplanado.min.mjs` | Reducción de vectores: aplanar, abrirCorpus, empacar; ajustar (PCA/LDA) en aplanado-ajuste para el build. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/ai/ai.md) |
+| `url-corta` | `core/url-corta.min.mjs` | initUrlCorta, detectarUrlCorta, resolverUrlCorta: al abrir la app con un enlace corto (#u-<codigo>), pregunta al server de la app y lleva al destino; si no sirve, muestra el estado con <iswc-empty-state>. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/agents/specs/urls-cortas/spec.md) |
+| `cargar-controllers` | `core/cargar-controllers.min.mjs` | cargarControllers(api, opciones): carga los controllers de cliente que sirve el API (GET {api}/public-controllers), los cachea por version y avisa cuando la version cambia en caliente. | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/agents/specs/public-controllers/spec.md) |
+| `sync-pins` | `agents/scripts/sync-pins.mjs (repo)` | Tras commit del kit: propaga SHA a kit-pin / ISS / PIN (deno task sync:pins). | [docs](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/scripts/sync-pins.mjs) |
 
 ## Tags por categoría
 
-### isp
+### layout
 
 | Doc | Tags |
 | --- | --- |
-| `isp/accordion-group.md` | `<iswc-accordion-group>` |
-| `isp/block-layout.md` | `<iswc-block-layout>` |
-| `isp/btn-ref.md` | `<iswc-btn-ref>` |
-| `isp/catalogo-gen.md` | `<iswc-catalogo-gen>` |
-| `isp/confirm-delete.md` | `<iswc-confirm-delete>` |
-| `isp/flex-layout.md` | `<iswc-flex-layout>` |
-| `isp/flex-options.md` | `<iswc-flex-options>` |
-| `isp/float-card.md` | `<iswc-float-card>` |
-| `isp/form.md` | `<iswc-form>` |
-| `isp/modal-verificacion.md` | `<iswc-modal-verificacion>` |
-| `isp/grid-layout.md` | `<iswc-grid-layout>` |
-| `isp/heading.md` | `<iswc-heading>` |
-| `isp/loading-overlay.md` | `<iswc-loading-overlay>` |
-| `isp/text.md` | `<iswc-text>` |
-| `isp/tree-view.md` | `<iswc-tree-view>` |
+| [layout/heading.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswu/layout/heading.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-heading>` |
+| [layout/split-panel.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/split-panel.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-split-panel>` |
+| [layout/main.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/main.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-main>` |
+| [layout/card.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/card.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-card>` |
+| [layout/callout.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/callout.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-callout>` |
+| [layout/details.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/details.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-details>` |
+| [layout/dialog.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/dialog.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-dialog>` |
+| [layout/drawer.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/drawer.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-drawer>` |
+| [layout/login.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/login.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-login>` |
+| [layout/login-gate.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/login-gate.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-login-gate>` |
+| [layout/login-dropdown.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/login-dropdown.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-login-dropdown>` |
+| [layout/session-menu.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/session-menu.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-session-menu>` |
+| [layout/app-shell.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/app-shell.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-app-shell>` |
+| [layout/divider.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/divider.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-divider>` |
+| [layout/scrollspy.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/scrollspy.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-scrollspy>` |
+| [layout/demo.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/demo.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-demo>` |
+| [layout/page-header.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/page-header.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-page-header>` |
+| [layout/dock.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/dock.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-dock>` |
+| [layout/dock-item.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/dock-item.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-dock-item>` |
+| [layout/doc-layout.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/doc-layout.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-doc-layout>` |
+| [layout/md-docs-vault.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/md-docs-vault.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-md-docs-vault>` |
+| [layout/server-api-docs.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/server-api-docs.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-server-api-docs>` |
 
 ### actions
 
 | Doc | Tags |
 | --- | --- |
-| `actions/button.md` | `<iswc-button>` |
-| `actions/button-group.md` | `<iswc-button-group>` |
-| `actions/copy-button.md` | `<iswc-copy-button>` |
-| `actions/share-button.md` | `<iswc-share-button>` |
-| `actions/check-icon-button.md` | `<iswc-check-icon-button>` |
-| `actions/dropdown.md` | `<iswc-dropdown>` |
-| `actions/dropdown-item.md` | `<iswc-dropdown-item>` |
-| `actions/opciones.md` | `<iswc-opciones>` |
-| `actions/opcion.md` | `<iswc-opcion>` |
-| `actions/fab.md` | `<iswc-fab>` |
-| `actions/context-menu.md` | `<iswc-context-menu>` |
-| `actions/speed-dial.md` | `<iswc-speed-dial>` |
-| `actions/speed-dial-action.md` | `<iswc-speed-dial-action>` |
+| [actions/button.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/button.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-button>` |
+| [actions/button-group.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/button-group.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-button-group>` |
+| [actions/copy-button.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/copy-button.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-copy-button>` |
+| [actions/share-button.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/share-button.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-share-button>` |
+| [actions/check-icon-button.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/check-icon-button.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-check-icon-button>` |
+| [actions/dropdown.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/dropdown.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-dropdown>` |
+| [actions/dropdown-item.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/dropdown-item.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-dropdown-item>` |
+| [actions/opciones.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/opciones.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-opciones>` |
+| [actions/opcion.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/opcion.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-opcion>` |
+| [actions/fab.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/fab.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-fab>` |
+| [actions/context-menu.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/context-menu.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-context-menu>` |
+| [actions/speed-dial.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/speed-dial.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-speed-dial>` |
+| [actions/speed-dial-action.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/actions/speed-dial-action.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-speed-dial-action>` |
 
 ### media
 
@@ -107,51 +114,25 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 
 | Doc | Tags |
 | --- | --- |
-| `feedback/spinner.md` | `<iswc-spinner>` |
-| `feedback/badge.md` | `<iswc-badge>` |
-| `feedback/tag.md` | `<iswc-tag>` |
-| `feedback/skeleton.md` | `<iswc-skeleton>` |
-| `feedback/progress-bar.md` | `<iswc-progress-bar>` |
-| `feedback/progress-ring.md` | `<iswc-progress-ring>` |
-| `feedback/theme-toggle.md` | `<iswc-theme-toggle>` |
-| `feedback/prefs-clear.md` | `<iswc-prefs-clear>` |
-| `feedback/toast.md` | `<iswc-toast>` |
-| `feedback/toast-item.md` | `<iswc-toast-item>` |
-| `feedback/tooltip.md` | `<iswc-tooltip>` |
-| `feedback/cdn-snippet.md` | `<iswc-cdn-snippet>` |
-| `feedback/popconfirm.md` | `<iswc-popconfirm>` |
-| `feedback/confirm-modal.md` | `<iswc-confirm-modal>` |
-| `feedback/stream-bubble.md` | `<iswc-stream-bubble>` |
-| `feedback/status-pill.md` | `<iswc-status-pill>` |
-| `feedback/loading.md` | `<iswc-loading>` |
-| `feedback/empty-state.md` | `<iswc-empty-state>` |
-| `feedback/palette-selector.md` | `<iswc-palette-selector>` |
-
-### layout
-
-| Doc | Tags |
-| --- | --- |
-| `layout/split-panel.md` | `<iswc-split-panel>` |
-| `layout/main.md` | `<iswc-main>` |
-| `layout/card.md` | `<iswc-card>` |
-| `layout/callout.md` | `<iswc-callout>` |
-| `layout/details.md` | `<iswc-details>` |
-| `layout/dialog.md` | `<iswc-dialog>` |
-| `layout/drawer.md` | `<iswc-drawer>` |
-| `layout/login.md` | `<iswc-login>` |
-| `layout/login-gate.md` | `<iswc-login-gate>` |
-| `layout/login-dropdown.md` | `<iswc-login-dropdown>` |
-| `layout/session-menu.md` | `<iswc-session-menu>` |
-| `layout/app-shell.md` | `<iswc-app-shell>` |
-| `layout/divider.md` | `<iswc-divider>` |
-| `layout/scrollspy.md` | `<iswc-scrollspy>` |
-| `layout/demo.md` | `<iswc-demo>` |
-| `layout/page-header.md` | `<iswc-page-header>` |
-| `layout/dock.md` | `<iswc-dock>` |
-| `layout/dock-item.md` | `<iswc-dock-item>` |
-| `layout/doc-layout.md` | `<iswc-doc-layout>` |
-| `layout/md-docs-vault.md` | `<iswc-md-docs-vault>` |
-| `layout/server-api-docs.md` | `<iswc-server-api-docs>` |
+| [feedback/spinner.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/spinner.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-spinner>` |
+| [feedback/badge.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/badge.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-badge>` |
+| [feedback/tag.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/tag.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tag>` |
+| [feedback/skeleton.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/skeleton.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-skeleton>` |
+| [feedback/progress-bar.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/progress-bar.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-progress-bar>` |
+| [feedback/progress-ring.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/progress-ring.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-progress-ring>` |
+| [feedback/theme-toggle.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/theme-toggle.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-theme-toggle>` |
+| [feedback/prefs-clear.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/prefs-clear.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-prefs-clear>` |
+| [feedback/toast.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/toast.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-toast>` |
+| [feedback/toast-item.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/toast-item.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-toast-item>` |
+| [feedback/tooltip.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/tooltip.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tooltip>` |
+| [feedback/cdn-snippet.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/cdn-snippet.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-cdn-snippet>` |
+| [feedback/popconfirm.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/popconfirm.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-popconfirm>` |
+| [feedback/confirm-modal.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/confirm-modal.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-confirm-modal>` |
+| [feedback/stream-bubble.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/stream-bubble.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-stream-bubble>` |
+| [feedback/status-pill.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/status-pill.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-status-pill>` |
+| [feedback/loading.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/loading.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-loading>` |
+| [feedback/empty-state.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/empty-state.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-empty-state>` |
+| [feedback/palette-selector.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/feedback/palette-selector.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-palette-selector>` |
 
 ### helpers
 
@@ -179,69 +160,71 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 
 | Doc | Tags |
 | --- | --- |
-| `navigation/breadcrumb.md` | `<iswc-breadcrumb>` |
-| `navigation/pager.md` | `<iswc-pager>` |
-| `navigation/doc-index.md` | `<iswc-doc-index>` |
-| `navigation/breadcrumb-item.md` | `<iswc-breadcrumb-item>` |
-| `navigation/app-nav.md` | `<iswc-app-nav>` |
-| `navigation/tab-group.md` | `<iswc-tab-group>`, `<iswc-tab>`, `<iswc-tab-panel>` |
-| `navigation/scroller.md` | `<iswc-scroller>` |
-| `navigation/carousel.md` | `<iswc-carousel>` |
-| `navigation/carousel-item.md` | `<iswc-carousel-item>` |
-| `navigation/tree.md` | `<iswc-tree>` |
-| `navigation/tree-item.md` | `<iswc-tree-item>` |
-| `navigation/stepper.md` | `<iswc-stepper>` |
-| `navigation/stepper-step.md` | `<iswc-stepper-step>` |
-| `navigation/pagination.md` | `<iswc-pagination>` |
-| `navigation/mega-menu.md` | `<iswc-mega-menu>` |
+| [navigation/breadcrumb.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/breadcrumb.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-breadcrumb>` |
+| [navigation/pager.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/pager.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-pager>` |
+| [navigation/doc-index.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/doc-index.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-doc-index>` |
+| [navigation/breadcrumb-item.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/breadcrumb-item.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-breadcrumb-item>` |
+| [navigation/app-nav.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/app-nav.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-app-nav>` |
+| [navigation/tab-group.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/tab-group.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tab-group>` |
+| [navigation/tab.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/tab.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tab>` |
+| [navigation/tab-panel.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/tab-panel.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tab-panel>` |
+| [navigation/scroller.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/scroller.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-scroller>` |
+| [navigation/carousel.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/carousel.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-carousel>` |
+| [navigation/carousel-item.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/carousel-item.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-carousel-item>` |
+| [navigation/tree.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/tree.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tree>` |
+| [navigation/tree-item.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/tree-item.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tree-item>` |
+| [navigation/stepper.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/stepper.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-stepper>` |
+| [navigation/stepper-step.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/stepper-step.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-stepper-step>` |
+| [navigation/pagination.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/pagination.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-pagination>` |
+| [navigation/mega-menu.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/navigation/mega-menu.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-mega-menu>` |
 
 ### forms
 
 | Doc | Tags |
 | --- | --- |
-| `forms/combobox.md` | `<iswc-combobox>` |
-| `forms/option.md` | `<iswc-option>` |
-| `forms/checkbox.md` | `<iswc-checkbox>` |
-| `forms/switch.md` | `<iswc-switch>` |
-| `forms/radio-group.md` | `<iswc-radio-group>` |
-| `forms/radio.md` | `<iswc-radio>` |
-| `forms/input.md` | `<iswc-input>` |
-| `forms/textarea.md` | `<iswc-textarea>` |
-| `forms/slider.md` | `<iswc-slider>` |
-| `forms/rating.md` | `<iswc-rating>` |
-| `forms/select.md` | `<iswc-select>` |
-| `forms/color-picker.md` | `<iswc-color-picker>` |
-| `forms/file-input.md` | `<iswc-file-input>` |
-| `forms/date-picker.md` | `<iswc-date-picker>` |
-| `forms/month-calendar.md` | `<iswc-month-calendar>` |
-| `forms/year-calendar.md` | `<iswc-year-calendar>` |
-| `forms/date-range-picker.md` | `<iswc-date-range-picker>` |
-| `forms/time-clock.md` | `<iswc-time-clock>` |
-| `forms/digital-clock.md` | `<iswc-digital-clock>` |
-| `forms/date-field.md` | `<iswc-date-field>` |
-| `forms/time-field.md` | `<iswc-time-field>` |
-| `forms/date-time-field.md` | `<iswc-date-time-field>` |
-| `forms/date-input.md` | `<iswc-date-input>` |
-| `forms/time-input.md` | `<iswc-time-input>` |
-| `forms/date-time-input.md` | `<iswc-date-time-input>` |
-| `forms/date-range-input.md` | `<iswc-date-range-input>` |
-| `forms/pin-input.md` | `<iswc-pin-input>` |
-| `forms/tenant-selector.md` | `<iswc-tenant-selector>` |
-| `forms/masked-input.md` | `<iswc-masked-input>` |
-| `forms/inline-edit.md` | `<iswc-inline-edit>` |
-| `forms/mention.md` | `<iswc-mention>` |
-| `forms/duration-picker.md` | `<iswc-duration-picker>` |
-| `forms/dropzone.md` | `<iswc-dropzone>` |
-| `forms/full-calendar.md` | `<iswc-full-calendar>` |
-| `forms/signature.md` | `<iswc-signature>` |
-| `forms/rte.md` | `<iswc-rte>` |
-| `forms/doc-editor.md` | `<iswc-doc-editor>` |
+| [forms/combobox.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/combobox.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-combobox>` |
+| [forms/option.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/option.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-option>` |
+| [forms/checkbox.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/checkbox.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-checkbox>` |
+| [forms/switch.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/switch.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-switch>` |
+| [forms/radio-group.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/radio-group.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-radio-group>` |
+| [forms/radio.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/radio.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-radio>` |
+| [forms/input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-input>` |
+| [forms/textarea.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/textarea.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-textarea>` |
+| [forms/slider.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/slider.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-slider>` |
+| [forms/rating.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/rating.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-rating>` |
+| [forms/select.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/select.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-select>` |
+| [forms/color-picker.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/color-picker.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-color-picker>` |
+| [forms/file-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/file-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-file-input>` |
+| [forms/date-picker.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-picker.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-picker>` |
+| [forms/month-calendar.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/month-calendar.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-month-calendar>` |
+| [forms/year-calendar.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/year-calendar.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-year-calendar>` |
+| [forms/date-range-picker.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-range-picker.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-range-picker>` |
+| [forms/time-clock.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/time-clock.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-time-clock>` |
+| [forms/digital-clock.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/digital-clock.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-digital-clock>` |
+| [forms/date-field.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-field.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-field>` |
+| [forms/time-field.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/time-field.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-time-field>` |
+| [forms/date-time-field.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-time-field.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-time-field>` |
+| [forms/date-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-input>` |
+| [forms/time-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/time-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-time-input>` |
+| [forms/date-time-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-time-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-time-input>` |
+| [forms/date-range-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/date-range-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-date-range-input>` |
+| [forms/pin-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/pin-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-pin-input>` |
+| [forms/tenant-selector.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/tenant-selector.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-tenant-selector>` |
+| [forms/masked-input.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/masked-input.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-masked-input>` |
+| [forms/inline-edit.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/inline-edit.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-inline-edit>` |
+| [forms/mention.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/mention.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-mention>` |
+| [forms/duration-picker.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/duration-picker.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-duration-picker>` |
+| [forms/dropzone.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/dropzone.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-dropzone>` |
+| [forms/full-calendar.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/full-calendar.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-full-calendar>` |
+| [forms/signature.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/signature.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-signature>` |
+| [forms/rte.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/rte.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-rte>` |
+| [forms/doc-editor.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/forms/doc-editor.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-doc-editor>` |
 
 ### code
 
 | Doc | Tags |
 | --- | --- |
-| `code/code.md` | `<iswc-code>` |
+| [code/code.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/code/code.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-code>` |
 
 ### data
 
@@ -287,11 +270,11 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 
 | Doc | Tags |
 | --- | --- |
-| `overlays/json-dialog.md` | `<iswc-json-dialog>` |
-| `overlays/semantic-search.md` | `<iswc-semantic-search>` |
-| `overlays/command-palette.md` | `<iswc-command-palette>` |
-| `overlays/window.md` | `<iswc-window>` |
+| [overlays/json-dialog.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/overlays/json-dialog.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-json-dialog>` |
+| [overlays/semantic-search.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/overlays/semantic-search.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-semantic-search>` |
+| [overlays/command-palette.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/overlays/command-palette.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-command-palette>` |
 | [overlays/pdf-viewer.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/overlays/pdf-viewer.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-pdf-viewer>` |
+| [overlays/window.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/overlays/window.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-window>` |
 
 ### files
 
@@ -310,13 +293,13 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 
 | Doc | Tags |
 | --- | --- |
-| `layout/preview-component.md` | `<iswc-preview-component>` |
-| `layout/doc-demo.md` | `<iswc-doc-demo>` |
-| `layout/preview-controls.md` | `<iswc-preview-controls>` |
 | `preview/playground.md` | `<iswc-playground>` |
 | `preview/slots-pg.md` | `<iswc-slots-pg>` |
 | `preview/examples-carousel.md` | `<iswc-examples-carousel>` |
 | `preview/demo-section.md` | `<iswc-demo-section>` |
+| [layout/preview-component.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/preview-component.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-preview-component>` |
+| [layout/doc-demo.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/doc-demo.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-doc-demo>` |
+| [layout/preview-controls.md](https://github.com/Jeff-Aporta/iswc-ui/blob/main/src/js/components/iswu/layout/preview-controls.md) · plugin `Jeff-Aporta/iswc-ui` | `<iswc-preview-controls>` |
 
 ## Plugins del ecosistema
 
@@ -324,7 +307,8 @@ Componentes que ya NO viven en el kit: los publica otra LIB y el kit los carga p
 
 | Plugin | Repo | Tags |
 | --- | --- | --- |
-| `iswc-medios` | [Jeff-Aporta/iswc-medios](https://github.com/Jeff-Aporta/iswc-medios) | `iswc-ai-tool`, `iswc-avatar`, `iswc-barcode-scanner`, `iswc-barcode`, `iswc-figure`, `iswc-image-editor`, `iswc-media-recorder`, `iswc-parallax-collage`, `iswc-person`, `iswc-qrcode`, `iswc-speech`, `iswc-theme-img`, `iswc-video-playlist`, `iswc-video`, `iswc-csv-edit`, `iswc-csv-view`, `iswc-docx-view`, `iswc-file-edit`, `iswc-file-view`, `iswc-pptx-view`, `iswc-txt-edit`, `iswc-txt-view`, `iswc-pdf-viewer` |
-| `iswc-datos` | [Jeff-Aporta/iswc-datos](https://github.com/Jeff-Aporta/iswc-datos) | `iswc-ag-grid`, `iswc-data-grid`, `iswc-gauge`, `iswc-kanban`, `iswc-meta-list`, `iswc-pivot-table`, `iswc-spreadsheet`, `iswc-stat-group`, `iswc-stat`, `iswc-trace-log`, `iswc-transfer`, `iswc-kanban-card`, `iswc-kanban-column`, `iswc-transfer-item` |
-| `diagrams` | [Jeff-Aporta/iswc-diagrams](https://github.com/Jeff-Aporta/iswc-diagrams) ([docs](https://github.com/Jeff-Aporta/iswc-diagrams/tree/main/src/js/components/iswd)) | `iswc-bar-chart`, `iswc-bubble-chart`, `iswc-chart`, `iswc-doughnut-chart`, `iswc-funnel-chart`, `iswc-heatmap`, `iswc-line-chart`, `iswc-map-marker`, `iswc-maps`, `iswc-pie-chart`, `iswc-polar-area-chart`, `iswc-radar-chart`, `iswc-scatter-chart`, `iswc-sparkline`, `iswc-treemap`, `iswc-waterfall-chart`, `iswd-block-diagram`, `iswd-class-diagram`, `iswd-component-diagram`, `iswd-diagram-lightbox`, `iswd-er-diagram`, `iswd-er-editor`, `iswd-flowchart`, `iswd-gantt`, `iswd-journey-map`, `iswd-mindmap`, `iswd-org-chart`, `iswd-quadrant-chart`, `iswd-sankey-diagram`, `iswd-sequence-diagram`, `iswd-state-diagram`, `iswd-swimlane-diagram`, `iswd-timeline`, `iswd-use-case-diagram`, `iswd-venn-diagram` |
+| `crm` | [Jeff-Aporta/muestralo-crm](https://github.com/Jeff-Aporta/muestralo-crm) ([docs](https://github.com/Jeff-Aporta/muestralo-crm/tree/main/https://github.com/Jeff-Aporta/muestralo-crm/blob/main/CONTEXTO-AGENTES.md,https://github.com/Jeff-Aporta/muestralo-crm/blob/main/front-crm/AGENTS.md)) | `crm-acceso`, `crm-reportar-error`, `crm-notificaciones`, `crm-app`, `crm-demo`, `crm-chat-modo`, `crm-chat-mensaje`, `crm-chat-borrador`, `crm-chat-compositor`, `crm-chat-contacto`, `crm-chat-observaciones`, `crm-chat-conversacion`, `crm-chat-bandeja`, `crm-chat-adjuntos`, `crm-chat-presentador`, `crm-chat`, `crm-contactos`, `crm-tiquetes`, `crm-empresa`, `crm-pagos-wompi`, `crm-pagos-transacciones`, `crm-dashboard`, `crm-errores`, `crm-salud`, `crm-acceso-telefono`, `crm-legal` |
+| `muestralo-cli` | [Jeff-Aporta/muestralo-cli](https://github.com/Jeff-Aporta/muestralo-cli) ([docs](https://github.com/Jeff-Aporta/muestralo-cli/tree/main/https://github.com/Jeff-Aporta/muestralo-cli/blob/main/AGENTS.md,https://github.com/Jeff-Aporta/muestralo-cli/blob/main/specs/FOUNDATION.md)) | `m2-app`, `m2-asistencia`, `m2-boton-whatsapp`, `m2-calificar`, `m2-carrito`, `m2-catalogo`, `m2-chat`, `m2-checkout`, `m2-estado-pedido`, `m2-fuera-servicio`, `m2-hero`, `m2-item-card`, `m2-item-detalle`, `m2-pago`, `m2-perfil`, `m2-recomendados`, `m2-reserva`, `m2-seccion`, `m2-vista-catalogo`, `m2-vista-carrito`, `m2-vista-checkout`, `m2-vista-cobro`, `m2-vista-pago`, `m2-vista-pedido`, `m2-vista-reserva` |
+| `iswc-ui-kit` | [Jeff-Aporta/iswc-ui-kit](https://github.com/Jeff-Aporta/iswc-ui-kit) ([docs](https://github.com/Jeff-Aporta/iswc-ui-kit/tree/main/https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/AGENTS.md,https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/README.md)) | `iswc-ai-tool`, `iswc-app-nav`, `iswc-app-shell`, `iswc-avatar`, `iswc-badge`, `iswc-barcode`, `iswc-barcode-scanner`, `iswc-breadcrumb`, `iswc-breadcrumb-item`, `iswc-button`, `iswc-button-group`, `iswc-callout`, `iswc-card`, `iswc-carousel`, `iswc-carousel-item`, `iswc-cdn-snippet`, `iswc-check-icon-button`, `iswc-checkbox`, `iswc-code`, `iswc-color-picker`, `iswc-combobox`, `iswc-command-palette`, `iswc-confirm-modal`, `iswc-context-menu`, `iswc-copy-button`, `iswc-csv-edit`, `iswc-csv-view`, `iswc-date-field`, `iswc-date-input`, `iswc-date-picker`, `iswc-date-range-input`, `iswc-date-range-picker`, `iswc-date-time-field`, `iswc-date-time-input`, `iswc-demo`, `iswc-details`, `iswc-dialog`, `iswc-digital-clock`, `iswc-divider`, `iswc-doc-demo`, `iswc-doc-editor`, `iswc-doc-index`, `iswc-doc-layout`, `iswc-dock`, `iswc-dock-item`, `iswc-docx-view`, `iswc-drawer`, `iswc-dropdown`, `iswc-dropdown-item`, `iswc-dropzone`, `iswc-duration-picker`, `iswc-empty-state`, `iswc-fab`, `iswc-figure`, `iswc-file-edit`, `iswc-file-input`, `iswc-file-view`, `iswc-full-calendar`, `iswc-heading`, `iswc-image-editor`, `iswc-inline-edit`, `iswc-input`, `iswc-json-dialog`, `iswc-loading`, `iswc-login`, `iswc-login-dropdown`, `iswc-login-gate`, `iswc-main`, `iswc-masked-input`, `iswc-md-docs-vault`, `iswc-media-recorder`, `iswc-mega-menu`, `iswc-mention`, `iswc-month-calendar`, `iswc-opcion`, `iswc-opciones`, `iswc-option`, `iswc-page-header`, `iswc-pager`, `iswc-pagination`, `iswc-palette-selector`, `iswc-parallax-collage`, `iswc-pdf-viewer`, `iswc-person`, `iswc-pin-input`, `iswc-popconfirm`, `iswc-pptx-view`, `iswc-prefs-clear`, `iswc-preview-component`, `iswc-preview-controls`, `iswc-progress-bar`, `iswc-progress-ring`, `iswc-qrcode`, `iswc-radio`, `iswc-radio-group`, `iswc-rating`, `iswc-rte`, `iswc-scroller`, `iswc-scrollspy`, `iswc-select`, `iswc-semantic-search`, `iswc-server-api-docs`, `iswc-session-menu`, `iswc-share-button`, `iswc-signature`, `iswc-skeleton`, `iswc-slider`, `iswc-speech`, `iswc-speed-dial`, `iswc-speed-dial-action`, `iswc-spinner`, `iswc-split-panel`, `iswc-status-pill`, `iswc-stepper`, `iswc-stepper-step`, `iswc-stream-bubble`, `iswc-switch`, `iswc-tab`, `iswc-tab-group`, `iswc-tab-panel`, `iswc-tag`, `iswc-tenant-selector`, `iswc-textarea`, `iswc-theme-img`, `iswc-theme-toggle`, `iswc-time-clock`, `iswc-time-field`, `iswc-time-input`, `iswc-time-range-dial`, `iswc-toast`, `iswc-toast-item`, `iswc-tooltip`, `iswc-tree`, `iswc-tree-item`, `iswc-txt-edit`, `iswc-txt-view`, `iswc-video`, `iswc-video-playlist`, `iswc-window`, `iswc-year-calendar`, `iswm-estudio-medios` |
+| `iswc-data-kit` | [Jeff-Aporta/iswc-data-kit](https://github.com/Jeff-Aporta/iswc-data-kit) ([docs](https://github.com/Jeff-Aporta/iswc-data-kit/tree/main/https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/AGENTS.md,https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/README.md)) | `iswc-ag-grid`, `iswc-bar-chart`, `iswc-bubble-chart`, `iswc-chart`, `iswc-data-grid`, `iswc-doughnut-chart`, `iswc-funnel-chart`, `iswc-gauge`, `iswc-heatmap`, `iswc-kanban`, `iswc-kanban-card`, `iswc-kanban-column`, `iswc-line-chart`, `iswc-map-marker`, `iswc-maps`, `iswc-meta-list`, `iswc-pie-chart`, `iswc-pivot-table`, `iswc-polar-area-chart`, `iswc-radar-chart`, `iswc-scatter-chart`, `iswc-sparkline`, `iswc-spreadsheet`, `iswc-stat`, `iswc-stat-group`, `iswc-trace-log`, `iswc-transfer`, `iswc-transfer-item`, `iswc-treemap`, `iswc-waterfall-chart`, `iswd-block-diagram`, `iswd-class-diagram`, `iswd-component-diagram`, `iswd-diagram-lightbox`, `iswd-er-diagram`, `iswd-er-editor`, `iswd-flowchart`, `iswd-gantt`, `iswd-journey-map`, `iswd-mindmap`, `iswd-org-chart`, `iswd-quadrant-chart`, `iswd-sankey-diagram`, `iswd-sequence-diagram`, `iswd-state-diagram`, `iswd-swimlane-diagram`, `iswd-timeline`, `iswd-use-case-diagram`, `iswd-venn-diagram`, `iswdt-panel` |
 

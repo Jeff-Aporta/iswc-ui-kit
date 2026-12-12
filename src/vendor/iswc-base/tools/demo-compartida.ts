@@ -1,4 +1,4 @@
-// @vendor is-webcomponents@95ee962f8a8d2458b98b741fb5ff024eec22e5a8 dist/cdn/vendor-distributions/shared/tools/demo-compartida.ts
+// @vendor is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28 dist/cdn/vendor-distributions/shared/tools/demo-compartida.ts
 // No editar: se cambia en el kit y se descarga con `deno task vendor:iswc`.
 // @vendor 2026-10-14T01:16:34.698Z Jeff-Aporta/is-webcomponents@main src/vendor-distributions/shared/tools/demo-compartida.ts
 // @doc https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@main/agents/skills/iswc-foundation/references/17-demo-compartida.md
@@ -19,7 +19,7 @@
  *               al menos un bloque `demo` (el playground del componente).
  *
  * Perfil: shared. Vendor: `dist/cdn/vendor-distributions/shared/tools/demo-compartida.ts` → `tools/` del
- * consumidor (`tools/vendor.ts`; en las apps del estándar, `agents/scripts/vendor/vendor-iswc-tools.mjs`).
+ * consumidor (`tools/vendor.ts`; en las apps del estándar, `scripts/vendor/vendor-iswc-tools.mjs`).
  * Solo `node:*`: corre igual en Deno y en Node.
  * Skill: agents/skills/iswc-foundation/references/17-demo-compartida.md
  */
