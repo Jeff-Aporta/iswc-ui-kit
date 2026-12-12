@@ -10,6 +10,8 @@ Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 | `iswc-split-panel` | Panel dividido | [split-panel.md](split-panel.md) |
 | `iswc-main` | Main | [main.md](main.md) |
 | `iswc-card` | Card | [card.md](card.md) |
+| `iswc-flex-layout` | Flex Layout | [flex-layout.md](flex-layout.md) |
+| `iswc-grid-layout` | Grid Layout | [grid-layout.md](grid-layout.md) |
 | `iswc-callout` | Callout | [callout.md](callout.md) |
 | `iswc-details` | Details | [details.md](details.md) |
 | `iswc-dialog` | Dialog | [dialog.md](dialog.md) |
@@ -26,6 +28,20 @@ Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 | `iswc-dock` | Dock | [dock.md](dock.md) |
 | `iswc-dock-item` | Dock Item | [dock-item.md](dock-item.md) |
 <!-- /generado:componentes -->
+
+## Piezas internas (no son componentes)
+
+Los contenedores son DOS piezas (grupo 19 del plan del ecosistema): el flexible (`iswc-flex-layout`, con su
+modo bloque `display="block"`) y la rejilla (`iswc-grid-layout`). El motor de breakpoints, la memoria de
+scroll y la geometria viven UNA vez, en `utils/breakpoint-host.ts`.
+
+El tag viejo del layout en bloque sigue enrutando y conserva su ficha y su demo (el puente minimo, con
+fecha: se retira del registro el 12-dic-2027), pero no hay copia del codigo: es el mismo flexible con el modo
+bloque ya fijado.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-block-layout` | alias del flexible (`display="block"`) | [block-layout.md](block-layout.md) |
 
 ## Reglas del dominio
 

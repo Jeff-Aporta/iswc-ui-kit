@@ -1,0 +1,59 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-block-layout",
+  "category": "layout",
+  "title": "&lt;iswc-block-layout&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-iswc-block-layout",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Puente del nombre viejo: es el MISMO <code class=\"code\">iswc-flex-layout</code> con el modo <code class=\"code\">display=\"block\"</code> ya fijado.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-block-layout>",
+            "          <strong>Bloque</strong>",
+            "          <span>El layout en bloque es este mismo contenedor.</span>",
+            "        </iswc-block-layout>"
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "Puente del nombre viejo: el MISMO <code class=\"code\">iswc-flex-layout</code> con el modo <code class=\"code\">display=\"block\"</code> ya fijado. Se retira del registro el 12-dic-2027."
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>display</code>",
+            "default": "block (ya fijado)"
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-block-layout>",
+          "  <span>Contenido en bloque</span>",
+          "</iswc-block-layout>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "eventos",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  },
+  "description": "Puente del nombre viejo: el layout en bloque es el modo bloque de iswc-flex-layout (display=\"block\")."
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-grid-layout",
+  "category": "layout",
+  "title": "&lt;iswc-grid-layout&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-iswc-grid-layout",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "El contenedor de rejilla: una pieza por función. Las celdas se reparten con <code class=\"code\">cells</code>.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-grid-layout cells=\"3\" gap=\"0.5em\">",
+            "          <span>Uno</span>",
+            "          <span>Dos</span>",
+            "          <span>Tres</span>",
+            "        </iswc-grid-layout>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:cells",
+              "label": "cells",
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            {
+              "control": "select",
+              "prop": "attr:direction",
+              "label": "direction",
+              "options": [
+                "column",
+                "row"
+              ]
+            },
+            {
+              "control": "toggle",
+              "prop": "attr:cells-fit",
+              "label": "cells-fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Tracks propios",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<span class=\"demo-label\">cells=\"200px 1fr auto\"</span>",
+            "        <iswc-grid-layout cells=\"200px 1fr auto\" gap=\"0.5em\" label=\"Resumen\">",
+            "          <span>Etiqueta</span>",
+            "          <span>Valor</span>",
+            "          <span>Acción</span>",
+            "        </iswc-grid-layout>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo / var"
+          ],
+          "rows": [
+            [
+              "<code>cells</code>"
+            ],
+            [
+              "<code>cells-fit</code>"
+            ],
+            [
+              "<code>direction</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>gap</code>"
+            ],
+            [
+              "<code>justify</code>"
+            ],
+            [
+              "<code>items</code>"
+            ],
+            [
+              "<code>inline</code>"
+            ],
+            [
+              "<code>cscroll</code>"
+            ],
+            [
+              "<code>--gap</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>--cells</code>"
+            ],
+            [
+              "<code>--clientw</code>"
+            ],
+            [
+              "<code>--lerpw</code>"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "El contenedor de rejilla: una pieza por función. Las celdas se reparten con <code class=\"code\">cells</code>."
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>cells</code>",
+            "default": "número de columnas o lista de tracks CSS"
+          },
+          {
+            "name": "<code>cells-fit</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>direction</code>",
+            "default": "column"
+          },
+          {
+            "name": "<code>gap</code>",
+            "default": "0.5em (0.2em en xs, 0.35em en sm)"
+          },
+          {
+            "name": "<code>justify</code>",
+            "default": "start"
+          },
+          {
+            "name": "<code>items</code>",
+            "default": "stretch"
+          },
+          {
+            "name": "<code>inline</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>cscroll</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>--gap</code>",
+            "default": "0.5em"
+          },
+          {
+            "name": "<code>--cells</code>",
+            "default": "tracks resueltos desde cells y cells-fit"
+          },
+          {
+            "name": "<code>--clientw</code>",
+            "default": "ancho medido del host"
+          },
+          {
+            "name": "<code>--lerpw</code>",
+            "default": "progreso del ancho entre sm y xl"
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-grid-layout cells=\"3\" gap=\"0.5em\">",
+          "  <span>Uno</span>",
+          "  <span>Dos</span>",
+          "  <span>Tres</span>",
+          "</iswc-grid-layout>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "props",
+      "states"
+    ]
+  },
+  "description": "Contenedor de rejilla con una pieza por función: celdas de igual ancho o con lista de tracks propia."
+}

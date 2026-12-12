@@ -1,0 +1,91 @@
+/* <iswc-flex-layout> — el contenedor flexible (con su modo bloque).
+   Índice de --vars (las escribe el JS desde los atributos homónimos):
+     --gap, --width, --height, --min-width, --min-height, --max-width, --max-height
+
+   Los alias cortos (`start`, `end`, `between`...) se expanden aquí a los valores canónicos de flex.
+   `items` es el alias histórico de `align`; se declara con `:where()` para que `align` SIEMPRE gane
+   cuando los dos están presentes. El layout en bloque es el MISMO contenedor con `display="block"`. */
+
+:host {
+  display: flex;
+  box-sizing: border-box;
+  position: relative;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+  gap: var(--gap);
+  inline-size: var(--width, auto);
+  block-size: var(--height, auto);
+  min-inline-size: var(--min-width, 0);
+  min-block-size: var(--min-height, auto);
+  max-inline-size: var(--max-width, 100%);
+  max-block-size: var(--max-height, none);
+  /* Por defecto recorta el contenido que sobresala: con `justify-content: center` los items
+     extremos pueden salirse del contenedor padre. Para opt-out: `overflow="visible"`. */
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: reduce) {
+    &, & * {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+:host([hidden]) { display: none; }
+
+/* El modo bloque: el MISMO contenedor, en flujo de bloque (el layout en bloque). */
+:host([display="block"]) {
+  display: block;
+  max-inline-size: var(--max-width, 100%);
+}
+
+/* Gap por defecto según el ancho propio (la misma escalera para los dos modos). */
+:host { --gap: 0.5em; }
+:host([data-sizew="xs"]) { --gap: 0.2em; }
+:host([data-sizew="sm"]) { --gap: 0.35em; }
+
+:host([inline]) {
+  display: inline-flex;
+  max-inline-size: var(--max-width, none);
+}
+
+:host([direction="column"]) { flex-direction: column; }
+:host([wrap]) { flex-wrap: wrap; }
+:host([grow]) { flex: 1 1 auto; }
+
+/* justify-content — alias cortos expandidos a sus canónicos. */
+:host(:is([justify="start"], [justify="flex-start"]))  { justify-content: flex-start; }
+:host(:is([justify="end"], [justify="flex-end"]))    { justify-content: flex-end; }
+:host(:is([justify="center"]))                         { justify-content: center; }
+:host(:is([justify="left"]))                           { justify-content: left; }
+:host(:is([justify="right"]))                          { justify-content: right; }
+:host(:is([justify="between"]))                        { justify-content: space-between; }
+:host(:is([justify="around"]))                         { justify-content: space-around; }
+:host(:is([justify="evenly"]))                         { justify-content: space-evenly; }
+
+/* align-items — `items` con `:where()` para que `align` gane siempre. */
+:host(:where([items="start"]))    { align-items: flex-start; }
+:host(:where([items="end"]))      { align-items: flex-end; }
+:host(:where([items="center"]))   { align-items: center; }
+:host(:where([items="stretch"]))  { align-items: stretch; }
+:host(:where([items="baseline"])) { align-items: baseline; }
+:host([align="start"])    { align-items: flex-start; }
+:host([align="end"])      { align-items: flex-end; }
+:host([align="center"])   { align-items: center; }
+:host([align="stretch"])  { align-items: stretch; }
+:host([align="baseline"]) { align-items: baseline; }
+
+/* Misma semántica que la rejilla: overflow auto + scrollbar del kit. */
+:host([cscroll]) {
+  overflow: auto;
+  min-block-size: 0;
+}
+
+:host(:focus-visible) {
+  outline-color: var(--iswc-color-brand);
+
+  @media (prefers-color-scheme: dark) {
+    outline-color: var(--iswc-color-brand);
+  }
+}

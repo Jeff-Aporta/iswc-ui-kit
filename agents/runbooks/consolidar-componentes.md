@@ -233,6 +233,32 @@ pieza canonica (el puente de los nombres viejos).
 5. **Lo que NO es del grupo se queda**: `iswc-rte` (texto enriquecido) e `iswc-code` tienen comportamiento
    propio: siguen siendo componentes publicos.
 
+## El caso de los CONTENEDORES: una pieza por funcion (grupo 19)
+
+Lo hizo `consolidar-layout` (12-dic-2026, grupo 19): los contenedores son DOS piezas publicas, el
+flexible (`iswc-flex-layout`) y la rejilla (`iswc-grid-layout`). El layout en bloque (`iswc-block-layout`)
+NO es un contenedor aparte: es el MODO BLOQUE del flexible (`display="block"`), asi que su tag queda como
+alias (el puente minimo, con fecha) y no hay modulo propio. La tarjeta flotante (`iswc-float-card`) no
+era un contenedor: era un ancla con panel, asi que no entra (su funcion la cubre `iswc-dropdown`).
+
+### Las reglas que salen de ese caso
+
+1. **El motor vive una vez, en `utils/`**: los breakpoints, la memoria de scroll y la geometria los
+   comparten los contenedores en `layout/utils/breakpoint-host.ts` (no en el modulo de una pieza): cada
+   contenedor hereda el motor y adopta SU hoja hermana.
+2. **El modo se declara en el modulo canonico**: el alias es una clase del modulo canonico
+   (`class IswcBlockLayout extends IswcFlexLayout`) que fija el atributo en el constructor
+   (`this.setAttribute('display', 'block')`), y el atributo va en `OBSERVED`.
+3. **La hoja del modo se separa por atributo**: `:host([display="block"]) { display: block; }` en la misma
+   hoja (no una hoja por modo): el `part` sigue siendo el mismo (`content`).
+4. **El motor NO se reimplementa por alias**: si el motor vivia en el modulo del alias (el caso del
+   `block-layout` viejo, que tenia el motor y el contenedor), se SACA a `utils/` antes de borrar el modulo.
+5. **El nucleo tambien tiene que dejar de publicar el tag**: mientras el nucleo (`is-webcomponents`) lo
+   publique en su `manifest.ts`, hay dos dueños: el trabajo no esta cerrado. El nucleo se deja apuntado
+   en el informe (es otro repo).
+6. **La ficha del alias**: conserva su `.json` (ficha y demo) y su `.md` con `status: alias`, la linea que
+   dice de que pieza es alias y la fecha de retirada.
+
 ## El caso de los DOS tags que son la MISMA pieza con otro contexto (grupo 16: el editor de texto)
 
 Lo hizo `consolidar-doc-editor` (12-dic-2026, grupo 16): `iswc-inline-edit` (el valor se muestra y se

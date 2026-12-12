@@ -1,0 +1,218 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-flex-layout",
+  "category": "layout",
+  "title": "&lt;iswc-flex-layout&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-iswc-flex-layout",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "El contenedor flexible: una pieza por función. El layout en bloque es su modo <code class=\"code\">display=\"block\"</code>.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-flex-layout gap=\"0.5em\">",
+            "          <span>Uno</span>",
+            "          <span>Dos</span>",
+            "          <span>Tres</span>",
+            "        </iswc-flex-layout>"
+          ],
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:direction",
+              "label": "direction",
+              "options": [
+                "row",
+                "column"
+              ]
+            },
+            {
+              "control": "select",
+              "prop": "attr:display",
+              "label": "display",
+              "options": [
+                "flex",
+                "block"
+              ]
+            },
+            {
+              "control": "toggle",
+              "prop": "attr:wrap",
+              "label": "wrap"
+            },
+            {
+              "control": "toggle",
+              "prop": "attr:grow",
+              "label": "grow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Modo bloque · alineación",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<span class=\"demo-label\">display=\"block\"</span>",
+            "        <iswc-flex-layout display=\"block\" gap=\"0.5em\">",
+            "          <strong>Bloque</strong>",
+            "          <span>El layout en bloque es este mismo contenedor.</span>",
+            "        </iswc-flex-layout>"
+          ]
+        },
+        {
+          "kind": "demo",
+          "html": [
+            "<span class=\"demo-label\">justify · align</span>",
+            "        <iswc-flex-layout justify=\"between\" align=\"center\" gap=\"0.5em\">",
+            "          <span>Izquierda</span>",
+            "          <span>Centro</span>",
+            "          <span>Derecha</span>",
+            "        </iswc-flex-layout>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo / var"
+          ],
+          "rows": [
+            [
+              "<code>display</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>gap</code>"
+            ],
+            [
+              "<code>direction</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>wrap</code>"
+            ],
+            [
+              "<code>justify</code>"
+            ],
+            [
+              "<code>align</code>"
+            ],
+            [
+              "<code>items</code>"
+            ],
+            [
+              "<code>grow</code>"
+            ],
+            [
+              "<code>inline</code>"
+            ],
+            [
+              "<code>cscroll</code>"
+            ],
+            [
+              "<code>--gap</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>--width</code>"
+            ],
+            [
+              "<code>--height</code>"
+            ],
+            [
+              "<code>--clientw</code>"
+            ],
+            [
+              "<code>--lerpw</code>"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "El contenedor flexible: una pieza por función. El layout en bloque es su modo <code class=\"code\">display=\"block\"</code>."
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>display</code>",
+            "default": "flex (o block)"
+          },
+          {
+            "name": "<code>gap</code>",
+            "default": "0.5em (0.2em en xs, 0.35em en sm)"
+          },
+          {
+            "name": "<code>direction</code>",
+            "default": "row"
+          },
+          {
+            "name": "<code>wrap</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>justify</code>",
+            "default": "flex-start"
+          },
+          {
+            "name": "<code>align</code>",
+            "default": "stretch"
+          },
+          {
+            "name": "<code>grow</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>inline</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>cscroll</code>",
+            "default": "ausente"
+          },
+          {
+            "name": "<code>--gap</code>",
+            "default": "0.5em"
+          },
+          {
+            "name": "<code>--clientw</code>",
+            "default": "ancho medido del host"
+          },
+          {
+            "name": "<code>--lerpw</code>",
+            "default": "progreso del ancho entre sm y xl"
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-flex-layout gap=\"0.5em\">",
+          "  <span>Uno</span>",
+          "  <span>Dos</span>",
+          "</iswc-flex-layout>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "props",
+      "states"
+    ]
+  },
+  "description": "Contenedor flexible con una pieza por función: fila o columna, y su modo bloque (`display=\"block\"`)."
+}
