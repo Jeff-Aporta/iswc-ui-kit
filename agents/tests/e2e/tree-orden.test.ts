@@ -101,6 +101,22 @@ export default definirPruebas([
       expect('tras recargar el orden vuelve igual', recargado.join('|') === esperado.join('|'), `${recargado.join(', ')} vs ${esperado.join(', ')}`);
     },
   },
+  {
+    nombre: 'W-TREE-03 el arrastre mueve el item y el orden se guarda',
+    categoria: 'what',
+    async correr({ expect }) {
+      const antes = await ordenEnPantalla();
+      const origen = pagina!.locator('#caja iswc-tree-item').first();
+      const destino = pagina!.locator('#caja iswc-tree-item').nth(2);
+      await origen.dragTo(destino, { targetPosition: { x: 10, y: 2 } });
+      // El item soltado antes del tercero: el segundo pasa a ser el primero.
+      const esperado = [antes[1]!, antes[0]!, ...antes.slice(2)];
+      const despues = await esperarOrden(esperado);
+      expect('el arrastre mueve el item', despues.join('|') === esperado.join('|'), despues.join(', '));
+      const guardado = await ordenGuardado();
+      expect('el arrastre también se guarda', (guardado ?? []).join('|') === esperado.join('|'), JSON.stringify(guardado));
+    },
+  },
 ], {
   antes: async () => {
     navegador = await chromium.launch({ headless: true });
