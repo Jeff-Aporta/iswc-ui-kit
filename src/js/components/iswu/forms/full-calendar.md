@@ -15,6 +15,13 @@ preview: ./full-calendar.json
 Calendario con vistas de mes, semana y día, con eventos posicionados por fecha
 y hora, barra de navegación propia y formateo por `Intl`.
 
+Las **reservas** son eventos con `tipo: 'reserva'`: se pintan con la «R» de mesa
+reservada y su mesa, y al pincharlas se abre **su ficha** (cliente, fecha, hora,
+mesa, turno, estado y notas). Desde la ficha se confirma o se cancela la reserva:
+una reserva cancelada deja de marcar la mesa. Las reservas pueden llegar como
+eventos o leerse de la base de datos del navegador (el motor de DER, atributo
+`base`).
+
 Este módulo registra `<iswc-full-calendar>`.
 
 ## Cuándo usarlo
@@ -57,14 +64,22 @@ import './full-calendar.js';
 | `locale` | string | Tag `Intl` para nombres de mes y día, default `es`. |
 | `hours-start` | number | Primera hora visible en `week`/`day`, default `7`. |
 | `hours-end` | number | Última hora visible en `week`/`day`, default `20`. |
+| `base` | string | Base de datos del navegador con las reservas (motor de DER). Vacío = no hay reservas. |
 
 #### Propiedades públicas
 
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
 | `events` | lectura/escritura | Arreglo de eventos. Al escribirlo se repinta y sustituye lo leído del `<script>`. |
+| `reservas` | lectura | Las reservas leídas de la base de datos del navegador. |
+| `reservaAbierta` | lectura | La reserva que tiene abierta la ficha (`null` si no hay ninguna). |
 
 Forma de un evento: `{ id, title, date: 'YYYY-MM-DD', start: 'HH:MM', end?: 'HH:MM', color? }`.
+
+Forma de una reserva (un evento con `tipo: 'reserva'`): `{ id, tipo: 'reserva', title, date: 'YYYY-MM-DD', start?: 'HH:MM', mesa?, cliente?, estado?, turno?, personas?, notas? }`.
+
+Una reserva está **anulada** cuando su `estado` es `cancelada`, `cancelado`,
+`anulada` o `anulado`: entonces no marca la mesa.
 
 ### Slots
 
@@ -81,6 +96,9 @@ Forma de un evento: `{ id, title, date: 'YYYY-MM-DD', start: 'HH:MM', end?: 'HH:
 | `iswc-view-change` | `{ view: View; date: string }` | no |
 | `iswc-day-click` | `{ date: string }` | no |
 | `iswc-event-click` | `{ event: CalEvent \| undefined; date: string }` | no |
+| `iswc-reserva-click` | `{ reserva: Reserva; fecha: string }` | no |
+| `iswc-reserva-cambio` | `{ reserva: Reserva; estado: string }` | no |
+| `iswc-mesas-reservadas` | `{ fecha: string; mesas: string[] }` | no |
 
 <!-- /eventos -->
 
@@ -90,6 +108,9 @@ Forma de un evento: `{ id, title, date: 'YYYY-MM-DD', start: 'HH:MM', end?: 'HH:
 | `iswc-day-click` | Evento personalizado del componente (day click). |
 | `iswc-event-click` | Evento personalizado del componente (event click). |
 | `iswc-view-change` | Evento personalizado del componente (view change). |
+| `iswc-reserva-click` | Se abre la ficha de una reserva. |
+| `iswc-reserva-cambio` | La reserva cambia de estado (confirmada o cancelada). |
+| `iswc-mesas-reservadas` | Las mesas reservadas de la fecha visible (para marcar la «R» en el plano). |
 
 `iswc-view-change` se emite al usar los botones de vista de la toolbar, no al
 cambiar el atributo `view` por código.
@@ -116,6 +137,9 @@ el.addEventListener('iswc-day-click', (e) => {
 | `prev()` | Retrocede una unidad de la vista actual. |
 | `next()` | Avanza una unidad de la vista actual. |
 | `today()` | Vuelve al día de hoy. |
+| `mesasReservadas(fecha?)` | Las mesas reservadas de una fecha (la del cursor por defecto). |
+| `abrirReserva(id)` | Abre la ficha de una reserva por su código. |
+| `cerrarFicha()` | Cierra la ficha de la reserva. |
 
 ### CSS parts
 
@@ -124,6 +148,7 @@ el.addEventListener('iswc-day-click', (e) => {
 | `root` | Contenedor. |
 | `toolbar` | Barra de navegación y selector de vista. |
 | `grid` | Rejilla de la vista activa. |
+| `ficha` | La ficha de la reserva abierta. |
 
 ### Custom states
 
@@ -159,6 +184,18 @@ No es form-associated: es una vista de agenda, no un campo.
 - Los clics se resuelven por delegación en la rejilla: sobre un evento se emite
   `iswc-event-click`, sobre el día `iswc-day-click`.
 - Cambiar cualquier atributo observado repinta.
+- Las reservas se pintan con la «R» (la marca de mesa reservada) y su mesa; una
+  reserva anulada se ve apagada y **no** marca la mesa.
+- Al pinchar una reserva (o al activarla con el teclado) se abre su ficha: los
+  datos de la reserva y sus acciones (confirmar o cancelar).
+- Las acciones de la ficha cambian el estado de la reserva: en la base de datos
+  del navegador (si la reserva viene de ahí) y en la agenda; después se emite
+  `iswc-reserva-cambio`.
+- Con `base` (una base de datos del navegador) el calendario lee sus reservas al
+  conectar y las pinta como las que llegan por evento.
+- `mesasReservadas(fecha?)` devuelve las mesas reservadas de una fecha y
+  `iswc-mesas-reservadas` avisa de ellas en cada pintado (el plano de mesas marca
+  la «R» con esa lista).
 
 ## Dependencias y componentes relacionados
 
@@ -172,9 +209,11 @@ Tags del módulo: `<iswc-full-calendar>`.
 ## Accesibilidad
 
 Los controles de la toolbar son botones; los de navegación llevan
-`aria-label` (`Anterior`, `Siguiente`). La rejilla se opera con puntero: si el
-flujo debe ser navegable por teclado, exponer las mismas acciones (`prev()`,
-`next()`, selección de día) desde controles propios.
+`aria-label` (`Anterior`, `Siguiente`). Cada día de la rejilla es un elemento
+`role="button"` con `tabindex` y `aria-label`, y cada evento es un botón (se
+activa con Enter o Espacio). La ficha de la reserva es un `dialog` con
+`aria-modal`, `aria-labelledby` y foco en el botón de cerrar; Escape la cierra y
+devuelve el foco a la pastilla que la abrió.
 
 ## Ejemplo avanzado
 
@@ -201,6 +240,8 @@ flujo debe ser navegable por teclado, exponer las mismas acciones (`prev()`,
 - Esperar `iswc-view-change` al hacer `setView()`: ese evento es de la toolbar.
 - Fijar horas fuera de `hours-start`..`hours-end` y no ver los eventos.
 - Pasar `date` en formato distinto de ISO.
+- Esperar la ficha con una reserva que solo llega como evento: la ficha se abre,
+  pero el cambio de estado no se guarda (no hay base de datos).
 - Usar tag sin importar módulo primero.
 
 ## Reglas para LLM

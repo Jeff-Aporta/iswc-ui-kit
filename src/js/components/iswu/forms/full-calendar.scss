@@ -1,7 +1,7 @@
 @use 'kit' as *;
 /* iswc-full-calendar */
 :host { @include texto-base(); --_row-h: 4em; }
-.root { display: flex; flex-direction: column; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); overflow: hidden; }
+.root { position: relative; display: flex; flex-direction: column; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); overflow: hidden; }
 .toolbar { display: flex; align-items: center; gap: .35em; padding: .5em .75em; border-bottom: 1px solid var(--iswc-border-soft); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
 
 /* Botones de la barra: <iswc-button>. La apariencia (incluida la del botón de
@@ -54,13 +54,18 @@
   .events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .0625em; }
 
   .ev {
+    display: block;
+    width: 100%;
     padding: .0893em .3571em;
     border-radius: .3571em;
     font-size: .7em;
+    font-family: inherit;
+    text-align: left;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     background: var(--c, var(--iswc-accent));
     color: white;
     border: 0;
+    cursor: pointer;
 
     &:hover { opacity: .85; }
   }
@@ -106,8 +111,81 @@
   background: var(--c, var(--iswc-accent));
   color: white;
   border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 
   &:hover { opacity: .85; }
 }
 
 .ev-block { position: absolute; left: .1736em; right: .1736em; border-radius: .5208em; padding: .3472em .5208em; font-size: .72em; display: flex; flex-direction: column; gap: .0868em; overflow: hidden; }
+
+/* La «R» de mesa reservada: la marca que lleva la reserva. */
+.r-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1em;
+  height: 1.1em;
+  margin-right: .25em;
+  padding: 0 .15em;
+  border-radius: .25em;
+  background: var(--iswc-bg-elev);
+  color: var(--c, var(--iswc-accent));
+  font-size: .85em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Una reserva anulada no marca la mesa: se ve apagada. */
+.anulada { opacity: .55; text-decoration: line-through; }
+
+/* La ficha de la reserva: un panel sobre la rejilla. */
+.ficha {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: .75em;
+  padding: 1em;
+  background: var(--iswc-bg-elev);
+  border-top: 1px solid var(--iswc-border);
+  overflow: auto;
+
+  &[hidden] { display: none; }
+}
+.ficha-cab { display: flex; align-items: center; gap: .5em; }
+.ficha-titulo { margin: 0; font-size: 1em; flex: 1 1 auto; }
+.ficha-cerrar {
+  font: inherit;
+  line-height: 1;
+  padding: .2em .5em;
+  border: 1px solid var(--iswc-border);
+  border-radius: var(--iswc-radius-sm, .25em);
+  background: transparent;
+  color: var(--iswc-text);
+  cursor: pointer;
+}
+.ficha-datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35em .75em;
+  margin: 0;
+  font-size: .85em;
+
+  dt { color: var(--iswc-text-soft); }
+  dd { margin: 0; }
+}
+.ficha-acciones { display: flex; gap: .5em; flex-wrap: wrap; }
+.accion {
+  font: inherit;
+  font-size: .85em;
+  padding: .35em .75em;
+  border: 1px solid var(--iswc-border);
+  border-radius: var(--iswc-radius-sm, .25em);
+  background: transparent;
+  color: var(--iswc-text);
+  cursor: pointer;
+}

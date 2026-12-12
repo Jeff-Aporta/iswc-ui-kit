@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ficha de la reserva y la «R» de mesa reservada · iswc-full-calendar</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del calendario: las reservas se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=td8y03">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=el7sim"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del calendario: siembra las reservas en la base de datos del navegador
+  // (motor de DER por CDN, con el SHA pinado) y pinta el calendario de reservas (mes y semana).
+  // Al pinchar una reserva se abre su ficha; la mesa reservada queda marcada con la «R».
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-full-calendar');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de las reservas (las filas: id, fecha, hora, mesa, cliente, estado...).
+    const BASE = 'iswc-demo-reservas';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      fecha: { type: 'string', length: 10 },
+      hora: { type: 'string', length: 5 },
+      mesa: { type: 'string', length: 20 },
+      cliente: { type: 'string', length: 80 },
+      estado: { type: 'string', length: 20 },
+      turno: { type: 'string', length: 20 },
+      personas: { type: 'int' },
+      notas: { type: 'string', length: 200 },
+    };
+    const ENTIDADES = [
+      { plural: 'reservas', singular: 'reserva', schema: { columns: { ...COLUMNAS } } },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Las fechas de la demo: hoy y mañana (el calendario se abre en hoy).
+    const pad = (n) => String(n).padStart(2, '0');
+    const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const hoy = new Date();
+    const manana = new Date(hoy);
+    manana.setDate(hoy.getDate() + 1);
+    const HOY = ymd(hoy);
+    const MANANA = ymd(manana);
+
+    // Siembra (siempre): la e2e cambia el estado de una reserva, así que la página deja la base como estaba.
+    await motor.limpiar('reservas');
+    const FILAS = [
+      { id: 'r-1', fecha: HOY, hora: '19:30', mesa: 'Mesa 7', cliente: 'Ana Ruiz', estado: 'confirmada', turno: 'cena', personas: 4, notas: 'Mesa junto a la ventana' },
+      { id: 'r-2', fecha: HOY, hora: '21:00', mesa: 'Mesa 3', cliente: 'Luis Prado', estado: 'pendiente', turno: 'cena', personas: 2, notas: '' },
+      { id: 'r-3', fecha: MANANA, hora: '13:00', mesa: 'Mesa 5', cliente: 'Sara Gómez', estado: 'cancelada', turno: 'comida', personas: 6, notas: 'Cancelada por el cliente' },
+    ];
+    for (const fila of FILAS) await motor.insertar('reservas', { ...fila });
+
+    // Los calendarios: el mes (la agenda) y la semana (las franjas horarias).
+    const crear = (id, atributos) => {
+      const el = document.createElement('iswc-full-calendar');
+      el.setAttribute('id', id);
+      for (const [nombre, valor] of Object.entries(atributos)) el.setAttribute(nombre, String(valor));
+      return el;
+    };
+    const calMes = crear('cal-mes', { base: BASE, date: HOY, view: 'month', 'first-day': 1, 'hours-start': 8, 'hours-end': 23 });
+    const calSemana = crear('cal-semana', { base: BASE, date: HOY, view: 'week', 'first-day': 1, 'hours-start': 8, 'hours-end': 23 });
+
+    // El registro (lo que ve el usuario: qué reserva se abrió y cómo cambió su estado).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    const eventos = [];
+    for (const cal of [calMes, calSemana]) {
+      cal.addEventListener('iswc-reserva-click', (e) => {
+        eventos.push({ tipo: 'reserva-click', id: cal.getAttribute('id'), reserva: e.detail.reserva });
+        anotar(`${cal.getAttribute('id')}: ficha de ${e.detail.reserva.cliente} (${e.detail.reserva.mesa})`);
+      });
+      cal.addEventListener('iswc-reserva-cambio', (e) => {
+        eventos.push({ tipo: 'reserva-cambio', id: cal.getAttribute('id'), estado: e.detail.estado });
+        anotar(`${cal.getAttribute('id')}: la reserva queda ${e.detail.estado}`);
+      });
+      cal.addEventListener('iswc-mesas-reservadas', (e) => {
+        eventos.push({ tipo: 'mesas-reservadas', id: cal.getAttribute('id'), mesas: e.detail.mesas });
+      });
+    }
+
+    document.getElementById('mes').append(calMes);
+    document.getElementById('semana').append(calSemana);
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseReservas = BASE;
+    globalThis.calMes = calMes;
+    globalThis.calSemana = calSemana;
+    globalThis.eventosReservas = eventos;
+    globalThis.leerReservasDemo = async () => await motor.listar('reservas');
+
+    document.documentElement.dataset.calendarReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-full-calendar&gt;</code>: la ficha de la reserva y la «R» de mesa reservada</h1>
+    <p>Las reservas viven en la base de datos del navegador (motor de DER). Cada una se pinta en el calendario con la «R» de mesa reservada y su mesa; al pincharla se abre su ficha (cliente, fecha, hora, mesa, turno, estado y notas) y desde ahí se confirma o se cancela. Una reserva cancelada deja de marcar la mesa.</p>
+  </header>
+
+  <section>
+    <h2>Mes</h2>
+    <div id="mes"></div>
+  </section>
+
+  <section>
+    <h2>Semana</h2>
+    <div id="semana"></div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

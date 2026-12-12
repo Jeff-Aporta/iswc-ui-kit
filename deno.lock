@@ -375,6 +375,7 @@
     }
   },
   "remote": {
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js": "726d9146fab36beacf0cd1cecc9df5a19576d399636092497fa84536029eac1f",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@1e50a6253f767a782ed6fce933356ba2f585f485/dist/cdn/_chunks/chunk-4UGJYICT.mjs": "cefabe48d2e13ff6d9635e0420f674875a83ed14ca2ca301de8bcd80c1a84efa",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@1e50a6253f767a782ed6fce933356ba2f585f485/dist/cdn/_chunks/chunk-7FKORVLD.mjs": "9c1b4c940415f8adbdb8f568190142a5a68782b5afe56ca780df62996ff0fc7f",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@1e50a6253f767a782ed6fce933356ba2f585f485/dist/cdn/_chunks/chunk-BA4QHCA4.mjs": "bbdc4e9e34518958aa4901067bff0031afc1f4cbcc7df30ecf27a84e9e76e3c9",

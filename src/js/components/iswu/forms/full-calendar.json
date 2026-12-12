@@ -34,6 +34,21 @@
       "name": "iswc-event-click",
       "detail": "{ event: CalEvent | undefined; date: string }",
       "cancelable": false
+    },
+    {
+      "name": "iswc-reserva-click",
+      "detail": "{ reserva: Reserva; fecha: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reserva-cambio",
+      "detail": "{ reserva: Reserva; estado: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-mesas-reservadas",
+      "detail": "{ fecha: string; mesas: string[] }",
+      "cancelable": false
     }
   ],
   "sections": [
@@ -98,6 +113,29 @@
       ]
     },
     {
+      "id": "reservas",
+      "title": "Reservas (la ficha y la «R» de mesa reservada)",
+      "lede": "Las reservas se pintan con la «R» de mesa reservada; al pinchar una se abre su ficha.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-full-calendar id=\"cal-reservas\" first-day=\"1\" hours-start=\"8\" hours-end=\"23\">",
+            "            <script type=\"application/json\">",
+            "              {",
+            "                \"events\": [",
+            "                  { \"id\": \"r1\", \"tipo\": \"reserva\", \"title\": \"Ana Ruiz\", \"date\": \"2026-08-03\", \"start\": \"19:30\", \"end\": \"21:00\", \"mesa\": \"Mesa 7\", \"cliente\": \"Ana Ruiz\", \"estado\": \"confirmada\", \"turno\": \"cena\", \"personas\": 4, \"notas\": \"Junto a la ventana\" },",
+            "                  { \"id\": \"r2\", \"tipo\": \"reserva\", \"title\": \"Luis Prado\", \"date\": \"2026-08-04\", \"start\": \"21:00\", \"end\": \"22:00\", \"mesa\": \"Mesa 3\", \"cliente\": \"Luis Prado\", \"estado\": \"pendiente\", \"turno\": \"cena\", \"personas\": 2 },",
+            "                  { \"id\": \"r3\", \"tipo\": \"reserva\", \"title\": \"Sara Gómez\", \"date\": \"2026-08-05\", \"start\": \"13:00\", \"end\": \"15:00\", \"mesa\": \"Mesa 5\", \"cliente\": \"Sara Gómez\", \"estado\": \"cancelada\", \"turno\": \"comida\", \"personas\": 6 }",
+            "                ]",
+            "              }",
+            "            </script>",
+            "          </iswc-full-calendar>"
+          ]
+        }
+      ]
+    },
+    {
       "id": "log",
       "title": "Bitácora",
       "blocks": [
@@ -120,6 +158,8 @@
             "cal.setView('week');",
             "cal.addEventListener('iswc-day-click',  e => console.log(e.detail.date));",
             "cal.addEventListener('iswc-event-click',e => console.log(e.detail.event));",
+            "cal.addEventListener('iswc-reserva-click', e => console.log(e.detail.reserva));",
+            "cal.addEventListener('iswc-mesas-reservadas', e => console.log(e.detail.mesas));",
             "",
             "// Atributos",
             "// view          month | week | day",
@@ -127,9 +167,12 @@
             "// first-day     0=Dom, 1=Lun (default 1)",
             "// locale        (default 'es')",
             "// hours-start, hours-end  rango en week/day (default 7..20)",
+            "// base          base de datos del navegador con las reservas",
             "",
-            "// Datos",
-            "// { events: [ { id, title, date:'YYYY-MM-DD', start:'HH:MM', end?, color? } ] }"
+            "// Reservas",
+            "// { events: [ { id, tipo:'reserva', title, date:'YYYY-MM-DD', start:'HH:MM', mesa, estado, ... } ] }",
+            "// cal.mesasReservadas('2026-08-03')  ->  ['Mesa 7']",
+            "// cal.abrirReserva('r1')   cal.cerrarFicha()"
           ]
         }
       ]

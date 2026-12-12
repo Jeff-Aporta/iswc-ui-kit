@@ -49,7 +49,9 @@ export default definirPruebas([
     async correr({ expect }) {
       const datos = (await leer('src/js/components/iswm/media/utils/qrcode-mesas.ts')) ?? '';
       expect('el módulo de los datos existe', datos !== '', 'no se lee qrcode-mesas.ts');
-      expect('usa el motor de DER', datos.includes("import('@der/navegador')"), 'no importa el motor de DER');
+      expect('usa el motor de DER (el compartido del plugin)', datos.includes('motorDer('), 'no usa el motor de DER');
+      const motor = (await leer('src/js/base/der-navegador.ts')) ?? '';
+      expect('el motor compartido importa el DER por CDN', motor.includes("import('@der/navegador')"), 'el motor compartido no importa el DER');
       expect('la entidad es «mesas»', datos.includes("plural: 'mesas'"), 'no declara la entidad mesas');
       expect('la entidad es «cajas»', datos.includes("plural: 'cajas'"), 'no declara la entidad cajas');
       expect('guarda la revocación', datos.includes('export async function guardarRevocacion'), 'no guarda la revocación');

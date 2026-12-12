@@ -14,11 +14,39 @@ const CalEventSchema = z.object({
   start: z.string().optional(),
   end: z.string().optional(),
   color: z.string().optional(),
+  tipo: z.enum(["evento", "reserva"]).optional(),
+  mesa: z.string().optional(),
+  cliente: z.string().optional(),
+  estado: z.string().optional(),
+  turno: z.string().optional(),
+  personas: z.number().optional(),
+  notas: z.string().optional(),
 });
 export type CalEvent = z.infer<typeof CalEventSchema>;
+
+/** Una reserva del calendario: la fila de la base de datos del navegador (o la de un evento). */
+export const ReservaSchema = z.object({
+  id: z.string(),
+  fecha: z.string(),
+  hora: z.string().optional(),
+  mesa: z.string().optional(),
+  cliente: z.string().optional(),
+  estado: z.string().optional(),
+  turno: z.string().optional(),
+  personas: z.number().optional(),
+  notas: z.string().optional(),
+});
+export type Reserva = z.infer<typeof ReservaSchema>;
 
 const ViewSchema = z.union([z.literal('month'), z.literal('week'), z.literal('day')]);
 export type View = z.infer<typeof ViewSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FullCalendarEventos = { 'iswc-view-change': { view: View; date: string }; 'iswc-day-click': { date: string }; 'iswc-event-click': { event: CalEvent | undefined; date: string } };
+export type FullCalendarEventos = {
+  'iswc-view-change': { view: View; date: string };
+  'iswc-day-click': { date: string };
+  'iswc-event-click': { event: CalEvent | undefined; date: string };
+  'iswc-reserva-click': { reserva: Reserva; fecha: string };
+  'iswc-reserva-cambio': { reserva: Reserva; estado: string };
+  'iswc-mesas-reservadas': { fecha: string; mesas: string[] };
+};

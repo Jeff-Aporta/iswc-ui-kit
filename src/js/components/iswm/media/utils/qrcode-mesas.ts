@@ -13,6 +13,7 @@
  *
  * El motor se carga LAZILY (import dinámico): un QR de contenido libre no pide el DER.
  */
+import { motorDer, type MotorDer } from '../../../../base/der-navegador.js';
 
 /** La tabla donde vive cada modo del QR. */
 export type TablaQr = 'mesas' | 'cajas';
@@ -41,35 +42,9 @@ export const ENTIDADES = [
   { plural: 'cajas', singular: 'caja', schema: { columns: { ...COLUMNAS } } },
 ];
 
-/** El motor de DER del navegador (lo abre la primera vez, por base de datos). */
-type Motor = {
-  abrir(): Promise<void>;
-  obtener(tabla: string, pk: string): Promise<RegistroQr | null>;
-  actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<unknown>;
-  insertar(tabla: string, fila: Record<string, unknown>): Promise<unknown>;
-};
-
-type ModuloDer = {
-  crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): Motor;
-};
-
-/** Un motor por base de datos (se reutiliza entre componentes de la misma base). */
-const motores = new Map<string, Promise<Motor>>();
-
-/** El motor de DER de una base de datos (lo abre la primera vez). */
-export function motor(base: string): Promise<Motor> {
-  const nombre = base || 'iswc-qrcode';
-  let p = motores.get(nombre);
-  if (!p) {
-    p = (async (): Promise<Motor> => {
-      const mod = (await import('@der/navegador')) as ModuloDer;
-      const m = mod.crearMotorNavegador({ base: nombre, entidades: ENTIDADES });
-      await m.abrir();
-      return m;
-    })();
-    motores.set(nombre, p);
-  }
-  return p;
+/** El motor de DER de una base de datos (lo abre la primera vez; el motor es el compartido del plugin). */
+export function motor(base: string): Promise<MotorDer> {
+  return motorDer(base || 'iswc-qrcode', ENTIDADES);
 }
 
 /** Lee la mesa o la caja del QR (`null` si no hay fila con ese código). */
@@ -77,7 +52,7 @@ export async function leerRegistro(base: string, tabla: TablaQr, codigo: string)
   if (!codigo) return null;
   const m = await motor(base);
   const fila = await m.obtener(tabla, codigo);
-  return fila ?? null;
+  return (fila as RegistroQr | null) ?? null;
 }
 
 /**
