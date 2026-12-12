@@ -64,7 +64,6 @@ export const APP_TAGS: readonly string[] = ['iswc-button-group', 'iswc-button', 
  * y picture-in-picture) y lo usa la lista como clip. Su tag sigue enrutando y conserva su ficha y su
  * demo como puente minimo, con fecha: se retira del registro el 12-dic-2027.
  */
- */
 export const TAGS_ALIAS: readonly string[] = ['iswc-demo', 'iswc-loading', 'iswc-md-editor', 'iswc-date-picker', 'iswc-date-range-picker', 'iswc-month-calendar', 'iswc-year-calendar', 'iswc-date-field', 'iswc-date-time-field', 'iswc-date-time-input', 'iswc-time-clock', 'iswc-digital-clock', 'iswc-time-field', 'iswc-csv-view', 'iswc-docx-view', 'iswc-pptx-view', 'iswc-txt-view', 'iswc-block-layout', 'iswc-login-dropdown', 'iswc-video'];
 
 /** Componentes por vista del plugin. */
