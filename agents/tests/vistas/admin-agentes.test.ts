@@ -1,6 +1,7 @@
 // Prueba de la vista admin-agentes: (1) el template solo usa iswc-* y HTML base, (2) sus {{vars}} están
 // documentadas, (3) el mock respeta el contrato Zod, (4) renderiza sin errores en Playwright (capturas a 1400 y 480).
 import { chromium } from 'playwright';
+import { lanzarNavegador } from '../e2e/navegador.ts';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import {
   AdminJsonSchema,
@@ -84,7 +85,7 @@ caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
     const base = `http://127.0.0.1:${servidor.addr.port}`;
     const salida = new URL('.tmp/capturas/', RAIZ);
     await Deno.mkdir(salida, { recursive: true });
-    const navegador = await chromium.launch();
+    const navegador = await lanzarNavegador();
     try {
       for (const [ancho, alto] of [[1400, 900], [480, 900]] as const) {
         for (const caso of CASOS) {

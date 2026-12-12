@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El panel de conversación con gráficas · iswc-ai-tool</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la IA: el botón abre el panel de conversación y cada respuesta trae su gráfico. -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=td8y03">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=zb49mn"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la IA: siembra la conversación en la base de datos del navegador (motor de DER
+  // por CDN, con el SHA pinado) y pinta el botón de IA, que abre el panel con la respuesta y su gráfico.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 6000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-icon', 'iswc-button', 'iswc-input', 'iswc-ai-tool');
+
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La conversación: las mismas columnas que usa el panel (una fila por mensaje).
+    const ENTIDADES = [{
+      plural: 'mensajes',
+      singular: 'mensaje',
+      schema: {
+        columns: {
+          id: { type: 'string', pk: true, length: 40 },
+          clave: { type: 'string', length: 40 },
+          rol: { type: 'string', length: 20 },
+          texto: { type: 'text' },
+          series: { type: 'text' },
+          fecha: { type: 'int' },
+        },
+      },
+    }];
+    const motor = crearMotorNavegador({ base: 'iswc-ia', entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Siembra (una sola vez): la conversación de las ventas de la semana.
+    const CONVERSACION = [
+      { id: 'm-1', clave: 'principal', rol: 'persona', texto: '¿Cómo fueron las ventas de la semana?', series: '[]', fecha: 1 },
+      {
+        id: 'm-2',
+        clave: 'principal',
+        rol: 'asistente',
+        texto: 'Las ventas subieron un 12 % frente a la semana anterior.',
+        series: JSON.stringify([
+          { etiqueta: 'Lun', valor: 120 },
+          { etiqueta: 'Mar', valor: 180 },
+          { etiqueta: 'Mié', valor: 150 },
+          { etiqueta: 'Jue', valor: 210 },
+          { etiqueta: 'Vie', valor: 260 },
+        ]),
+        fecha: 2,
+      },
+    ];
+    const sembradas = await motor.listar('mensajes');
+    if (!sembradas.length) {
+      for (const m of CONVERSACION) await motor.insertar('mensajes', { ...m });
+    }
+
+    // La app responde: escucha la pregunta y contesta con su texto y su serie (el gráfico).
+    const RESPUESTAS = [
+      {
+        texto: 'Hoy se sirvieron 42 platos; el más pedido fue el Bandeja Paisa.',
+        series: [
+          { etiqueta: 'Bandeja Paisa', valor: 18 },
+          { etiqueta: 'Arepas', valor: 11 },
+          { etiqueta: 'Sopa', valor: 8 },
+          { etiqueta: 'Jugo', valor: 5 },
+        ],
+      },
+    ];
+    let turno = 0;
+    const contestar = async (pregunta) => {
+      const r = RESPUESTAS[turno % RESPUESTAS.length];
+      turno += 1;
+      await ia.responder({ texto: `${r.texto} (pregunta: ${pregunta})`, series: r.series });
+    };
+
+    const ia = document.getElementById('ia');
+    ia.addEventListener('iswc-ai-pregunta', (e) => {
+      anotar(`pregunta: ${e.detail.pregunta}`);
+      void contestar(e.detail.pregunta);
+    });
+    ia.addEventListener('iswc-ai-answer', (e) => {
+      anotar(`respuesta con ${e.detail.series.length} puntos`);
+    });
+    ia.addEventListener('iswc-ai-error', (e) => {
+      anotar(`error: ${e.detail.mensaje}`);
+    });
+
+    // El log de eventos (lo que ve la persona).
+    const log = document.getElementById('log');
+    function anotar(texto) {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    }
+
+    // Lectura de la conversación guardada (la tabla del panel), para la prueba e2e y para el botón.
+    globalThis.leerConversacion = async (clave = 'principal') => {
+      const filas = await motor.listar('mensajes');
+      return filas.filter((f) => f.clave === clave).map((f) => ({ rol: f.rol, texto: f.texto, series: f.series }));
+    };
+    globalThis.borrarConversacion = async () => {
+      const filas = await motor.listar('mensajes');
+      for (const f of filas) await motor.eliminar('mensajes', f.id);
+      location.reload();
+    };
+    globalThis.iaHerramienta = ia;
+
+    document.getElementById('restablecer').addEventListener('click', () => globalThis.borrarConversacion());
+
+    document.documentElement.dataset.aiToolReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: 0.0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-ai-tool&gt;</code>: el botón de IA abre el panel y la respuesta trae su gráfico</h1>
+    <p>La conversación vive en la base de datos del navegador (motor de DER). Cada respuesta puede traer su serie, y el panel la pinta como gráfico de barras o de líneas.</p>
+  </header>
+
+  <section>
+    <h2>El botón de IA (el panel, con barras)</h2>
+    <iswc-ai-tool id="ia" panel modo="app" base="iswc-ia" clave="principal" titulo="Asistente de IA"></iswc-ai-tool>
+    <p><button type="button" id="restablecer">Restablecer la conversación</button></p>
+  </section>
+
+  <section>
+    <h2>El panel con gráfico de líneas (conversación vacía)</h2>
+    <iswc-ai-tool id="ia-linea" panel modo="app" grafico="linea" base="iswc-ia" clave="ejemplo-linea" titulo="Consultas de la semana"></iswc-ai-tool>
+  </section>
+
+  <section>
+    <h2>La herramienta (sin panel)</h2>
+    <iswc-ai-tool id="herramienta" herramienta="translate" texto="Hola" variant="card"></iswc-ai-tool>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

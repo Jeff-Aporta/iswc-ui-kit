@@ -17,6 +17,7 @@ export type MotorDer = {
   obtener(tabla: string, pk: string): Promise<FilaDer | null>;
   actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<FilaDer | null>;
   insertar(tabla: string, fila: Record<string, unknown>): Promise<FilaDer>;
+  eliminar(tabla: string, pk: string): Promise<boolean>;
 };
 
 /** El módulo de DER del navegador (lo que se importa por CDN). */

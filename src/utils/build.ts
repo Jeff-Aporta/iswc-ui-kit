@@ -43,9 +43,11 @@ const opts = {
     // La página de prueba del QR (el QR de cada mesa o caja, con su enlace y su caducidad).
     { archivo: 'view/qrcode/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // La página de prueba del calendario (la ficha de la reserva y la «R» de mesa reservada).
-    { archivo: 'view/full-calendar/index.html', kit: VISTA_KIT, app: ['iswc-button', MODULO_ARRANQUE] },
+    { archivo: 'view/full-calendar/index.html', kit: [...VISTA_KIT, 'iswc-button'], app: [MODULO_ARRANQUE] },
     // La página de prueba de `iswc-tree-view` (la mesa se mueve de sector y conserva su estado).
     { archivo: 'view/tree-view/index.html', kit: VISTA_KIT, app: ['iswc-tree-view', MODULO_ARRANQUE] },
+    // La página de prueba de la IA (el botón de IA abre el panel de conversación con el gráfico de la respuesta).
+    { archivo: 'view/ai-tool/index.html', kit: [...VISTA_KIT, 'iswc-button', 'iswc-input'], app: [MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
