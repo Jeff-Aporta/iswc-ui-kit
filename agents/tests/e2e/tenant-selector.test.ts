@@ -6,14 +6,11 @@
 //   W-TS-01  la página pinta el selector con el camino del cliente activo y con su alcance de datos.
 //   W-TS-02  cada opción del desplegable dice qué datos cambian y va sangrada según su nivel.
 //   W-TS-03  cambiar de cliente actualiza la jerarquía y el alcance, y el evento avisa del camino y del alcance.
-//
-// En una red restringida: `E2E_CHROMIUM_ARGS='--ignore-certificate-errors'` (flags extra del navegador de la prueba).
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/tenant-selector/index.html', BASE).href;
-const ARGS_EXTRA = (Deno.env.get('E2E_CHROMIUM_ARGS') ?? '').split(' ').filter(Boolean);
 
 type Navegador = Awaited<ReturnType<typeof chromium.launch>>;
 type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
@@ -92,7 +89,7 @@ export default definirPruebas([
   },
 ], {
   antes: async () => {
-    navegador = await chromium.launch({ headless: true, args: ARGS_EXTRA });
+    navegador = await chromium.launch({ headless: true });
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
