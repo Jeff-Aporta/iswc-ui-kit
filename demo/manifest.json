@@ -57,7 +57,7 @@
   },
   {
     "tag": "iswc-confirm-modal",
-    "file": "../src/js/components/iswu/feedback/confirm-modal.json?v=3d9a033c"
+    "file": "../src/js/components/iswu/feedback/confirm-modal.json?v=5d9ea7a0"
   },
   {
     "tag": "iswc-empty-state",
@@ -73,7 +73,7 @@
   },
   {
     "tag": "iswc-popconfirm",
-    "file": "../src/js/components/iswu/feedback/popconfirm.json?v=6cdba4b7"
+    "file": "../src/js/components/iswu/feedback/popconfirm.json?v=50f7b069"
   },
   {
     "tag": "iswc-prefs-clear",
@@ -273,7 +273,7 @@
   },
   {
     "tag": "iswc-dialog",
-    "file": "../src/js/components/iswu/layout/dialog.json?v=69acd1c9"
+    "file": "../src/js/components/iswu/layout/dialog.json?v=04199986"
   },
   {
     "tag": "iswc-divider",
