@@ -65,7 +65,7 @@
   },
   {
     "tag": "iswc-loading",
-    "file": "../src/js/components/iswu/feedback/loading.json?v=1b2553d7"
+    "file": "../src/js/components/iswu/feedback/loading.json?v=0898bc4b"
   },
   {
     "tag": "iswc-palette-selector",
@@ -93,7 +93,7 @@
   },
   {
     "tag": "iswc-spinner",
-    "file": "../src/js/components/iswu/feedback/spinner.json?v=5a840155"
+    "file": "../src/js/components/iswu/feedback/spinner.json?v=6cf6e70e"
   },
   {
     "tag": "iswc-status-pill",
