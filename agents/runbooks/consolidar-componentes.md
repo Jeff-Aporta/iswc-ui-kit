@@ -33,11 +33,10 @@ Y lo hizo `consolidar-time-input` (12-dic-2026, grupo 11): `iswc-time-input` es 
 hora"; `iswc-time-clock` (el reloj, una sola pieza con `mode`), `iswc-digital-clock` (su alias) e
 `iswc-time-field` (el editor por secciones) son piezas internas.
 
+Y lo hizo `consolidar-file-view` (12-dic-2026, grupo 15): `iswc-file-view` e `iswc-file-edit` son las entradas
+públicas de "ver y editar ficheros"; las hojas por tipo (`iswc-txt-view`, `iswc-txt-edit`, `iswc-csv-view`,
+`iswc-csv-edit`, `iswc-docx-view`, `iswc-pptx-view`) son hojas INTERNAS del despachador.
 
-Y lo hizo `consolidar-loading` (12-dic-2026, grupo 14): los estados de carga son UNA sola pieza,
-`iswc-spinner` (el anillo), con su etiqueta (`label`) y su modo capa (`overlay`). `iswc-loading` es su
-alias (el puente de los nombres viejos: `texto` es el nombre viejo de `label`). `iswc-skeleton` e
-`iswc-empty-state` NO son estados de carga: se quedan.
 ## Rutas por equipo
 
 | Recurso | PC (Windows) | VPS (Linux) |
@@ -174,29 +173,43 @@ la unica entrada publica de la familia.
 6. **Quien consume la pieza crea el elemento con el modo**: `document.createElement('iswc-time-clock')` +
    `setAttribute('mode', 'digital')` (nunca el tag viejo).
 
-## El caso de la UNA PIEZA con etiqueta y modo capa (grupo 14: los estados de carga)
+## El caso de las HOJAS INTERNAS de un despachador (grupo 15: los ficheros)
 
-Lo hizo `consolidar-loading` (12-dic-2026, grupo 14 del plan del ecosistema): `iswc-loading` (el anillo
-con texto) e `iswc-loading-overlay` (el anillo con capa) dejaban de ser piezas. Ahora hay **una sola pieza**
-(`iswc-spinner`) con la etiqueta (`label`, un texto) y el modo capa (`overlay`, un atributo booleano), y
-`iswc-loading` es su alias (el mismo anillo con la etiqueta).
+Lo hizo `consolidar-file-view` (12-dic-2026, grupo 15 del plan del ecosistema): ver y editar ficheros tiene
+UNA puerta. `iswc-file-view` (ver) e `iswc-file-edit` (editar) son **la misma pieza con distinto modo**, y las
+hojas por tipo de VISTA (`iswc-txt-view`, `iswc-csv-view`, `iswc-docx-view`, `iswc-pptx-view`) son piezas
+INTERNAS del despachador.
+
+Las hojas de EDICION (`iswc-txt-edit`, `iswc-csv-edit`) NO son de este grupo: el plan deja `iswc-txt-edit` en el
+grupo 16 (el editor de texto es una sola pieza, con su contexto como parametro) y `iswc-csv-edit` no lo
+reclama ningun grupo. Se quedan publicas (con su tarjeta propia), aunque el despachador las monte tambien.
 
 ### Las reglas que salen de ese caso
 
-1. **El alias vive en el modulo canonico**, no en un modulo propio: el `.ts` del alias se borra (y su `.scss`
-   y su fichero de schemas), como en el caso del reloj.
-2. **El nombre viejo de la prop se traduce en el alias**: el alias lee su atributo viejo (`texto`) y lo
-   escribe en la prop de la pieza (`label`). La prop nueva tambien funciona en el alias (es la misma clase).
-3. **El modo es un atributo booleano por presencia** (`overlay`), y la hoja lo separa con `:host([overlay])`:
-   una sola hoja, un modo por regla.
-4. **El alias conserva su ficha y su demo**: el `.md` pasa a `status: alias` (con `source`/`style` apuntando
-   al modulo canonico) y el `.json` sigue en el catalogo de la demo.
-5. **Lo que NO es del grupo se queda**: `iswc-skeleton` (el hueco de contenido) e `iswc-empty-state` (sin
-   datos) no son estados de carga: siguen siendo componentes publicos.
-6. **El tag que ya no existe, no se resucita**: `iswc-loading-overlay` se borro con el dominio `isp`
-   (12-dic-2026); su modo vive ahora en `iswc-spinner` con `overlay`. El tag solo se mantiene si hay
-   consumidores vivos.
-
+1. **El motor del despacho vive una vez**: las dos puertas son una clase base comun
+   (`utils/despachador.ts`) y cada puerta es una linea: su tag, su modo y su CSS. La copia (dos despachadores
+   con el mismo codigo) se elimina.
+2. **El modo lo fija el tag**: `static override modo: 'view' | 'edit' = 'view';` (con el tipo explicito: sin el,
+   TypeScript lo ensancha a `string` y la clase no compila).
+3. **La hoja interna conserva su modulo y su ruta publicada**: el despachador la carga con `import()` dinamico y
+   el build reescribe ese import a la ruta publicada del modulo. Si la hoja saliera de `RUTAS`, el import
+   dinamico apuntaria a un `.min.mjs` que no existe: la puerta se quedaria en blanco.
+4. **La hoja interna no es un componente publico**: sale de `APP_TAGS` y pasa a `TAGS_ALIAS` (sigue enrutando y
+   conserva su ficha y su demo: el puente de los nombres viejos, con fecha de retirada en la ficha y en el
+   `.md`, que pasa a `status: internal`).
+5. **La puerta es la duena de la tarjeta**: el `.scss` de la puerta tiene la tarjeta (fondo, borde, radio) y el
+   escenario; la hoja interna solo pinta su contenido. Antes cada hoja repetia la tarjeta (una tarjeta dentro de
+   otra) y la puerta tenia reglas muertas (las del contenido, que vive en el shadow de la hoja). Una hoja que
+   sigue siendo publica (la de edicion) conserva su tarjeta: se usa sola tambien.
+6. **El `import()` dinamico se queda en el modulo comun**: el build lo reescribe a la ruta publicada desde el
+   chunk donde cae el modulo comun (`_chunks/`), asi que la ruta relativa sale correcta (se comprueba en el
+   `dist/`: el `import("...")` tiene que existir).
+7. **Una prueba WHAT minima** (`agents/tests/files/file-family.test.ts`): una sola puerta publica, las hojas
+   internas en `TAGS_ALIAS` con su ficha y su demo, el motor comun sin copias, y el despacho de cada tipo.
+8. **Los grupos del plan se tocan y mandan las pruebas del otro**: el grupo 16 (el editor de texto)
+   tambien toca `iswc-txt-edit` y su prueba pide que siga siendo un componente publico. Si los dos grupos
+   chocan, manda el PLAN (el grupo 15 solo interna las hojas `-view`) y se deja la hoja de edicion publica:
+   una prueba que se pone roja por el cambio de otro grupo se revisa contra el plan, no al reves.
 
 ## El caso del EDITOR con modo (grupo 16: los editores de texto)
 

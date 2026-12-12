@@ -69,5 +69,5 @@
       "states"
     ]
   },
-  "description": "Visor de presentaciones PowerPoint (.pptx) en el navegador."
+  "description": "Hoja interna de iswc-file-view e iswc-file-edit: la vista de PPTX que monta el despachador."
 }

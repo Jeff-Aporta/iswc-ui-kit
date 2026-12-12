@@ -20,7 +20,7 @@ Elige y monta el visor adecuado según `type`, `name` o la extensión de `src`.
 
 ## Cuándo no usarlo
 
-- Ya conoces el tipo: usa su visor directo y ahorra la carga dinámica.
+- Los tipos que no se pueden ver (por ejemplo, un PDF que hay que editar).
 - Editar: `iswc-file-edit`.
 
 ## Importación
@@ -90,7 +90,7 @@ await iswcLoader.load('iswc-file-view');
 
 ## Dependencias y componentes relacionados
 
-`iswc-txt-view`, `iswc-csv-view`, `iswc-docx-view`, `iswc-pptx-view` e `iswc-pdf-viewer` bajo demanda; `iswc-empty-state`.
+Las hojas internas (`iswc-txt-view`, `iswc-csv-view`, `iswc-docx-view`, `iswc-pptx-view`) bajo demanda, y el visor publico `iswc-pdf-viewer`; `iswc-empty-state`.
 
 ## Accesibilidad
 

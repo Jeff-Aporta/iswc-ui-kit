@@ -46,7 +46,9 @@ import type { CsvEditEventos } from './schemas/csv-edit.schemas.js';
         const r = Number(td.getAttribute('data-r'));
         const c = Number(td.getAttribute('data-c'));
         if (!Number.isFinite(r) || !Number.isFinite(c)) return;
-        this.#rows[r][c] = td.textContent ?? '';
+        const fila = this.#rows[r];
+        if (!fila) return;
+        fila[c] = td.textContent ?? '';
         this.#emitChange();
       });
     }

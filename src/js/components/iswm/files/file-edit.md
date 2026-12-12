@@ -20,7 +20,7 @@ Elige y monta el editor adecuado según `type`, `name` o la extensión de `src`.
 
 ## Cuándo no usarlo
 
-- Ya conoces el tipo: usa `iswc-txt-edit` o `iswc-csv-edit`.
+- Un tipo que no se puede editar (el PDF, el DOCX o el PPTX solo se ven).
 - Solo mirar: `iswc-file-view`.
 
 ## Importación
@@ -92,7 +92,7 @@ await iswcLoader.load('iswc-file-edit');
 
 ## Dependencias y componentes relacionados
 
-`iswc-txt-edit` e `iswc-csv-edit` bajo demanda; `iswc-empty-state`.
+Las hojas internas (`iswc-txt-edit` e `iswc-csv-edit`) bajo demanda; `iswc-empty-state`.
 
 ## Accesibilidad
 

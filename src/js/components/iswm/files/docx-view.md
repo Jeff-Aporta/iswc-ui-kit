@@ -3,12 +3,16 @@ tag: iswc-docx-view
 tags:
   - iswc-docx-view
 category: files
-status: public
+status: internal
 source: ./docx-view.ts
 style: ./docx-view.scss
 preview: ./docx-view.json
 ---
 # `<iswc-docx-view>`
+
+> Hoja interna de `<iswc-file-view>` e `<iswc-file-edit>`: el despachador la carga por tipo de archivo.
+> El tag sigue enrutando (su ficha y su demo se conservan) como puente minimo, con fecha:
+> se retira del registro el 12-dic-2027. Para ver o editar un fichero se usa la puerta, no la hoja.
 
 ## Propósito
 

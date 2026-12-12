@@ -69,5 +69,5 @@
       "states"
     ]
   },
-  "description": "Visor de archivos CSV como tabla de solo lectura."
+  "description": "Hoja interna de iswc-file-view e iswc-file-edit: la vista de CSV que monta el despachador."
 }

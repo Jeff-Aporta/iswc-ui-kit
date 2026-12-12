@@ -49,7 +49,7 @@ import type { CsvViewEventos } from './schemas/csv-view.schemas.js';
           emit(this, 'iswc-load', { rows: 0 });
           return;
         }
-        const head = rows[0];
+        const head = rows[0] ?? [];
         const body = rows.slice(1);
         this.#stage.innerHTML = `<table class="csv" part="table">
           <thead><tr>${head.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>

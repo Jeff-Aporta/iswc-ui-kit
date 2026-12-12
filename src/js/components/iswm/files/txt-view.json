@@ -69,5 +69,5 @@
       "states"
     ]
   },
-  "description": "Visor de archivos de texto plano."
+  "description": "Hoja interna de iswc-file-view e iswc-file-edit: la vista de texto plano que monta el despachador."
 }

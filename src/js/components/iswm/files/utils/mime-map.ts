@@ -1,5 +1,9 @@
 // @contexto INDICE.md · src/components/files/README.md
-/** Despacho MIME/ext -> tags view/edit (S-FP3). */
+/** Despacho MIME/ext -> la hoja interna que monta cada puerta (S-FP3).
+ *
+ * Las hojas por tipo son piezas INTERNAS del despachador (grupo 15 del plan del ecosistema):
+ * `iswc-file-view` e `iswc-file-edit` son las unicas entradas publicas de la familia.
+ */
 
 import type { FileKind, FileDispatch } from "../schemas/mime-map.schemas";
 const BY_MIME: Record<string, FileKind> = {
@@ -35,7 +39,7 @@ const TAGS: Record<FileKind, { view: string | null; edit: string | null }> = {
 };
 
 export function extOf(nameOrUrl: string): string {
-  const path = String(nameOrUrl || '').split(/[?#]/)[0];
+  const path = String(nameOrUrl || '').split(/[?#]/)[0] ?? '';
   const base = path.split('/').pop() || '';
   const i = base.lastIndexOf('.');
   return i >= 0 ? base.slice(i + 1).toLowerCase() : '';

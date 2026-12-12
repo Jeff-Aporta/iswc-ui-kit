@@ -31,7 +31,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Shell edit: despacha por MIME/nombre.",
+      "lede": "La puerta de editar: despacha por MIME/nombre y monta la hoja interna.",
       "blocks": []
     },
     {
@@ -65,7 +65,7 @@
   "ficha": {
     "sections": {
       "anatomia": {
-        "content": "Shell edit: despacha por MIME/nombre."
+        "content": "La puerta de editar: despacha por MIME/nombre y monta la hoja interna."
       }
     },
     "exclude": [

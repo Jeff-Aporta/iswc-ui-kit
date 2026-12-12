@@ -517,23 +517,23 @@
   },
   {
     "tag": "iswc-csv-view",
-    "file": "../src/js/components/iswm/files/csv-view.json?v=840e1c58"
+    "file": "../src/js/components/iswm/files/csv-view.json?v=766318b6"
   },
   {
     "tag": "iswc-docx-view",
-    "file": "../src/js/components/iswm/files/docx-view.json?v=91e4f180"
+    "file": "../src/js/components/iswm/files/docx-view.json?v=bb601716"
   },
   {
     "tag": "iswc-file-edit",
-    "file": "../src/js/components/iswm/files/file-edit.json?v=5c58241b"
+    "file": "../src/js/components/iswm/files/file-edit.json?v=ac139839"
   },
   {
     "tag": "iswc-file-view",
-    "file": "../src/js/components/iswm/files/file-view.json?v=32c49f62"
+    "file": "../src/js/components/iswm/files/file-view.json?v=faa75263"
   },
   {
     "tag": "iswc-pptx-view",
-    "file": "../src/js/components/iswm/files/pptx-view.json?v=96ecbe2d"
+    "file": "../src/js/components/iswm/files/pptx-view.json?v=275cfd25"
   },
   {
     "tag": "iswc-txt-edit",
@@ -541,7 +541,7 @@
   },
   {
     "tag": "iswc-txt-view",
-    "file": "../src/js/components/iswm/files/txt-view.json?v=b7a47498"
+    "file": "../src/js/components/iswm/files/txt-view.json?v=102b7381"
   },
   {
     "tag": "iswc-pdf-viewer",

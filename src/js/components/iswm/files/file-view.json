@@ -26,7 +26,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Shell view: despacha por MIME/nombre.",
+      "lede": "La puerta de ver: despacha por MIME/nombre y monta la hoja interna.",
       "blocks": []
     },
     {
@@ -60,7 +60,7 @@
   "ficha": {
     "sections": {
       "anatomia": {
-        "content": "Shell view: despacha por MIME/nombre."
+        "content": "La puerta de ver: despacha por MIME/nombre y monta la hoja interna."
       }
     },
     "exclude": [

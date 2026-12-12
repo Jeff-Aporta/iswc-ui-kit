@@ -69,5 +69,5 @@
       "states"
     ]
   },
-  "description": "Visor de documentos Word (.docx) en el navegador."
+  "description": "Hoja interna de iswc-file-view e iswc-file-edit: la vista de DOCX que monta el despachador."
 }

@@ -3,12 +3,16 @@ tag: iswc-csv-view
 tags:
   - iswc-csv-view
 category: files
-status: public
+status: internal
 source: ./csv-view.ts
 style: ./csv-view.scss
 preview: ./csv-view.json
 ---
 # `<iswc-csv-view>`
+
+> Hoja interna de `<iswc-file-view>` e `<iswc-file-edit>`: el despachador la carga por tipo de archivo.
+> El tag sigue enrutando (su ficha y su demo se conservan) como puente minimo, con fecha:
+> se retira del registro el 12-dic-2027. Para ver o editar un fichero se usa la puerta, no la hoja.
 
 ## Propósito
 
