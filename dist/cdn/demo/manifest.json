@@ -145,7 +145,7 @@
   },
   {
     "tag": "iswc-digital-clock",
-    "file": "../src/js/components/iswu/forms/digital-clock.json?v=e12aa4ca"
+    "file": "../src/js/components/iswu/forms/digital-clock.json?v=152f4e56"
   },
   {
     "tag": "iswc-doc-editor",
@@ -237,7 +237,7 @@
   },
   {
     "tag": "iswc-time-clock",
-    "file": "../src/js/components/iswu/forms/time-clock.json?v=9528612e"
+    "file": "../src/js/components/iswu/forms/time-clock.json?v=80dd247a"
   },
   {
     "tag": "iswc-time-range-dial",
@@ -437,7 +437,7 @@
   },
   {
     "tag": "iswc-time-field",
-    "file": "../src/js/components/iswu/forms/time-field.json?v=b73066d2"
+    "file": "../src/js/components/iswu/forms/time-field.json?v=5028bc47"
   },
   {
     "tag": "iswc-time-input",
