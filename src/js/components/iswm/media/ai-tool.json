@@ -4,7 +4,7 @@
   "category": "media",
   "title": "&lt;iswc-ai-tool&gt;",
   "titleHtml": false,
-  "description": "Una herramienta de IA que corre en el navegador: OCR, voz a texto, traducción, quitar fondo y diez más, elegida por props.",
+  "description": "Una herramienta de IA que corre en el navegador: OCR, voz a texto, traducción, quitar fondo y diez más, elegida por props. Con panel, es el botón de IA: abre la conversación y cada respuesta trae su gráfico.",
   "storageKey": "docs-iswc-ai-tool",
   "styles": ".stage{max-width:40em}",
   "events": [
@@ -16,6 +16,16 @@
     {
       "name": "iswc-ai-error",
       "detail": "{ herramienta: string; mensaje: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-ai-pregunta",
+      "detail": "{ pregunta: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-ai-answer",
+      "detail": "{ pregunta: string; texto: string; series: unknown[] }",
       "cancelable": false
     }
   ],
@@ -33,12 +43,20 @@
           "controls": [
             { "control": "select", "prop": "props:herramienta", "label": "herramienta", "options": ["ocr", "remove-bg", "stt", "caption", "depth", "detect", "embed", "classify", "translate", "clean", "emoji", "tts", "image"], "default": "translate" },
             { "control": "select", "prop": "props:variant", "label": "variant", "options": ["plain", "card"], "default": "plain" },
+            { "control": "boolean", "prop": "props:panel", "label": "panel", "default": false },
+            { "control": "select", "prop": "props:grafico", "label": "grafico", "options": ["barras", "linea", "ninguno"], "default": "barras" },
+            { "control": "select", "prop": "props:modo", "label": "modo", "options": ["tool", "app"], "default": "tool" },
+            { "control": "text", "prop": "props:titulo", "label": "titulo" },
             { "control": "text", "prop": "props:texto", "label": "texto" }
           ]
         },
         {
           "kind": "html",
           "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Cuándo usarlo</strong>Donde una tarea de IA evita subir datos a un servidor. El modelo se baja una sola vez: hasta 20 MB solo, y si pesa más, un modal lo anuncia.</iswc-callout><iswc-callout color=\"warning\"><strong slot=\"title\">Cuándo no</strong>En equipos con poca memoria, los modelos de más de 300 MB pueden fallar. Generar imágenes exige WebGPU. Si no hace falta UI, usa <code class=\"code\">ejecutar()</code> de <code class=\"code\">lib/ai/motores.min.mjs</code>.</iswc-callout>"
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">El panel</strong>Con <code class=\"code\">panel</code> el componente es el botón de IA: abre el cajón con la conversación y cada respuesta pinta su gráfico (la serie de la respuesta). La conversación se guarda en la base de datos del navegador. La app contesta escuchando <code class=\"code\">iswc-ai-pregunta</code> y llamando <code class=\"code\">responder({ texto, series })</code>.</iswc-callout>"
         }
       ]
     }
