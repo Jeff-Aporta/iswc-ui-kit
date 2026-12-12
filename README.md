@@ -6,7 +6,7 @@ Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `cre
 - **Kit**: `Jeff-Aporta/is-webcomponents` pineado a `95ee962f8a8d2458b98b741fb5ff024eec22e5a8`.
 - **Repo**: `Jeff-Aporta/iswc-ui-kit` · **Prefijos de tags**: `iswu-` (principal), `iswm-` (medios), `iswv-` (vistas). Los tags `iswc-*` no cambiaron de nombre.
 - **Publicación**: https://jeff-aporta.github.io/iswc-ui-kit/ · loader único `dist/cdn/iswuLoader.min.mjs` (alias `iswmLoader.min.mjs` e `iswvLoader.min.mjs`, que importan el loader único).
-- **Contenido (consolidación de dic-2026)**: este repo reúne `iswc-ui` (interfaz: actions, code, feedback, forms, isp, layout, navigation, overlays), `iswc-medios` (media, files, pdf-viewer, vista `estudio`) e `iswc-views` (vistas por template: `views/admin-agentes.template.html`). Los README/AGENTS originales de los absorbidos están en `docs/absorbidos/`.
+- **Contenido (consolidación de dic-2026)**: este repo reúne `iswc-ui` (interfaz: actions, code, feedback, forms, layout, navigation, overlays), `iswc-medios` (media, files, pdf-viewer, vista `estudio`) e `iswc-views` (vistas por template: `views/admin-agentes.template.html`). Los README/AGENTS originales de los absorbidos están en `docs/absorbidos/`.
 - **Demo**: la raíz (`demo/`) — el playground de TODO (componentes y vistas): `demo/index.html` (el shell compartido del kit, `<iswc-doc-demo>` + `montarGaleria`), `demo/manifest.json` (el catálogo) y `demo/<v>/index.html` (la página de cada vista). La raíz `index.html` redirige a `demo/` conservando `?s=` y el ancla.
 
 ## Comandos

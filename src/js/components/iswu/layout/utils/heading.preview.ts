@@ -1,4 +1,4 @@
-// @contexto INDICE.md · src/components/isp/README.md
+// @contexto INDICE.md · src/js/components/iswu/layout/README.md
 /**
  * Playground <iswc-heading>: level / color / mix / mix-with / size / texto.
  * @param {import('@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.ts').PreviewMountContext} ctx

@@ -1,14 +1,14 @@
-// @contexto INDICE.md · src/components/isp/heading.md
+// @contexto INDICE.md · src/components/iswu/layout/heading.md
 import {
   classifyColor,
   normalizeMix,
-  syncIspColor,
-} from './utils/isp-utils.js';
+  syncColorVars,
+} from './utils/heading-color.js';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
 /**
- * <iswc-heading> — port de ISP `typography/H1.svelte` … `H6.svelte`.
+ * <iswc-heading> — encabezados de la interfaz con nivel, color y mezcla.
  *
  * Atributos
  *   level      1 | 2 | 3 | 4 | 5 | 6                       (default 1)
@@ -58,7 +58,7 @@ import css from 'iswc:css';
     }
 
     #syncVars() {
-      syncIspColor(this, {
+      syncColorVars(this, {
         colorVar: '--iswc-heading-color',
         mixVar: '--iswc-heading-mix',
         mixWithVar: '--iswc-heading-mix-with',

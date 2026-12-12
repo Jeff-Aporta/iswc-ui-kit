@@ -2,7 +2,7 @@
 tag: iswc-heading
 tags:
   - iswc-heading
-category: isp
+category: layout
 status: public
 source: ./heading.ts
 style: ./heading.scss

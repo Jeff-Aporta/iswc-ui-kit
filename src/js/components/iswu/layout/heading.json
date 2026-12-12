@@ -1,7 +1,7 @@
 {
   "$schema": "iswc-preview/v1",
   "tag": "iswc-heading",
-  "category": "isp",
+  "category": "layout",
   "title": "&lt;iswc-heading&gt;",
   "titleHtml": false,
   "storageKey": "docs-iswc-heading",
