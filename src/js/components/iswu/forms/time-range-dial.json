@@ -133,5 +133,5 @@
       "states"
     ]
   },
-  "description": "Valoración con estrellas u otros íconos que participa en formularios."
+  "description": "Selector de una franja horaria (inicio → fin) sobre un reloj circular de 24 h, con la duración de la franja en el centro."
 }
