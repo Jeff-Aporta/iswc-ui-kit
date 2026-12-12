@@ -3,16 +3,18 @@ tag: iswc-digital-clock
 tags:
   - iswc-digital-clock
 category: forms
-status: public
-source: ./digital-clock.ts
-style: ./digital-clock.scss
+status: alias
+source: ./time-clock.ts
+style: ./time-clock.scss
 preview: ./digital-clock.json
 ---
 # `<iswc-digital-clock>`
 
 ## Propósito
 
-Reloj analógico (TimeClock de MUI X). Arrastra la manecilla, haz clic o usa el teclado. Al soltar avanza de horas a minutos.
+> Alias de `<iswc-time-clock>`: el MISMO reloj con el modo `digital` ya fijado. El tag sigue enrutando (su ficha y su demo se conservan), pero la implementacion es una sola: la de `<iswc-time-clock>`.
+
+Selector de hora en lista (MUI DigitalClock) o en columnas de horas / minutos / segundos / AM-PM (MultiSectionDigitalClock).
 
 Este módulo registra `<iswc-digital-clock>`.
 
@@ -27,7 +29,7 @@ No duplicar validación, form association ni pickers shared.
 ## Importación
 
 ```js
-import './digital-clock.js';
+import './time-clock.js';
 ```
 
 ## Ejemplo mínimo
@@ -45,6 +47,7 @@ import './digital-clock.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `value` | string/según contrato | Fuente define default/restricción. |
+| `mode` | string/según contrato | `digital` (ya fijado en este alias). |
 | `layout` | string/según contrato | Fuente define default/restricción. |
 | `step` | string/según contrato | Fuente define default/restricción. |
 | `minutes-step` | string/según contrato | Fuente define default/restricción. |
@@ -63,6 +66,7 @@ import './digital-clock.js';
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
 | `value` | lectura/escritura | Declarada por clase. |
+| `mode` | lectura/escritura | Declarada por clase. |
 | `layout` | lectura/escritura | Declarada por clase. |
 | `step` | lectura/escritura | Declarada por clase. |
 | `minutesStep` | lectura/escritura | Declarada por clase. |
@@ -151,19 +155,15 @@ No declara integración form-associated propia en este módulo.
 
 Documentación de cabecera preservada desde fuente:
 
-> <iswc-digital-clock> — Selector de hora en lista (MUI DigitalClock) o en
-> columnas de horas / minutos / segundos / AM-PM (MultiSectionDigitalClock).
-> Atributos: value (HH:mm[:ss]), layout (list|sections), step (minutos en
->            lista), minutes-step, seconds, ampm, hour24, min-time, max-time,
->            skip-disabled, locale, disabled, readonly
-> Events: iswc-change { value }
+> <iswc-digital-clock> — Alias de <iswc-time-clock>: el MISMO reloj con el modo `digital`
+> (la lista de horas o las columnas por unidad). El tag viejo sigue enrutando.
 
 ## Dependencias y componentes relacionados
 
 - [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 - [`../_shared/date-utils.js`](./utils/date-utils.js)
 
-Tags del módulo: `<iswc-digital-clock>`.
+Tags del módulo: `<iswc-digital-clock>` (alias de `<iswc-time-clock>`).
 
 ## Accesibilidad
 
@@ -193,7 +193,7 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-select
 
 ## Fuentes
 
-- [JavaScript](./digital-clock.ts)
-- [CSS](./digital-clock.scss)
+- [JavaScript](./time-clock.ts)
+- [CSS](./time-clock.scss)
 - [Índice de categoría](../../../agents/specs/componentes.md)
 - [Preview](./digital-clock.json)

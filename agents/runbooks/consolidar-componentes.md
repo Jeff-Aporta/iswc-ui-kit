@@ -29,6 +29,10 @@ Lo hizo `consolidar-date-input` (11-dic-2026, grupo 10 del plan del ecosistema):
 `iswc-date-time-input`, `iswc-date-picker`, `iswc-date-range-picker`, `iswc-month-calendar` e
 `iswc-year-calendar` son alias (piezas internas) que resuelven a la pieza canónica.
 
+Y lo hizo `consolidar-time-input` (12-dic-2026, grupo 11): `iswc-time-input` es la entrada pública de "elegir
+hora"; `iswc-time-clock` (el reloj, una sola pieza con `mode`), `iswc-digital-clock` (su alias) e
+`iswc-time-field` (el editor por secciones) son piezas internas.
+
 ## Rutas por equipo
 
 | Recurso | PC (Windows) | VPS (Linux) |
@@ -141,6 +145,30 @@ git fetch origin main && git rebase origin/main && git push origin HEAD:main
 **Verifica**: el gate en verde (el `build` rehace `dist/`, que también se commitea) y el push sin conflictos.
 **Si falla**: si el push choca, `git pull --rebase` y se repite (el worktree lo borra el orquestador).
 
+## El caso de las DOS PIEZAS que se vuelven UNA con `mode` (grupo 11: el reloj)
+
+Lo hizo `consolidar-time-input` (12-dic-2026, grupo 11 del plan del ecosistema): `iswc-time-clock` e
+`iswc-digital-clock` dibujaban la misma rueda de horas en dos piezas (el disco y la lista o las columnas).
+Ahora hay **una sola pieza** (`iswc-time-clock`) con el atributo `mode` (`analog` por defecto, `digital`), y
+`iswc-digital-clock` es su alias (el mismo reloj con `mode="digital"` ya fijado). `iswc-time-input` queda como
+la unica entrada publica de la familia.
+
+### Las reglas que salen de ese caso
+
+1. **El alias vive en el modulo canonico**, no en un modulo propio: `class IswcDigitalClock extends
+   IswcTimeClock { static tag = 'iswc-digital-clock'; constructor() { super(); this.setAttribute('mode', 'digital'); } }`.
+   El `.ts` del alias se borra (y su `.scss` y su fichero de schemas).
+2. **El atributo que fija el modo va en `OBSERVED`** y el constructor lo pone por defecto: sin atributo, el
+   `mode` por defecto del tag.
+3. **Una sola hoja**: las dos hojas (la del disco y la de la lista) se fusionan en el `.scss` del modulo
+   canonico, **separadas por el modo** (`:host(:not([mode='digital'])) { ... }` y `:host([mode='digital']) { ... }`).
+   Lo que se comparte (la tarjeta: fondo, borde, radio, sombra) se queda en el `:host` de siempre.
+4. **El `part` sigue siendo el mismo** (`base`): el panel que lo consume por fuera no se entera del cambio.
+5. **Los dos modos se dibujan en el mismo shadow**: un contenedor para el disco y otro para la lista; el que no
+   va se marca `hidden` (la hoja ya tiene `[hidden] { display: none }`).
+6. **Quien consume la pieza crea el elemento con el modo**: `document.createElement('iswc-time-clock')` +
+   `setAttribute('mode', 'digital')` (nunca el tag viejo).
+
 ## Si no hay red (el VPS sin salida)
 
 El build y el typecheck del kit se resuelven por CDN (jsDelivr): sin red no bajan. Se compila **contra el núcleo
@@ -162,6 +190,20 @@ deno check --import-map=/tmp/iswc-import-map-local.json src/js/kit-tags.ts src/j
 «[iswc:css] sin hoja», falta el staging `.tmp-scss/` → `deno task build:scss`).
 **Si falla**: una prueba que necesita la red (la que abre el CDN en el navegador) sale en rojo **por el entorno**:
 se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
+
+### Lo que falta para que el build sea identico al de la red (12-dic-2026, VPS sin salida)
+
+1. **`deno task icons`** (baja los SVG de `assets/iconify/`) y **`deno task vendor:scss`** (baja los parciales
+   SCSS del nucleo) no bajan: se sustituyen por sus equivalentes locales (el nucleo del pin en
+   `.cache/iswc-base/scss/`). Los iconos ya estan commiteados: no cambian.
+2. **El conversor pide `plugins.json` del CDN**: parcheando la copia local de `construir-app.ts` para que lo lea
+   del nucleo local, el `dist/` sale igual (si no, el cierre de tags del HTML sale vacio).
+3. **Los chunks se renombran aunque su contenido no cambie**: es normal (el hash del chunk depende del grafo,
+   no solo de sus bytes). El `build(dist)` que se commitea los trae con su nombre nuevo; no es ruido.
+4. **El typecheck**: con el nucleo local por `.ts` (fuentes con tipos) salen errores que el CDN no da (el CDN
+   sirve `.min.mjs`, sin tipos). Para el gate, el check va con el `.min.mjs` local (mismo pin, mismos bytes).
+5. **Una prueba que abre el CDN en el navegador sale en rojo por el entorno**: se comprueba en la base
+   (`git worktree add --detach /tmp/base-check HEAD`) y se reporta; **no se salta ni se desactiva**.
 
 ## Informe
 

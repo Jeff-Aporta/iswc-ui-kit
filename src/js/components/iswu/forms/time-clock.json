@@ -210,5 +210,5 @@
       "states"
     ]
   },
-  "description": "Reloj analógico para elegir la hora con las manecillas."
+  "description": "El reloj de la hora: el disco (mode=analog) o la lista y las columnas (mode=digital)."
 }

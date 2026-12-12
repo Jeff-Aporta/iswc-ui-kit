@@ -36,5 +36,13 @@ const PickOptsSchema = z.object({
 });
 export type PickOpts = z.infer<typeof PickOptsSchema>;
 
+const OptionInputSchema = z.object({
+  label: z.string(),
+  raw: z.union([z.string(), z.number()]),
+  selected: z.boolean(),
+  disabled: z.boolean(),
+});
+export type OptionInput = z.infer<typeof OptionInputSchema>;
+
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type TimeClockEventos = { 'iswc-view-change': { view: View }; 'iswc-change': { value: string } };

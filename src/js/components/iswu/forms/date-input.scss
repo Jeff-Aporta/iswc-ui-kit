@@ -126,7 +126,7 @@
       }
     }
 
-    > iswc-digital-clock {
+    > iswc-time-clock {
       --iswc-clock-height: 16.5em;
       /* El panel ya es el marco: el reloj va sin borde ni sombra propios. */
       &::part(base) { border: 0; box-shadow: none; background: transparent; padding: 0; }

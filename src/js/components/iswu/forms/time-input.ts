@@ -2,7 +2,6 @@
 import { definePickerInput } from './utils/picker-element.js';
 import './time-field.js';
 import './time-clock.js';
-import './digital-clock.js';
 import css from 'iswc:css';
 
 /**
@@ -26,13 +25,13 @@ definePickerInput({
   fieldTag: 'iswc-time-field',
   panels: ({ host }: { host: HTMLElement }): HTMLElement[] => {
     const mode = host.getAttribute('panel') || 'sections';
+    const clock = document.createElement('iswc-time-clock');
+    clock.dataset.role = 'time';
     if (mode === 'clock') {
-      const clock = document.createElement('iswc-time-clock');
-      clock.dataset.role = 'time';
+      clock.setAttribute('mode', 'analog');
       return [clock];
     }
-    const clock = document.createElement('iswc-digital-clock');
-    clock.dataset.role = 'time';
+    clock.setAttribute('mode', 'digital');
     clock.setAttribute('layout', mode === 'list' ? 'list' : 'sections');
     return [clock];
   },

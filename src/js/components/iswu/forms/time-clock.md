@@ -3,7 +3,7 @@ tag: iswc-time-clock
 tags:
   - iswc-time-clock
 category: forms
-status: public
+status: internal
 source: ./time-clock.ts
 style: ./time-clock.scss
 preview: ./time-clock.json
@@ -12,7 +12,11 @@ preview: ./time-clock.json
 
 ## Propósito
 
-Reloj analógico (TimeClock de MUI X). Arrastra la manecilla, haz clic o usa el teclado. Al soltar avanza de horas a minutos.
+> Pieza interna de `<iswc-time-input>`: el reloj que se abre en el panel. El tag sigue enrutando (su ficha y su demo se conservan), pero no es un componente publico.
+
+El reloj es UNA pieza con dos modos: `mode="analog"` dibuja el disco (TimeClock de MUI X: arrastra la manecilla, haz clic o usa el teclado; al soltar avanza de horas a minutos) y `mode="digital"` dibuja la lista o las columnas (DigitalClock de MUI X).
+
+`<iswc-digital-clock>` es su alias: el MISMO reloj con el modo `digital` ya fijado.
 
 Este módulo registra `<iswc-time-clock>`.
 
@@ -45,11 +49,15 @@ import './time-clock.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `value` | string/según contrato | Fuente define default/restricción. |
-| `view` | string/según contrato | Fuente define default/restricción. |
+| `mode` | string/según contrato | `analog` (por defecto) o `digital`. |
+| `view` | string/según contrato | Solo en modo analog. |
+| `layout` | string/según contrato | Solo en modo digital: `list` (por defecto) o `sections`. |
+| `step` | string/según contrato | Minutos entre opciones de la lista digital. |
 | `ampm` | boolean | Fuente define default/restricción. |
 | `hour24` | string/según contrato | Fuente define default/restricción. |
 | `seconds` | boolean | Fuente define default/restricción. |
 | `minutes-step` | string/según contrato | Fuente define default/restricción. |
+| `skip-disabled` | boolean | Fuente define default/restricción. |
 | `min-time` | string/según contrato | Fuente define default/restricción. |
 | `max-time` | string/según contrato | Fuente define default/restricción. |
 | `locale` | string/según contrato | Fuente define default/restricción. |
@@ -61,7 +69,11 @@ import './time-clock.js';
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
 | `value` | lectura/escritura | Declarada por clase. |
+| `mode` | lectura/escritura | Declarada por clase. |
 | `view` | lectura/escritura | Declarada por clase. |
+| `layout` | lectura/escritura | Declarada por clase. |
+| `step` | lectura/escritura | Declarada por clase. |
+| `skipDisabled` | lectura/escritura | Declarada por clase. |
 | `ampm` | lectura/escritura | Declarada por clase. |
 | `seconds` | lectura/escritura | Declarada por clase. |
 | `minutesStep` | lectura/escritura | Declarada por clase. |
@@ -122,6 +134,9 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | `clock` | Personalizable con `::part(clock)`. |
 | `hand` | Personalizable con `::part(hand)`. |
 | `number` | Cada dígito numérico mostrado en el reloj. |
+| `analog` | El disco (modo analog). |
+| `digital` | La lista o las columnas (modo digital). |
+| `option` | Cada opción de la lista o de las columnas. |
 
 ### Custom states
 
@@ -134,6 +149,7 @@ No expone.
 | `--a` | Token leído o definido por componente. |
 | `--iswc-clock-size` | Token leído o definido por componente. |
 | `--iswc-clock-face` | Token leído o definido por componente. |
+| `--iswc-clock-height` | Token leído o definido por componente. |
 | `--iswc-control-bg` | Token leído o definido por componente. |
 | `--iswc-sans` | Token leído o definido por componente. |
 | `--iswc-text` | Token leído o definido por componente. |
@@ -160,12 +176,13 @@ No declara integración form-associated propia en este módulo.
 
 Documentación de cabecera preservada desde fuente:
 
-> <iswc-time-clock> — Reloj analógico para elegir hora (MUI TimeClock).
-> Vistas encadenadas: horas → minutos → segundos (si `seconds`). El disco es
-> un slider: se puede arrastrar, hacer clic o usar el teclado.
-> Atributos: value (HH:mm[:ss]), view (hours|minutes|seconds), ampm,
->            hour24, seconds, minutes-step, min-time, max-time, locale,
->            disabled, readonly
+> <iswc-time-clock> — El reloj para elegir hora: UNA pieza con dos modos.
+> `mode="analog"` dibuja el disco (MUI TimeClock): vistas encadenadas de horas, minutos y
+> segundos, con la mano arrastrable. `mode="digital"` dibuja la lista o las columnas
+> (MUI DigitalClock y MultiSectionDigitalClock).
+> Atributos: value (HH:mm[:ss]), mode (analog|digital), view (hours|minutes|seconds),
+>            layout (list|sections), ampm, hour24, seconds, minutes-step, step,
+>            min-time, max-time, skip-disabled, locale, disabled, readonly
 > Events: iswc-change { value } · iswc-view-change { view }
 
 ## Dependencias y componentes relacionados
@@ -173,7 +190,7 @@ Documentación de cabecera preservada desde fuente:
 - [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 - [`../_shared/date-utils.js`](./utils/date-utils.js)
 
-Tags del módulo: `<iswc-time-clock>`.
+Tags del módulo: `<iswc-time-clock>`, `<iswc-digital-clock>` (alias con `mode="digital"`).
 
 ## Accesibilidad
 

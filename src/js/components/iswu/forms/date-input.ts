@@ -3,7 +3,7 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { definePickerInput } from './utils/picker-element.js';
 import './date-field.js';
 import './date-picker.js';
-import './digital-clock.js';
+import './time-clock.js';
 import css from 'iswc:css';
 
 /**
@@ -33,8 +33,9 @@ const IswcDateInput = definePickerInput({
     calendar.dataset.role = 'date';
     calendar.setAttribute('frameless', '');
     if (host.getAttribute('type') !== 'datetime') return [calendar];
-    const clock = document.createElement('iswc-digital-clock');
+    const clock = document.createElement('iswc-time-clock');
     clock.dataset.role = 'time';
+    clock.setAttribute('mode', 'digital');
     clock.setAttribute('layout', 'list');
     clock.className = 'flush';
     return [calendar, clock];

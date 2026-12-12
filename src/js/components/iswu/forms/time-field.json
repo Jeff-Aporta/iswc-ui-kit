@@ -4,7 +4,7 @@
   "category": "forms",
   "title": "&lt;iswc-time-field&gt;",
   "titleHtml": false,
-  "description": "Campo de hora editable por secciones con el teclado.",
+  "description": "Pieza interna de iswc-time-input: el editor de hora por secciones con el teclado.",
   "storageKey": "docs-iswc-time-field",
   "sections": [
     {

@@ -3,7 +3,7 @@ tag: iswc-time-field
 tags:
   - iswc-time-field
 category: forms
-status: public
+status: internal
 source: ./time-field.ts
 style: ./time-field.scss
 preview: ./time-field.json
@@ -11,6 +11,8 @@ preview: ./time-field.json
 # `<iswc-time-field>`
 
 ## Propósito
+
+> Pieza interna de `<iswc-time-input>`: el editor por secciones que vive dentro del campo. El tag sigue enrutando (su ficha y su demo se conservan), pero no es un componente publico.
 
 Campo editable por secciones (DateField de MUI X). Cada sección es un spinbutton: flechas, dígitos, izquierda/derecha, Retroceso. El orden lo decide el locale.
 

@@ -20,9 +20,6 @@ Formularios: campos, selectores, fechas, mascaras y subida de archivos.
 | `iswc-select` | Select | [select.md](select.md) |
 | `iswc-color-picker` | Color Picker | [color-picker.md](color-picker.md) |
 | `iswc-file-input` | File Input | [file-input.md](file-input.md) |
-| `iswc-time-clock` | Time Clock | [time-clock.md](time-clock.md) |
-| `iswc-digital-clock` | Digital Clock | [digital-clock.md](digital-clock.md) |
-| `iswc-time-field` | Time Field | [time-field.md](time-field.md) |
 | `iswc-date-input` | Date Input | [date-input.md](date-input.md) |
 | `iswc-time-input` | Time Input | [time-input.md](time-input.md) |
 | `iswc-date-range-input` | Date Range Input | [date-range-input.md](date-range-input.md) |
@@ -54,6 +51,18 @@ demo (el puente de los nombres viejos), pero la implementacion es una sola, la d
 | `iswc-date-range-picker` | calendario de rango (interno) | [date-range-picker.md](date-range-picker.md) |
 | `iswc-month-calendar` | sub-pieza del calendario | [month-calendar.md](month-calendar.md) |
 | `iswc-year-calendar` | sub-pieza del calendario | [year-calendar.md](year-calendar.md) |
+
+## Piezas internas de la hora
+
+Elegir hora tiene UNA entrada publica: `iswc-time-input`. El reloj es una sola pieza con dos modos
+(`mode="analog"` para el disco y `mode="digital"` para la lista o las columnas), asi que el tag viejo
+sigue enrutando y conserva su ficha y su demo, pero no hay copia del codigo.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-time-clock` | el reloj (interno, con `mode`) | [time-clock.md](time-clock.md) |
+| `iswc-digital-clock` | alias del reloj (`mode="digital"`) | [digital-clock.md](digital-clock.md) |
+| `iswc-time-field` | editor por secciones (interno) | [time-field.md](time-field.md) |
 
 ## Reglas del dominio
 

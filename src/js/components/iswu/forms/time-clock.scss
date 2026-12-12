@@ -8,6 +8,7 @@
 
 :host {
   --iswc-clock-size: 14em;
+  --iswc-clock-height: 14em;
   --iswc-clock-face: var(--iswc-control-bg);
   display: inline-block;
   font-family: var(--iswc-sans, inherit);
@@ -15,21 +16,10 @@
   box-sizing: border-box;
 
   .base {
-    width: min(var(--iswc-clock-size), 100%);
-    padding: 0.85em;
     background: var(--iswc-bg-elev);
     border: 1px solid var(--iswc-border);
     border-radius: var(--iswc-radius);
     box-shadow: var(--iswc-shadow);
-  }
-
-  .header {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.1em;
-    margin-bottom: 0.6em;
-    font-variant-numeric: tabular-nums;
   }
 
   /* Estilo base compartido por las unidades (HH/MM/SS) y los meridianos (AM/PM):
@@ -74,6 +64,26 @@
     border-radius: 999em;
     /* Fondo activo específico del meridiano (lo unit ya tienen el suyo vía :hover). */
     &[data-active] { background: var(--iswc-accent-bg, rgb(224 49 49 / 12%)); }
+  }
+}
+
+/* El disco (modo analog): el ancho lo manda el tamaño del reloj. */
+:host(:not([mode='digital'])) {
+  .base {
+    width: min(var(--iswc-clock-size), 100%);
+  }
+
+  .analog {
+    padding: 0.85em;
+  }
+
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.1em;
+    margin-bottom: 0.6em;
+    font-variant-numeric: tabular-nums;
   }
 
   .clock {
@@ -186,6 +196,81 @@
     margin: -0.2em 0 0 -0.2em;
     border-radius: 50%;
     background: var(--iswc-color-brand-strong);
+  }
+}
+
+/* La lista y las columnas (modo digital). */
+:host([mode='digital']) {
+  .base {
+    padding: 0.4em;
+  }
+
+  .digital {
+    display: flex;
+    gap: 0.25em;
+  }
+
+  /* Las columnas (HH/MM/SS) y la lista (grupo) comparten scroll vertical y
+   * paddin interno para que el scrollIntoView deje la opción centrada. */
+  :is(.list, .col) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    max-height: var(--iswc-clock-height);
+    overflow-y: auto;
+    /* Barra oculta (se desplaza con rueda, dedo o teclado) y encaje suave en cada opción. */
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    scroll-snap-type: y proximity;
+    scroll-padding: 3em 0;
+    padding-block: 0.15em;
+    /* Desvanece arriba y abajo para insinuar que hay más opciones. */
+    mask-image: linear-gradient(to bottom, transparent, #000 1.5em, #000 calc(100% - 1.5em), transparent);
+  }
+
+  .list {
+    min-width: 7.5em;
+  }
+
+  .col {
+    min-width: 3.6em;
+    align-items: stretch;
+
+    & + .col {
+      padding-inline-start: 0.25em;
+      border-inline-start: 1px solid var(--iswc-border);
+    }
+  }
+
+  .opt {
+    flex: 0 0 auto;
+    padding: 0.45em 0.9em;
+    border: 0;
+    border-radius: var(--iswc-radius-sm);
+    scroll-snap-align: center;
+    color: var(--iswc-text-dim, inherit);
+    transition: background-color .12s, color .12s;
+    @include reset-boton;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+    &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
+
+    &:focus-visible {
+      outline: 2px solid var(--iswc-focus, var(--iswc-accent));
+      outline-offset: -2px;
+    }
+
+    &[data-selected] {
+      background: var(--iswc-color-brand-strong);
+      color: var(--iswc-on-brand);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
   }
 }
 
