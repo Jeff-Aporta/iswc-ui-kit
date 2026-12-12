@@ -64,6 +64,20 @@ sigue enrutando y conserva su ficha y su demo, pero no hay copia del codigo.
 | `iswc-digital-clock` | alias del reloj (`mode="digital"`) | [digital-clock.md](digital-clock.md) |
 | `iswc-time-field` | editor por secciones (interno) | [time-field.md](time-field.md) |
 
+## El editor de documentos (grupo 16)
+
+Editar documentos tiene UNA pieza: `iswc-doc-editor`, con su modo (`markdown|bloques`). El editor de
+markdown del nucleo (`iswc-md-editor`) deja de ser otro editor: su tag sigue enrutando y conserva su
+ficha y su demo (el puente de los nombres viejos, 12-dic-2026), pero no hay copia del codigo.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-md-editor` | alias del editor (`mode="markdown"`) | [md-editor.md](md-editor.md) |
+
+Editar texto tiene tambien una sola implementacion: el editor de texto
+(`utils/text-editor-core.ts`), con su contexto como parametro. `iswc-inline-edit` es el contexto
+en linea y `iswc-txt-edit` el de fichero (vive en el dominio de files).
+
 ## Reglas del dominio
 
 - Los cuatro archivos de cada componente: `<nombre>.ts`, `<nombre>.scss`, `<nombre>.md` y `<nombre>.json`.

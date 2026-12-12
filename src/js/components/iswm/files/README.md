@@ -17,6 +17,18 @@ Archivos: visores y editores de texto, CSV, DOCX, PPTX y PDF.
 | `iswc-file-edit` | File Edit | [file-edit.md](file-edit.md) |
 <!-- /generado:componentes -->
 
+## El editor de texto (grupo 16)
+
+Editar texto tiene **una sola implementación**: el editor de texto del kit
+(`utils/text-editor-core.ts`), con su contexto como parametro. `iswc-inline-edit` es el
+contexto en linea (el valor se muestra y se edita dentro) y `iswc-txt-edit` el de fichero
+(un `textarea` de alto completo que carga su `src`). Cada tag conserva su hoja y su ficha.
+
+| Tag | Contexto | Documento |
+|---|---|---|
+| `iswc-inline-edit` | en linea | [inline-edit.md](../../iswu/forms/inline-edit.md) |
+| `iswc-txt-edit` | fichero | [txt-edit.md](txt-edit.md) |
+
 ## Reglas del dominio
 
 - Los cuatro archivos de cada componente: `<nombre>.ts`, `<nombre>.scss`, `<nombre>.md` y `<nombre>.json`.

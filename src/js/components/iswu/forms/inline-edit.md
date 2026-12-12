@@ -16,6 +16,12 @@ Edición "in place": muestra `value` como texto; al hacer clic se convierte en
 un `input` o `textarea`; Enter guarda, Esc cancela y revierte, y `blur`
 guarda salvo que se pida lo contrario.
 
+Es el **editor de texto** en su contexto **en línea**. El mismo editor, con el
+contexto de fichero, es [`<iswc-txt-edit>`](../../iswm/files/txt-edit.md) (grupo 16
+del plan del ecosistema): una sola implementación (la de
+[`utils/text-editor-core.ts`](./utils/text-editor-core.ts)), el contexto es el
+parámetro.
+
 Este módulo registra `<iswc-inline-edit>`.
 
 ## Cuándo usarlo
@@ -27,6 +33,7 @@ nota, nombre de fila) sin abrir un formulario ni un modal.
 
 Para varios campos a la vez usar `<iswc-form>` con `<iswc-input>` / `<iswc-textarea>`.
 Para edición de celdas tabulares usar `<iswc-data-grid>` o `<iswc-spreadsheet>`.
+Para editar un fichero de texto entero usar `<iswc-txt-edit>`.
 
 ## Importación
 

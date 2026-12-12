@@ -12,7 +12,13 @@ preview: ./txt-edit.json
 
 ## Propósito
 
-Editor de texto plano con la misma carga que `iswc-txt-view`; publica cada cambio.
+El editor de texto en su contexto de **fichero**: un `textarea` de alto completo que
+edita siempre el texto y publica cada cambio.
+
+Es el **mismo** editor que [`<iswc-inline-edit>`](../../iswu/forms/inline-edit.md)
+(grupo 16 del plan del ecosistema): una sola implementación, el contexto es el
+parámetro. La implementación vive en
+[`utils/text-editor-core.ts`](../../iswu/forms/utils/text-editor-core.ts).
 
 ## Cuándo usarlo
 
@@ -23,6 +29,8 @@ Editor de texto plano con la misma carga que `iswc-txt-view`; publica cada cambi
 - Código: `iswc-code`.
 - Formulario con etiqueta y validación: `iswc-textarea`.
 - Texto con formato: `iswc-rte`.
+- Editar un valor que se muestra y se edita dentro (una celda, un título):
+  `iswc-inline-edit`.
 
 ## Importación
 
@@ -83,11 +91,13 @@ await iswcLoader.load('iswc-txt-edit');
 
 ## Comportamiento
 
-- Si llegan `src` y `content`, gana `content`.
+- Si llegan `src` y `content`, gana `content` (no se descarga nada).
 - Cada cambio de atributo recarga; una respuesta vieja se descarta.
-- Vacío y error se pintan con `<iswc-empty-state>`.
+- La carga fallida se avisa con `iswc-error` (no se pinta un estado vacío).
 
 ## Dependencias y componentes relacionados
+
+- [`../../iswu/forms/utils/text-editor-core.ts`](../../iswu/forms/utils/text-editor-core.ts) — la implementación (la pieza que `iswc-inline-edit` y `iswc-txt-edit` parametrizan).
 
 Ningún componente del kit: el área de texto es interna.
 
@@ -117,3 +127,4 @@ el.addEventListener('iswc-change', (e) => guardar(e.detail.value));
 - [`txt-edit.ts`](./txt-edit.ts)
 - [`txt-edit.scss`](./txt-edit.scss)
 - [`txt-edit.json`](./txt-edit.json)
+- [`../../iswu/forms/utils/text-editor-core.ts`](../../iswu/forms/utils/text-editor-core.ts) — la implementación.
