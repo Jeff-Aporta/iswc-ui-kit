@@ -19,6 +19,7 @@
  */
 export const KIT_TAGS = [
   'iswc-icon',
+  'iswc-md-render',
 ] as const;
 
 /**
@@ -37,7 +38,7 @@ export const APP_TAGS: readonly string[] = ['iswc-button-group', 'iswc-button', 
  * editor por secciones y los calendarios). Cada uno sigue enrutando y conserva su ficha y su demo,
  * pero su implementacion vive en la pieza canonica (una sola): el alias no es un componente.
  */
-export const TAGS_ALIAS: readonly string[] = ['iswc-loading', 'iswc-date-picker', 'iswc-date-range-picker', 'iswc-month-calendar', 'iswc-year-calendar', 'iswc-date-field', 'iswc-date-time-field', 'iswc-date-time-input', 'iswc-time-clock', 'iswc-digital-clock', 'iswc-time-field'];
+export const TAGS_ALIAS: readonly string[] = ['iswc-loading', 'iswc-md-editor', 'iswc-date-picker', 'iswc-date-range-picker', 'iswc-month-calendar', 'iswc-year-calendar', 'iswc-date-field', 'iswc-date-time-field', 'iswc-date-time-input', 'iswc-time-clock', 'iswc-digital-clock', 'iswc-time-field'];
 
 /** Componentes por vista del plugin. */
 export const VIEW_TAGS: Record<string, readonly string[]> = {
@@ -98,6 +99,7 @@ export const RUTAS: Record<string, string> = {
   'iswc-date-range-picker': 'js/components/iswu/forms/date-range-picker',
   'iswc-digital-clock': 'js/components/iswu/forms/time-clock',
   'iswc-doc-editor': 'js/components/iswu/forms/doc-editor',
+  'iswc-md-editor': 'js/components/iswu/forms/doc-editor',
   'iswc-dropzone': 'js/components/iswu/forms/dropzone',
   'iswc-duration-picker': 'js/components/iswu/forms/duration-picker',
   'iswc-file-input': 'js/components/iswu/forms/file-input',

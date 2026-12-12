@@ -1,0 +1,37 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-md-editor",
+  "category": "forms",
+  "title": "&lt;iswc-md-editor&gt;",
+  "titleHtml": false,
+  "description": "Alias de iswc-doc-editor: el mismo editor con el modo markdown fijado.",
+  "storageKey": "docs-iswc-md-editor",
+  "hasBehavior": true,
+  "events": [
+    {
+      "name": "iswc-change",
+      "detail": "{ mode: string; blocks: unknown[]; value: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Alias de <code class=\"code\">iswc-doc-editor</code>: el MISMO editor con el modo <code class=\"code\">markdown</code> fijado. El tag sigue enrutando, pero no hay copia del codigo.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-md-editor id=\"md\" can-edit value=\"# Titulo\\n\\nUn texto en **markdown**.\"></iswc-md-editor>"
+          ],
+          "target": "#md"
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>Código viejo: el tag sigue funcionando.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Código nuevo</strong>Usa <code class=\"code\">iswc-doc-editor</code> con <code class=\"code\">mode=\"markdown\"</code>.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

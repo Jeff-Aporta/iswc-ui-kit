@@ -33,7 +33,7 @@
     },
     {
       "name": "iswc-change",
-      "detail": "{ blocks: { id: string; type: string; text: string; checked: boolean }[] }",
+      "detail": "{ mode: 'bloques' | 'markdown'; blocks: { id: string; type: string; text: string; checked: boolean }[]; value: string }",
       "cancelable": false
     }
   ],
@@ -41,7 +41,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Editor por bloques tipo Notion. Escribe <kbd class=\"ic\">/</kbd> al inicio de una línea para cambiar el tipo. <kbd class=\"ic\">Enter</kbd> crea otro bloque, <kbd class=\"ic\">Backspace</kbd> sobre texto vacío elimina.",
+      "lede": "EL editor de documentos, con su modo. Por bloques (tipo Notion): escribe <kbd class=\"ic\">/</kbd> al inicio de una línea para cambiar el tipo. <kbd class=\"ic\">Enter</kbd> crea otro bloque, <kbd class=\"ic\">Backspace</kbd> sobre texto vacío elimina. En markdown (<kbd class=\"ic\">mode=\"markdown\"</kbd>): la fuente y su vista previa.",
       "blocks": []
     },
     {
@@ -83,6 +83,20 @@
       ]
     },
     {
+      "id": "markdown",
+      "title": "Modo markdown",
+      "lede": "El mismo editor con <code class=\"code\">mode=\"markdown\"</code>: la fuente a un lado y su vista previa al otro.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-doc-editor id=\"md\" mode=\"markdown\" value=\"# Bitácora\\n\\nUn texto en **markdown** con una lista:\\n\\n- primero\\n- segundo\"></iswc-doc-editor>"
+          ],
+          "target": "#md"
+        }
+      ]
+    },
+    {
       "id": "json",
       "title": "JSON actual",
       "blocks": [
@@ -120,7 +134,7 @@
   "ficha": {
     "sections": {
       "anatomia": {
-        "content": "Editor por bloques tipo Notion. Escribe <kbd class=\"ic\">/</kbd> al inicio de una línea para cambiar el tipo. <kbd class=\"ic\">Enter</kbd> crea otro bloque, <kbd class=\"ic\">Backspace</kbd> sobre texto vacío elimina."
+        "content": "EL editor de documentos, con su modo: por bloques (tipo Notion) o en markdown (la fuente y su vista previa)."
       }
     },
     "exclude": [
@@ -134,5 +148,5 @@
       "states"
     ]
   },
-  "description": "Editor de documentos por bloques al estilo Notion: párrafos, títulos, listas y más."
+  "description": "EL editor de documentos: por bloques (Notion) o en markdown, con su modo."
 }

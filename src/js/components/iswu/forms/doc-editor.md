@@ -12,19 +12,32 @@ preview: ./doc-editor.json
 
 ## Propósito
 
-Editor de documento por bloques al estilo Notion. Cada bloque es un
-`contenteditable` independiente con uno de diez tipos: `paragraph`,
-`heading-1`, `heading-2`, `heading-3`, `bullet-list`, `todo`,
-`numbered-list`, `quote`, `code` o `divider`. El menú de tipos se abre
-escribiendo `/` en un bloque vacío.
+**EL editor de documentos** (grupo 16 del plan del ecosistema): una sola pieza con
+dos modos.
 
-Este módulo registra `<iswc-doc-editor>`.
+- `mode="bloques"` (por defecto): editor de documento por bloques al estilo Notion.
+  Cada bloque es un `contenteditable` independiente con uno de diez tipos:
+  `paragraph`, `heading-1`, `heading-2`, `heading-3`, `bullet-list`, `todo`,
+  `numbered-list`, `quote`, `code` o `divider`. El menú de tipos se abre
+  escribiendo `/` en un bloque vacío.
+- `mode="markdown"`: el mismo editor sobre un documento en markdown: la fuente a
+  un lado y su vista previa al otro (la vista previa la pinta `<iswc-md-render>`,
+  el motor de markdown del núcleo).
+
+Antes había dos editores (`<iswc-md-editor>` del núcleo y `<iswc-doc-editor>` de
+esta LIB). Ahora hay **uno** con su modo. `<iswc-md-editor>` queda como alias
+(el puente de los nombres viejos, 12-dic-2026): ver [`md-editor.md`](./md-editor.md).
+
+Este módulo registra `<iswc-doc-editor>` (y su alias `<iswc-md-editor>`).
 
 ## Cuándo usarlo
 
 Cuando el usuario necesita redactar contenido estructurado y libre —
 notas internas, descripciones largas de un producto, observaciones de una
 operación — y el resultado se guarda como JSON de bloques, no como HTML.
+
+Con `mode="markdown"` es el editor de un documento en markdown (el que antes era
+`<iswc-md-editor>`).
 
 ## Cuándo no usarlo
 
@@ -34,6 +47,7 @@ operación — y el resultado se guarda como JSON de bloques, no como HTML.
   form-associated** (ver [Integración con formularios](#integración-con-formularios)).
 - Para HTML enriquecido con negrita, cursiva o enlaces en línea: el
   componente guarda `textContent` plano por bloque, sin formato inline.
+- Para markdown que solo hay que **pintar** (sin editar): usa `<iswc-md-render>`.
 
 ## Importación
 
@@ -55,19 +69,21 @@ import './doc-editor.js';
 
 | Atributo | Tipo | Default | Descripción |
 | --- | --- | --- | --- |
-| `value` | string (JSON) | *(sin valor)* | Array de bloques serializado: `[{ "type": "…", "text": "…", "checked": false }]`. Si falta, se lee el `<script type="application/json">` del light DOM; si tampoco existe, arranca con un único bloque `paragraph` vacío. |
+| `value` | string | *(sin valor)* | En modo `bloques`: el array de bloques serializado (`[{ "type": "…", "text": "…", "checked": false }]`). En modo `markdown`: el texto markdown. Si falta, se lee el `<script type="application/json">` (bloques) o el `<script type="text/markdown">` (markdown) del light DOM. |
+| `mode` | `bloques`\|`markdown` | `bloques` | El modo del editor: por bloques o en markdown. |
+| `readonly` | boolean | — | Solo en modo `markdown`: el texto no se puede escribir (la vista previa sigue viva). |
 | `placeholder` | string | *(sin efecto)* | Declarado en `observedAttributes` pero **nunca leído** por la implementación. El texto de placeholder de cada bloque viene fijo de la tabla `TYPES` (`Escribe algo…`, `Título 1`, `Item`, `Hacer…`, `Cita…`, `Código…`). |
 
-Cambiar cualquiera de los dos atributos después del montaje vuelve a parsear
-el contenido y **re-renderiza el documento entero**, descartando la edición
-en curso.
+Cambiar `value` o `mode` después del montaje vuelve a parsear el contenido y
+**re-renderiza el documento entero**, descartando la edición en curso.
 
 #### Propiedades públicas
 
 | Propiedad | Acceso | Tipo | Descripción |
 | --- | --- | --- | --- |
-| `value` | lectura/escritura | string (getter) / string \| array (setter) | El getter devuelve `JSON.stringify` del array de bloques (una **cadena**, no un array). El setter acepta cadena o array y lo refleja al atributo `value`. |
-| `blocks` | solo lectura | `Array<{id, type, text, checked}>` | Array vivo interno. Mutarlo no re-renderiza; úsalo solo para leer. |
+| `value` | lectura/escritura | string (getter) / string \| array (setter) | El getter devuelve el valor del modo: el `JSON.stringify` del array de bloques o el texto markdown. El setter acepta cadena o array y lo refleja al atributo `value`. |
+| `blocks` | solo lectura | `Array<{id, type, text, checked}>` | Array vivo interno (en modo `markdown` va vacío). Mutarlo no re-renderiza; úsalo solo para leer. |
+| `mode` | lectura/escritura | `bloques`\|`markdown` | El modo del editor. |
 
 Cada bloque tiene `id` (generado con `crypto.randomUUID()` o un fallback
 `b<timestamp>_<i>`), `type`, `text` y `checked` (solo relevante en `todo`).
@@ -95,7 +111,7 @@ La cabecera del `.js` documenta un slot `default`; no existe en el código.
 | Evento | detail | cancelable |
 | --- | --- | --- |
 | `iswc-focus` | `{ id: string }` | no |
-| `iswc-change` | `{ blocks: { id: string; type: string; text: string; checked: boolean }[] }` | no |
+| `iswc-change` | `{ mode: 'bloques' \| 'markdown'; blocks: { id: string; type: string; text: string; checked: boolean }[]; value: string }` | no |
 
 <!-- /eventos -->
 
@@ -108,6 +124,10 @@ La cabecera del `.js` documenta un slot `default`; no existe en el código.
 `iswc-change` se emite en cada tecla escrita dentro de un bloque y al marcar o
 desmarcar un `todo`. **No** se emite al crear un bloque con Enter, al
 borrarlo con Backspace ni al cambiar su tipo desde el menú `/`.
+
+En modo `markdown` el `detail` trae `mode: 'markdown'`, `blocks` vacío y `value`
+con el texto markdown. En modo `bloques` trae `mode: 'bloques'`, `blocks` con el
+array de bloques y `value` con su JSON.
 
 
 <details>
@@ -137,6 +157,9 @@ lanza `TypeError`. Para modificar el documento por código, asigna `value`.
 | `root` | Contenedor externo con borde, fondo y `min-height: 14rem`. |
 | `blocks` | Columna flex que contiene todos los bloques. |
 | `menu` | Popover del menú de tipos que abre `/`. |
+| `markdown` | Rejilla del modo markdown (la fuente y su vista previa). |
+| `editor` | El `textarea` del modo markdown (la fuente que se escribe). |
+| `preview` | La caja de la vista previa del modo markdown. |
 
 Los bloques individuales no exponen `part`; se estilan desde fuera solo a
 través de `::part(blocks)` y sus tokens.
@@ -206,13 +229,45 @@ cursor está al inicio de un bloque con texto.
 Los atajos **Tab / Shift+Tab para indentar** que anuncia la cabecera del `.js`
 no están implementados: Tab mueve el foco con el comportamiento nativo.
 
+## Modo markdown
+
+Con `mode="markdown"` el editor deja de trabajar con bloques y edita un documento
+en markdown:
+
+- la **fuente** es un `textarea` (`part="editor"`) con el texto markdown;
+- la **vista previa** la pinta `<iswc-md-render>` (el motor de markdown del núcleo,
+  el mismo que usa el resto del kit): no hay una segunda implementación del markdown;
+- el valor es el texto markdown (`doc.value`), y `doc.blocks` va vacío;
+- `readonly` deja la fuente sin escribir (la vista previa sigue viva).
+
+```html
+<iswc-doc-editor mode="markdown" value="# Bitácora
+
+Un texto en **markdown**."></iswc-doc-editor>
+```
+
+La semilla declarativa del modo markdown es el `<script type="text/markdown">` del
+light DOM (el convenio del núcleo):
+
+```html
+<iswc-doc-editor mode="markdown">
+  <script type="text/markdown">
+    # Titulo
+
+    Un parrafo.
+  </script>
+</iswc-doc-editor>
+```
+
 ## Dependencias y componentes relacionados
 
 - [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 - [`../_shared/define.js`](../_shared/define.js)
 - [`../_shared/emit.js`](../_shared/emit.js)
 
-Tags del módulo: `<iswc-doc-editor>`.
+Tags del módulo: `<iswc-doc-editor>` y su alias `<iswc-md-editor>`.
+
+Hijo del núcleo: `<iswc-md-render>` (la vista previa del modo markdown).
 
 ## Accesibilidad
 
@@ -288,6 +343,8 @@ Si la accesibilidad del editor es un requisito duro del proyecto, añade
 
 - Reusar componente y dependencias antes de implementación paralela.
 - Mantener nombres exactos de tags y API.
+- Editar documentos es UNA pieza: `<iswc-doc-editor>` con su `mode`
+  (`markdown|bloques`). No crear otro editor.
 - `value` es cadena JSON al leer; array o cadena al escribir. No confundirlos.
 - No inventar métodos de mutación: solo `value` modifica el documento.
 - Los tipos de bloque válidos son los diez de `TYPES`; cualquier otro se

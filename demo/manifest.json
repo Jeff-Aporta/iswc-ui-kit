@@ -149,7 +149,7 @@
   },
   {
     "tag": "iswc-doc-editor",
-    "file": "../src/js/components/iswu/forms/doc-editor.json?v=623150a7"
+    "file": "../src/js/components/iswu/forms/doc-editor.json?v=362e7033"
   },
   {
     "tag": "iswc-dropzone",
@@ -178,6 +178,10 @@
   {
     "tag": "iswc-masked-input",
     "file": "../src/js/components/iswu/forms/masked-input.json?v=bf0ca034"
+  },
+  {
+    "tag": "iswc-md-editor",
+    "file": "../src/js/components/iswu/forms/md-editor.json?v=7ed10e32"
   },
   {
     "tag": "iswc-mention",

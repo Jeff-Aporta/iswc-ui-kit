@@ -198,6 +198,55 @@ con texto) e `iswc-loading-overlay` (el anillo con capa) dejaban de ser piezas. 
    consumidores vivos.
 
 
+## El caso del EDITOR con modo (grupo 16: los editores de texto)
+
+Lo hizo `consolidar-doc-editor` (12-dic-2026, grupo 16 del plan del ecosistema): editar documentos tiene
+**una sola pieza**, `iswc-doc-editor`, con su modo (`markdown|bloques`). El editor de markdown del nucleo
+(`iswc-md-editor`, en el repo del nucleo) deja de ser otro editor: en esta LIB su tag es el **alias** de la
+pieza canonica (el puente de los nombres viejos).
+
+### Las reglas que salen de ese caso
+
+1. **El motor de markdown es el del nucleo**: el modo `markdown` pinta su vista previa con
+   `<iswc-md-render>` (`static deps = ['iswc-md-render']`); la LIB **no** trae un segundo motor de markdown.
+2. **El valor depende del modo**: en `bloques` es el JSON de los bloques; en `markdown`, el texto. El
+   `detail` de `iswc-change` lleva siempre `mode`, `blocks` y `value` (en markdown, `blocks` va vacio).
+3. **El alias traduce el nombre viejo**: el `can-edit` del editor viejo significaba «se puede escribir»;
+   el alias lo traduce a `readonly` (sin `can-edit`, el editor queda en solo lectura, como antes).
+4. **El alias en la LIB no basta**: el tag tambien lo publica el **nucleo** (`is-webcomponents`). Para que
+   el tag tenga un solo dueno hay que quitarlo del nucleo (su `manifest.ts`, su `deps.json` y su modulo) y
+   darlo al plugin en el registro (`agents/scripts/plugins.json` del nucleo). Mientras el nucleo lo
+   publique, hay dos editores con el mismo tag: el trabajo **no** esta cerrado.
+5. **Lo que NO es del grupo se queda**: `iswc-rte` (texto enriquecido) e `iswc-code` tienen comportamiento
+   propio: siguen siendo componentes publicos.
+
+## El caso de los DOS tags que son la MISMA pieza con otro contexto (grupo 16: el editor de texto)
+
+Lo hizo `consolidar-doc-editor` (12-dic-2026, grupo 16): `iswc-inline-edit` (el valor se muestra y se
+edita dentro) e `iswc-txt-edit` (un `textarea` de alto completo que carga su `src`) hacen lo mismo en
+contextos distintos. Ahora hay **una sola implementacion** (`iswu/forms/utils/text-editor-core.ts`) y el
+**contexto es el parametro** de la fabrica:
+
+```ts
+// el modulo del tag es fino: llama a la fabrica con su hoja y su contexto
+defineTextEditor({ tag: 'iswc-inline-edit', css, context: 'inline' });
+defineTextEditor({ tag: 'iswc-txt-edit', css, context: 'file' });
+```
+
+### Las reglas que salen de ese caso
+
+1. **La hoja sigue siendo de cada tag**: la fabrica recibe `css` como opcion (la de su `.scss`), porque
+   `iswc:css` se resuelve por modulo: el nucleo de la pieza (en `utils/`) no tiene hoja propia.
+2. **El contexto no es un atributo**: lo fija la fabrica. Si fuera un atributo, un tag podria pedir un
+   contexto del que no tiene hoja.
+3. **La API de cada tag se respeta**: el contexto `file` conserva `content` (el texto inicial), `src`,
+   `height` y el `value` vivo del `textarea`; el contexto `inline` conserva `value`, `mode`, `save()`,
+   `cancel()` y `edit()`.
+4. **Un modulo fino**: el `.ts` de cada tag no lleva la logica (la tiene la fabrica). La prueba mira que
+   los dos `.ts` no dupliquen los eventos del editor.
+5. **El nucleo de la pieza vive en el dominio general** (`iswu/forms/utils/`): el dominio de ficheros lo
+   importa (los ficheros dependen de la interfaz, no al reves).
+
 ## Si no hay red (el VPS sin salida)
 
 El build y el typecheck del kit se resuelven por CDN (jsDelivr): sin red no bajan. Se compila **contra el núcleo

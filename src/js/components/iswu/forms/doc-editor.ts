@@ -4,47 +4,54 @@ import css from 'iswc:css';
 import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
 
 /**
- * <iswc-doc-editor> — Editor de documento basado en bloques (Notion-like).
+ * <iswc-doc-editor> — EL editor de documentos (grupo 16 del plan del ecosistema).
  *
- * Cada bloque es uno de:
- *   paragraph | heading-1 | heading-2 | heading-3 | bullet-list | todo |
- *   numbered-list | quote | code | divider
+ * Una sola pieza con dos modos:
+ *   mode="bloques" (por defecto) — el documento por bloques (Notion-like).
+ *   mode="markdown"             — el documento en markdown: la fuente y su vista previa.
+ *
+ * Bloques (mode="bloques")
+ *   Cada bloque es uno de:
+ *     paragraph | heading-1 | heading-2 | heading-3 | bullet-list | todo |
+ *     numbered-list | quote | code | divider
  *
  * Atributos
- *   value       array de bloques (JSON): [{ type, text, checked? }, ...]
- *               o string
+ *   value       bloques (JSON) o, en modo markdown, el texto markdown
+ *   mode        bloques (por defecto) | markdown
  *   placeholder texto cuando un bloque está vacío
+ *   readonly    el markdown no se puede escribir (solo se mira)
  *
  * Contenido inicial declarativo
- *   <script type="application/json">[{ "type": "heading-1", "text": "…" }]</script>
- *   Se usa cuando no hay atributo `value`.
+ *   <script type="application/json">[…]</script>  (modo bloques)
+ *   <script type="text/markdown">…</script>        (modo markdown)
  *
  * Slots
- *   default — opcional, contenido inicial (oculto tras parsearse a bloques)
+ *   default — opcional, contenido inicial (oculto tras parsearse)
  *
  * API
- *   doc.value        array JSON serializable
+ *   doc.value        el valor: el JSON de los bloques o el texto markdown
  *   doc.blocks       array vivo de bloques (read-only)
  *   doc.addBlock(type, after?)
  *   doc.removeBlock(id)
  *   doc.updateBlock(id, { text, checked })
  *
  * Eventos
- *   iswc-change   detail: { blocks }
+ *   iswc-change   detail: { mode, blocks, value }
  *   iswc-focus    detail: { id }
  *
- * Atajos
+ * Atajos (modo bloques)
  *   Enter        crear nuevo bloque (mismo tipo)
  *   Backspace    en bloque vacío → elimina el bloque y enfoca el previo
  *   Slash "/"    abre menú de tipos
  *   Tab / Shift+Tab indenta nivel (todo)
  */
 (() => {
-  const OBSERVED: string[] = ['value', 'placeholder'];
+  const OBSERVED: string[] = ['value', 'placeholder', 'mode', 'readonly'];
 
+  type Modo = 'bloques' | 'markdown';
   type BlockType = 'paragraph' | 'heading-1' | 'heading-2' | 'heading-3' | 'bullet-list' | 'todo' | 'numbered-list' | 'quote' | 'code' | 'divider';
-  interface Block { id: string; type: BlockType; text: string; checked: boolean }
-  interface BlockDef { tag: string; item?: string; placeholder?: string }
+  type Block = { id: string; type: BlockType; text: string; checked: boolean };
+  type BlockDef = { tag: string; item?: string; placeholder?: string };
 
   const TYPES: Record<BlockType, BlockDef> = {
     paragraph:     { tag: 'p',  placeholder: 'Escribe algo…' },
@@ -64,8 +71,13 @@ import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
     declare static events: DocEditorEventos;
     static override css = css;
     static override observed = OBSERVED;
+    /** La vista previa del markdown la pinta el núcleo (`iswc-md-render`): el motor de markdown es uno. */
+    static deps = ['iswc-md-render'];
+
     #mounted = false;
     #blocks: Block[] = [];
+    #markdown = '';
+    #previewTimer: ReturnType<typeof setTimeout> | null = null;
 
     constructor() {
       super();
@@ -73,10 +85,23 @@ import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
         <div part="root" class="root">
           <div part="blocks" class="blocks"></div>
           <div part="menu" class="menu" hidden></div>
+          <div part="markdown" class="markdown" hidden>
+            <textarea part="editor" class="source" spellcheck="false" aria-label="Editor markdown"></textarea>
+            <div part="preview" class="preview"><iswc-md-render></iswc-md-render></div>
+          </div>
         </div>
       `;
       this.#blocksEl = this.shadowRoot!.querySelector<HTMLElement>('.blocks')!;
       this.#menu = this.shadowRoot!.querySelector<HTMLElement>('.menu')!;
+      this.#markdownEl = this.shadowRoot!.querySelector<HTMLElement>('.markdown')!;
+      this.#sourceEl = this.shadowRoot!.querySelector<HTMLTextAreaElement>('textarea.source')!;
+      this.#previewEl = this.shadowRoot!.querySelector<HTMLElement>('iswc-md-render')!;
+
+      this.#sourceEl.addEventListener('input', () => {
+        this.#markdown = this.#sourceEl.value;
+        this.#pintarPreview();
+        this.#emit();
+      });
 
       this.#onDocPointerDown = (e: PointerEvent): void => {
         if (!e.composedPath().includes(this)) this.#hideMenu();
@@ -93,26 +118,46 @@ import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
     override disconnectedCallback(): void {
       this.#mounted = false;
       document.removeEventListener('pointerdown', this.#onDocPointerDown, true);
+      if (this.#previewTimer != null) clearTimeout(this.#previewTimer);
     }
 
-    override attributeChangedCallback(): void {
-      if (this.#mounted) {
-        this.#readInitial();
-        this.#renderAll();
-      }
+    override attributeChangedCallback(name: string): void {
+      if (!this.#mounted) return;
+      if (name === 'readonly') { this.#syncReadonly(); return; }
+      this.#readInitial();
+      this.#renderAll();
     }
 
+    /** El modo del editor: `bloques` (por defecto) o `markdown`. */
+    get mode(): Modo {
+      return this.getAttribute('mode') === 'markdown' ? 'markdown' : 'bloques';
+    }
+    set mode(v: Modo) {
+      this.setAttribute('mode', v);
+    }
+
+    /** El valor del editor: el JSON de los bloques o el texto markdown (según el modo). */
     get value(): string {
+      if (this.mode === 'markdown') return this.#markdown;
       this.#syncDirty();
       return JSON.stringify(this.#blocks);
     }
     set value(v: string | Block[] | null | undefined) {
+      if (this.mode === 'markdown') {
+        this.setAttribute('value', typeof v === 'string' ? v : '');
+        return;
+      }
       this.setAttribute('value', typeof v === 'string' ? v : JSON.stringify(v || []));
     }
 
-    get blocks(): Block[] { return this.#blocks; }
+    /** Los bloques vivos (modo markdown: la lista va vacía). */
+    get blocks(): Block[] { return this.mode === 'markdown' ? [] : this.#blocks; }
 
     #readInitial(): void {
+      if (this.mode === 'markdown') {
+        this.#markdown = this.getAttribute('value') ?? this.#inlineMarkdown() ?? '';
+        return;
+      }
       const v = this.getAttribute('value') ?? this.#inlineJson();
       if (!v) { this.#blocks = [{ id: 'b0', type: 'paragraph', text: '', checked: false }]; return; }
       try {
@@ -138,9 +183,44 @@ import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
       return texto || null;
     }
 
+    /** Semilla declarativa del markdown (el convenio del núcleo: `text/markdown`). */
+    #inlineMarkdown(): string | null {
+      const script = this.querySelector<HTMLElement>('script[type="text/markdown"]');
+      const texto = script?.textContent?.replace(/^\n/, '');
+      return texto || null;
+    }
+
     #renderAll(): void {
+      const markdown = this.mode === 'markdown';
+      this.#blocksEl.hidden = markdown;
+      this.#markdownEl.hidden = !markdown;
+      if (markdown) {
+        this.#hideMenu();
+        this.#pintarMarkdown();
+        return;
+      }
       this.#blocksEl.innerHTML = '';
       this.#blocks.forEach((b: Block) => this.#appendBlockEl(b));
+    }
+
+    /** Pinta el modo markdown: la fuente y su vista previa. */
+    #pintarMarkdown(): void {
+      if (this.#sourceEl.value !== this.#markdown) this.#sourceEl.value = this.#markdown;
+      this.#syncReadonly();
+      this.#previewEl.setAttribute('value', this.#markdown);
+    }
+
+    /** La vista previa se repinta con un respiro: el markdown es caro de renderizar. */
+    #pintarPreview(): void {
+      if (this.#previewTimer != null) clearTimeout(this.#previewTimer);
+      this.#previewTimer = setTimeout(() => {
+        this.#previewTimer = null;
+        this.#previewEl.setAttribute('value', this.#markdown);
+      }, 120);
+    }
+
+    #syncReadonly(): void {
+      this.#sourceEl.readOnly = this.hasAttribute('readonly');
     }
 
     #appendBlockEl(block: Block): void {
@@ -193,7 +273,7 @@ import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
     }
 
     #onKey(e: KeyboardEvent, el: HTMLElement, block: Block): void {
-      const idx = this.#blocks.findIndex((b) => b.id === block.id);
+      const idx = this.#blocks.findIndex((b: Block) => b.id === block.id);
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         const newBlock: Block = { id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6), type: block.type === 'divider' ? 'paragraph' : block.type, text: '', checked: false };
@@ -255,13 +335,58 @@ import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
     #syncDirty(): void { /* placeholder for any deferred sync */ }
 
     #emit(): void {
-      emit(this, 'iswc-change', { blocks: structuredClone(this.#blocks) });
+      if (this.mode === 'markdown') {
+        emit(this, 'iswc-change', { mode: 'markdown', blocks: [], value: this.#markdown });
+        return;
+      }
+      emit(this, 'iswc-change', { mode: 'bloques', blocks: structuredClone(this.#blocks), value: JSON.stringify(this.#blocks) });
     }
 
     #blocksEl!: HTMLElement;
     #menu!: HTMLElement;
+    #markdownEl!: HTMLElement;
+    #sourceEl!: HTMLTextAreaElement;
+    #previewEl!: HTMLElement;
     #onDocPointerDown!: (e: PointerEvent) => void;
   }
 
   define(IswcDocEditor);
+
+  /**
+   * <iswc-md-editor> — Alias de <iswc-doc-editor>: el MISMO editor con el modo markdown fijado.
+   *
+   * El tag viejo sigue enrutando (el puente de los nombres viejos, 12-dic-2026) y conserva su
+   * ficha y su demo, pero ya no es un componente: no hay copia del codigo.
+   *
+   * El editor del nucleo (`<iswc-md-editor>` del repo del nucleo) se retira: el editor de
+   * documentos es UNO, con su modo (`markdown|bloques`).
+   */
+  class IswcMdEditor extends IswcDocEditor {
+    static override tag = 'iswc-md-editor';
+
+    /** `can-edit` es el nombre viejo: el atributo se observa para traducirlo. */
+    static override observed = [...OBSERVED, 'can-edit'];
+
+    /** El modo del piece: markdown. */
+    constructor() {
+      super();
+      this.setAttribute('mode', 'markdown');
+    }
+
+    /** `can-edit` es el nombre viejo: sin el, el editor viejo era solo lectura. */
+    override attributeChangedCallback(name: string): void {
+      if (name === 'can-edit') {
+        this.toggleAttribute('readonly', !this.hasAttribute('can-edit'));
+        return;
+      }
+      super.attributeChangedCallback(name);
+    }
+
+    override connectedCallback(): void {
+      if (!this.hasAttribute('can-edit')) this.setAttribute('readonly', '');
+      super.connectedCallback();
+    }
+  }
+
+  define(IswcMdEditor, true);
 })();
