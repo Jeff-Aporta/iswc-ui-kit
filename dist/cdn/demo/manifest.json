@@ -5,7 +5,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../src/js/components/iswu/actions/button.json?v=28db6791"
+    "file": "../src/js/components/iswu/actions/button.json?v=bc8e79ef"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -248,64 +248,8 @@
     "file": "../src/js/components/iswu/forms/year-calendar.json?v=954c396b"
   },
   {
-    "tag": "iswc-accordion-group",
-    "file": "../src/js/components/iswu/isp/accordion-group.json?v=c8274b04"
-  },
-  {
-    "tag": "iswc-block-layout",
-    "file": "../src/js/components/iswu/isp/block-layout.json?v=906d8297"
-  },
-  {
-    "tag": "iswc-btn-ref",
-    "file": "../src/js/components/iswu/isp/btn-ref.json?v=6e651266"
-  },
-  {
-    "tag": "iswc-catalogo-gen",
-    "file": "../src/js/components/iswu/isp/catalogo-gen.json?v=30fdc62e"
-  },
-  {
-    "tag": "iswc-confirm-delete",
-    "file": "../src/js/components/iswu/isp/confirm-delete.json?v=cd7840cd"
-  },
-  {
-    "tag": "iswc-flex-layout",
-    "file": "../src/js/components/iswu/isp/flex-layout.json?v=cc13b84a"
-  },
-  {
-    "tag": "iswc-flex-options",
-    "file": "../src/js/components/iswu/isp/flex-options.json?v=fa1038d8"
-  },
-  {
-    "tag": "iswc-float-card",
-    "file": "../src/js/components/iswu/isp/float-card.json?v=d6895784"
-  },
-  {
-    "tag": "iswc-form",
-    "file": "../src/js/components/iswu/isp/form.json?v=6e210085"
-  },
-  {
-    "tag": "iswc-grid-layout",
-    "file": "../src/js/components/iswu/isp/grid-layout.json?v=5980ae06"
-  },
-  {
     "tag": "iswc-heading",
-    "file": "../src/js/components/iswu/isp/heading.json?v=d94b97b1"
-  },
-  {
-    "tag": "iswc-loading-overlay",
-    "file": "../src/js/components/iswu/isp/loading-overlay.json?v=063f7190"
-  },
-  {
-    "tag": "iswc-modal-verificacion",
-    "file": "../src/js/components/iswu/isp/modal-verificacion.json?v=9be3513e"
-  },
-  {
-    "tag": "iswc-text",
-    "file": "../src/js/components/iswu/isp/text.json?v=4e494248"
-  },
-  {
-    "tag": "iswc-tree-view",
-    "file": "../src/js/components/iswu/isp/tree-view.json?v=c0046f36"
+    "file": "../src/js/components/iswu/layout/heading.json?v=5ed50198"
   },
   {
     "tag": "iswc-app-shell",
@@ -569,7 +513,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../src/js/components/iswm/media/theme-img.json?v=434c3a62"
+    "file": "../src/js/components/iswm/media/theme-img.json?v=122ac471"
   },
   {
     "tag": "iswc-video-playlist",

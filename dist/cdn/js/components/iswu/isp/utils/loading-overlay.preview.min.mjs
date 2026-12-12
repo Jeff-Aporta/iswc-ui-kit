@@ -1,1 +1,0 @@
-async function l(r,s){let t=r.main,e=s?.signal,n=(c,a,m=2e3)=>{let i=t.querySelector(`#${c}`),o=t.querySelector(`#${a}`);if(!i||!o)return;let v=e?{signal:e}:void 0;i.addEventListener("click",()=>{o.show(),window.setTimeout(()=>{e?.aborted||o.hide()},m)},v)};n("loBtn","loDemo",2e3),n("loBtn2","loDemo2",2e3)}function u(){}export{l as mount,u as unmount};
