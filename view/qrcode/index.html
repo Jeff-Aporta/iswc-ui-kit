@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR por mesa o por caja, con su caducidad · iswc-qrcode</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del QR: las mesas y las cajas se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=td8y03">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=i4l7xc"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del QR: siembra las mesas y las cajas en la base de datos del navegador
+  // (motor de DER por CDN, con el SHA pinado) y pinta un QR por mesa (activo, caducado y revocado),
+  // uno por caja y el QR de contenido libre.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-qrcode');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador del QR (las filas: id, etiqueta, url, caduca y revocado).
+    const BASE = 'iswc-demo-qrcode';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      etiqueta: { type: 'string', length: 60 },
+      url: { type: 'string', length: 200 },
+      caduca: { type: 'int' },
+      revocado: { type: 'int' },
+    };
+    const ENTIDADES = [
+      { plural: 'mesas', singular: 'mesa', schema: { columns: { ...COLUMNAS } } },
+      { plural: 'cajas', singular: 'caja', schema: { columns: { ...COLUMNAS } } },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const HORA = 3600 * 1000;
+    const AHORA = Date.now();
+    const FILAS = [
+      { tabla: 'mesas', id: 'mesa-1', etiqueta: 'Mesa 1', url: 'https://carta.example/mesa-1', caduca: AHORA + 2 * HORA, revocado: 0 },
+      { tabla: 'mesas', id: 'mesa-2', etiqueta: 'Mesa 2', url: 'https://carta.example/mesa-2', caduca: AHORA - 1 * HORA, revocado: 0 },
+      { tabla: 'mesas', id: 'mesa-3', etiqueta: 'Mesa 3', url: 'https://carta.example/mesa-3', caduca: AHORA + 5 * HORA, revocado: 1 },
+      { tabla: 'cajas', id: 'caja-1', etiqueta: 'Caja 1', url: 'https://carta.example/caja-1', caduca: AHORA + 30 * 60 * 1000, revocado: 0 },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las mesas y las cajas.
+    const sembradas = await motor.listar('mesas');
+    if (!sembradas.length) {
+      for (const fila of FILAS) {
+        await motor.insertar(fila.tabla, { id: fila.id, etiqueta: fila.etiqueta, url: fila.url, caduca: fila.caduca, revocado: fila.revocado });
+      }
+    }
+
+    // Los QR: uno por estado (activo, caducado y revocado), uno de caja y el de contenido libre.
+    const crear = (id, atributos) => {
+      const el = document.createElement('iswc-qrcode');
+      el.setAttribute('id', id);
+      for (const [nombre, valor] of Object.entries(atributos)) {
+        if (valor === true) el.setAttribute(nombre, '');
+        else el.setAttribute(nombre, String(valor));
+      }
+      return el;
+    };
+    const mesa1 = crear('qr-mesa1', { modo: 'mesa', codigo: 'mesa-1', base: BASE });
+    const mesa2 = crear('qr-mesa2', { modo: 'mesa', codigo: 'mesa-2', base: BASE });
+    const mesa3 = crear('qr-mesa3', { modo: 'mesa', codigo: 'mesa-3', base: BASE });
+    const caja1 = crear('qr-caja1', { modo: 'caja', codigo: 'caja-1', base: BASE });
+    const suelta = crear('qr-suelta', { modo: 'mesa', etiqueta: 'Mesa sin fila', url: 'https://carta.example/mesa-suelta', caduca: '2030-12-31T23:59:00Z' });
+    const libre = crear('qr-libre', { value: 'https://carta.example', level: 'M', cell: '6' });
+
+    // El log (lo que ve el usuario: el QR avisa de cada cambio de estado).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const el of [mesa1, mesa2, mesa3, caja1, suelta, libre]) {
+      el.addEventListener('iswc-qrcode-estado', (e) => {
+        anotar(`${el.getAttribute('id')}: ${e.detail.estado}`);
+      });
+    }
+
+    document.getElementById('mesas').append(mesa1, mesa2, mesa3);
+    document.getElementById('cajas').append(caja1);
+    document.getElementById('otras').append(suelta, libre);
+
+    // Las acciones: revocar la mesa 1 (y devolverla a la vida).
+    document.getElementById('revocar').addEventListener('click', async () => {
+      await mesa1.revocar();
+      anotar('mesa-1 revocada');
+    });
+    document.getElementById('restaurar').addEventListener('click', async () => {
+      await mesa1.restaurar();
+      anotar('mesa-1 restaurada');
+    });
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseQr = BASE;
+    globalThis.qrMesa1 = mesa1;
+    globalThis.qrMesa2 = mesa2;
+    globalThis.qrMesa3 = mesa3;
+    globalThis.qrCaja1 = caja1;
+    globalThis.leerRegistroQr = async (tabla, codigo) => await motor.obtener(tabla, codigo);
+
+    document.documentElement.dataset.qrcodeReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-qrcode&gt;</code>: el QR de cada mesa, con su enlace y su caducidad</h1>
+    <p>Cada mesa (y cada caja) tiene su QR con su enlace. El QR caduca solo cuando pasa la fecha y caduca antes cuando se revoca: entonces deja de pintarse y avisa del estado. Los datos viven en la base de datos del navegador (motor de DER).</p>
+  </header>
+
+  <section>
+    <h2>Mesas (con su fila en la base de datos del navegador)</h2>
+    <div class="fila" id="mesas"></div>
+    <p><button type="button" id="revocar">Revocar la mesa 1</button> <button type="button" id="restaurar">Restaurar la mesa 1</button></p>
+  </section>
+
+  <section>
+    <h2>Caja (pick up)</h2>
+    <div class="fila" id="cajas"></div>
+  </section>
+
+  <section>
+    <h2>Sin fila y contenido libre</h2>
+    <div class="fila" id="otras"></div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

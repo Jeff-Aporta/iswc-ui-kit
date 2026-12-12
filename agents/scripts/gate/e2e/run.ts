@@ -12,6 +12,11 @@ import { archivosDePrueba, codigoSalida, correrPruebas, opcionesDeArgv, resumirR
 import { asegurarServidor } from './servidor.ts';
 
 const raiz = Deno.cwd();
+// El navegador va DIRECTO: el proxy del entorno (HTTP_PROXY) no puede tunelizar el CDN del kit y las
+// páginas de prueba fallan al cargar sus módulos (`ERR_TUNNEL_CONNECTION_FAILED`). Con `no_proxy=*`
+// el motor del navegador ignora el proxy del entorno (el runner y sus hijos heredan la variable).
+if (!Deno.env.get('no_proxy')?.includes('*')) Deno.env.set('no_proxy', '*');
+if (!Deno.env.get('NO_PROXY')?.includes('*')) Deno.env.set('NO_PROXY', '*');
 const filtro = (Deno.env.get('E2E_FILES') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 const archivos = archivosDePrueba(join(raiz, 'agents', 'tests', 'e2e')).filter((f) => !filtro.length || filtro.some((s) => f.includes(s)));
 

@@ -40,6 +40,8 @@ const opts = {
     { archivo: 'demo/estudio/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
     // La página de prueba del árbol (el orden con arrastre y su guardado en la base de datos del navegador).
     { archivo: 'view/tree/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
+    // La página de prueba del QR (el QR de cada mesa o caja, con su enlace y su caducidad).
+    { archivo: 'view/qrcode/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

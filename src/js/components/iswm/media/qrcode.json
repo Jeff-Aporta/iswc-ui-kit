@@ -19,13 +19,18 @@
       "name": "iswc-render",
       "detail": "{ svg: SVGElement }",
       "cancelable": false
+    },
+    {
+      "name": "iswc-qrcode-estado",
+      "detail": "{ estado, modo, codigo, contenido, caduca }",
+      "cancelable": false
     }
   ],
   "sections": [
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "QR en SVG. Carga bajo demanda la lib <code>qrcode-generator</code> (MIT, esm.sh) — sin esa red no funciona.",
+      "lede": "QR en SVG. En modo <code>mesa</code> o <code>caja</code> el QR lleva su enlace y su caducidad: caduca solo y caduca antes cuando se revoca. Carga bajo demanda la lib <code>qrcode-generator</code> (MIT, CDN) — sin esa red no funciona.",
       "blocks": []
     },
     {
@@ -78,6 +83,32 @@
       ]
     },
     {
+      "id": "mesa",
+      "title": "QR por mesa o por caja",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"qr-row\">",
+            "            <iswc-qrcode modo=\"mesa\" etiqueta=\"Mesa 7\" url=\"https://carta.example/mesa-7\" caduca=\"2030-12-31T23:59:00Z\"></iswc-qrcode>",
+            "            <iswc-qrcode modo=\"caja\" etiqueta=\"Caja 1\" url=\"https://carta.example/pickup/9f3\" caduca=\"2030-12-31T23:59:00Z\"></iswc-qrcode>",
+            "          </div>"
+          ],
+          "heading": "Con su enlace y su caducidad (sin fila: la app le pasa los datos)"
+        },
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"qr-row\">",
+            "            <iswc-qrcode modo=\"mesa\" etiqueta=\"Mesa caducada\" url=\"https://carta.example/mesa-8\" caduca=\"2020-01-01T00:00:00Z\"></iswc-qrcode>",
+            "            <iswc-qrcode modo=\"mesa\" etiqueta=\"Mesa revocada\" url=\"https://carta.example/mesa-9\" revocado></iswc-qrcode>",
+            "          </div>"
+          ],
+          "heading": "Los estados: caducada (pasó la fecha) y revocada"
+        }
+      ]
+    },
+    {
       "id": "estilo",
       "title": "Personalizar",
       "blocks": [
@@ -103,6 +134,14 @@
             "const dataURL = await qr.dataURL('image/png');",
             "// descargar, pegar en input[type=file], etc."
           ]
+        },
+        {
+          "kind": "code",
+          "code": [
+            "// La mesa caduca cuando se revoca:",
+            "await qr.revocar();   // la fila queda revocada en la base de datos",
+            "await qr.restaurar(); // y vuelve a la vida"
+          ]
         }
       ]
     },
@@ -114,19 +153,32 @@
           "kind": "code",
           "code": [
             "// Atributos",
-            "// value        texto a codificar (requerido)",
+            "// value        texto a codificar (modo libre)",
             "// level        L | M | Q | H   (default L)",
             "// cell         tamaño en píxeles de cada módulo (default 4)",
             "// margin       módulos de zona de silencio (default 2)",
             "// fg, bg       colores",
+            "// modo         libre | mesa | caja   (default libre)",
+            "// codigo       el código de la mesa o de la caja (la fila de la base de datos)",
+            "// url          el enlace del QR (si no hay fila)",
+            "// caduca       la caducidad (ISO 8601 o epoch en ms)",
+            "// revocado     el QR está revocado",
+            "// base         la base de datos del navegador (default iswc-qrcode)",
+            "// etiqueta     el nombre visible de la mesa o de la caja",
             "",
             "// API JS",
-            "qr.svg;        // nodo SVG",
+            "qr.svg;          // nodo SVG",
+            "qr.contenido;    // el texto codificado",
+            "qr.estadoQr;     // 'activo' | 'caducado' | 'revocado' | 'vacio'",
+            "qr.registro;     // la fila de la base de datos",
             "qr.dataURL('image/png').then(url => /* … */);",
+            "await qr.recargar();  // relee la fila",
+            "await qr.revocar();   // caduca a propósito",
+            "await qr.restaurar();",
             "",
             "// Dependencias",
-            "// Carga qrcode-generator@1.4.4 desde esm.sh. Si tu build no tiene",
-            "// red, vendelo o usa otro loader."
+            "// El generador se pide por CDN (qrcode-generator@1.4.4).",
+            "// Los datos de la mesa o de la caja: motor de DER (navegador)."
           ]
         }
       ]
@@ -135,7 +187,7 @@
   "ficha": {
     "sections": {
       "anatomia": {
-        "content": "QR en SVG. Carga bajo demanda la lib <code>qrcode-generator</code> (MIT, esm.sh) — sin esa red no funciona."
+        "content": "QR en SVG. En modo <code>mesa</code> o <code>caja</code> lleva su enlace y su caducidad: caduca solo y caduca antes cuando se revoca. Carga bajo demanda la lib <code>qrcode-generator</code> (MIT, CDN) — sin esa red no funciona."
       }
     },
     "exclude": [
@@ -149,5 +201,5 @@
       "states"
     ]
   },
-  "description": "Genera un código QR en SVG a partir de un texto o enlace."
+  "description": "Genera un código QR en SVG a partir de un texto o enlace, con su caducidad y su revocación (el QR de una mesa o de una caja)."
 }
