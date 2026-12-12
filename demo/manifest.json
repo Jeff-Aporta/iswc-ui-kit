@@ -309,7 +309,7 @@
   },
   {
     "tag": "iswc-login-dropdown",
-    "file": "../src/js/components/iswu/layout/login-dropdown.json?v=e5e36e32"
+    "file": "../src/js/components/iswu/layout/login-dropdown.json?v=72cbe476"
   },
   {
     "tag": "iswc-login-gate",
@@ -341,7 +341,7 @@
   },
   {
     "tag": "iswc-session-menu",
-    "file": "../src/js/components/iswu/layout/session-menu.json?v=10802a02"
+    "file": "../src/js/components/iswu/layout/session-menu.json?v=41341409"
   },
   {
     "tag": "iswc-split-panel",
