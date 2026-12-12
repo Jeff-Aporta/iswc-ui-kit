@@ -1,11 +1,12 @@
 // @contexto INDICE.md · src/components/media/video-playlist.md
 /**
- * <iswc-video-playlist> — player + lista tipo YouTube.
+ * <iswc-video-playlist> — el reproductor con lista (UNA pieza del plugin).
  *
- * Cada clip es un <iswc-video> dentro del slot default. El componente
- * renderiza un reproductor con cabecera (título + canal) y una barra
- * inferior estilo YouTube con controles + herramientas inyectadas
- * (anterior / siguiente / autoplay) mediante slots.
+ * Cada clip es un <iswc-video> (el núcleo del reproductor) dentro del slot
+ * default: el núcleo pinta su propio chrome (play, barra de progreso con
+ * buffer, volumen, velocidad, pantalla completa y picture-in-picture) y la
+ * lista solo orquesta los clips (cabecera, listado y herramientas).
+ * Los controles de reproducción viven UNA vez: en el núcleo.
  *
  * Atributos
  *   placement      left | right | bottom (default: bottom)
@@ -15,10 +16,10 @@
  *
  * Slots
  *   default        iswc-video (uno por clip)
- *   tools-left     botones / iconos que se muestran a la izquierda del play
- *                  (el playlist inyecta prev/next aquí por defecto)
- *   tools-right    botones / iconos que se muestran a la derecha del vol
- *                  (el playlist inyecta autoplay aquí por defecto)
+ *   tools-left     botones / iconos de la cabecera (el playlist inyecta
+ *                  prev/next aquí por defecto)
+ *   tools-right    botones / iconos de la cabecera (el playlist inyecta
+ *                  autoplay aquí por defecto)
  *   config         botón / menú opcional en la cabecera YouTube
  *
  * Métodos: goTo(index), next(), previous(), play(index)
@@ -60,22 +61,13 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
               <p part="channel" class="player-channel"></p>
             </div>
             <div class="player-header__actions" part="header-actions">
+              <div class="player-toolbar" part="player-toolbar">
+                <slot name="tools-left" part="tools-left" class="tools tools-left"></slot>
+                <slot name="tools-right" part="tools-right" class="tools tools-right"></slot>
+              </div>
               <slot name="config"></slot>
             </div>
           </header>
-          <div class="player-toolbar" part="player-toolbar">
-            <slot name="tools-left" part="tools-left" class="tools tools-left"></slot>
-            <button type="button" class="vp-tool vp-play" part="play-button" aria-label="Reproducir / pausar">
-              <iswc-icon icon="mdi:play" aria-hidden="true"></iswc-icon>
-            </button>
-            <input type="range" class="vp-seek" part="seek" min="0" max="1000" value="0" aria-label="Posición" />
-            <span class="vp-time" part="time">0:00 / 0:00</span>
-            <button type="button" class="vp-tool vp-mute" part="mute-button" aria-label="Silenciar / activar sonido">
-              <iswc-icon icon="mdi:volume-high" aria-hidden="true"></iswc-icon>
-            </button>
-            <input type="range" class="vp-volume" part="volume-slider" min="0" max="100" value="100" aria-label="Volumen" />
-            <slot name="tools-right" part="tools-right" class="tools tools-right"></slot>
-          </div>
         </div>
       </div>
       <section part="playlist" class="playlist" aria-label="Lista de vídeos">
@@ -200,13 +192,6 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
     #channelEl!: HTMLElement;
     #countEl!: HTMLElement;
     #toggleBtn!: HTMLElement;
-    #playBtn!: HTMLElement;
-    #seekEl!: HTMLInputElement;
-    #timeEl!: HTMLElement;
-    #muteBtn!: HTMLElement;
-    #volumeEl!: HTMLInputElement;
-    #playIcon!: HTMLElement;
-    #muteIcon!: HTMLElement;
     #accordionOpen = true;
     #index = 0;
     #mounted = false;
@@ -214,7 +199,6 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
     #metaHandlers = new WeakMap<IswcVideo, () => void>();
     #attrObs: MutationObserver | null = null;
     #mediaObs: MediaObsBag | null = null;
-    #seeking = false;
 
     constructor() {
       super();
@@ -228,27 +212,11 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       this.#channelEl = shadow.querySelector<HTMLElement>('.player-channel')!;
       this.#countEl = shadow.querySelector<HTMLElement>('.playlist-count')!;
       this.#toggleBtn = shadow.querySelector<HTMLElement>('.playlist-toggle')!;
-      this.#playBtn = shadow.querySelector<HTMLElement>('.vp-play')!;
-      this.#seekEl = shadow.querySelector<HTMLInputElement>('.vp-seek')!;
-      this.#timeEl = shadow.querySelector<HTMLElement>('.vp-time')!;
-      this.#muteBtn = shadow.querySelector<HTMLElement>('.vp-mute')!;
-      this.#volumeEl = shadow.querySelector<HTMLInputElement>('.vp-volume')!;
-      this.#playIcon = this.#playBtn.querySelector<HTMLElement>('iswc-icon')!;
-      this.#muteIcon = this.#muteBtn.querySelector<HTMLElement>('iswc-icon')!;
 
       this.#slot.addEventListener('slotchange', () => this.#refresh());
       this.#listEl.addEventListener('click', this.#onListClick);
       this.#listEl.addEventListener('keydown', this.#onListKeydown);
       this.#toggleBtn.addEventListener('click', () => this.#toggleAccordion());
-
-      // Controles nativos del player-toolbar.
-      this.#playBtn.addEventListener('click', () => this.#togglePlay());
-      this.#muteBtn.addEventListener('click', () => this.#toggleMute());
-      this.#volumeEl.addEventListener('input', () => this.#setVolume(this.#volumeEl.value));
-      this.#seekEl.addEventListener('pointerdown', () => { this.#seeking = true; });
-      this.#seekEl.addEventListener('pointerup', () => { this.#seeking = false; this.#applySeek(); });
-      this.#seekEl.addEventListener('change', () => { this.#seeking = false; this.#applySeek(); });
-      this.#seekEl.addEventListener('input', () => this.#previewSeek());
     }
 
     override connectedCallback(): void {
@@ -258,7 +226,7 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       if (!this.hasAttribute('role')) this.setAttribute('role', 'region');
       if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', 'Reproductor con lista');
       if (!this.hasAttribute('aria-keyshortcuts')) {
-        this.setAttribute('aria-keyshortcuts', 'K J L M F N P ArrowLeft ArrowRight ArrowUp ArrowDown Space Enter');
+        this.setAttribute('aria-keyshortcuts', 'N P Enter');
       }
       this.#syncPlacement();
       this.#syncAccordion();
@@ -266,14 +234,15 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       this.#syncAutoplayUi();
       this.#syncChannel();
       this.#refresh();
-      // Atajos globales estilo YouTube: j/k/l/m/f/n/p. Solo cuando el foco
-      // NO está en un input/textarea/contenteditable (regla YouTube).
+      // Atajos de la lista (n/p). Solo cuando el foco NO está en un
+      // input/textarea/contenteditable (regla YouTube).
       this.addEventListener('keydown', this.#onGlobalKeydown);
     }
 
     /**
-     * F0.3 g12 [keyboard/media]: convenciones YouTube para el player.
-     * k play/pausa · j/l ±10s · m mute · f fullscreen · n/p next/previous.
+     * F0.3 g12 [keyboard/media]: los atajos de la LISTA (n/p).
+     * Los atajos de reproducción (k, espacio, j/l, m, f) viven en el núcleo
+     * (iswc-video): el playlist no los repite.
      * Si el foco está en un campo de texto del playlist, no interceptamos.
      */
     #onGlobalKeydown = (e: KeyboardEvent): void => {
@@ -282,33 +251,9 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       if (target) {
         const tag = target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) return;
-        // Si el foco está en un slider del player, ya lo gestiona el slider.
-        if (target.classList?.contains('vp-seek') || target.classList?.contains('vp-volume')) return;
       }
       const k = e.key.toLowerCase();
-      const active = this.#active;
       switch (k) {
-        case 'k': case ' ':
-          if (k === ' ') { e.preventDefault(); this.#togglePlay(); }
-          else { e.preventDefault(); this.#togglePlay(); }
-          return;
-        case 'j':
-          if (active) { e.preventDefault(); active.media.currentTime = Math.max(0, active.media.currentTime - 10); }
-          return;
-        case 'l':
-          if (active) { e.preventDefault(); active.media.currentTime = Math.min(active.media.duration || 0, active.media.currentTime + 10); }
-          return;
-        case 'm':
-          if (active) { e.preventDefault(); active.media.muted = !active.media.muted; this.#syncVolumeUi(); }
-          return;
-        case 'f': {
-          e.preventDefault();
-          const host = active;
-          if (!host) return;
-          if (document.fullscreenElement === host) void document.exitFullscreen?.();
-          else void host.requestFullscreen?.().catch(() => { /* gesto denegado */ });
-          return;
-        }
         case 'n':
           if (this.#index < this.videos.length - 1) { e.preventDefault(); void this.next(); }
           return;
@@ -374,11 +319,6 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       return this.#slot.assignedElements({ flatten: true }).filter(
         (el): el is IswcVideo => el.localName === 'iswc-video'
       );
-    }
-
-    get #active(): IswcVideo | undefined {
-      const list = this.videos;
-      return list[this.#index];
     }
 
     goTo(index: number): Promise<void> | undefined { return this.#activate(index, { play: true }); }
@@ -542,7 +482,6 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       this.#updateCount(list);
       this.#updateHeader(list);
       this.#syncAutoplayUi();
-      this.#syncActiveMediaState();
     }
 
     #bindVideos(list: VideoList): void {
@@ -582,27 +521,12 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
           this.#rebuildList(this.videos);
           this.#updateCount(this.videos);
           this.#updateHeader(this.videos);
-          this.#syncActiveMediaState();
         };
         this.#metaHandlers.set(active, onMeta);
         v.media?.addEventListener('loadedmetadata', onMeta);
         v.media?.addEventListener('loadeddata', onMeta);
         if (v.media?.readyState >= 1) onMeta();
-        // Reenviamos eventos nativos del <video> al playlist para que el
-        // player-toolbar refleje el estado.
-        const onPlay = (): void => this.#syncPlayUi();
-        const onPause = (): void => this.#syncPlayUi();
-        const onTime = (): void => this.#syncTimeUi();
-        const onVol = (): void => this.#syncVolumeUi();
-        v.media?.addEventListener('play', onPlay);
-        v.media?.addEventListener('pause', onPause);
-        v.media?.addEventListener('timeupdate', onTime);
-        v.media?.addEventListener('loadedmetadata', onTime);
-        v.media?.addEventListener('volumechange', onVol);
-        v.addEventListener('iswc-play', onPlay);
-        v.addEventListener('iswc-pause', onPlay);
       }
-      this.#syncActiveMediaState();
     }
 
     #unbindVideos(): void {
@@ -639,10 +563,10 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
     };
 
     #onChildMediaEvent = (): void => {
-      // Cuando el clip cambia de estado, sincronizamos la UI. No hace falta
-      // lógica extra aquí: #syncActiveMediaState() ya se llama desde los
-      // handlers locales play/pause. Este handler existe para que
-      // unbindVideos pueda remover el listener sin warnings.
+      // El clip avisa de que arranca o se detiene: el chrome del nucleo ya
+      // refleja ese estado, asi que aqui no hay nada que sincronizar.
+      // El handler existe para que unbindVideos pueda remover el listener
+      // sin warnings.
     };
 
     #watchAttrs(list: VideoList): void {
@@ -672,7 +596,6 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
       this.#rebuildList(list);
       this.#updateCount(list);
       this.#updateHeader(list);
-      this.#syncActiveMediaState();
       if (!play) return;
       return list[this.#index]?.play?.();
     }
@@ -689,9 +612,9 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
         v.style.opacity = on ? '1' : '0';
         v.style.pointerEvents = on ? 'auto' : 'none';
         v.style.zIndex = on ? '1' : '0';
-        // Desactivamos la barra de controles nativa del <iswc-video>; el
-        // playlist muestra su propia barra (player-toolbar) encima.
-        v.setAttribute('without-controls', '');
+        // El chrome (play, progreso, volumen, velocidad, pantalla completa)
+        // lo pinta el nucleo (iswc-video): no hay una segunda barra de
+        // controles en el playlist.
         if (!on) v.pause?.();
       });
       if (emitEvent) {
@@ -699,84 +622,6 @@ import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
         emit(this, 'iswc-video-change', { previousIndex, currentIndex: this.#index, video });
         emit(this, 'iswc-change', { index: this.#index });
       }
-    }
-
-    /** Sincroniza los controles del player-toolbar con el media del iswc-video activo. */
-    #syncActiveMediaState(): void {
-      const active = this.#active;
-      const media = active?.media;
-      if (!media) {
-        this.#playIcon?.setAttribute('icon', 'mdi:play');
-        this.#muteIcon?.setAttribute('icon', 'mdi:volume-high');
-        this.#timeEl.textContent = '0:00 / 0:00';
-        this.#seekEl.value = '0';
-        return;
-      }
-      this.#syncPlayUi();
-      this.#syncVolumeUi();
-      this.#syncTimeUi();
-    }
-
-    #syncPlayUi = (): void => {
-      const media = this.#active?.media;
-      if (!media || !this.#playIcon) return;
-      this.#playIcon.setAttribute('icon', media.paused ? 'mdi:play' : 'mdi:pause');
-    };
-
-    #syncVolumeUi = (): void => {
-      const media = this.#active?.media;
-      if (!media || !this.#muteIcon || !this.#volumeEl) return;
-      const muted = media.muted || media.volume === 0;
-      this.#muteIcon.setAttribute('icon', muted
-        ? 'mdi:volume-off'
-        : (media.volume < 0.35 ? 'mdi:volume-low' : media.volume < 0.7 ? 'mdi:volume-medium' : 'mdi:volume-high')
-      );
-      this.#volumeEl.value = String(Math.round((muted ? 0 : media.volume) * 100));
-    };
-
-    #syncTimeUi = (): void => {
-      const media = this.#active?.media;
-      if (!media) return;
-      const d = media.duration || 0;
-      const t = media.currentTime || 0;
-      this.#timeEl.textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
-      if (!this.#seeking && d > 0) {
-        this.#seekEl.value = String(Math.round((t / d) * 1000));
-      }
-    };
-
-    #previewSeek(): void {
-      const media = this.#active?.media;
-      if (!media?.duration) return;
-      const t = (Number(this.#seekEl.value) / 1000) * media.duration;
-      this.#timeEl.textContent = `${fmtTime(t)} / ${fmtTime(media.duration)}`;
-    }
-
-    #applySeek(): void {
-      const media = this.#active?.media;
-      if (!media?.duration) return;
-      media.currentTime = (Number(this.#seekEl.value) / 1000) * media.duration;
-    }
-
-    #togglePlay(): void {
-      const media = this.#active?.media;
-      if (!media) return;
-      if (media.paused) this.#active?.play?.();
-      else this.#active?.pause?.();
-    }
-
-    #toggleMute(): void {
-      const media = this.#active?.media;
-      if (!media) return;
-      media.muted = !media.muted;
-    }
-
-    #setVolume(pct: string): void {
-      const media = this.#active?.media;
-      if (!media) return;
-      const v = Number(pct) / 100;
-      media.volume = v;
-      media.muted = v === 0;
     }
 
     #updateCount(list: VideoList): void {

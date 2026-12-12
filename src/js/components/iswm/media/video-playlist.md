@@ -12,11 +12,13 @@ preview: ./video-playlist.json
 
 ## Propósito
 
-Reproductor de playlist con look YouTube: cabecera con título y canal,
-barra inferior overlay con play / seek / vol, lista colapsable debajo.
-Las herramientas adicionales (prev / next / autoplay) se proyectan
-automáticamente en los slots tools-left
-y tools-right del reproductor.
+El video es UNA pieza: `iswc-video-playlist` monta el núcleo `iswc-video`
+como clip de cada elemento de la lista. El chrome (play, progreso con
+buffer, volumen, velocidad, pantalla completa y picture-in-picture) lo
+pinta el núcleo: el playlist no repite los controles. La lista colapsable
+va debajo o al lado, con la cabecera de título y canal. Las herramientas
+(prev / next / autoplay) se proyectan en los slots `tools-left` y
+`tools-right` de la cabecera.
 
 Este módulo registra `<iswc-video-playlist>`.
 
@@ -131,11 +133,6 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | `header-actions` | Personalizable con `::part(header-actions)`. |
 | `player-toolbar` | Personalizable con `::part(player-toolbar)`. |
 | `tools-left` | Personalizable con `::part(tools-left)`. |
-| `play-button` | Personalizable con `::part(play-button)`. |
-| `seek` | Personalizable con `::part(seek)`. |
-| `time` | Personalizable con `::part(time)`. |
-| `mute-button` | Personalizable con `::part(mute-button)`. |
-| `volume-slider` | Personalizable con `::part(volume-slider)`. |
 | `tools-right` | Personalizable con `::part(tools-right)`. |
 | `playlist` | Personalizable con `::part(playlist)`. |
 | `status` | Personalizable con `::part(status)`. |
@@ -164,11 +161,12 @@ No declara integración form-associated propia en este módulo.
 
 Documentación de cabecera preservada desde fuente:
 
-> <iswc-video-playlist> — player + lista tipo YouTube.
-> Cada clip es un <iswc-video> dentro del slot default. El componente
-> renderiza un reproductor con cabecera (título + canal) y una barra
-> inferior estilo YouTube con controles + herramientas inyectadas
-> (anterior / siguiente / autoplay) mediante slots.
+> <iswc-video-playlist> — el reproductor con lista (UNA pieza del plugin).
+> Cada clip es un <iswc-video> (el núcleo del reproductor) dentro del slot
+> default: el núcleo pinta su propio chrome (play, barra de progreso con
+> buffer, volumen, velocidad, pantalla completa y picture-in-picture) y la
+> lista solo orquesta los clips (cabecera, listado y herramientas).
+> Los controles de reproducción viven UNA vez: en el núcleo.
 > Atributos
 >   placement      left | right | bottom (default: bottom)
 >   autoplay-next  boolean — al terminar uno, reproduce el siguiente
@@ -176,10 +174,10 @@ Documentación de cabecera preservada desde fuente:
 >   channel        caption opcional que se muestra bajo el título
 > Slots
 >   default        iswc-video (uno por clip)
->   tools-left     botones / iconos que se muestran a la izquierda del play
->                  (el playlist inyecta prev/next aquí por defecto)
->   tools-right    botones / iconos que se muestran a la derecha del vol
->                  (el playlist inyecta autoplay aquí por defecto)
+>   tools-left     botones / iconos de la cabecera (el playlist inyecta
+>                  prev/next aquí por defecto)
+>   tools-right    botones / iconos de la cabecera (el playlist inyecta
+>                  autoplay aquí por defecto)
 >   config         botón / menú opcional en la cabecera YouTube
 > Métodos: goTo(index), next(), previous(), play(index)
 > Eventos: iswc-video-change, iswc-change

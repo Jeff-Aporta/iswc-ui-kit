@@ -517,11 +517,11 @@
   },
   {
     "tag": "iswc-video-playlist",
-    "file": "../src/js/components/iswm/media/video-playlist.json?v=cfa74d56"
+    "file": "../src/js/components/iswm/media/video-playlist.json?v=593f26da"
   },
   {
     "tag": "iswc-video",
-    "file": "../src/js/components/iswm/media/video.json?v=524d23ef"
+    "file": "../src/js/components/iswm/media/video.json?v=1294c08a"
   },
   {
     "tag": "iswc-csv-edit",

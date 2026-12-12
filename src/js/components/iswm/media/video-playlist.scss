@@ -84,8 +84,8 @@
 .player-channel { margin: .1282em 0 0; font-size: .78em; color: rgba(255,255,255,.78); text-transform: uppercase; letter-spacing: .04em; &[hidden] { display: none; }; }
 .player-header__actions { display: inline-flex; align-items: center; gap: .35em; & slot { display: contents; } &::slotted(*) { color: #fff; }; }
 
-/* ── Toolbar inferior ───────────────────────────────────── */
-.player-toolbar { position: absolute; z-index: 4; inset-inline: 0; inset-block-end: 0; display: flex; align-items: center; gap: .5em; padding: .35em .55em; background: linear-gradient(0deg, rgba(0,0,0,.65) 0%, transparent 100%); color: #fff; }
+/* ── Herramientas de la cabecera ─────────────────────────── */
+.player-toolbar { display: inline-flex; align-items: center; gap: .35em; color: #fff; }
 
 .tools {
   display: inline-flex; align-items: center; gap: .25em;
@@ -118,36 +118,6 @@
 
 .tools-left  { padding-inline-end: .15em; }
 .tools-right { padding-inline-start: .15em; }
-
-:is(.vp-play, .vp-mute) {
-  display: inline-grid; place-items: center;
-  inline-size: 1.8182em; block-size: 1.8182em;
-  border: 0; border-radius: 999em;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-size: 1.1em;
-
-  &:hover { background: rgba(255,255,255,.16); }
-}
-
-:is(.vp-seek, .vp-volume) {
-  appearance: none;
-  block-size: .3001em;
-  background: rgba(255,255,255,.22);
-  border-radius: 999em;
-  outline: 0;
-  flex: 1 1 auto;
-  min-inline-size: 4.8019em;
-  margin: 0 .4202em;
-
-&::-webkit-slider-thumb { appearance: none; inline-size: .9004em; block-size: .9004em; border-radius: 50%; background: var(--iswc-video-playlist-accent); box-shadow: 0 0 0 .1501em rgba(0,0,0,.4); }
-&::-moz-range-thumb { inline-size: .9004em; block-size: .9004em; border-radius: 50%; background: var(--iswc-video-playlist-accent); border: 0; }
-}
-
-.vp-volume { flex: 0 0 6.0024em; }
-.vp-time { font-variant-numeric: tabular-nums; font-size: .75em; color: rgba(255,255,255,.85); min-inline-size: 8.6667em; text-align: center; }
 
 /* ── Playlist ──────────────────────────────────────────── */
 .playlist { display: flex; flex-direction: column; background: var(--iswc-video-playlist-bg); border-inline-start: 1px solid var(--iswc-video-playlist-border); min-block-size: 14em; max-block-size: 26em; }

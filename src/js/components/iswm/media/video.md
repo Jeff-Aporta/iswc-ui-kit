@@ -3,12 +3,17 @@ tag: iswc-video
 tags:
   - iswc-video
 category: media
-status: public
+status: internal
 source: ./video.ts
 style: ./video.scss
 preview: ./video.json
 ---
 # `<iswc-video>`
+
+> Nucleo interno de `<iswc-video-playlist>`: el reproductor que pinta el chrome (play, progreso con
+> buffer, volumen, velocidad, pantalla completa y picture-in-picture) y que la lista usa como clip.
+> El tag sigue enrutando (su ficha y su demo se conservan) como puente minimo, con fecha:
+> se retira del registro el 12-dic-2027. Para reproducir un video se usa la pieza, no el nucleo.
 
 ## Propósito
 

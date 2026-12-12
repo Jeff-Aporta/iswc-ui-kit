@@ -29,11 +29,13 @@
       "id": "intro",
       "title": "Uso",
       "lede": [
-        "Reproductor de playlist con look YouTube: cabecera con título y canal,",
-        "          barra inferior overlay con play / seek / vol, lista colapsable debajo.",
-        "          Las herramientas adicionales (prev / next / autoplay) se proyectan",
-        "          automáticamente en los slots <code class=\"code\">tools-left</code>",
-        "          y <code class=\"code\">tools-right</code> del reproductor."
+        "El video es UNA pieza: <code class=\"code\">iswc-video-playlist</code> monta el nucleo",
+        "          <code class=\"code\">iswc-video</code> como clip de cada elemento de la lista.",
+        "          El chrome (play, progreso con buffer, volumen, velocidad, pantalla completa",
+        "          y picture-in-picture) lo pinta el nucleo: el playlist no repite los controles.",
+        "          La lista colapsable va debajo o al lado, con la cabecera de titulo y canal.",
+        "          Las herramientas (prev / next / autoplay) se proyectan en los slots",
+        "          <code class=\"code\">tools-left</code> y <code class=\"code\">tools-right</code>."
       ],
       "blocks": [
         {
@@ -323,11 +325,13 @@
     "sections": {
       "anatomia": {
         "content": [
-          "Reproductor de playlist con look YouTube: cabecera con título y canal,",
-          "          barra inferior overlay con play / seek / vol, lista colapsable debajo.",
-          "          Las herramientas adicionales (prev / next / autoplay) se proyectan",
-          "          automáticamente en los slots <code class=\"code\">tools-left</code>",
-          "          y <code class=\"code\">tools-right</code> del reproductor."
+          "El video es UNA pieza: <code class=\"code\">iswc-video-playlist</code> monta el nucleo",
+          "          <code class=\"code\">iswc-video</code> como clip de cada elemento de la lista.",
+          "          El chrome (play, progreso con buffer, volumen, velocidad, pantalla completa",
+          "          y picture-in-picture) lo pinta el nucleo: el playlist no repite los controles.",
+          "          La lista colapsable va debajo o al lado, con la cabecera de titulo y canal.",
+          "          Las herramientas (prev / next / autoplay) se proyectan en los slots",
+          "          <code class=\"code\">tools-left</code> y <code class=\"code\">tools-right</code>."
         ]
       },
       "apiJs": {
@@ -391,5 +395,5 @@
       "states"
     ]
   },
-  "description": "Reproductor de video con lista de reproducción lateral al estilo YouTube."
+  "description": "El video es UNA pieza: el reproductor con lista (el nucleo iswc-video pinta el chrome)."
 }

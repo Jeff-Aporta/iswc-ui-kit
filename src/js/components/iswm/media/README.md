@@ -23,6 +23,21 @@ Multimedia: iconos, imagenes, video, audio y codigos.
 | `iswc-qrcode` | QR Code | [qrcode.md](qrcode.md) |
 <!-- /generado:componentes -->
 
+## Piezas internas (no son componentes)
+
+El video es UNA pieza (grupo 27 del plan del ecosistema): `iswc-video-playlist` (el reproductor con
+lista) es la unica entrada publica de la familia. El reproductor simple (`iswc-video`) es el NUCLEO:
+pinta el chrome (play, progreso con buffer, volumen, velocidad, pantalla completa y
+picture-in-picture) y la lista lo usa como clip. Los controles de reproducción viven UNA vez, en el
+nucleo: el playlist no repite ni el play ni la barra de progreso ni el volumen.
+
+El tag del nucleo sigue enrutando y conserva su ficha y su demo (el puente minimo, con fecha: se retira
+del registro el 12-dic-2027), pero no es un componente publico.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-video` | nucleo del reproductor (lo monta la lista como clip) | [video.md](video.md) |
+
 > El ícono (`iswc-icon`) y su explorador (`iswc-icon-explorer`) NO se mueven: siguen en el núcleo
 > (`iswc-base`), que es quien los publica.
 

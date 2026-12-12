@@ -290,5 +290,5 @@
       "states"
     ]
   },
-  "description": "Reproductor de video con controles propios del sistema de diseño."
+  "description": "Nucleo interno de iswc-video-playlist: el video con chrome propio (play, progreso con buffer, volumen, velocidad, pantalla completa y picture-in-picture)."
 }

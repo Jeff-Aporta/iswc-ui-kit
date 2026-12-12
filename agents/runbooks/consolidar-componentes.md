@@ -345,6 +345,27 @@ retira del registro el 12-dic-2027.
    el alias apunta al modulo canonico y no tiene modulo propio, conserva ficha, demo y md (con la
    fecha), y no queda ninguna copia del motor en el plugin.
 
+## El caso del VIDEO: una pieza con su nucleo (grupo 27)
+
+Lo hizo `consolidar-video` (12-dic-2026, grupo 27 del plan del ecosistema): el video es UNA pieza,
+`iswc-video-playlist` (el reproductor con lista), que es la unica entrada publica de la familia. El
+reproductor simple (`iswc-video`) es el NUCLEO: pinta el chrome (play, progreso con buffer, volumen,
+velocidad, pantalla completa y picture-in-picture) y la lista lo monta como clip. Su tag sigue enrutando
+y conserva su ficha y su demo (el puente minimo, con fecha: se retira del registro el 12-dic-2027).
+
+### Las reglas que salen de ese caso
+
+1. **Los controles de reproduccion viven UNA vez**: la lista NO se dibuja su propio play, su propia barra
+   de progreso, su volumen ni su reloj (eso lo pintaba el nucleo): se borran de la plantilla, del codigo y
+   de la hoja, y la lista usa el chrome del nucleo (el nucleo deja de llevar `without-controls`).
+2. **El nucleo es una pieza interna, no un modulo alias**: `iswc-video` sale de `APP_TAGS` y entra en
+   `TAGS_ALIAS` (sigue enrutando y conserva su ficha y su demo), pero conserva su modulo y su ruta
+   publicada: la lista lo monta como clip (el nucleo es su pieza interna, no una copia).
+3. **Los atajos no se repiten**: los de reproduccion (k, espacio, j/l, m, f) son del nucleo; la lista
+   conserva solo los suyos (n/p: siguiente y anterior).
+4. **Una prueba WHAT minima** (`agents/tests/media/video-family.test.ts`): una sola entrada publica, el
+   nucleo interno con su puente y su fecha, y sin copia de los controles en la lista.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y el typecheck del kit se resuelven por CDN (jsDelivr): sin red no bajan. Se compila **contra el núcleo
