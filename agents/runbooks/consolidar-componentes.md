@@ -33,6 +33,11 @@ Y lo hizo `consolidar-time-input` (12-dic-2026, grupo 11): `iswc-time-input` es 
 hora"; `iswc-time-clock` (el reloj, una sola pieza con `mode`), `iswc-digital-clock` (su alias) e
 `iswc-time-field` (el editor por secciones) son piezas internas.
 
+
+Y lo hizo `consolidar-loading` (12-dic-2026, grupo 14): los estados de carga son UNA sola pieza,
+`iswc-spinner` (el anillo), con su etiqueta (`label`) y su modo capa (`overlay`). `iswc-loading` es su
+alias (el puente de los nombres viejos: `texto` es el nombre viejo de `label`). `iswc-skeleton` e
+`iswc-empty-state` NO son estados de carga: se quedan.
 ## Rutas por equipo
 
 | Recurso | PC (Windows) | VPS (Linux) |
@@ -168,6 +173,30 @@ la unica entrada publica de la familia.
    va se marca `hidden` (la hoja ya tiene `[hidden] { display: none }`).
 6. **Quien consume la pieza crea el elemento con el modo**: `document.createElement('iswc-time-clock')` +
    `setAttribute('mode', 'digital')` (nunca el tag viejo).
+
+## El caso de la UNA PIEZA con etiqueta y modo capa (grupo 14: los estados de carga)
+
+Lo hizo `consolidar-loading` (12-dic-2026, grupo 14 del plan del ecosistema): `iswc-loading` (el anillo
+con texto) e `iswc-loading-overlay` (el anillo con capa) dejaban de ser piezas. Ahora hay **una sola pieza**
+(`iswc-spinner`) con la etiqueta (`label`, un texto) y el modo capa (`overlay`, un atributo booleano), y
+`iswc-loading` es su alias (el mismo anillo con la etiqueta).
+
+### Las reglas que salen de ese caso
+
+1. **El alias vive en el modulo canonico**, no en un modulo propio: el `.ts` del alias se borra (y su `.scss`
+   y su fichero de schemas), como en el caso del reloj.
+2. **El nombre viejo de la prop se traduce en el alias**: el alias lee su atributo viejo (`texto`) y lo
+   escribe en la prop de la pieza (`label`). La prop nueva tambien funciona en el alias (es la misma clase).
+3. **El modo es un atributo booleano por presencia** (`overlay`), y la hoja lo separa con `:host([overlay])`:
+   una sola hoja, un modo por regla.
+4. **El alias conserva su ficha y su demo**: el `.md` pasa a `status: alias` (con `source`/`style` apuntando
+   al modulo canonico) y el `.json` sigue en el catalogo de la demo.
+5. **Lo que NO es del grupo se queda**: `iswc-skeleton` (el hueco de contenido) e `iswc-empty-state` (sin
+   datos) no son estados de carga: siguen siendo componentes publicos.
+6. **El tag que ya no existe, no se resucita**: `iswc-loading-overlay` se borro con el dominio `isp`
+   (12-dic-2026); su modo vive ahora en `iswc-spinner` con `overlay`. El tag solo se mantiene si hay
+   consumidores vivos.
+
 
 ## Si no hay red (el VPS sin salida)
 

@@ -4,13 +4,13 @@
   "category": "feedback",
   "title": "&lt;iswc-loading&gt;",
   "titleHtml": false,
-  "description": "Indicador de carga en línea: spinner y texto opcional, anunciado como estado.",
+  "description": "Alias de iswc-spinner: el mismo anillo con la etiqueta (el texto).",
   "storageKey": "docs-iswc-loading",
   "sections": [
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Indicador de carga en línea: spinner y texto opcional. El mismo en chats, registros y diálogos.",
+      "lede": "Alias de iswc-spinner: el MISMO anillo con la etiqueta. El tag sigue enrutando, pero no hay copia del codigo.",
       "blocks": [
         {
           "kind": "demo",
@@ -28,7 +28,7 @@
         },
         {
           "kind": "html",
-          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>Dentro de un panel o de una lista mientras llega algo.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Cuándo no</strong>Bloquear una zona: <code class=\"code\">iswc-loading-overlay</code>.</iswc-callout>"
+          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>Dentro de un panel o de una lista mientras llega algo.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Cuándo no</strong>Bloquear una zona: <code class=\"code\">iswc-spinner</code> con <code class=\"code\">overlay</code>.</iswc-callout>"
         }
       ]
     }

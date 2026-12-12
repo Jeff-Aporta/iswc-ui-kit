@@ -3,7 +3,11 @@
   --iswc-spinner-track-color: var(--iswc-control-border);
   --iswc-spinner-color: var(--iswc-color-brand);
   --iswc-spinner-speed: 0.75s;
+  --iswc-spinner-size: 100%;
+  --iswc-spinner-backdrop: color-mix(in srgb, var(--iswc-bg, transparent) 72%, transparent);
   display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
   vertical-align: middle;
   font-size: inherit;
   width: 1em;
@@ -11,12 +15,20 @@
 
   .spinner {
     box-sizing: border-box;
-    width: 100%;
-    height: 100%;
+    width: var(--iswc-spinner-size);
+    height: var(--iswc-spinner-size);
+    flex: none;
     border-radius: 50%;
     border: var(--iswc-spinner-track-width) solid var(--iswc-spinner-track-color);
     border-top-color: var(--iswc-spinner-color);
     animation: spin var(--iswc-spinner-speed) linear infinite;
+  }
+
+  .etiqueta {
+    color: var(--iswc-text, inherit);
+    white-space: nowrap;
+
+    &[hidden] { display: none; }
   }
 
   /* Girar informa que algo sigue en curso: con movimiento reducido va más lento, nunca quieto. */
@@ -24,6 +36,40 @@
     .spinner {
       animation-duration: calc(var(--iswc-spinner-speed) * 3);
     }
+  }
+}
+
+/* Con etiqueta el host crece: el anillo deja de ocupar todo el ancho. */
+:host([label]) {
+  --iswc-spinner-size: 1em;
+  width: auto;
+  height: auto;
+}
+
+/* Modo capa: el anillo se centra sobre un velo que tapa la superficie. */
+:host([overlay]) {
+  --iswc-spinner-size: 3em;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  width: auto;
+  height: auto;
+  background: var(--iswc-spinner-backdrop);
+  backdrop-filter: blur(0.125em);
+  cursor: progress;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Con movimiento reducido el velo es opaco: el desenfoque tambien se mueve. */
+@media (prefers-reduced-motion: reduce) {
+  :host([overlay]) {
+    --iswc-spinner-backdrop: var(--iswc-bg, transparent);
   }
 }
 

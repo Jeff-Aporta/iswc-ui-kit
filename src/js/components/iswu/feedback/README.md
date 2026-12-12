@@ -23,10 +23,19 @@ Respuesta: avisos, estados vacios, progreso y confirmaciones.
 | `iswc-confirm-modal` | Confirm Modal | [confirm-modal.md](confirm-modal.md) |
 | `iswc-stream-bubble` | Stream Bubble | [stream-bubble.md](stream-bubble.md) |
 | `iswc-status-pill` | Status Pill | [status-pill.md](status-pill.md) |
-| `iswc-loading` | Loading | [loading.md](loading.md) |
 | `iswc-empty-state` | Empty State | [empty-state.md](empty-state.md) |
 | `iswc-palette-selector` | Palette Selector | [palette-selector.md](palette-selector.md) |
 <!-- /generado:componentes -->
+
+## Piezas internas (no son componentes)
+
+Los estados de carga son UNA pieza: `iswc-spinner` (el anillo, con su etiqueta `label` y su modo
+capa `overlay`). `iswc-loading` es su alias: el tag sigue enrutando y conserva su ficha y su demo
+(el puente de los nombres viejos, 12-dic-2026), pero la implementacion es una sola.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-loading` | alias del spinner (el anillo con la etiqueta) | [loading.md](loading.md) |
 
 ## Reglas del dominio
 

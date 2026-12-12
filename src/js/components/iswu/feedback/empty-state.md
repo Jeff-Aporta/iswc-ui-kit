@@ -105,7 +105,7 @@ El título se limita a 2 líneas y el texto a `--iswc-empty-state-lineas` (defau
 
 ## Dependencias y componentes relacionados
 
-Usa `iswc-icon` e `iswc-spinner`. Relacionados: `iswc-callout`, `iswc-loading`.
+Usa `iswc-icon` e `iswc-spinner`. Relacionados: `iswc-callout`, `iswc-spinner`.
 
 ## Accesibilidad
 

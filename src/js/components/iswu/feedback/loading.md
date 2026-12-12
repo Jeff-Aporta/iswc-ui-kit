@@ -3,16 +3,20 @@ tag: iswc-loading
 tags:
   - iswc-loading
 category: feedback
-status: public
-source: ./loading.ts
-style: ./loading.scss
+status: alias
+source: ./spinner.ts
+style: ./spinner.scss
 preview: ./loading.json
 ---
 # `<iswc-loading>`
 
 ## Propósito
 
+> Alias de `<iswc-spinner>`: el MISMO anillo con la etiqueta (`label`). El tag sigue enrutando (su ficha y su demo se conservan), pero la implementacion es una sola: la de `<iswc-spinner>`.
+
 Indicador de carga en línea: spinner y texto opcional. El mismo en chats, registros y diálogos.
+
+Este módulo registra `<iswc-loading>`.
 
 ## Cuándo usarlo
 
@@ -20,13 +24,13 @@ Indicador de carga en línea: spinner y texto opcional. El mismo en chats, regis
 
 ## Cuándo no usarlo
 
-- Bloquear una zona: `iswc-loading-overlay`.
+- Bloquear una zona: `iswc-spinner` con `overlay`.
 - Caja con título y acción: `iswc-empty-state`.
 
 ## Importación
 
 ```js
-import './loading.js';
+import './spinner.js';
 ```
 
 ## Ejemplo mínimo
@@ -39,11 +43,13 @@ import './loading.js';
 
 ### Atributos y propiedades
 
-Los datos van por atributos o por `el.props = { … }` (se mezcla con lo anterior y solo repinta si algo cambió). Un arreglo o un objeto va como JSON en el atributo; las funciones, solo por `props`.
+Los datos van por atributos o por propiedades. `texto` es el nombre viejo de la etiqueta (`label`).
 
 | Atributo / prop | Tipo | Default | Notas |
 | --- | --- | --- | --- |
-| `texto` | string | "" | Rótulo junto al spinner. |
+| `texto` | string | "" | El nombre viejo de `label`: la etiqueta junto al anillo. |
+| `label` | string | "" | La etiqueta (la de la pieza canonica). |
+| `overlay` | boolean | false | El modo capa (la de la pieza canonica). |
 
 ### Slots
 
@@ -55,14 +61,14 @@ No emite eventos propios.
 
 ### Métodos y propiedades públicas
 
-`props`: las claves de la tabla anterior, en camelCase.
+`label` y `overlay`: las props de la pieza canonica.
 
 ### CSS parts
 
 | Part | Elemento |
 | --- | --- |
-| `spinner` | El `iswc-spinner`. |
-| `texto` | El rótulo. |
+| `spinner` | El anillo. |
+| `etiqueta` | La etiqueta. |
 
 ### Custom states
 
@@ -72,44 +78,55 @@ No expone custom states.
 
 | Propiedad | Default | Uso |
 | --- | --- | --- |
-| `--iswc-loading-padding` | `2em` | Padding vertical. |
+| `--iswc-spinner-size` | `100%` | El tamaño del anillo. |
+| `--iswc-spinner-backdrop` | velo del fondo | El velo del modo capa. |
 
 ### Integración con formularios
 
 No participa en formularios.
 
-## Anatomía
-
-```html
-<iswc-spinner part="spinner"></iswc-spinner><span part="texto">…</span>
-```
-
 ## Comportamiento
 
-- El host es `role="status"` con `aria-live="polite"`.
+Documentación de cabecera preservada desde fuente:
+
+> <iswc-loading> — Alias de <iswc-spinner>: el MISMO anillo con la etiqueta.
+> El tag viejo sigue enrutando (el puente de los nombres viejos, 12-dic-2026) y conserva su
+> ficha y su demo, pero ya no es un componente: no hay copia del codigo.
 
 ## Dependencias y componentes relacionados
 
-Usa `iswc-spinner`.
+- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
+
+Tags del módulo: `<iswc-loading>` (alias de `<iswc-spinner>`).
 
 ## Accesibilidad
 
-Se anuncia al aparecer y al cambiar `texto`.
+Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-hidden`, `aria-live`, `aria-label`.
 
 ## Ejemplo avanzado
 
 ```html
-<iswc-loading texto="Cargando mensajes…"></iswc-loading>
+<iswc-loading label="Cargando mensajes…"></iswc-loading>
 ```
 
 ## Errores comunes
 
-- Dejar varios a la vez en la misma lista: con uno basta.
+- Usar tag sin importar módulo primero.
+- Inventar API por similitud con otro componente.
+- Copiar preview contra fuente actual; JS/CSS prevalecen.
+- Crear size color; usar font-size contextual y em.
 
 ## Reglas para LLM
 
-- Para carga en línea usa este tag; no `iswc-spinner` más un `span`.
+- Reusar componente y dependencias antes de implementación paralela.
+- Mantener nombres exactos de tags y API.
+- Booleano se activa por presencia; no usar `attr="false"` salvo contrato explícito.
+- Leer callers/shared antes de cambiar; corregir raíz común.
+- No modificar API basándose solo en preview.
 
 ## Fuentes
 
-- [loading.ts](./loading.ts) · [loading.scss](./loading.scss) · [loading.json](./loading.json)
+- [JavaScript](./spinner.ts)
+- [CSS](./spinner.scss)
+- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Preview](./loading.json)

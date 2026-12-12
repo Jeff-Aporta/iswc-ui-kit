@@ -65,6 +65,44 @@
       ]
     },
     {
+      "id": "etiqueta",
+      "title": "Etiqueta",
+      "lede": "Con <code class=\"code\">label</code> el anillo lleva su texto: el estado se lee, no se adivina.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-spinner id=\"pg-spinner-label\" label=\"Cargando mensajes…\"></iswc-spinner>",
+          "target": "#pg-spinner-label",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:label",
+              "label": "label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capa",
+      "title": "Modo capa",
+      "lede": "Con <code class=\"code\">overlay</code> el anillo se centra sobre un velo que tapa la superficie.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-spinner id=\"pg-spinner-capa\" label=\"Cargando…\"></iswc-spinner>",
+          "target": "#pg-spinner-capa",
+          "controls": [
+            {
+              "control": "boolean",
+              "prop": "attr:overlay",
+              "label": "overlay"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "examples",
       "title": "Escala y colores",
       "blocks": [
@@ -175,5 +213,5 @@
       "states"
     ]
   },
-  "description": "Indicador giratorio de carga."
+  "description": "Indicador giratorio de carga: el anillo, su etiqueta y su modo capa."
 }

@@ -12,9 +12,10 @@ preview: ./spinner.json
 
 ## Propósito
 
-Indicador de carga animado. Sin atributos; personalizable vía CSS vars.
+Indicador de carga animado. Es la UNA pieza de los estados de carga: el anillo, su etiqueta
+(`label`) y su modo capa (`overlay`).
 
-Este módulo registra `<iswc-spinner>`.
+Este módulo registra `<iswc-spinner>` y su alias `<iswc-loading>` (el puente de los nombres viejos).
 
 ## Cuándo usarlo
 
@@ -34,20 +35,32 @@ import './spinner.js';
 
 ```html
 <iswc-spinner></iswc-spinner>
-<iswc-spinner style="font-size:2rem;--indicator-color:#40c057"></iswc-spinner>
+<iswc-spinner label="Cargando mensajes…"></iswc-spinner>
+<iswc-spinner overlay label="Cargando…"></iswc-spinner>
 ```
 
 ## API
 
 ### Atributos y propiedades
 
+| Atributo / prop | Tipo | Default | Notas |
+| --- | --- | --- | --- |
+| `label` | string | "" | La etiqueta: el texto que acompaña al anillo. |
+| `overlay` | boolean | false | El modo capa: el anillo se centra sobre un velo que tapa la superficie. |
+
 #### Atributos observados
 
-No expone.
+| Atributo | Tipo | Notas |
+| --- | --- | --- |
+| `label` | string | La etiqueta (se refleja). |
+| `overlay` | boolean | El modo capa (presencia del atributo). |
 
 #### Propiedades públicas
 
-No expone.
+| Propiedad | Acceso | Notas |
+| --- | --- | --- |
+| `label` | lectura/escritura | Declarada por clase. |
+| `overlay` | lectura/escritura | Declarada por clase. |
 
 ### Slots
 
@@ -85,6 +98,7 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | Part | Uso |
 | --- | --- |
 | `spinner` | Personalizable con `::part(spinner)`. |
+| `etiqueta` | La etiqueta: personalizable con `::part(etiqueta)`. |
 
 ### Custom states
 
@@ -100,6 +114,8 @@ No expone.
 | `--speed` | Token leído o definido por componente. |
 | `--iswc-control-border` | Token leído o definido por componente. |
 | `--iswc-color-brand-500` | Token leído o definido por componente. |
+| `--iswc-spinner-size` | Tamaño del anillo (`100%` sin etiqueta, `1em` con ella, `3em` en modo capa). |
+| `--iswc-spinner-backdrop` | El velo del modo capa. |
 
 ### Integración con formularios
 
@@ -111,15 +127,17 @@ Documentación de cabecera preservada desde fuente:
 
 > <iswc-spinner> — Web Component (vanilla).
 > Indicador de carga animado (anillo via border).
+> Es la UNA pieza de los estados de carga (grupo 14 del plan del ecosistema):
+> el anillo, su etiqueta (`label`) y su modo capa (`overlay`).
 > role=status en el host; respeta prefers-reduced-motion.
-> CSS Parts: ::part(spinner)
-> CSS vars: --track-width, --track-color, --indicator-color, --speed
+> CSS Parts: ::part(spinner), ::part(etiqueta)
+> CSS vars: --iswc-spinner-track-width, --iswc-spinner-track-color, --iswc-spinner-color, --iswc-spinner-speed
 
 ## Dependencias y componentes relacionados
 
 - [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
-Tags del módulo: `<iswc-spinner>`.
+Tags del módulo: `<iswc-spinner>` y `<iswc-loading>` (alias del spinner, 12-dic-2026).
 
 ## Accesibilidad
 
