@@ -1,0 +1,160 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-tree-view",
+  "category": "navigation",
+  "title": "&lt;iswc-tree-view&gt;",
+  "titleHtml": false,
+  "description": "Jerarquía con arrastre entre ramas y estado por nodo: la mesa se mueve de sector y conserva su estado.",
+  "storageKey": "docs-iswc-tree-view",
+  "events": [
+    {
+      "name": "iswc-tree-view-move",
+      "detail": "{ id: string; etiqueta: string; from: string | null; to: string; estado: string | null }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-tree-view-state",
+      "detail": "{ id: string; etiqueta: string; estado: string | null; anterior: string | null }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": [
+        "La jerarquía y el arrastre son los de <code class=\"code\">&lt;iswc-tree&gt;</code> (una sola",
+        "implementación); esta pieza añade el <strong>estado por nodo</strong> (la pastilla que viaja con",
+        "el nodo) y guarda la jerarquía en la base de datos del navegador (motor de DER por CDN)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-tree-view id=\"vista1\" base=\"demo-arbol-view\" selection=\"single\">",
+            "  <iswc-tree-item id=\"terraza\" data-tipo=\"sector\">Terraza",
+            "    <iswc-tree-item id=\"m1\" data-tipo=\"mesa\" data-estado=\"ocupada\">Mesa 1</iswc-tree-item>",
+            "    <iswc-tree-item id=\"m2\" data-tipo=\"mesa\" data-estado=\"libre\">Mesa 2</iswc-tree-item>",
+            "  </iswc-tree-item>",
+            "  <iswc-tree-item id=\"barra\" data-tipo=\"sector\">Barra",
+            "    <iswc-tree-item id=\"m3\" data-tipo=\"mesa\" data-estado=\"reservada\">Mesa 3</iswc-tree-item>",
+            "  </iswc-tree-item>",
+            "</iswc-tree-view>",
+            "<p class=\"lede\">Arrastra una mesa de un sector a otro: conserva su estado.</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teclado",
+      "title": "Teclado",
+      "lede": "El teclado es el del árbol: <code class=\"code\">Alt</code> + flechas reordenan, anidan y sacan; el árbol navegable sigue igual (<code class=\"code\">↑</code>/<code class=\"code\">↓</code>/<code class=\"code\">←</code>/<code class=\"code\">→</code>).",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>El arrastre con el puntero y el de teclado dejan el nodo en el mismo sitio: el estado (la mesa ocupada, reservada o libre) viaja con él.</p>"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "Nombre de la base DER donde se guardan los nodos."
+            ],
+            [
+              "<code>selection</code>",
+              "Modo de selección del árbol."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-tree-view-move</code>",
+              "El nodo cambió de rama. <code>detail: { id, etiqueta, from, to, estado }</code>."
+            ],
+            [
+              "<code>iswc-tree-view-state</code>",
+              "Cambió el estado del nodo. <code>detail: { id, etiqueta, estado, anterior }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Jerarquía con arrastre entre ramas y estado por nodo: la mesa se mueve de sector",
+          "y conserva su estado (la base de datos es el motor de navegador de DER, por CDN)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-tree-view",
+            "desc": "Nombre de la base DER donde se guardan los nodos."
+          },
+          {
+            "name": "<code>selection</code>",
+            "type": "none | single | leaf | multiple",
+            "default": "single",
+            "desc": "Modo de selección del árbol."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-tree-view-move</code>",
+            "cuando": "El nodo cambió de rama. <code>detail: { id, etiqueta, from, to, estado }</code>."
+          },
+          {
+            "evento": "<code>iswc-tree-view-state</code>",
+            "cuando": "Cambió el estado del nodo. <code>detail: { id, etiqueta, estado, anterior }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-tree-view base=\"salon\">",
+          "  <iswc-tree-item id=\"terraza\" data-tipo=\"sector\">Terraza",
+          "    <iswc-tree-item id=\"m1\" data-tipo=\"mesa\" data-estado=\"ocupada\">Mesa 1</iswc-tree-item>",
+          "  </iswc-tree-item>",
+          "</iswc-tree-view>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

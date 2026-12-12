@@ -7,7 +7,7 @@
  *     responde, se REUSA y se deja vivo (no se mata lo que no se encendió). Si no, se levanta (dueño)
  *     y se apaga al terminar. Si está ocupado por otra cosa, sube hasta +50.
  */
-import { serveDir } from '@std/http/file-server';
+import { prepararEspejo, servirParaLasPruebas } from './espejo-cdn.ts';
 
 const vivo = async (url: string) => {
   try {
@@ -25,15 +25,22 @@ export async function asegurarServidor(raiz: string): Promise<Servidor> {
   const externa = Deno.env.get('E2E_BASE_URL');
   if (externa) return { base: externa.replace(/\/?$/, '/'), apagar: async () => {} };
   const base0 = Number(Deno.env.get('E2E_PORT') ?? 8851);
+  // El espejo local del CDN (para las maquinas sin red): si hace falta, el servidor tiene que ser el
+  // propio (el que se reusa puede estar sirviendo otra app y no reescribir el CDN).
+  const espejo = await prepararEspejo();
+  if (espejo) console.log(`[e2e] espejo local del CDN (${espejo.bases.length} bases)`);
   for (let port = base0; port <= base0 + 50; port++) {
     const url = `http://127.0.0.1:${port}/`;
     if (await vivo(`${url}index.html`)) {
-      console.log(`[e2e] reuso el servidor vivo en ${url} (no lo apago al final)`);
-      return { base: url, apagar: async () => {} };
+      if (!espejo) {
+        console.log(`[e2e] reuso el servidor vivo en ${url} (no lo apago al final)`);
+        return { base: url, apagar: async () => {} };
+      }
+      continue;
     }
     try {
       const ac = new AbortController();
-      const srv = Deno.serve({ port, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, (req) => serveDir(req, { fsRoot: raiz, quiet: true }));
+      const srv = Deno.serve({ port, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, servirParaLasPruebas(espejo, raiz));
       console.log(`[e2e] servidor propio en ${url}`);
       return { base: url, apagar: async () => { ac.abort(); await srv.finished; } };
     } catch {

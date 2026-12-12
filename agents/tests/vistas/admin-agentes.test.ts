@@ -9,6 +9,7 @@ import {
   VistaAdminAgentesVarsSchema,
 } from '../../../views/schemas.ts';
 import { mockAdminJson } from '../../../views/demo/mock-admin.mjs';
+import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/espejo-cdn.ts';
 
 const RAIZ = new URL('../../../', import.meta.url);
 const TEMPLATE = await Deno.readTextFile(new URL('views/admin-agentes.template.html', RAIZ));
@@ -76,17 +77,10 @@ const CASOS: readonly CasoRender[] = [
 ];
 
 caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
-    const servidor = Deno.serve({ port: 0, hostname: '127.0.0.1', onListen: () => {} }, async (req) => {
-      const ruta = decodeURIComponent(new URL(req.url).pathname);
-      const archivo = new URL('.' + (ruta.endsWith('/') ? ruta + 'index.html' : ruta), RAIZ);
-      if (!archivo.pathname.startsWith(RAIZ.pathname)) return new Response('no', { status: 403 });
-      try {
-        const ext = archivo.pathname.slice(archivo.pathname.lastIndexOf('.'));
-        return new Response(await Deno.readFile(archivo), { headers: { 'content-type': TIPOS[ext] ?? 'application/octet-stream' } });
-      } catch {
-        return new Response('no existe', { status: 404 });
-      }
-    });
+    // El servidor de la vista: el HTML se reescribe (el CDN pasa al espejo local) cuando esta maquina
+    // no tiene red; el kit se sirve entonces desde el repo local (el MISMO SHA pineado).
+    const espejo = await prepararEspejo();
+    const servidor = Deno.serve({ port: 0, hostname: '127.0.0.1', onListen: () => {} }, servirParaLasPruebas(espejo, RAIZ.pathname));
     const base = `http://127.0.0.1:${servidor.addr.port}`;
     const salida = new URL('.tmp/capturas/', RAIZ);
     await Deno.mkdir(salida, { recursive: true });
@@ -96,6 +90,8 @@ caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
         for (const caso of CASOS) {
           const etiqueta = `[${caso.nombre}@${ancho}]`;
           const pagina = await navegador.newPage({ viewport: { width: ancho, height: alto } });
+          // Sin red, el CDN se sirve con el espejo local del kit (el mismo SHA pineado).
+          if (espejo) await enrutarCdn(pagina, espejo, base);
           if (caso.gridCaido) await pagina.route(/iswc-datos[@/]/, (ruta) => ruta.abort());
           const fallos: string[] = [];
           pagina.on('pageerror', (e) => fallos.push('pageerror: ' + e.message));
