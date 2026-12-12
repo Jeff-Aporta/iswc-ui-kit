@@ -3,25 +3,25 @@ tag: iswc-demo
 tags:
   - iswc-demo
 category: layout
-status: public
-source: ./demo.ts
+status: alias
+source: ./doc-demo.ts
 preview: ./demo.json
 ---
 # `<iswc-demo>`
 
 ## Propósito
 
-Caja de demostración de la galería. Envuelve un ejemplo y ofrece ver código y fuentes.
+Puente del nombre viejo: la demo de una app tiene UNA pieza, el shell de documentación
+[`<iswc-doc-demo>`](./doc-demo.md), y esta caja de ejemplo es su parte interna (grupo 21 del plan
+del ecosistema).
 
-## Importación
+Su implementación vive en [`iswc-doc-demo`](./doc-demo.md): una sola implementación de la familia.
 
-```js
-import './demo.js';
-```
+El tag sigue enrutando y conserva su ficha y su demo; se retira del registro el 12-dic-2027.
 
 ## Cuándo usarlo
 
-Cuando un demo del kit o de una app necesita mostrar un ejemplo con su caja común, el código y las fuentes.
+Solo por compatibilidad con el nombre viejo: la demo de una app se monta con `<iswc-doc-demo>`.
 
 ## Cuándo no usarlo
 
@@ -34,7 +34,6 @@ No es una tarjeta de producto: para eso está `<iswc-card>`. Solo vive en demos 
   <iswc-button>Hola</iswc-button>
 </iswc-demo>
 ```
-
 
 ## Estilo
 
@@ -96,3 +95,4 @@ El `heading` da nombre visible al ejemplo. El contenido conserva su propia semá
 
 - Solo en demos y galerías.
 - No le añadas un `.scss`: el estilo es de la presentación común.
+- Es el alias del shell: no lo busques como un componente aparte.

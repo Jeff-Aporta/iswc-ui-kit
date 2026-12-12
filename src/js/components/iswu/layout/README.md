@@ -23,7 +23,6 @@ Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 | `iswc-app-shell` | App Shell | [app-shell.md](app-shell.md) |
 | `iswc-divider` | Divider | [divider.md](divider.md) |
 | `iswc-scrollspy` | Scrollspy | [scrollspy.md](scrollspy.md) |
-| `iswc-demo` | Demo | [demo.md](demo.md) |
 | `iswc-page-header` | Page Header | [page-header.md](page-header.md) |
 | `iswc-dock` | Dock | [dock.md](dock.md) |
 | `iswc-dock-item` | Dock Item | [dock-item.md](dock-item.md) |
@@ -42,6 +41,15 @@ bloque ya fijado.
 | Tag | Pieza | Documento |
 |---|---|---|
 | `iswc-block-layout` | alias del flexible (`display="block"`) | [block-layout.md](block-layout.md) |
+| `iswc-demo` | alias del shell de la demo (`iswc-doc-demo`) | [demo.md](demo.md) |
+
+La demo de una app tiene UNA pieza (grupo 21 del plan del ecosistema): el shell de documentacion
+(`iswc-doc-demo`). La caja de ejemplo (`iswc-demo`) es su parte interna: vive en el modulo del shell
+(una sola implementacion de la familia) y su tag queda como alias (el puente minimo, con fecha: se
+retira del registro el 12-dic-2027), conservando su ficha y su demo.
+
+El motor de la demo (host, boot y galeria) es del nucleo (`is-webcomponents`, `previews/doc-demo/*`): el
+plugin lo consume por CDN con pin SHA y no lo copia.
 
 ## Reglas del dominio
 

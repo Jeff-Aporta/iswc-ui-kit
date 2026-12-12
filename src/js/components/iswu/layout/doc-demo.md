@@ -17,6 +17,11 @@ layout en todas las apps del kit; solo cambian attrs y la SPA consumidora.
 
 Shell homogéneo de documentación y demos: barra, navegación, vista previa y drawer. El layout es igual en todas las apps del kit; solo cambian los atributos y la SPA que lo consume.
 
+Es LA pieza de la demo (grupo 21 del plan del ecosistema): la demo de una app tiene una sola pieza, este shell.
+La caja de ejemplo (`iswc-demo`) es su parte interna y queda como alias (el puente mínimo, con fecha de retirada el 12-dic-2027): conserva su ficha y su demo.
+
+El motor de la demo (el host, el boot y la galería) es del núcleo (`is-webcomponents`, `previews/doc-demo/*`) y se consume por CDN con pin SHA: el plugin no lo copia.
+
 ## Cuándo usarlo
 
 Al montar la galería de componentes o el explorador de demos de una app.

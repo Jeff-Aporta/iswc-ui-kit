@@ -286,6 +286,34 @@ defineTextEditor({ tag: 'iswc-txt-edit', css, context: 'file' });
 5. **El nucleo de la pieza vive en el dominio general** (`iswu/forms/utils/`): el dominio de ficheros lo
    importa (los ficheros dependen de la interfaz, no al reves).
 
+## El caso de la DEMO: una sola pieza (grupo 21)
+
+Lo hizo `consolidar-demo` (12-dic-2026, grupo 21 del plan del ecosistema): la demo de una app tiene
+UNA pieza, el shell de documentacion (`iswc-doc-demo`). La caja de ejemplo (`iswc-demo`) deja de ser
+un componente: es el alias de la pieza canonica (vive en su modulo), conserva su ficha y su demo y se
+retira del registro el 12-dic-2027.
+
+### Las reglas que salen de ese caso
+
+1. **La pieza canonica es la shell**: `iswc-doc-demo` es la unica entrada publica de la familia; el
+   alias sale de `APP_TAGS` y entra en `TAGS_ALIAS` (el puente minimo, con fecha).
+2. **El alias vive en el modulo canonico**: la clase de la caja se registra en `doc-demo.ts` y el
+   `.ts` del alias se borra (con su fichero de schemas: los tipos van a los schemas de la pieza
+   canonica). `RUTAS` apunta el tag del alias al modulo canonico (una sola implementacion).
+3. **El motor de la demo NO se copia**: el host, el boot y la galeria son del nucleo
+   (`is-webcomponents`, `previews/doc-demo/*`) y se consumen por CDN con pin SHA. Si el plugin tiene
+   una copia de esos modulos en `layout/utils/`, es codigo muerto: se borra (no lo importa nadie y
+   el motor del nucleo ya lo publica).
+4. **La pareja de galeria del plugin no se fusiona con la del nucleo**: `iswc-preview-component` e
+   `iswc-preview-controls` siguen siendo componentes publicos del plugin (el nucleo conserva su
+   pareja, `iswc-playground` e `iswc-slots-pg`).
+5. **El nucleo puede seguir emitiendo el tag viejo**: mientras el nucleo (`is-webcomponents`) emita
+   `<iswc-demo>` en sus previews, el alias tiene que seguir enrutando y funcionando (por eso el
+   puente, no el borrado). Cuando el nucleo deje de emitirlo, el alias se retira (12-dic-2027).
+6. **Una prueba WHAT minima** (`agents/tests/layout/demo-family.test.ts`): una sola pieza publica,
+   el alias apunta al modulo canonico y no tiene modulo propio, conserva ficha, demo y md (con la
+   fecha), y no queda ninguna copia del motor en el plugin.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y el typecheck del kit se resuelven por CDN (jsDelivr): sin red no bajan. Se compila **contra el núcleo

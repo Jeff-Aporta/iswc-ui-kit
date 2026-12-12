@@ -4,7 +4,7 @@
   "category": "layout",
   "title": "&lt;iswc-demo&gt;",
   "titleHtml": false,
-  "description": "Caja de los ejemplos de la galería.",
+  "description": "Puente del nombre viejo: la caja de ejemplo es parte del shell iswc-doc-demo (la demo de una app tiene UNA pieza). Se retira del registro el 12-dic-2027.",
   "events": [
     {
       "name": "iswc-demo-connected",
@@ -16,7 +16,7 @@
     {
       "id": "intro",
       "title": "&lt;iswc-demo&gt;",
-      "lede": "Caja de los ejemplos de la galería.",
+      "lede": "Puente del nombre viejo: la caja de ejemplo es parte del shell <code class=\"code\">iswc-doc-demo</code> (la demo de una app tiene UNA pieza).",
       "blocks": [
         {
           "kind": "demo",
