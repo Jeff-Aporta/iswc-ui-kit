@@ -27,7 +27,7 @@ const OBSERVED = [
   'readonly', 'locale', 'ampm', 'hour24', 'seconds', 'clearable', 'color',
   'placement', 'action-bar', 'views', 'open-to', 'calendars', 'shortcuts',
   'panel', 'close-on-select', 'invalid', 'start-label', 'end-label',
-  'start', 'end',
+  'start', 'end', 'type',
 ];
 
 registrarTerminos('es', { abrirSelector: 'Abrir selector', ahora: 'Ahora', hoy: 'Hoy', seleccione: 'Seleccione' });
@@ -106,7 +106,7 @@ export function definePickerInput({
     /** Textos fijos (disparador, acciones, cabecera móvil) en el idioma heredado; repinta al cambiar `lang`. */
     override actualizado(): void {
       for (const t of this.#triggers) t.setAttribute('aria-label', this.t('abrirSelector'));
-      const acciones: Record<string, string> = { clear: this.t('limpiar'), now: this.t(kind === 'time' ? 'ahora' : 'hoy'), cancel: this.t('cancelar'), accept: this.t('aceptar') };
+      const acciones: Record<string, string> = { clear: this.t('limpiar'), now: this.t(this.tipo === 'time' ? 'ahora' : 'hoy'), cancel: this.t('cancelar'), accept: this.t('aceptar') };
       for (const b of this.#actions.querySelectorAll<HTMLElement>('[data-act]')) b.textContent = acciones[b.dataset.act ?? ''] ?? '';
       if (this.mounted) this.#syncToolbar();
     }
@@ -133,8 +133,10 @@ export function definePickerInput({
       super.attributeChangedCallback(name, oldVal, newVal);
       if (!this.#mounted || oldVal === newVal) return;
       if (name === 'action-bar' || name === 'color') this.#syncActions();
+      if (name === 'type') this.#resetPanels();
       this.#syncFields();
       if (this.#open) {
+        if (name === 'type') this.#buildPanels();
         this.#syncPanels();
         this.#reposition();
       }
@@ -144,6 +146,17 @@ export function definePickerInput({
 
     get value(): string { return this.getAttribute('value') ?? ''; }
     set value(v: string) { v ? this.setAttribute('value', String(v)) : this.removeAttribute('value'); }
+
+    /**
+     * Tipo del valor: `date` (solo día), `datetime` (fecha y hora) o `time` (solo hora).
+     * Lo fija el atributo `type`; sin atributo, el tipo por defecto del tag.
+     */
+    get tipo(): 'date' | 'datetime' | 'time' {
+      const attr = this.getAttribute('type');
+      if (attr === 'date' || attr === 'datetime' || attr === 'time') return attr;
+      return kind;
+    }
+    set tipo(v: 'date' | 'datetime' | 'time') { this.setAttribute('type', v); }
 
     get open(): boolean { return this.#open; }
 
@@ -177,7 +190,7 @@ export function definePickerInput({
     get closeOnSelect(): boolean {
       const attr = this.getAttribute('close-on-select');
       if (attr != null) return attr !== 'false';
-      return !this.actionBar && kind === 'date';
+      return !this.actionBar && this.tipo === 'date';
     }
 
     show(): void {
@@ -243,7 +256,7 @@ export function definePickerInput({
         svg.setAttribute('aria-hidden', 'true');
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('fill', 'currentColor');
-        path.setAttribute('d', TRIGGER_ICONS[kind === 'time' ? 'time' : 'date']);
+        path.setAttribute('d', TRIGGER_ICONS[this.tipo === 'time' ? 'time' : 'date']);
         svg.appendChild(path);
         trigger.appendChild(svg);
         field.appendChild(trigger);
@@ -335,6 +348,8 @@ export function definePickerInput({
           if (attr == null) field.removeAttribute(name);
           else field.setAttribute(name, attr);
         }
+        // El campo por secciones hereda el tipo (fecha, fecha y hora u hora): sus secciones cambian con él.
+        field.setAttribute('type', this.tipo);
         const label = range
           ? this.getAttribute(i === 0 ? 'start-label' : 'end-label')
           : this.getAttribute('label');
@@ -367,6 +382,14 @@ export function definePickerInput({
       }
     }
 
+    /** Vacía el panel: el tipo puede cambiar las piezas que lo componen (el reloj de fecha y hora). */
+    #resetPanels(): void {
+      if (!this.#panelEls.length) return;
+      for (const el of this.#panelEls) el.removeEventListener('iswc-change', this.#onPanelChange);
+      this.#panelEls = [];
+      this.#content.replaceChildren();
+    }
+
     #syncPanels(): void {
       for (const el of this.#panelEls) {
         for (const name of PANEL_ATTRS) {
@@ -379,7 +402,7 @@ export function definePickerInput({
       const value = this.value;
       const { date, time } = splitDateTime(value);
       // En un picker de solo hora el valor entero ES la hora, no hay parte fecha.
-      const timeValue = kind === 'time' ? (date || time) : time;
+      const timeValue = this.tipo === 'time' ? (date || time) : time;
       for (const el of this.#panelEls) {
         const role = el.dataset.role;
         // El panel de rango recibe el par completo; los demás, su mitad.
@@ -486,7 +509,7 @@ export function definePickerInput({
         return;
       }
 
-      if (kind === 'datetime') {
+      if (this.tipo === 'datetime') {
         const { date, time } = splitDateTime(this.value);
         const nextDate = role === 'date' ? detail.value : date;
         const nextTime = role === 'time' ? detail.value : time || '00:00';
@@ -509,8 +532,8 @@ export function definePickerInput({
       } else if (act === 'now') {
         const now = new Date();
         const time = toTime({ h: now.getHours(), m: now.getMinutes(), s: 0 }, this.hasAttribute('seconds'));
-        if (kind === 'time') this.#write(time, 'now');
-        else if (kind === 'datetime') this.#write(`${todayISO()}T${time}`, 'now');
+        if (this.tipo === 'time') this.#write(time, 'now');
+        else if (this.tipo === 'datetime') this.#write(`${todayISO()}T${time}`, 'now');
         else if (range) this.#write(`${todayISO()}/${todayISO()}`, 'now');
         else this.#write(todayISO(), 'now');
       } else if (act === 'cancel') {

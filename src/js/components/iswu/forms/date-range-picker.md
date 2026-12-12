@@ -3,12 +3,14 @@ tag: iswc-date-range-picker
 tags:
   - iswc-date-range-picker
 category: forms
-status: public
+status: internal
 source: ./date-range-picker.ts
 style: ./date-range-picker.scss
 preview: ./date-range-picker.json
 ---
 # `<iswc-date-range-picker>`
+
+> Pieza interna de `<iswc-date-range-input>`: el calendario de rango (varios meses y atajos). El tag sigue enrutando, pero no es un componente publico.
 
 ## Propósito
 

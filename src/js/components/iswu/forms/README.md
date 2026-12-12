@@ -20,18 +20,11 @@ Formularios: campos, selectores, fechas, mascaras y subida de archivos.
 | `iswc-select` | Select | [select.md](select.md) |
 | `iswc-color-picker` | Color Picker | [color-picker.md](color-picker.md) |
 | `iswc-file-input` | File Input | [file-input.md](file-input.md) |
-| `iswc-date-picker` | Date Picker | [date-picker.md](date-picker.md) |
-| `iswc-month-calendar` | Month Calendar | [month-calendar.md](month-calendar.md) |
-| `iswc-year-calendar` | Year Calendar | [year-calendar.md](year-calendar.md) |
-| `iswc-date-range-picker` | Date Range Picker | [date-range-picker.md](date-range-picker.md) |
 | `iswc-time-clock` | Time Clock | [time-clock.md](time-clock.md) |
 | `iswc-digital-clock` | Digital Clock | [digital-clock.md](digital-clock.md) |
-| `iswc-date-field` | Date Field | [date-field.md](date-field.md) |
 | `iswc-time-field` | Time Field | [time-field.md](time-field.md) |
-| `iswc-date-time-field` | Date Time Field | [date-time-field.md](date-time-field.md) |
 | `iswc-date-input` | Date Input | [date-input.md](date-input.md) |
 | `iswc-time-input` | Time Input | [time-input.md](time-input.md) |
-| `iswc-date-time-input` | Date Time Input | [date-time-input.md](date-time-input.md) |
 | `iswc-date-range-input` | Date Range Input | [date-range-input.md](date-range-input.md) |
 | `iswc-pin-input` | Pin Input | [pin-input.md](pin-input.md) |
 | `iswc-tenant-selector` | Tenant Selector | [tenant-selector.md](tenant-selector.md) |
@@ -45,6 +38,22 @@ Formularios: campos, selectores, fechas, mascaras y subida de archivos.
 | `iswc-rte` | Rich Text Editor | [rte.md](rte.md) |
 | `iswc-doc-editor` | Document Editor | [doc-editor.md](doc-editor.md) |
 <!-- /generado:componentes -->
+
+## Piezas internas (no son componentes)
+
+Elige fecha tiene UNA entrada publica: `iswc-date-input` (con `type="datetime"` para fecha y hora) y
+`iswc-date-range-input`. El resto son piezas internas: su tag sigue enrutando y conserva su ficha y su
+demo (el puente de los nombres viejos), pero la implementacion es una sola, la de la pieza canonica.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-date-field` | editor por secciones (interno) | [date-field.md](date-field.md) |
+| `iswc-date-time-field` | alias del editor (`type="datetime"`) | [date-time-field.md](date-time-field.md) |
+| `iswc-date-time-input` | alias del campo (`type="datetime"`) | [date-time-input.md](date-time-input.md) |
+| `iswc-date-picker` | calendario (interno) | [date-picker.md](date-picker.md) |
+| `iswc-date-range-picker` | calendario de rango (interno) | [date-range-picker.md](date-range-picker.md) |
+| `iswc-month-calendar` | sub-pieza del calendario | [month-calendar.md](month-calendar.md) |
+| `iswc-year-calendar` | sub-pieza del calendario | [year-calendar.md](year-calendar.md) |
 
 ## Reglas del dominio
 

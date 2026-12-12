@@ -4,7 +4,7 @@
   "category": "forms",
   "title": "&lt;iswc-year-calendar&gt;",
   "titleHtml": false,
-  "description": "Rejilla desplazable de años para elegir un año.",
+  "description": "Pieza interna de iswc-date-picker: la rejilla de anos.",
   "storageKey": "docs-iswc-year-calendar",
   "events": [
     {

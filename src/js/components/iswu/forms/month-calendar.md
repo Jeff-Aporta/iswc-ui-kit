@@ -3,12 +3,14 @@ tag: iswc-month-calendar
 tags:
   - iswc-month-calendar
 category: forms
-status: public
+status: internal
 source: ./month-calendar.ts
 style: ./month-calendar.scss
 preview: ./month-calendar.json
 ---
 # `<iswc-month-calendar>`
+
+> Pieza interna de `<iswc-date-picker>`: la rejilla de los doce meses (vista de mes). El tag sigue enrutando, pero no es un componente publico.
 
 ## Propósito
 

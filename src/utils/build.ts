@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/build/construir-app.ts';
-import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
+import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
 const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.ts`;
@@ -39,7 +39,8 @@ const opts = {
   ],
   // `registra`: los tags que publica la LIB y NO llevan su prefijo (los del kit: `iswc-*`). El loader del kit
   // los enruta con esta lista (protocolo 17, seccion 2.2). Se rellena sola: `APP_TAGS` es el registro de la LIB.
-  plugin: { app: 'iswc-ui-kit', repo: 'Jeff-Aporta/iswc-ui-kit', titulo: 'Kit de interfaz ISWC', version, registra: [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()] },
+  // `TAGS_ALIAS` son los tags que ya no son componentes (el puente de los nombres viejos): se siguen enrutando.
+  plugin: { app: 'iswc-ui-kit', repo: 'Jeff-Aporta/iswc-ui-kit', titulo: 'Kit de interfaz ISWC', version, registra: [...APP_TAGS, ...Object.values(VIEW_TAGS).flat(), ...TAGS_ALIAS] },
 };
 
 /**

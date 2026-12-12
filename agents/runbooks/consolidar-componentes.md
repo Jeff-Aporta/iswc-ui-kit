@@ -1,0 +1,187 @@
+---
+name: consolidar-componentes
+description: Consolidar un grupo de componentes redundantes de una LIB ISWC en UNA entrada publica (una sola implementacion) y dejar los nombres viejos como alias (puente). Usar cuando el plan del ecosistema pida "una entrada" para una funcion (elegir fecha, elegir hora, una tabla, un boton), o cuando haya tags duplicados que comparten motor.
+disparadores:
+  - consolidar componentes
+  - una entrada publica
+  - una sola implementacion
+  - alias legacy
+  - pieza interna
+  - grupo de redundancia
+  - TAGS_ALIAS
+  - plan-ecosistema-plugins
+  - elegir fecha
+  - elegir hora
+---
+
+# Runbook: consolidar un grupo de componentes en una entrada publica
+
+> Ubicación: este runbook vive en el **repo de la LIB** (aquí, `iswc-ui-kit/agents/runbooks/`), como manda el
+> estándar (`agents/ESTANDAR-AGENTES.md` §7: "los runbooks y scripts de un proyecto viven EN SU REPO").
+
+Encargo: en una LIB del ecosistema ISWC, un grupo de componentes que hacen lo mismo (elegir fecha, elegir hora,
+una tabla, un botón...) deja de ser N piezas y pasa a ser **UNA entrada pública** con **una sola implementación**.
+Los tags viejos **no se borran**: quedan como *alias* (el puente de los nombres viejos), conservan su ficha
+(`.json`), su demo y su `.md`, y siguen enrutando.
+
+Lo hizo `consolidar-date-input` (11-dic-2026, grupo 10 del plan del ecosistema): `iswc-date-input` e
+`iswc-date-range-input` son las entradas públicas de "elegir fecha"; `iswc-date-field`, `iswc-date-time-field`,
+`iswc-date-time-input`, `iswc-date-picker`, `iswc-date-range-picker`, `iswc-month-calendar` e
+`iswc-year-calendar` son alias (piezas internas) que resuelven a la pieza canónica.
+
+## Rutas por equipo
+
+| Recurso | PC (Windows) | VPS (Linux) |
+| --- | --- | --- |
+| LIB de interfaz | `<raiz>\transversales\iswc-full\base\iswc-ui-kit` | `/root/work/transversales/iswc-full/base/iswc-ui-kit` |
+| Núcleo del kit (iswc-base) | `<raiz>\transversales\iswc-full\base\is-webcomponents` | `/root/work/transversales/iswc-full/base/is-webcomponents` |
+| Plan del ecosistema | `<repo-nucleo>\agents\specs\plan-ecosistema-plugins.md` | `/root/work/transversales/iswc-full/base/is-webcomponents/agents/specs/plan-ecosistema-plugins.md` |
+| Registro de plugins (núcleo) | `<repo-nucleo>\agents\scripts\plugins.json` | `/root/work/transversales/iswc-full/base/is-webcomponents/agents/scripts/plugins.json` |
+| Worktrees de los agentes | `D:\VPS\transversales\dsh-agentes-trabajo\worktrees\` | `/root/dsh-agentes-trabajo/worktrees/` |
+
+## Reglas que no se rompen
+
+1. **Una sola implementación**: el alias se registra en el módulo canónico; el módulo del alias se borra.
+2. **El tag viejo no muere**: sigue en `registra` (se enruta) y conserva su ficha y su demo.
+3. **El CSS manda**: dos elementos en un módulo comparten la misma hoja (`iswc:css` es la hoja hermana). Si sus
+   estilos se pisan (`.base`, `.nav`...), **no se fusionan**: siguen en módulos distintos.
+4. **El alias es la pieza canónica con un atributo fijado**: `type="datetime"`, no una copia del código.
+5. **Nada en rojo**: el gate completo (`build`, `check`, `pin`, `test:health`, `test:e2e`) antes del push.
+6. **Commits selectivos** (nunca `git add -A`) y **sin `Co-Authored-By`**.
+
+## To-do (los 8 pasos)
+
+### Paso 1 — Worktree limpio desde `origin/main`
+
+```bash
+cd <repo de la LIB> && git fetch origin main && git worktree add <ruta-hermana> -b wt-<encargo> origin/main
+```
+**Verifica**: `git status -s` sale vacío y la rama es `wt-<encargo>`.
+**Si falla**: si hay otro encargo en la misma carpeta, se usa el worktree (nunca se toca su checkout).
+
+### Paso 2 — Leer el grupo de redundancia del plan
+
+```bash
+sed -n '/^### 4.1/,/^### 4.2/p' <repo-nucleo>/agents/specs/plan-ecosistema-plugins.md
+```
+**Verifica**: la tabla del grupo dice qué queda (la pieza canónica) y qué actiona (lo que queda interno).
+**Si falla**: el encargo manda; se anota la desviación en el informe.
+
+### Paso 3 — Auditar qué se repite de verdad
+
+```bash
+grep -rn "<tag-a>\|<tag-b>" src/js/components/ | head -40
+grep -rn "define.*Factory\|export function define" src/js/components/<dominio>/utils/
+```
+**Verifica**: se sabe qué módulos son *copias* (mismo motor, otro tag) y qué piezas son *distintas* (el calendario,
+el reloj: tienen hoja propia y NO se fusionan).
+**Si falla**: si dos piezas comparten motor, la consolidation va en la fábrica (un atributo), no en el módulo.
+
+### Paso 4 — La fábrica: que el tipo sea dinámico
+
+La pieza que se reparte (el campo por secciones, el campo+panel) recibe un atributo que fija el modo.
+
+```ts
+// en la fábrica: el atributo manda; sin él, el tipo por defecto del tag
+get tipo(): 'date' | 'datetime' | 'time' {
+  const attr = this.getAttribute('type');
+  if (attr === 'date' || attr === 'datetime' || attr === 'time') return attr;
+  return kindPorDefecto;
+}
+```
+**Verifica**: `type` está en `OBSERVED` y el cambio de atributo reconfigura el motor (`configure({ kind })`).
+**Si falla**: si el motor no admite el modo, se le añade (`configure({ kind })` en `date-field-core.ts` ya lo hace).
+
+### Paso 5 — El alias en el módulo canónico (y el módulo del alias, borrado)
+
+```ts
+const IswcDateInput = definePickerInput({ tag: 'iswc-date-input', kind: 'date', css, ... });
+
+class IswcDateTimeInput extends IswcDateInput {
+  static tag = 'iswc-date-time-input';   // sin `override`: el tipo de la base no lo declara
+  constructor() { super(); this.setAttribute('type', 'datetime'); }
+}
+define(IswcDateTimeInput, true);
+```
+**Verifica**: `grep -rn "iswc-date-time-input" src/js/components/` → solo el módulo canónico lo registra; el módulo
+del alias (`date-time-input.ts`) ya no existe.
+**Si falla**: si la clase base no expone `static tag`, se usa `defineElement(tag, clase)` del kit.
+
+### Paso 6 — El registro: `APP_TAGS`, `TAGS_ALIAS` y `RUTAS`
+
+- `APP_TAGS`: **solo** las entradas públicas (las canónicas).
+- `TAGS_ALIAS` (nuevo en `kit-tags.ts`): los tags que ya no son componentes pero se siguen enrutando.
+- `RUTAS`: el alias apunta a la ruta del módulo canónico (misma carpeta publicada).
+- `src/utils/build.ts`: `plugin.registra` = `APP_TAGS` + vistas + `TAGS_ALIAS` (si no, el build falla: todo tag
+  sin prefijo de la app debe estar declarado).
+
+**Verifica**: `deno task build` sale verde y `dist/cdn/plugin.json` trae el alias con la URL del módulo canónico.
+**Si falla**: si el build dice «el tag X no empieza por iswu-», es que falta el tag en `registra`.
+
+### Paso 7 — Documentos y pruebas
+
+- El `.md` de cada alias: `status: alias` (o `internal`) y una línea que diga de qué pieza es alias.
+- El `.json` (ficha): su `description` lo dice (la ficha y la demo **se conservan**).
+- El front matter del `.md` del alias: `source`/`style` apuntan al módulo canónico (el suyo ya no existe).
+- El README del dominio (`src/js/components/<dominio>/README.md`): la tabla de componentes y una tabla de
+  «piezas internas».
+- Una prueba WHAT mínima en `agents/tests/<dominio>/<pieza>.test.ts`: la entrada pública, los alias resuelven a la
+  misma pieza, el alias conserva ficha y demo, y no queda ningún módulo duplicado.
+
+**Verifica**: `deno run -A agents/scripts/gate/test-health.mjs --solo=<PREFIJO>` sale en verde.
+
+### Paso 8 — Gate, commit y push
+
+```bash
+deno task test:all
+git add <rutas tocadas>          # NUNCA `git add -A`
+git commit -m "consolidar(<dominio>): <que queda y por que>"
+git fetch origin main && git rebase origin/main && git push origin HEAD:main
+```
+**Verifica**: el gate en verde (el `build` rehace `dist/`, que también se commitea) y el push sin conflictos.
+**Si falla**: si el push choca, `git pull --rebase` y se repite (el worktree lo borra el orquestador).
+
+## Si no hay red (el VPS sin salida)
+
+El build y el typecheck del kit se resuelven por CDN (jsDelivr): sin red no bajan. Se compila **contra el núcleo
+local en el pin exacto**:
+
+```bash
+# 1. el núcleo en el SHA pineado (el dist/cdn del commit ya está versionado)
+mkdir -p /tmp/kernel-pin && git -C <repo-nucleo> archive <sha40> | tar -x -C /tmp/kernel-pin
+# 2. los parciales SCSS del kit (los que baja `deno task vendor:scss`), desde el núcleo local
+#    OJO: `_kit.scss` hace `@forward 'kit/mixins'`: falta `src/styles/kit/_mixins.scss` en el vendor del repo
+cp /tmp/kernel-pin/src/styles/kit/_mixins.scss .cache/iswc-base/scss/kit/_mixins.scss
+# 3. un import map temporal que apunte el prefijo del CDN al núcleo local
+#    (construirApp y los módulos del kit salen de ahí; los artefactos siguen citando el CDN)
+# 4. build y check con ese mapa
+deno run -A --import-map=/tmp/iswc-import-map-local.json src/utils/build.ts
+deno check --import-map=/tmp/iswc-import-map-local.json src/js/kit-tags.ts src/js/base/ ...
+```
+**Verifica**: el `dist/` que sale tiene el MISMO tamaño que el commiteado (el CSS va embebido: si el build avisa
+«[iswc:css] sin hoja», falta el staging `.tmp-scss/` → `deno task build:scss`).
+**Si falla**: una prueba que necesita la red (la que abre el CDN en el navegador) sale en rojo **por el entorno**:
+se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
+
+## Informe
+
+Se responde SOLO este bloque, sin texto antes ni después:
+
+```
+RUNBOOK: consolidar-componentes
+NODO: <PC|VPS>
+REPO: <ruta del repo>
+GRUPO: <grupo del plan>
+CANONICA: <tags publicos>
+ALIAS: <tags que quedan como puente>
+FICHEROS: <rutas tocadas>
+PRUEBAS: <salida del gate>
+COMMIT: <sha corto>
+PUSH: <hecho | NO (motivo)>
+PENDIENTES: <lo que queda>
+RESULTADO: <OK|FALLO>
+```
+
+Y la última línea, siempre:
+
+[[ENCARGO TERMINADO]]

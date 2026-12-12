@@ -189,5 +189,5 @@
       "states"
     ]
   },
-  "description": "Campo de fecha editable por secciones (día, mes, año) con el teclado."
+  "description": "Editor por secciones (pieza interna de iswc-date-input): el mismo campo con type=date o type=datetime."
 }

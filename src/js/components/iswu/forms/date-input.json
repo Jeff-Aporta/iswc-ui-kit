@@ -74,9 +74,14 @@
       "blocks": [
         {
           "kind": "demo",
+          "html": "<iswc-date-input id=\"dti2\" type=\"datetime\" label=\"Cita\" locale=\"es\" action-bar></iswc-date-input>"
+        },
+        {
+          "kind": "demo",
           "html": "<iswc-date-time-input id=\"dti\" label=\"Cita\" locale=\"es\" action-bar></iswc-date-time-input>"
         }
-      ]
+      ],
+      "lede": "Con `type=\"datetime\"` el mismo campo elige fecha y hora (el reloj va al lado del calendario)."
     },
     {
       "id": "range",
@@ -124,6 +129,9 @@
               "<code>value</code>"
             ],
             [
+              "<code>type</code>"
+            ],
+            [
               "<code>variant</code>"
             ],
             [
@@ -159,6 +167,10 @@
           {
             "name": "<code>value</code>",
             "default": "fecha · HH:mm · fechaTHora · inicio/fin"
+          },
+          {
+            "name": "<code>type</code>",
+            "default": "date · datetime"
           },
           {
             "name": "<code>variant</code>",

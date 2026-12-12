@@ -3,12 +3,14 @@ tag: iswc-date-time-field
 tags:
   - iswc-date-time-field
 category: forms
-status: public
-source: ./date-time-field.ts
-style: ./date-time-field.scss
+status: alias
+source: ./date-field.ts
+style: ./date-field.scss
 preview: ./date-time-field.json
 ---
 # `<iswc-date-time-field>`
+
+> Alias de `<iswc-date-field>`: el MISMO editor por secciones con `type="datetime"` (fecha y hora). El valor es `yyyy-mm-ddTHH:mm[:ss]`.
 
 ## Propósito
 
@@ -27,7 +29,7 @@ No duplicar validación, form association ni pickers shared.
 ## Importación
 
 ```js
-import './date-time-field.js';
+import './date-field.js';
 ```
 
 ## Ejemplo mínimo

@@ -3,12 +3,14 @@ tag: iswc-date-picker
 tags:
   - iswc-date-picker
 category: forms
-status: public
+status: internal
 source: ./date-picker.ts
 style: ./date-picker.scss
 preview: ./date-picker.json
 ---
 # `<iswc-date-picker>`
+
+> Pieza interna de `<iswc-date-input>`: el calendario que se abre en el panel. El tag sigue enrutando (su ficha y su demo se conservan), pero no es un componente publico.
 
 ## Propósito
 

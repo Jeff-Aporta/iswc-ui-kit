@@ -12,6 +12,8 @@ Los **runbooks** describen el CÓMO: los encargos repetibles ya resueltos, con p
 
 > El estándar completo vive en el repo `dsh-homogenize`: `agents/specs/estandar-homogenizacion.md`.
 
-## Pendiente
+## Runbooks
 
-Aún no hay nada aquí. Cuando se escriba un runbook, se añade a esta tabla y al `AGENTS.md`.
+| Runbook | Para qué sirve |
+|---|---|
+| [consolidar-componentes.md](consolidar-componentes.md) | Consolidar un grupo de componentes redundantes en UNA entrada pública (una sola implementación) y dejar los nombres viejos como alias (puente). |

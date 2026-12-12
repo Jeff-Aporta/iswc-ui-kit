@@ -4,7 +4,7 @@
   "category": "forms",
   "title": "&lt;iswc-month-calendar&gt;",
   "titleHtml": false,
-  "description": "Rejilla de los 12 meses de un año para elegir un mes.",
+  "description": "Pieza interna de iswc-date-picker: la rejilla de los doce meses.",
   "storageKey": "docs-iswc-month-calendar",
   "events": [
     {

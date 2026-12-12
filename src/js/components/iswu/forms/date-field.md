@@ -3,18 +3,22 @@ tag: iswc-date-field
 tags:
   - iswc-date-field
 category: forms
-status: public
+status: internal
 source: ./date-field.ts
 style: ./date-field.scss
 preview: ./date-field.json
 ---
 # `<iswc-date-field>`
 
+> Pieza interna de `<iswc-date-input>`: el editor por secciones. El tag sigue enrutando (su ficha y su demo se conservan), pero la implementacion es una sola: la de este modulo.
+
 ## Propósito
 
 Campo editable por secciones (DateField de MUI X). Cada sección es un spinbutton: flechas, dígitos, izquierda/derecha, Retroceso. El orden lo decide el locale.
 
-Este módulo registra `<iswc-date-field>`.
+El tipo lo fija el atributo `type` (`date` por defecto, `datetime` para fecha y hora): `<iswc-date-time-field>` es su alias (el mismo editor con `datetime` ya fijado).
+
+Este módulo registra `<iswc-date-field>` y su alias `<iswc-date-time-field>`.
 
 ## Cuándo usarlo
 

@@ -3,12 +3,14 @@ tag: iswc-year-calendar
 tags:
   - iswc-year-calendar
 category: forms
-status: public
+status: internal
 source: ./year-calendar.ts
 style: ./year-calendar.scss
 preview: ./year-calendar.json
 ---
 # `<iswc-year-calendar>`
+
+> Pieza interna de `<iswc-date-picker>`: la rejilla de anos (vista de ano). El tag sigue enrutando, pero no es un componente publico.
 
 ## Propósito
 

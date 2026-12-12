@@ -3,12 +3,14 @@ tag: iswc-date-time-input
 tags:
   - iswc-date-time-input
 category: forms
-status: public
-source: ./date-time-input.ts
-style: ./date-time-input.scss
+status: alias
+source: ./date-input.ts
+style: ./date-input.scss
 preview: ./date-time-input.json
 ---
 # `<iswc-date-time-input>`
+
+> Alias de `<iswc-date-input>`: el MISMO campo con `type="datetime"` (fecha y hora). El valor es `yyyy-mm-ddTHH:mm[:ss]`.
 
 ## Propósito
 
@@ -27,7 +29,7 @@ No duplicar validación, form association ni pickers shared.
 ## Importación
 
 ```js
-import './date-time-input.js';
+import './date-input.js';
 ```
 
 ## Ejemplo mínimo

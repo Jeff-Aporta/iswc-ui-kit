@@ -14,7 +14,9 @@ preview: ./date-input.json
 
 Campo + calendario en un panel del top layer (DatePicker de MUI X). Edita por secciones o abre el calendario. Alt+↓ abre el panel.
 
-Este módulo registra `<iswc-date-input>`.
+Es LA entrada publica para elegir fecha: con `type="datetime"` el campo y el panel suman la hora (el reloj digital se pone al lado del calendario). `<iswc-date-time-input>` es su alias (el mismo componente con el tipo `datetime` ya fijado).
+
+Este módulo registra `<iswc-date-input>` y su alias `<iswc-date-time-input>`.
 
 ## Cuándo usarlo
 

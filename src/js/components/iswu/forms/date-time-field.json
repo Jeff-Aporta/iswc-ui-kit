@@ -4,7 +4,7 @@
   "category": "forms",
   "title": "&lt;iswc-date-time-field&gt;",
   "titleHtml": false,
-  "description": "Campo de fecha y hora editable por secciones con el teclado.",
+  "description": "Alias de iswc-date-field: el mismo editor por secciones con type=datetime (fecha y hora).",
   "storageKey": "docs-iswc-date-time-field",
   "sections": [
     {

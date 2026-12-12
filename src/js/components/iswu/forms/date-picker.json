@@ -319,5 +319,5 @@
       "states"
     ]
   },
-  "description": "Calendario mensual en línea para elegir una fecha."
+  "description": "Pieza interna de iswc-date-input: el calendario que se abre en el panel."
 }

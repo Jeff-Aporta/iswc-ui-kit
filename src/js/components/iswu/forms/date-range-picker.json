@@ -169,5 +169,5 @@
       "states"
     ]
   },
-  "description": "Selector de rango de fechas con varios meses a la vista y atajos como «últimos 7 días»."
+  "description": "Pieza interna de iswc-date-range-input: el calendario de rango (varios meses y atajos)."
 }

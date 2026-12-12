@@ -21,6 +21,7 @@ const PickerPanelDefSchema = z.intersection(z.unknown() /* TODO: ref HTMLElement
   preventScroll: z.boolean().optional(),
 })], output: z.void() }),
   addEventListener: z.function({ input: [z.string(), z.unknown() /* TODO: ref EventListener */, z.union([z.unknown() /* TODO: ref AddEventListenerOptions */, z.boolean()])], output: z.void() }),
+  removeEventListener: z.function({ input: [z.string(), z.unknown() /* TODO: ref EventListener */], output: z.void() }),
 }));
 export type PickerPanelDef = z.infer<typeof PickerPanelDefSchema>;
 

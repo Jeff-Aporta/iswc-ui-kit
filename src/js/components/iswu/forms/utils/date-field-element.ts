@@ -42,13 +42,13 @@ TEMPLATE.innerHTML = /* html */ `
 // hint, `IswcFormChrome` (aquí se leen del atributo).
 registrarTerminos('es', { borrar: 'Borrar' });
 
-const OBSERVED = ['label', 'hint', 'value', 'locale', 'ampm', 'hour24', 'seconds', 'invalid'];
+const OBSERVED = ['label', 'hint', 'value', 'locale', 'ampm', 'hour24', 'seconds', 'invalid', 'type'];
 
 /** Tipo de campo por secciones: solo fecha, hora o ambas. */
 
 /** Opciones de `defineDateField`. */
 
-export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof HTMLElement {
+export function defineDateField({ tag, kind: kindPorDefecto, css }: DefineDateFieldOpts): typeof HTMLElement {
   class IswcDateFieldBase extends IswcFormChrome {
     static override tag = tag;
     declare static events: DateFieldEventos;
@@ -80,7 +80,7 @@ export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof
 
       this.#field = new SectionField({
         container: shadow.querySelector<HTMLElement>('.sections')!,
-        kind,
+        kind: kindPorDefecto,
         locale: this.locale,
         ampm: this.ampm,
         seconds: this.seconds,
@@ -99,7 +99,7 @@ export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof
       this.#mounted = true;
       this.#clearBtn.setAttribute('aria-label', termino(this.locale, 'borrar'));
       this.#syncMeta();
-      this.#field.configure({ locale: this.locale, ampm: this.ampm, seconds: this.seconds });
+      this.#field.configure({ kind: this.kind, locale: this.locale, ampm: this.ampm, seconds: this.seconds });
       this.#silent = true;
       this.#field.value = this.getAttribute('value') || '';
       this.#silent = false;
@@ -128,6 +128,10 @@ export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof
         this.#field.configure({ locale: this.locale, ampm: this.ampm, seconds: this.seconds });
         return;
       }
+      if (name === 'type') {
+        this.#field.configure({ kind: this.kind, locale: this.locale, ampm: this.ampm, seconds: this.seconds });
+        return;
+      }
       if (name === 'disabled' || name === 'readonly') {
         this.#syncDisabled();
         return;
@@ -148,7 +152,15 @@ export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof
     get value(): string { return this.getAttribute('value') ?? ''; }
     set value(v: string) { v ? this.setAttribute('value', String(v)) : this.removeAttribute('value'); }
 
-    get kind(): DateFieldKind { return kind; }
+    /**
+     * Modo del editor: `date` (solo día), `datetime` (fecha y hora) o `time` (solo hora).
+     * Lo fija el atributo `type`; sin atributo, el modo por defecto del tag.
+     */
+    get kind(): DateFieldKind {
+      const attr = this.getAttribute('type');
+      if (attr === 'date' || attr === 'datetime' || attr === 'time') return attr;
+      return kindPorDefecto;
+    }
 
     @prop() accessor min: string = '';
 
@@ -161,14 +173,14 @@ export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof
 
     /** 12 horas: lo decide el locale salvo que `ampm`/`hour24` lo fuercen. */
     get ampm(): boolean {
-      if (kind === 'date') return false;
+      if (this.kind === 'date') return false;
       if (this.hasAttribute('hour24')) return false;
       if (this.hasAttribute('ampm')) return this.getAttribute('ampm') !== 'false';
       return uses12Hour(this.locale);
     }
     set ampm(v: boolean) { this.toggleAttribute('ampm', !!v); }
 
-    get seconds(): boolean { return kind !== 'date' && this.hasAttribute('seconds'); }
+    get seconds(): boolean { return this.kind !== 'date' && this.hasAttribute('seconds'); }
     set seconds(v: boolean) { this.toggleAttribute('seconds', !!v); }
 
     /** ¿Hay algo escrito a medias? (aa/mm sin año, por ejemplo) */
@@ -273,7 +285,7 @@ export function defineDateField({ tag, kind, css }: DefineDateFieldOpts): typeof
 
     /** Compara valor y límite en la misma granularidad. */
     #compare(value: string, limit: string, datePart: string): number {
-      if (kind === 'datetime' && !limit.includes('T')) return datePart.localeCompare(limit);
+      if (this.kind === 'datetime' && !limit.includes('T')) return datePart.localeCompare(limit);
       return value.localeCompare(limit);
     }
 

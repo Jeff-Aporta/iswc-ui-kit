@@ -4,7 +4,7 @@
   "category": "forms",
   "title": "&lt;iswc-date-time-input&gt;",
   "titleHtml": false,
-  "description": "Campo de fecha y hora con calendario y reloj lado a lado en un panel.",
+  "description": "Alias de iswc-date-input: el mismo campo con type=datetime (fecha y hora).",
   "storageKey": "docs-iswc-date-time-input",
   "sections": [
     {
