@@ -1,10 +1,11 @@
 // @contexto INDICE.md · src/components/navigation/tree.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import '../forms/checkbox';
 import css from 'iswc:css';
 import type { TreeEventos } from './schemas/tree.schemas.js';
+import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSlots, itemsDe } from './utils/tree-orden.js';
 
 /**
  * <iswc-tree> + <iswc-tree-item> — Web Components (vanilla, zero dependencies).
@@ -24,6 +25,9 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
  * Atributos <iswc-tree>
  *   selection  none | single | leaf | multiple (default 'single')
  *   expanded   boolean — todos los nodos empiezan expandidos.
+ *   reorderable boolean — el orden se rearrange con arrastre (y con teclado).
+ *   store-key  string  — clave del guardado del orden (base de datos del navegador: DER).
+ *   allow-nesting boolean — el arrastre puede meter un item dentro de otro.
  *
  * Atributos <iswc-tree-item>
  *   expanded         boolean
@@ -31,6 +35,7 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
  *   disabled         boolean
  *   has-children     boolean (si lo declaras, se ignoran los hijos declarados)
  *   lazy             boolean — carga hijos bajo demanda.
+ *   id               string  — identificador estable: sin `id` el item no se guarda.
  *
  * Slots
  *   <iswc-tree-item>
@@ -43,24 +48,38 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
  *   iswc-tree-select    detail: { item, selected, selectedItems }
  *   iswc-tree-expand    detail: { item, expanded }
  *   iswc-tree-toggle    detail: { item, expanded }
+ *   iswc-tree-reorder   detail: { item, parent, order }
+ *   iswc-tree-saved     detail: { key, order }
+ *   iswc-tree-restored  detail: { key, order }
  *
  * CSS Parts
- *   iswc-tree: ::part(base) ::part(items)
+ *   iswc-tree: ::part(base) ::part(items) ::part(live)
  *   iswc-tree-item: ::part(item) ::part(item-content) ::part(item-children) ::part(checkbox) ::part(expand-toggle)
  */
 (() => {
-  registrarTerminos('es', { arbol: 'Árbol' });
+  registrarTerminos('es', {
+    arbol: 'Árbol',
+    ordenMovido: (nombre: string, donde: string) => `«${nombre}» movido ${donde}`,
+    ordenGuardado: 'Orden guardado',
+    ordenRestaurado: 'Orden restaurado',
+    ordenNoGuardado: 'No se pudo guardar el orden',
+    ordenExtremo: (nombre: string) => `«${nombre}» ya está en su sitio`,
+  });
 
   const TREE_TEMPLATE = document.createElement('template');
   TREE_TEMPLATE.innerHTML = /* html */ `
     <div class="tree" part="base" role="tree">
       <div class="items" part="items"><slot></slot></div>
     </div>
+    <div class="live" part="live" role="status" aria-live="polite"></div>
   `;
 
   const TREE_OBSERVED = ['selection', 'expanded'];
 
   const VALID_SELECTION = ['none', 'single', 'leaf', 'multiple'];
+
+  /** Dónde se suelta un item arrastrado. */
+  type ModoSoltar = 'before' | 'after' | 'inside';
 
   class IswcTree extends IswcReactive {
     static override tag = 'iswc-tree';
@@ -69,7 +88,25 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
 
     static override observed = [...TREE_OBSERVED];
 
+    /** El árbol se puede reordenar (arrastre y teclado). */
+    @prop({ type: 'bool' }) accessor reorderable: boolean = false;
+
+    /** Clave del guardado del orden en la base de datos del navegador (DER). Vacío = no guarda. */
+    @prop() accessor storeKey: string = '';
+
+    /** El arrastre puede meter un item dentro de otro (anidarlo). */
+    @prop({ type: 'bool' }) accessor allowNesting: boolean = false;
+
     #syncObserver: MutationObserver | null = null;
+
+    /** El item que se está arrastrando (o moviendo con el teclado). */
+    #dragItem: HTMLElement | null = null;
+
+    /** El item marcado como destino del arrastre. */
+    #dropTarget: HTMLElement | null = null;
+
+    /** Promesa de la restauración del orden guardado (resuelve aunque no hubiera nada guardado). */
+    restauracion: Promise<void> = Promise.resolve();
 
     constructor() {
       super();
@@ -77,11 +114,17 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
       shadow.appendChild(TREE_TEMPLATE.content.cloneNode(true));
       this.addEventListener('click', this.#onClick);
       this.addEventListener('keydown', this.#onKeyDown);
+      this.addEventListener('dragstart', this.#onDragStart);
+      this.addEventListener('dragover', this.#onDragOver);
+      this.addEventListener('drop', this.#onDrop);
+      this.addEventListener('dragend', this.#onDragEnd);
     }
 
     /** Etiqueta del árbol en el idioma heredado (repinta al cambiar `lang`). */
     override actualizado(): void {
       this.shadowRoot!.querySelector('.tree')!.setAttribute('aria-label', this.t('arbol'));
+      this.estado('reorderable', this.reorderable);
+      this.#pintarArrastrable();
     }
 
     override onConnected() {
@@ -91,6 +134,9 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
       // por JS o templates que se hidratan tras el connect).
       this.#syncObserver = new MutationObserver(() => this.#syncRoots());
       this.#syncObserver.observe(this, { childList: true, subtree: true });
+      // El orden guardado se restaura (si lo hay): la promesa avisa de cuándo está.
+      const inicial = ordenActual(this).join('|');
+      this.restauracion = this.#restaurar(inicial);
     }
 
     override onDisconnected() {
@@ -116,6 +162,11 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
     set selection(v: 'none' | 'single' | 'leaf' | 'multiple' | null | undefined) {
       if (v == null) this.removeAttribute('selection');
       else if ((VALID_SELECTION as readonly string[]).includes(v)) this.setAttribute('selection', v);
+    }
+
+    /** El orden actual del árbol (las rutas de los items con `id`). */
+    get order(): string[] {
+      return ordenActual(this);
     }
 
     // ---- private ----
@@ -151,6 +202,7 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
         }
       });
       if (this.hasAttribute('expanded')) this.#syncExpansion();
+      this.#pintarArrastrable();
     }
 
     #depthOf(item: HTMLElement): number {
@@ -187,6 +239,238 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
       return this.#allItems().filter((it: HTMLElement) => it.hasAttribute('selected'));
     }
 
+    /** Los items se pueden arrastrar solo si el árbol es reordenable. */
+    #pintarArrastrable(): void {
+      for (const item of this.#allItems()) {
+        item.draggable = this.reorderable && !item.hasAttribute('disabled');
+      }
+    }
+
+    // ---- arrastre ----
+
+    /** El item (del árbol) que hay bajo un nodo del evento. */
+    #itemDe(nodo: EventTarget | null): HTMLElement | null {
+      if (!(nodo instanceof Element)) return null;
+      const item = nodo.closest('iswc-tree-item');
+      if (!(item instanceof HTMLElement)) return null;
+      return this.contains(item) ? item : null;
+    }
+
+    /** Un item no puede soltarse dentro de sí mismo ni dentro de su propio descendiente. */
+    #esDescendiente(ancestro: HTMLElement, item: HTMLElement): boolean {
+      return item !== ancestro && ancestro.contains(item);
+    }
+
+    /** Dónde caería el arrastre según la posición del puntero sobre el item. */
+    #modoDeSoltar(e: DragEvent, item: HTMLElement): ModoSoltar {
+      const rect = item.getBoundingClientRect();
+      if (rect.height <= 0) return 'before';
+      const ratio = (e.clientY - rect.top) / rect.height;
+      if (this.allowNesting && ratio > 0.35 && ratio < 0.65) return 'inside';
+      return ratio < 0.5 ? 'before' : 'after';
+    }
+
+    /** Marca el item destino del arrastre (solo uno a la vez). */
+    #marcarDestino(item: HTMLElement, modo: ModoSoltar): void {
+      if (this.#dropTarget && this.#dropTarget !== item) this.#dropTarget.removeAttribute('data-drop');
+      this.#dropTarget = item;
+      item.setAttribute('data-drop', modo);
+    }
+
+    #limpiarDestino(): void {
+      if (this.#dropTarget) this.#dropTarget.removeAttribute('data-drop');
+      this.#dropTarget = null;
+    }
+
+    #onDragStart = (e: DragEvent) => {
+      if (!this.reorderable) {
+        e.preventDefault();
+        return;
+      }
+      const item = this.#itemDe(e.target);
+      if (!item || item.hasAttribute('disabled')) {
+        e.preventDefault();
+        return;
+      }
+      this.#dragItem = item;
+      item.setAttribute('data-dragging', '');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', idDe(item));
+      }
+    };
+
+    #onDragOver = (e: DragEvent) => {
+      if (!this.reorderable || !this.#dragItem) return;
+      const item = this.#itemDe(e.target);
+      if (!item || item === this.#dragItem || this.#esDescendiente(item, this.#dragItem)) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      this.#marcarDestino(item, this.#modoDeSoltar(e, item));
+    };
+
+    #onDrop = (e: DragEvent) => {
+      if (!this.reorderable || !this.#dragItem) return;
+      const origen = this.#dragItem;
+      const item = this.#itemDe(e.target);
+      if (!item || item === origen || this.#esDescendiente(item, origen)) {
+        this.#limpiarArrastre();
+        return;
+      }
+      e.preventDefault();
+      this.#mover(origen, item, this.#modoDeSoltar(e, item));
+      this.#limpiarArrastre();
+    };
+
+    #onDragEnd = () => {
+      this.#limpiarArrastre();
+    };
+
+    #limpiarArrastre(): void {
+      if (this.#dragItem) this.#dragItem.removeAttribute('data-dragging');
+      this.#dragItem = null;
+      this.#limpiarDestino();
+    }
+
+    /**
+     * Mueve un item: antes o después de otro, o dentro de otro (anidado).
+     * El movimiento se hace en el DOM (los items viven en el light DOM del árbol).
+     */
+    #mover(origen: HTMLElement, destino: HTMLElement, modo: ModoSoltar): void {
+      if (modo === 'inside') {
+        destino.appendChild(origen);
+        origen.setAttribute('slot', 'children');
+        if (!destino.hasAttribute('expanded')) destino.setAttribute('expanded', '');
+      } else {
+        const padre = destino.parentElement;
+        if (!padre) return;
+        const referencia = modo === 'before' ? destino : destino.nextSibling;
+        padre.insertBefore(origen, referencia);
+      }
+      sincronizarSlots(this);
+      this.#syncRoots();
+      const order = ordenActual(this);
+      emit(this, 'iswc-tree-reorder', { item: origen, parent: origen.parentElement, order });
+      this.#anunciar(this.t('ordenMovido', this.#nombreDe(origen), this.#dondeDe(origen)));
+      void this.#guardar();
+    }
+
+    /** El nombre legible de un item (su texto). */
+    #nombreDe(item: HTMLElement): string {
+      return (item.textContent ?? '').trim().slice(0, 60);
+    }
+
+    /** Dónde ha quedado el item (para el anuncio del lector de pantalla). */
+    #dondeDe(item: HTMLElement): string {
+      const padre = item.parentElement;
+      if (!padre || padre === this) return 'al principio';
+      const hermanos = itemsDe(padre);
+      const i = hermanos.indexOf(item);
+      if (i === 0) return 'al principio de su grupo';
+      if (i === hermanos.length - 1) return 'al final de su grupo';
+      return `a la posición ${i + 1} de su grupo`;
+    }
+
+    // ---- teclado (reordenar sin ratón) ----
+
+    #moverEntreHermanos(item: HTMLElement, delta: number): void {
+      const padre = item.parentElement;
+      if (!padre) return;
+      const hermanos = itemsDe(padre);
+      const i = hermanos.indexOf(item);
+      const j = i + delta;
+      if (i === -1 || j < 0 || j >= hermanos.length) {
+        this.#anunciar(this.t('ordenExtremo', this.#nombreDe(item)));
+        return;
+      }
+      const referencia: Node | null = delta < 0 ? (hermanos[j] ?? null) : (hermanos[j + 1] ?? null);
+      padre.insertBefore(item, referencia);
+      this.#syncRoots();
+      const order = ordenActual(this);
+      emit(this, 'iswc-tree-reorder', { item, parent: padre, order });
+      this.#anunciar(this.t('ordenMovido', this.#nombreDe(item), this.#dondeDe(item)));
+      void this.#guardar();
+      item.focus();
+    }
+
+    /** Anida el item dentro del hermano anterior. */
+    #anidar(item: HTMLElement): void {
+      const padre = item.parentElement;
+      if (!padre) return;
+      const hermanos = itemsDe(padre);
+      const i = hermanos.indexOf(item);
+      if (i <= 0) {
+        this.#anunciar(this.t('ordenExtremo', this.#nombreDe(item)));
+        return;
+      }
+      const nuevoPadre = hermanos[i - 1]!;
+      this.#mover(item, nuevoPadre, 'inside');
+      item.focus();
+    }
+
+    /** Saca el item del grupo: queda como hermano de su padre. */
+    #sacar(item: HTMLElement): void {
+      const padre = item.parentElement;
+      if (!padre || padre === this) {
+        this.#anunciar(this.t('ordenExtremo', this.#nombreDe(item)));
+        return;
+      }
+      const abuelo = padre.parentElement;
+      if (!abuelo) return;
+      this.#mover(item, padre, 'after');
+      item.focus();
+    }
+
+    // ---- guardado (base de datos del navegador: motor de DER) ----
+
+    /** Recupera el orden guardado (si lo hay) y lo aplica al árbol. */
+    async #restaurar(inicial: string): Promise<void> {
+      const clave = this.storeKey;
+      if (!clave) return;
+      try {
+        const orden = await leerOrden(clave);
+        if (!orden || !orden.length) return;
+        // Si el usuario ya movió algo mientras se leía el guardado, su orden gana.
+        if (ordenActual(this).join('|') !== inicial) return;
+        aplicarOrden(this, orden);
+        this.#syncRoots();
+        emit(this, 'iswc-tree-restored', { key: clave, order: orden });
+        this.#anunciar(this.t('ordenRestaurado'));
+      } catch {
+        this.#anunciar(this.t('ordenNoGuardado'));
+      }
+    }
+
+    /** El orden guardado de este árbol en la base de datos del navegador (`null` si no hay). */
+    async ordenGuardado(): Promise<string[] | null> {
+      return leerOrden(this.storeKey);
+    }
+
+    /** Borra el orden guardado de este árbol (el árbol vuelve al orden que tenga en el DOM). */
+    async borrarOrdenGuardado(): Promise<void> {
+      await borrarOrden(this.storeKey);
+    }
+
+    /** Guarda el orden actual del árbol. */
+    async #guardar(): Promise<void> {
+      const clave = this.storeKey;
+      if (!clave) return;
+      const order = ordenActual(this);
+      try {
+        await guardarOrden(clave, order);
+        emit(this, 'iswc-tree-saved', { key: clave, order });
+        this.#anunciar(this.t('ordenGuardado'));
+      } catch {
+        this.#anunciar(this.t('ordenNoGuardado'));
+      }
+    }
+
+    /** Anuncia un cambio a los lectores de pantalla (región `role="status"`). */
+    #anunciar(texto: string): void {
+      const live = this.shadowRoot!.querySelector<HTMLElement>('.live');
+      if (live) live.textContent = texto;
+    }
+
     #onClick = (e: PointerEvent) => {
       if (!(e.target instanceof Element)) return;
       // El chevrón vive en el shadow del ítem: e.target ya viene reapuntado al host.
@@ -210,6 +494,29 @@ import type { TreeEventos } from './schemas/tree.schemas.js';
       const item = e.target.closest('iswc-tree-item');
       if (!(item instanceof HTMLElement)) return;
       if (!item) return;
+      // Reordenar con el teclado: Alt + flechas (el árbol navegable sigue igual).
+      if (e.altKey && this.reorderable) {
+        if (e.key === 'ArrowUp') {
+          this.#moverEntreHermanos(item, -1);
+          e.preventDefault();
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          this.#moverEntreHermanos(item, 1);
+          e.preventDefault();
+          return;
+        }
+        if (e.key === 'ArrowRight' && this.allowNesting) {
+          this.#anidar(item);
+          e.preventDefault();
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          this.#sacar(item);
+          e.preventDefault();
+          return;
+        }
+      }
       const visible = this.#visibleItems();
       const idx = visible.indexOf(item);
       if (idx === -1) return;

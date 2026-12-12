@@ -22,6 +22,8 @@ const VISTA_KIT = ['iswc-icon'];
 const VISTA_APP = ['iswm-estudio-medios', 'iswc-card', 'iswc-tag', 'iswc-figure', 'iswc-person', 'iswc-qrcode'];
 // Registradores de los plugins absorbidos (iswc-medios → iswm, iswc-views → iswv): alias del loader único.
 const ALIAS_LOADERS = ['iswmLoader', 'iswvLoader'];
+// El motor de DER para el navegador (IndexedDB con `localStorage` como respaldo), por CDN con el SHA pinado.
+const URL_DER_NAVEGADOR = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js';
 const raiz = join(import.meta.dirname!, '..', '..');
 const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { version?: string }).version ?? '0.1.0';
 
@@ -36,7 +38,15 @@ const opts = {
     // La vista «estudio» (su página aislada) y su página de demo (la vista en el playground).
     { archivo: 'view/estudio/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
     { archivo: 'demo/estudio/index.html', kit: VISTA_KIT, app: [...VISTA_APP, MODULO_ARRANQUE] },
+    // La página de prueba del árbol (el orden con arrastre y su guardado en la base de datos del navegador).
+    { archivo: 'view/tree/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
+    // El índice de prueba del kit (la lista de páginas de prueba).
+    { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
+  // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo
+  // queda EXTERNO (lo resuelve el import map de la página) y la página lo declara en su import map.
+  externos: ['@der/navegador'],
+  importMap: { '@der/navegador': URL_DER_NAVEGADOR },
   // `registra`: los tags que publica la LIB y NO llevan su prefijo (los del kit: `iswc-*`). El loader del kit
   // los enruta con esta lista (protocolo 17, seccion 2.2). Se rellena sola: `APP_TAGS` es el registro de la LIB.
   // `TAGS_ALIAS` son los tags que ya no son componentes (el puente de los nombres viejos): se siguen enrutando.

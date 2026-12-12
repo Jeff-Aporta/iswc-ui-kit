@@ -4,4 +4,10 @@
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TreeEventos = { 'iswc-tree-toggle': { item: HTMLElement; expanded: boolean }; 'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] } };
+export type TreeEventos = {
+  'iswc-tree-toggle': { item: HTMLElement; expanded: boolean };
+  'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] };
+  'iswc-tree-reorder': { item: HTMLElement; parent: HTMLElement | null; order: string[] };
+  'iswc-tree-saved': { key: string; order: string[] };
+  'iswc-tree-restored': { key: string; order: string[] };
+};

@@ -16,6 +16,21 @@
       "name": "iswc-tree-select",
       "detail": "{ item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] }",
       "cancelable": false
+    },
+    {
+      "name": "iswc-tree-reorder",
+      "detail": "{ item: HTMLElement; parent: HTMLElement | null; order: string[] }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-tree-saved",
+      "detail": "{ key: string; order: string[] }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-tree-restored",
+      "detail": "{ key: string; order: string[] }",
+      "cancelable": false
     }
   ],
   "sections": [
@@ -265,6 +280,35 @@
       ]
     },
     {
+      "id": "reorden",
+      "title": "El orden se rearrange y se guarda",
+      "lede": "Con <code class=\"code\">reorderable</code> el orden se cambia arrastrando (o con <code class=\"code\">Alt</code>+<kbd>↑</kbd>/<kbd>↓</kbd>); con <code class=\"code\">store-key</code> el orden se guarda en la base de datos del navegador (motor de DER) y vuelve al recargar.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-tree id=\"tree5\" selection=\"single\" reorderable allow-nesting store-key=\"galeria-tree\">",
+            "            <iswc-tree-item id=\"galeria-bebidas\" expanded>",
+            "              <iswc-icon slot=\"icon\" icon=\"mdi:cup\"></iswc-icon>",
+            "              Bebidas",
+            "              <iswc-tree-item id=\"galeria-agua\">Agua</iswc-tree-item>",
+            "              <iswc-tree-item id=\"galeria-cafe\">Café</iswc-tree-item>",
+            "            </iswc-tree-item>",
+            "            <iswc-tree-item id=\"galeria-entrantes\">",
+            "              <iswc-icon slot=\"icon\" icon=\"mdi:food-apple\"></iswc-icon>",
+            "              Entrantes",
+            "            </iswc-tree-item>",
+            "            <iswc-tree-item id=\"galeria-postres\">",
+            "              <iswc-icon slot=\"icon\" icon=\"mdi:cupcake\"></iswc-icon>",
+            "              Postres",
+            "            </iswc-tree-item>",
+            "          </iswc-tree>",
+            "          <p class=\"lede\">Arrastra un item: el orden se guarda solo (la base de datos del navegador).</p>"
+          ]
+        }
+      ]
+    },
+    {
       "id": "reference",
       "title": "Referencia",
       "blocks": [
@@ -286,6 +330,18 @@
             [
               "<code>expanded</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
               "Inicia todos los nodos expandidos. (valor por defecto)"
+            ],
+            [
+              "<code>reorderable</code>",
+              "El orden se rearrange (arrastre y teclado)."
+            ],
+            [
+              "<code>store-key</code>",
+              "Clave del guardado del orden en la base de datos del navegador (motor de DER)."
+            ],
+            [
+              "<code>allow-nesting</code>",
+              "El arrastre puede anidar un item dentro de otro."
             ]
           ]
         },
@@ -336,6 +392,18 @@
             [
               "<code>iswc-tree-toggle</code>",
               "Expande/colapsa. <code>detail: { item, expanded }</code>."
+            ],
+            [
+              "<code>iswc-tree-reorder</code>",
+              "El orden cambió. <code>detail: { item, parent, order }</code>."
+            ],
+            [
+              "<code>iswc-tree-saved</code>",
+              "El orden quedó guardado. <code>detail: { key, order }</code>."
+            ],
+            [
+              "<code>iswc-tree-restored</code>",
+              "Se aplicó el orden guardado. <code>detail: { key, order }</code>."
             ]
           ]
         }
@@ -372,6 +440,24 @@
             "desc": "El nodo está expandido."
           },
           {
+            "name": "<code>reorderable</code>",
+            "type": "boolean",
+            "default": "false",
+            "desc": "El orden se rearrange (arrastre y teclado)."
+          },
+          {
+            "name": "<code>store-key</code>",
+            "type": "string",
+            "default": "",
+            "desc": "Clave del guardado del orden en la base de datos del navegador (motor de DER)."
+          },
+          {
+            "name": "<code>allow-nesting</code>",
+            "type": "boolean",
+            "default": "false",
+            "desc": "El arrastre puede anidar un item dentro de otro."
+          },
+          {
             "name": "<code>selected</code>",
             "type": "boolean",
             "default": "false",
@@ -400,6 +486,18 @@
           {
             "evento": "<code>iswc-tree-toggle</code>",
             "cuando": "Expande/colapsa. <code>detail: { item, expanded }</code>."
+          },
+          {
+            "evento": "<code>iswc-tree-reorder</code>",
+            "cuando": "El orden cambió. <code>detail: { item, parent, order }</code>."
+          },
+          {
+            "evento": "<code>iswc-tree-saved</code>",
+            "cuando": "El orden quedó guardado. <code>detail: { key, order }</code>."
+          },
+          {
+            "evento": "<code>iswc-tree-restored</code>",
+            "cuando": "Se aplicó el orden guardado. <code>detail: { key, order }</code>."
           }
         ]
       },

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol con arrastre y guardado · iswc-tree</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del árbol: el orden de las categorías se rearrange (arrastre o teclado) y se guarda. -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=td8y03">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=kietxr"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del árbol: siembra las categorías en la base de datos del navegador (motor de DER
+  // por CDN, con el SHA pinado) y pinta el árbol con el guardado del orden conectado.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 6000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-icon', 'iswc-tree');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // Las categorías de la carta (la app de la carta: sus datos son suyos, el árbol solo pinta y ordena).
+    const ENTIDADES = [{
+      plural: 'categorias',
+      singular: 'categoria',
+      schema: {
+        columns: {
+          id: { type: 'string', pk: true, length: 40 },
+          nombre: { type: 'string', length: 60 },
+          icono: { type: 'string', length: 40 },
+          orden: { type: 'int' },
+        },
+      },
+    }];
+    const motor = await (async () => {
+      const m = crearMotorNavegador({ base: 'iswc-demo-carta', entidades: ENTIDADES });
+      await m.abrir();
+      return m;
+    })();
+
+    const CATEGORIAS = [
+      { id: 'bebidas', nombre: 'Bebidas', icono: 'mdi:cup', orden: 1 },
+      { id: 'entrantes', nombre: 'Entrantes', icono: 'mdi:food-apple', orden: 2 },
+      { id: 'principales', nombre: 'Principales', icono: 'mdi:food-steak', orden: 3 },
+      { id: 'postres', nombre: 'Postres', icono: 'mdi:cupcake', orden: 4 },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las categorías de la carta.
+    const sembradas = await motor.listar('categorias');
+    if (!sembradas.length) {
+      for (const c of CATEGORIAS) await motor.insertar('categorias', { ...c });
+    }
+    const categorias = (await motor.listar('categorias')).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
+
+    // El árbol: se construye DESACOPLADO y se enchufa cuando ya tiene los items (así el guardado
+    // del orden se restaura con los items en su sitio).
+    const arbol = document.createElement('iswc-tree');
+    arbol.setAttribute('selection', 'single');
+    arbol.setAttribute('expanded', '');
+    arbol.setAttribute('reorderable', '');
+    arbol.setAttribute('allow-nesting', '');
+    arbol.setAttribute('store-key', 'carta-demo');
+    for (const c of categorias) {
+      const item = document.createElement('iswc-tree-item');
+      item.setAttribute('id', c.id);
+      const icono = document.createElement('iswc-icon');
+      icono.setAttribute('slot', 'icon');
+      icono.setAttribute('icon', c.icono);
+      item.appendChild(icono);
+      item.appendChild(document.createTextNode(c.nombre));
+      arbol.appendChild(item);
+    }
+
+    // El log de eventos (lo que ve el usuario: el árbol avisa de cada movimiento).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    arbol.addEventListener('iswc-tree-reorder', (e) => {
+      anotar(`orden movido: ${e.detail.order.join(' · ')}`);
+    });
+    arbol.addEventListener('iswc-tree-saved', (e) => {
+      anotar(`orden guardado (${e.detail.key}): ${e.detail.order.join(' · ')}`);
+    });
+    arbol.addEventListener('iswc-tree-restored', (e) => {
+      anotar(`orden restaurado (${e.detail.key}): ${e.detail.order.join(' · ')}`);
+    });
+
+    document.getElementById('caja').appendChild(arbol);
+
+    // El árbol ya está en la página: se espera a que restaure el orden guardado (si lo hay).
+    await arbol.restauracion;
+
+    // Lectura y borrado del orden guardado (la tabla del árbol), para la prueba e2e y para el botón.
+    globalThis.leerOrdenGuardado = async () => await arbol.ordenGuardado();
+    globalThis.borrarOrdenGuardado = async () => await arbol.borrarOrdenGuardado();
+    globalThis.arbolCarta = arbol;
+
+    document.getElementById('restablecer').addEventListener('click', async () => {
+      await globalThis.borrarOrdenGuardado();
+      location.reload();
+    });
+
+    document.documentElement.dataset.treeReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: 0.0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .caja { max-inline-size: 22em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-tree&gt;</code>: el orden de la carta se rearrange y se guarda</h1>
+    <p>Arrastra un item (o usa <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>) para cambiar el orden; el orden se guarda en la base de datos del navegador (motor de DER). Al recargar la página vuelve igual.</p>
+  </header>
+
+  <section>
+    <h2>Con guardado (<code>store-key="carta-demo"</code>)</h2>
+    <div class="caja" id="caja"></div>
+    <p><button type="button" id="restablecer">Restablecer el orden guardado</button></p>
+  </section>
+
+  <section>
+    <h2>Sin guardado (solo reordenar)</h2>
+    <div class="caja">
+      <iswc-tree selection="multiple" reorderable>
+        <iswc-tree-item id="sin-guardar-a" expanded>
+          <iswc-icon slot="icon" icon="mdi:folder"></iswc-icon>
+          Primero
+          <iswc-tree-item id="sin-guardar-a1">uno</iswc-tree-item>
+          <iswc-tree-item id="sin-guardar-a2">dos</iswc-tree-item>
+        </iswc-tree-item>
+        <iswc-tree-item id="sin-guardar-b">
+          <iswc-icon slot="icon" icon="mdi:folder"></iswc-icon>
+          Segundo
+        </iswc-tree-item>
+      </iswc-tree>
+    </div>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <div class="caja">
+      <iswc-tree selection="single">
+        <iswc-tree-item selected>seleccionado</iswc-tree-item>
+        <iswc-tree-item disabled>deshabilitado</iswc-tree-item>
+        <iswc-tree-item has-children expanded>
+          <iswc-icon slot="icon" icon="mdi:folder"></iswc-icon>
+          con hijos declarados
+        </iswc-tree-item>
+        <iswc-tree-item>
+          <iswc-icon slot="icon" icon="mdi:file-document"></iswc-icon>
+          hoja
+        </iswc-tree-item>
+      </iswc-tree>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>
