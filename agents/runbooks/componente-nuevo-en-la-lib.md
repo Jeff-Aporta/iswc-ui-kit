@@ -18,6 +18,8 @@ disparadores:
   - prueba de entrega
   - iswc-order-void
   - anulacion de orden
+  - iswc-ai-chat-panel
+  - panel de pregunta y respuesta
 ---
 
 # Runbook: crear un componente nuevo en la LIB (iswc-ui-kit)
@@ -80,6 +82,11 @@ datos del navegador —la MISMA entidad `documento_fiscal` que el documento, def
 Y `componente-order-void` (13-dic-2026, Ola 13): `<iswc-order-void>` (la anulación de una orden CERRADA: avisa de lo
 que va a pasar, pide el motivo OBLIGATORIO y, al anular, reinicia sus pagos —vuelven a `pendiente`—; la anulación
 se guarda en la base de datos del navegador con el motivo, la fecha y los pagos reiniciados).
+
+Y `componente-ai-chat-panel` (13-dic-2026, Ola 13): `<iswc-ai-chat-panel>` (el panel de pregunta y respuesta sobre los
+datos del negocio: la persona pregunta en lenguaje natural y la respuesta trae el dato y el gráfico que lo respalda;
+es de SOLO LECTURA —lee la conversación de la base de datos del navegador y nunca escribe— y REUSA la conversación y
+el gráfico que ya usa `<iswc-ai-tool>`).
 
 ## Rutas por equipo
 
@@ -724,6 +731,23 @@ consumen: la union, no la copia.
 4. **Un helper no puede llamarse como una variable local del mismo nombre**: un helper `boton()` y una
    `const boton = await boton('#x')` en la misma prueba dan «Cannot access 'boton' before initialization» (el
    `const` se adelanta al helper). El helper se llama distinto (`estadoBoton`).
+
+### Paso 8 veintiocho — Cuatro trampas del panel de pregunta y respuesta (13-dic-2026, `componente-ai-chat-panel`)
+
+1. **Una pieza que LEE la base de datos al conectar necesita que la página siembre ANTES**: si la página carga el
+   componente (`await L.load('<tag>')`) antes de sembrar, la pieza lee la base vacía y se queda así (la lectura es
+   al conectar: no hay relectura sola). En la página, primero se siembra y DESPUÉS se carga el tag; si la app
+   guarda la respuesta después, la pieza la trae con `reload()` (la pieza es de SOLO LECTURA: no escribe).
+2. **La plantilla `html` acepta un NODO como hijo (no solo texto)**: el gráfico se inyecta con el nodo que da el
+   motor de gráficas (`graficoDe(series, tipo)`: un `<figure>` con su SVG) y la plantilla lo inserta tal cual. Ese
+   nodo se GUARDA en un `Map` por id de mensaje: si se crea en cada `render()`, el gráfico se redibuja en cada
+   pintado (y el `aria-label` del SVG cambia de nodo).
+3. **`this.emit` del molde reactivo NO admite el tipo genérico** (el kit llega minificado por CDN, sin tipos):
+   `this.emit<T>('iswc-ai-chat-question', …)` da TS2558 («Expected 0 type arguments, but got 1»). El tipo va en
+   `declare static events` (el tipo de los eventos, en `schemas/<tag>.schemas.ts`) y la llamada va sin genérico.
+4. **Los componentes de la LIB se piden por ruta RELATIVA**: el `<iswc-input>` y el `<iswc-button>` del panel se
+   importan desde su carpeta (`import '../../iswu/forms/input';`), como hace `<iswc-ai-tool>` (el núcleo ya no los
+   publica); y se declaran en `static override deps` para que el loader los pida al conectar.
 
 
 ## Si no hay red (el VPS sin salida)
