@@ -344,6 +344,19 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    `selector .acciones button[data-estado="..."]`, y si el que se quiere está deshabilitado, se pulsa antes otro
    que no lo esté (el estado del botón es parte del modelo, no un detalle de la prueba).
 
+### Paso 8 undecies — Dos trampas más (13-dic-2026, `componente-courier-list`)
+
+1. **Sin red, los parciales SCSS se siembran del repo LOCAL del kit, pero del SHA PINADO (no del HEAD)**:
+   el checkout local puede estar en otro commit (el `HEAD` del repo del kit no es el pin de `deno.json`), así que
+   el fichero se saca con `git -C <kit> show <sha40>:src/styles/_kit.scss` (y igual con los ocho parciales que
+   lista `agents/scripts/vendor/vendor-scss.mjs`). La cabecera que espera el script va delante
+   (`// @vendor <fecha> Jeff-Aporta/is-webcomponents@<sha40> <origen>`): sin ella, el `vendor:scss` los vuelve a
+   bajar del CDN y se cae otra vez.
+2. **El rebase se puede cerrar con `git rebase --skip` en los commits GENERADOS**: el commit de las fuentes entra
+   con sus conflictos (`kit-tags.ts`, `demo/manifest.json` y `view/index.html`: se COMBINAN las dos partes, nunca
+   se elige una), y los commits del `dist/` y de las vistas se SALTAN (`git rebase --skip`): con las fuentes ya
+   fusionadas, `deno task build` rehace el `dist/` entero y las 27 vistas (los `?v=` y los `_chunks` se regeneran
+   solos). Al final, un commit de `dist` con el resultado.
 
 ## Si no hay red (el VPS sin salida)
 
