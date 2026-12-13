@@ -57,6 +57,17 @@ async function esperarMensajes(esperados: number, ms = 10_000): Promise<number> 
   return actual;
 }
 
+/** Abre el panel de la IA si no está abierto (el botón de abrir lo abre). */
+async function abrirPanel(): Promise<void> {
+  const abierto = await pagina!.evaluate(() => {
+    const ia = document.querySelector('#ia') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+    return !!ia?.shadowRoot?.querySelector('iswc-drawer[open]');
+  });
+  if (abierto) return;
+  await pagina!.locator('#ia iswc-button.abrir').click();
+  await pagina!.waitForSelector('#ia iswc-drawer[open]', { timeout: 30_000 });
+}
+
 export default definirPruebas([
   {
     nombre: 'W-AI-01 el botón de IA abre el panel y la respuesta trae su gráfico',
@@ -94,6 +105,7 @@ export default definirPruebas([
     nombre: 'W-AI-02 la pregunta se responde con su gráfico y la conversación se guarda',
     categoria: 'what',
     async correr({ expect }) {
+      await abrirPanel();
       await pagina!.evaluate(() => {
         const ia = document.querySelector('#ia') as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
         const campo = ia?.shadowRoot?.querySelector('iswc-input.pregunta') as (HTMLElement & { value: string }) | null;
@@ -115,6 +127,19 @@ export default definirPruebas([
     nombre: 'W-AI-03 tras recargar, la conversación sigue ahí con su gráfico',
     categoria: 'what',
     async correr({ expect }) {
+      // La prueba es independiente: si la pregunta no esta escrita (la escribio otro test), se escribe
+      // aqui; si el panel esta cerrado, se abre.
+      await abrirPanel();
+      if ((await mensajesEnPantalla()) < 4) {
+        await pagina!.evaluate(() => {
+          const ia = document.querySelector('#ia') as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
+          const campo = ia?.shadowRoot?.querySelector('iswc-input.pregunta') as (HTMLElement & { value: string }) | null;
+          if (!campo) throw new Error('no hay campo de pregunta');
+          campo.value = '¿Qué se sirvió hoy?';
+        });
+        await pagina!.locator('#ia iswc-button.enviar').click();
+        await esperarMensajes(4);
+      }
       await pagina!.reload({ waitUntil: 'load' });
       await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-ai-tool-ready'), null, { timeout: 20_000 });
       await pagina!.locator('#ia iswc-button.abrir').click();

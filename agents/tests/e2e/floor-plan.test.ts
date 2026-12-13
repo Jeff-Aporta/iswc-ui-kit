@@ -176,6 +176,13 @@ export default definirPruebas([
       const antes = (await mesas()).find((m) => m.id === 'm1');
       await pagina!.reload({ waitUntil: 'load' });
       await esperarPlano();
+      // El plano pinta primero la semilla y después la base de datos: se espera a que llegue la posición.
+      await pagina!.waitForFunction((x) => {
+        const plano = document.querySelector('#plano') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+        const mesa = plano?.shadowRoot?.querySelector('.mesa[data-id="m1"]') as HTMLElement | null;
+        const left = Number.parseFloat(mesa?.style.left ?? '0');
+        return Number.isFinite(left) && Math.abs(left - x) < 1;
+      }, posicion(antes), { timeout: 15_000 }).catch(() => {});
       const despues = (await mesas()).find((m) => m.id === 'm1');
       expect('la mesa 1 sigue movida tras recargar', posicion(antes) === posicion(despues), `left: ${antes?.left} → ${despues?.left}`);
       const m3 = (await mesas()).find((m) => m.id === 'm3');
