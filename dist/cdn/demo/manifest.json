@@ -276,6 +276,10 @@
     "file": "../src/js/components/iswu/layout/flex-layout.json?v=1ad1478f"
   },
   {
+    "tag": "iswc-floor-plan",
+    "file": "../src/js/components/iswu/layout/floor-plan.json?v=a46d7efc"
+  },
+  {
     "tag": "iswc-grid-layout",
     "file": "../src/js/components/iswu/layout/grid-layout.json?v=56305817"
   },
