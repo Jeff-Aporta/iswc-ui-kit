@@ -232,6 +232,21 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    pruebas saltadas por cooldown. Para una corrida real: `deno run -A agents/scripts/gate/e2e/run.ts
    --sin-cooldown` (o `TEST_COOLDOWN=0`).
 
+### Paso 8 quinquies — Tres trampas más (13-dic-2026, `componente-ticket-preview`)
+
+1. **La página de prueba es JavaScript PLANO, no TypeScript**: el `<script type="module">` de `view/<tag>/index.html`
+   lo ejecuta el navegador tal cual. Una anotación de TypeScript (`document.querySelector('#x') as HTMLElement`)
+   rompe la página con «Unexpected identifier 'as'» y la e2e se queda esperando `data-<tag>-ready` hasta que
+   expira el tiempo (20 s). Si hay que tipar algo, se hace en el `.ts` del componente, no en la página.
+2. **Una prop booleana con defecto `true` no se apaga con el atributo**: la presencia del atributo la ENCIENDE
+   (`imprimible="false"` la deja encendida). Y si la prop refleja, el reflejo escribe «false» en el atributo y la
+   vuelve a encender sola. Para poder apagarla: `@prop({ type: 'bool', reflect: false })` y se escribe la PROPIEDAD
+   (`el.imprimible = false`) desde la página o desde el anfitrión.
+3. **La espera de los datos sembrados pide los que TIENE la pieza, no los que hay en la tabla**: si la página
+   espera N ítems y la comanda solo trae M (los de otra comanda están en la misma tabla), la espera se agota (8 s)
+   y la página tarda lo mismo en marcar «listo»: la e2e pasa por el tiempo o falla. Se espera el número de la
+   comanda que se está pintando (y la e2e comprueba que los ítems son los de esa comanda).
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
