@@ -1,0 +1,154 @@
+@use 'kit' as *;
+/* <iswc-seat-panel> — el panel de una mesa: la cabecera (la pastilla y las acciones), el garzón, los comensales con su cuenta y el total. */
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  font-family: var(--iswc-font-family);
+  color: var(--iswc-text);
+  --_borde: var(--iswc-control-border);
+  --_fondo: var(--iswc-control-bg);
+  --_texto: var(--iswc-control-text);
+  --_suave: var(--iswc-text-soft);
+}
+
+/* La caja del panel. */
+.base {
+  display: grid;
+  gap: 0.75em;
+  box-sizing: border-box;
+  padding: 0.875em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--iswc-bg-elev);
+  color: var(--iswc-text);
+}
+
+/* La cabecera: la pastilla de la mesa y las acciones (abrir y cerrar). */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.375em;
+}
+
+/* Los botones de abrir y cerrar (los mismos controles del kit, con su foco). */
+.abrir,
+.cerrar {
+  @include reset-boton;
+  box-sizing: border-box;
+  min-block-size: var(--iswc-control-height);
+  padding: 0 0.75em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+  color: var(--_texto);
+  font: inherit;
+  font-size: 0.875em;
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+.cerrar {
+  border-color: var(--iswc-color-danger);
+  color: var(--iswc-color-danger);
+}
+
+/* Los garzones: uno por botón (el que atiende la mesa va marcado). */
+.garzones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375em;
+}
+
+.garzon {
+  @include reset-boton;
+  box-sizing: border-box;
+  min-block-size: var(--iswc-control-height);
+  padding: 0 0.625em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+  color: var(--_texto);
+  font: inherit;
+  font-size: 0.8125em;
+  line-height: 1;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--iswc-color-brand);
+    background: color-mix(in srgb, var(--iswc-color-brand) 16%, var(--iswc-bg-elev));
+  }
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+.sin-garzon {
+  font-size: 0.8125em;
+  color: var(--_suave);
+}
+
+/* Los comensales: el nombre y su cuenta. */
+.comensales {
+  display: grid;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comensal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.375em 0.5em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+}
+
+.nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* La cuenta del comensal (el importe, con su moneda). */
+.cuenta {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875em;
+  color: var(--_suave);
+}
+
+.vacio {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--_suave);
+}
+
+/* El total de la mesa. */
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  margin: 0;
+  padding-top: 0.5em;
+  border-top: 1px solid var(--_borde);
+  font-weight: 600;
+}
+
+.total-importe {
+  font-variant-numeric: tabular-nums;
+}

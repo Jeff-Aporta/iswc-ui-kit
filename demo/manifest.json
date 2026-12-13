@@ -316,6 +316,10 @@
     "file": "../src/js/components/iswu/layout/table-chip.json?v=824751d7"
   },
   {
+    "tag": "iswc-seat-panel",
+    "file": "../src/js/components/iswu/layout/seat-panel.json?v=dcf98aa4"
+  },
+  {
     "tag": "iswc-grid-layout",
     "file": "../src/js/components/iswu/layout/grid-layout.json?v=56305817"
   },

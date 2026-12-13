@@ -1,0 +1,257 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-seat-panel",
+  "category": "layout",
+  "title": "&lt;iswc-seat-panel&gt;",
+  "titleHtml": false,
+  "description": "El panel de una mesa: la abre y la cierra, le asigna el garzón y lista los comensales con su cuenta.",
+  "storageKey": "docs-iswc-seat-panel",
+  "events": [
+    {
+      "name": "iswc-seat-panel-open",
+      "detail": "{ mesa: string; garzon: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-seat-panel-close",
+      "detail": "{ mesa: string; total: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-seat-panel-garzon",
+      "detail": "{ mesa: string; garzon: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-seat-panel-change",
+      "detail": "{ mesa: string; estado: 'libre' | 'ocupada'; garzon: string; comensales: number; total: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": [
+        "El panel de una mesa: la pastilla de la mesa, el botón de abrir (o de cerrar), el garzón y los comensales con su cuenta.",
+        "Abajo va el total de la mesa."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-seat-panel id=\"panel1\" numero=\"3\" sector=\"terraza\"></iswc-seat-panel>",
+            "<p class=\"lede\">Abrir y cerrar la mesa, y elegir el garzón, avisan con sus eventos.</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "La mesa abierta muestra el botón de cerrar; la cerrada, el de abrir.",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>Sin comensales, la lista lo dice: <em>«Todavía no hay comensales sentados en la mesa»</em>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "La mesa, sus comensales, sus cuentas y los garzones viven en la base de datos del navegador (motor de DER por CDN, con el SHA pinado). La base manda sobre los atributos.",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>La cuenta de cada comensal se suma con las reglas del carrito (el precio por la cantidad, menos el descuento de la línea).</p>"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "Nombre de la base DER donde se lee y se guarda."
+            ],
+            [
+              "<code>mesa</code>",
+              "El id de la mesa del panel (vacío = la mesa sin id)."
+            ],
+            [
+              "<code>numero</code>",
+              "El número de la mesa (vacío = no se dice; la base manda)."
+            ],
+            [
+              "<code>sector</code>",
+              "El sector de la mesa (vacío = no se dice; la base manda)."
+            ],
+            [
+              "<code>garzones</code>",
+              "Los garzones que se pueden asignar (JSON; la base manda)."
+            ],
+            [
+              "<code>comensales</code>",
+              "Los comensales de la mesa (JSON; la base manda)."
+            ],
+            [
+              "<code>cuentas</code>",
+              "Las líneas de la cuenta de cada comensal (JSON; la base manda)."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda de las cuentas."
+            ],
+            [
+              "<code>decimals</code>",
+              "Los decimales de las cuentas."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-seat-panel-open</code>",
+              "Se abrió la mesa. <code>detail: { mesa, garzon }</code>."
+            ],
+            [
+              "<code>iswc-seat-panel-close</code>",
+              "Se cerró la mesa. <code>detail: { mesa, total }</code>."
+            ],
+            [
+              "<code>iswc-seat-panel-garzon</code>",
+              "Se asignó el garzón. <code>detail: { mesa, garzon }</code>."
+            ],
+            [
+              "<code>iswc-seat-panel-change</code>",
+              "Cambió el panel. <code>detail: { mesa, estado, garzon, comensales, total }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El panel de una mesa: la abre y la cierra, le asigna el garzón y lista los comensales con su cuenta.",
+          "Los datos salen de la base de datos del navegador (motor de DER, por CDN)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-seat-panel",
+            "desc": "Nombre de la base DER donde se lee y se guarda."
+          },
+          {
+            "name": "<code>mesa</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id de la mesa del panel (vacío = la mesa sin id)."
+          },
+          {
+            "name": "<code>numero</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El número de la mesa (vacío = no se dice; la base manda)."
+          },
+          {
+            "name": "<code>sector</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El sector de la mesa (vacío = no se dice; la base manda)."
+          },
+          {
+            "name": "<code>garzones</code>",
+            "type": "array",
+            "default": "[]",
+            "desc": "Los garzones que se pueden asignar (JSON; la base manda)."
+          },
+          {
+            "name": "<code>comensales</code>",
+            "type": "array",
+            "default": "[]",
+            "desc": "Los comensales de la mesa (JSON; la base manda)."
+          },
+          {
+            "name": "<code>cuentas</code>",
+            "type": "array",
+            "default": "[]",
+            "desc": "Las líneas de la cuenta de cada comensal (JSON; la base manda)."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de las cuentas."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales de las cuentas."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-seat-panel-open</code>",
+            "cuando": "Se abrió la mesa. <code>detail: { mesa, garzon }</code>."
+          },
+          {
+            "evento": "<code>iswc-seat-panel-close</code>",
+            "cuando": "Se cerró la mesa. <code>detail: { mesa, total }</code>."
+          },
+          {
+            "evento": "<code>iswc-seat-panel-garzon</code>",
+            "cuando": "Se asignó el garzón. <code>detail: { mesa, garzon }</code>."
+          },
+          {
+            "evento": "<code>iswc-seat-panel-change</code>",
+            "cuando": "Cambió el panel. <code>detail: { mesa, estado, garzon, comensales, total }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-seat-panel base=\"salon\" mesa=\"m2\"></iswc-seat-panel>",
+          "```",
+          "```js",
+          "panel.addEventListener('iswc-seat-panel-close', (e) => cobrar(e.detail.total));",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El panel de una mesa: abrir, cerrar, garzón y la cuenta de cada comensal · iswc-seat-panel</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del panel de mesa: las mesas, sus comensales, sus cuentas y los garzones se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-HVU2VLOX.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/layout/seat-panel.min.mjs?v=slts0e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/layout/table-chip.min.mjs?v=29xo3a">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=jecqz4">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=2g4sh3"></script>
+<!-- iswc:precarga:fin -->
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-seat-panel&gt;</code>: el panel de una mesa</h1>
+    <p>La mesa, sus comensales, sus cuentas y los garzones viven en la base de datos del navegador (motor de DER por CDN, con el SHA pinado). El panel abre y cierra la mesa, le asigna el garzón y lista los comensales con su cuenta.</p>
+  </header>
+
+  <section>
+    <h2>La mesa 2 (de la base de datos)</h2>
+    <iswc-seat-panel id="panel" base="iswc-demo-seat-panel" mesa="m2" locale="en-US"></iswc-seat-panel>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>La mesa 3, todavía cerrada y sin comensales</h2>
+    <iswc-seat-panel id="panel-vacia" base="iswc-demo-seat-panel" mesa="m3" locale="en-US"></iswc-seat-panel>
+  </section>
+
+  <section>
+    <h2>Variantes</h2>
+    <div class="fila">
+      <div>
+        <p>Sin mesa (solo los atributos):</p>
+        <iswc-seat-panel id="simple" numero="9" sector="barra" locale="en-US"></iswc-seat-panel>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+
+<script type="module">
+  // La página de prueba del panel de mesa: siembra la mesa, sus comensales, sus cuentas y los garzones en la base de
+  // datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el panel.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador del panel (la mesa, sus comensales, sus cuentas y los garzones).
+    const BASE = 'iswc-demo-seat-panel';
+    const ENTIDADES = [
+      {
+        plural: 'mesas',
+        singular: 'mesa',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            numero: { type: 'string', length: 20 },
+            capacidad: { type: 'int' },
+            comensales: { type: 'int' },
+            sector: { type: 'string', length: 40 },
+            estado: { type: 'string', length: 20 },
+            garzon_id: { type: 'string', length: 40 },
+          },
+        },
+      },
+      {
+        plural: 'comensales',
+        singular: 'comensal',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            mesa_id: { type: 'string', length: 40 },
+            nombre: { type: 'string', length: 60 },
+          },
+        },
+      },
+      {
+        plural: 'cuentas',
+        singular: 'cuenta',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            mesa_id: { type: 'string', length: 40 },
+            comensal_id: { type: 'string', length: 40 },
+            nombre: { type: 'string', length: 80 },
+            precio: { type: 'num' },
+            cantidad: { type: 'int' },
+            descuento: { type: 'num' },
+          },
+        },
+      },
+      {
+        plural: 'garzones',
+        singular: 'garzon',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 60 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Los datos del salón: dos mesas, tres comensales en la 2 y sus cuentas.
+    const MESAS = [
+      { id: 'm2', numero: '2', capacidad: 4, comensales: 3, sector: 'terraza', estado: 'ocupada', garzon_id: 'g1' },
+      { id: 'm3', numero: '3', capacidad: 4, comensales: 0, sector: 'terraza', estado: 'libre', garzon_id: '' },
+    ];
+    const GARZONES = [
+      { id: 'g1', nombre: 'Ana' },
+      { id: 'g2', nombre: 'Beto' },
+      { id: 'g3', nombre: 'Carla' },
+    ];
+    const COMENSALES = [
+      { id: 'c1', mesa_id: 'm2', nombre: 'Lucía' },
+      { id: 'c2', mesa_id: 'm2', nombre: 'Pedro' },
+      { id: 'c3', mesa_id: 'm2', nombre: 'Sara' },
+    ];
+    const CUENTAS = [
+      { id: 'k1', mesa_id: 'm2', comensal_id: 'c1', nombre: 'Sopa', precio: 12.5, cantidad: 1, descuento: 0 },
+      { id: 'k2', mesa_id: 'm2', comensal_id: 'c1', nombre: 'Jugo', precio: 4, cantidad: 2, descuento: 0 },
+      { id: 'k3', mesa_id: 'm2', comensal_id: 'c2', nombre: 'Arroz', precio: 18, cantidad: 1, descuento: 3 },
+      { id: 'k4', mesa_id: 'm2', comensal_id: 'c3', nombre: 'Café', precio: 3, cantidad: 1, descuento: 0 },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran los datos del salón.
+    const sembradas = await motor.listar('mesas');
+    if (!sembradas.length) {
+      for (const mesa of MESAS) await motor.insertar('mesas', { ...mesa });
+      for (const garzon of GARZONES) await motor.insertar('garzones', { ...garzon });
+      for (const comensal of COMENSALES) await motor.insertar('comensales', { ...comensal });
+      for (const cuenta of CUENTAS) await motor.insertar('cuentas', { ...cuenta });
+    }
+
+    // El log (lo que ve la persona: lo que pasa en la mesa).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+
+    // El componente se carga DESPUÉS de la siembra: así el panel lee la mesa de la base de datos.
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-seat-panel');
+
+    // Los eventos del panel (lo que ve la persona).
+    const panel = document.getElementById('panel');
+    panel.addEventListener('iswc-seat-panel-open', (e) => {
+      anotar(`abierta: mesa ${e.detail.mesa} · garzón ${e.detail.garzon || '—'}`);
+    });
+    panel.addEventListener('iswc-seat-panel-close', (e) => {
+      anotar(`cerrada: mesa ${e.detail.mesa} · total ${e.detail.total}`);
+    });
+    panel.addEventListener('iswc-seat-panel-garzon', (e) => {
+      anotar(`garzón: mesa ${e.detail.mesa} · ${e.detail.garzon}`);
+    });
+    panel.addEventListener('iswc-seat-panel-change', (e) => {
+      anotar(`cambió: ${e.detail.estado} · ${e.detail.comensales} comensales · total ${e.detail.total}`);
+    });
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseSeatPanel = BASE;
+    globalThis.mesasSeatPanel = MESAS;
+    globalThis.leerMesasSeatPanel = async () => await motor.listar('mesas');
+
+    // El panel se lee de la base de datos al conectar: se espera a que tenga los comensales.
+    const esperarPanel = async () => {
+      for (let intento = 0; intento < 100; intento += 1) {
+        const sombra = panel.shadowRoot;
+        const comensales = sombra?.querySelectorAll('.comensal')?.length ?? 0;
+        const total = sombra?.querySelector('.total-importe')?.textContent?.trim() ?? '';
+        if (comensales === 3 && total !== '') return true;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return false;
+    };
+    await esperarPanel();
+
+    document.documentElement.dataset.seatPanelReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+</body>
+</html>
