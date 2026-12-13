@@ -76,6 +76,8 @@ const opts = {
     { archivo: 'view/ticket-preview/index.html', kit: VISTA_KIT, app: ['iswc-ticket-preview', MODULO_ARRANQUE] },
     // La página de prueba del tablero de la cocina (las columnas por estación, el cronómetro y el «listo»).
     { archivo: 'view/kds-board/index.html', kit: VISTA_KIT, app: ['iswc-kds-board', MODULO_ARRANQUE] },
+    // La página de prueba de la línea de comanda (el plato, la cantidad, la nota en rojo y el estado).
+    { archivo: 'view/ticket-item-row/index.html', kit: VISTA_KIT, app: ['iswc-ticket-item-row', MODULO_ARRANQUE] },
     // La página de prueba de la bandeja de delivery (las columnas por estado, el canal y la aceptación automática).
     { archivo: 'view/delivery-board/index.html', kit: VISTA_KIT, app: ['iswc-delivery-board', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).

@@ -1,0 +1,229 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-ticket-item-row",
+  "category": "kds",
+  "title": "&lt;iswc-ticket-item-row&gt;",
+  "titleHtml": false,
+  "description": "La línea de comanda: el plato, la cantidad, la nota de cocción (en rojo) y el estado de preparación.",
+  "storageKey": "docs-iswc-ticket-item-row",
+  "events": [
+    {
+      "name": "iswc-ticket-item-load",
+      "detail": "{ id: string; estado: EstadoItem }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-ticket-item-state",
+      "detail": "{ id: string; estado: EstadoItem }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "La línea de comanda: el plato, la cantidad, la nota de cocción (en rojo) y el estado de preparación.",
+        "Los datos llegan por la propiedad <code class=\"code\">item</code> o por los atributos <code class=\"code\">plato</code>, <code class=\"code\">cantidad</code>, <code class=\"code\">nota</code> y <code class=\"code\">estado</code>,",
+        "o se leen de la base de datos del navegador (motor de DER, la misma tabla <code class=\"code\">comanda_items</code> del tablero de la cocina).",
+        "Emite <code class=\"code\">iswc-ticket-item-load</code> y <code class=\"code\">iswc-ticket-item-state</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-ticket-item-row id=\"linea\" plato=\"Lomo a la parrilla\" cantidad=\"2\" nota=\"Término medio\" estado=\"pendiente\"></iswc-ticket-item-row>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:plato",
+              "label": "plato"
+            },
+            {
+              "control": "number",
+              "prop": "attr:cantidad",
+              "label": "cantidad"
+            },
+            {
+              "control": "text",
+              "prop": "attr:nota",
+              "label": "nota"
+            },
+            {
+              "control": "select",
+              "prop": "attr:estado",
+              "label": "estado",
+              "options": [
+                "pendiente",
+                "preparando",
+                "listo"
+              ],
+              "default": "pendiente"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "La línea con cada estado de preparación, y la línea que no tiene plato.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.5rem\">",
+            "            <iswc-ticket-item-row plato=\"Sopa de Patricio\" estado=\"pendiente\"></iswc-ticket-item-row>",
+            "            <iswc-ticket-item-row plato=\"Bandeja de mariscos\" cantidad=\"2\" nota=\"Alergia: camarón\" estado=\"preparando\"></iswc-ticket-item-row>",
+            "            <iswc-ticket-item-row plato=\"Papas fritas\" estado=\"listo\"></iswc-ticket-item-row>",
+            "            <iswc-ticket-item-row plato=\"\"></iswc-ticket-item-row>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-ticket-item-row&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>item</code>",
+              "La línea completa, en JSON: <code>{ id, comandaId, nombre, cantidad, nota, estado }</code>."
+            ],
+            [
+              "<code>item-id</code>",
+              "La línea que se lee de la base de datos del navegador. Vacío = solo los atributos."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee la línea. Por defecto, <code>iswc-ticket-item-row</code>."
+            ],
+            [
+              "<code>plato</code>",
+              "El nombre del plato (cuando no hay línea en la base de datos)."
+            ],
+            [
+              "<code>cantidad</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Cuántas unidades hay. Por defecto, <code>1</code>."
+            ],
+            [
+              "<code>nota</code>",
+              "La nota de cocción (se pinta en rojo)."
+            ],
+            [
+              "<code>estado</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El estado de preparación: <code>pendiente</code>, <code>preparando</code> o <code>listo</code>."
+            ],
+            [
+              "<code>editable</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Si el estado se puede cambiar desde la línea. Por defecto, sí."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-ticket-item-load</code>",
+              "Se cargó la línea: <code>{ id, estado }</code>."
+            ],
+            [
+              "<code>iswc-ticket-item-state</code>",
+              "Cambió el estado de preparación: <code>{ id, estado }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La línea de comanda: el plato, la cantidad, la nota de cocción",
+          "en rojo y el estado de preparación."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>item</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "La línea completa: id, comandaId, nombre, cantidad, nota, estado."
+          },
+          {
+            "name": "<code>item-id</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La línea que se lee de la base de datos del navegador."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-ticket-item-row",
+            "desc": "La base de datos del navegador de la que se lee la línea."
+          },
+          {
+            "name": "<code>plato</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El nombre del plato."
+          },
+          {
+            "name": "<code>cantidad</code>",
+            "type": "number",
+            "default": "1",
+            "desc": "Cuántas unidades hay."
+          },
+          {
+            "name": "<code>nota</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La nota de cocción (en rojo)."
+          },
+          {
+            "name": "<code>estado</code>",
+            "type": "string",
+            "default": "pendiente",
+            "desc": "El estado de preparación: pendiente, preparando o listo."
+          },
+          {
+            "name": "<code>editable</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si el estado se puede cambiar desde la línea."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-ticket-item-load</code>",
+            "cuando": "Se cargó la línea. <code>detail: { id, estado }</code>."
+          },
+          {
+            "evento": "<code>iswc-ticket-item-state</code>",
+            "cuando": "Cambió el estado de preparación. <code>detail: { id, estado }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

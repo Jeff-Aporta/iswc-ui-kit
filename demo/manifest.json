@@ -626,5 +626,9 @@
   {
     "tag": "iswc-kds-board",
     "file": "../src/js/components/iswu/kds/kds-board.json?v=6b005bb0"
+  },
+  {
+    "tag": "iswc-ticket-item-row",
+    "file": "../src/js/components/iswu/kds/ticket-item-row.json?v=8b74b9ca"
   }
 ]

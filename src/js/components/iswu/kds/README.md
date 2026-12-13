@@ -8,6 +8,7 @@ Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de r
 | Tag | Titulo | Documento |
 |---|---|---|
 | `iswc-kds-board` | Kds Board | [kds-board.md](kds-board.md) |
+| `iswc-ticket-item-row` | Ticket Item Row | [ticket-item-row.md](ticket-item-row.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio
@@ -20,6 +21,7 @@ Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de r
 - El tablero lee (y marca) en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado): las estaciones, las comandas y sus items. Sin base de datos, los datos llegan por las propiedades `stations`, `orders` e `items`.
 - Una columna por estacion: en cada una sale la comanda que tiene items pendientes de esa estacion.
 - El «listo» se marca por comanda y estacion, y se guarda en la base de datos.
+- La linea de comanda (`iswc-ticket-item-row`) habla de la MISMA tabla `comanda_items`: el esquema y el modelo de la linea viven en `utils/comanda.ts` (una sola definicion).
 
 ## Documentos relacionados
 

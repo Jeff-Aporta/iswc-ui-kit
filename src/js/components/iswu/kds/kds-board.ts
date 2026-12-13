@@ -5,6 +5,11 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
 import {
+  ENTIDAD_COMANDA_ITEMS,
+  ENTIDAD_COMANDAS,
+  ENTIDAD_ESTACIONES,
+} from './utils/comanda.js';
+import {
   DEFAULT_WARNING_MINUTES,
   elapsedMinutes,
   formatStopwatch,
@@ -88,55 +93,6 @@ import css from 'iswc:css';
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
   const ESPECIFICADOR_DER = '@der/navegador';
-
-  /** The stations of the kitchen (the same ones the testing page seeds). */
-  const ENTIDAD_ESTACIONES = {
-    plural: 'estaciones',
-    singular: 'estacion',
-    schema: {
-      columns: {
-        id: { type: 'string', pk: true, length: 40 },
-        nombre: { type: 'string', length: 60 },
-        orden: { type: 'int' },
-        avisoMinutos: { type: 'int' },
-      },
-    },
-  };
-
-  /** The orders of the kitchen (the same ones the testing page seeds). */
-  const ENTIDAD_COMANDAS = {
-    plural: 'comandas',
-    singular: 'comanda',
-    schema: {
-      columns: {
-        id: { type: 'string', pk: true, length: 40 },
-        mesa: { type: 'string', length: 40 },
-        canal: { type: 'string', length: 40 },
-        comensal: { type: 'string', length: 60 },
-        nota: { type: 'string', length: 200 },
-        estado: { type: 'string', length: 20 },
-        prioridad: { type: 'string', length: 20 },
-        enviadoEn: { type: 'string', length: 40 },
-      },
-    },
-  };
-
-  /** The items of the orders (the same ones the testing page seeds). */
-  const ENTIDAD_ITEMS = {
-    plural: 'comanda_items',
-    singular: 'comanda_item',
-    schema: {
-      columns: {
-        id: { type: 'string', pk: true, length: 40 },
-        comandaId: { type: 'string', length: 40 },
-        nombre: { type: 'string', length: 80 },
-        cantidad: { type: 'int' },
-        nota: { type: 'string', length: 160 },
-        estacionId: { type: 'string', length: 40 },
-        estado: { type: 'string', length: 20 },
-      },
-    },
-  };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
   type Motor = {
@@ -418,7 +374,7 @@ import css from 'iswc:css';
       this.solicitarRender();
       const stations = await motor.listar(ENTIDAD_ESTACIONES.plural);
       const orders = await motor.listar(ENTIDAD_COMANDAS.plural);
-      const items = await motor.listar(ENTIDAD_ITEMS.plural);
+      const items = await motor.listar(ENTIDAD_COMANDA_ITEMS.plural);
       this.#stations = normalizeStations(stations.map((row) => this.#stationOfRow(row)));
       this.#orders = normalizeOrders(orders.map((row) => this.#orderOfRow(row)));
       this.#items = normalizeItems(items.map((row) => this.#itemOfRow(row)));
@@ -436,7 +392,7 @@ import css from 'iswc:css';
       if (!motor) return;
       try {
         const orders = normalizeOrders((await motor.listar(ENTIDAD_COMANDAS.plural)).map((row) => this.#orderOfRow(row)));
-        const items = normalizeItems((await motor.listar(ENTIDAD_ITEMS.plural)).map((row) => this.#itemOfRow(row)));
+        const items = normalizeItems((await motor.listar(ENTIDAD_COMANDA_ITEMS.plural)).map((row) => this.#itemOfRow(row)));
         this.#orders = orders;
         this.#items = items;
         this.solicitarRender();
@@ -462,7 +418,7 @@ import css from 'iswc:css';
       try {
         const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_ESTACIONES, ENTIDAD_COMANDAS, ENTIDAD_ITEMS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_ESTACIONES, ENTIDAD_COMANDAS, ENTIDAD_COMANDA_ITEMS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -512,7 +468,7 @@ import css from 'iswc:css';
       const motor = this.#motor;
       if (!motor?.actualizar) return;
       try {
-        await motor.actualizar(ENTIDAD_ITEMS.plural, item.id, { estado: 'listo' });
+        await motor.actualizar(ENTIDAD_COMANDA_ITEMS.plural, item.id, { estado: 'listo' });
       } catch {
         /* the state stays in the component: the app can save it too */
       }
