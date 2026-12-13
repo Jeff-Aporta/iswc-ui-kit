@@ -21,7 +21,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Rango de fechas con varios meses a la vista y panel de atajos (DateRangeCalendar de MUI X). El hover en un mes pinta la banda tentativa en todos.",
+      "lede": "Rango de fechas en UN scroll continuo: los meses del rango acotado (min/max) van apilados en un solo recorrido, el encabezado de cada mes queda fijo y un separador marca el cambio de año. El rango se pinta continuo aunque cruce meses y años.",
       "blocks": [
         {
           "kind": "demo",
@@ -29,7 +29,7 @@
             "<iswc-date-range-picker",
             "            id=\"rp\"",
             "            locale=\"es\"",
-            "            calendars=\"2\"",
+            "            orientation=\"vertical\"",
             "            shortcuts=\"this-week last-week last-7-days current-month next-month reset\"",
             "          ></iswc-date-range-picker>"
           ],
@@ -40,12 +40,20 @@
               "label": "locale"
             },
             {
-              "control": "number",
-              "prop": "attr:calendars",
-              "label": "calendars",
-              "min": 0,
-              "max": 100,
-              "step": 1
+              "control": "select",
+              "prop": "attr:orientation",
+              "label": "orientation",
+              "options": ["vertical", "horizontal"]
+            },
+            {
+              "control": "text",
+              "prop": "attr:min",
+              "label": "min"
+            },
+            {
+              "control": "text",
+              "prop": "attr:max",
+              "label": "max"
             },
             {
               "control": "text",
@@ -61,12 +69,35 @@
       ]
     },
     {
-      "id": "calendars",
-      "title": "Número de calendarios",
+      "id": "horizontal",
+      "title": "Horizontal",
+      "lede": "Con <code>orientation=\"horizontal\"</code> los meses van en fila y el recorrido es de lado a lado.",
       "blocks": [
         {
           "kind": "demo",
-          "html": "<iswc-date-range-picker locale=\"es\" calendars=\"3\" value=\"2026-07-10/2026-08-05\"></iswc-date-range-picker>"
+          "html": "<iswc-date-range-picker locale=\"es\" orientation=\"horizontal\" min=\"2026-01-01\" max=\"2026-09-30\" value=\"2026-04-10/2026-06-20\"></iswc-date-range-picker>"
+        }
+      ]
+    },
+    {
+      "id": "cruza-ano",
+      "title": "Un rango que cruza el año",
+      "lede": "De diciembre a marzo: la banda sigue siendo continua y aparece el separador de año.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-date-range-picker locale=\"es\" min=\"2026-11-01\" max=\"2027-04-30\" value=\"2026-12-20/2027-03-05\"></iswc-date-range-picker>"
+        }
+      ]
+    },
+    {
+      "id": "corto",
+      "title": "Un rango corto (min/max)",
+      "lede": "Los límites acotan el rango: aquí solo hay dos meses a la vista.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-date-range-picker locale=\"es\" min=\"2026-07-01\" max=\"2026-08-31\" value=\"2026-07-10/2026-08-05\"></iswc-date-range-picker>"
         }
       ]
     },
@@ -78,7 +109,7 @@
         {
           "kind": "demo",
           "html": [
-            "<iswc-date-range-picker locale=\"es\" calendars=\"2\" shortcuts=\"none\">",
+            "<iswc-date-range-picker locale=\"es\" shortcuts=\"none\">",
             "            <iswc-button slot=\"shortcut\" variant=\"outlined\" pill data-range=\"2026-07-01/2026-07-15\">Primera quincena</iswc-button>",
             "            <iswc-button slot=\"shortcut\" variant=\"outlined\" pill data-range=\"2026-07-16/2026-07-31\">Segunda quincena</iswc-button>",
             "            <iswc-button slot=\"shortcut\" variant=\"outlined\" color=\"neutral\" pill data-preset=\"reset\">Limpiar</iswc-button>",
@@ -90,7 +121,7 @@
     {
       "id": "reference",
       "title": "Referencia",
-      "lede": "Eventos: <code>iswc-change { start, end, source }</code>, <code>iswc-month-change</code>. Método: <code>clear()</code>.",
+      "lede": "Eventos: <code>iswc-change { start, end, source }</code>, <code>iswc-month-change</code>. Métodos: <code>clear()</code>, <code>scrollToMonth(iso)</code>.",
       "blocks": [
         {
           "kind": "table",
@@ -102,7 +133,13 @@
               "<code>value</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
             ],
             [
-              "<code>calendars</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+              "<code>min</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>max</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
+            ],
+            [
+              "<code>orientation</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>"
             ],
             [
               "<code>shortcuts</code>"
@@ -121,7 +158,7 @@
   "ficha": {
     "sections": {
       "anatomia": {
-        "content": "Rango de fechas con varios meses a la vista y panel de atajos (DateRangeCalendar de MUI X). El hover en un mes pinta la banda tentativa en todos."
+        "content": "Rango de fechas en UN scroll continuo: los meses del rango acotado (min/max) van apilados en un solo recorrido, vertical u horizontal. El encabezado de cada mes queda fijo y un separador marca el cambio de año."
       },
       "atributos": {
         "table": [
@@ -130,8 +167,16 @@
             "default": "<code>inicio/fin</code>"
           },
           {
-            "name": "<code>calendars</code>",
-            "default": "2 (1–3)"
+            "name": "<code>min</code>",
+            "default": "12 meses atrás (ISO)"
+          },
+          {
+            "name": "<code>max</code>",
+            "default": "12 meses adelante (ISO)"
+          },
+          {
+            "name": "<code>orientation</code>",
+            "default": "<code>vertical</code> (o <code>horizontal</code>)"
           },
           {
             "name": "<code>shortcuts</code>",
@@ -139,11 +184,11 @@
           },
           {
             "name": "<code>month</code>",
-            "default": "mes del primer calendario"
+            "default": "mes de la selección (o el de hoy)"
           },
           {
             "name": "resto",
-            "default": "igual que <code>iswc-date-picker</code> (min, max, locale, disable-*, etc.)"
+            "default": "igual que <code>iswc-date-picker</code> (locale, disable-*, etc.)"
           }
         ]
       },
@@ -153,7 +198,7 @@
           "<iswc-date-range-picker",
           "            id=\"rp\"",
           "            locale=\"es\"",
-          "            calendars=\"2\"",
+          "            orientation=\"vertical\"",
           "            shortcuts=\"this-week last-week last-7-days current-month next-month reset\"",
           "          ></iswc-date-range-picker>",
           "```"
@@ -169,5 +214,5 @@
       "states"
     ]
   },
-  "description": "Pieza interna de iswc-date-range-input: el calendario de rango (varios meses y atajos)."
+  "description": "Pieza interna de iswc-date-range-input: el calendario de rango (un scroll continuo con los meses del rango)."
 }

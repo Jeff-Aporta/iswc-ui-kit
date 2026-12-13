@@ -155,7 +155,7 @@ export type DateFieldEventos = IswcFormControlEventos & { 'iswc-input': { value:
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DatePickerEventos = { 'iswc-view-change': { view: string }; 'iswc-month-change': { month: string }; 'iswc-day-hover': { iso: string }; 'iswc-change': { value: string } | { start: string | null; end: string | null } };
+export type DatePickerEventos = { 'iswc-view-change': { view: string }; 'iswc-month-change': { month: string }; 'iswc-day-hover': { iso: string }; 'iswc-day-focus': { iso: string }; 'iswc-change': { value: string } | { start: string | null; end: string | null } };
 
 /**
  * date-range-picker.schemas.ts — tipos de `<iswc-date-range-picker>`.

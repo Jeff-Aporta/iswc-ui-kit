@@ -1,22 +1,38 @@
 // @contexto INDICE.md · src/components/forms/date-range-picker.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { observarIdioma, registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import { addMonths, monthKey, parseISO, startOfMonth, toISO } from './utils/date-utils.js';
+import {
+  addMonths,
+  daysInMonth,
+  isoOf,
+  monthKey,
+  monthLabels,
+  parseISO,
+  startOfMonth,
+  toISO,
+} from './utils/date-utils.js';
+import { limiteInferior, limiteSuperior, mesAncla, mesesDelRango } from './utils/rango-meses.js';
 import './date-picker.js';
 import css from 'iswc:css';
 import { type DateRangePickerEventos } from './schemas.ts';
 
 /**
- * <iswc-date-range-picker> — Rango de fechas con varios meses a la vista
- * (equivalente a DateRangeCalendar de MUI X) y panel de atajos.
+ * <iswc-date-range-picker> — Rango de fechas en UN scroll continuo.
  *
- * Compone N <iswc-date-picker mode="range">: el rango vive aquí y se empuja a
- * todos, así que el segundo clic puede caer en cualquier mes y el rango
- * tentativo se pinta en todos a la vez.
+ * Los meses del rango visible (min/max) se apilan en un solo contenedor que se
+ * desplaza en vertical (por defecto) o en horizontal (orientation="horizontal").
+ * Cada mes es un <iswc-date-picker mode="range"> sin marco, sin flechas y sin
+ * los selects de mes y año: el encabezado lo pone este componente, fijo
+ * (sticky), y un separador marca el cambio de año.
  *
- * Atributos: value ("inicio/fin"), calendars (1-3), month (ancla yyyy-mm),
- *            shortcuts ("this-week last-7-days …" | "none"), min, max, locale,
- *            first-day-of-week, weekday-width, show-outside-days, fixed-weeks,
+ * El rango vive aquí y se empuja a todos los meses, así que el segundo clic
+ * puede caer en cualquier mes y la banda se pinta continua aunque el rango
+ * cruce meses y años.
+ *
+ * Atributos: value ("inicio/fin"), min, max (ISO; por defecto 12 meses atrás
+ *            y 12 adelante), orientation (vertical|horizontal), month (ancla
+ *            yyyy-mm), shortcuts ("this-week last-7-days …" | "none"), locale,
+ *            first-day-of-week, weekday-width, show-outside-days,
  *            show-week-numbers, disable-past, disable-future, disabled-dates,
  *            disabled-days, disabled, readonly
  * Slots: shortcut (atajos propios con data-range="inicio/fin")
@@ -31,22 +47,24 @@ import { type DateRangePickerEventos } from './schemas.ts';
         <div class="presets"></div>
         <slot name="shortcut"></slot>
       </div>
-      <div part="calendars" class="calendars"></div>
+      <div part="scroll" class="scroll">
+        <div part="months" class="months"></div>
+      </div>
     </div>
   `;
 
   const OBSERVED: string[] = [
-    'value', 'calendars', 'month', 'shortcuts', 'min', 'max', 'locale',
-    'first-day-of-week', 'weekday-width', 'show-outside-days', 'fixed-weeks',
+    'value', 'min', 'max', 'orientation', 'month', 'shortcuts', 'locale',
+    'first-day-of-week', 'weekday-width', 'show-outside-days',
     'show-week-numbers', 'disable-past', 'disable-future', 'disabled-dates',
     'disabled-days', 'disabled', 'readonly',
   ];
 
-  /** Atributos que se copian tal cual a cada calendario hijo. */
+  /** Atributos que se copian tal cual a cada mes. */
   const MIRRORED: string[] = [
-    'min', 'max', 'locale', 'first-day-of-week', 'weekday-width',
-    'show-outside-days', 'fixed-weeks', 'show-week-numbers', 'disable-past',
-    'disable-future', 'disabled-dates', 'disabled-days', 'disabled', 'readonly',
+    'locale', 'first-day-of-week', 'weekday-width', 'show-outside-days',
+    'show-week-numbers', 'disable-past', 'disable-future', 'disabled-dates',
+    'disabled-days', 'disabled', 'readonly',
   ];
 
   registrarTerminos('es', {
@@ -114,20 +132,34 @@ import { type DateRangePickerEventos } from './schemas.ts';
     }
   }
 
+  /** Un mes del rango, con su seccion en el DOM. */
+  interface Seccion {
+    key: string;
+    el: HTMLElement;
+    head: HTMLElement;
+    body: HTMLElement;
+    picker: HTMLElement | null;
+  }
+
   class IswcDateRangePicker extends IswcElement {
     static override tag = 'iswc-date-range-picker';
     declare static events: DateRangePickerEventos;
     static override css = css;
     static override deps = ['iswc-button'];
 
-
     static override observed = [...OBSERVED, 'bg', 'border-color'];
 
     #shortcuts!: HTMLElement;
     #presets!: HTMLElement;
-    #calendars!: HTMLElement;
-    #pickers: HTMLElement[] = [];
-    #anchor: Date = startOfMonth(new Date());
+    #scroll!: HTMLElement;
+    #months!: HTMLElement;
+    #secciones = new Map<string, Seccion>();
+    #observador: IntersectionObserver | null = null;
+    /** Mes al que se desplaza el scroll (yyyy-mm). */
+    #anchor = '';
+    /** Mes que se ve arriba del scroll (yyyy-mm). */
+    #mesVisible = '';
+    #rafScroll = 0;
 
     constructor() {
       super();
@@ -135,39 +167,48 @@ import { type DateRangePickerEventos } from './schemas.ts';
       shadow.appendChild(TEMPLATE.content.cloneNode(true));
       this.#shortcuts = shadow.querySelector<HTMLElement>('.shortcuts')!;
       this.#presets = shadow.querySelector<HTMLElement>('.presets')!;
-      this.#calendars = shadow.querySelector<HTMLElement>('.calendars')!;
+      this.#scroll = shadow.querySelector<HTMLElement>('.scroll')!;
+      this.#months = shadow.querySelector<HTMLElement>('.months')!;
       this.#shortcuts.addEventListener('click', this.#onShortcut);
+      this.#scroll.addEventListener('scroll', this.#onScroll, { passive: true });
     }
 
-    /** `locale` público puede ser undefined (API previa), así que no hereda de `IswcReactive`: se inscribe aparte en el
+    /** `locale` publico puede ser undefined (API previa), asi que no hereda de `IswcReactive`: se inscribe aparte en el
      *  observador de idioma para repintar los atajos al cambiar `lang` o al llegar un diccionario. */
     #idioma = {
       solicitarRender: (): void => {
         this.#renderShortcuts();
         this.#markActiveShortcut();
+        this.#renderEncabezados();
       },
     };
 
     override onConnected(): void {
+      this.dataset.orientation = this.orientation;
       this.#anchor = this.#anchorFromState();
-      this.#syncPickerCount();
-      observarIdioma(this.#idioma, true);
+      this.#renderMeses();
       this.#renderShortcuts();
       this.#sync();
+      observarIdioma(this.#idioma, true);
+      this.#scrollToAnchor('auto');
     }
 
     override onDisconnected(): void {
       observarIdioma(this.#idioma, false);
+      this.#observador?.disconnect();
+      this.#observador = null;
     }
 
     override onAttributeChanged(name: string, _oldVal: string | null, newVal: string | null): void {
-      if (name === 'calendars') this.#syncPickerCount();
-      if (name === 'shortcuts' || name === 'locale') this.#renderShortcuts();
       if (name === 'value') this.#anchor = this.#anchorFromState();
-      if (name === 'month' && newVal) {
-        const d = parseISO(`${newVal}-01`);
-        if (d) this.#anchor = d;
+      if (name === 'orientation') {
+        this.dataset.orientation = this.orientation;
+        this.#observador?.disconnect();
+        this.#observador = null;
+        this.#renderMeses();
       }
+      if (name === 'min' || name === 'max' || name === 'month') this.#renderMeses();
+      if (name === 'shortcuts' || name === 'locale') this.#renderShortcuts();
       this.#sync();
     }
 
@@ -179,17 +220,25 @@ import { type DateRangePickerEventos } from './schemas.ts';
     get start(): string | null { return this.#parts()[0]; }
     get end(): string | null { return this.#parts()[1]; }
 
-    get calendars(): number {
-      const n = Number(this.getAttribute('calendars'));
-      return Math.min(3, Math.max(1, Number.isFinite(n) && n ? n : 2));
+    /** Limite inferior del rango (ISO). Por defecto: 12 meses atras. */
+    get min(): string { return this.#limiteMin(); }
+    set min(v: string | null) { v ? this.setAttribute('min', v) : this.removeAttribute('min'); }
+
+    /** Limite superior del rango (ISO). Por defecto: 12 meses adelante. */
+    get max(): string { return this.#limiteMax(); }
+    set max(v: string | null) { v ? this.setAttribute('max', v) : this.removeAttribute('max'); }
+
+    /** Direccion del scroll: vertical (por defecto) u horizontal. */
+    get orientation(): 'vertical' | 'horizontal' {
+      return this.getAttribute('orientation') === 'horizontal' ? 'horizontal' : 'vertical';
     }
-    set calendars(v: number | string) { this.setAttribute('calendars', String(v)); }
+    set orientation(v: string) { this.setAttribute('orientation', v === 'horizontal' ? 'horizontal' : 'vertical'); }
 
     get locale(): string | undefined { return this.getAttribute('locale') || document.documentElement.lang || undefined; }
     set locale(v: string | null) { v ? this.setAttribute('locale', v) : this.removeAttribute('locale'); }
 
-    /** Mes del primer calendario, `yyyy-mm`. */
-    get month(): string { return monthKey(this.#anchor); }
+    /** Mes al que se desplaza el scroll, `yyyy-mm`. */
+    get month(): string { return this.#anchor; }
     set month(v: string | number) { this.setAttribute('month', String(v)); }
 
     get disabled(): boolean { return this.hasAttribute('disabled'); }
@@ -203,65 +252,308 @@ import { type DateRangePickerEventos } from './schemas.ts';
       emit(this, 'iswc-change', { start: null, end: null });
     }
 
-    /* ── Interno ──────────────────────────────────────────────────────── */
+    /** Desplaza el scroll hasta el mes de una fecha (o al ancla actual). */
+    scrollToMonth(iso: string): void {
+      const d = parseISO(iso);
+      if (!d) return;
+      const key = monthKey(d);
+      const sec = this.#secciones.get(key);
+      if (!sec) return;
+      this.#anchor = key;
+      this.#scrollToAnchor('smooth');
+    }
+
+    /* ── Interno: el rango de meses ───────────────────────────────────── */
 
     #parts(): [string | null, string | null] {
       const [a, b] = this.value.split(/\s*[/,|]\s*/).filter(Boolean);
       return [a && parseISO(a) ? a : null, b && parseISO(b) ? b : null];
     }
 
-    #anchorFromState(): Date {
-      const [start] = this.#parts();
-      const d = start ? parseISO(start) : null;
-      if (d) return startOfMonth(d);
-      const attr = this.getAttribute('month');
-      const fromAttr = attr ? parseISO(`${attr}-01`) : null;
-      return fromAttr || this.#anchor;
+    /** Primer dia del rango: el atributo `min` o, por defecto, hace 12 meses. */
+    #limiteMin(): string {
+      return limiteInferior(this.getAttribute('min'));
     }
 
-    #syncPickerCount(): void {
-      const want = this.calendars;
-      while (this.#pickers.length > want) {
-        const last = this.#pickers.pop();
-        last?.remove();
-      }
-      while (this.#pickers.length < want) {
-        const picker = document.createElement('iswc-date-picker');
-        picker.setAttribute('mode', 'range');
-        picker.setAttribute('frameless', '');
-        picker.setAttribute('views', 'day month year');
-        picker.addEventListener('iswc-change', this.#onPickerChange);
-        picker.addEventListener('iswc-day-hover', this.#onPickerHover);
-        picker.addEventListener('iswc-month-change', this.#onPickerMonth);
-        // Los eventos de los hijos no son API de iswc-date-range-picker.
-        for (const type of ['iswc-view-change', 'iswc-day-hover']) {
-          picker.addEventListener(type, (e: Event) => e.stopPropagation());
-        }
-        this.#pickers.push(picker);
-        this.#calendars.appendChild(picker);
-      }
+    /** Ultimo dia del rango: el atributo `max` o, por defecto, dentro de 12 meses. */
+    #limiteMax(): string {
+      return limiteSuperior(this.getAttribute('max'));
     }
 
-    /** Empuja rango, mes y opciones a cada calendario. */
-    #sync(): void {
-      const value = this.value;
-      this.#pickers.forEach((picker, i: number) => {
-        picker.dataset.index = String(i);
-        // Un solo calendario navega libre; con varios, cada extremo mueve el set.
-        picker.setAttribute('nav', this.#pickers.length === 1
-          ? 'both'
-          : i === 0 ? 'prev' : i === this.#pickers.length - 1 ? 'next' : 'none');
-        if (value) picker.setAttribute('value', value);
-        else picker.removeAttribute('value');
-        picker.setAttribute('month', monthKey(addMonths(this.#anchor, i)));
-        for (const name of MIRRORED) {
-          const v = this.getAttribute(name);
-          if (v == null) picker.removeAttribute(name);
-          else picker.setAttribute(name, v);
-        }
+    /** Primer mes visible (`yyyy-mm`). */
+    #primerMes(): string {
+      const d = parseISO(this.#limiteMin());
+      return monthKey(d || startOfMonth(new Date()));
+    }
+
+    /** Ultimo mes visible (`yyyy-mm`). */
+    #ultimoMes(): string {
+      const d = parseISO(this.#limiteMax());
+      return monthKey(d || startOfMonth(new Date()));
+    }
+
+    /** Lista de meses visibles, del primero al ultimo. */
+    #listaMeses(): string[] {
+      return mesesDelRango(this.getAttribute('min'), this.getAttribute('max'));
+    }
+
+    #anchorFromState(): string {
+      return mesAncla(this.value, this.getAttribute('month'));
+    }
+
+    /* ── Interno: el DOM de los meses ─────────────────────────────────── */
+
+    #renderMeses(): void {
+      const lista = this.#listaMeses();
+      const idioma = this.locale ?? '';
+      const meses = lista.map((key: string) => {
+        const d = parseISO(`${key}-01`);
+        const year = d ? d.getFullYear() : 0;
+        const month = d ? d.getMonth() : 0;
+        return { key, year, month, etiqueta: monthLabels(idioma, { width: 'long', year })[month] ?? key };
       });
+
+      const nodos: Node[] = [];
+      const nuevas = new Map<string, Seccion>();
+      let anioPrevio = -1;
+      for (const mes of meses) {
+        if (mes.year !== anioPrevio) {
+          anioPrevio = mes.year;
+          nodos.push(this.#separadorAnio(mes.year));
+        }
+        const sec = this.#seccion(mes.key);
+        sec.head.textContent = `${mes.etiqueta} ${mes.year}`;
+        nuevas.set(mes.key, sec);
+        nodos.push(sec.el);
+      }
+
+      // Las secciones que se quedan sin mes se desmontan (su picker tambien).
+      for (const [key, sec] of this.#secciones) {
+        if (!nuevas.has(key)) {
+          this.#desmontar(sec);
+          sec.el.remove();
+        }
+      }
+      this.#secciones = nuevas;
+      this.#months.replaceChildren(...nodos);
+      this.#observar();
+      this.#sync();
+    }
+
+    #separadorAnio(year: number): HTMLElement {
+      const sep = document.createElement('div');
+      sep.className = 'year-sep';
+      sep.setAttribute('part', 'year-separator');
+      const label = document.createElement('span');
+      label.className = 'year-sep-label';
+      label.textContent = String(year);
+      sep.appendChild(label);
+      return sep;
+    }
+
+    /** Crea (o reutiliza) la seccion de un mes. */
+    #seccion(key: string): Seccion {
+      const existente = this.#secciones.get(key);
+      if (existente) return existente;
+      const el = document.createElement('section');
+      el.className = 'month';
+      el.setAttribute('part', 'month');
+      el.dataset.month = key;
+      const head = document.createElement('div');
+      head.className = 'month-head';
+      head.setAttribute('part', 'month-header');
+      const body = document.createElement('div');
+      body.className = 'month-body';
+      el.append(head, body);
+      return { key, el, head, body, picker: null };
+    }
+
+    /** Vuelve a pintar los encabezados (cambio de idioma). */
+    #renderEncabezados(): void {
+      const idioma = this.locale ?? '';
+      for (const sec of this.#secciones.values()) {
+        const d = parseISO(`${sec.key}-01`);
+        if (!d) continue;
+        const year = d.getFullYear();
+        const etiqueta = monthLabels(idioma, { width: 'long', year })[d.getMonth()] ?? sec.key;
+        sec.head.textContent = `${etiqueta} ${year}`;
+      }
+    }
+
+    /* ── Interno: los meses dentro del scroll ─────────────────────────── */
+
+    #observar(): void {
+      this.#observador?.disconnect();
+      const horizontal = this.orientation === 'horizontal';
+      this.#observador = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
+        for (const entry of entries) {
+          const sec = this.#seccionDe(entry.target as HTMLElement);
+          if (!sec) continue;
+          if (entry.isIntersecting) this.#montar(sec);
+          else this.#desmontar(sec);
+        }
+      }, {
+        root: this.#scroll,
+        rootMargin: horizontal ? '0px 150%' : '150% 0px',
+      });
+      for (const sec of this.#secciones.values()) this.#observador.observe(sec.el);
+    }
+
+    #seccionDe(el: HTMLElement): Seccion | undefined {
+      for (const sec of this.#secciones.values()) {
+        if (sec.el === el) return sec;
+      }
+      return undefined;
+    }
+
+    /** Monta el calendario de un mes (carga perezosa). */
+    #montar(sec: Seccion): void {
+      if (sec.picker) return;
+      const picker = document.createElement('iswc-date-picker');
+      picker.setAttribute('mode', 'range');
+      picker.setAttribute('frameless', '');
+      picker.setAttribute('nav', 'none');
+      picker.setAttribute('views', 'day');
+      picker.setAttribute('fixed-weeks', '');
+      picker.setAttribute('month', sec.key);
+      picker.addEventListener('iswc-change', this.#onPickerChange);
+      picker.addEventListener('iswc-day-hover', this.#onPickerHover);
+      picker.addEventListener('iswc-day-focus', this.#onPickerFocus);
+      // Los eventos de los hijos no son API de iswc-date-range-picker.
+      for (const type of ['iswc-view-change', 'iswc-day-hover', 'iswc-day-focus', 'iswc-month-change']) {
+        picker.addEventListener(type, (e: Event) => e.stopPropagation());
+      }
+      sec.picker = picker;
+      sec.body.appendChild(picker);
+      this.#syncPicker(picker, sec.key);
+      this.#medirAlto();
+    }
+
+    /** Desmonta el calendario de un mes (el mes sigue occupying su sitio). */
+    #desmontar(sec: Seccion): void {
+      if (!sec.picker) return;
+      sec.picker.remove();
+      sec.picker = null;
+    }
+
+    /**
+     * Todos los meses miden lo mismo (el calendario fuerza semanas fijas): se mide
+     * uno y se deja como alto minimo, para que el scroll no salte al montar.
+     */
+    #medirAlto(): void {
+      requestAnimationFrame(() => {
+        const sec = [...this.#secciones.values()].find((s: Seccion) => s.picker);
+        if (!sec) return;
+        const alto = sec.el.offsetHeight;
+        if (!alto) return;
+        const fuente = parseFloat(getComputedStyle(this).fontSize) || 16;
+        this.#months.style.setProperty('--iswc-month-h', `${(alto / fuente).toFixed(3)}em`);
+      });
+    }
+
+    /* ── Interno: el rango y los meses ────────────────────────────────── */
+
+    /** Empuja valor, limites y opciones a un mes concreto. */
+    #syncPicker(picker: HTMLElement, key: string): void {
+      picker.setAttribute('month', key);
+      const value = this.value;
+      if (value) picker.setAttribute('value', value);
+      else picker.removeAttribute('value');
+      picker.setAttribute('min', this.#limiteMin());
+      picker.setAttribute('max', this.#limiteMax());
+      for (const name of MIRRORED) {
+        const v = this.getAttribute(name);
+        if (v == null) picker.removeAttribute(name);
+        else picker.setAttribute(name, v);
+      }
+    }
+
+    #sync(): void {
+      for (const sec of this.#secciones.values()) {
+        if (sec.picker) this.#syncPicker(sec.picker, sec.key);
+      }
+      this.#pintarRango();
       this.#markActiveShortcut();
     }
+
+    /** Marca los meses que toca el rango: la banda se ve continua. */
+    #pintarRango(): void {
+      const [start, end] = this.#parts();
+      const desde = start ?? null;
+      const hasta = end ?? null;
+      for (const sec of this.#secciones.values()) {
+        const d = parseISO(`${sec.key}-01`);
+        if (!d) continue;
+        const primero = isoOf(d.getFullYear(), d.getMonth(), 1);
+        const ultimo = isoOf(d.getFullYear(), d.getMonth(), daysInMonth(d.getFullYear(), d.getMonth()));
+        const dentro = !!desde && !!hasta && primero <= hasta && ultimo >= desde;
+        const completo = dentro && primero >= desde && ultimo <= hasta;
+        sec.el.toggleAttribute('data-in-range', dentro);
+        sec.el.toggleAttribute('data-range-full', completo);
+        sec.el.toggleAttribute('data-range-edge', dentro && !completo);
+      }
+    }
+
+    #onScroll = (): void => {
+      if (this.#rafScroll) return;
+      this.#rafScroll = requestAnimationFrame(() => {
+        this.#rafScroll = 0;
+        this.#avisarMesVisible();
+      });
+    };
+
+    /** El mes que queda pegado arriba del scroll (para `iswc-month-change`). */
+    #avisarMesVisible(): void {
+      const horizontal = this.orientation === 'horizontal';
+      const pos = horizontal ? this.#scroll.scrollLeft : this.#scroll.scrollTop;
+      let visible = '';
+      for (const sec of this.#secciones.values()) {
+        const inicio = horizontal ? sec.el.offsetLeft : sec.el.offsetTop;
+        if (inicio <= pos + 1) visible = sec.key;
+        else break;
+      }
+      if (!visible) visible = this.#primerMes();
+      if (visible === this.#mesVisible) return;
+      this.#mesVisible = visible;
+      emit(this, 'iswc-month-change', { month: visible });
+    }
+
+    #scrollToAnchor(behavior: ScrollBehavior): void {
+      const sec = this.#secciones.get(this.#anchor);
+      if (!sec) return;
+      const horizontal = this.orientation === 'horizontal';
+      // El alto real de un mes se mide al montarlo: hasta entonces los meses
+      // miden su alto de reserva y el desplazamiento caeria en el mes equivocado.
+      this.#montar(sec);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const destino = horizontal ? sec.el.offsetLeft : sec.el.offsetTop;
+          this.#scroll.scrollTo({
+            [horizontal ? 'left' : 'top']: destino,
+            behavior,
+          });
+          this.#mesVisible = this.#anchor;
+        });
+      });
+    }
+
+    /** Deja el mes a la vista con el menor desplazamiento posible. */
+    #scrollToKey(key: string): void {
+      const sec = this.#secciones.get(key);
+      if (!sec) return;
+      const horizontal = this.orientation === 'horizontal';
+      const inicio = horizontal ? sec.el.offsetLeft : sec.el.offsetTop;
+      const alto = horizontal ? sec.el.offsetWidth : sec.el.offsetHeight;
+      const visto = horizontal ? this.#scroll.scrollLeft : this.#scroll.scrollTop;
+      const tamano = horizontal ? this.#scroll.clientWidth : this.#scroll.clientHeight;
+      let destino = visto;
+      if (inicio < visto) destino = inicio;
+      else if (inicio + alto > visto + tamano) destino = inicio + alto - tamano;
+      if (destino === visto) return;
+      this.#scroll.scrollTo({ [horizontal ? 'left' : 'top']: destino, behavior: 'auto' });
+    }
+
+    /* ── Interno: los atajos ──────────────────────────────────────────── */
 
     #renderShortcuts(): void {
       const raw = (this.getAttribute('shortcuts') || '').trim().toLowerCase();
@@ -285,7 +577,7 @@ import { type DateRangePickerEventos } from './schemas.ts';
       this.#shortcuts.setAttribute('aria-label', termino(idioma, 'atajos'));
     }
 
-    /** Resalta el atajo cuyo rango coincide con la selección actual. */
+    /** Resalta el atajo cuyo rango coincide con la seleccion actual. */
     #markActiveShortcut(): void {
       const current = this.#parts().join('/');
       for (const btn of Array.from(this.#presets.children) as HTMLElement[]) {
@@ -305,11 +597,13 @@ import { type DateRangePickerEventos } from './schemas.ts';
       emit(this, 'iswc-change', { start: start || null, end: end || null, source });
     }
 
+    /* ── Eventos de los meses ─────────────────────────────────────────── */
+
     #onPickerChange = (e: Event): void => {
       e.stopPropagation();
       const detail = (e as CustomEvent<{ start: string | null; end: string | null }>).detail;
       const { start, end } = detail;
-      // El ancla no se mueve al elegir: el usuario está mirando estos meses.
+      // El ancla no se mueve al elegir: el usuario esta mirando estos meses.
       const keep = this.#anchor;
       if (!start) this.removeAttribute('value');
       else this.setAttribute('value', end ? `${start}/${end}` : start);
@@ -321,25 +615,26 @@ import { type DateRangePickerEventos } from './schemas.ts';
     #onPickerHover = (e: Event): void => {
       const detail = (e as CustomEvent<{ iso: string | null }>).detail;
       const iso = detail?.iso || null;
-      for (const picker of this.#pickers) {
-        if (iso) picker.setAttribute('preview-to', iso);
-        else picker.removeAttribute('preview-to');
+      for (const sec of this.#secciones.values()) {
+        if (!sec.picker) continue;
+        if (iso) sec.picker.setAttribute('preview-to', iso);
+        else sec.picker.removeAttribute('preview-to');
       }
     };
 
-    #onPickerMonth = (e: Event): void => {
+    /** El teclado pide un dia de otro mes: se monta ese mes y se lleva el foco. */
+    #onPickerFocus = (e: Event): void => {
       e.stopPropagation();
-      const detail = (e as CustomEvent<{ month: string }>).detail;
-      const key = detail?.month;
-      const d = key ? parseISO(`${key}-01`) : null;
+      const detail = (e as CustomEvent<{ iso: string }>).detail;
+      const iso = detail?.iso;
+      const d = iso ? parseISO(iso) : null;
       if (!d) return;
-      const target = e.target as HTMLElement;
-      const index = Number(target.dataset.index) || 0;
-      const anchor = addMonths(d, -index);
-      if (monthKey(anchor) === monthKey(this.#anchor)) return;
-      this.#anchor = anchor;
-      this.#sync();
-      emit(this, 'iswc-month-change', { month: this.month });
+      const sec = this.#secciones.get(monthKey(d));
+      if (!sec) return;
+      this.#montar(sec);
+      if (!sec.picker) return;
+      this.#scrollToKey(sec.key);
+      (sec.picker as HTMLElement & { focusDate?: (iso: string) => void }).focusDate?.(iso);
     };
 
     #onShortcut = (e: Event): void => {
@@ -356,8 +651,9 @@ import { type DateRangePickerEventos } from './schemas.ts';
       if (!range) return;
       const [start, end] = range;
       const startDate = start ? parseISO(start) : null;
-      this.#anchor = startOfMonth(startDate || new Date());
+      this.#anchor = monthKey(startDate || new Date());
       this.#applyRange(start ?? null, end ?? null, 'shortcut');
+      this.#scrollToAnchor('smooth');
     };
   }
 

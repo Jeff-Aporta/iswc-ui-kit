@@ -128,6 +128,8 @@ const opts = {
     // El índice de prueba del kit (la lista de páginas de prueba).
     // La pagina de testing de `iswc-btn-ref` (el picker): su HTML propio, con los datos sembrados por DER.
     { archivo: 'view/btn-ref/index.html', kit: [...SHELL_CRITICO], app: ['iswc-btn-ref', MODULO_ARRANQUE] },
+    // La pagina de testing del calendario de rango (los meses del rango en un scroll continuo).
+    { archivo: 'view/date-range-picker/index.html', kit: [...SHELL_CRITICO], app: ['iswc-date-range-picker', 'iswc-palette-selector', 'iswc-theme-toggle', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo

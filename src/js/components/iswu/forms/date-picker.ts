@@ -279,11 +279,21 @@ import { type DatePickerEventos } from './schemas.ts';
         : addMonths(this.#view, delta));
     }
 
-    /** Deja el foco del teclado en un día concreto (navega de mes si hace falta). */
+    /**
+     * Deja el foco del teclado en un día concreto (navega de mes si hace falta).
+     * Con el atributo `month` (mes controlado por quien nos usa) el calendario NO
+     * cambia de mes: pide el foco al padre con `iswc-day-focus`, que es quien
+     * decide si ese mes esta a la vista.
+     */
     focusDate(iso: string): void {
       const d = parseISO(iso);
       if (!d) return;
       this.#focusIso = iso;
+      const controlado = this.getAttribute('month');
+      if (controlado && monthKey(d) !== controlado) {
+        emit(this, 'iswc-day-focus', { iso });
+        return;
+      }
       if (monthKey(d) !== this.month) this.#setView(startOfMonth(d));
       else this.#render();
       this.#grid.querySelector<HTMLElement>(`[data-iso="${iso}"]`)?.focus();
@@ -711,6 +721,8 @@ import { type DatePickerEventos } from './schemas.ts';
           this.#pickingEnd = false;
         }
         this.#writeValue();
+        // El puntero sigue sobre el dia: la banda tentativa no se apaga al elegir.
+        this.#hoverIso = iso;
         this.#render();
         emit(this, 'iswc-change', { start: this.#rangeStart, end: this.#rangeEnd });
         return;
@@ -718,6 +730,7 @@ import { type DatePickerEventos } from './schemas.ts';
 
       this.#rangeStart = iso;
       this.#writeValue();
+      this.#hoverIso = iso;
       this.#render();
       emit(this, 'iswc-change', { value: iso });
     }

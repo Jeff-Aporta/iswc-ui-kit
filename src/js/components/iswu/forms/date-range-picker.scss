@@ -9,7 +9,14 @@
 :host {
   --iswc-daterange-border: var(--iswc-border);
   --iswc-daterange-bg: var(--iswc-bg-elev);
+  /* Banda del rango: el mismo tinte que usan los dias dentro del rango. */
+  --iswc-daterange-band: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+  /* Ancho de un mes: el del calendario del kit. */
+  --iswc-daterange-month: 19.5em;
+  /* Alto del scroll: quanto se ve sin desplazamiento. */
+  --iswc-daterange-scroll: 26em;
   display: inline-block;
+  max-inline-size: 100%;
   font-family: var(--iswc-sans, inherit);
   color: var(--iswc-text, inherit);
   box-sizing: border-box;
@@ -20,7 +27,7 @@
     gap: 0.85em;
     padding: 0.85em;
     background: var(--iswc-daterange-bg);
-    border: 1px solid var(--iswc-daterange-border);
+    border: 0.0625em solid var(--iswc-daterange-border);
     border-radius: var(--iswc-radius);
     box-shadow: var(--iswc-shadow);
   }
@@ -30,8 +37,8 @@
     flex-direction: column;
     gap: 0.35em;
     padding-inline-end: 0.85em;
-    border-inline-end: 1px solid var(--iswc-daterange-border);
-    min-width: 9.5em;
+    border-inline-end: 0.0625em solid var(--iswc-daterange-border);
+    min-inline-size: 9.5em;
   }
 
   .presets {
@@ -40,17 +47,141 @@
     gap: 0.35em;
   }
 
-  .calendars {
-    display: flex;
-    gap: 1.25em;
-    max-width: 100%;
-    overflow-x: auto;
+  /* El scroll: un solo recorrido con todos los meses del rango. */
+  .scroll {
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    max-block-size: var(--iswc-daterange-scroll);
+    inline-size: 100%;
+  }
 
-    /* Separador entre meses: ayuda a leer que son dos rejillas, no una de 14. */
-    > iswc-date-picker + iswc-date-picker {
-      padding-inline-start: 1.25em;
-      border-inline-start: 1px solid var(--iswc-daterange-border);
-    }
+  .months {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+  }
+
+  .month {
+    flex: 0 0 auto;
+    inline-size: var(--iswc-daterange-month);
+    max-inline-size: 100%;
+    /* Alto de reserva: se mide el mes montado y se usa como minimo, para que el
+       scroll no salte al montar o desmontar un mes. */
+    min-block-size: var(--iswc-month-h, 14em);
+  }
+
+  /* Encabezado del mes: fijo mientras el mes esta a la vista. */
+  .month-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.4em 0.2em;
+    font-weight: 600;
+    font-size: 0.95em;
+    text-transform: capitalize;
+    text-align: center;
+    color: var(--iswc-text);
+    background: var(--iswc-daterange-bg);
+    border-block-end: 0.0625em solid var(--iswc-daterange-border);
+  }
+
+  .month-body {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .month-body > iswc-date-picker {
+    display: block;
+    inline-size: 100%;
+  }
+
+  /* Separador de ano: marca el cambio de ano en el recorrido. */
+  .year-sep {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 0;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--iswc-text-dim);
+  }
+
+  .year-sep::before,
+  .year-sep::after {
+    content: '';
+    flex: 1;
+    border-block-start: 0.0625em solid var(--iswc-daterange-border);
+  }
+
+  /* Meses totalmente dentro del rango: la banda se ve continua aunque cruce
+     meses y anos. Los meses del borde solo pintan los dias (los marca el mes). */
+  .month[data-range-full] {
+    background: var(--iswc-daterange-band);
+  }
+
+  .month[data-range-full] .month-head {
+    background: var(--iswc-daterange-band);
+  }
+}
+
+/* Horizontal: los meses van en fila y el recorrido es de lado a lado. */
+:host([data-orientation="horizontal"]) {
+  .base {
+    flex-direction: column;
+  }
+
+  .shortcuts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-inline-end: 0;
+    border-inline-end: 0;
+    padding-block-end: 0.6em;
+    border-block-end: 0.0625em solid var(--iswc-daterange-border);
+  }
+
+  .presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .months {
+    flex-direction: row;
+    inline-size: max-content;
+  }
+
+  .month {
+    max-inline-size: none;
+    border-inline-end: 0.0625em solid var(--iswc-daterange-border);
+  }
+
+  .month:last-of-type {
+    border-inline-end: 0;
+  }
+
+  /* El encabezado se pega al borde izquierdo de su mes. */
+  .month-head {
+    top: auto;
+    inset-inline-start: 0;
+  }
+
+  .year-sep {
+    flex-direction: column;
+    inline-size: 1.4em;
+    padding: 0;
+    writing-mode: vertical-rl;
+    justify-content: center;
+  }
+
+  .year-sep::before,
+  .year-sep::after {
+    display: none;
   }
 }
 
@@ -65,24 +196,13 @@
       flex-wrap: wrap;
       padding-inline-end: 0;
       border-inline-end: 0;
-      padding-bottom: 0.6em;
-      border-bottom: 1px solid var(--iswc-daterange-border);
+      padding-block-end: 0.6em;
+      border-block-end: 0.0625em solid var(--iswc-daterange-border);
     }
 
     .presets {
       flex-direction: row;
       flex-wrap: wrap;
-    }
-
-    .calendars {
-      flex-direction: column;
-
-      > iswc-date-picker + iswc-date-picker {
-        padding-inline-start: 0;
-        border-inline-start: 0;
-        padding-top: 1em;
-        border-top: 1px solid var(--iswc-daterange-border);
-      }
     }
   }
 }

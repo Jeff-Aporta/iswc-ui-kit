@@ -10,11 +10,13 @@ preview: ./date-range-picker.json
 ---
 # `<iswc-date-range-picker>`
 
-> Pieza interna de `<iswc-date-range-input>`: el calendario de rango (varios meses y atajos). El tag sigue enrutando, pero no es un componente publico.
+> Pieza interna de `<iswc-date-range-input>`: el calendario de rango. El tag sigue enrutando, pero no es un componente publico.
 
 ## Propósito
 
-Rango de fechas con varios meses a la vista y panel de atajos (DateRangeCalendar de MUI X). El hover en un mes pinta la banda tentativa en todos.
+Rango de fechas en **UN scroll continuo**: los meses del rango acotado (`min`/`max`) van apilados en un solo recorrido, vertical (por defecto) u horizontal (`orientation="horizontal"`). El encabezado de cada mes queda fijo mientras el mes está a la vista y un separador marca el cambio de año. El rango elegido se pinta continuo aunque cruce meses y años.
+
+Cada mes es un `<iswc-date-picker mode="range">` sin marco, sin flechas y sin los selects de mes y año: el encabezado lo pone este componente. El rango vive aquí y se empuja a todos los meses, así que el segundo clic puede caer en cualquier mes.
 
 Este módulo registra `<iswc-date-range-picker>`.
 
@@ -46,35 +48,38 @@ import './date-range-picker.js';
 
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
-| `value` | string/según contrato | Fuente define default/restricción. |
-| `calendars` | string/según contrato | Fuente define default/restricción. |
-| `month` | string/según contrato | Fuente define default/restricción. |
-| `shortcuts` | string/según contrato | Fuente define default/restricción. |
-| `min` | string/según contrato | Fuente define default/restricción. |
-| `max` | string/según contrato | Fuente define default/restricción. |
-| `locale` | string/según contrato | Fuente define default/restricción. |
-| `first-day-of-week` | string/según contrato | Fuente define default/restricción. |
-| `weekday-width` | string/según contrato | Fuente define default/restricción. |
-| `show-outside-days` | string/según contrato | Fuente define default/restricción. |
-| `fixed-weeks` | string/según contrato | Fuente define default/restricción. |
-| `show-week-numbers` | string/según contrato | Fuente define default/restricción. |
-| `disable-past` | string/según contrato | Fuente define default/restricción. |
-| `disable-future` | string/según contrato | Fuente define default/restricción. |
-| `disabled-dates` | string/según contrato | Fuente define default/restricción. |
-| `disabled-days` | string/según contrato | Fuente define default/restricción. |
-| `disabled` | boolean | Fuente define default/restricción. |
-| `readonly` | boolean | Fuente define default/restricción. |
+| `value` | string | `inicio/fin` (ISO). |
+| `min` | string | Fecha límite inferior (ISO). Por defecto, 12 meses atrás. |
+| `max` | string | Fecha límite superior (ISO). Por defecto, 12 meses adelante. |
+| `orientation` | string | `vertical` (por defecto) u `horizontal`. |
+| `month` | string | Mes al que se desplaza el scroll (`yyyy-mm`). |
+| `shortcuts` | string | `this-week last-week last-7-days current-month next-month this-year reset` o `none`. |
+| `locale` | string | Idioma de los rótulos. |
+| `first-day-of-week` | string | 0 = domingo … 6 = sábado. |
+| `weekday-width` | string | `narrow`, `short` o `long`. |
+| `show-outside-days` | boolean | Muestra los días del mes vecino. |
+| `show-week-numbers` | boolean | Muestra la columna del número de semana. |
+| `disable-past` | boolean | No deja elegir días pasados. |
+| `disable-future` | boolean | No deja elegir días futuros. |
+| `disabled-dates` | string | Días bloqueados: `2026-07-04 2026-07-05`. |
+| `disabled-days` | string | Días de la semana bloqueados: `0 6`. |
+| `disabled` | boolean | Deshabilita el componente. |
+| `readonly` | boolean | El componente no cambia el valor. |
+
+> `calendars` (el número de paneles en paralelo) ya no existe: el rango se ve en un solo scroll continuo.
 
 #### Propiedades públicas
 
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
 | `value` | lectura/escritura | Declarada por clase. |
-| `start` | solo lectura | Declarada por clase. |
-| `end` | solo lectura | Declarada por clase. |
-| `calendars` | lectura/escritura | Declarada por clase. |
+| `start` | solo lectura | Primer día del rango. |
+| `end` | solo lectura | Último día del rango. |
+| `min` | lectura/escritura | Límite inferior efectivo. |
+| `max` | lectura/escritura | Límite superior efectivo. |
+| `orientation` | lectura/escritura | `vertical` u `horizontal`. |
 | `locale` | lectura/escritura | Declarada por clase. |
-| `month` | lectura/escritura | Declarada por clase. |
+| `month` | lectura/escritura | Mes al que se desplaza el scroll. |
 | `disabled` | lectura/escritura | Declarada por clase. |
 | `readonly` | lectura/escritura | Declarada por clase. |
 
@@ -82,7 +87,7 @@ import './date-range-picker.js';
 
 | Slot | Uso |
 | --- | --- |
-| `shortcut` | Contenido proyectado. |
+| `shortcut` | Contenido proyectado (atajos propios con `data-range="inicio/fin"`). |
 
 ### Eventos
 
@@ -118,7 +123,8 @@ el.addEventListener('iswc-change', (e) => {
 
 | Método | Uso |
 | --- | --- |
-| `clear()` | Método público declarado. |
+| `clear()` | Vacía el rango. |
+| `scrollToMonth(iso)` | Desplaza el scroll hasta el mes de una fecha. |
 
 Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en dependencia base.
 
@@ -128,7 +134,11 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | --- | --- |
 | `base` | Personalizable con `::part(base)`. |
 | `shortcuts` | Personalizable con `::part(shortcuts)`. |
-| `calendars` | Personalizable con `::part(calendars)`. |
+| `scroll` | Personalizable con `::part(scroll)`. |
+| `months` | Personalizable con `::part(months)`. |
+| `month` | Personalizable con `::part(month)`. |
+| `month-header` | Personalizable con `::part(month-header)`. |
+| `year-separator` | Personalizable con `::part(year-separator)`. |
 
 ### Custom states
 
@@ -142,6 +152,11 @@ No expone.
 | `--iswc-border` | Token leído o definido por componente. |
 | `--iswc-daterange-bg` | Token leído o definido por componente. |
 | `--iswc-bg-elev` | Token leído o definido por componente. |
+| `--iswc-daterange-band` | Tinte de la banda del rango. |
+| `--iswc-accent-bg` | Token leído o definido por componente. |
+| `--iswc-daterange-month` | Ancho de un mes. |
+| `--iswc-daterange-scroll` | Alto del scroll (26em por defecto). |
+| `--iswc-month-h` | Alto de un mes (se mide al montarlo). |
 | `--iswc-sans` | Token leído o definido por componente. |
 | `--iswc-text` | Token leído o definido por componente. |
 | `--iswc-radius` | Token leído o definido por componente. |
@@ -155,14 +170,19 @@ No declara integración form-associated propia en este módulo.
 
 Documentación de cabecera preservada desde fuente:
 
-> <iswc-date-range-picker> — Rango de fechas con varios meses a la vista
-> (equivalente a DateRangeCalendar de MUI X) y panel de atajos.
-> Compone N <iswc-date-picker mode="range">: el rango vive aquí y se empuja a
-> todos, así que el segundo clic puede caer en cualquier mes y el rango
-> tentativo se pinta en todos a la vez.
-> Atributos: value ("inicio/fin"), calendars (1-3), month (ancla yyyy-mm),
->            shortcuts ("this-week last-7-days …" | "none"), min, max, locale,
->            first-day-of-week, weekday-width, show-outside-days, fixed-weeks,
+> <iswc-date-range-picker> — Rango de fechas en UN scroll continuo.
+> Los meses del rango visible (min/max) se apilan en un solo contenedor que se
+> desplaza en vertical (por defecto) o en horizontal (orientation="horizontal").
+> Cada mes es un <iswc-date-picker mode="range"> sin marco, sin flechas y sin
+> los selects de mes y año: el encabezado lo pone este componente, fijo
+> (sticky), y un separador marca el cambio de año.
+> El rango vive aquí y se empuja a todos los meses, así que el segundo clic
+> puede caer en cualquier mes y la banda se pinta continua aunque el rango
+> cruce meses y años.
+> Atributos: value ("inicio/fin"), min, max (ISO; por defecto 12 meses atrás
+>            y 12 adelante), orientation (vertical|horizontal), month (ancla
+>            yyyy-mm), shortcuts ("this-week last-7-days …" | "none"), locale,
+>            first-day-of-week, weekday-width, show-outside-days,
 >            show-week-numbers, disable-past, disable-future, disabled-dates,
 >            disabled-days, disabled, readonly
 > Slots: shortcut (atajos propios con data-range="inicio/fin")
@@ -184,7 +204,11 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 ## Ejemplo avanzado
 
 ```html
-<iswc-date-range-picker></iswc-date-range-picker>
+<!-- Vertical: el rango acotado, con el separador de año al cambiar de año. -->
+<iswc-date-range-picker locale="es" min="2026-11-01" max="2027-04-30" value="2026-12-20/2027-03-05"></iswc-date-range-picker>
+
+<!-- Horizontal: los meses en fila. -->
+<iswc-date-range-picker orientation="horizontal" locale="es" min="2026-01-01" max="2026-09-30"></iswc-date-range-picker>
 ```
 
 ## Errores comunes

@@ -211,6 +211,12 @@
 .base { width: auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
 }
 
+/* Sin barra de navegacion: ni flechas ni selects de mes y ano (el encabezado lo
+   pone quien compone el calendario, por ejemplo iswc-date-range-picker). */
+:host([nav="none"]) {
+  .nav { display: none; }
+}
+
 :host([disabled]) {
 .base { @include deshabilitado(.6); }
 }
