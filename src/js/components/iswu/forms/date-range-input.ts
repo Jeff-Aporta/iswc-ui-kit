@@ -9,7 +9,7 @@ import css from 'iswc:css';
  * en el panel (MUI DateRangePicker). El valor es `inicio/fin`.
  *
  * Atributos: start-label, end-label, hint, name, value, min, max, required,
- *            disabled, readonly, clearable, locale, calendars, shortcuts,
+ *            disabled, readonly, clearable, locale, shortcuts,
  *            color, action-bar, placement, close-on-select
  * Events: iswc-change, iswc-show, iswc-hide
  * Methods: show(), hide()
