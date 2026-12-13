@@ -710,5 +710,9 @@
   {
     "tag": "iswc-offline-indicator",
     "file": "../src/js/components/iswu/offline/offline-indicator.json?v=ae03adca"
+  },
+  {
+    "tag": "iswc-order-void",
+    "file": "../src/js/components/iswu/ventas/order-void.json?v=0cdf6881"
   }
 ]
