@@ -9,6 +9,29 @@
  */
 import type { FiscalDocument, FiscalDocumentCrudo, FiscalEmisor, FiscalItem, FiscalItemCrudo, FiscalReceptor } from '../schemas/fiscal-document-view.schemas.js';
 
+/**
+ * La entidad de los documentos fiscales (la que siembran las paginas de prueba).
+ * Es la MISMA para el documento (`iswc-fiscal-document-view`) y para el historial (`iswc-fiscal-document-list`):
+ * una sola definicion, un solo sitio.
+ */
+export const ENTIDAD_DOCUMENTOS_FISCALES = {
+  plural: 'documento_fiscal',
+  singular: 'documento_fiscal',
+  schema: {
+    columns: {
+      id: { type: 'string', pk: true, length: 40 },
+      comanda_id: { type: 'string', length: 40 },
+      tipo: { type: 'string', length: 20 },
+      folio: { type: 'string', length: 40 },
+      estado: { type: 'string', length: 20 },
+      cufe: { type: 'string', length: 64 },
+      xml_url: { type: 'string', length: 240 },
+      emitida_en: { type: 'string', length: 40 },
+      total: { type: 'int' },
+    },
+  },
+} as const;
+
 /** El documento vacio (el que se ve cuando no hay ninguno). */
 export const DOCUMENTO_VACIO: FiscalDocument = {
   id: '',

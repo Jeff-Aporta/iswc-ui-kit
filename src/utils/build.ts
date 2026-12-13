@@ -98,6 +98,8 @@ const opts = {
     { archivo: 'view/fiscal-document-view/index.html', kit: VISTA_KIT, app: ['iswc-fiscal-document-view', 'iswc-qrcode', MODULO_ARRANQUE] },
     // La página de prueba del selector de audiencia (el grupo, el segmento con su criterio y la audiencia que no incluye a nadie).
     { archivo: 'view/segment-picker/index.html', kit: VISTA_KIT, app: ['iswc-segment-picker', MODULO_ARRANQUE] },
+    // La página de prueba del historial de documentos (la lista, los filtros por fecha, por tipo y por estado).
+    { archivo: 'view/fiscal-document-list/index.html', kit: VISTA_KIT, app: ['iswc-fiscal-document-list', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del checklist de preparación (los puntos de la receta y el marcado de los hechos).

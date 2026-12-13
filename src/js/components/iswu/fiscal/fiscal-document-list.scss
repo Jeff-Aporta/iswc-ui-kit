@@ -1,0 +1,186 @@
+@use 'kit' as *;
+
+:host {
+  --iswc-fiscal-list-bg: var(--iswc-bg);
+  --iswc-fiscal-list-surface: var(--iswc-bg-elev);
+  --iswc-fiscal-list-text: var(--iswc-text);
+  --iswc-fiscal-list-muted: var(--iswc-text-soft);
+  --iswc-fiscal-list-border: var(--iswc-border);
+  --iswc-fiscal-list-radius: var(--iswc-radius-sm);
+  --iswc-fiscal-list-accent: var(--iswc-accent);
+  --iswc-fiscal-list-danger: var(--iswc-danger-text, var(--iswc-text));
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  font-family: var(--iswc-sans, inherit);
+  color: var(--iswc-fiscal-list-text);
+}
+
+.base {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 1em;
+  background: var(--iswc-fiscal-list-bg);
+  border: 0.0625em solid var(--iswc-fiscal-list-border);
+  border-radius: var(--iswc-fiscal-list-radius);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.resumen {
+  margin: 0;
+  font-size: 0.8125em;
+  color: var(--iswc-fiscal-list-muted);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5em 0.75em;
+  padding: 0.5em 0.75em;
+  background: var(--iswc-fiscal-list-surface);
+  border: 0.0625em solid var(--iswc-fiscal-list-border);
+  border-radius: var(--iswc-fiscal-list-radius);
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  font-size: 0.75em;
+}
+
+.filtro-etiqueta {
+  color: var(--iswc-fiscal-list-muted);
+}
+
+.filtro-control {
+  padding: 0.3em 0.4em;
+  border: 0.0625em solid var(--iswc-fiscal-list-border);
+  border-radius: var(--iswc-fiscal-list-radius);
+  background: var(--iswc-fiscal-list-bg);
+  color: var(--iswc-fiscal-list-text);
+  font-family: inherit;
+  font-size: 0.875em;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-fiscal-list-accent), 2px, 1px);
+  }
+}
+
+.limpiar {
+  @include reset-boton;
+  padding: 0.35em 0.75em;
+  border: 0.0625em solid var(--iswc-fiscal-list-border);
+  border-radius: var(--iswc-fiscal-list-radius);
+  background: var(--iswc-fiscal-list-bg);
+  color: var(--iswc-fiscal-list-text);
+  font-family: inherit;
+  font-size: 0.875em;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-fiscal-list-accent), 2px, 1px);
+  }
+
+  &:disabled {
+    @include no-permitido(0.5);
+  }
+}
+
+.lista {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125em;
+
+  th,
+  td {
+    padding: 0.35em 0.4em;
+    text-align: start;
+    border-bottom: 0.0625em solid var(--iswc-fiscal-list-border);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--iswc-fiscal-list-muted);
+  }
+}
+
+.folio-boton {
+  @include reset-boton;
+  padding: 0;
+  color: var(--iswc-fiscal-list-accent);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-fiscal-list-accent), 2px, 1px);
+  }
+}
+
+.fecha,
+.total {
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  text-align: end;
+}
+
+.pastilla {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border: 0.0625em solid var(--iswc-fiscal-list-border);
+  border-radius: var(--iswc-fiscal-list-radius);
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+.pastilla[data-estado='anulado'],
+.pastilla[data-estado='cancelado'] {
+  border-color: var(--iswc-fiscal-list-danger);
+  color: var(--iswc-fiscal-list-danger);
+}
+
+.pie {
+  font-weight: 600;
+
+  td {
+    border-bottom: 0;
+  }
+}
+
+.pie-total {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.vacio {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--iswc-fiscal-list-muted);
+  text-align: center;
+
+  &[hidden] { @include oculto; }
+}
+
+:host(:state(empty)) .lista {
+  display: none;
+}

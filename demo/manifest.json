@@ -670,5 +670,9 @@
   {
     "tag": "iswc-segment-picker",
     "file": "../src/js/components/iswu/crm/segment-picker.json?v=fdb6a2cd"
+  },
+  {
+    "tag": "iswc-fiscal-document-list",
+    "file": "../src/js/components/iswu/fiscal/fiscal-document-list.json?v=fde04e71"
   }
 ]

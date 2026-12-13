@@ -1,0 +1,286 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-fiscal-document-list",
+  "category": "fiscal",
+  "title": "&lt;iswc-fiscal-document-list&gt;",
+  "titleHtml": false,
+  "description": "El historial de documentos fiscales: la lista de lo emitido, con el filtro por fecha, por tipo y por estado.",
+  "storageKey": "docs-iswc-fiscal-document-list",
+  "events": [
+    {
+      "name": "iswc-fiscal-document-list-load",
+      "detail": "{ total: number; visibles: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-fiscal-document-filter",
+      "detail": "{ desde: string; hasta: string; tipo: string; estado: string; visibles: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-fiscal-document-select",
+      "detail": "{ id: string; folio: string; tipo: string; estado: string; emitidaEn: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente muestra el historial de documentos fiscales:",
+        "el folio, el tipo, la fecha de emisión, el estado y el importe de cada uno.",
+        "La barra de arriba filtra por fecha, por tipo y por estado.",
+        "Los datos llegan por la propiedad <code class=\"code\">documents</code>",
+        "o se leen de la base de datos del navegador (motor de DER)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-fiscal-document-list id=\"historial\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-fiscal-document-list>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:desde",
+              "label": "desde"
+            },
+            {
+              "control": "text",
+              "prop": "attr:hasta",
+              "label": "hasta"
+            },
+            {
+              "control": "text",
+              "prop": "attr:tipo",
+              "label": "tipo"
+            },
+            {
+              "control": "text",
+              "prop": "attr:estado",
+              "label": "estado"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:filters",
+              "label": "filters"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:selectable",
+              "label": "selectable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Los documentos llegan por la propiedad: el folio, el tipo, la fecha, el estado y el importe.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-fiscal-document-list id=\"conDatos\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-fiscal-document-list>",
+            "          <script type=\"module\">",
+            "            const historial = document.getElementById('conDatos');",
+            "            historial.documents = [",
+            "              { id: 'DOC-1', folio: 'F-001', tipo: 'Factura electronica', estado: 'emitido', cufe: 'CUFE-1234-ABCD', emitidaEn: '2026-12-12 18:40', total: 83080 },",
+            "              { id: 'DOC-2', folio: 'F-002', tipo: 'Nota de credito', estado: 'anulado', cufe: 'CUFE-5678-EFGH', emitidaEn: '2026-12-12 19:10', total: 45000 },",
+            "              { id: 'DOC-3', folio: 'F-003', tipo: 'Factura electronica', estado: 'pendiente', cufe: 'CUFE-9012-IJKL', emitidaEn: '2026-12-13 09:05', total: 61000 },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin documentos el componente avisa; con los filtros puestos avisa de que no hay nada que ver.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-fiscal-document-list id=\"vacio\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-fiscal-document-list>",
+            "            <iswc-fiscal-document-list id=\"filtrado\" base=\"\" currency=\"COP\" decimals=\"0\" desde=\"2030-01-01\"></iswc-fiscal-document-list>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-fiscal-document-list&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>documents</code>",
+              "Los documentos: <code>{ id, folio, tipo, estado, cufe, emitidaEn, total }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se leen los documentos. Vacío = solo la propiedad. Por defecto, <code>iswc-fiscal-documents</code>."
+            ],
+            [
+              "<code>desde</code>",
+              "La fecha desde la que se ve (<code>YYYY-MM-DD</code>)."
+            ],
+            [
+              "<code>hasta</code>",
+              "La fecha hasta la que se ve (<code>YYYY-MM-DD</code>)."
+            ],
+            [
+              "<code>tipo</code>",
+              "El tipo que se ve (vacío = todos)."
+            ],
+            [
+              "<code>estado</code>",
+              "El estado que se ve (vacío = todos)."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda (código ISO 4217)."
+            ],
+            [
+              "<code>decimals</code>",
+              "Los decimales del importe (0-6)."
+            ],
+            [
+              "<code>selectable</code>",
+              "Si las filas se pueden picar."
+            ],
+            [
+              "<code>filters</code>",
+              "Si se ve la barra de filtros."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-fiscal-document-list-load</code>",
+              "Se cargó el historial: <code>{ total, visibles }</code>."
+            ],
+            [
+              "<code>iswc-fiscal-document-filter</code>",
+              "Se aplicaron los filtros: <code>{ desde, hasta, tipo, estado, visibles }</code>."
+            ],
+            [
+              "<code>iswc-fiscal-document-select</code>",
+              "Se seleccionó un documento: <code>{ id, folio, tipo, estado, emitidaEn }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El historial de documentos fiscales: la lista de lo emitido,",
+          "con el filtro por fecha, por tipo y por estado."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>documents</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los documentos: id, folio, tipo, estado, cufe, emitidaEn y total."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-fiscal-documents",
+            "desc": "La base de datos del navegador de la que se leen los documentos."
+          },
+          {
+            "name": "<code>desde</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La fecha desde la que se ve (YYYY-MM-DD)."
+          },
+          {
+            "name": "<code>hasta</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La fecha hasta la que se ve (YYYY-MM-DD)."
+          },
+          {
+            "name": "<code>tipo</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El tipo que se ve (vacío = todos)."
+          },
+          {
+            "name": "<code>estado</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El estado que se ve (vacío = todos)."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda (código ISO 4217)."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>selectable</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si las filas se pueden picar."
+          },
+          {
+            "name": "<code>filters</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si se ve la barra de filtros."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-fiscal-document-list-load</code>",
+            "cuando": "Se cargó el historial. <code>detail: { total, visibles }</code>."
+          },
+          {
+            "evento": "<code>iswc-fiscal-document-filter</code>",
+            "cuando": "Se aplicaron los filtros. <code>detail: { desde, hasta, tipo, estado, visibles }</code>."
+          },
+          {
+            "evento": "<code>iswc-fiscal-document-select</code>",
+            "cuando": "Se seleccionó un documento. <code>detail: { id, folio, tipo, estado, emitidaEn }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

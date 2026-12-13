@@ -26,7 +26,7 @@ Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo d
 ## Cuándo no usarlo
 
 - Para la comanda o la precuenta (la vista imprimible del pedido): usa `<iswc-ticket-preview>`.
-- Para el historial de documentos con sus filtros: usa `<iswc-fiscal-document-list>` (aún no está en el kit).
+- Para el historial de documentos con sus filtros: usa `<iswc-fiscal-document-list>`.
 - Para el QR suelto (una mesa, un enlace, un wifi): usa `<iswc-qrcode>`.
 - Para el cobro completo (la forma de pago, la propina y el resumen): usa `<iswc-checkout-sheet>`.
 
@@ -211,7 +211,7 @@ import './fiscal-document-view.js';
 
 ## Reglas para LLM
 
-- Los datos fiscales salen de la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado): la entidad es `documento_fiscal` (id, comanda_id, tipo, folio, estado, cufe, xml_url, emitida_en).
+- Los datos fiscales salen de la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado): la entidad es `documento_fiscal` (id, comanda_id, tipo, folio, estado, cufe, xml_url, emitida_en, total) y la define una sola vez, en `utils/fiscal-document.ts` (la comparte con el historial).
 - En la base, la fecha de emisión es `emitida_en` y la URL del XML es `xml_url`; en la propiedad, `emitidaEn` y `xmlUrl`.
 - La base manda SOLO en los campos fiscales: el emisor, el receptor y las líneas vienen de la propiedad `document`.
 - El QR lo pone `<iswc-qrcode>` (no se reimplementa el generador): el texto es el que pone el consumidor, o el XML, o el CUFE.

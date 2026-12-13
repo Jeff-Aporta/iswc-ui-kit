@@ -7,6 +7,7 @@ import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.sc
 import { formatoMoneda } from '../forms/utils/money.js';
 import type { FiscalDocument, FiscalDocumentCrudo, FiscalDocumentEventos, FiscalItem } from './schemas/fiscal-document-view.schemas.js';
 import {
+  ENTIDAD_DOCUMENTOS_FISCALES,
   camposFiscalesDeFila,
   documentoVacio,
   estadoAnulado,
@@ -93,24 +94,6 @@ import css from 'iswc:css';
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la pagina lo resuelve por CDN. */
   const DER_SPECIFIER = '@der/navegador';
-
-  /** La entidad de los documentos fiscales (la misma que siembra la pagina de prueba). */
-  const ENTIDAD_DOCUMENTOS = {
-    plural: 'documento_fiscal',
-    singular: 'documento_fiscal',
-    schema: {
-      columns: {
-        id: { type: 'string', pk: true, length: 40 },
-        comanda_id: { type: 'string', length: 40 },
-        tipo: { type: 'string', length: 20 },
-        folio: { type: 'string', length: 40 },
-        estado: { type: 'string', length: 20 },
-        cufe: { type: 'string', length: 64 },
-        xml_url: { type: 'string', length: 240 },
-        emitida_en: { type: 'string', length: 40 },
-      },
-    },
-  };
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
   type Motor = {
@@ -386,7 +369,7 @@ import css from 'iswc:css';
       this.#leyendo = true;
       this.solicitarRender();
       try {
-        const filas = await motor.listar(ENTIDAD_DOCUMENTOS.plural);
+        const filas = await motor.listar(ENTIDAD_DOCUMENTOS_FISCALES.plural);
         const fila = this.#elegirDocumento(filas);
         if (fila) {
           this.#camposBase = camposFiscalesDeFila(fila);
@@ -435,7 +418,7 @@ import css from 'iswc:css';
       try {
         const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_DOCUMENTOS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_DOCUMENTOS_FISCALES] });
         await motor.abrir();
         return motor;
       } catch {
