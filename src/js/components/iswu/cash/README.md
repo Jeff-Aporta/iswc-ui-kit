@@ -1,6 +1,6 @@
 # Componentes · cash
 
-Caja, turnos y precios: las reglas de precio por turno o por franja horaria (el happy hour, el precio de consumo del turno).
+Caja y turnos: el conteo de efectivo por denominación (la diferencia con lo esperado y el cierre con la diferencia justificada) y las reglas de precio por turno o por franja horaria (el happy hour, el precio de consumo del turno).
 
 ## Componentes
 
@@ -8,6 +8,7 @@ Caja, turnos y precios: las reglas de precio por turno o por franja horaria (el 
 | Tag | Titulo | Documento |
 |---|---|---|
 | `iswc-shift-prices` | Shift Prices | [shift-prices.md](shift-prices.md) |
+| `iswc-cash-count` | Cash Count | [cash-count.md](cash-count.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio
@@ -22,6 +23,8 @@ Caja, turnos y precios: las reglas de precio por turno o por franja horaria (el 
 - El modo de una regla es `descuento` (resta el porcentaje del importe) o `precio` (pone el precio fijo que queda).
 - El componente avisa del SOLAPE: dos reglas del mismo turno, dos franjas que se tocan o un turno y una franja que aplican los dos.
 - El componente NO escribe: la regla aplicada se elige con `apply(id)` o con el atributo `applied`, y quien la guarda es el consumidor.
+- El conteo (`iswc-cash-count`) cuenta el efectivo por denominación (las denominaciones van en JSON, con su cantidad esperada) y cierra SOLO cuando la diferencia con lo esperado esta justificada: sin justificacion avisa con `iswc-cash-blocked` y no se cierra. El conteo cerrado se guarda en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado) en la entidad `conteo_caja`.
+- El campo de la justificacion es el `<iswc-input>` del catalogo (se reusa, no se reimplementa).
 
 ## Documentos relacionados
 

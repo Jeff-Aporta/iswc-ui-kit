@@ -1,0 +1,224 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-cash-count",
+  "category": "cash",
+  "title": "&lt;iswc-cash-count&gt;",
+  "titleHtml": false,
+  "description": "El conteo de efectivo por denominación: cuenta el dinero de la caja, muestra la diferencia con lo esperado y cierra el conteo solo si la diferencia está justificada.",
+  "storageKey": "docs-iswc-cash-count",
+  "events": [
+    {
+      "name": "iswc-cash-count",
+      "detail": "{ denomination: number; counted: number; total: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-cash-closed",
+      "detail": "{ count: string; totalCounted: number; totalExpected: number; difference: number; justification: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-cash-blocked",
+      "detail": "{ count: string; difference: number; reason: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente cuenta el efectivo por denominación y muestra la diferencia con lo esperado.",
+        "Las denominaciones van en el atributo <code class=\"code\">denominations</code> (JSON).",
+        "El conteo se cierra SOLO cuando la diferencia está justificada:",
+        "si falta la justificación, avisa con <code class=\"code\">iswc-cash-blocked</code> y no se cierra."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-cash-count id=\"prueba\" count=\"T-1\" currency=\"COP\" decimals=\"0\" denominations='[{\"value\":50000,\"expected\":2,\"label\":\"billete de 50.000\"},{\"value\":20000,\"expected\":5}]' base=\"\"></iswc-cash-count>",
+            "          <p>Total contado: <code class=\"code\" id=\"total\">—</code></p>"
+          ],
+          "target": "#prueba",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:count",
+              "label": "count"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "num",
+              "prop": "attr:decimals",
+              "label": "decimals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": [
+        "Sin nada esperado la diferencia es todo lo contado: el componente lo dice.",
+        "Con diferencia y sin justificación el conteo no se cierra."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-cash-count id=\"sin-esperado\" count=\"T-2\" base=\"\"></iswc-cash-count>",
+            "            <iswc-cash-count id=\"con-diferencia\" count=\"T-3\" currency=\"COP\" decimals=\"0\" denominations='[{\"value\":50000,\"expected\":2}]' base=\"\"></iswc-cash-count>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-cash-count&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>denominations</code>",
+              "Las denominaciones del conteo, en JSON: <code>[{\"value\":50000,\"expected\":2,\"label\":\"billete\"}]</code>."
+            ],
+            [
+              "<code>expected</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El total esperado (el importe que debería haber) cuando las denominaciones no traen cantidad esperada."
+            ],
+            [
+              "<code>count</code>",
+              "El conteo: el id del turno o de la caja que se cuenta."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador donde se guarda el conteo cerrado. Vacío = no se guarda nada. Por defecto, <code>iswc-cash-count</code>."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La moneda de los importes. Por defecto, <code>USD</code>."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los decimales de los importes. Por defecto, <code>2</code>."
+            ],
+            [
+              "<code>justification</code>",
+              "La justificación de la diferencia (el texto que cierra un conteo que no cuadra)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-cash-count</code>",
+              "Se contó una denominación: <code>{ denomination, counted, total }</code>."
+            ],
+            [
+              "<code>iswc-cash-closed</code>",
+              "El conteo quedó cerrado: <code>{ count, totalCounted, totalExpected, difference, justification }</code>."
+            ],
+            [
+              "<code>iswc-cash-blocked</code>",
+              "El conteo no se pudo cerrar (falta la justificación): <code>{ count, difference, reason }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El conteo de efectivo por denominación: cuenta el dinero de la caja, muestra la diferencia",
+          "con lo esperado y cierra el conteo solo cuando la diferencia está justificada."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>denominations</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Las denominaciones del conteo: <code>[{\"value\":50000,\"expected\":2,\"label\":\"billete\"}]</code>."
+          },
+          {
+            "name": "<code>expected</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El total esperado cuando las denominaciones no traen cantidad esperada."
+          },
+          {
+            "name": "<code>count</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El conteo: el id del turno o de la caja que se cuenta."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-cash-count",
+            "desc": "La base de datos del navegador donde se guarda el conteo cerrado."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de los importes."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales de los importes."
+          },
+          {
+            "name": "<code>justification</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La justificación de la diferencia."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-cash-count</code>",
+            "cuando": "Se contó una denominación. <code>detail: { denomination, counted, total }</code>."
+          },
+          {
+            "evento": "<code>iswc-cash-closed</code>",
+            "cuando": "El conteo quedó cerrado. <code>detail: { count, totalCounted, totalExpected, difference, justification }</code>."
+          },
+          {
+            "evento": "<code>iswc-cash-blocked</code>",
+            "cuando": "El conteo no se pudo cerrar (falta la justificación). <code>detail: { count, difference, reason }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -88,6 +88,8 @@ const opts = {
     { archivo: 'view/delivery-zone-map/index.html', kit: VISTA_KIT, app: ['iswc-delivery-zone-map', MODULO_ARRANQUE] },
     // La página de prueba de las reglas de precio por turno o franja (la lista, el solape y la regla aplicada).
     { archivo: 'view/shift-prices/index.html', kit: VISTA_KIT, app: ['iswc-shift-prices', MODULO_ARRANQUE] },
+    // La página de prueba del conteo de caja (las denominaciones, la diferencia y el cierre justificado).
+    { archivo: 'view/cash-count/index.html', kit: VISTA_KIT, app: ['iswc-cash-count', 'iswc-input', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del checklist de preparación (los puntos de la receta y el marcado de los hechos).

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El conteo de caja · iswc-cash-count</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del conteo de caja: los conteos cerrados se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3P3LF32B.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/cash/cash-count.min.mjs?v=far5tr">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/input.min.mjs?v=1k6me4">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=bj93xj">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=sj90b2"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del conteo de caja: siembra los conteos en la base de datos del navegador (motor de DER por
+  // CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (los conteos). Las mismas entidades que usa el componente.
+    const BASE = 'iswc-demo-cash';
+    const ENTIDADES = [
+      {
+        plural: 'conteo_caja',
+        singular: 'conteo_caja',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            cajaId: { type: 'string', length: 40 },
+            totalContado: { type: 'float' },
+            totalEsperado: { type: 'float' },
+            diferencia: { type: 'float' },
+            justificacion: { type: 'string', length: 600 },
+            detalle: { type: 'string', length: 20000 },
+            estado: { type: 'string', length: 20 },
+            cerradoEn: { type: 'string', length: 40 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Las denominaciones de la página (las mismas que cuentan los componentes de abajo).
+    const DENOMINACIONES = [
+      { value: 50000, expected: 2, label: 'billete de 50.000' },
+      { value: 20000, expected: 5, label: 'billete de 20.000' },
+      { value: 5000, expected: 10, label: 'billete de 5.000' },
+    ];
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('conteo_caja');
+    await motor.insertar('conteo_caja', {
+      id: 'T-0',
+      cajaId: 'T-0',
+      totalContado: 250000,
+      totalEsperado: 250000,
+      diferencia: 0,
+      justificacion: '',
+      detalle: JSON.stringify([
+        { value: 50000, counted: 2 },
+        { value: 20000, counted: 5 },
+        { value: 5000, counted: 10 },
+      ]),
+      estado: 'cerrado',
+      cerradoEn: new Date(Date.now() - 30 * 60000).toISOString(),
+    });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-cash-count');
+      await L.load('iswc-input');
+    }
+    await customElements.whenDefined('iswc-cash-count');
+
+    // El registro: lo que ve la persona (el conteo, el cierre y el bloqueo).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const pieza of document.querySelectorAll('iswc-cash-count')) {
+      pieza.addEventListener('iswc-cash-count', (e) => {
+        anotar(`contado: ${e.detail.denomination} · ${e.detail.counted} · total ${e.detail.total}`);
+      });
+      pieza.addEventListener('iswc-cash-closed', (e) => {
+        anotar(`cerrado: ${e.detail.count} · diferencia ${e.detail.difference}`);
+      });
+      pieza.addEventListener('iswc-cash-blocked', (e) => {
+        anotar(`bloqueado: ${e.detail.count} · diferencia ${e.detail.difference}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseCaja = BASE;
+    globalThis.denominacionesCaja = DENOMINACIONES;
+    globalThis.leerConteos = async () => await motor.listar('conteo_caja');
+    // Espera a que la pieza este pintada (el campo aparece en su primer pintado).
+    const esperar = async (tiene, intentos = 60) => {
+      for (let i = 0; i < intentos; i++) {
+        const nodo = tiene();
+        if (nodo) return nodo;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return null;
+    };
+    globalThis.escribirEnCampo = async (id, valor) => {
+      const pieza = document.querySelector(id);
+      if (!pieza) return false;
+      const campo = await esperar(() => pieza.shadowRoot?.querySelector(`input[data-denominacion="${valor.denominacion}"]`) ?? null);
+      if (!campo) return false;
+      campo.value = String(valor.cantidad);
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+      await pieza.actualizacionCompleta;
+      return true;
+    };
+    globalThis.escribirJustificacion = async (id, texto) => {
+      const pieza = document.querySelector(id);
+      if (!pieza) return false;
+      const campo = await esperar(() => pieza.shadowRoot?.querySelector('iswc-input[data-justification]') ?? null);
+      const entrada = campo?.shadowRoot?.querySelector('input');
+      if (!entrada) return false;
+      entrada.value = texto;
+      entrada.dispatchEvent(new Event('input', { bubbles: true }));
+      await pieza.actualizacionCompleta;
+      return true;
+    };
+    globalThis.cerrarConteo = async (id) => {
+      const pieza = document.querySelector(id);
+      if (!pieza) return false;
+      const boton = await esperar(() => pieza.shadowRoot?.querySelector('button.cerrar') ?? null);
+      if (!boton) return false;
+      boton.click();
+      await pieza.actualizacionCompleta;
+      return true;
+    };
+
+    document.documentElement.dataset.cashCountReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-cash-count&gt;</code>: el conteo de caja</h1>
+    <p>Cuenta el efectivo por denominación, muestra la diferencia con lo esperado y cierra el conteo solo si la diferencia está justificada. El conteo cerrado se guarda en la base de datos del navegador (motor de DER).</p>
+  </header>
+
+  <section>
+    <h2>El conteo que cuadra (T-1)</h2>
+    <p>Con la cantidad esperada en cada denominación, la diferencia es cero y el conteo se cierra sin justificación.</p>
+    <iswc-cash-count id="principal" count="T-1" currency="COP" decimals="0" base="iswc-demo-cash"
+      denominations='[{"value":50000,"expected":2,"label":"billete de 50.000"},{"value":20000,"expected":5,"label":"billete de 20.000"},{"value":5000,"expected":10,"label":"billete de 5.000"}]'></iswc-cash-count>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>El conteo con diferencia (T-2)</h2>
+    <p>Hay más efectivo del esperado: el conteo no se cierra hasta que se justifique la diferencia.</p>
+    <iswc-cash-count id="con-diferencia" count="T-2" currency="COP" decimals="0" base="iswc-demo-cash"
+      denominations='[{"value":50000,"expected":2,"label":"billete de 50.000"},{"value":20000,"expected":5,"label":"billete de 20.000"}]'></iswc-cash-count>
+  </section>
+
+  <section>
+    <h2>Sin nada esperado (T-3)</h2>
+    <p>No hay contra qué comparar: el componente lo dice.</p>
+    <iswc-cash-count id="sin-esperado" count="T-3" currency="COP" decimals="0" base=""
+      denominations='[{"value":10000,"label":"billete de 10.000"}]'></iswc-cash-count>
+  </section>
+
+  <section>
+    <h2>El conteo ya cerrado (T-0)</h2>
+    <p>Está guardado en la base de datos del navegador: el componente lo muestra cerrado y con sus cantidades.</p>
+    <iswc-cash-count id="cerrado" count="T-0" currency="COP" decimals="0" base="iswc-demo-cash"
+      denominations='[{"value":50000,"expected":2,"label":"billete de 50.000"},{"value":20000,"expected":5,"label":"billete de 20.000"},{"value":5000,"expected":10,"label":"billete de 5.000"}]'></iswc-cash-count>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>
