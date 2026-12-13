@@ -65,6 +65,11 @@ el folio, el CUFE y los datos del emisor, listo para imprimir y para reimprimir;
 se reimplementa el generador; los campos fiscales salen de la base de datos del navegador y el resto del documento,
 de la propiedad).
 
+Y `componente-promotion-builder` (13-dic-2026, Ola 10): `<iswc-promotion-builder>` (el asistente de creación de una
+promoción: tres pasos —beneficio, audiencia y especificaciones— con el resumen lateral y el guardado; REUSA el
+catálogo: el indicador de pasos es `<iswc-stepper>`, la audiencia es `<iswc-segment-picker>` y los importes son
+`<iswc-money-input>`; la promoción se guarda en la tabla `promocion` de la base de datos del navegador).
+
 Y `componente-fiscal-document-list` (13-dic-2026, Ola 8): `<iswc-fiscal-document-list>` (el historial de documentos
 fiscales: la lista de lo emitido con el filtro por fecha, por tipo y por estado; los documentos salen de la base de
 datos del navegador —la MISMA entidad `documento_fiscal` que el documento, definida una sola vez en
@@ -532,6 +537,20 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    lado adds y el otro borra quedan en «needs merge» y el rebase no sigue. El commit del `dist` se salta entero
    (`git rebase --skip`), se rebasea el commit del componente, se compila el `dist` sobre la base nueva y se
    commitea el `dist` aparte (trampa 3 de más arriba). Los `?v=` de `view/index.html` los rehace el build.
+
+### Paso 8 veintidóses — Tres trampas del asistente de promoción (13-dic-2026, `componente-promotion-builder`)
+
+1. **Al resolver un conflicto del `demo/manifest.json` hay que dejar la UNION de las entradas**: si se rehace
+   el final del JSON a mano, se pierde la entrada del otro agente (la que se acabó de añadir en `origin/main`)
+   y salen en rojo `W-VD-04`, `W-DEMO-03` y la prueba del componente del otro. La forma segura: se toma el
+   manifiesto de `origin/main` tal cual (`git show origin/main:demo/manifest.json`) y se AÑADE la entrada
+   nueva; el `build` rehace los `?v=`.
+2. **Un radio que ya está marcado NO dispara `change`**: al vaciar el selector de audiencia (su `value` a `''`)
+   el navegador CONSERVA el radio marcado, así que el clic siguiente no cambia nada y la e2e ve la audiencia
+   vacía. La e2e usa la API pública del selector (`select(id)`) cuando el clic no ha cambiado nada.
+3. **La e2e del árbol de mesas (`W-TV-02`) es INESTABLE y NO es culpa del componente nuevo**: depende del
+   estado que dejó la e2e anterior en la base de datos del navegador. Se repite sola (`E2E_FILES='e2e/01.tree-view'`)
+   y sale verde; no se toca esa prueba desde otro encargo.
 
 ### Paso 8 octavies — Tres trampas del historial de documentos (13-dic-2026, `componente-fiscal-document-list`)
 
