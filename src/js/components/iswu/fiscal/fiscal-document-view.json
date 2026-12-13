@@ -1,0 +1,242 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-fiscal-document-view",
+  "category": "fiscal",
+  "title": "&lt;iswc-fiscal-document-view&gt;",
+  "titleHtml": false,
+  "description": "El documento fiscal: el QR, el folio, el CUFE y los datos del emisor, listo para imprimir y para reimprimir.",
+  "storageKey": "docs-iswc-fiscal-document-view",
+  "events": [
+    {
+      "name": "iswc-fiscal-document-load",
+      "detail": "{ id: string; folio: string; cufe: string; estado: string; tipo: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-fiscal-document-print",
+      "detail": "{ id: string; folio: string; cufe: string; tipo: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente muestra el documento fiscal:",
+        "los datos del emisor, el tipo, el folio, el CUFE, el receptor, las lineas y los totales.",
+        "El QR lo pone <code class=\"code\">iswc-qrcode</code> y el boton imprime (o reimprime) el documento.",
+        "Los datos llegan por la propiedad <code class=\"code\">document</code>",
+        "o se leen de la base de datos del navegador (motor de DER)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-fiscal-document-view id=\"documento\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-fiscal-document-view>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:document-id",
+              "label": "document-id"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:printable",
+              "label": "printable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "El documento llega por la propiedad: el emisor, el receptor, las lineas y los totales.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-fiscal-document-view id=\"conDatos\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-fiscal-document-view>",
+            "          <script type=\"module\">",
+            "            const documento = document.getElementById('conDatos');",
+            "            documento.document = {",
+            "              id: 'DOC-1',",
+            "              tipo: 'Factura electronica',",
+            "              folio: 'F-001',",
+            "              cufe: 'CUFE-1234-ABCD',",
+            "              estado: 'emitido',",
+            "              emitidaEn: '2026-12-12 18:40',",
+            "              xmlUrl: 'https://example.test/xml/F-001.xml',",
+            "              emisor: { nombre: 'Restaurante La Mesa', nit: '900123456-1', direccion: 'Calle 1 #2-3', telefono: '3001234567', correo: 'facturacion@example.test' },",
+            "              receptor: { nombre: 'Ana Lopez', nit: 'CC 1.234.567' },",
+            "              items: [",
+            "                { id: 'I-1', descripcion: 'Almuerzo del dia', cantidad: 2, valorUnitario: 25000, impuesto: 19000 },",
+            "                { id: 'I-2', descripcion: 'Postre', cantidad: 1, valorUnitario: 8000, impuesto: 6080 },",
+            "              ],",
+            "            };",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin documento el componente avisa; un documento anulado lo dice (con su aviso).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-fiscal-document-view id=\"vacio\" base=\"\"></iswc-fiscal-document-view>",
+            "            <iswc-fiscal-document-view id=\"anulado\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-fiscal-document-view>",
+            "          </div>",
+            "          <script type=\"module\">",
+            "            const anulado = document.getElementById('anulado');",
+            "            anulado.document = { id: 'DOC-2', tipo: 'Factura electronica', folio: 'F-002', cufe: 'CUFE-5678-EFGH', estado: 'anulado', emitidaEn: '2026-12-12 19:10', emisor: { nombre: 'Restaurante La Mesa', nit: '900123456-1' }, receptor: { nombre: 'Carlos Perez', nit: 'CC 9.876.543' }, items: [{ id: 'I-1', descripcion: 'Cena', cantidad: 1, valorUnitario: 60000, impuesto: 45600 }] };",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-fiscal-document-view&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>document</code>",
+              "El documento fiscal: <code>{ id, tipo, folio, cufe, estado, emitidaEn, xmlUrl, emisor, receptor, items, subtotal, impuesto, total }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee el documento. Vacío = solo la propiedad. Por defecto, <code>iswc-fiscal-documents</code>."
+            ],
+            [
+              "<code>document-id</code>",
+              "El identificador del documento a leer de la base (vacío = el primero)."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda (código ISO 4217)."
+            ],
+            [
+              "<code>decimals</code>",
+              "Los decimales del importe (0-6)."
+            ],
+            [
+              "<code>printable</code>",
+              "Si se muestra el botón de imprimir."
+            ],
+            [
+              "<code>qr</code>",
+              "El texto que va en el QR (vacío = el XML del documento, o el CUFE)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-fiscal-document-load</code>",
+              "Se cargó el documento: <code>{ id, folio, cufe, estado, tipo }</code>."
+            ],
+            [
+              "<code>iswc-fiscal-document-print</code>",
+              "Se pidió imprimir el documento: <code>{ id, folio, cufe, tipo }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El documento fiscal: el QR, el folio, el CUFE y los datos del emisor,",
+          "listo para imprimir y para reimprimir."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>document</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "El documento fiscal: id, tipo, folio, cufe, estado, emitidaEn, xmlUrl, emisor, receptor, items y totales."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-fiscal-documents",
+            "desc": "La base de datos del navegador de la que se lee el documento."
+          },
+          {
+            "name": "<code>document-id</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El identificador del documento a leer de la base."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda (código ISO 4217)."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>printable</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si se muestra el botón de imprimir."
+          },
+          {
+            "name": "<code>qr</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El texto que va en el QR (vacío = el XML del documento, o el CUFE)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-fiscal-document-load</code>",
+            "cuando": "Se cargó el documento. <code>detail: { id, folio, cufe, estado, tipo }</code>."
+          },
+          {
+            "evento": "<code>iswc-fiscal-document-print</code>",
+            "cuando": "Se pidió imprimir el documento. <code>detail: { id, folio, cufe, tipo }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
