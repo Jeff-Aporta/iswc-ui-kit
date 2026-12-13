@@ -31,6 +31,9 @@ Y también `componente-floor-plan` (13-dic-2026, Ola 3): `<iswc-floor-plan>` (el
 arrastran con el puntero —y con las flechas del teclado—, cada una tiene su estado y su sector, y el plano
 filtra por sector; guarda posición y estado con el motor de DER del navegador).
 
+Y `componente-table-chip` (13-dic-2026, Ola 3): `<iswc-table-chip>` (la pastilla de una mesa: el número, la
+capacidad, el sector y el estado, con la «R» de la reservada; la mesa se lee de la base de datos del navegador).
+
 Y `componente-modifier-picker` (13-dic-2026, Ola 2): `<iswc-modifier-picker>` (los extras de un producto: los
 lista con su precio, deja elegir entre un mínimo y un máximo, admite una nota por ítem y suma lo que cuestan al
 precio del producto; el catálogo de extras y lo elegido —con su nota— se guardan con el motor de DER del
@@ -246,6 +249,20 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    espera N ítems y la comanda solo trae M (los de otra comanda están en la misma tabla), la espera se agota (8 s)
    y la página tarda lo mismo en marcar «listo»: la e2e pasa por el tiempo o falla. Se espera el número de la
    comanda que se está pintando (y la e2e comprueba que los ítems son los de esa comanda).
+
+### Paso 8 sexies — Tres trampas del componente de lectura (13-dic-2026, `componente-table-chip`)
+
+1. **Una prop no puede llamarse como un método de la base**: `estado` es el método de los custom states
+   (`this.estado('reservada', true)`) y también era la prop del estado de la mesa: al declararla, el método
+   quedaba tapado y `this.estado(...)` reventaba. La prop se llama `estadoMesa` y el atributo sigue siendo
+   `estado` (`@prop({ attr: 'estado', enum: ESTADOS })`).
+2. **La e2e lee SOLO lo que se ve**: un elemento oculto con `?hidden` sigue teniendo `textContent`, así que la
+   prueba lee «0» (la capacidad que no se dice) y sale en rojo. El helper de la e2e salta los nodos con `hidden`
+   (`if (!nodo || nodo.hidden) return ''`).
+3. **Una pieza de lectura también puede leer de la base**: la pastilla de mesa lee su fila por el id del atributo
+   `mesa` (el motor de DER del navegador, por CDN con el alias del import map) y la base manda sobre los atributos
+   (igual que el plano del salón). Es de lectura: no escribe nada.
+
 
 ## Si no hay red (el VPS sin salida)
 
