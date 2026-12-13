@@ -1,1 +1,0 @@
-import{z as e}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs";var r=e.enum(["prefs","cache","all"]),s=e.object({tags:e.array(e.string()),keys:e.array(e.string()),appCfg:e.array(e.string()),reloaded:e.boolean(),scope:r,caches:e.array(e.string()),bases:e.array(e.string())});

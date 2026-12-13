@@ -1,2 +1,2 @@
-async function c(n){let o=n.main,e=document.getElementById("log");if(!e)return;let i=t=>{e.textContent=t+`
-`+(e.textContent??""),e.scrollTop=0};document.querySelectorAll("iswc-context-menu").forEach(t=>{t.addEventListener("iswc-select",s=>{let r=s.detail;i(`[${new Date().toLocaleTimeString()}] ${r?.value??""}`)})})}function m(){}export{c as mount,m as unmount};
+async function c(n){let o=n.main,t=document.getElementById("log");if(!t)return;let i=e=>{t.textContent=e+`
+`+(t.textContent??""),t.scrollTop=0};document.querySelectorAll("iswc-context-menu").forEach(e=>{e.addEventListener("iswc-select",r=>{let s=r.detail;i(`[${new Date().toLocaleTimeString()}] ${s?.value??""}`)})})}function l(){}export{c as mount,l as unmount};
