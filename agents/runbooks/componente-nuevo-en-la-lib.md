@@ -16,6 +16,8 @@ disparadores:
   - inventario de componentes
   - iswc-proof-of-delivery
   - prueba de entrega
+  - iswc-order-void
+  - anulacion de orden
 ---
 
 # Runbook: crear un componente nuevo en la LIB (iswc-ui-kit)
@@ -74,6 +76,10 @@ Y `componente-fiscal-document-list` (13-dic-2026, Ola 8): `<iswc-fiscal-document
 fiscales: la lista de lo emitido con el filtro por fecha, por tipo y por estado; los documentos salen de la base de
 datos del navegador —la MISMA entidad `documento_fiscal` que el documento, definida una sola vez en
 `utils/fiscal-document.ts`— y el componente no escribe: solo avisa).
+
+Y `componente-order-void` (13-dic-2026, Ola 13): `<iswc-order-void>` (la anulación de una orden CERRADA: avisa de lo
+que va a pasar, pide el motivo OBLIGATORIO y, al anular, reinicia sus pagos —vuelven a `pendiente`—; la anulación
+se guarda en la base de datos del navegador con el motivo, la fecha y los pagos reiniciados).
 
 ## Rutas por equipo
 
@@ -702,6 +708,22 @@ consumen: la union, no la copia.
    prueba que sale roja y el reintento encuentra la cola ya reintentada (el pendiente, al final y con un intento
    más). La página de prueba deja un `globalThis.sembrarSync()` que vuelve a sembrar la base, y la e2e lo llama
    antes de actuar (`await el.reload()`).
+
+
+### Paso 8 veintisiete — Cuatro trampas de la anulación de orden (13-dic-2026, `componente-order-void`)
+
+1. **El hash de los chunks depende de la RUTA del worktree**: al construir en `/root/esclavos/wt/<algo>` los
+   ~45 chunks se renombran (contenido idéntico, `R100`). Es lo NORMAL: el commit de `dist/` siempre trae el
+   renombrado de los chunks, y el `git status` muestra decenas de `R` y `D`. No es un fallo del build.
+2. **Los hooks de la e2e van en el SEGUNDO argumento de `definirPruebas`**: si se olvidan, las pruebas corren sin
+   navegador y TODAS salen rojas con «Cannot read properties of null (reading 'evaluate')» (la `pagina` es `null`).
+   El bloque es `], { antes: async () => {…}, despues: async () => {…} });`.
+3. **Una e2e NO puede depender de la prueba anterior**: el cooldown puede saltarse una prueba que salió verde
+   hace poco, y entonces la que va después se encuentra el estado ya cambiado. La prueba que mira la base de
+   datos deja su propio estado (escribe el motivo y pulsa el botón) antes de leer.
+4. **Un helper no puede llamarse como una variable local del mismo nombre**: un helper `boton()` y una
+   `const boton = await boton('#x')` en la misma prueba dan «Cannot access 'boton' before initialization» (el
+   `const` se adelanta al helper). El helper se llama distinto (`estadoBoton`).
 
 
 ## Si no hay red (el VPS sin salida)
