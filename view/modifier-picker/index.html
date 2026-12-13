@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los extras del producto: mínimo, máximo, nota y precio · iswc-modifier-picker</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de los extras: los extras se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/modifier-picker.min.mjs?v=veb4un">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=nzqwqy">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=bf3ddo"></script>
+<!-- iswc:precarga:fin -->
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-modifier-picker&gt;</code>: los extras del producto</h1>
+    <p>Los extras viven en la base de datos del navegador (motor de DER por CDN, con el SHA pinado). La lista dice su precio, deja elegir entre un mínimo y un máximo, admite una nota por ítem y suma lo que cuestan al precio del producto; lo elegido se recuerda al recargar.</p>
+  </header>
+
+  <section>
+    <h2>Los extras (el producto cuesta 25.000; mínimo 1, máximo 2)</h2>
+    <div class="fila">
+      <iswc-modifier-picker id="extras" base="iswc-demo-extras" product="bisty" product-price="25000" min="1" max="2" currency="COP"></iswc-modifier-picker>
+    </div>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Variantes</h2>
+    <div class="fila">
+      <div>
+        <p>Sin mínimo ni máximo (se pueden elegir todos):</p>
+        <iswc-modifier-picker id="sin-minimo" base="iswc-demo-extras-sin-minimo" product="otro" product-price="18000" min="0" max="0" currency="COP" extras='[{"id":"queso","name":"Queso extra","price":3000},{"id":"bacon","name":"Bacon","price":4500}]'></iswc-modifier-picker>
+      </div>
+      <div>
+        <p>Sin extras (el estado vacío):</p>
+        <iswc-modifier-picker id="vacio" base="iswc-demo-extras-vacio" product="vacio" product-price="18000" currency="COP"></iswc-modifier-picker>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+
+<script type="module">
+  // La página de prueba de los extras: siembra los extras en la base de datos del navegador (motor de DER por CDN,
+  // con el SHA pinado) y pinta el selector con sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador del selector (los extras del producto).
+    const BASE = 'iswc-demo-extras';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      name: { type: 'string', length: 80 },
+      price: { type: 'float' },
+      available: { type: 'int' },
+    };
+    const ENTIDADES = [
+      { plural: 'extras', singular: 'extra', schema: { columns: { ...COLUMNAS } } },
+      {
+        plural: 'extraSelections',
+        singular: 'extraSelection',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 120 },
+            extraId: { type: 'string', length: 40 },
+            product: { type: 'string', length: 60 },
+            selected: { type: 'int' },
+            note: { type: 'string', length: 200 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Los extras: con precio, uno que no está disponible y uno gratis.
+    const EXTRAS = [
+      { id: 'queso', name: 'Queso extra', price: 3000, available: 1 },
+      { id: 'bacon', name: 'Bacon', price: 4500, available: 1 },
+      { id: 'huevo', name: 'Huevo', price: 2500, available: 1 },
+      { id: 'picante', name: 'Salsa picante', price: 1200, available: 0 },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran los extras.
+    const sembrados = await motor.listar('extras');
+    if (!sembrados.length) {
+      for (const extra of EXTRAS) {
+        await motor.insertar('extras', {
+          id: extra.id,
+          name: extra.name,
+          price: extra.price,
+          available: extra.available,
+        });
+      }
+    }
+
+    // El log (lo que ve la persona: los extras elegidos y el total).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+
+    // El selector principal: el de la app. El componente se carga DESPUÉS de la siembra: así lee los extras de la
+    // base de datos (la base manda sobre la semilla).
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-modifier-picker');
+    const selector = document.querySelector('#extras');
+    selector.addEventListener('iswc-modifier-change', (e) => {
+      const notas = e.detail.selected.map((x) => `${x.name}${x.note ? ` (${x.note})` : ''}`).join(', ');
+      anotar(`elegidos: ${e.detail.count} · extras=${e.detail.extraTotal} · total=${e.detail.total} · notas=${notas}`);
+    });
+    selector.addEventListener('iswc-modifier-apply', (e) => {
+      const notas = e.detail.selected.map((x) => `${x.name}${x.note ? ` (${x.note})` : ''}`).join(', ');
+      anotar(`confirmados: ${notas} · total=${e.detail.total}`);
+    });
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseExtras = BASE;
+    globalThis.selectorExtras = selector;
+    globalThis.extrasDemo = EXTRAS;
+    globalThis.leerExtrasDemo = async () => await motor.listar('extras');
+    globalThis.leerSeleccionDemo = async () => await motor.listar('extraSelections');
+
+    document.documentElement.dataset.modifierPickerReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+</body>
+</html>

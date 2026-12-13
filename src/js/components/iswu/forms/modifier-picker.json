@@ -1,0 +1,251 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-modifier-picker",
+  "category": "forms",
+  "title": "&lt;iswc-modifier-picker&gt;",
+  "titleHtml": false,
+  "description": "Los extras de un producto: los lista con su precio, deja elegir entre un mínimo y un máximo, admite una nota por ítem y suma el precio de los extras al del producto.",
+  "storageKey": "docs-iswc-modifier-picker",
+  "events": [
+    {
+      "name": "iswc-modifier-change",
+      "detail": "{ selected: { id, name, price, note }[]; count: number; min: number; max: number; extraTotal: number; total: number; productPrice: number; currency: string; valid: boolean }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-modifier-apply",
+      "detail": "{ selected: { id, name, price, note }[]; count: number; min: number; max: number; extraTotal: number; total: number; productPrice: number; currency: string; valid: boolean }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "Los extras de un producto: los lista con su precio, deja elegir entre un",
+        "<strong>mínimo</strong> y un <strong>máximo</strong>, admite una <strong>nota por ítem</strong>",
+        "y suma el precio de los extras al del producto."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-modifier-picker id=\"extras\" product=\"bisty\" product-price=\"25000\" min=\"1\" max=\"2\" currency=\"COP\" extras='[{\"id\":\"queso\",\"name\":\"Queso extra\",\"price\":3000},{\"id\":\"bacon\",\"name\":\"Bacon\",\"price\":4500},{\"id\":\"huevo\",\"name\":\"Huevo\",\"price\":2500},{\"id\":\"picante\",\"name\":\"Salsa picante\",\"price\":1200,\"available\":false}]'></iswc-modifier-picker>",
+            "          <p class=\"lede\">Elige los extras: el total suma lo que cuestan al precio del producto. Hay que elegir al menos uno y no se pueden elegir más de dos.</p>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:product-price",
+              "label": "product-price",
+              "step": 500
+            },
+            {
+              "control": "number",
+              "prop": "attr:min",
+              "label": "min"
+            },
+            {
+              "control": "number",
+              "prop": "attr:max",
+              "label": "max"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nota",
+      "title": "La nota del ítem",
+      "lede": "Cada extra elegido tiene su nota (lo que la persona escribe para ese extra: «sin cebolla», «poco picante»).",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>La nota se guarda con el resto de la selección (en la base de datos del navegador), así que sigue puesta al recargar.</p>"
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin extras, con un extra elegible, con un extra que no está disponible y con el máximo lleno.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-modifier-picker product=\"vacio\" product-price=\"18000\" currency=\"COP\" extras='[]'></iswc-modifier-picker>",
+            "            <iswc-modifier-picker product=\"uno\" product-price=\"18000\" min=\"0\" max=\"1\" currency=\"COP\" extras='[{\"id\":\"queso\",\"name\":\"Queso extra\",\"price\":3000},{\"id\":\"bacon\",\"name\":\"Bacon\",\"price\":4500}]'></iswc-modifier-picker>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-modifier-picker&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>product-price</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El precio del producto (lo que suman los extras) (0)."
+            ],
+            [
+              "<code>min</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El mínimo de extras a elegir (0)."
+            ],
+            [
+              "<code>max</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El máximo de extras a elegir (0 = sin máximo)."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Código de moneda ISO 4217 (USD)."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Decimales del importe, de 0 a 6 (2)."
+            ],
+            [
+              "<code>product</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La clave del producto (la línea de la que son los extras) (default)."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Nombre de la base de datos del navegador (iswc-modifier-picker)."
+            ],
+            [
+              "<code>extras</code>",
+              "Los extras (json): la semilla cuando la base está vacía."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-modifier-change</code>",
+              "Cambió la selección. <code>detail: { selected, count, min, max, extraTotal, total, productPrice, currency, valid }</code>."
+            ],
+            [
+              "<code>iswc-modifier-apply</code>",
+              "Se confirmaron los extras. <code>detail: { selected, count, min, max, extraTotal, total, productPrice, currency, valid }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Los extras de un producto: los lista con su precio, deja elegir entre un",
+          "mínimo y un máximo, admite una nota por ítem y suma el precio de los extras al del producto."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>product-price</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El precio del producto."
+          },
+          {
+            "name": "<code>min</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El mínimo de extras a elegir."
+          },
+          {
+            "name": "<code>max</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El máximo de extras a elegir (0 = sin máximo)."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "Código de moneda ISO 4217."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>product</code>",
+            "type": "string",
+            "default": "default",
+            "desc": "La clave del producto (la línea de la que son los extras)."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-modifier-picker",
+            "desc": "Base de datos del navegador."
+          },
+          {
+            "name": "<code>extras</code>",
+            "type": "json",
+            "default": "[]",
+            "desc": "Los extras (la semilla)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-modifier-change</code>",
+            "cuando": "Cambió la selección. <code>detail: { selected, count, min, max, extraTotal, total, productPrice, currency, valid }</code>."
+          },
+          {
+            "evento": "<code>iswc-modifier-apply</code>",
+            "cuando": "Se confirmaron los extras. <code>detail: { selected, count, min, max, extraTotal, total, productPrice, currency, valid }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-modifier-picker base=\"pedido-42\" product=\"bisty\" product-price=\"25000\" min=\"1\" max=\"2\" currency=\"COP\"></iswc-modifier-picker>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

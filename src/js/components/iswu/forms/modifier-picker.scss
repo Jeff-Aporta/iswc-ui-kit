@@ -1,0 +1,146 @@
+@use 'kit' as *;
+/* <iswc-modifier-picker> — la lista de extras con su precio y su nota, el resumen del importe y el botón de confirmar. */
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  font-family: var(--iswc-font-family);
+  color: var(--iswc-text);
+  --_borde: var(--iswc-control-border);
+  --_fondo: var(--iswc-control-bg);
+  --_texto: var(--iswc-control-text);
+}
+
+.base {
+  display: grid;
+  gap: 0.5em;
+}
+
+/* La lista de extras. */
+.list {
+  display: grid;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un extra: la casilla, el nombre, el precio y (si está elegido) la nota. */
+.extra {
+  display: grid;
+  gap: 0.25em;
+  padding: 0.45em 0.7em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+  color: var(--_texto);
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5em;
+  cursor: pointer;
+}
+
+.check {
+  accent-color: var(--iswc-accent);
+  margin: 0;
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:disabled { @include no-permitido; }
+}
+
+.name {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.unavailable {
+  grid-column: 2 / -1;
+  font-size: 0.75em;
+  line-height: 1.2;
+  color: var(--iswc-text-soft);
+}
+
+/* La nota del ítem (lo que la persona escribe para ese extra). */
+.note {
+  width: 100%;
+  padding: 0.3em 0.5em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--iswc-bg-elev);
+  color: var(--iswc-text);
+  font: inherit;
+  font-size: 0.875em;
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+/* El resumen: el precio del producto, el de los extras y el total. */
+.summary {
+  display: grid;
+  gap: 0.15em;
+  margin: 0;
+  padding: 0.5em 0.7em;
+  border: 1px solid var(--iswc-border);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--iswc-bg-elev);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: 0.875em;
+}
+
+.row.total {
+  font-weight: 600;
+  border-block-start: 1px solid var(--iswc-border);
+  padding-block-start: 0.25em;
+}
+
+.summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lo que oye el lector de pantalla (el mínimo, el máximo y los extras elegidos). */
+.status {
+  margin: 0;
+  font-size: 0.8em;
+  color: var(--iswc-text-soft);
+}
+
+/* Confirmar los extras. */
+.apply {
+  @include reset-boton;
+  justify-self: start;
+  padding: 0.35em 0.75em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+  color: var(--_texto);
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    @include no-permitido;
+  }
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+/* El estado sin extras. */
+.empty {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--iswc-text-soft);
+}
