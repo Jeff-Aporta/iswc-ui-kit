@@ -496,6 +496,10 @@
     "file": "../src/js/components/iswm/media/image-editor.json?v=0cba449f"
   },
   {
+    "tag": "iswc-media-assign",
+    "file": "../src/js/components/iswm/media/media-assign.json?v=ce049f00"
+  },
+  {
     "tag": "iswc-media-recorder",
     "file": "../src/js/components/iswm/media/media-recorder.json?v=01dbeb8d"
   },

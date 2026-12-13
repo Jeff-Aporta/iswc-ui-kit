@@ -1,0 +1,73 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-media-assign",
+  "category": "media",
+  "title": "&lt;iswc-media-assign&gt;",
+  "titleHtml": false,
+  "description": "La imagen de cada producto (o de cada nodo de la jerarquía): la galería, la vista previa y el guardado.",
+  "storageKey": "docs-iswc-media-assign",
+  "events": [
+    {
+      "name": "iswc-media-assign-change",
+      "detail": "MediaAssignChangeDetail",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Asignador de imágenes: la galería de fotos, la lista de objetivos (los productos o los nodos de la jerarquía) y la vista previa de la imagen que tiene cada objetivo. Lo que se asigna se guarda en la base de datos del navegador.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-media-assign id=\"a\"></iswc-media-assign>"
+          ],
+          "target": "#a",
+          "controls": [
+            {
+              "control": "json",
+              "prop": "props:imagenes",
+              "label": "imagenes",
+              "default": "[\n  {\n    \"id\": \"i1\",\n    \"url\": \"https://picsum.photos/id/1015/240/160\",\n    \"titulo\": \"Emplatado\"\n  },\n  {\n    \"id\": \"i2\",\n    \"url\": \"https://picsum.photos/id/1020/240/160\",\n    \"titulo\": \"Bebida\"\n  },\n  {\n    \"id\": \"i3\",\n    \"url\": \"https://picsum.photos/id/1035/240/160\",\n    \"titulo\": \"Postre\"\n  }\n]"
+            },
+            {
+              "control": "json",
+              "prop": "props:productos",
+              "label": "productos",
+              "default": "[\n  {\n    \"id\": \"p1\",\n    \"nombre\": \"Emplatado del día\",\n    \"categoria\": \"c1\"\n  },\n  {\n    \"id\": \"p2\",\n    \"nombre\": \"Bebida\",\n    \"categoria\": \"c1\"\n  }\n]"
+            },
+            {
+              "control": "json",
+              "prop": "props:jerarquia",
+              "label": "jerarquia",
+              "default": "[\n  {\n    \"id\": \"c1\",\n    \"nombre\": \"Carta\"\n  }\n]"
+            },
+            {
+              "control": "select",
+              "prop": "attr:modo",
+              "label": "modo",
+              "options": ["producto", "jerarquia"],
+              "default": "producto"
+            },
+            {
+              "control": "text",
+              "prop": "attr:seleccion",
+              "label": "seleccion"
+            },
+            {
+              "control": "text",
+              "prop": "attr:base",
+              "label": "base"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>En el catálogo de una carta o de una tienda: la foto de cada producto o la de cada sección.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Cuándo no</strong>Para subir o recortar imágenes: eso es del editor de imágenes.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}
