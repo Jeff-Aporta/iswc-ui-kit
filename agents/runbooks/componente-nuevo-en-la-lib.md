@@ -183,6 +183,15 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    Con el nombre del fichero no corre nada y el resumen sale `total=0`.
 3. **`deno task icons` sin red degrada solo**: avisa («API de Iconify inaccesible») y conserva lo que ya está en
    disco, así que el `build` sigue. Los parciales SCSS sí hay que sembrarlos (ver más abajo).
+4. **Una prop de texto NO puede quedar vacía si su defecto no está vacío**: con `@prop()` normal, `base=""`
+   (o `base` vacío por propiedad) vuelve al defecto: el texto vacío «no vale», así que la pieza guardaba igual
+   que si no se le hubiera puesto nada. Para que el vacío signifique algo (`base=""` = no guardar) va
+   `@prop({ vacio: true })`.
+5. **La base de datos del navegador se lee ASÍNCRONA: la página de prueba no puede marcar «listo» al
+   `whenDefined`**: el componente abre el motor de DER al conectar, así que al marcar `data-<tag>-ready` el
+   shadow puede estar todavía vacío y la e2e lee cero líneas (sale «intermitente»). La página espera a que el
+   componente tenga las líneas (`await el.actualizacionCompleta` y, si guardan, un bucle hasta que el modelo
+   tenga lo sembrado) y LUEGO marca la lista.
 
 ## Si no hay red (el VPS sin salida)
 
