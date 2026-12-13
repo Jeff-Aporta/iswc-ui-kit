@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prueba de la entrega · iswc-proof-of-delivery</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la prueba de entrega: las entregas cerradas se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/helpers/format-bytes.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/delivery/proof-of-delivery.min.mjs?v=ku0s1s">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/file-input.min.mjs?v=kcb8cg">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/pin-input.min.mjs?v=o5zf9c">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=6tjl1y">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=o1ku6r"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la prueba de entrega: siembra las entregas en la base de datos del navegador (motor de DER
+  // por CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (las entregas). Las mismas entidades que usa el componente.
+    const BASE = 'iswc-demo-proof';
+    const ENTIDADES = [
+      {
+        plural: 'entrega',
+        singular: 'entrega',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            pedidoId: { type: 'string', length: 40 },
+            codigo: { type: 'string', length: 20 },
+            evidencia: { type: 'string', length: 20000 },
+            evidenciaNombre: { type: 'string', length: 120 },
+            estado: { type: 'string', length: 20 },
+            cerradaEn: { type: 'string', length: 40 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // La foto de ejemplo (una data URL de un punto).
+    const FOTO = 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="%23cbd5e1"/><circle cx="60" cy="60" r="28" fill="%2364748b"/></svg>');
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('entrega');
+    await motor.insertar('entrega', {
+      id: 'P-0',
+      pedidoId: 'P-0',
+      codigo: '4821',
+      evidencia: FOTO,
+      evidenciaNombre: 'paquete-en-la-puerta.png',
+      estado: 'cerrada',
+      cerradaEn: new Date(Date.now() - 30 * 60000).toISOString(),
+    });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-proof-of-delivery');
+      await L.load('iswc-pin-input');
+      await L.load('iswc-file-input');
+    }
+    await customElements.whenDefined('iswc-proof-of-delivery');
+
+    // El registro: lo que ve la persona (el cierre, el rechazo y la foto).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const pieza of document.querySelectorAll('iswc-proof-of-delivery')) {
+      pieza.addEventListener('iswc-proof-verified', (e) => {
+        anotar(`cerrada: ${e.detail.order} · ${e.detail.code}`);
+      });
+      pieza.addEventListener('iswc-proof-rejected', (e) => {
+        anotar(`rechazada: ${e.detail.order} · ${e.detail.code}`);
+      });
+      pieza.addEventListener('iswc-proof-photo', (e) => {
+        anotar(`evidencia: ${e.detail.name}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseProof = BASE;
+    globalThis.fotoProof = FOTO;
+    globalThis.leerEntregas = async () => await motor.listar('entrega');
+    globalThis.escribirCodigo = async (id, codigo) => {
+      const pieza = document.querySelector(id);
+      if (!pieza) return false;
+      await pieza.writeCode(codigo);
+      await pieza.actualizacionCompleta;
+      return true;
+    };
+
+    document.documentElement.dataset.proofOfDeliveryReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-proof-of-delivery&gt;</code>: la prueba de la entrega</h1>
+    <p>Pide el código de cuatro dígitos, admite una foto de evidencia y cierra la entrega solo si el código coincide. La entrega cerrada se guarda en la base de datos del navegador (motor de DER).</p>
+  </header>
+
+  <section>
+    <h2>La prueba de la casa (la entrega P-1, código 4821)</h2>
+    <iswc-proof-of-delivery id="principal" order="P-1" code="4821" base="iswc-demo-proof"></iswc-proof-of-delivery>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>El código que no coincide (P-3, código 1111)</h2>
+    <p>La entrega sigue abierta: el componente lo dice y avisa con <code>iswc-proof-rejected</code>.</p>
+    <iswc-proof-of-delivery id="otro-codigo" order="P-3" code="1111" base=""></iswc-proof-of-delivery>
+  </section>
+
+  <section>
+    <h2>Sin código esperado (P-2)</h2>
+    <p>No hay nada que comparar: la entrega no se cierra.</p>
+    <iswc-proof-of-delivery id="sin-codigo" order="P-2" base=""></iswc-proof-of-delivery>
+  </section>
+
+  <section>
+    <h2>La foto es necesaria (P-4, código 7777)</h2>
+    <p>Con <code>require-photo</code>, el código solo no cierra la entrega: hace falta la foto.</p>
+    <iswc-proof-of-delivery id="con-foto" order="P-4" code="7777" base="" require-photo></iswc-proof-of-delivery>
+  </section>
+
+  <section>
+    <h2>La entrega ya cerrada (P-0)</h2>
+    <p>Está guardada en la base de datos del navegador: el componente la muestra cerrada y con su evidencia.</p>
+    <iswc-proof-of-delivery id="cerrada" order="P-0" code="4821" base="iswc-demo-proof"></iswc-proof-of-delivery>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

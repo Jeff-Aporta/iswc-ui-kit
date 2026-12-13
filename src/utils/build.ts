@@ -82,6 +82,8 @@ const opts = {
     { archivo: 'view/delivery-board/index.html', kit: VISTA_KIT, app: ['iswc-delivery-board', MODULO_ARRANQUE] },
     // La página de prueba de la lista de repartidores (el estado, la carga asignada y el último punto).
     { archivo: 'view/courier-list/index.html', kit: VISTA_KIT, app: ['iswc-courier-list', MODULO_ARRANQUE] },
+    // La página de prueba de la prueba de entrega (el código de cuatro dígitos, la foto y el cierre).
+    { archivo: 'view/proof-of-delivery/index.html', kit: VISTA_KIT, app: ['iswc-proof-of-delivery', 'iswc-pin-input', 'iswc-file-input', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del checklist de preparación (los puntos de la receta y el marcado de los hechos).

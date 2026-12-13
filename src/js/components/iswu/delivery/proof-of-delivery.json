@@ -1,0 +1,205 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-proof-of-delivery",
+  "category": "delivery",
+  "title": "&lt;iswc-proof-of-delivery&gt;",
+  "titleHtml": false,
+  "description": "La prueba de una entrega: pide el código de cuatro dígitos, admite una foto de evidencia y cierra la entrega solo si el código coincide.",
+  "storageKey": "docs-iswc-proof-of-delivery",
+  "events": [
+    {
+      "name": "iswc-proof-verified",
+      "detail": "{ order: string; code: string; photo: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-proof-rejected",
+      "detail": "{ order: string; code: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-proof-photo",
+      "detail": "{ photo: string; name: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pide el código de cuatro dígitos, admite la foto de la evidencia",
+        "y cierra la entrega SOLO cuando el código coincide con el esperado.",
+        "El código esperado va en el atributo <code class=\"code\">code</code>.",
+        "Emite <code class=\"code\">iswc-proof-verified</code> cuando cierra,",
+        "y <code class=\"code\">iswc-proof-rejected</code> cuando el código no coincide."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-proof-of-delivery id=\"prueba\" order=\"P-1\" code=\"4821\" base=\"\"></iswc-proof-of-delivery>",
+            "          <p>Estado: <code class=\"code\" id=\"estado\">—</code></p>"
+          ],
+          "target": "#prueba",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:code",
+              "label": "code"
+            },
+            {
+              "control": "text",
+              "prop": "attr:order",
+              "label": "order"
+            },
+            {
+              "control": "bool",
+              "prop": "attr:require-photo",
+              "label": "require-photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": [
+        "Sin código esperado la entrega no se cierra: el componente lo dice.",
+        "Con un código que no coincide, la entrega sigue abierta."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-proof-of-delivery id=\"sin-codigo\" order=\"P-2\" base=\"\"></iswc-proof-of-delivery>",
+            "            <iswc-proof-of-delivery id=\"otro-codigo\" order=\"P-3\" code=\"1111\" base=\"\"></iswc-proof-of-delivery>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-proof-of-delivery&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>order</code>",
+              "La entrega: el id del pedido que se está repartiendo."
+            ],
+            [
+              "<code>code</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El código esperado (cuatro dígitos): el que da el cliente. Vacío = la entrega no se cierra."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador donde se guarda la entrega cerrada. Vacío = no se guarda nada. Por defecto, <code>iswc-proof-of-delivery</code>."
+            ],
+            [
+              "<code>photo</code>",
+              "La foto de la evidencia (una URL o una data URL)."
+            ],
+            [
+              "<code>require-photo</code>",
+              "La foto es necesaria para cerrar la entrega."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-proof-verified</code>",
+              "El código coincidió y la entrega quedó cerrada: <code>{ order, code, photo }</code>."
+            ],
+            [
+              "<code>iswc-proof-rejected</code>",
+              "El código no coincidió: <code>{ order, code }</code>."
+            ],
+            [
+              "<code>iswc-proof-photo</code>",
+              "Se adjuntó una foto de evidencia: <code>{ photo, name }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La prueba de una entrega: pide el código de cuatro dígitos, admite una foto",
+          "de evidencia y cierra la entrega solo si el código coincide."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>order</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La entrega: el id del pedido que se está repartiendo."
+          },
+          {
+            "name": "<code>code</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El código esperado (cuatro dígitos). Vacío = la entrega no se cierra."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-proof-of-delivery",
+            "desc": "La base de datos del navegador donde se guarda la entrega cerrada."
+          },
+          {
+            "name": "<code>photo</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La foto de la evidencia (una URL o una data URL)."
+          },
+          {
+            "name": "<code>require-photo</code>",
+            "type": "boolean",
+            "default": "—",
+            "desc": "La foto es necesaria para cerrar la entrega."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-proof-verified</code>",
+            "cuando": "El código coincidió y la entrega quedó cerrada. <code>detail: { order, code, photo }</code>."
+          },
+          {
+            "evento": "<code>iswc-proof-rejected</code>",
+            "cuando": "El código no coincidió. <code>detail: { order, code }</code>."
+          },
+          {
+            "evento": "<code>iswc-proof-photo</code>",
+            "cuando": "Se adjuntó una foto de evidencia. <code>detail: { photo, name }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
