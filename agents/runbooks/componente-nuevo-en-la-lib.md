@@ -65,6 +65,11 @@ el folio, el CUFE y los datos del emisor, listo para imprimir y para reimprimir;
 se reimplementa el generador; los campos fiscales salen de la base de datos del navegador y el resto del documento,
 de la propiedad).
 
+Y `componente-fiscal-document-list` (13-dic-2026, Ola 8): `<iswc-fiscal-document-list>` (el historial de documentos
+fiscales: la lista de lo emitido con el filtro por fecha, por tipo y por estado; los documentos salen de la base de
+datos del navegador —la MISMA entidad `documento_fiscal` que el documento, definida una sola vez en
+`utils/fiscal-document.ts`— y el componente no escribe: solo avisa).
+
 ## Rutas por equipo
 
 | Recurso | Ruta |
@@ -527,6 +532,19 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    lado adds y el otro borra quedan en «needs merge» y el rebase no sigue. El commit del `dist` se salta entero
    (`git rebase --skip`), se rebasea el commit del componente, se compila el `dist` sobre la base nueva y se
    commitea el `dist` aparte (trampa 3 de más arriba). Los `?v=` de `view/index.html` los rehace el build.
+
+### Paso 8 octavies — Tres trampas del historial de documentos (13-dic-2026, `componente-fiscal-document-list`)
+
+1. **El `value` de un `<select>` con las opciones pintadas por `repetir()` se aplica ANTES de que las opciones
+   existan**: la plantilla recorre las partes en el orden del literal, así que el `.value=${…}` del `<select>` se
+   escribe cuando el `<select>` todavía no tiene `<option>`: el valor se pierde y el filtro no sale marcado. La
+   solución: NO se ata el `value` en la plantilla; los `select` se sincronizan en `actualizado()` (que corre DESPUÉS
+   de pintar, cuando las opciones ya están) y el `<input type="date">` sí se ata con `.value=${…}` (no tiene hijos).
+2. **Un filtro por fecha va POR DÍA y esconde lo que no tiene fecha**: la fecha de la fila es `2026-12-12 18:40` y el
+   filtro es `2026-12-12` (el filtro se recorta al día). Una fila SIN fecha no sale cuando hay filtro de fecha (no se
+   puede saber si entra): hay que decirlo en la ficha, porque es el comportamiento que espera la gente.
+3. La e2e de los filtros tiene que DEJAR EL ESTADO COMO ESTABA antes de cada prueba (el botón de limpiar filtros es
+   parte del estado, no un detalle): si no, el filtro de la prueba anterior se queda puesto y la lista sale vacía.
 
 ## Si no hay red (el VPS sin salida)
 
