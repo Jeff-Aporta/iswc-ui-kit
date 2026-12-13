@@ -264,6 +264,22 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    (igual que el plano del salón). Es de lectura: no escribe nada.
 
 
+### Paso 8 septies — Tres trampas del tablero de la cocina (13-dic-2026, `componente-kds-board`)
+
+1. **El puerto 8851 de las e2e es COMPARTIDO entre agentes**: si otro esclavo tiene su e2e en marcha, el
+   servidor de las e2e sirve SU worktree y las pruebas ajenas salen en rojo sin que sea culpa del cambio (el
+   plano del salón y el panel de la IA fallaron así, con un 404 en un módulo). Antes de la corrida se mira el
+   puerto (`ss -ltn | grep 8851`) y, si el rojo es de OTRO fichero, se repite la corrida cuando el puerto está
+   libre (el `test:all` entero, en verde).
+2. **Una página de prueba que MARCA estado tiene que vaciar y sembrar la base en cada carga**: si siembra solo
+   cuando la tabla está vacía, el «listo» de la corrida anterior se queda guardado y la columna sale con menos
+   comandas que las sembradas (la e2e falla con «tickets=3» donde esperaba 2). Se limpia (`motor.limpiar`) y se
+   siembra siempre, al principio.
+3. **Al marcar «listo» una comanda, la COMANDA entera solo queda guardada como lista si no le queda ningún ítem
+   pendiente**: una comanda con ítems en dos estaciones sigue «pendiente» (sale de una columna, pero no de la
+   otra). Para probar el guardado en la base, se usa una comanda con un solo ítem en una sola estación.
+
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
