@@ -686,5 +686,9 @@
   {
     "tag": "iswc-reservation-form",
     "file": "../src/js/components/iswu/reservas/reservation-form.json?v=e934888a"
+  },
+  {
+    "tag": "iswc-branch-selector",
+    "file": "../src/js/components/iswu/locales/branch-selector.json?v=687ded3a"
   }
 ]
