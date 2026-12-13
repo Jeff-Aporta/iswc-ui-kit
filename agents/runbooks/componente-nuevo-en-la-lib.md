@@ -422,6 +422,28 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    vuelve a generar.
 
 
+### Paso 8 quaterdecies — Cuatro trampas de las reglas de precio (13-dic-2026, `componente-shift-prices`)
+
+1. **La página de prueba tiene que poner los escuchas ANTES de cargar el componente**: el componente emite
+   `iswc-shift-price-load` y `iswc-shift-price-overlap` al leer la base (al conectar), así que si los escuchas se
+   ponen despues de `await L.load('<tag>')` esos eventos se pierden y el registro de la página sale VACÍO
+   (la e2e lee «log=""» y falla). El orden es: sembrar la base → poner los escuchas → cargar el componente →
+   esperar el modelo → marcar «listo».
+2. **El vocabulario de la base de datos es el del DOMINIO y el de la API es el del CÓDIGO**: la fila de
+   `precio_turno` dice `ambito: 'franja'` y `modo: 'precio'`, mientras que la prop del componente usa
+   `scope: 'band'` y `mode: 'price'`. Si no se traducen los dos sentidos en la fila que se lee, TODAS las reglas
+   salen como turno y como descuento (el precio fijo se resta como un porcentaje y el total sale 0).
+3. **El aviso del solape cuenta las REGLAS y el evento cuenta los PARES**: dos reglas que se pisan son un par,
+   pero pueden ser cuatro reglas en dos pares. El texto («Hay 4 reglas que se solapan») usa el numero de reglas
+   que participan; el evento (`iswc-shift-price-overlap`) da el numero de pares. La e2e comprueba los dos: el
+   aviso con el numero de reglas y el registro con el de pares.
+4. **Sin red, el conversor `construirApp` suele estar YA en la caché de Deno** (`DENO_DIR`): el `import` por CDN
+   de `src/utils/build.ts` no se baja si otro agente ya lo bajó (aunque el proxy esté bloqueando). Si no está en
+   la caché, se saca del repo local del kit AL SHA PINADO (`git -C <kit> show <sha40>:dist/cdn/build/construir-app.ts`
+   y sus hermanos) y se importa desde ahí SOLO para esa corrida (el `build.ts` del commit vuelve al CDN).
+
+
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
