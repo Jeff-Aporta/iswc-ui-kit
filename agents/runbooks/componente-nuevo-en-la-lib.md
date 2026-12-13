@@ -56,6 +56,10 @@ Y `componente-proof-of-delivery` (13-dic-2026, Ola 5): `<iswc-proof-of-delivery>
 código de cuatro dígitos en `<iswc-pin-input>`, admite la foto de la evidencia en `<iswc-file-input>` y cierra la
 entrega SOLO si el código coincide; la entrega cerrada se guarda en la base de datos del navegador).
 
+Y `componente-customer-profile` (13-dic-2026, Ola 10): `<iswc-customer-profile>` (la ficha del cliente: sus datos, el
+historial de compra, los canjes y el valor acumulado; las compras anuladas NO suman; los datos se leen de la base de
+datos del navegador con el motor de DER).
+
 ## Rutas por equipo
 
 | Recurso | Ruta |
@@ -461,6 +465,22 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 4. **Al rebasear, el `README.md` del DOMINIO puede entrar en conflicto de AÑADIR contra AÑADIR**: dos agentes
    crean a la vez la carpeta del dominio (aquí `cash`: las reglas de precio y el conteo de caja). Se fusiona el
    fichero: la tabla de componentes lleva las DOS filas y las reglas del dominio las de los dos.
+
+### Paso 8 sedecies — Cuatro trampas de la ficha del cliente (13-dic-2026, `componente-customer-profile`)
+
+1. **Una pieza que lee VARIAS tablas abre el motor con TODAS ellas**: si la pieza declara una entidad y la página
+   de prueba declara otra, la segunda conexión se queda bloqueada (trampa 9 de más arriba). La ficha declara
+   `cliente`, `orden` y `canje` en un solo `crearMotorNavegador` y la página declara LAS MISMAS tres (las pruebas
+   lo comprueban: `W-CP-05`).
+2. **El `deno check` del componente da 4 errores que NO son del componente**: el kit llega minificado por CDN y sin
+   tipos, así que `static override css` y `override render()` se quejan igual que en los componentes ya hechos
+   (`shift-prices.ts` da los mismos 4). El `deno task check` del repo NO mira `src/js/components/`: el typecheck
+   real de un componente es el del gate.
+3. **Sin red, `deno task vendor:scss` se cae y el `build` también**: los parciales del kit se siembran a mano
+   desde el repo local del kit al SHA pinado (ver la sección «Si no hay red» de más abajo) y el `build` sigue
+   (el `icons` degrada solo).
+4. **Una ficha que no encuentra al cliente NO es un error**: sale el estado `empty` y el texto «No hay cliente que
+   mostrar». La e2e lo comprueba con `pieza.matches(':state(empty)')` y con el texto del `.name`.
 
 ## Si no hay red (el VPS sin salida)
 
