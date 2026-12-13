@@ -187,7 +187,12 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    (o `base` vacío por propiedad) vuelve al defecto: el texto vacío «no vale», así que la pieza guardaba igual
    que si no se le hubiera puesto nada. Para que el vacío signifique algo (`base=""` = no guardar) va
    `@prop({ vacio: true })`.
-5. **La base de datos del navegador se lee ASÍNCRONA: la página de prueba no puede marcar «listo» al
+5. **La prop `value` ya existe en el control de formulario del kit** (`IswcFormControl` la declara como
+   `accessor value = ''`, de texto): un componente que hereda de `IswcFormChrome` NO puede redeclararla como
+   número (`deno check` avisa: «Property 'value' in type 'X' is not assignable to the same property in base
+   type» y «'value' is defined as a property in class, but is overridden here as an accessor»). El importe se
+   llama `amount` (como `<iswc-discount-control>`) y la etiqueta del input es lo único que se escribe dentro.
+6. **La base de datos del navegador se lee ASÍNCRONA: la página de prueba no puede marcar «listo» al
    `whenDefined`**: el componente abre el motor de DER al conectar, así que al marcar `data-<tag>-ready` el
    shadow puede estar todavía vacío y la e2e lee cero líneas (sale «intermitente»). La página espera a que el
    componente tenga las líneas (`await el.actualizacionCompleta` y, si guardan, un bucle hasta que el modelo
