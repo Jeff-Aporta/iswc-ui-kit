@@ -444,6 +444,24 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 
 
 
+### Paso 8 quindecies — Cuatro trampas del conteo de caja (13-dic-2026, `componente-cash-count`)
+
+1. **Lo que la persona cuenta NO se pierde si las denominaciones llegan tarde**: las props JSON se leen del
+   atributo, y si el conteo se escribe antes de que lleguen, el estado se queda VACIO (y el total sale 0 con la
+   diferencia entera). El mapa de lo contado se guarda SIN depurar por la lista de denominaciones
+   (`mergeCount(counts, valor, cantidad)`): lo declarado se lee al pintar y lo contado se conserva siempre.
+2. **La lectura de la base de datos NO pisa lo que la persona está contando**: la pieza lee su fila al conectar
+   (es asíncrono: el motor de DER se abre y la consulta tarda), y si la respuesta llega DESPUÉS de que la
+   persona empezó a contar, el `counts` se restaura con lo de la base y lo escrito se pierde. Se restituye solo
+   si no hay nada contado (`if (Object.keys(this.counts).length > 0) return;`).
+3. **El helper de la e2e tiene que ESPERAR al campo y la prueba tiene que COMPROBAR que se escribió**: si el
+   helper busca el campo antes del primer pintado, devuelve `false` en silencio y la prueba falla mas tarde (por
+   el total, no por la escritura) y parece un fallo del componente. El helper espera al nodo (un bucle corto) y
+   la prueba comprueba el `true` (`expect('la cantidad se escribe en el campo', escrito, …)`).
+4. **Al rebasear, el `README.md` del DOMINIO puede entrar en conflicto de AÑADIR contra AÑADIR**: dos agentes
+   crean a la vez la carpeta del dominio (aquí `cash`: las reglas de precio y el conteo de caja). Se fusiona el
+   fichero: la tabla de componentes lleva las DOS filas y las reglas del dominio las de los dos.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
@@ -463,6 +481,8 @@ la SALIDA DIRECTA suele estar abierta. Se prueba y, si va, se empuja sin proxy:
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" --noproxy '*' --max-time 20 https://github.com/   # 200 = hay salida directa
 git -c http.proxy= -c https.proxy= push origin HEAD:main
+# o, equivalente (el proxy del entorno se respeta con la lista blanca):
+NO_PROXY='*' no_proxy='*' git push origin HEAD:main
 ```
 
 Si la salida directa tampoco va, el encargo queda commiteado en la rama y el push lo hace el orquestador
