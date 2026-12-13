@@ -605,6 +605,24 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    declara entidad: anade solo la operacion que faltaba (`guardarReserva`) en el modulo comun. Dos componentes
    del mismo dominio comparten la entidad y el tipo `Reserva` de schemas.
 
+### Paso 8 vigesimounies — Cuatro trampas del selector de local (13-dic-2026, `componente-branch-selector`)
+
+1. **La linea de `APP_TAGS` en `src/js/kit-tags.ts` termina en `]/**`**: el comentario del bloque SIGUE en la MISMA
+   linea. Al resolver el conflicto de la union a mano, hay que dejar el `]/**` intacto (si se acaba en `]**` o se
+   corta el `/**`, el archivo no compila y el build se para con «Expression expected» en la linea siguiente).
+2. **El commit de `dist` SIEMPRE choca en el rebase** (los chunks cambian de nombre con cada componente): la salida
+   es `git rebase --skip` del commit de `dist`, luego `deno task build` (que rehace el `dist` con los DOS
+   componentes) y un commit nuevo de `dist`. El `dist` es GENERADO: nunca se resuelve a mano.
+3. **El runner de e2e solo imprime la PRIMERA prueba de cada archivo cuando hay cooldown**: las demas se pierden del
+   log (aunque cuentan en el total y en el numero de rojos). Para verlas todas: `deno task test:e2e --sin-cooldown`.
+4. **`deno check` de un componente da TS4113 y TS2416 en `render`**: son errores de LINEA BASE (los tipos del kit
+   vienen por CDN sin declaraciones); ningun componente del repo pasa ese check. El gate que manda es
+   `deno task test:all` (build, check, pin, test:health y test:e2e).
+
+Ademas, cuando el componente nuevo comparte dominio con otro ya publicado (el selector de local y el selector de
+cliente), la logica comun (la jerarquia con padre) va a UN modulo compartido (`_shared/jerarquia.ts`) y los dos lo
+consumen: la union, no la copia.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
