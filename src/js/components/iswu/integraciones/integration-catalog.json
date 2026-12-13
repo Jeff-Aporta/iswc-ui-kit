@@ -1,0 +1,169 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-integration-catalog",
+  "category": "integraciones",
+  "title": "&lt;iswc-integration-catalog&gt;",
+  "titleHtml": false,
+  "description": "El catálogo de integraciones: filtrable por país, por categoría y por estado, con la ficha de cada una.",
+  "storageKey": "docs-iswc-integration-catalog",
+  "events": [
+    {
+      "name": "iswc-integration-filter",
+      "detail": "{ pais: string; categoria: string; estado: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-integration-select",
+      "detail": "{ integracion: Integracion }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-integration-load",
+      "detail": "{ total: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente es el catálogo de integraciones:",
+        "los filtros (país, categoría y estado) y la ficha de cada integración.",
+        "Al elegir una ficha avisa (<code class=\"code\">iswc-integration-select</code>)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-integration-catalog id=\"ficha\" base=\"\"></iswc-integration-catalog>",
+            "          <script type=\"module\">",
+            "            const ficha = document.getElementById('ficha');",
+            "            ficha.integraciones = [",
+            "              { id: 'INT-01', proveedor: 'Rappi', pais: 'CO', categoria: 'delivery', estado: 'activa', descripcion: 'Pedidos de delivery a domicilio', version: '2.4' },",
+            "              { id: 'INT-02', proveedor: 'Mercado Pago', pais: 'CO', categoria: 'pagos', estado: 'pendiente', descripcion: 'Cobros con tarjeta y PSE', version: '1.9' },",
+            "              { id: 'INT-03', proveedor: 'Uber Eats', pais: 'MX', categoria: 'delivery', estado: 'error', descripcion: 'Pedidos de delivery a domicilio', version: '3.1' },",
+            "              { id: 'INT-04', proveedor: 'Factura electronica', pais: 'MX', categoria: 'facturacion', estado: 'activa', descripcion: 'Facturacion electronica DIAN', version: '1.2' }",
+            "            ];",
+            "          </script>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:pais",
+              "label": "pais"
+            },
+            {
+              "control": "text",
+              "prop": "attr:categoria",
+              "label": "categoria"
+            },
+            {
+              "control": "text",
+              "prop": "attr:estado",
+              "label": "estado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filtros",
+      "title": "Los filtros",
+      "lede": "Los tres filtros son acumulativos: con dos puestos se ve lo que pasa los dos.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-integration-catalog id=\"filtrado\" base=\"\" pais=\"CO\" categoria=\"pagos\"></iswc-integration-catalog>",
+            "          <script type=\"module\">",
+            "            const filtrado = document.getElementById('filtrado');",
+            "            filtrado.integraciones = [",
+            "              { id: 'INT-01', proveedor: 'Rappi', pais: 'CO', categoria: 'delivery', estado: 'activa', descripcion: 'Pedidos de delivery a domicilio', version: '2.4' },",
+            "              { id: 'INT-02', proveedor: 'Mercado Pago', pais: 'CO', categoria: 'pagos', estado: 'pendiente', descripcion: 'Cobros con tarjeta y PSE', version: '1.9' },",
+            "              { id: 'INT-03', proveedor: 'Uber Eats', pais: 'MX', categoria: 'delivery', estado: 'error', descripcion: 'Pedidos de delivery a domicilio', version: '3.1' }",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin integraciones el catálogo avisa; con un filtro que no deja nada, avisa que ninguna lo pasa.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-integration-catalog id=\"vacio\" base=\"\"></iswc-integration-catalog>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-integration-catalog&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "base",
+              "La base de datos del navegador de las integraciones (vacío = solo la propiedad)."
+            ],
+            [
+              "integraciones",
+              "Las integraciones (la semilla cuando la base de datos está vacía)."
+            ],
+            [
+              "pais",
+              "El filtro por país (vacío = todos)."
+            ],
+            [
+              "categoria",
+              "El filtro por categoría (vacío = todas)."
+            ],
+            [
+              "estado",
+              "El filtro por estado (vacío = todos)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle",
+            "Cuando"
+          ],
+          "rows": [
+            [
+              "iswc-integration-filter",
+              "{ pais, categoria, estado }",
+              "Cambió uno de los filtros."
+            ],
+            [
+              "iswc-integration-select",
+              "{ integracion }",
+              "Se eligió una integración (su ficha)."
+            ],
+            [
+              "iswc-integration-load",
+              "{ total }",
+              "Las integraciones se cargaron."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

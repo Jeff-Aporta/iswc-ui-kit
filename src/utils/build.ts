@@ -113,6 +113,8 @@ const opts = {
     { archivo: 'view/prep-checklist/index.html', kit: VISTA_KIT, app: ['iswc-prep-checklist', MODULO_ARRANQUE] },
     // La página de prueba del formulario de reservas (el alta, la edición y el guardado).
     { archivo: 'view/reservation-form/index.html', kit: VISTA_KIT, app: ['iswc-reservation-form', MODULO_ARRANQUE] },
+    // La página de prueba del catálogo de integraciones (los filtros por país, categoría y estado, y la ficha).
+    { archivo: 'view/integration-catalog/index.html', kit: VISTA_KIT, app: ['iswc-integration-catalog', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

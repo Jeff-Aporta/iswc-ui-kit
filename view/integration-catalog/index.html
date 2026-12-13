@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El catálogo de integraciones · iswc-integration-catalog</title>
+<meta name="robots" content="noindex">
+<!-- Pagina de prueba del catálogo de integraciones: las integraciones de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-LG2NRZWY.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-YSSAYTIK.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/integraciones/integration-catalog.min.mjs?v=wzfjgi">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=5b3z7c">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=k26rpw"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La pagina de prueba del catálogo de integraciones: siembra las integraciones de ejemplo en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUES el componente (si no, lee la base vacia).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la pagina (las integraciones): las MISMAS entidades que usa el componente.
+    const BASE = 'iswc-demo-integraciones';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      proveedor: { type: 'string', length: 60 },
+      pais: { type: 'string', length: 8 },
+      categoria: { type: 'string', length: 40 },
+      estado: { type: 'string', length: 20 },
+      descripcion: { type: 'string', length: 200 },
+      version: { type: 'string', length: 20 },
+      documentacion: { type: 'string', length: 200 },
+      secret_ref: { type: 'string', length: 80 },
+    };
+    const ENTIDADES = [{ plural: 'integraciones', singular: 'integracion', schema: { columns: { ...COLUMNAS } } }];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Las integraciones de ejemplo: de Colombia y de Mexico, de delivery, pagos y facturacion, en los tres estados.
+    const INTEGRACIONES = [
+      {
+        id: 'INT-01',
+        proveedor: 'Rappi',
+        pais: 'CO',
+        categoria: 'delivery',
+        estado: 'activa',
+        descripcion: 'Pedidos de delivery a domicilio',
+        version: '2.4',
+        documentacion: 'https://developers.rappi.example',
+        secret_ref: 'cred-rappi',
+      },
+      {
+        id: 'INT-02',
+        proveedor: 'Mercado Pago',
+        pais: 'CO',
+        categoria: 'pagos',
+        estado: 'pendiente',
+        descripcion: 'Cobros con tarjeta y PSE',
+        version: '1.9',
+        documentacion: '',
+        secret_ref: 'cred-mp',
+      },
+      {
+        id: 'INT-03',
+        proveedor: 'Facturacion DIAN',
+        pais: 'CO',
+        categoria: 'facturacion',
+        estado: 'error',
+        descripcion: 'Facturacion electronica con la DIAN',
+        version: '1.2',
+        documentacion: '',
+        secret_ref: 'cred-dian',
+      },
+      {
+        id: 'INT-04',
+        proveedor: 'Uber Eats',
+        pais: 'MX',
+        categoria: 'delivery',
+        estado: 'activa',
+        descripcion: 'Pedidos de delivery a domicilio',
+        version: '3.1',
+        documentacion: '',
+        secret_ref: 'cred-uber',
+      },
+      {
+        id: 'INT-05',
+        proveedor: 'Clip',
+        pais: 'MX',
+        categoria: 'pagos',
+        estado: 'pendiente',
+        descripcion: 'Cobros con terminal y enlace',
+        version: '2.0',
+        documentacion: '',
+        secret_ref: 'cred-clip',
+      },
+      {
+        id: 'INT-06',
+        proveedor: 'Contabilidad MX',
+        pais: 'MX',
+        categoria: 'contabilidad',
+        estado: 'activa',
+        descripcion: 'Polizas y reportes contables',
+        version: '1.5',
+        documentacion: '',
+        secret_ref: 'cred-cont',
+      },
+    ];
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la pagina es de prueba).
+    await motor.limpiar('integraciones');
+    for (const fila of INTEGRACIONES) await motor.insertar('integraciones', { ...fila });
+
+    // El registro: lo que ve la persona (lo que avisa el componente).
+    // Los escuchas se ponen ANTES de cargar el componente: si no, se pierden.
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const el of document.querySelectorAll('iswc-integration-catalog')) {
+      el.addEventListener('iswc-integration-filter', (e) => {
+        anotar(`filtra: pais=${e.detail.pais} categoria=${e.detail.categoria} estado=${e.detail.estado}`);
+      });
+      el.addEventListener('iswc-integration-select', (e) => {
+        anotar(`elige: ${e.detail.integracion.proveedor} (${e.detail.integracion.pais})`);
+      });
+      el.addEventListener('iswc-integration-load', (e) => {
+        anotar(`carga: ${e.detail.total}`);
+      });
+    }
+
+    // Ahora si, el componente (lee la base que ya esta sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-integration-catalog');
+    }
+    await customElements.whenDefined('iswc-integration-catalog');
+
+    // Todos los catalogos: el pintado (para que la e2e lea el shadow).
+    for (const el of document.querySelectorAll('iswc-integration-catalog')) {
+      await el.actualizacionCompleta;
+    }
+
+    // Lo que leen la e2e y quien usa la pagina.
+    globalThis.baseIntegraciones = BASE;
+    globalThis.leerIntegracionesDemo = async () => await motor.listar('integraciones');
+
+    document.documentElement.dataset.integrationCatalogReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger-text, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-integration-catalog&gt;</code>: el catálogo de integraciones</h1>
+    <p>El catálogo es la lista de integraciones filtrable por país, por categoría y por estado, con la ficha de cada una. Las integraciones de ejemplo se siembran en la base de datos del navegador (motor de DER).</p>
+  </header>
+
+  <section>
+    <h2>El catálogo (todo, desde la base de datos)</h2>
+    <p>Las seis integraciones de ejemplo (de Colombia y de México, en los tres estados).</p>
+    <iswc-integration-catalog id="catalogo" base="iswc-demo-integraciones"></iswc-integration-catalog>
+  </section>
+
+  <section>
+    <h2>Los filtros (pais, categoría y estado)</h2>
+    <p>El mismo catálogo con el filtro por país puesto (Colombia).</p>
+    <iswc-integration-catalog id="filtrado" base="iswc-demo-integraciones" pais="CO"></iswc-integration-catalog>
+  </section>
+
+  <section>
+    <h2>Sin integraciones</h2>
+    <p>Un catálogo sin base de datos y sin integraciones: avisa que no hay nada que mostrar.</p>
+    <iswc-integration-catalog id="vacio" base=""></iswc-integration-catalog>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>
