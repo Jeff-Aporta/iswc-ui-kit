@@ -200,6 +200,10 @@
     "file": "../src/js/components/iswu/forms/money-input.json?v=b2f0d4b9"
   },
   {
+    "tag": "iswc-api-credentials",
+    "file": "../src/js/components/iswu/forms/api-credentials.json?v=171ab46d"
+  },
+  {
     "tag": "iswc-tips-input",
     "file": "../src/js/components/iswu/forms/tips-input.json?v=870cf8e9"
   },

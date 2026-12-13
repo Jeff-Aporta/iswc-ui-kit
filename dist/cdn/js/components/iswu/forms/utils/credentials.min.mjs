@@ -1,0 +1,1 @@
+function e(r,n){let t=String(r??"");return n||t.length<=4?"":`\u2022\u2022\u2022\u2022${t.slice(-4)}`}function i(r,n){return!!String(r??"").trim()&&!!String(n??"").trim()}export{e as colaMascarada,i as puedeGuardar};
