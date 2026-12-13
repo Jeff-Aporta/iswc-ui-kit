@@ -546,6 +546,28 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 3. La e2e de los filtros tiene que DEJAR EL ESTADO COMO ESTABA antes de cada prueba (el botón de limpiar filtros es
    parte del estado, no un detalle): si no, el filtro de la prueba anterior se queda puesto y la lista sale vacía.
 
+### Paso 8 veintidues — Cuatro trampas de la agenda de reservas (13-dic-2026, `componente-reservation-board`)
+
+1. **Una `@prop` no puede llamarse como un método de la base**: `estado` es el método de los custom states
+   (`this.estado('loading', true)`); una prop llamada `estado` (el filtro por estado) lo tapa y el componente revienta
+   en el navegador («no es una función»), aunque el typecheck no lo vea. El filtro se llama `filtroEstado` (atributo
+   `filtro-estado`) y `filtroTurno` (`filtro-turno`).
+2. **Una e2e que depende del caso anterior se rompe cuando el cooldown salta ese caso**: el cierre con
+   justificación (W-CCE-04) contaba lo que había contado el caso anterior (W-CCE-03); con el cooldown, el caso
+   anterior no corría, el total salía 0 y además guardaba un conteo CERRADO y vacío que envenenaba la base de datos
+   del navegador para las corridas siguientes (el rojo se repetía siempre). Cada caso cuenta lo suyo y usa SU PROPIA
+   instancia (el conteo que se cierra es el T-4, no el bloqueado T-2).
+3. **Una e2e que mira el estado que dejó otro caso**: el plano (W-FP-05) daba por hecho que el clic que cambia el
+   estado (W-FP-04) había corrido; ahora compara el estado de la mesa ANTES y DESPUÉS de recargar (la posición ya
+   se comparaba así).
+4. **El aviso del cambio salía DESPUÉS del guardado en la base de datos**: en el carrito, `quitar()`, `setCantidad()`,
+   `setNota()` y `limpiar()` soltaban `iswc-cart-change` después de `await this.#guardarLineas()`; la e2e leía el
+   aviso antes de que llegara (carrera) y el rojo era intermitente. El aviso va CON el cambio (antes del guardado) y
+   el guardado sigue en segundo plano.
+5. **La entidad y el motor se reusan, no se copian**: la agenda de reservas lee la MISMA entidad `reservas` y el
+   MISMO motor de DER del navegador que el calendario (`src/js/components/iswu/forms/utils/full-calendar-reservas.ts`),
+   así que el tipo de la reserva es el del calendario (`Reserva`) y no hay tabla ni tipo paralelos.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
