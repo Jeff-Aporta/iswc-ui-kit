@@ -52,6 +52,8 @@ const opts = {
     { archivo: 'view/ai-tool/index.html', kit: VISTA_KIT, app: ['iswc-button', 'iswc-input', MODULO_ARRANQUE] },
     // La página de prueba de la asignación de imágenes (la galería, la vista previa y la jerarquía).
     { archivo: 'view/media-assign/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
+    // La página de prueba del campo de importe (moneda, decimales y el valor normalizado).
+    { archivo: 'view/money-input/index.html', kit: VISTA_KIT, app: ['iswc-money-input', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
