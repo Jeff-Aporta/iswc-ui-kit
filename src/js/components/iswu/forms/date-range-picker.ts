@@ -159,6 +159,8 @@ import { type DateRangePickerEventos } from './schemas.ts';
     #anchor = '';
     /** Mes que se ve arriba del scroll (yyyy-mm). */
     #mesVisible = '';
+    /** El ancla ya se alineo con el alto real de los meses. */
+    #alineado = false;
     #rafScroll = 0;
 
     constructor() {
@@ -304,6 +306,7 @@ import { type DateRangePickerEventos } from './schemas.ts';
     /* ── Interno: el DOM de los meses ─────────────────────────────────── */
 
     #renderMeses(): void {
+      this.#alineado = false;
       const lista = this.#listaMeses();
       const idioma = this.locale ?? '';
       const meses = lista.map((key: string) => {
@@ -344,10 +347,14 @@ import { type DateRangePickerEventos } from './schemas.ts';
       const sep = document.createElement('div');
       sep.className = 'year-sep';
       sep.setAttribute('part', 'year-separator');
+      const antes = document.createElement('span');
+      antes.className = 'year-sep-line';
       const label = document.createElement('span');
       label.className = 'year-sep-label';
       label.textContent = String(year);
-      sep.appendChild(label);
+      const despues = document.createElement('span');
+      despues.className = 'year-sep-line';
+      sep.append(antes, label, despues);
       return sep;
     }
 
@@ -439,6 +446,8 @@ import { type DateRangePickerEventos } from './schemas.ts';
     /**
      * Todos los meses miden lo mismo (el calendario fuerza semanas fijas): se mide
      * uno y se deja como alto minimo, para que el scroll no salte al montar.
+     * El alto va al host (asi lo heredan el scroll y los meses) y, la primera
+     * vez, se vuelve a alinear el ancla: hasta medir, el mes se desplaza mal.
      */
     #medirAlto(): void {
       requestAnimationFrame(() => {
@@ -447,7 +456,10 @@ import { type DateRangePickerEventos } from './schemas.ts';
         const alto = sec.el.offsetHeight;
         if (!alto) return;
         const fuente = parseFloat(getComputedStyle(this).fontSize) || 16;
-        this.#months.style.setProperty('--iswc-month-h', `${(alto / fuente).toFixed(3)}em`);
+        this.style.setProperty('--iswc-month-h', `${(alto / fuente).toFixed(3)}em`);
+        if (this.#alineado) return;
+        this.#alineado = true;
+        this.#scrollToAnchor('auto');
       });
     }
 

@@ -152,6 +152,83 @@ export default definirPruebas([
       expect('el horizontal se desplaza de lado a lado', horizontal.ancho === true, 'no hay recorrido horizontal');
     },
   },
+  {
+    nombre: 'W-DRP-E2E-05 al abrir, el mes actual queda alineado arriba del recorrido',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      // La pagina se recarga: el recorrido tiene que abrirse solo, con el mes
+      // actual alineado arriba (otra prueba pudo dejar el scroll abajo).
+      await pag.reload({ waitUntil: 'load' });
+      await pag.waitForSelector('html[data-date-range-picker-ready]', { timeout: 30000 });
+      await pag.waitForTimeout(800);
+      const visto = await pag.evaluate(() => {
+        const el = document.querySelector('#vertical');
+        const sr = el?.shadowRoot;
+        const scroll = sr?.querySelector('.scroll');
+        if (!sr || !scroll) return { mes: '', esperado: '' };
+        const arriba = scroll.getBoundingClientRect().top;
+        const primero = [...sr.querySelectorAll('[part="month"]')].find((m) => {
+          const head = m.querySelector('[part="month-header"]');
+          if (!head) return false;
+          const r = head.getBoundingClientRect();
+          return r.bottom > arriba + 2 && r.top < arriba + 80;
+        });
+        const hoy = new Date();
+        return {
+          mes: primero?.getAttribute('data-month') ?? '',
+          esperado: `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`,
+        };
+      });
+      expect('el mes visible al abrir es el mes actual', visto.mes === visto.esperado, `mes=${visto.mes} esperado=${visto.esperado}`);
+      const alto = await pag.evaluate(() => {
+        const el = document.querySelector('#vertical');
+        const scroll = el?.shadowRoot?.querySelector('.scroll');
+        return scroll ? scroll.clientHeight : 0;
+      });
+      expect('el recorrido muestra mas de un mes', alto > 320, `alto=${alto}`);
+    },
+  },
+  {
+    nombre: 'W-DRP-E2E-06 el tinte del rango va solo en los dias dentro del rango y la banda cruza la separacion',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      await pag.evaluate(() => {
+        const el = document.querySelector('#cruza');
+        (el as (HTMLElement & { scrollToMonth?: (iso: string) => void }) | null)?.scrollToMonth?.('2027-01-15');
+      });
+      await pag.waitForTimeout(600);
+      const info = await pag.evaluate(() => {
+        const el = document.querySelector('#cruza');
+        const sr = el?.shadowRoot;
+        const mes = sr?.querySelector('[part="month"][data-month="2027-01"]');
+        if (!mes) return null;
+        const picker = mes.querySelector('iswc-date-picker');
+        const root = picker?.shadowRoot;
+        const dias = [...(root?.querySelectorAll('.day[data-in-range]') ?? [])] as HTMLElement[];
+        const ultimo = dias[dias.length - 1];
+        const banda = ultimo ? getComputedStyle(ultimo, '::before') : null;
+        const base = sr?.querySelector('.base');
+        const cabeza = mes.querySelector('[part="month-header"]');
+        return {
+          panel: getComputedStyle(mes).backgroundColor,
+          cabecera: cabeza ? getComputedStyle(cabeza).backgroundColor : '',
+          fondo: base ? getComputedStyle(base).backgroundColor : '',
+          dias: dias.length,
+          banda: banda ? banda.backgroundColor : '',
+          separacion: banda ? banda.insetInlineStart : '',
+        };
+      });
+      expect('el mes completo en rango esta montado', info !== null, 'no hay mes');
+      expect('el panel del mes no esta tintado', info!.panel === 'rgba(0, 0, 0, 0)', `fondo=${info!.panel}`);
+      expect('el encabezado del mes no esta tintado', info!.cabecera === info!.fondo, `cabecera=${info!.cabecera} fondo=${info!.fondo}`);
+      expect('los dias del rango llevan banda', info!.dias > 25 && info!.banda !== 'rgba(0, 0, 0, 0)', `dias=${info!.dias} banda=${info!.banda}`);
+      expect('la banda cruza la separacion entre dias', parseFloat(info!.separacion) < 0, `separacion=${info!.separacion}`);
+    },
+  },
 ], {
   antes: async () => {
     // Servidor PROPIO (puerto libre): el del gate puede ser el de otro agente en la misma maquina.

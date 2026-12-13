@@ -9,12 +9,11 @@
 :host {
   --iswc-daterange-border: var(--iswc-border);
   --iswc-daterange-bg: var(--iswc-bg-elev);
-  /* Banda del rango: el mismo tinte que usan los dias dentro del rango. */
-  --iswc-daterange-band: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
   /* Ancho de un mes: el del calendario del kit. */
   --iswc-daterange-month: 19.5em;
-  /* Alto del scroll: quanto se ve sin desplazamiento. */
-  --iswc-daterange-scroll: 26em;
+  /* Alto del scroll: por defecto, dos meses completos (se mide el mes al
+     montarlo y se usa su alto). */
+  --iswc-date-range-picker-height: calc(var(--iswc-month-h, 19.5em) * 2);
   display: inline-block;
   max-inline-size: 100%;
   font-family: var(--iswc-sans, inherit);
@@ -53,8 +52,32 @@
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    max-block-size: var(--iswc-daterange-scroll);
+    max-block-size: var(--iswc-date-range-picker-height);
     inline-size: 100%;
+    /* La barra no se pega a la columna de días: el hueco está reservado siempre
+       (also en horizontal) y la barra es fina. */
+    padding-inline-end: 0.4em;
+    scrollbar-gutter: stable both-edges;
+    scrollbar-width: thin;
+    scrollbar-color: var(--iswc-border) transparent;
+
+    &::-webkit-scrollbar {
+      inline-size: 0.5em;
+      block-size: 0.5em;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--iswc-border);
+      border-radius: 999em;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: var(--iswc-text-dim);
+    }
   }
 
   .months {
@@ -97,32 +120,27 @@
     inline-size: 100%;
   }
 
-  /* Separador de ano: marca el cambio de ano en el recorrido. */
+  /* Separador de año: una línea a cada lado y el año en medio, con los tokens
+     del kit (nunca un texto suelto). */
   .year-sep {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 0.5em;
-    padding: 0.5em 0;
-    font-size: 0.85em;
+    gap: 0.6em;
+    padding: 0.55em 0;
+    font-size: 0.8em;
     font-weight: 600;
+    letter-spacing: 0.04em;
     color: var(--iswc-text-dim);
   }
 
-  .year-sep::before,
-  .year-sep::after {
-    content: '';
-    flex: 1;
+  .year-sep-line {
     border-block-start: 0.0625em solid var(--iswc-daterange-border);
   }
 
-  /* Meses totalmente dentro del rango: la banda se ve continua aunque cruce
-     meses y anos. Los meses del borde solo pintan los dias (los marca el mes). */
-  .month[data-range-full] {
-    background: var(--iswc-daterange-band);
-  }
-
-  .month[data-range-full] .month-head {
-    background: var(--iswc-daterange-band);
+  .year-sep-label {
+    text-align: center;
+    white-space: nowrap;
   }
 }
 
@@ -149,6 +167,8 @@
   .scroll {
     overflow-x: auto;
     overflow-y: hidden;
+    /* En horizontal los meses van en fila: el alto es el de un mes. */
+    max-block-size: calc(var(--iswc-month-h, 19.5em) + 1em);
   }
 
   .months {
@@ -171,17 +191,24 @@
     inset-inline-start: 0;
   }
 
+  /* El separador de año se pone de canto: línea vertical y año en medio. */
   .year-sep {
-    flex-direction: column;
-    inline-size: 1.4em;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: center;
+    inline-size: 1.6em;
+    gap: 0.4em;
     padding: 0;
-    writing-mode: vertical-rl;
-    justify-content: center;
   }
 
-  .year-sep::before,
-  .year-sep::after {
-    display: none;
+  .year-sep-line {
+    border-block-start: 0;
+    border-inline-start: 0.0625em solid var(--iswc-daterange-border);
+    inline-size: 100%;
+  }
+
+  .year-sep-label {
+    writing-mode: vertical-rl;
   }
 }
 

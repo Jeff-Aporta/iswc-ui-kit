@@ -627,6 +627,26 @@ import { type DatePickerEventos } from './schemas.ts';
       return null;
     }
 
+    /**
+     * Marca los extremos de cada tramo de banda dentro de una semana: el primer
+     * y el último día en rango de cada fila llevan `data-band-start` y
+     * `data-band-end`. Así el CSS redondea solo donde la banda empieza, acaba o
+     * corta de semana, y el resto de días queda recto (banda continua).
+     */
+    #pintarBandas(): void {
+      for (const row of this.#grid.querySelectorAll<HTMLElement>('.week')) {
+        const celdas = [...row.querySelectorAll<HTMLElement>('.day')].filter((c) => c.hasAttribute('data-in-range') || c.hasAttribute('data-in-preview'));
+        for (const celda of celdas) {
+          celda.removeAttribute('data-band-start');
+          celda.removeAttribute('data-band-end');
+        }
+        const primera = celdas[0];
+        const ultima = celdas[celdas.length - 1];
+        if (primera) primera.setAttribute('data-band-start', '');
+        if (ultima && ultima !== primera) ultima.setAttribute('data-band-end', '');
+      }
+    }
+
     #isInSelection(iso: string): boolean {
       if (!this.#rangeStart) return false;
       if (this.mode !== 'range' || !this.#rangeEnd) return iso === this.#rangeStart;
@@ -664,6 +684,7 @@ import { type DatePickerEventos } from './schemas.ts';
           cell.removeAttribute('data-preview-edge');
         }
       }
+      this.#pintarBandas();
     }
 
     #setHover(iso: string | null): void {

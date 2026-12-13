@@ -21,7 +21,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Rango de fechas en UN scroll continuo: los meses del rango acotado (min/max) van apilados en un solo recorrido, el encabezado de cada mes queda fijo y un separador marca el cambio de año. El rango se pinta continuo aunque cruce meses y años.",
+      "lede": "Rango de fechas en UN scroll continuo: los meses del rango acotado (min/max) van apilados en un solo recorrido, el encabezado de cada mes queda fijo y un separador (línea + año centrado) marca el cambio de año. El tinte del rango va solo en los días dentro del rango y la banda es continua entre días.",
       "blocks": [
         {
           "kind": "demo",

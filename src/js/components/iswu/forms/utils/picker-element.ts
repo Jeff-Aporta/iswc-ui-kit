@@ -25,7 +25,7 @@ const TRIGGER_ICONS = {
 const OBSERVED = [
   'label', 'hint', 'name', 'value', 'min', 'max', 'required', 'disabled',
   'readonly', 'locale', 'ampm', 'hour24', 'seconds', 'clearable', 'color',
-  'placement', 'action-bar', 'views', 'open-to', 'calendars', 'shortcuts',
+  'placement', 'action-bar', 'views', 'open-to', 'shortcuts',
   'panel', 'close-on-select', 'invalid', 'start-label', 'end-label',
   'start', 'end', 'type',
 ];
@@ -41,7 +41,7 @@ const FIELD_ATTRS = [
 /** Atributos que el picker copia al panel (calendario / reloj). */
 const PANEL_ATTRS = [
   'min', 'max', 'locale', 'disabled', 'readonly', 'ampm', 'hour24', 'seconds',
-  'views', 'open-to', 'calendars', 'shortcuts', 'first-day-of-week',
+  'views', 'open-to', 'shortcuts', 'first-day-of-week',
   'show-outside-days', 'fixed-weeks', 'show-week-numbers', 'disable-past',
   'disable-future', 'disabled-dates', 'disabled-days', 'minutes-step', 'step',
 ];

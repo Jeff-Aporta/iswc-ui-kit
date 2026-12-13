@@ -10,6 +10,11 @@
   --iswc-datepicker-border: var(--iswc-border);
   --iswc-datepicker-bg: var(--iswc-bg-elev);
   --iswc-datepicker-radius: var(--iswc-radius);
+  /* Separación entre las celdas de día: la banda del rango la cruza. */
+  --iswc-dp-gap: 0.15em;
+  /* Alto de la banda del rango y radio de sus extremos. */
+  --iswc-dp-band-h: 0.9em;
+  --iswc-dp-band-r: 0.45em;
   display: inline-block;
   font-family: var(--iswc-sans, inherit);
   color: var(--iswc-text, inherit);
@@ -92,7 +97,7 @@
   :is(.weekdays, .week) {
     display: grid;
     grid-template-columns: var(--iswc-dp-cols);
-    gap: 0.15em;
+    gap: var(--iswc-dp-gap);
   }
 
   .grid {
@@ -130,11 +135,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    &:focus-visible {
-      outline: 2px solid var(--iswc-focus, var(--iswc-accent));
-      outline-offset: -2px;
-    }
+    /* La banda del rango vive dentro de la celda: la celda es su contexto de
+       apilamiento (la banda va detrás del número, el disco delante). */
+    position: relative;
+    z-index: 0;
 
     &.empty {
       visibility: hidden;
@@ -149,7 +153,8 @@
     }
 
     &[data-today] {
-      box-shadow: inset 0 0 0 .0625em var(--iswc-color-brand);
+      outline: 0.0625em solid var(--iswc-color-brand);
+      outline-offset: -0.0625em;
     }
 
     /* Rango confirmado y rango tentativo (mientras se mueve el cursor o el foco)
@@ -162,7 +167,8 @@
     }
 
     &[data-preview-edge] {
-      box-shadow: inset 0 0 0 .0625em var(--iswc-accent);
+      outline: 0.0625em solid var(--iswc-accent);
+      outline-offset: -0.0625em;
     }
 
     &[data-preview-edge="end"] {
@@ -186,6 +192,12 @@
       opacity: 0.35;
       cursor: not-allowed;
     }
+
+    /* El foco va al final: gana al anillo de hoy y al del extremo tentativo. */
+    &:focus-visible {
+      outline: 2px solid var(--iswc-focus, var(--iswc-accent));
+      outline-offset: -2px;
+    }
   }
 
   .month-view,
@@ -199,9 +211,65 @@
 }
 
 :host([mode="range"]) {
+  /* La banda del rango vive SOLO en las celdas de día dentro del rango: es una
+   * barra continua que cruza la separación entre celdas y se redondea únicamente
+   * donde el rango empieza, acaba o corta de semana (data-band-start/data-band-end).
+   * El mes completo en rango ya no tiñe el panel: solo los días. */
   .day {
-    &[data-selected][data-in-range] {
+    &[data-in-range],
+    &[data-in-preview] {
+      background: transparent;
       border-radius: 999em;
+
+      /* La barra: se sale de la celda para cruzar la separación y poder pintarse
+         continua entre días. */
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline: calc(var(--iswc-dp-gap) / -2);
+        top: 50%;
+        translate: 0 -50%;
+        block-size: min(var(--iswc-dp-band-h), 62%);
+        background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+        z-index: -1;
+      }
+    }
+
+    /* Extremo del tramo: la barra se redondea y no invade el día anterior. */
+    &[data-band-start]::before {
+      inset-inline-start: 0;
+      border-start-start-radius: var(--iswc-dp-band-r);
+      border-end-start-radius: var(--iswc-dp-band-r);
+    }
+
+    &[data-band-end]::before {
+      inset-inline-end: 0;
+      border-start-end-radius: var(--iswc-dp-band-r);
+      border-end-end-radius: var(--iswc-dp-band-r);
+    }
+
+    /* El día elegido es un disco: va ENCIMA de la banda (si no, la barra lo
+       taparía). El disco tapa el final de la barra y la barra sale de debajo. */
+    &[data-selected] {
+      background: transparent;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 999em;
+        background: var(--iswc-color-brand-strong);
+        z-index: -1;
+      }
+    }
+
+    /* Con disco, la barra arranca (o acaba) en su centro: así el disco la cubre. */
+    &[data-selected][data-band-start]::before {
+      inset-inline-start: 50%;
+    }
+
+    &[data-selected][data-band-end]::before {
+      inset-inline-end: 50%;
     }
   }
 }

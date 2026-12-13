@@ -88,4 +88,42 @@ export default definirPruebas([
       expect('la .md explica el scroll continuo', md.includes('scroll continuo'), 'falta la explicacion del scroll continuo');
     },
   },
+  {
+    nombre: 'W-DRP-05 el alto por defecto son dos meses y el ancla queda alineada arriba',
+    categoria: 'what',
+    correr({ expect }) {
+      const scss = fuente('date-range-picker.scss');
+      expect('el alto del scroll es un token propio', scss.includes('--iswc-date-range-picker-height'), 'falta --iswc-date-range-picker-height');
+      expect('el alto por defecto son dos meses', /\--iswc-date-range-picker-height:\s*calc\(var\(--iswc-month-h[^;]*\*\s*2\)/.test(scss), 'el alto no son dos meses');
+      expect('el scroll usa ese alto', /max-block-size:\s*var\(--iswc-date-range-picker-height\)/.test(scss), 'el scroll no usa el token de alto');
+      expect('el alto del mes se mide en el host', fuente('date-range-picker.ts').includes("this.style.setProperty('--iswc-month-h'"), 'el alto del mes no se mide en el host');
+      expect('el ancla se vuelve a alinear tras medir', fuente('date-range-picker.ts').includes('#alineado'), 'el ancla no se realinea');
+    },
+  },
+  {
+    nombre: 'W-DRP-06 el tinte del rango va solo en las celdas de dia, no en el panel',
+    categoria: 'what',
+    correr({ expect }) {
+      const scss = fuente('date-range-picker.scss');
+      expect('el mes completo en rango no tiñe el panel', !/\[data-range-full\]\s*\{[^}]*background/.test(scss), 'el panel del mes se sigue tiñendo');
+      const dp = fuente('date-picker.scss');
+      expect('la banda vive en la celda de dia', dp.includes('[data-in-range]') && dp.includes('::before'), 'la banda no esta en la celda');
+      expect('la banda se redondea en los extremos del tramo', dp.includes('data-band-start') && dp.includes('data-band-end'), 'faltan los extremos del tramo');
+      const ts = fuente('date-picker.ts');
+      expect('los extremos del tramo se pintan', ts.includes('data-band-start') && ts.includes('data-band-end'), 'el tramo no se marca');
+    },
+  },
+  {
+    nombre: 'W-DRP-07 la barra de scroll no se pega a la columna de dias y el separador de año es un separador',
+    categoria: 'what',
+    correr({ expect }) {
+      const scss = fuente('date-range-picker.scss');
+      expect('la barra tiene hueco reservado', scss.includes('scrollbar-gutter: stable both-edges'), 'falta el hueco de la barra');
+      expect('la barra es fina', scss.includes('scrollbar-width: thin'), 'la barra no es fina');
+      expect('el separador de año tiene linea y año', scss.includes('year-sep-line') && scss.includes('year-sep-label'), 'falta el separador de año');
+      expect('el año queda centrado', /grid-template-columns:\s*1fr auto 1fr/.test(scss), 'el año no queda centrado');
+      const picker = readFileSync(join(CARPETA, 'utils', 'picker-element.ts'), 'utf8');
+      expect('el picker no reenvia el atributo calendars', !/['"]calendars['"]/.test(picker), 'el atributo calendars sigue vivo');
+    },
+  },
 ]);

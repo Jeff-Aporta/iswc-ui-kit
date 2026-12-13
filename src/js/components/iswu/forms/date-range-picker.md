@@ -14,9 +14,13 @@ preview: ./date-range-picker.json
 
 ## Propósito
 
-Rango de fechas en **UN scroll continuo**: los meses del rango acotado (`min`/`max`) van apilados en un solo recorrido, vertical (por defecto) u horizontal (`orientation="horizontal"`). El encabezado de cada mes queda fijo mientras el mes está a la vista y un separador marca el cambio de año. El rango elegido se pinta continuo aunque cruce meses y años.
+Rango de fechas en **UN scroll continuo**: los meses del rango acotado (`min`/`max`) van apilados en un solo recorrido, vertical (por defecto) u horizontal (`orientation="horizontal"`). El encabezado de cada mes queda fijo mientras el mes está a la vista y un separador (línea + año centrado) marca el cambio de año. El rango elegido se pinta continuo aunque cruce meses y años.
 
 Cada mes es un `<iswc-date-picker mode="range">` sin marco, sin flechas y sin los selects de mes y año: el encabezado lo pone este componente. El rango vive aquí y se empuja a todos los meses, así que el segundo clic puede caer en cualquier mes.
+
+El tinte del rango va **solo en las celdas de día** que están dentro del rango (nunca en el panel, ni en el encabezado del mes, ni en las celdas vacías del inicio y del final). La banda es continua entre días y se redondea solo donde el rango empieza, donde acaba y donde corta de semana.
+
+El alto del recorrido es de dos meses completos por defecto (`--iswc-date-range-picker-height`) y, al abrir, el mes del ancla queda alineado arriba.
 
 Este módulo registra `<iswc-date-range-picker>`.
 
@@ -152,10 +156,8 @@ No expone.
 | `--iswc-border` | Token leído o definido por componente. |
 | `--iswc-daterange-bg` | Token leído o definido por componente. |
 | `--iswc-bg-elev` | Token leído o definido por componente. |
-| `--iswc-daterange-band` | Tinte de la banda del rango. |
-| `--iswc-accent-bg` | Token leído o definido por componente. |
 | `--iswc-daterange-month` | Ancho de un mes. |
-| `--iswc-daterange-scroll` | Alto del scroll (26em por defecto). |
+| `--iswc-date-range-picker-height` | Alto del scroll (por defecto, dos meses completos). |
 | `--iswc-month-h` | Alto de un mes (se mide al montarlo). |
 | `--iswc-sans` | Token leído o definido por componente. |
 | `--iswc-text` | Token leído o definido por componente. |
