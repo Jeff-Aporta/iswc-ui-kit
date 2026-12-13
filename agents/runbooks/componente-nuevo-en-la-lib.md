@@ -623,6 +623,26 @@ Ademas, cuando el componente nuevo comparte dominio con otro ya publicado (el se
 cliente), la logica comun (la jerarquia con padre) va a UN modulo compartido (`_shared/jerarquia.ts`) y los dos lo
 consumen: la union, no la copia.
 
+### Paso 8 veintitrees — Cuatro trampas de la lista de cupones (13-dic-2026, `componente-coupon-list`)
+
+1. **Un buscador que repinta en cada pulsación pierde el foco**: el molde reactivo RECREA el shadow en cada pintado,
+   así que el nodo que estaba escribiendo desaparece (y con él, el foco). La pieza guarda el `id` del nodo con el
+   foco antes de pintar (`render()`) y lo devuelve en `actualizado()` (con el cursor al final). Sin eso, escribir en
+   el buscador es imposible: la primera tecla se pierde.
+2. **Una entidad compartida se mueve a un modulo y se ajusta la prueba que la miraba**: la entidad `canje` la usaban
+   la ficha del cliente y la lista de cupones; se movió a `utils/cupones.ts` (UNA sola definición) y la ficha del
+   cliente pasó a importarla. La prueba de la ficha del cliente (`W-CP-05`) miraba el literal `plural: 'canje'`
+   dentro del componente: se ajusta para que mire el modulo compartido (no se borra la prueba: cambia lo que
+   comprueba).
+3. **El componente y su pagina de prueba declaran LAS MISMAS entidades en la MISMA base**: si las declaran distintas,
+   la segunda conexión del motor de DER se queda bloqueada (trampa 9 de más arriba). La pagina declara `cupon` y
+   `canje` con el mismo shape que `utils/cupones.ts`, y la pieza usa ese mismo modulo (nunca una copia).
+4. **El `git rebase --onto` con el rango equivocado NO hace nada y se pierde el trabajo**: `git rebase --onto
+   origin/main <commit-dist> <commit-fuentes>` deja el rango VACÍO (el commit de las fuentes es el padre del del
+   `dist`), el rebase termina sin aplicar nada y el `HEAD` se queda en `origin/main` (parece que el rebase fue bien,
+   pero el componente no está). El rango debe incluir el commit de las fuentes: `git rebase --onto origin/main
+   <base> <commit-de-fuentes>` (la base es el padre de ese commit).
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
