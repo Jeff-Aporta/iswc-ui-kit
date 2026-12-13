@@ -106,6 +106,7 @@ y sin precarga del cierre. Es el trabajo pendiente más grande del ecosistema (v
 | El molde local de `props` solo repinta si el valor cambia | `src/js/base/componente.ts` (mecanismo `iguales`, el del `PropsElement` del kit) | un refresco idéntico ya no reconstruye el shadow | `W-OPT-E3` (el nodo del DOM es el mismo) |
 | Tipado fuerte: 0 `any` en `src/js` | `src/js/components/iswu/layout/login.ts`, `login-gate.ts` | 25 `any` (12 en el login) | `deno task check` |
 | Medición de la carga de la LIB (fría y caliente) | `agents/scripts/medir-carga.mjs`, `deno task medir` | M12: la LIB mide su propia cascada | `deno task medir -- --url=view/split-bill/index.html --warm` |
+| Los modulos que la pagina carga tarde (el pie de las paginas) se precargan desde el bloque | `src/utils/build.ts` (`precargarTarde`) | el pie se pedia al final del body: un nivel de red de mas (el guardián del kit lo marca como `html-cascada`) | `W-OPT-E2` |
 | Pruebas WHAT de la optimización (e2e) | `agents/tests/e2e/optimizacion.test.ts` | M1 (el tag que no se usa no se descarga), M5 (sin cascadas), M7 (no se repinta) | `W-OPT-E1`, `W-OPT-E2`, `W-OPT-E3` |
 
 ## 4. Propuestas al kit (las aprueba el autor; NO se cambian en el base)
@@ -145,6 +146,7 @@ de la demo, no de las vistas; y las vistas no cambian de peso). Lo que sí cambi
 | Qué | Antes | Ahora |
 | --- | --- | --- |
 | Precargas de CSS inútiles en `demo/index.html` | 3 | 0 |
+| Modulos que la pagina carga tarde y NO venian precargados (el pie) | 1 por pagina | 0 |
 | Referencias a lo publicado sin `?v=` en `demo/index.html` | 3 | 0 |
 | Cumplimiento del contrato de rendimiento del kit | 3 incumplimientos | cumple |
 | `any` en `src/js` | 25 | 0 |
