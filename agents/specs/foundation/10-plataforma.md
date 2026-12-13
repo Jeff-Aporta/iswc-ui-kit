@@ -17,6 +17,7 @@ con el kit iswc-base (`iswc-*`) y componentes propios `iswu-*`.
 - [W-PLAT-05] Un solo comando produce todos los artefactos servibles; otro lo hace en modo vigilancia.
 - [W-PLAT-06] Cada módulo propio se sirve con una URL que cambia si y solo si cambia su contenido, y la misma en toda la app.
 - [W-PLAT-07] El kit se usa siempre en la misma versión congelada en toda la app (página, vistas aisladas, demos).
+- [W-PLAT-08] Toda página de la LIB (vista aislada o demo) lleva el pie con el selector de paleta y el interruptor de modo (los componentes del kit); el build lo inyecta igual en todas, así que el pie es una sola implementación.
 
 ## 3. Guía HOW WEAK
 
@@ -34,14 +35,14 @@ con el kit iswc-base (`iswc-*`) y componentes propios `iswu-*`.
 
 ## 5. Casos borde y errores
 
-- [W-PLAT-08] Loader del kit ausente (CDN caído): el registrador lanza un error claro y el watchdog revela la página.
-- [W-PLAT-09] Pin del kit no publicado en jsDelivr: el cambio de pin se rechaza sin tocar archivos.
+- [W-PLAT-09] Loader del kit ausente (CDN caído): el registrador lanza un error claro y el watchdog revela la página.
+- [W-PLAT-10] Pin del kit no publicado en jsDelivr: el cambio de pin se rechaza sin tocar archivos.
 
 ## 6. Pruebas (WHAT / HOW WEAK)
 
-- [W-PLAT-10] Tras el build existen `boot.js`, `iswuLoader.min.mjs`, `deps.json`, `asset-hashes.json`, `build-stamp.json` y `_chunks/`.
-- [W-PLAT-11] Un solo SHA de 40 hex del kit en todo HTML/TS y cero referencias mutables (`deno task pin` en exit 0).
-- [W-PLAT-12] E2E: la página arranca sin errores de consola y queda marcada como lista.
+- [W-PLAT-11] Tras el build existen `boot.js`, `iswuLoader.min.mjs`, `deps.json`, `asset-hashes.json`, `build-stamp.json` y `_chunks/`.
+- [W-PLAT-12] Un solo SHA de 40 hex del kit en todo HTML/TS y cero referencias mutables (`deno task pin` en exit 0).
+- [W-PLAT-13] E2E: la página arranca sin errores de consola y queda marcada como lista.
 
 ## 7. Notas
 

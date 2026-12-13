@@ -3,11 +3,15 @@
 :host {
   display: block;
   --iswc-tree-view-estado-bg: color-mix(in srgb, var(--iswc-color-brand) 12%, transparent);
+  /* La guía del panel (la línea de la jerarquía) lleva la marca de la paleta. */
+  --iswc-tree-view-guide: color-mix(in srgb, var(--iswc-color-brand) 24%, transparent);
 }
 
 .base {
   display: block;
   inline-size: 100%;
+  border-inline-start: 0.0625em solid var(--iswc-tree-view-guide);
+  padding-inline-start: 0.25em;
 }
 
 /* La pastilla del estado (la mesa ocupada, reservada o libre) viaja con el nodo. */

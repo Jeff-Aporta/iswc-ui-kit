@@ -98,24 +98,27 @@
   --iswc-callout-text: var(--iswc-text);
 }
 
+/* Los tonos semánticos (éxito, aviso, peligro) se mezclan con la marca de la paleta: el recuadro
+   conserva su semántica (el acento sigue siendo verde, ámbar o rojo) y además sigue a la paleta de
+   la página, como el resto de las superficies. */
 :host([color="success"]) {
-  --iswc-callout-accent: var(--iswc-color-success);
-  --iswc-callout-bg: var(--iswc-success-soft, rgb(64 192 87 / 18%));
-  --iswc-callout-border: var(--iswc-color-success);
+  --iswc-callout-accent: color-mix(in srgb, var(--iswc-color-success) 82%, var(--iswc-color-brand));
+  --iswc-callout-bg: color-mix(in srgb, var(--iswc-color-success) 18%, var(--iswc-brand-soft));
+  --iswc-callout-border: color-mix(in srgb, var(--iswc-color-success) 82%, var(--iswc-color-brand));
   --iswc-callout-text: var(--iswc-success-text);
 }
 
 :host([color="warning"]) {
-  --iswc-callout-accent: var(--iswc-color-warning);
-  --iswc-callout-bg: var(--iswc-warning-soft, rgb(245 159 0 / 18%));
-  --iswc-callout-border: var(--iswc-color-warning);
+  --iswc-callout-accent: color-mix(in srgb, var(--iswc-color-warning) 82%, var(--iswc-color-brand));
+  --iswc-callout-bg: color-mix(in srgb, var(--iswc-color-warning) 18%, var(--iswc-brand-soft));
+  --iswc-callout-border: color-mix(in srgb, var(--iswc-color-warning) 82%, var(--iswc-color-brand));
   --iswc-callout-text: var(--iswc-warning-text);
 }
 
 :host([color="danger"]) {
-  --iswc-callout-accent: var(--iswc-color-danger);
-  --iswc-callout-bg: var(--iswc-danger-soft, rgb(250 82 82 / 18%));
-  --iswc-callout-border: var(--iswc-color-danger);
+  --iswc-callout-accent: color-mix(in srgb, var(--iswc-color-danger) 82%, var(--iswc-color-brand));
+  --iswc-callout-bg: color-mix(in srgb, var(--iswc-color-danger) 18%, var(--iswc-brand-soft));
+  --iswc-callout-border: color-mix(in srgb, var(--iswc-color-danger) 82%, var(--iswc-color-brand));
   --iswc-callout-text: var(--iswc-danger-text);
 }
 

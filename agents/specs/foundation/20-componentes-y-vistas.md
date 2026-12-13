@@ -18,6 +18,7 @@ ejemplo vivo en la galería.
 - [W-COMP-04] Los eventos de una pieza suben por el documento atravesando el shadow DOM.
 - [W-COMP-05] Todo color sale del tema activo (tokens del kit); con «reducir movimiento» nada anima.
 - [W-COMP-06] Cada pieza aparece en la galería (`demo/`) con un ejemplo vivo y «cuándo usarla / cuándo no».
+- [W-COMP-07] Toda pieza reacciona a `<html data-palette>` y `<html data-theme>`: sus colores salen de tokens que derivan de la paleta y del modo (nunca de un color fijo), así que cambiar de paleta o de modo cambia la pieza.
 - [W-DEMO-01] La demo de la app se ve **exactamente igual** que la del kit (`iswc-base/index.html`): mismo shell, mismo layout, misma navegación, mismo playground. La app solo aporta su catálogo; nada de UI propia (`agents/tests/vistas/demo-compartida.test.ts`).
 - [W-ICO-01] Todo ícono que la app pinta, y todo ícono de lo que consume (kit y otras apps), está en la propia app (`assets/`): se carga en local y se ve aunque la API de Iconify no responda.
 - [W-ICO-02] El mapa de íconos dice qué hay en local y dónde está publicada la app (`host`).
@@ -56,15 +57,15 @@ ejemplo vivo en la galería.
 
 - [W-ICO-05] Sin red al construir, `deno task icons` no rompe el build: conserva los íconos que ya están y avisa. Un id que no existe en Iconify se reporta y no entra al mapa.
 
-- [W-COMP-07] Un componente sin hoja o fuera del registro no se carga: los guardianes lo detectan antes de publicar.
+- [W-COMP-08] Un componente sin hoja o fuera del registro no se carga: los guardianes lo detectan antes de publicar.
 
 ## 6. Pruebas (WHAT / HOW WEAK)
 
-- [W-COMP-08] Cada componente registrado tiene sus 4 archivos, su `.md` declara las 6 secciones y su `.json` valida contra `iswc-preview/v1`, trae playground y está en la galería (`agents/tests/vistas/vistas-y-demo.test.ts`).
+- [W-COMP-09] Cada componente registrado tiene sus 4 archivos, su `.md` declara las 6 secciones y su `.json` valida contra `iswc-preview/v1`, trae playground y está en la galería (`agents/tests/vistas/vistas-y-demo.test.ts`).
 - [W-VD-01..05] La regla de vistas y demo se guarda (`agents/tests/vistas/vistas-y-demo.test.ts`).
-- [W-COMP-09] El dominio de la bienvenida cumple [W-CAT-02] y [W-CAT-03] sin navegador (`agents/tests/vistas/bienvenida`).
+- [W-COMP-10] El dominio de la bienvenida cumple [W-CAT-02] y [W-CAT-03] sin navegador (`agents/tests/vistas/bienvenida`).
 - [W-ICO-04] Los íconos de la app están en `assets/iconify/` [W-ICO-01], `deno.json` declara `iswc.host` [W-ICO-02] y el registrador declara `<html data-icons>` (`agents/tests/iconos`); en e2e, la bienvenida tiene `data-icons` absoluto, pinta sus íconos y los deja en localStorage `iswc:icon:*` (`agents/tests/e2e/00.bienvenida`).
-- [W-COMP-10] E2E: la bienvenida arranca, muestra el título y las tarjetas, y el modal se abre y se cierra como lo haría un usuario (`agents/tests/e2e/00.bienvenida`).
+- [W-COMP-11] E2E: la bienvenida arranca, muestra el título y las tarjetas, y el modal se abre y se cierra como lo haría un usuario (`agents/tests/e2e/00.bienvenida`).
 
 ## 7. Notas
 

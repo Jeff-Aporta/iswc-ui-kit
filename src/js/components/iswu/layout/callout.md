@@ -17,6 +17,10 @@ errores que el usuario no debe pasar por alto. Cinco colores y cinco apariencias
 con icono automático según el color (sobrescribible vía icon
 o slot icon).
 
+Los colores salen de tokens del kit: los tonos semánticos (éxito, aviso y peligro) se
+mezclan con la marca de la paleta, así que el recuadro cambia con la paleta y con el
+modo de la página.
+
 Este módulo registra `<iswc-callout>`.
 
 ## Cuándo usarlo

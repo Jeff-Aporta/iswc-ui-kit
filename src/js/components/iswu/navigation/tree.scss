@@ -7,6 +7,10 @@
   --iswc-tree-row-hover: color-mix(in srgb, var(--iswc-color-brand) 8%, transparent);
   --iswc-tree-row-selected-bg: color-mix(in srgb, var(--iswc-color-brand) 18%, transparent);
   --iswc-tree-row-selected-text: var(--iswc-text);
+  /* La guía de la jerarquía (la línea de los niveles) y el texto del árbol llevan la marca de la
+     paleta: el árbol cambia con ella (como cualquier otra superficie de la página). */
+  --iswc-tree-guide: color-mix(in srgb, var(--iswc-color-brand) 24%, transparent);
+  color: color-mix(in srgb, var(--iswc-text) 96%, var(--iswc-color-brand));
 }
 
 .tree { display: block; inline-size: 100%; }
@@ -19,6 +23,7 @@
    Lo vigila tests/shadow-css-scope.test.mjs. */
 :host(iswc-tree-item) {
   display: block;
+  --iswc-tree-guide: color-mix(in srgb, var(--iswc-color-brand) 24%, transparent);
 
 .row { cursor: pointer; user-select: none; }
 }
@@ -61,7 +66,7 @@
 :host([data-selection="multiple"]) .checkbox { display: inline-flex; }
 .icon { display: inline-flex; align-items: center; justify-content: center; inline-size: .8929em; block-size: .8929em; color: color-mix(in srgb, var(--iswc-text) 80%, transparent); &[hidden] { display: none; }; }
 .content { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.children { padding-inline-start: var(--iswc-tree-indent); display: flex; flex-direction: column; gap: .0625em; &[hidden] { display: none; }; }
+.children { padding-inline-start: var(--iswc-tree-indent); border-inline-start: 0.0625em solid var(--iswc-tree-guide); display: flex; flex-direction: column; gap: .0625em; &[hidden] { display: none; }; }
 
 /* Región de anuncios para el lector de pantalla (no se ve, pero se lee). */
 .live {

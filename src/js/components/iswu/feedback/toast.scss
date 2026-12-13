@@ -35,6 +35,11 @@
   inset-block-end: 0;
 }
 
+/* Los avisos de abajo dejan sitio al pie de la página (la paleta y el modo). */
+:host([placement^="bottom"]) {
+  padding-block-end: 3.5rem;
+}
+
 :host([placement="top-start"]),
 :host([placement="bottom-start"]) {
   inset-inline-start: 0;

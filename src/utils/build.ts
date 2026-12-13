@@ -27,6 +27,15 @@ const URL_DER_NAVEGADOR = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386c
 const raiz = join(import.meta.dirname!, '..', '..');
 const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { version?: string }).version ?? '0.1.0';
 
+// El pie de las páginas: la paleta y el modo. Son los componentes del kit (nada propio) y el build
+// lo inyecta IGUAL en todas las páginas (`view/**` y `demo/**`): una sola implementación.
+const PIE_TAGS = ['iswc-palette-selector', 'iswc-theme-toggle'];
+// Las marcas del bloque inyectado (para reinyectarlo sin duplicar).
+const MARCA_PIE_ESTILO = 'iswc:pie:estilo:inicio';
+const MARCA_PIE_ESTILO_FIN = 'iswc:pie:estilo:fin';
+const MARCA_PIE = 'iswc:pie:inicio';
+const MARCA_PIE_FIN = 'iswc:pie:fin';
+
 const opts = {
   raiz,
   prefijo: PREFIJO,
@@ -142,6 +151,70 @@ const opts = {
   plugin: { app: 'iswc-ui-kit', repo: 'Jeff-Aporta/iswc-ui-kit', titulo: 'Kit de interfaz ISWC', version, registra: [...APP_TAGS, ...Object.values(VIEW_TAGS).flat(), ...TAGS_ALIAS] },
 };
 
+// Cada página precarga también los dos controles del pie (la paleta y el modo).
+const opciones = { ...opts, html: opts.html.map((p) => ({ ...p, app: [...p.app, ...PIE_TAGS] })) };
+
+/** Los sellos (`?v=`) que el build puso a los ficheros publicados (`dist/cdn/asset-hashes.json`). */
+function sellos(): Record<string, string> {
+  const ruta = join(raiz, 'dist/cdn/asset-hashes.json');
+  if (!existsSync(ruta)) return {};
+  try {
+    const datos = JSON.parse(readFileSync(ruta, 'utf8')) as { files?: Record<string, string> };
+    return datos.files ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/** El `?v=` de un fichero publicado (vacío si el build no lo selló). */
+function sello(rel: string): string {
+  const hash = sellos()[rel];
+  return hash ? `?v=${hash}` : '';
+}
+
+/** Sustituye el bloque entre dos marcas (o lo inserta antes del ancla si no está). */
+function bloqueEntre(html: string, inicio: string, fin: string, nuevo: string, ancla: string): string {
+  const a = html.indexOf(inicio);
+  const b = html.indexOf(fin);
+  if (a !== -1 && b !== -1 && b > a) {
+    return html.slice(0, a) + nuevo + html.slice(b + fin.length);
+  }
+  const i = html.indexOf(ancla);
+  if (i === -1) return `${html}\n${nuevo}\n`;
+  return `${html.slice(0, i)}${nuevo}\n${html.slice(i)}`;
+}
+
+/**
+ * El pie de las páginas: un `<footer>` con el selector de paleta y el interruptor de modo (los
+ * componentes del kit) en TODAS las páginas de la LIB. El marcado es UNO: lo pone el build, no se
+ * escribe a mano en cada página (si naciera una vista nueva, su pie viene puesto).
+ */
+function pieEnPaginas(paginas: string[]): void {
+  for (const pagina of paginas) {
+    const ruta = join(raiz, pagina);
+    if (!existsSync(ruta)) continue;
+    const sub = '../'.repeat(pagina.split('/').length - 1) || './';
+    const estilo = [
+      `  <!-- ${MARCA_PIE_ESTILO} -->`,
+      `  <link rel="stylesheet" href="${sub}dist/cdn/styles/pie.css${sello('styles/pie.css')}">`,
+      `  <!-- ${MARCA_PIE_ESTILO_FIN} -->`,
+    ].join('\n');
+    const pie = [
+      `  <!-- ${MARCA_PIE} -->`,
+      '  <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">',
+      '    <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>',
+      '    <iswc-theme-toggle scope="root"></iswc-theme-toggle>',
+      '  </footer>',
+      `  <script type="module" src="${sub}dist/cdn/js/base/pie.min.mjs${sello('js/base/pie.min.mjs')}"></script>`,
+      `  <!-- ${MARCA_PIE_FIN} -->`,
+    ].join('\n');
+    const html = readFileSync(ruta, 'utf8');
+    const conEstilo = bloqueEntre(html, MARCA_PIE_ESTILO, MARCA_PIE_ESTILO_FIN, estilo, '</head>');
+    const conPie = bloqueEntre(conEstilo, MARCA_PIE, MARCA_PIE_FIN, pie, '</body>');
+    if (conPie !== html) writeFileSync(ruta, conPie);
+  }
+}
+
 /**
  * Recursos que `construirApp` no empaqueta: la ficha `iswc-preview/v1` de cada componente (junto a su módulo) y el
  * manifiesto de la galería (tag → ficha CON su `?v=`), que es de donde la demo saca la ruta y el sello de cada ficha.
@@ -232,16 +305,18 @@ function aliasLoaders(): void {
 }
 
 sellarManifiesto();
-await construirApp(opts);
+await construirApp(opciones);
 recursos();
 aliasLoaders();
 zodPorUrlAbsoluta();
+pieEnPaginas(opciones.html.map((p) => p.archivo));
 if (Deno.args.includes('--watch')) {
-  await vigilarApp(opts, async () => {
+  await vigilarApp(opciones, async () => {
     const r = await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output();
     recursos();
     aliasLoaders();
     zodPorUrlAbsoluta();
+    pieEnPaginas(opciones.html.map((p) => p.archivo));
     return r;
   });
 } else await stop();

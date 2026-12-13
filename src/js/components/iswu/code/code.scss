@@ -49,9 +49,12 @@
   display: block;
   position: relative;
   min-block-size: var(--iswc-code-min-height);
-  border: 1px solid var(--iswc-code-border);
+  /* El marco del código sigue a la paleta (la sintaxis es la del tema del editor, fija a propósito). */
+  border: 1px solid color-mix(in srgb, var(--iswc-color-brand) 28%, var(--iswc-code-border));
   border-radius: var(--iswc-code-radius);
-  background: var(--iswc-code-bg);
+  /* La superficie del código lleva un toque de la marca de la paleta: el bloque cambia con ella
+     aunque el tema del editor (la sintaxis) sea fijo. */
+  background: color-mix(in srgb, var(--iswc-code-bg) 92%, var(--iswc-color-brand) 8%);
   color: var(--iswc-code-fg);
   overflow: hidden;
   font-family: var(--iswc-code-font);
@@ -107,7 +110,7 @@
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: var(--iswc-code-bg);
+  background: color-mix(in srgb, var(--iswc-code-bg) 92%, var(--iswc-color-brand) 8%);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -162,7 +165,7 @@
   padding: 0.8em 0;
   text-align: end;
   color: var(--iswc-code-gutter-fg);
-  background: var(--iswc-code-gutter-bg);
+  background: color-mix(in srgb, var(--iswc-code-gutter-bg) 92%, var(--iswc-color-brand) 8%);
   border-inline-end: 1px solid var(--iswc-code-gutter-border);
   user-select: none;
   -webkit-user-select: none;

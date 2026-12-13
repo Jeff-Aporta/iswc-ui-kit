@@ -18,6 +18,9 @@ arrastrándola y conserva su estado. La jerarquía, el arrastre, la expansión y
 con el nodo) y guarda la jerarquía (qué sector tiene cada mesa) en la base de datos del navegador
 (motor de DER, por CDN con el SHA pinado).
 
+La guía del panel (la línea de la jerarquía) lleva la marca de la paleta: la vista cambia
+con ella y con el modo de la página.
+
 ## Cuándo usarlo
 
 - Un árbol de dos niveles (sector → mesa) donde las mesas se recolocan arrastrándolas.

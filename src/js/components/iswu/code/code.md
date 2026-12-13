@@ -20,6 +20,9 @@ documentación) y API bidireccional texto ↔ JSON (`code2json` / `json2code`).
 Motor: resaltado NATIVO (`_shared/code-highlight.ts`) y editor nativo; sin
 CodeMirror ni CDN.
 
+El marco y la superficie llevan un toque de la marca de la paleta (la sintaxis es la del
+tema del editor, fija a propósito): el bloque cambia con la paleta y con el modo.
+
 Este módulo registra `<iswc-code>`.
 
 ## Cuándo usarlo

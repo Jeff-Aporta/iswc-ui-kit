@@ -17,6 +17,9 @@ preview: ./tree.json
 (↑/↓/←/→/Home/End/Enter/Space), iconos por slot y selección
 single | leaf | multiple | none.
 
+La guía de la jerarquía (la línea de los niveles) y el texto llevan la marca de la paleta:
+el árbol cambia con ella, como cualquier otra superficie de la página.
+
 Este módulo registra `<iswc-tree>`, `<iswc-tree-item>`.
 
 ## Cuándo usarlo
