@@ -188,6 +188,10 @@
     "file": "../src/js/components/iswu/forms/mention.json?v=15338eaf"
   },
   {
+    "tag": "iswc-money-input",
+    "file": "../src/js/components/iswu/forms/money-input.json?v=b2f0d4b9"
+  },
+  {
     "tag": "iswc-month-calendar",
     "file": "../src/js/components/iswu/forms/month-calendar.json?v=f5026d5a"
   },
