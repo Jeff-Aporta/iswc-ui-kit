@@ -14,6 +14,8 @@ disparadores:
   - e2e del componente
   - Ola 1 del plan de crafting
   - inventario de componentes
+  - iswc-proof-of-delivery
+  - prueba de entrega
 ---
 
 # Runbook: crear un componente nuevo en la LIB (iswc-ui-kit)
@@ -49,6 +51,10 @@ guarda con el motor de DER del navegador).
 Y también `componente-prep-checklist` (13-dic-2026, Ola 4): `<iswc-prep-checklist>` (el checklist de preparación de un
 plato: los puntos de su receta, con los que ya están hechos marcados; la receta se lee de la base de datos del
 navegador y el marcado se guarda en la fila del punto).
+
+Y `componente-proof-of-delivery` (13-dic-2026, Ola 5): `<iswc-proof-of-delivery>` (la prueba de una entrega: pide el
+código de cuatro dígitos en `<iswc-pin-input>`, admite la foto de la evidencia en `<iswc-file-input>` y cierra la
+entrega SOLO si el código coincide; la entrega cerrada se guarda en la base de datos del navegador).
 
 ## Rutas por equipo
 
@@ -371,6 +377,28 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    dobles, el JSON se parte y el atributo no llega entero.
 3. **El atributo `readonly` se ENCIENDE por presencia** (como cualquier booleano): para apagarlo se escribe la
    propiedad `readOnly = false`, y la prop declara `attr: 'readonly'` para que el atributo siga siendo `readonly`.
+
+### Paso 8 duodecies — Cuatro trampas de la prueba de entrega (13-dic-2026, `componente-proof-of-delivery`)
+
+1. **Una pieza con el DOM FIJO usa `static template` y sincroniza en `actualizado(cambios)`**: si el componente
+   pinta con `render()`, cada repintado RECREA el `<iswc-pin-input>` del shadow y se pierde lo que la persona está
+   escribiendo (y el foco). Con `static template` el shadow se clona una vez y el estado se escribe a mano en
+   `actualizado()` (el texto del estado, la vista previa de la foto) y los custom states con `this.estado(...)`.
+2. **Al combinar `demo/manifest.json` en un rebase, el JSON tiene que PARSEAR**: al quitar los marcadores a mano
+   puede quedar una llave ` { ` de más (o de menos) y el `deno task build` se cae en `sellarManifiesto()` con
+   «Expected property name or '}' in JSON». Se comprueba antes del build:
+   `python3 -c "import json;json.load(open('demo/manifest.json'))"`.
+3. **La e2e puede escribir en las casillas del pin de verdad**: el `<iswc-pin-input>` pinta `input.cell` dentro de
+   su shadow; se escribe el dígito y se suelta `new Event('input', { bubbles: true })` en cada celda (la pieza
+   escucha el `input` en el contenedor de las celdas). Así se prueba la integración real, no solo el método
+   `writeCode()` de la pieza.
+4. **Una foto que es una data URL no tiene nombre**: el nombre sale del último trozo de la URL, y una data URL
+   («data:image/png;base64,…») no lo tiene: se llama «evidencia». Además, la foto que se guarda en la base de
+   datos es la URL mientras quepa (si no, solo el nombre).
+5. **Un rojo en la e2e de OTRO componente no es culpa del cambio**: el gate entero puede sacar un rojo intermitente
+   (la del carrito, `W-CT-08`, avisa de la última anotación y es sensible al estado que dejó la corrida anterior).
+   Se comprueba con la e2e de ese componente SOLA (`E2E_FILES='e2e/cart' deno task test:e2e`): si sale verde, el
+   rojo del gate era del entorno y se repite el gate entero.
 
 
 ## Si no hay red (el VPS sin salida)
