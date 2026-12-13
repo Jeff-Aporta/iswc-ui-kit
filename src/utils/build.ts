@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/build/construir-app.ts';
+import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/build/asset-url.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
@@ -302,6 +303,46 @@ function zodPorUrlAbsoluta(): void {
 }
 
 /**
+ * Las hojas del plugin: el CSS de cada componente va INCRUSTADO en su modulo (el mecanismo del kit: `import css from
+ * 'iswc:css'`), asi que la precarga del `.css` hermano que escribe el conversor del kit son peticiones que NADIE
+ * usa (y en origen mutable se sirven sin sello `?v=`). Se quitan. Y toda referencia que quede a lo publicado se sella
+ * con su hash de contenido (`?v=`), que es lo que exige el CONTRATO de rendimiento del kit: sin sello, el navegador
+ * sirve la version vieja de la cache.
+ *
+ * Se reutilizan las funciones del kit (`lookupHash`, `withAssetHash`): el hash sale de `dist/cdn/asset-hashes.json`,
+ * la misma fuente que usa el loader.
+ */
+function limpiarPrecargasYSellar(): void {
+  const hashes = JSON.parse(readFileSync(join(raiz, 'dist', 'cdn', 'asset-hashes.json'), 'utf8')) as {
+    files?: Record<string, string>;
+  };
+  const archivos = hashes.files ?? {};
+  const paginas = [...opciones.html.map((h) => h.archivo), 'index.html'];
+  let quitadas = 0;
+  let selladas = 0;
+  for (const pagina of paginas) {
+    const ruta = join(raiz, pagina);
+    if (!existsSync(ruta)) continue;
+    const antes = readFileSync(ruta, 'utf8');
+    // 1. fuera las precargas del CSS hermano (su CSS va dentro del modulo).
+    const sinPrecargas = antes.replace(/[ \t]*<link[^>]*rel="preload"[^>]*as="fetch"[^>]*\.css[^>]*>\n?/g, () => {
+      quitadas++;
+      return '';
+    });
+    // 2. sella (`?v=`) lo que quede apuntando a lo publicado y sin sello.
+    const sellado = sinPrecargas.replace(/(\s(?:href|src)\s*=\s*["'])([^"']+)(["'])/g, (todo, antesUrl: string, url: string, cierre: string) => {
+      if (!url.includes('dist/cdn/') || url.includes('?')) return todo;
+      const hash = lookupHash(archivos, url);
+      if (!hash) return todo;
+      selladas++;
+      return `${antesUrl}${withAssetHash(url, hash)}${cierre}`;
+    });
+    if (sellado !== antes) writeFileSync(ruta, sellado);
+  }
+  if (quitadas || selladas) console.log(`[build] HTML: ${quitadas} precargas de CSS quitadas, ${selladas} referencias selladas`);
+}
+
+/**
  * Alias de los registradores de los plugins absorbidos: `<prefijoViejo>Loader.min.mjs` importa el loader único
  * (`iswuLoader.min.mjs`), que registra TODOS los tags (los de ui, medios y views), para que quien conserve el
  * nombre del loader viejo siga resolviendo sus tags.
@@ -319,6 +360,7 @@ recursos();
 aliasLoaders();
 zodPorUrlAbsoluta();
 pieEnPaginas(opciones.html.map((p) => p.archivo));
+limpiarPrecargasYSellar();
 if (Deno.args.includes('--watch')) {
   await vigilarApp(opciones, async () => {
     const r = await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output();
@@ -326,6 +368,7 @@ if (Deno.args.includes('--watch')) {
     aliasLoaders();
     zodPorUrlAbsoluta();
     pieEnPaginas(opciones.html.map((p) => p.archivo));
+    limpiarPrecargasYSellar();
     return r;
   });
 } else await stop();

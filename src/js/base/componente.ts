@@ -102,6 +102,21 @@ export function el(tag: string, attrs: Atributos = {}, hijos: Hijos = []): HTMLE
 /* ── Componente con props ───────────────────────────────────── */
 
 /**
+ * Igualdad profunda de las props: si el valor nuevo es el mismo que el anterior, NO se repinta (el mecanismo del
+ * molde de props del kit, `PropsElement`): un refresco idéntico no toca el DOM (ni parpadea, ni pierde el foco).
+ * Los objetos y los arreglos se comparan por contenido.
+ */
+function iguales(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+  try {
+    return JSON.stringify(a) === JSON.stringify(b);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Molde + `props`. `pintar` rehace el contenido del shadow (las hojas adoptadas sobreviven; el `<style>`/`<link>` de
  * respaldo del molde se conserva) y `parcial` evita el repintado completo cuando devuelve `true` (foco, scroll).
  * Eventos: `this.emit(nombre, detail)` del molde (bubbles + composed), la única forma de emitir.
@@ -130,7 +145,11 @@ export class Componente<P extends object = Record<string, never>> extends IswcEl
   set props(v: Partial<P> | null | undefined) {
     revisarProps(this.localName, v);
     const previos = this.props;
-    this.#props = { ...previos, ...(v ?? {}) };
+    const siguientes = { ...previos, ...(v ?? {}) };
+    // Mismo valor → no se repinta (el DOM no se toca): es el mecanismo del molde de props del kit.
+    const claves = Object.keys(siguientes) as (keyof P)[];
+    if (claves.every((k) => iguales(previos[k], siguientes[k]))) return;
+    this.#props = siguientes;
     if (!this.mounted) return;
     if (this.parcial(this.#props, previos)) return;
     this.#repintar();

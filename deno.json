@@ -45,6 +45,7 @@
     "test:health": "deno run -A agents/scripts/gate/test-health.mjs",
     "test:e2e": "deno run -A agents/scripts/gate/e2e/run.ts",
     "test:all": "deno run -A agents/scripts/gate/run-test-all.mjs",
+    "medir": "deno run -A --no-check agents/scripts/medir-carga.mjs",
     "test:all:halt": "deno run -A agents/scripts/gate/run-test-all.mjs --halt",
     "sync:entregable": "deno run -A agents/scripts/gate/sync-to-entregable.mjs"
   }

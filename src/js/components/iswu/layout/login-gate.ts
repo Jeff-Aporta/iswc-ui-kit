@@ -40,7 +40,7 @@ class IswcLoginGate extends IswcElement {
 
   #curtain!: HTMLElement;
   #protected!: HTMLElement;
-  #login: any = null;
+  #login: HTMLElement | null = null;
 
   constructor() {
     super();

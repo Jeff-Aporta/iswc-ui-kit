@@ -147,34 +147,34 @@ class IswcLogin extends IswcElement {
   #accounts: LoginAccount[] = [];
   #sessions: LoginSession[] = [];
 
-  #headAvatar!: any;
+  #headAvatar!: HTMLElement;
   #heading!: HTMLElement;
   #subtitle!: HTMLElement;
   #noticeBox!: HTMLElement;
-  #notice!: any;
+  #notice!: HTMLElement;
   #errorBox!: HTMLElement;
-  #errorEl!: any;
+  #errorEl!: HTMLElement;
   #accountsPanel!: HTMLElement;
   #accountsList!: HTMLElement;
-  #btnAdd!: any;
+  #btnAdd!: HTMLButtonElement;
   #form!: HTMLFormElement;
-  #providerSel!: any;
-  #username!: any;
-  #password!: any;
-  #rememberCk!: any;
-  #btnSubmit!: any;
-  #btnForgot!: any;
-  #btnPassword!: any;
-  #btnLogoutAll!: any;
-  #pwDialog!: any;
-  #pwCurrent!: any;
-  #pwNext!: any;
-  #pwRepeat!: any;
-  #pwError!: any;
-  #pwSave!: any;
-  #sessionsDialog!: any;
+  #providerSel!: HTMLSelectElement;
+  #username!: HTMLInputElement;
+  #password!: HTMLInputElement;
+  #rememberCk!: HTMLInputElement;
+  #btnSubmit!: HTMLButtonElement;
+  #btnForgot!: HTMLButtonElement;
+  #btnPassword!: HTMLButtonElement;
+  #btnLogoutAll!: HTMLButtonElement;
+  #pwDialog!: HTMLElement;
+  #pwCurrent!: HTMLInputElement;
+  #pwNext!: HTMLInputElement;
+  #pwRepeat!: HTMLInputElement;
+  #pwError!: HTMLElement;
+  #pwSave!: HTMLButtonElement;
+  #sessionsDialog!: HTMLElement;
   #sessionsList!: HTMLElement;
-  #toast!: any;
+  #toast!: HTMLElement & { create?: (mensaje: string, opciones?: { color?: string }) => unknown };
 
   constructor() {
     super();
@@ -186,7 +186,11 @@ class IswcLogin extends IswcElement {
     // <iswc-login compact> de <iswc-login-dropdown>) attributeChangedCallback
     // corre ANTES de la primera conexión, y además una reconexión no debe
     // duplicar listeners.
-    const $ = (id: string) => shadow.getElementById(id) as any;
+    const $ = <T extends HTMLElement>(id: string): T => {
+      const nodo = shadow.getElementById(id);
+      if (!nodo) throw new Error(`iswc-login: falta #${id} en la plantilla`);
+      return nodo as T;
+    };
     this.#headAvatar = $('headAvatar');
     this.#heading = $('heading');
     this.#subtitle = $('subtitle');
@@ -310,7 +314,7 @@ class IswcLogin extends IswcElement {
     this.#btnAdd?.addEventListener('click', () => this.#emit('iswc-add-account', {}));
     this.#providerSel?.addEventListener('iswc-change', () => this.#render());
 
-    const $ = (id: string) => this.shadowRoot!.getElementById(id) as any;
+    const $ = <T extends HTMLElement>(id: string): T | null => this.shadowRoot!.getElementById(id) as T | null;
     $('pwCancel')?.addEventListener('click', () => this.closePassword());
     $('pwSave')?.addEventListener('click', () => this.#savePassword());
     $('sesClose')?.addEventListener('click', () => this.closeSessions());
@@ -387,7 +391,7 @@ class IswcLogin extends IswcElement {
     const providers = this.#providers();
     this.#providerSel.hidden = providers.length < 2;
     if (providers.length >= 2) {
-      const current = this.#providerSel.value || providers[0].id;
+      const current = this.#providerSel.value || providers[0]?.id || '';
       this.#providerSel.innerHTML = providers
         .map((p) => '<iswc-option value="' + this.#esc(p.id) + '">' + this.#esc(p.name) + '</iswc-option>')
         .join('');
@@ -507,10 +511,13 @@ class IswcLogin extends IswcElement {
     const raw = this.getAttribute('providers');
     if (raw) {
       try {
-        const parsed = JSON.parse(raw);
+        const parsed: unknown = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length) {
           return parsed
-            .map((p: any) => ({ id: String(p.id ?? p.name ?? ''), name: String(p.name ?? p.id ?? '') }))
+            .map((p: unknown) => {
+              const item = (p ?? {}) as { id?: unknown; name?: unknown };
+              return { id: String(item.id ?? item.name ?? ''), name: String(item.name ?? item.id ?? '') };
+            })
             .filter((p) => p.id);
         }
       } catch { /* ignora JSON inválido */ }
@@ -518,7 +525,7 @@ class IswcLogin extends IswcElement {
     return [{ id: this.getAttribute('provider') || 'cuenta', name: this.getAttribute('provider') || 'Cuenta' }];
   }
 
-  #applyAvatar(el: any, a: LoginAccount): void {
+  #applyAvatar(el: HTMLElement, a: LoginAccount): void {
     if (a.avatar) el.setAttribute('image', a.avatar);
     else el.removeAttribute('image');
     el.setAttribute('initials', this.#initials(a.name || a.email || a.id));
@@ -528,7 +535,8 @@ class IswcLogin extends IswcElement {
     const parts = String(text).trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return '?';
     const first = parts[0]?.[0] ?? '';
-    const second = parts.length > 1 ? parts[parts.length - 1][0] : (parts[0][1] ?? '');
+    const ultimo = parts[parts.length - 1] ?? '';
+    const second = parts.length > 1 ? ultimo[0] ?? '' : (parts[0]?.[1] ?? '');
     return (first + second).toUpperCase();
   }
 
