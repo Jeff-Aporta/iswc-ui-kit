@@ -36,23 +36,6 @@ const esNuestro = async (url: string): Promise<boolean> => {
   }
 };
 
-/**
- * El servidor vivo es NUESTRO (sirve este repo): si el puerto lo tiene otro (otra maquina, otro
- * worktree o otro agente en la misma), no se reusa: se levanta otro en el puerto siguiente. Sin esto,
- * la prueba abre paginas de otro repo y falla por el entorno.
- */
-const esNuestro = async (url: string): Promise<boolean> => {
-  try {
-    const r = await fetch(new URL('deno.json', url), { signal: AbortSignal.timeout(1500) });
-    if (!r.ok) return false;
-    const t = await r.text();
-    await r.body?.cancel();
-    return t.includes('iswc-ui-kit');
-  } catch {
-    return false;
-  }
-};
-
 export type Servidor = { base: string; apagar: () => Promise<void> };
 
 export async function asegurarServidor(raiz: string): Promise<Servidor> {

@@ -60,6 +60,7 @@ Las paginas de prueba de los componentes (una por componente): se abren solas, c
 | Página | Qué prueba |
 |---|---|
 | `view/tree-view/index.html` | `iswc-tree-view`: el arrastre de mesa entre sectores, el estado por mesa y la base de datos del navegador (motor de DER). |
+| `view/btn-ref/index.html` | `iswc-btn-ref`: el campo de referencia con modo picker: busca por texto en la entidad DER del navegador, muestra resultados, elige uno y da de alta el que no existe. |
 | `view/ai-chat-panel/index.html` | `iswc-ai-chat-panel`: la pregunta en lenguaje natural, la respuesta con el dato y el gráfico que lo respalda (el panel es de solo lectura). |
 
 ## Reglas duras

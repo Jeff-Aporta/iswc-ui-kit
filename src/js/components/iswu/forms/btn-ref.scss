@@ -48,12 +48,12 @@
     min-block-size: var(--iswc-control-height);
     padding: 0 0.35em 0 0.75em;
     background: var(--iswc-btn-ref-bg);
-    border: 1px solid var(--iswc-btn-ref-border);
+    border: 0.0625em solid var(--iswc-btn-ref-border);
     border-radius: var(--iswc-btn-ref-border-radius);
     color: var(--iswc-btn-ref-text);
     &:focus-within {
-      outline: 2px solid var(--iswc-btn-ref-focus);
-      outline-offset: 1px;
+      outline: 0.125em solid var(--iswc-btn-ref-focus);
+      outline-offset: 0.0625em;
     }
   }
 
@@ -104,9 +104,9 @@
     overflow: auto;
     padding: 0.35em;
     background: var(--iswc-bg-elev);
-    border: 1px solid var(--iswc-border);
+    border: 0.0625em solid var(--iswc-border);
     border-radius: var(--iswc-radius);
-    box-shadow: var(--iswc-shadow, 0 .5em 1.5em rgb(0 0 0 / 12%));
+    box-shadow: var(--iswc-shadow);
     color: var(--iswc-text, inherit);
   }
 
@@ -122,8 +122,8 @@
 
     &[aria-selected="true"],
     &[data-active] {
-      background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
-      color: var(--iswc-brand-text, var(--iswc-color-brand-stronger));
+      background: var(--iswc-accent-bg);
+      color: var(--iswc-brand-text);
     }
   }
 
@@ -133,14 +133,14 @@
     border-radius: var(--iswc-radius-sm);
     cursor: pointer;
     line-height: 1.3;
-    color: var(--iswc-brand-text, var(--iswc-color-brand-stronger));
-    border-top: 1px solid var(--iswc-border);
+    color: var(--iswc-brand-text);
+    border-top: 0.0625em solid var(--iswc-border);
     margin-block-start: 0.25em;
     padding-block-start: 0.55em;
     &:hover { background: var(--iswc-control-bg-hover); }
 
     &[data-active] {
-      background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+      background: var(--iswc-accent-bg);
     }
   }
 
@@ -167,6 +167,6 @@
 
 :host([open]),
 :host(:state(open)) {
-  .base { @include foco-visible(var(--iswc-btn-ref-focus, var(--iswc-focus)), 2px, 1px); }
+  .base { @include foco-visible(var(--iswc-btn-ref-focus, var(--iswc-focus)), 0.125em, 0.0625em); }
   .trigger { svg { transform: rotate(180deg); }; }
 }
