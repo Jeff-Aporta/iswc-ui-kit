@@ -4,9 +4,8 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
-import { analizarImporte, formatoMoneda } from '../forms/utils/money.js';
+import { formatoMoneda } from '../forms/utils/money.js';
 import {
-  PORCENTAJES_PROPINA,
   calcularResumen,
   estadoDesdeFila,
   filaDesdeEstado,
@@ -24,9 +23,10 @@ import css from 'iswc:css';
  *
  * Es un Web Component vanilla con Shadow DOM. El consumo llega por la propiedad `consumo` (o por el
  * atributo `consumo`); las formas de pago llegan por la propiedad `metodos` (si no, son las de siempre:
- * efectivo, tarjeta y transferencia). El estado (la forma de pago, el descuento y la propina) se guarda
- * en la base de datos del navegador (motor de DER, por CDN con el SHA pinado), para que la hoja vuelva
- * como estaba.
+ * efectivo, tarjeta y transferencia). El descuento se escribe en un `<iswc-money-input>` y la propina se
+ * elige en un `<iswc-tips-input>` (los dos del catálogo: aquí no se reimplementa ninguno). El estado (la
+ * forma de pago, el descuento y la propina) se guarda en la base de datos del navegador (motor de DER, por
+ * CDN con el SHA pinado), para que la hoja vuelva como estaba.
  *
  *   <iswc-checkout-sheet base="iswc-demo-checkout" consumo="125000" currency="COP" decimals="0"></iswc-checkout-sheet>
  *   <script>
@@ -48,21 +48,21 @@ import css from 'iswc:css';
  *   pay-label            el texto del botón de cobrar (si no, el del componente).
  *
  * Propiedades
- *   resumen           ResumenCobro — el consumo, el descuento, la propina y el total.
- *   total             number — lo que hay que cobrar.
+ *   resumen            ResumenCobro — el consumo, el descuento, la propina y el total.
+ *   total              number — lo que hay que cobrar.
  *   metodosDisponibles MetodoPago[] — las formas de pago de la lista.
- *   metodoActual      MetodoPago | null — la forma de pago elegida.
+ *   metodoActual       MetodoPago | null — la forma de pago elegida.
  *
  * Slots
- *   footer   lo que se pinta debajo del botón de cobrar.
+ *   footer   lo que se pinta al lado del botón de cobrar.
  *
  * Eventos
  *   iswc-checkout-pay     detail: { consumo, descuento, propina, total, base, currency, metodo, metodoNombre }
  *   iswc-checkout-change  detail: { accion, resumen, metodo }
  *
- * CSS parts: base, metodos, metodo, metodo-radio, metodo-nombre, descuento, descuento-campo, aplicar,
- *            quitar, propina, propina-select, propina-campo, resumen, resumen-consumo, resumen-descuento,
- *            resumen-propina, resumen-total, pagar, footer
+ * CSS parts: base, metodos, metodo, metodo-radio, metodo-nombre, descuento, descuento-campo, quitar,
+ *            propina, propina-campo, resumen, resumen-consumo, resumen-descuento, resumen-propina,
+ *            resumen-total, pagar, footer
  * Custom states: discounted (hay descuento), tipped (hay propina), zero (el consumo es cero)
  */
 (() => {
@@ -72,13 +72,8 @@ import css from 'iswc:css';
     propina: 'Propina',
     consumo: 'Consumo',
     total: 'Total',
-    aplicar: 'Aplicar',
     quitarDescuento: 'Quitar el descuento',
     pagar: 'Pagar',
-    propinaPersonalizada: 'A medida',
-    propinaPorcentaje: (pct: number) => `${pct} %`,
-    descuentoDe: 'El descuento (un importe)',
-    propinaDe: 'La propina (un importe)',
     resumen: 'Resumen del cobro',
   });
 
@@ -108,11 +103,19 @@ import css from 'iswc:css';
     actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
   };
 
+  /** El detalle del aviso del campo de importe (`<iswc-money-input>`). */
+  type DetalleImporte = { value: number };
+
+  /** El detalle del aviso del campo de propina (`<iswc-tips-input>`). */
+  type DetallePropina = { mode: 'percent' | 'amount'; percent: number; amount: number };
+
   class IswcCheckoutSheet extends IswcReactive {
     static override tag = 'iswc-checkout-sheet';
     declare static events: CheckoutSheetEventos;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
+    /** Los campos del catálogo que usa (los pide al loader al conectar). */
+    static override deps = ['iswc-money-input', 'iswc-tips-input'];
 
     /** El consumo que se cobra (la base de todo). */
     @prop({ type: 'num' }) accessor consumo = 0;
@@ -147,16 +150,13 @@ import css from 'iswc:css';
     /** El texto del botón de cobrar (si no, el del componente). */
     @prop() accessor payLabel = '';
 
-    /** Lo que se ha escrito en el campo del descuento (aún sin aplicar). */
-    #descuentoTexto = '';
+    /** El último cambio vino del campo de importe (no hay que volver a escribirle el valor). */
+    #ecoDescuento = false;
 
-    /** Lo que se ha escrito en el campo de la propina (aún sin aplicar). */
-    #propinaTexto = '';
+    /** El último cambio vino del campo de propina (no hay que volver a escribirle el valor). */
+    #ecoPropina = false;
 
     #motor: Motor | null = null;
-
-    /** Si el estado vino de la base de datos (entonces la base manda sobre la semilla). */
-    #desdeBase = false;
 
     override onConnected(): void {
       void this.#arrancar();
@@ -171,6 +171,7 @@ import css from 'iswc:css';
       this.estado('discounted', resumen.descuento > 0);
       this.estado('tipped', resumen.propina > 0);
       this.estado('zero', resumen.consumo <= 0);
+      this.#sincronizarCampos();
     }
 
     /** Si el consumo baja, el descuento no puede quedar por encima: se acota. */
@@ -189,6 +190,7 @@ import css from 'iswc:css';
         propina: this.propina,
         propinaPorcentaje: this.propinaPorcentaje,
         currency: this.currency,
+        decimals: this.decimals,
       });
     }
 
@@ -254,7 +256,7 @@ import css from 'iswc:css';
       if (pct === this.propinaPorcentaje) return;
       this.propinaPorcentaje = pct;
       this.propina = pct > 0
-        ? calcularResumen({ consumo: this.consumo, descuento: this.descuento, propinaPorcentaje: pct }).propina
+        ? calcularResumen({ consumo: this.consumo, descuento: this.descuento, propinaPorcentaje: pct, decimals: this.decimals }).propina
         : 0;
       void this.#guardar();
       this.#emitirCambio('propina');
@@ -281,7 +283,6 @@ import css from 'iswc:css';
       const resumen = this.resumen;
       const metodos = this.metodosDisponibles;
       const elegido = normalizarMetodoId(metodos, this.metodo);
-      const porcentaje = this.propinaPorcentaje;
       return html`
         <div class="base" part="base">
           <fieldset class="metodos" part="metodos">
@@ -290,25 +291,15 @@ import css from 'iswc:css';
           </fieldset>
 
           <div class="descuento" part="descuento">
-            <label class="etiqueta" for="descuento-campo">${this.t('descuento')}</label>
-            <input
-              id="descuento-campo"
-              class="campo descuento-campo"
+            <iswc-money-input
+              class="descuento-campo"
               part="descuento-campo"
-              type="text"
-              inputmode="decimal"
-              .value=${this.#descuentoTexto || (this.descuento > 0 ? String(this.descuento) : '')}
-              ?readonly=${this.readOnly}
-              aria-label=${this.t('descuentoDe')}
-              @input=${(e: Event) => this.#textoDescuento(e)}
-            >
-            <button
-              class="boton"
-              part="aplicar"
-              type="button"
+              label=${this.t('descuento')}
+              currency=${this.currency}
+              decimals=${String(this.decimals)}
               ?disabled=${this.readOnly}
-              @click=${this.#aplicarDescuento}
-            >${this.t('aplicar')}</button>
+              @iswc-money-change=${this.#alCambiarDescuento}
+            ></iswc-money-input>
             <button
               class="boton boton-quitar"
               part="quitar"
@@ -319,28 +310,17 @@ import css from 'iswc:css';
           </div>
 
           <div class="propina" part="propina">
-            <label class="etiqueta" for="propina-select">${this.t('propina')}</label>
-            <select
-              id="propina-select"
-              class="campo propina-select"
-              part="propina-select"
-              ?disabled=${this.readOnly}
-              aria-label=${this.t('propina')}
-              @change=${this.#cambiarPorcentaje}
-            >
-              ${repetir(PORCENTAJES_PROPINA, (pct: number) => pct, (pct: number) => this.#plantillaPorcentaje(pct, pct === porcentaje))}
-            </select>
-            <input
-              id="propina-campo"
-              class="campo propina-campo"
+            <iswc-tips-input
+              class="propina-campo"
               part="propina-campo"
-              type="text"
-              inputmode="decimal"
-              .value=${this.#propinaTexto || (this.propina > 0 ? String(this.propina) : '')}
-              ?readonly=${this.readOnly || porcentaje > 0}
-              aria-label=${this.t('propinaDe')}
-              @change=${(e: Event) => this.#textoPropina(e)}
-            >
+              label=${this.t('propina')}
+              base=${String(resumen.base)}
+              currency=${this.currency}
+              decimals=${String(this.decimals)}
+              percent="0"
+              ?disabled=${this.readOnly}
+              @iswc-tips-change=${this.#alCambiarPropina}
+            ></iswc-tips-input>
           </div>
 
           <div class="resumen" part="resumen" role="status" aria-live="polite" aria-label=${this.t('resumen')}>
@@ -398,47 +378,32 @@ import css from 'iswc:css';
         </label>`;
     }
 
-    /** La opción de un porcentaje de propina. */
-    #plantillaPorcentaje(pct: number, elegido: boolean): Resultado {
-      const texto = pct > 0 ? this.t('propinaPorcentaje', pct) : this.t('propinaPersonalizada');
-      return html`<option value=${String(pct)} ?selected=${elegido}>${texto}</option>`;
-    }
-
     /** El importe con su moneda. */
     #importe(valor: number): string {
       return formatoMoneda(valor, this.currency, this.locale, this.decimals);
     }
 
-    /** Lo que se escribe en el campo del descuento (aún sin aplicar). */
-    #textoDescuento(e: Event): void {
-      const campo = e.target as HTMLInputElement | null;
-      this.#descuentoTexto = campo?.value ?? '';
-    }
-
-    /** Lo que se escribe en el campo de la propina (se aplica al salir del campo). */
-    #textoPropina(e: Event): void {
-      const campo = e.target as HTMLInputElement | null;
-      const analisis = analizarImporte(campo?.value ?? '', this.decimals);
-      this.#propinaTexto = analisis.texto;
-      this.setPropina(analisis.valor);
-    }
-
-    /** El porcentaje de propina que se elige en la lista. */
-    #cambiarPorcentaje(e: Event): void {
-      const campo = e.target as HTMLSelectElement | null;
-      this.setPropinaPorcentaje(Number(campo?.value ?? 0));
-    }
-
-    /** Aplica el descuento escrito en el campo. */
-    #aplicarDescuento = (): void => {
-      const analisis = analizarImporte(this.#descuentoTexto, this.decimals);
-      this.#descuentoTexto = analisis.texto;
-      this.aplicarDescuento(analisis.valor);
+    /** Lo que se escribe en el campo del descuento: el descuento se aplica solo. */
+    #alCambiarDescuento = (e: Event): void => {
+      const detalle = (e as CustomEvent<DetalleImporte>).detail;
+      this.#ecoDescuento = true;
+      this.descuento = Math.max(0, Number(detalle?.value ?? 0));
+      void this.#guardar();
+      this.#emitirCambio('descuento');
     };
 
-    /** Quita el descuento. */
+    /** Lo que se elige en el campo de la propina: la propina se aplica sola. */
+    #alCambiarPropina = (e: Event): void => {
+      const detalle = (e as CustomEvent<DetallePropina>).detail;
+      this.#ecoPropina = true;
+      this.propina = Math.max(0, Number(detalle?.amount ?? 0));
+      this.propinaPorcentaje = detalle?.mode === 'amount' ? 0 : Math.max(0, Number(detalle?.percent ?? 0));
+      void this.#guardar();
+      this.#emitirCambio('propina');
+    };
+
+    /** Quita el descuento (el botón). */
     #quitarDescuento = (): void => {
-      this.#descuentoTexto = '';
       this.quitarDescuento();
     };
 
@@ -446,6 +411,34 @@ import css from 'iswc:css';
     #pagar = (): void => {
       this.pagar();
     };
+
+    /**
+     * Escribe en los campos del catálogo lo que dice el estado de la hoja (cuando el cambio no vino de
+     * ellos). Si el cambio vino del campo, no se le devuelve el valor (para no pelearse con quien escribe).
+     */
+    #sincronizarCampos(): void {
+      if (this.#ecoDescuento) {
+        this.#ecoDescuento = false;
+      } else {
+        const campo = this.shadowRoot?.querySelector('iswc-money-input') as (HTMLElement & { value?: number }) | null;
+        if (campo && typeof campo.value === 'number' && campo.value !== this.descuento) campo.value = this.descuento;
+      }
+      if (this.#ecoPropina) {
+        this.#ecoPropina = false;
+        return;
+      }
+      const campo = this.shadowRoot?.querySelector('iswc-tips-input') as (HTMLElement & { percent?: number; amount?: number }) | null;
+      if (!campo) return;
+      if (this.propinaPorcentaje > 0) {
+        if (campo.percent !== this.propinaPorcentaje) campo.percent = this.propinaPorcentaje;
+        return;
+      }
+      if (this.propina > 0) {
+        if (campo.amount !== this.propina) campo.amount = this.propina;
+        return;
+      }
+      if (campo.percent !== 0) campo.percent = 0;
+    }
 
     /** Avisa de que el cobro cambió. */
     #emitirCambio(accion: AccionCobro): void {
@@ -471,7 +464,6 @@ import css from 'iswc:css';
       const fila = filas.find((item) => String(item['id'] ?? '') === 'estado');
       if (fila) {
         const estado = estadoDesdeFila(fila);
-        this.#desdeBase = true;
         this.#aplicarEstado(estado);
       }
       this.solicitarRender();

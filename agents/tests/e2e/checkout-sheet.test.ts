@@ -67,30 +67,15 @@ async function elegirMetodo(id: string): Promise<void> {
   await esperarPintado();
 }
 
-/** Escribe el descuento y lo aplica. */
+/** Escribe el descuento en el campo de importe (como la persona). */
 async function aplicarDescuento(monto: string): Promise<void> {
-  await pagina!.evaluate((valor) => {
-    const hoja = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
-    const campo = hoja?.shadowRoot?.querySelector('.descuento-campo') as HTMLInputElement | null;
-    if (campo) {
-      campo.value = valor;
-      campo.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    const boton = hoja?.shadowRoot?.querySelector('[part="aplicar"]') as HTMLButtonElement | null;
-    boton?.click();
-  }, monto);
+  await pagina!.locator('#principal iswc-money-input input').first().fill(monto);
   await esperarPintado();
 }
 
-/** Elige un porcentaje de propina. */
-async function elegirPropina(pct: string): Promise<void> {
-  await pagina!.evaluate((valor) => {
-    const hoja = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
-    const lista = hoja?.shadowRoot?.querySelector('.propina-select') as HTMLSelectElement | null;
-    if (!lista) return;
-    lista.value = valor;
-    lista.dispatchEvent(new Event('change', { bubbles: true }));
-  }, pct);
+/** Elige el primer porcentaje que sugiere el campo de propina (10 %). */
+async function elegirPropina(): Promise<void> {
+  await pagina!.locator('#principal iswc-tips-input .sugerencia').first().click();
   await esperarPintado();
 }
 
@@ -158,7 +143,7 @@ export default definirPruebas([
       const conDescuento = await resumen();
       expect('el descuento se ve en el resumen', traeNumero(conDescuento.descuento, 10000), `descuento="${conDescuento.descuento}"`);
       expect('el total baja en el descuento', traeNumero(conDescuento.total, 115000), `total="${conDescuento.total}"`);
-      await elegirPropina('10');
+      await elegirPropina();
       const conPropina = await resumen();
       expect('la propina por porcentaje se ve en el resumen', traeNumero(conPropina.propina, 11500), `propina="${conPropina.propina}"`);
       expect('el total sube en la propina', traeNumero(conPropina.total, 126500), `total="${conPropina.total}"`);
@@ -204,6 +189,7 @@ export default definirPruebas([
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-checkout-sheet-ready'), null, { timeout: 20_000 });
+    await pagina.waitForFunction(() => !!customElements.get('iswc-money-input') && !!customElements.get('iswc-tips-input'), null, { timeout: 20_000 });
     await esperarPintado();
   },
   despues: async () => {

@@ -76,43 +76,11 @@
   gap: var(--iswc-space-xs);
 }
 
-.etiqueta {
-  min-inline-size: 6em;
-  color: var(--_texto-suave);
-  font-size: .875em;
-}
-
-.campo {
-  padding: .25em .5em;
-  border: .0625em solid var(--_borde);
-  border-radius: var(--iswc-radius-sm);
-  background: var(--iswc-control-bg);
-  color: var(--_texto);
-  font: inherit;
-  font-size: .875em;
-  box-sizing: border-box;
-
-  &:focus-visible {
-    @include foco-visible(var(--_acento));
-  }
-
-  &[readonly] {
-    @include deshabilitado(.75);
-  }
-}
-
-.propina-select {
-  min-inline-size: 8em;
-}
-
+/* Los campos del catálogo (el importe del descuento y la propina). */
+.descuento-campo,
 .propina-campo {
-  inline-size: 7em;
-  font-variant-numeric: tabular-nums;
-}
-
-.descuento-campo {
-  inline-size: 7em;
-  font-variant-numeric: tabular-nums;
+  flex: 1 1 12em;
+  min-inline-size: 10em;
 }
 
 /* Los botones (aplicar, quitar y cobrar). */

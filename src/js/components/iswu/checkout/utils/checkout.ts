@@ -5,6 +5,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban
  * sin necesidad de un navegador.
  */
+import { redondear } from '../../forms/utils/tips.js';
 import type { EstadoCobro, MetodoPago, ResumenCobro } from '../schemas/checkout-sheet.schemas.js';
 
 /** Las formas de pago de siempre (si la lista que llega está vacía). */
@@ -13,9 +14,6 @@ export const METODOS_POR_DEFECTO: readonly MetodoPago[] = [
   { id: 'tarjeta', nombre: 'Tarjeta' },
   { id: 'transferencia', nombre: 'Transferencia' },
 ];
-
-/** Los porcentajes de propina que se ofrecen (cero es la propina a medida). */
-export const PORCENTAJES_PROPINA: readonly number[] = [0, 5, 10, 15, 20];
 
 /** Un número finito (o cero). */
 function numero(valor: unknown): number {
@@ -86,15 +84,17 @@ export function calcularResumen(entrada: {
   propina?: number;
   propinaPorcentaje?: number;
   currency?: string;
+  decimals?: number;
 }): ResumenCobro {
   const consumo = Math.max(0, numero(entrada?.consumo));
   const descuento = limitarDescuento(consumo, numero(entrada?.descuento));
   const base = consumo - descuento;
   const pct = Math.max(0, numero(entrada?.propinaPorcentaje));
   const pedida = pct > 0 ? calcularPropina(base, pct) : Math.max(0, numero(entrada?.propina));
-  const propina = Math.min(pedida, base);
+  const decimales = entrada?.decimals === undefined ? 2 : Math.max(0, Math.trunc(numero(entrada.decimals)));
+  const propina = redondear(Math.min(pedida, base), decimales);
   const currency = texto(entrada?.currency) || 'USD';
-  return { consumo, descuento, propina, total: base + propina, base, currency };
+  return { consumo, descuento, propina, total: redondear(base + propina, decimales), base, currency };
 }
 
 /** El estado que hay en la base de datos del navegador (una fila del motor de DER). */

@@ -111,12 +111,10 @@ Un método es `{ id, nombre, nota? }`: el `id` es estable (es lo que se guarda),
 | `metodo-radio` | El radio de cada forma de pago. |
 | `metodo-nombre` | El nombre de la forma de pago. |
 | `descuento` | La fila del descuento. |
-| `descuento-campo` | El campo donde se escribe el descuento. |
-| `aplicar` | El botón que aplica el descuento. |
+| `descuento-campo` | El campo del descuento (`<iswc-money-input>`). |
 | `quitar` | El botón que quita el descuento. |
 | `propina` | La fila de la propina. |
-| `propina-select` | La lista de los porcentajes de propina. |
-| `propina-campo` | El campo donde se escribe la propina a medida. |
+| `propina-campo` | El campo de la propina (`<iswc-tips-input>`). |
 | `resumen` | La caja del resumen. |
 | `resumen-consumo` | La fila del consumo. |
 | `resumen-descuento` | La fila del descuento (se esconde si no hay descuento). |
@@ -144,9 +142,10 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 ## Comportamiento
 
 - Las formas de pago son las que llegan en `metodos`; si la lista está vacía, son efectivo, tarjeta y transferencia.
-- El descuento se escribe en su campo y se aplica con el botón «Aplicar»; nunca puede ser mayor que el consumo.
-- La propina se elige por porcentaje (5, 10, 15 y 20 %) o a medida (el campo de importe); el porcentaje manda sobre el importe.
+- El descuento se escribe en el campo de importe (`<iswc-money-input>`) y se aplica solo, mientras se escribe; nunca puede ser mayor que el consumo.
+- La propina se elige en el campo de propina (`<iswc-tips-input>`): por porcentaje (con las sugerencias) o por importe.
 - La propina por porcentaje se calcula sobre el consumo menos el descuento, y la propina nunca pasa de esa base (sin consumo no hay propina).
+- Los dos campos son los del catálogo (`<iswc-money-input>` y `<iswc-tips-input>`): la hoja no reimplementa ninguno.
 - El total es el consumo menos el descuento más la propina.
 - Cada cambio avisa con `iswc-checkout-change` (qué pasó: `carga`, `metodo`, `descuento`, `propina` o `pago`).
 - Al cobrar avisa con `iswc-checkout-pay` (el consumo, el descuento, la propina, el total y la forma de pago).
@@ -157,7 +156,8 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 ## Dependencias y componentes relacionados
 
 - [`<iswc-cart>`](../cart/cart.md): las líneas del pedido que se cobran.
-- [`<iswc-money-input>`](../forms/money-input.md): la aritmética del importe con su moneda.
+- [`<iswc-money-input>`](../forms/money-input.md): el campo del descuento (el importe con su moneda).
+- [`<iswc-tips-input>`](../forms/tips-input.md): el campo de la propina (por porcentaje o por importe).
 - [`<iswc-discount-control>`](../forms/discount-control.md): la lista de descuentos y promociones que se pueden aplicar (esta hoja aplica el descuento que ya está elegido).
 - `<iswc-button>`: el botón del kit (el de cobrar puede ser el del kit si la hoja se usa sin este componente).
 
@@ -165,8 +165,8 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 
 - El shadow delega el foco (`delegatesFocus: true`): el primer control del componente recibe el foco.
 - Las formas de pago son un grupo de radios dentro de un `fieldset` con su `legend`: se recorren con las flechas y se eligen con el espacio.
-- Los campos del descuento y de la propina tienen su etiqueta visible y su `aria-label`.
-- La lista de los porcentajes de propina es un `select` nativo (se abre y se elige con el teclado).
+- El descuento y la propina son los campos del catálogo: traen su etiqueta, su ayuda y su foco.
+- El campo de la propina trae sus modos (porcentaje o importe) y sus sugerencias, con el teclado de siempre.
 - El resumen vive en una región `role="status"` (`aria-live="polite"`): el cambio del total se anuncia sin robarle el foco a quien está en un campo.
 - El botón de cobrar queda deshabilitado cuando no hay consumo (no hay nada que cobrar).
 
