@@ -60,6 +60,11 @@ Y `componente-customer-profile` (13-dic-2026, Ola 10): `<iswc-customer-profile>`
 historial de compra, los canjes y el valor acumulado; las compras anuladas NO suman; los datos se leen de la base de
 datos del navegador con el motor de DER).
 
+Y `componente-fiscal-document-view` (13-dic-2026, Ola 8): `<iswc-fiscal-document-view>` (el documento fiscal: el QR,
+el folio, el CUFE y los datos del emisor, listo para imprimir y para reimprimir; el QR lo pone `<iswc-qrcode>` y no
+se reimplementa el generador; los campos fiscales salen de la base de datos del navegador y el resto del documento,
+de la propiedad).
+
 ## Rutas por equipo
 
 | Recurso | Ruta |
@@ -481,6 +486,27 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    (el `icons` degrada solo).
 4. **Una ficha que no encuentra al cliente NO es un error**: sale el estado `empty` y el texto «No hay cliente que
    mostrar». La e2e lo comprueba con `pieza.matches(':state(empty)')` y con el texto del `.name`.
+
+### Paso 8 decisecies — Cuatro trampas del documento fiscal (13-dic-2026, `componente-fiscal-document-view`)
+
+1. **El proxy rompe el `build` y el `git`, no solo el `push`**: con el proxy del entorno, `deno task vendor:scss`
+   falla («unsuccessful tunnel») y `git fetch` da «CONNECT tunnel failed». Se compila y se empuja con la salida
+   directa: `no_proxy='*' NO_PROXY='*' deno task build` y `no_proxy='*' NO_PROXY='*' git push origin HEAD:main`.
+   Si el `.cache/iswc-base/scss/` se copió de otro repo con OTRO pin, no vale (la cabecera lleva el SHA): se
+   regenera con red o se deja el `.cache` del pin que dice `deno.json`.
+2. **El rebase con otro componente rompe los CUATRO ficheros compartidos**: `src/js/kit-tags.ts` (`APP_TAGS` y
+   `RUTAS`), `demo/manifest.json`, `src/utils/build.ts` (la lista de páginas de prueba) y `view/index.html` (el
+   índice de prueba). Se resuelven como UNIÓN (las dos partes), NUNCA con «lo mío». Ojo al comentario de
+   `TAGS_ALIAS`: al fusionar se puede perder el `/**` que lo abre y el `kit-tags.ts` deja de compilar
+   (`Expected ';', '}' or <eof>`); se comprueba que el bloque empieza por `/**`.
+3. **El commit del `dist` caduca en el rebase**: el `dist` se regenera, así que el commit de `dist` del lote
+   anterior se descarta (`git rebase --skip`) y se vuelve a compilar el `dist` sobre la base nueva antes del
+   commit final. El `dist` que se empuja es SIEMPRE el de la base final.
+4. **La e2e del carrito es INESTABLE y NO es culpa del componente nuevo**: `iswc-cart-change` se emite DESPUÉS de
+   `await` de la escritura en la base de datos, así que la prueba puede leer el aviso viejo (rojo o «aviso»
+   intermitente). Se reproduce igual en `origin/main` sin los cambios del componente (worktree limpio en
+   `/tmp`): si sale rojo el `W-CT-05` o el `W-CT-08`, se repite el gate (el runner reintenta) y se avisa en el
+   informe; no se toca la prueba del carrito desde otro encargo.
 
 ## Si no hay red (el VPS sin salida)
 
