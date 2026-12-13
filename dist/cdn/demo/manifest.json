@@ -702,5 +702,9 @@
   {
     "tag": "iswc-integration-catalog",
     "file": "../src/js/components/iswu/integraciones/integration-catalog.json?v=24c0b8f5"
+  },
+  {
+    "tag": "iswc-offline-indicator",
+    "file": "../src/js/components/iswu/offline/offline-indicator.json?v=ae03adca"
   }
 ]
