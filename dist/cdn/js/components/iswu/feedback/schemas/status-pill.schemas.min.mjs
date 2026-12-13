@@ -1,1 +1,0 @@
-import{z as t}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs";var e=t.enum(["pending","done","error"]),r=t.object({text:t.string(),status:e,ts:t.string(),icon:t.string(),pendingLabel:t.string(),doneLabel:t.string(),errorLabel:t.string()});export{r as StatusPillPropsSchema};

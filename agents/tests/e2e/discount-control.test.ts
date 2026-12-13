@@ -122,6 +122,17 @@ export default definirPruebas([
     nombre: 'W-DC-E4 quitar el descuento deja el total como estaba',
     categoria: 'what',
     async correr({ expect }) {
+      // La prueba es independiente: si no hay ningun descuento puesto (el boton de quitar solo se
+      // habilita con uno aplicado), se pone uno antes de quitarlo.
+      const sinDescuento = await pagina!.evaluate(() => {
+        const control = document.querySelector('#descuentos') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+        const boton = control?.shadowRoot?.querySelector('.remove') as HTMLButtonElement | null;
+        return boton?.disabled ?? true;
+      });
+      if (sinDescuento) {
+        await pagina!.click('#descuentos .discount[data-id="promo-casa"]');
+        await pagina!.waitForTimeout(500);
+      }
       await pagina!.click('#descuentos .remove');
       await pagina!.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('quitado') ?? false, null, { timeout: 10_000 });
       const suma = await resumen();

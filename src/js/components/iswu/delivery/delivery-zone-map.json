@@ -1,0 +1,177 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-delivery-zone-map",
+  "category": "delivery",
+  "title": "&lt;iswc-delivery-zone-map&gt;",
+  "titleHtml": false,
+  "description": "El mapa de las zonas de despacho: los polígonos de las zonas, la tarifa de cada una y la zona que queda dibujada (la elegida).",
+  "storageKey": "docs-iswc-delivery-zone-map",
+  "events": [
+    {
+      "name": "iswc-zone-load",
+      "detail": "{ zones: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-zone-select",
+      "detail": "{ zone: string; name: string; tariff: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pinta el mapa de las zonas de despacho:",
+        "el polígono de cada zona con su tarifa y la zona elegida dibujada.",
+        "Los datos llegan por la propiedad <code class=\"code\">zones</code>",
+        "o se leen de la base de datos del navegador (motor de DER).",
+        "Emite <code class=\"code\">iswc-zone-load</code> y <code class=\"code\">iswc-zone-select</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-delivery-zone-map id=\"mapa\" base=\"\"></iswc-delivery-zone-map>",
+            "          <p>Zona elegida: <code class=\"code\" id=\"elegida\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:selected",
+              "label": "selected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Las zonas llegan por la propiedad (o por la base de datos del navegador): cada una con sus puntos y su tarifa.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-delivery-zone-map id=\"conDatos\" base=\"\"></iswc-delivery-zone-map>",
+            "          <script type=\"module\">",
+            "            const mapa = document.getElementById('conDatos');",
+            "            mapa.zones = [",
+            "              { id: 'Z-NORTE', name: 'Norte', tariff: 4500, points: [{ x: 10, y: 10 }, { x: 45, y: 10 }, { x: 45, y: 40 }, { x: 10, y: 40 }] },",
+            "              { id: 'Z-SUR', name: 'Sur', tariff: 7000, points: [{ x: 10, y: 45 }, { x: 45, y: 45 }, { x: 45, y: 75 }, { x: 10, y: 75 }] },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin zonas el mapa avisa; con una zona elegida el polígono queda dibujado.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-delivery-zone-map id=\"vacio\" base=\"\"></iswc-delivery-zone-map>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-delivery-zone-map&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>zones</code>",
+              "Las zonas, en JSON: <code>{ id, name, tariff, points }</code> (los puntos: <code>{ x, y }</code> o <code>[x, y]</code>)."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee el mapa. Vacío = solo la propiedad. Por defecto, <code>iswc-delivery-zone-map</code>."
+            ],
+            [
+              "<code>selected</code>",
+              "El identificador de la zona que se dibuja (vacío = ninguna)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-zone-load</code>",
+              "Se cargó el mapa: <code>{ zones }</code>."
+            ],
+            [
+              "<code>iswc-zone-select</code>",
+              "Se eligió una zona: <code>{ zone, name, tariff }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El mapa de las zonas de despacho: el polígono de cada zona",
+          "con su tarifa y la zona que queda dibujada (la elegida)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>zones</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Las zonas: id, name, tariff y points (los puntos del polígono)."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-delivery-zone-map",
+            "desc": "La base de datos del navegador de la que se lee el mapa."
+          },
+          {
+            "name": "<code>selected</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El identificador de la zona que se dibuja."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-zone-load</code>",
+            "cuando": "Se cargó el mapa. <code>detail: { zones }</code>."
+          },
+          {
+            "evento": "<code>iswc-zone-select</code>",
+            "cuando": "Se eligió una zona. <code>detail: { zone, name, tariff }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
