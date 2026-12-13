@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El checklist de preparación · iswc-prep-checklist</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del checklist de preparación: las recetas y sus puntos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/kds/prep-checklist.min.mjs?v=l4213b">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=kprtu1">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=cxoyfb"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del checklist de preparación: siembra las recetas y sus puntos en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (las recetas y sus puntos de preparación).
+    const BASE = 'iswc-demo-prep';
+    const ENTIDADES = [
+      {
+        plural: 'recetas',
+        singular: 'receta',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            plato: { type: 'string', length: 80 },
+            estacion: { type: 'string', length: 40 },
+          },
+        },
+      },
+      {
+        plural: 'receta_puntos',
+        singular: 'receta_punto',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            recetaId: { type: 'string', length: 40 },
+            orden: { type: 'int' },
+            texto: { type: 'string', length: 160 },
+            nota: { type: 'string', length: 160 },
+            hecho: { type: 'int' },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const RECETAS = [
+      { id: 'hamburguesa', plato: 'Hamburguesa completa', estacion: 'parrilla' },
+      { id: 'arepa', plato: 'Arepa de queso', estacion: 'plancha' },
+      { id: 'lomo', plato: 'Lomo a la parrilla', estacion: 'parrilla' },
+    ];
+    const PUNTOS = [
+      { id: 'h1', recetaId: 'hamburguesa', orden: 1, texto: 'Picar la cebolla', nota: 'Media cebolla', hecho: 1 },
+      { id: 'h2', recetaId: 'hamburguesa', orden: 2, texto: 'Formar la carne', nota: '', hecho: 0 },
+      { id: 'h3', recetaId: 'hamburguesa', orden: 3, texto: 'Cocinar a la parrilla', nota: 'Término medio', hecho: 0 },
+      { id: 'h4', recetaId: 'hamburguesa', orden: 4, texto: 'Emplatar y montar', nota: '', hecho: 0 },
+      { id: 'a1', recetaId: 'arepa', orden: 1, texto: 'Amasar la masa', nota: 'Con sal y agua tibia', hecho: 1 },
+      { id: 'a2', recetaId: 'arepa', orden: 2, texto: 'Cocinar a la plancha', nota: 'A fuego bajo', hecho: 0 },
+      { id: 'l1', recetaId: 'lomo', orden: 1, texto: 'Sellar la carne', nota: '', hecho: 0 },
+      { id: 'l2', recetaId: 'lomo', orden: 2, texto: 'Reposar antes de cortar', nota: 'Cinco minutos', hecho: 0 },
+    ];
+
+    // Siembra: la base se deja como estaba (la página es de prueba: cada carga arranca con las mismas recetas).
+    await motor.limpiar('receta_puntos');
+    await motor.limpiar('recetas');
+    for (const fila of RECETAS) await motor.insertar('recetas', { ...fila });
+    for (const fila of PUNTOS) await motor.insertar('receta_puntos', { ...fila });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-prep-checklist');
+    await customElements.whenDefined('iswc-prep-checklist');
+
+    // El checklist principal: la primera receta sembrada. La lectura es asíncrona: se espera.
+    const principal = document.querySelector('#principal');
+    principal.setAttribute('recipe', RECETAS[0].id);
+    const esperarPuntos = async (lista, cantidad, ms) => {
+      const limite = Date.now() + ms;
+      while (Date.now() < limite) {
+        if (lista.checklist.length >= cantidad) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return false;
+    };
+    await esperarPuntos(principal, 4, 8000);
+
+    // Los ejemplos: uno por receta sembrada (con sus puntos).
+    const ejemplos = document.querySelector('#ejemplos');
+    for (const receta of RECETAS) {
+      const caja = document.createElement('div');
+      const etiqueta = document.createElement('p');
+      etiqueta.textContent = receta.plato;
+      const campo = document.createElement('iswc-prep-checklist');
+      campo.id = `ejemplo-${receta.id}`;
+      campo.setAttribute('base', BASE);
+      campo.setAttribute('recipe', receta.id);
+      caja.appendChild(etiqueta);
+      caja.appendChild(campo);
+      ejemplos.appendChild(caja);
+    }
+    await esperarPuntos(document.querySelector('#ejemplo-arepa'), 2, 4000);
+
+    // El registro: lo que ve la persona (el punto que cambió y el avance).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const campo of document.querySelectorAll('iswc-prep-checklist')) {
+      campo.addEventListener('iswc-prep-checklist-change', (e) => {
+        const detalle = e.detail;
+        anotar(`${detalle.dish}: ${detalle.point} · ${detalle.done ? 'hecho' : 'pendiente'} · ${detalle.doneCount}/${detalle.total}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.basePrep = BASE;
+    globalThis.recetasPrep = RECETAS;
+    globalThis.leerRecetasPrep = async () => await motor.listar('recetas');
+    globalThis.leerPuntosPrep = async () => await motor.listar('receta_puntos');
+
+    // El reinicio (lo usa la e2e): la base vuelve a como estaba (los puntos, sin marcar).
+    globalThis.reiniciarPrep = async () => {
+      await motor.limpiar('receta_puntos');
+      for (const fila of PUNTOS) await motor.insertar('receta_puntos', { ...fila });
+      const lista = document.querySelector('#principal');
+      lista.reset();
+    };
+
+    document.documentElement.dataset.prepChecklistReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  .fila > div { display: flex; flex-direction: column; gap: .375em; min-inline-size: 16em; }
+  p { margin: 0; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-prep-checklist&gt;</code>: el checklist de preparación</h1>
+    <p>Las recetas y sus puntos de preparación viven en la base de datos del navegador (motor de DER). El componente lee la receta del plato, marca los puntos ya hechos y avisa del cambio con <code>iswc-prep-checklist-change</code>.</p>
+  </header>
+
+  <section>
+    <h2>La receta de la casa (la primera receta sembrada)</h2>
+    <div class="fila">
+      <iswc-prep-checklist id="principal" base="iswc-demo-prep"></iswc-prep-checklist>
+    </div>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Las recetas sembradas (una por fila)</h2>
+    <div class="fila" id="ejemplos"></div>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <div class="fila">
+      <div>
+        <p>Sin receta (sin puntos):</p>
+        <iswc-prep-checklist id="vacio" base="" dish="Plato sin receta"></iswc-prep-checklist>
+      </div>
+      <div>
+        <p>Solo lectura:</p>
+        <iswc-prep-checklist id="soloLectura" base="" dish="Solo lectura" readonly points='[{"id":"s1","text":"Montar el plato","done":false}]'></iswc-prep-checklist>
+      </div>
+      <div>
+        <p>Con puntos por propiedad (sin base de datos):</p>
+        <iswc-prep-checklist id="propiedad" base="" dish="Emplatado" points='[{"id":"e1","text":"Colocar la salsa","done":true},{"id":"e2","text":"Poner la guarnición","done":false}]'></iswc-prep-checklist>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

@@ -84,6 +84,8 @@ const opts = {
     { archivo: 'view/courier-list/index.html', kit: VISTA_KIT, app: ['iswc-courier-list', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
+    // La página de prueba del checklist de preparación (los puntos de la receta y el marcado de los hechos).
+    { archivo: 'view/prep-checklist/index.html', kit: VISTA_KIT, app: ['iswc-prep-checklist', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

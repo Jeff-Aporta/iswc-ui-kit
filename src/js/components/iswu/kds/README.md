@@ -9,6 +9,7 @@ Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de r
 |---|---|---|
 | `iswc-kds-board` | Kds Board | [kds-board.md](kds-board.md) |
 | `iswc-ticket-item-row` | Ticket Item Row | [ticket-item-row.md](ticket-item-row.md) |
+| `iswc-prep-checklist` | Prep Checklist | [prep-checklist.md](prep-checklist.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio
@@ -22,6 +23,7 @@ Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de r
 - Una columna por estacion: en cada una sale la comanda que tiene items pendientes de esa estacion.
 - El «listo» se marca por comanda y estacion, y se guarda en la base de datos.
 - La linea de comanda (`iswc-ticket-item-row`) habla de la MISMA tabla `comanda_items`: el esquema y el modelo de la linea viven en `utils/comanda.ts` (una sola definicion).
+- El checklist de preparacion lee la receta del plato (las tablas `recetas` y `receta_puntos` del motor de DER) y marca los puntos ya hechos: el marcado se guarda en la fila del punto (la columna `hecho`). Sin base de datos, los puntos llegan por la propiedad `points`.
 
 ## Documentos relacionados
 

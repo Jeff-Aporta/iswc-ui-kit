@@ -1,0 +1,111 @@
+@use 'kit' as *;
+
+/* iswc-prep-checklist: el checklist de preparación de un plato (el nombre, el avance y los puntos). */
+:host {
+  --_borde: var(--iswc-border);
+  --_borde-suave: var(--iswc-border-soft);
+  --_fondo: var(--iswc-bg-elev);
+  --_texto: var(--iswc-text);
+  --_texto-suave: var(--iswc-text-soft);
+  --_texto-tenue: var(--iswc-text-dim);
+  --_acento: var(--iswc-accent);
+  display: block;
+  color: var(--_texto);
+  font-family: var(--iswc-sans, inherit);
+}
+
+.base {
+  display: grid;
+  gap: var(--iswc-space-s);
+  padding: var(--iswc-space-m);
+  border: .0625em solid var(--_borde-suave);
+  border-radius: var(--iswc-radius);
+  background: var(--_fondo);
+  box-sizing: border-box;
+}
+
+/* La cabecera: el plato y el avance. */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--iswc-space-xs);
+}
+
+.plato {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.progreso {
+  font-size: .8125em;
+  color: var(--_texto-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+/* La lista de los puntos de la receta. */
+.puntos {
+  display: grid;
+  gap: var(--iswc-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.punto {
+  display: flex;
+  align-items: baseline;
+  gap: var(--iswc-space-xs);
+  padding: .25em 0;
+}
+
+.punto-etiqueta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--iswc-space-xs);
+  min-inline-size: 0;
+  cursor: pointer;
+}
+
+.punto-caja {
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  accent-color: var(--_acento);
+  flex: none;
+  transform: translateY(.125em);
+
+  &:focus-visible {
+    @include foco-visible(var(--_acento));
+  }
+}
+
+.punto-texto {
+  font-size: .9375em;
+}
+
+/* El punto que ya está hecho (marcado). */
+.punto.hecho .punto-texto {
+  color: var(--_texto-tenue);
+  text-decoration: line-through;
+}
+
+.punto-nota {
+  font-size: .8125em;
+  color: var(--_texto-suave);
+  font-style: italic;
+}
+
+/* Sin puntos en la receta. */
+.vacio {
+  margin: 0;
+  font-size: .875em;
+  color: var(--_texto-tenue);
+}
+
+/* Solo lectura: las casillas no se pueden marcar. */
+:host(:state(readonly)) .punto-caja {
+  cursor: not-allowed;
+}

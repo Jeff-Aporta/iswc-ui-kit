@@ -46,6 +46,10 @@ Y `componente-seat-panel` (13-dic-2026, Ola 3): `<iswc-seat-panel>` (el panel de
 asigna el garzón y lista los comensales con su cuenta; la cuenta se suma con las reglas del carrito y todo se
 guarda con el motor de DER del navegador).
 
+Y también `componente-prep-checklist` (13-dic-2026, Ola 4): `<iswc-prep-checklist>` (el checklist de preparación de un
+plato: los puntos de su receta, con los que ya están hechos marcados; la receta se lee de la base de datos del
+navegador y el marcado se guarda en la fila del punto).
+
 ## Rutas por equipo
 
 | Recurso | Ruta |
@@ -357,6 +361,17 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    se elige una), y los commits del `dist/` y de las vistas se SALTAN (`git rebase --skip`): con las fuentes ya
    fusionadas, `deno task build` rehace el `dist/` entero y las 27 vistas (los `?v=` y los `_chunks` se regeneran
    solos). Al final, un commit de `dist` con el resultado.
+
+### Paso 8 undecies — Tres trampas del checklist de preparación (13-dic-2026, `componente-prep-checklist`)
+
+1. **Un getter no puede llamarse como una prop**: si la prop se llama `points` (los puntos de la receta), el getter
+   `points` duplica el miembro y el TypeScript avisa. La API pública se llama distinto: `checklist` (los puntos),
+   `plate` (el nombre del plato) y `recipeId` (el id de la receta).
+2. **Una prop JSON en un atributo HTML lleva comillas simples**: `points='[{"id":"p1","text":"Picar"}]'`. Con comillas
+   dobles, el JSON se parte y el atributo no llega entero.
+3. **El atributo `readonly` se ENCIENDE por presencia** (como cualquier booleano): para apagarlo se escribe la
+   propiedad `readOnly = false`, y la prop declara `attr: 'readonly'` para que el atributo siga siendo `readonly`.
+
 
 ## Si no hay red (el VPS sin salida)
 

@@ -1,0 +1,193 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-prep-checklist",
+  "category": "kds",
+  "title": "&lt;iswc-prep-checklist&gt;",
+  "titleHtml": false,
+  "description": "El checklist de preparación de un plato: los puntos de su receta, con los que ya están hechos marcados.",
+  "storageKey": "docs-iswc-prep-checklist",
+  "events": [
+    {
+      "name": "iswc-prep-checklist-load",
+      "detail": "{ recipe: string; dish: string; points: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-prep-checklist-change",
+      "detail": "{ recipe: string; dish: string; point: string; done: boolean; doneCount: number; total: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pinta los puntos de preparación de un plato (los de su receta)",
+        "y marca los que ya están hechos.",
+        "La receta se lee de la base de datos del navegador (motor de DER); sin ella, los puntos llegan por la propiedad <code class=\"code\">points</code>.",
+        "Emite <code class=\"code\">iswc-prep-checklist-load</code> y <code class=\"code\">iswc-prep-checklist-change</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-prep-checklist id=\"lista\" base=\"\" dish=\"Hamburguesa completa\" points='[{\"id\":\"p1\",\"text\":\"Picar la cebolla\",\"done\":true},{\"id\":\"p2\",\"text\":\"Formar la carne\",\"done\":false},{\"id\":\"p3\",\"text\":\"Cocinar a la parrilla\",\"done\":false}]'></iswc-prep-checklist>",
+            "          <p>Avance: <code class=\"code\" id=\"avance\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:recipe",
+              "label": "recipe"
+            },
+            {
+              "control": "boolean",
+              "prop": "prop:readOnly",
+              "label": "readonly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "puntos",
+      "title": "Los puntos de la receta",
+      "lede": "Cada punto es una casilla: al marcarla se avisa con el evento del cambio y se guarda en la base de datos.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-prep-checklist id=\"puntos\" base=\"\" dish=\"Arepa de queso\" points='[{\"id\":\"a1\",\"text\":\"Amasar la masa\",\"done\":true},{\"id\":\"a2\",\"text\":\"Cocinar a la plancha\",\"done\":false,\"note\":\"A fuego bajo\"}]'></iswc-prep-checklist>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin puntos, con todos los puntos hechos y en solo lectura.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-prep-checklist id=\"vacio\" base=\"\" dish=\"Plato sin receta\"></iswc-prep-checklist>",
+            "            <iswc-prep-checklist id=\"soloLectura\" base=\"\" readonly dish=\"Solo lectura\" points='[{\"id\":\"s1\",\"text\":\"Montar el plato\",\"done\":false}]'></iswc-prep-checklist>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API",
+      "lede": "Los atributos, los métodos y los eventos.",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Qué es"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "La base de datos del navegador donde se lee la receta (vacío = solo la propiedad)."
+            ],
+            [
+              "<code>recipe</code>",
+              "El id de la receta (el plato) que se lee de la base de datos."
+            ],
+            [
+              "<code>points</code>",
+              "Los puntos de la receta, en JSON (la semilla cuando no hay base de datos)."
+            ],
+            [
+              "<code>dish</code>",
+              "El nombre del plato (si no viene de la base de datos)."
+            ],
+            [
+              "<code>readonly</code>",
+              "Si los puntos se pueden marcar (por defecto, sí)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-prep-checklist-load</code>",
+              "Se cargó la receta: <code>{ recipe, dish, points }</code>."
+            ],
+            [
+              "<code>iswc-prep-checklist-change</code>",
+              "Cambió un punto: <code>{ recipe, dish, point, done, doneCount, total }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El checklist de preparación de un plato: los puntos de su receta, con los que ya están hechos marcados."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-prep-checklist",
+            "desc": "La base de datos del navegador donde se lee la receta (vacío = solo la propiedad)."
+          },
+          {
+            "name": "<code>recipe</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id de la receta (el plato) que se lee de la base de datos."
+          },
+          {
+            "name": "<code>points</code>",
+            "type": "json",
+            "default": "[]",
+            "desc": "Los puntos de la receta (la semilla cuando no hay base de datos)."
+          },
+          {
+            "name": "<code>dish</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El nombre del plato (si no viene de la base de datos)."
+          },
+          {
+            "name": "<code>readonly</code>",
+            "type": "boolean",
+            "default": "false",
+            "desc": "Si los puntos se pueden marcar (se apaga con la propiedad readOnly)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-prep-checklist-load</code>",
+            "cuando": "Se cargó la receta. <code>detail: { recipe, dish, points }</code>."
+          },
+          {
+            "evento": "<code>iswc-prep-checklist-change</code>",
+            "cuando": "Cambió un punto. <code>detail: { recipe, dish, point, done, doneCount, total }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
