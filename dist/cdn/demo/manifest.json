@@ -204,6 +204,10 @@
     "file": "../src/js/components/iswu/forms/tips-input.json?v=870cf8e9"
   },
   {
+    "tag": "iswc-ticket-preview",
+    "file": "../src/js/components/iswu/ticket/ticket-preview.json?v=2caa4b44"
+  },
+  {
     "tag": "iswc-month-calendar",
     "file": "../src/js/components/iswu/forms/month-calendar.json?v=f5026d5a"
   },
