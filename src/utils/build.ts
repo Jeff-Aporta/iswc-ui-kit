@@ -117,6 +117,8 @@ const opts = {
     { archivo: 'view/reservation-form/index.html', kit: VISTA_KIT, app: ['iswc-reservation-form', MODULO_ARRANQUE] },
     // La página de prueba del catálogo de integraciones (los filtros por país, categoría y estado, y la ficha).
     { archivo: 'view/integration-catalog/index.html', kit: VISTA_KIT, app: ['iswc-integration-catalog', MODULO_ARRANQUE] },
+    // La página de prueba del indicador de conexión (los tres estados y el aviso del riesgo de perder información).
+    { archivo: 'view/offline-indicator/index.html', kit: VISTA_KIT, app: ['iswc-offline-indicator', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

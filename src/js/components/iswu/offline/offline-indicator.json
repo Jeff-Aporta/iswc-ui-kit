@@ -1,0 +1,101 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-offline-indicator",
+  "category": "offline",
+  "title": "&lt;iswc-offline-indicator&gt;",
+  "titleHtml": false,
+  "description": "El estado de conexión (en línea, caída o forzado) y el aviso del riesgo de perder información.",
+  "storageKey": "docs-iswc-offline-indicator",
+  "events": [
+    {
+      "name": "iswc-offline-change",
+      "detail": "{ estado: 'online' | 'offline' | 'forced'; pendientes: number; riesgo: boolean }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-offline-load",
+      "detail": "{ estado: 'online' | 'offline' | 'forced'; pendientes: number; riesgo: boolean }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "La pastilla muestra el estado de conexión y el aviso salta cuando hay cambios sin sincronizar",
+        "que se pueden perder. El estado forzado (el «avión» de Toteat) manda sobre el navegador."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-offline-indicator id=\"indicador\" base=\"\" pendientes=\"3\"></iswc-offline-indicator>",
+            "          <script type=\"module\">",
+            "            const indicador = document.getElementById('indicador');",
+            "            indicador.addEventListener('iswc-offline-change', (e) => {",
+            "              console.log('estado', e.detail.estado, 'riesgo', e.detail.riesgo);",
+            "            });",
+            "          </script>"
+          ],
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:estado",
+              "label": "estado",
+              "options": [
+                "",
+                "online",
+                "offline",
+                "forced"
+              ]
+            },
+            {
+              "control": "text",
+              "prop": "attr:pendientes",
+              "label": "pendientes"
+            },
+            {
+              "control": "text",
+              "prop": "attr:base",
+              "label": "base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Los tres estados",
+      "lede": [
+        "En línea (verde), sin conexión (ámbar) y modo avión (rojo). El aviso de riesgo sale cuando no hay",
+        "conexión y hay cambios pendientes; con el modo avión sale siempre."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-offline-indicator estado=\"online\" base=\"\"></iswc-offline-indicator>",
+            "<iswc-offline-indicator estado=\"offline\" pendientes=\"2\" base=\"\"></iswc-offline-indicator>",
+            "<iswc-offline-indicator estado=\"forced\" pendientes=\"5\" base=\"\"></iswc-offline-indicator>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aviso",
+      "title": "El aviso",
+      "lede": "El aviso se puede sustituir por el slot `aviso` (lo que dice la app).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-offline-indicator estado=\"offline\" pendientes=\"4\" base=\"\">",
+            "          <span slot=\"aviso\">Los cambios se guardan en el dispositivo y suben al volver.</span>",
+            "        </iswc-offline-indicator>"
+          ]
+        }
+      ]
+    }
+  ]
+}
