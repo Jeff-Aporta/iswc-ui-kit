@@ -1,0 +1,238 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-delivery-board",
+  "category": "delivery",
+  "title": "&lt;iswc-delivery-board&gt;",
+  "titleHtml": false,
+  "description": "La bandeja de delivery: una columna por estado (recibido, en preparación, en camino y entregado), con el canal de cada pedido y la aceptación automática de los que llegan.",
+  "storageKey": "docs-iswc-delivery-board",
+  "events": [
+    {
+      "name": "iswc-delivery-load",
+      "detail": "{ orders: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-delivery-accepted",
+      "detail": "{ order: string; channel: string; auto: boolean }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-delivery-moved",
+      "detail": "{ order: string; from: string; to: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-delivery-delivered",
+      "detail": "{ order: string; code: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pinta la bandeja de delivery: una columna por estado,",
+        "las tarjetas con su canal, su cliente y su cronómetro, y el botón que acepta,",
+        "despacha y entrega el pedido.",
+        "Los datos llegan por las propiedades <code class=\"code\">orders</code> e <code class=\"code\">items</code>,",
+        "o se leen de la base de datos del navegador (motor de DER).",
+        "Emite <code class=\"code\">iswc-delivery-load</code>, <code class=\"code\">iswc-delivery-accepted</code>, <code class=\"code\">iswc-delivery-moved</code> y <code class=\"code\">iswc-delivery-delivered</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-delivery-board id=\"bandeja\" accept-mode=\"auto\"></iswc-delivery-board>",
+            "          <p>Pedidos: <code class=\"code\" id=\"cuenta\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:accept-mode",
+              "label": "accept-mode",
+              "options": [
+                "auto",
+                "manual"
+              ]
+            },
+            {
+              "control": "text",
+              "prop": "attr:channel",
+              "label": "channel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Los pedidos y sus ítems llegan por las propiedades (o por la base de datos del navegador).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-delivery-board id=\"conDatos\" base=\"\"></iswc-delivery-board>",
+            "          <script type=\"module\">",
+            "            const bandeja = document.getElementById('conDatos');",
+            "            bandeja.orders = [",
+            "              { id: 'D-3001', channel: 'Web', client: 'Ana', address: 'Cra 45 # 12-30', zone: 'Norte', state: 'received', orderedAt: new Date(Date.now() - 6 * 60000).toISOString() },",
+            "              { id: 'D-3002', channel: 'App', client: 'Luis', zone: 'Sur', courier: 'Rosa', state: 'preparing', orderedAt: new Date(Date.now() - 18 * 60000).toISOString() },",
+            "            ];",
+            "            bandeja.items = [",
+            "              { id: 'p1', orderId: 'D-3001', name: 'Bandeja de mariscos', quantity: 1, note: 'Al coco' },",
+            "              { id: 'p2', orderId: 'D-3002', name: 'Arepa de queso', quantity: 2 },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin pedidos la bandeja avisa; cada columna muestra su estado con su contador.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-delivery-board id=\"vacio\" base=\"\"></iswc-delivery-board>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-delivery-board&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>orders</code>",
+              "Los pedidos, en JSON: <code>{ id, channel, client, address, zone, courier, state, note, total, deliveryCode, orderedAt }</code>."
+            ],
+            [
+              "<code>items</code>",
+              "Los ítems de los pedidos, en JSON: <code>{ id, orderId, name, quantity, note }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee la bandeja. Vacío = solo las propiedades. Por defecto, <code>iswc-delivery-board</code>."
+            ],
+            [
+              "<code>accept-mode</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Cómo se aceptan los pedidos: <code>auto</code> (solos, al llegar) o <code>manual</code> (con el botón). Por defecto, <code>auto</code>."
+            ],
+            [
+              "<code>channel</code>",
+              "El canal que se ve (vacío = todos los canales)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-delivery-load</code>",
+              "Se cargó la bandeja: <code>{ orders }</code>."
+            ],
+            [
+              "<code>iswc-delivery-accepted</code>",
+              "Se aceptó un pedido: <code>{ order, channel, auto }</code>."
+            ],
+            [
+              "<code>iswc-delivery-moved</code>",
+              "Un pedido cambió de estado: <code>{ order, from, to }</code>."
+            ],
+            [
+              "<code>iswc-delivery-delivered</code>",
+              "Un pedido quedó entregado: <code>{ order, code }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La bandeja de delivery: una columna por estado (recibido, en preparación,",
+          "en camino y entregado), con el canal de cada pedido y la aceptación",
+          "automática de los que llegan."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>orders</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los pedidos: id, channel, client, address, zone, courier, state, note, total, deliveryCode, orderedAt."
+          },
+          {
+            "name": "<code>items</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los ítems de los pedidos: id, orderId, name, quantity, note."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-delivery-board",
+            "desc": "La base de datos del navegador de la que se lee la bandeja."
+          },
+          {
+            "name": "<code>accept-mode</code>",
+            "type": "string",
+            "default": "auto",
+            "desc": "Cómo se aceptan los pedidos: auto (solos) o manual (con el botón)."
+          },
+          {
+            "name": "<code>channel</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El canal que se ve (vacío = todos)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-delivery-load</code>",
+            "cuando": "Se cargó la bandeja. <code>detail: { orders }</code>."
+          },
+          {
+            "evento": "<code>iswc-delivery-accepted</code>",
+            "cuando": "Se aceptó un pedido. <code>detail: { order, channel, auto }</code>."
+          },
+          {
+            "evento": "<code>iswc-delivery-moved</code>",
+            "cuando": "Un pedido cambió de estado. <code>detail: { order, from, to }</code>."
+          },
+          {
+            "evento": "<code>iswc-delivery-delivered</code>",
+            "cuando": "Un pedido quedó entregado. <code>detail: { order, code }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La bandeja de delivery · iswc-delivery-board</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la bandeja de delivery: los pedidos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-5N6V33OC.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/delivery/delivery-board.min.mjs?v=os2g9f">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=9viuv0">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=2ej98h"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la bandeja de delivery: siembra los pedidos de ejemplo en la base de datos del navegador
+  // (motor de DER por CDN, con el SHA pinado) y pinta la bandeja con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (los pedidos y sus ítems).
+    const BASE = 'iswc-demo-delivery';
+    const ENTIDADES = [
+      {
+        plural: 'pedido_delivery',
+        singular: 'pedido_delivery',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            canal: { type: 'string', length: 40 },
+            cliente: { type: 'string', length: 60 },
+            direccion: { type: 'string', length: 160 },
+            zona: { type: 'string', length: 40 },
+            repartidor: { type: 'string', length: 60 },
+            estado: { type: 'string', length: 20 },
+            nota: { type: 'string', length: 200 },
+            total: { type: 'string', length: 40 },
+            codigoEntrega: { type: 'string', length: 20 },
+            pedidoEn: { type: 'string', length: 40 },
+            aceptadoEn: { type: 'string', length: 40 },
+            despachadoEn: { type: 'string', length: 40 },
+            entregadoEn: { type: 'string', length: 40 },
+          },
+        },
+      },
+      {
+        plural: 'pedido_delivery_item',
+        singular: 'pedido_delivery_item',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            pedidoId: { type: 'string', length: 40 },
+            nombre: { type: 'string', length: 80 },
+            cantidad: { type: 'int' },
+            nota: { type: 'string', length: 160 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // La hora de ahora (los pedidos se siembran con su antigüedad).
+    const ahora = Date.now();
+    const hace = (minutos) => new Date(ahora - minutos * 60000).toISOString();
+
+    const PEDIDOS = [
+      {
+        id: 'D-1001',
+        canal: 'Web',
+        cliente: 'Ana',
+        direccion: 'Cra 45 # 12-30',
+        zona: 'Norte',
+        repartidor: '',
+        estado: 'recibido',
+        nota: 'Pagar con tarjeta',
+        total: '48000',
+        codigoEntrega: '',
+        pedidoEn: hace(6),
+        aceptadoEn: '',
+        despachadoEn: '',
+        entregadoEn: '',
+      },
+      {
+        id: 'D-1002',
+        canal: 'App',
+        cliente: 'Luis',
+        direccion: 'Cra 80 # 5-11',
+        zona: 'Sur',
+        repartidor: 'Rosa',
+        estado: 'en preparación',
+        nota: '',
+        total: '32000',
+        codigoEntrega: '',
+        pedidoEn: hace(18),
+        aceptadoEn: hace(16),
+        despachadoEn: '',
+        entregadoEn: '',
+      },
+      {
+        id: 'D-1003',
+        canal: 'Propio',
+        cliente: 'Sara',
+        direccion: 'Av 6 # 30-20',
+        zona: 'Centro',
+        repartidor: 'Julián',
+        estado: 'en camino',
+        nota: 'Tocar el timbre',
+        total: '56000',
+        codigoEntrega: '4417',
+        pedidoEn: hace(32),
+        aceptadoEn: hace(30),
+        despachadoEn: hace(12),
+        entregadoEn: '',
+      },
+      {
+        id: 'D-1004',
+        canal: 'Web',
+        cliente: 'Beto',
+        direccion: 'Cra 10 # 22-04',
+        zona: 'Norte',
+        repartidor: 'Rosa',
+        estado: 'entregado',
+        nota: '',
+        total: '25000',
+        codigoEntrega: '5521',
+        pedidoEn: hace(95),
+        aceptadoEn: hace(93),
+        despachadoEn: hace(70),
+        entregadoEn: hace(40),
+      },
+    ];
+    const ITEMS = [
+      { id: 'i1', pedidoId: 'D-1001', nombre: 'Bandeja de mariscos', cantidad: 1, nota: 'Al coco' },
+      { id: 'i2', pedidoId: 'D-1001', nombre: 'Limonada de la casa', cantidad: 2, nota: '' },
+      { id: 'i3', pedidoId: 'D-1002', nombre: 'Hamburguesa completa', cantidad: 1, nota: 'Sin queso' },
+      { id: 'i4', pedidoId: 'D-1003', nombre: 'Arepa de queso', cantidad: 2, nota: 'Extra queso' },
+      { id: 'i5', pedidoId: 'D-1004', nombre: 'Papas fritas', cantidad: 1, nota: '' },
+    ];
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('pedido_delivery_item');
+    await motor.limpiar('pedido_delivery');
+    for (const fila of PEDIDOS) await motor.insertar('pedido_delivery', { ...fila });
+    for (const fila of ITEMS) await motor.insertar('pedido_delivery_item', { ...fila });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-delivery-board');
+    await customElements.whenDefined('iswc-delivery-board');
+
+    // La bandeja principal: la de la casa (lee los pedidos sembrados). La lectura es asíncrona: se espera.
+    const principal = document.querySelector('#principal');
+    const esperarPedidos = async (bandeja, cantidad, ms) => {
+      const limite = Date.now() + ms;
+      while (Date.now() < limite) {
+        if (bandeja.ordersOfBoard.length >= cantidad) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return false;
+    };
+    await esperarPedidos(principal, 4, 8000);
+    await principal.actualizacionCompleta;
+
+    // La bandeja que solo vive en las propiedades (sin base de datos) y acepta a mano.
+    const props = document.querySelector('#props');
+    props.acceptMode = 'manual';
+    props.orders = [
+      { id: 'D-2001', channel: 'Teléfono', client: 'Caro', address: 'Cra 3 # 9-33', zone: 'Sur', state: 'received', orderedAt: new Date(Date.now() - 9 * 60000).toISOString() },
+    ];
+    props.items = [
+      { id: 'p1', orderId: 'D-2001', name: 'Pastel de choclo', quantity: 1, note: 'Sin cebolla' },
+    ];
+    await props.actualizacionCompleta;
+
+    // La bandeja filtrada por canal (solo el canal «Web»): el pedido de la app no sale.
+    const canal = document.querySelector('#canal');
+    canal.channel = 'Web';
+    canal.orders = [
+      { id: 'D-3001', channel: 'Web', client: 'Nora', zone: 'Norte', state: 'received', orderedAt: new Date(Date.now() - 4 * 60000).toISOString() },
+      { id: 'D-3002', channel: 'App', client: 'Tato', zone: 'Sur', state: 'received', orderedAt: new Date(Date.now() - 3 * 60000).toISOString() },
+    ];
+    await canal.actualizacionCompleta;
+
+    // El registro: lo que ve la persona (la carga, la aceptación y el avance).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const bandeja of document.querySelectorAll('iswc-delivery-board')) {
+      bandeja.addEventListener('iswc-delivery-load', (e) => {
+        anotar(`carga: ${e.detail.orders} pedidos`);
+      });
+      bandeja.addEventListener('iswc-delivery-accepted', (e) => {
+        anotar(`aceptado: ${e.detail.order} · ${e.detail.channel} · ${e.detail.auto ? 'solo' : 'a mano'}`);
+      });
+      bandeja.addEventListener('iswc-delivery-moved', (e) => {
+        anotar(`movido: ${e.detail.order} · ${e.detail.from} → ${e.detail.to}`);
+      });
+      bandeja.addEventListener('iswc-delivery-delivered', (e) => {
+        anotar(`entregado: ${e.detail.order} · código ${e.detail.code}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseDelivery = BASE;
+    globalThis.leerPedidosDelivery = async () => await motor.listar('pedido_delivery');
+    globalThis.reponerPedidoDelivery = async (id, cambios) => {
+      await motor.actualizar('pedido_delivery', id, { ...cambios });
+    };
+    globalThis.sembrarPedidoDelivery = async (fila) => {
+      await motor.insertar('pedido_delivery', {
+        estado: 'recibido',
+        canal: 'App',
+        nota: '',
+        total: '30000',
+        pedidoEn: new Date().toISOString(),
+        ...fila,
+      });
+    };
+
+    document.documentElement.dataset.deliveryBoardReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-delivery-board&gt;</code>: la bandeja de delivery</h1>
+    <p>Los pedidos viven en la base de datos del navegador (motor de DER). La bandeja pinta una columna por estado (recibido, en preparación, en camino y entregado), con el canal de cada pedido y la aceptación automática de los que llegan.</p>
+  </header>
+
+  <section>
+    <h2>La bandeja de la casa (los pedidos sembrados)</h2>
+    <iswc-delivery-board id="principal" base="iswc-demo-delivery" accept-mode="auto"></iswc-delivery-board>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>La bandeja que solo vive en las propiedades (y acepta a mano)</h2>
+    <p>Sin base de datos: los pedidos y sus ítems llegan por las propiedades y el botón «Aceptar» los mueve.</p>
+    <iswc-delivery-board id="props" base=""></iswc-delivery-board>
+  </section>
+
+  <section>
+    <h2>La bandeja filtrada por canal</h2>
+    <p>Con <code>channel="Web"</code> solo salen los pedidos de ese canal.</p>
+    <iswc-delivery-board id="canal" base="" channel="Web"></iswc-delivery-board>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <p>La bandeja sin pedidos avisa (no hay columnas ni tarjetas):</p>
+    <iswc-delivery-board id="vacio" base=""></iswc-delivery-board>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

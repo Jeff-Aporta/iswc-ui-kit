@@ -620,6 +620,10 @@
     "file": "../src/js/components/iswm/estudio/iswm-estudio-medios.json?v=638b1b23"
   },
   {
+    "tag": "iswc-delivery-board",
+    "file": "../src/js/components/iswu/delivery/delivery-board.json?v=e4c14b43"
+  },
+  {
     "tag": "iswc-kds-board",
     "file": "../src/js/components/iswu/kds/kds-board.json?v=6b005bb0"
   }
