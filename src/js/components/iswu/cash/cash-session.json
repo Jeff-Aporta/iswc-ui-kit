@@ -1,0 +1,184 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-cash-session",
+  "category": "cash",
+  "title": "&lt;iswc-cash-session&gt;",
+  "titleHtml": false,
+  "description": "El turno y la caja: abre el turno con el efectivo inicial, muestra los movimientos y lo cierra con el cierre X y el Z.",
+  "storageKey": "docs-iswc-cash-session",
+  "events": [
+    {
+      "name": "iswc-cash-open",
+      "detail": "{ shift: string; register: string; opening: number; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-cash-opening-change",
+      "detail": "{ shift: string; register: string; opening: number; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-cash-close-x",
+      "detail": "{ shift: string; register: string; summary: object; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-cash-close-z",
+      "detail": "{ shift: string; summary: object; registers: object[]; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-cash-blocked",
+      "detail": "{ shift: string; register: string; reason: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente abre el turno con su efectivo inicial, muestra los movimientos del turno",
+        "y lo cierra con el cierre X (la caja) y el cierre Z (el turno).",
+        "Los movimientos se leen de la base de datos del navegador (motor de DER); sin ella, llegan por la propiedad <code class=\"code\">movements</code>.",
+        "Emite <code class=\"code\">iswc-cash-open</code>, <code class=\"code\">iswc-cash-close-x</code>, <code class=\"code\">iswc-cash-close-z</code> y <code class=\"code\">iswc-cash-blocked</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-cash-session id=\"turno\" base=\"\" shift=\"T-1\" register=\"C-1\" currency=\"COP\" decimals=\"0\" opening=\"50000\" movements='[{\"id\":\"m1\",\"type\":\"sale\",\"amount\":80000,\"note\":\"Mesa 4\"},{\"id\":\"m2\",\"type\":\"payment\",\"amount\":40000,\"note\":\"Tarjeta\"},{\"id\":\"m3\",\"type\":\"out\",\"amount\":10000,\"note\":\"Proveedor\"}]'></iswc-cash-session>",
+            "          <p>Esperado: <code class=\"code\" id=\"esperado\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:shift",
+              "label": "shift"
+            },
+            {
+              "control": "text",
+              "prop": "attr:register",
+              "label": "register"
+            },
+            {
+              "control": "number",
+              "prop": "attr:opening",
+              "label": "opening"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cierres",
+      "title": "Los cierres",
+      "lede": "El cierre X cierra la caja de este turno; el cierre Z cierra el turno con la lectura de todas las cajas.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-cash-session id=\"cierre\" base=\"\" shift=\"T-2\" register=\"C-2\" currency=\"COP\" decimals=\"0\" opening=\"100000\" counted=\"120000\" movements='[{\"id\":\"v1\",\"type\":\"sale\",\"amount\":50000,\"note\":\"Ventas\"},{\"id\":\"v2\",\"type\":\"in\",\"amount\":\"10000\",\"note\":\"Cambio\"}]'></iswc-cash-session>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Un turno sin movimientos y un turno de solo lectura.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-cash-session id=\"vacio\" base=\"\" shift=\"T-3\" register=\"C-3\"></iswc-cash-session>",
+            "            <iswc-cash-session id=\"lectura\" base=\"\" readonly shift=\"T-4\" register=\"C-4\" opening=\"50000\" movements='[{\"id\":\"r1\",\"type\":\"sale\",\"amount\":10000,\"note\":\"Ventas\"}]'></iswc-cash-session>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API",
+      "lede": "Los atributos, los métodos y los eventos.",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Qué es"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "La base de datos del navegador donde se lee y se guarda la sesión (vacío = solo memoria)."
+            ],
+            [
+              "<code>shift</code>",
+              "El id del turno."
+            ],
+            [
+              "<code>register</code>",
+              "El id de la caja que se está cerrando."
+            ],
+            [
+              "<code>opening</code>",
+              "El efectivo inicial (el dinero con el que se abre el turno)."
+            ],
+            [
+              "<code>counted</code>",
+              "El efectivo contado (el dinero que hay en caja después del conteo)."
+            ],
+            [
+              "<code>movements</code>",
+              "Los movimientos del turno, en JSON (la semilla cuando la base de datos está vacía)."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda de los importes."
+            ],
+            [
+              "<code>decimals</code>",
+              "Los decimales de los importes."
+            ],
+            [
+              "<code>read-only</code>",
+              "Solo lectura: el turno no se puede abrir ni cerrar."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Cuándo"
+          ],
+          "rows": [
+            [
+              "<code>iswc-cash-open</code>",
+              "Se abrió el turno (queda registrado el efectivo inicial)."
+            ],
+            [
+              "<code>iswc-cash-opening-change</code>",
+              "Cambió el efectivo inicial (antes de abrir)."
+            ],
+            [
+              "<code>iswc-cash-close-x</code>",
+              "Se cerró el turno con el cierre X."
+            ],
+            [
+              "<code>iswc-cash-close-z</code>",
+              "Se cerró el turno con el cierre Z."
+            ],
+            [
+              "<code>iswc-cash-blocked</code>",
+              "El turno no se pudo abrir ni cerrar (y por qué)."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

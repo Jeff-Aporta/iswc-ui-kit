@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El turno y la caja · iswc-cash-session</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del turno y la caja: la sesión y los movimientos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-LF2OG53O.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/cash/cash-session.min.mjs?v=8r48af">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/money-input.min.mjs?v=7gzprm">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=nahkvn">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=1k9p5i"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del turno y la caja: siembra la sesión y los movimientos del turno en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (la sesión del turno y sus movimientos). Las mismas entidades
+    // que usa el componente.
+    const BASE = 'iswc-demo-cash';
+    const ENTIDADES = [
+      {
+        plural: 'sesion_caja',
+        singular: 'sesion_caja',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            turno: { type: 'string', length: 40 },
+            caja: { type: 'string', length: 40 },
+            estado: { type: 'string', length: 20 },
+            efectivoInicial: { type: 'float' },
+            efectivoContado: { type: 'float' },
+            abiertoEn: { type: 'string', length: 40 },
+            cerradoEn: { type: 'string', length: 40 },
+          },
+        },
+      },
+      {
+        plural: 'movimiento_caja',
+        singular: 'movimiento_caja',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            turnoId: { type: 'string', length: 40 },
+            tipo: { type: 'string', length: 20 },
+            importe: { type: 'float' },
+            nota: { type: 'string', length: 160 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const MOVIMIENTOS = [
+      { id: 'm1', turnoId: 'T-1', tipo: 'sale', importe: 80000, nota: 'Mesa 4' },
+      { id: 'm2', turnoId: 'T-1', tipo: 'sale', importe: 45000, nota: 'Mesa 7' },
+      { id: 'm3', turnoId: 'T-1', tipo: 'payment', importe: 40000, nota: 'Tarjeta' },
+      { id: 'm4', turnoId: 'T-1', tipo: 'in', importe: 10000, nota: 'Cambio de turno' },
+      { id: 'm5', turnoId: 'T-1', tipo: 'out', importe: 15000, nota: 'Proveedor' },
+      { id: 'm6', turnoId: 'T-2', tipo: 'sale', importe: 60000, nota: 'Barra' },
+    ];
+
+    // Siembra: la base se deja como estaba (la página es de prueba: cada carga arranca con el turno cerrado).
+    await motor.limpiar('movimiento_caja');
+    await motor.limpiar('sesion_caja');
+    for (const fila of MOVIMIENTOS) await motor.insertar('movimiento_caja', { ...fila });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada) y el campo del catálogo que usa.
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-cash-session');
+    if (L?.load) await L.load('iswc-money-input');
+    await customElements.whenDefined('iswc-cash-session');
+    await customElements.whenDefined('iswc-money-input');
+
+    // El turno principal: el primero sembrado. La lectura es asíncrona: se espera.
+    const principal = document.querySelector('#principal');
+    const esperar = async (turno, ms) => {
+      const limite = Date.now() + ms;
+      while (Date.now() < limite) {
+        if (turno.turnMovements.length > 0) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return false;
+    };
+    await esperar(principal, 8000);
+
+    // El registro: lo que ve la persona (el turno que se abrió y el cierre).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const turno of document.querySelectorAll('iswc-cash-session')) {
+      turno.addEventListener('iswc-cash-open', (e) => {
+        const detalle = e.detail;
+        anotar(`abierto: ${detalle.shift} · inicial ${detalle.opening}`);
+      });
+      turno.addEventListener('iswc-cash-close-x', (e) => {
+        const detalle = e.detail;
+        anotar(`cierre X: ${detalle.shift} · esperado ${detalle.summary.expected} · diferencia ${detalle.summary.difference}`);
+      });
+      turno.addEventListener('iswc-cash-close-z', (e) => {
+        const detalle = e.detail;
+        anotar(`cierre Z: ${detalle.shift} · cajas ${detalle.registers.length}`);
+      });
+      turno.addEventListener('iswc-cash-blocked', (e) => {
+        anotar(`bloqueado: ${e.detail.reason}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseCaja = BASE;
+    globalThis.movimientosCaja = MOVIMIENTOS;
+    globalThis.leerSesionesCaja = async () => await motor.listar('sesion_caja');
+    globalThis.leerMovimientosCaja = async () => await motor.listar('movimiento_caja');
+
+    // El reinicio (lo usa la e2e): el turno vuelve a como estaba (cerrado y con sus movimientos).
+    globalThis.reiniciarCaja = async () => {
+      await motor.limpiar('movimiento_caja');
+      await motor.limpiar('sesion_caja');
+      for (const fila of MOVIMIENTOS) await motor.insertar('movimiento_caja', { ...fila });
+      const turno = document.querySelector('#principal');
+      turno.status = 'closed';
+      turno.opening = 50000;
+      turno.counted = 0;
+      turno.solicitarRender();
+    };
+
+    document.documentElement.dataset.cashSessionReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-cash-session&gt;</code>: el turno y la caja</h1>
+    <p>La sesión y los movimientos del turno viven en la base de datos del navegador (motor de DER). El componente abre el turno con su efectivo inicial, muestra los movimientos y lo cierra con el cierre X y el Z.</p>
+  </header>
+
+  <section>
+    <h2>El turno principal</h2>
+    <p>Con la base de datos: el turno <code>T-1</code> con sus cinco movimientos.</p>
+    <iswc-cash-session id="principal" base="iswc-demo-cash" shift="T-1" register="C-1" currency="COP" decimals="0" opening="50000"></iswc-cash-session>
+  </section>
+
+  <section>
+    <h2>El turno que solo vive en las propiedades</h2>
+    <p>Sin base de datos: los movimientos llegan por la propiedad <code>movements</code>.</p>
+    <iswc-cash-session id="props" base="" shift="T-2" register="C-2" currency="COP" decimals="0" opening="100000" movements='[{"id":"p1","type":"sale","amount":60000,"note":"Barra"}]'></iswc-cash-session>
+  </section>
+
+  <section>
+    <h2>El turno ya cerrado</h2>
+    <p>Un turno cerrado no se puede volver a abrir ni a cerrar: avisa con <code>iswc-cash-blocked</code>.</p>
+    <iswc-cash-session id="cerrado" base="" shift="T-9" register="C-9" status="closedX" currency="COP" decimals="0" opening="50000" counted="50000" movements='[{"id":"c1","type":"sale","amount":10000,"note":"Ventas"}]'></iswc-cash-session>
+  </section>
+
+  <section>
+    <h2>El turno sin movimientos</h2>
+    <p>Un turno recién abierto, sin movimientos: avisa que no se puede cerrar.</p>
+    <iswc-cash-session id="vacio" base="" shift="T-5" register="C-5" status="open" currency="COP" decimals="0" opening="50000"></iswc-cash-session>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+    <ul id="log"></ul>
+  </section>
+</body>
+</html>

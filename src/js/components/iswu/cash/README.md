@@ -1,6 +1,6 @@
 # Componentes · cash
 
-Caja y turnos: el conteo de efectivo por denominación (la diferencia con lo esperado y el cierre con la diferencia justificada) y las reglas de precio por turno o por franja horaria (el happy hour, el precio de consumo del turno).
+Caja y turnos: el turno y la caja (apertura, arqueo, cierre X y cierre Z), el conteo de efectivo por denominación (la diferencia con lo esperado y el cierre con la diferencia justificada) y las reglas de precio por turno o por franja horaria (el happy hour, el precio de consumo del turno).
 
 ## Componentes
 
@@ -9,6 +9,7 @@ Caja y turnos: el conteo de efectivo por denominación (la diferencia con lo esp
 |---|---|---|
 | `iswc-shift-prices` | Shift Prices | [shift-prices.md](shift-prices.md) |
 | `iswc-cash-count` | Cash Count | [cash-count.md](cash-count.md) |
+| `iswc-cash-session` | Cash Session | [cash-session.md](cash-session.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio
@@ -25,6 +26,9 @@ Caja y turnos: el conteo de efectivo por denominación (la diferencia con lo esp
 - El componente NO escribe: la regla aplicada se elige con `apply(id)` o con el atributo `applied`, y quien la guarda es el consumidor.
 - El conteo (`iswc-cash-count`) cuenta el efectivo por denominación (las denominaciones van en JSON, con su cantidad esperada) y cierra SOLO cuando la diferencia con lo esperado esta justificada: sin justificacion avisa con `iswc-cash-blocked` y no se cierra. El conteo cerrado se guarda en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado) en la entidad `conteo_caja`.
 - El campo de la justificacion es el `<iswc-input>` del catalogo (se reusa, no se reimplementa).
+- El turno (`iswc-cash-session`) abre el turno con su efectivo inicial, muestra los movimientos y lo cierra con el cierre X (la caja) y el cierre Z (el turno con la lectura de todas las cajas). La sesion y los movimientos se guardan en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado) en las entidades `sesion_caja` y `movimiento_caja`.
+- El efectivo esperado es el efectivo inicial MAS las ventas en efectivo y los ingresos de caja, MENOS los egresos: los pagos de otros medios (tarjeta o transferencia) no son efectivo.
+- Los campos de importe son los del catalogo (`<iswc-money-input>`): se reusan, no se reimplementan.
 
 ## Documentos relacionados
 
