@@ -508,6 +508,26 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    `/tmp`): si sale rojo el `W-CT-05` o el `W-CT-08`, se repite el gate (el runner reintenta) y se avisa en el
    informe; no se toca la prueba del carrito desde otro encargo.
 
+### Paso 8 veintiunies — Cuatro trampas del selector de audiencia (13-dic-2026, `componente-segment-picker`)
+
+1. **Los ids de las pruebas son UNICOS en TODO el repo**: el runner aborta la corrida si dos pruebas comparten
+   nombre («ids de prueba repetidos»). El prefijo del id va con el componente (`W-SEG-01` del selector de
+   audiencia, `W-SP-01` del de precios de turno): si dos componentes comparten letras, se elige otro.
+2. **El repintado del molde reactivo ARRANCA el shadow y el foco se pierde**: `render()` devuelve una plantilla
+   nueva en cada pintado, así que el nodo que tenía el foco desaparece (el campo de texto pierde el foco al
+   teclear y el radio pierde el foco al elegir). Se remembers el foco ANTES de cambiar el estado
+   (`shadowRoot.activeElement` → su `name` y su `value`) y se devuelve en `actualizado()` (el nodo con el mismo
+   `name`; si el valor ya no es el mismo, el primero con ese `name`). El campo de texto lleva `name` para poder
+   recuperarlo.
+3. **El `value` de un control de formulario se declara como el dice el kit**: `@prop({ attr: 'value', reflect:
+   false, vacio: true }) accessor value = '';` (texto). Con `reflect: false` el atributo es el valor de partida y
+   la propiedad manda; el `deno check` se queja igual (el nucleo llega minificado), pero en el navegador funciona:
+   lo comprueba la e2e (`pieza.value`) y el `FormData` (`valorFormulario()`).
+4. **El rebase choca con el `dist` y los `_chunks` no se resuelven con `checkout --ours`**: los ficheros que un
+   lado adds y el otro borra quedan en «needs merge» y el rebase no sigue. El commit del `dist` se salta entero
+   (`git rebase --skip`), se rebasea el commit del componente, se compila el `dist` sobre la base nueva y se
+   commitea el `dist` aparte (trampa 3 de más arriba). Los `?v=` de `view/index.html` los rehace el build.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
