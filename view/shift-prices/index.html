@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las reglas de precio por turno o franja · iswc-shift-prices</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de las reglas de precio: las reglas de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WD4GIVF4.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/cash/shift-prices.min.mjs?v=2n8skx">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=ptobz3">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=p68e4j"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de las reglas de precio: siembra las reglas de ejemplo en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (las reglas de precio por turno o franja).
+    const BASE = 'iswc-demo-precios';
+    const ENTIDADES = [
+      {
+        plural: 'precio_turno',
+        singular: 'precio_turno',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 80 },
+            ambito: { type: 'string', length: 20 },
+            turno_id: { type: 'string', length: 40 },
+            inicio: { type: 'string', length: 5 },
+            fin: { type: 'string', length: 5 },
+            modo: { type: 'string', length: 20 },
+            valor: { type: 'float' },
+            activo: { type: 'int' },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Las reglas de ejemplo: dos franjas que se solapan, dos reglas del mismo turno y una regla ya vencida.
+    const REGLAS = [
+      { id: 'P-HH', nombre: 'Happy hour', ambito: 'franja', turno_id: '', inicio: '16:00', fin: '18:00', modo: 'descuento', valor: 20, activo: 1 },
+      { id: 'P-HH2', nombre: 'Happy hour largo', ambito: 'franja', turno_id: '', inicio: '17:00', fin: '19:00', modo: 'descuento', valor: 30, activo: 1 },
+      { id: 'P-T1', nombre: 'Consumo del turno', ambito: 'turno', turno_id: 'T1', inicio: '', fin: '', modo: 'precio', valor: 45000, activo: 1 },
+      { id: 'P-T1B', nombre: 'Consumo alternativo', ambito: 'turno', turno_id: 'T1', inicio: '', fin: '', modo: 'precio', valor: 42000, activo: 1 },
+      { id: 'P-VIEJA', nombre: 'Regla ya vencida', ambito: 'franja', turno_id: '', inicio: '08:00', fin: '10:00', modo: 'descuento', valor: 5, activo: 0 },
+    ];
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('precio_turno');
+    for (const fila of REGLAS) await motor.insertar('precio_turno', { ...fila });
+
+    // El registro: lo que ve la persona (la carga, el solape, la regla aplicada y la quitada).
+    // Los escuchas se ponen ANTES de cargar el componente: si no, la carga se pierde.
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const el of document.querySelectorAll('iswc-shift-prices')) {
+      el.addEventListener('iswc-shift-price-load', (e) => {
+        anotar(`carga: ${e.detail.rules} reglas · ${e.detail.overlaps} solapes`);
+      });
+      el.addEventListener('iswc-shift-price-overlap', (e) => {
+        anotar(`solape: ${e.detail.overlaps}`);
+      });
+      el.addEventListener('iswc-shift-price-apply', (e) => {
+        anotar(`aplica: ${e.detail.id} · ${e.detail.name} · total ${e.detail.total}`);
+      });
+      el.addEventListener('iswc-shift-price-remove', (e) => {
+        anotar(`quita: total ${e.detail.total}`);
+      });
+    }
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-shift-prices');
+    await customElements.whenDefined('iswc-shift-prices');
+
+    // El componente principal: el de la casa (lee las reglas sembradas). La lectura es asíncrona: se espera.
+    const principal = document.querySelector('#principal');
+    const esperarReglas = async (el, cantidad, ms) => {
+      const limite = Date.now() + ms;
+      while (Date.now() < limite) {
+        if (el.ruleList.length >= cantidad) return true;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return false;
+    };
+    await esperarReglas(principal, 5, 8000);
+    await principal.actualizacionCompleta;
+
+    // El componente que solo vive en la propiedad (sin base de datos).
+    const props = document.querySelector('#props');
+    props.rules = [
+      { id: 'X-1', name: 'Precio de la mañana', scope: 'band', start: '06:00', end: '10:00', mode: 'discount', value: 15 },
+      { id: 'X-2', name: 'Precio del turno', scope: 'shift', shift: 'T2', mode: 'price', value: 39000 },
+    ];
+    await props.actualizacionCompleta;
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.basePrecios = BASE;
+    globalThis.leerReglasPrecio = async () => await motor.listar('precio_turno');
+
+    document.documentElement.dataset.shiftPricesReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger-text, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-shift-prices&gt;</code>: las reglas de precio por turno o franja</h1>
+    <p>Las reglas viven en la base de datos del navegador (motor de DER). La lista muestra cada regla con su ambito y su valor, avisa de las que se solapan y deja aplicar una (el total sale calculado).</p>
+  </header>
+
+  <section>
+    <h2>Las reglas de la casa (las sembradas)</h2>
+    <p>Se está cobrando el turno <code>T1</code> a las <code>17:30</code>, sobre <code>50000</code>.</p>
+    <iswc-shift-prices id="principal" base="iswc-demo-precios" amount="50000" currency="COP" decimals="0" shift="T1" time="17:30"></iswc-shift-prices>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Las reglas que solo viven en la propiedad</h2>
+    <p>Sin base de datos: las reglas llegan por la propiedad <code>rules</code>.</p>
+    <iswc-shift-prices id="props" base="" amount="50000" currency="COP" decimals="0" shift="T2" time="08:00"></iswc-shift-prices>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <p>Sin reglas el componente avisa (no hay lista):</p>
+    <iswc-shift-prices id="vacio" base=""></iswc-shift-prices>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

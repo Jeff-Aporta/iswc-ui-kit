@@ -646,5 +646,9 @@
   {
     "tag": "iswc-proof-of-delivery",
     "file": "../src/js/components/iswu/delivery/proof-of-delivery.json?v=aca83ede"
+  },
+  {
+    "tag": "iswc-shift-prices",
+    "file": "../src/js/components/iswu/cash/shift-prices.json?v=da605e2e"
   }
 ]

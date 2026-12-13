@@ -1,0 +1,259 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-shift-prices",
+  "category": "cash",
+  "title": "&lt;iswc-shift-prices&gt;",
+  "titleHtml": false,
+  "description": "Las reglas de precio por turno o franja: la lista, la que se aplica (con el total que queda) y el aviso de las que se solapan.",
+  "storageKey": "docs-iswc-shift-prices",
+  "events": [
+    {
+      "name": "iswc-shift-price-load",
+      "detail": "{ rules: number; overlaps: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-shift-price-apply",
+      "detail": "{ id: string; name: string; mode: string; value: number; base: number; total: number; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-shift-price-remove",
+      "detail": "{ base: number; total: number; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-shift-price-overlap",
+      "detail": "{ overlaps: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente lista las reglas de precio por turno o franja:",
+        "avisa de las que se solapan y deja aplicar una (el total sale calculado).",
+        "Los datos llegan por la propiedad <code class=\"code\">rules</code>",
+        "o se leen de la base de datos del navegador (motor de DER).",
+        "Emite <code class=\"code\">iswc-shift-price-apply</code> y <code class=\"code\">iswc-shift-price-overlap</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-shift-prices id=\"reglas\" base=\"\" amount=\"50000\" currency=\"COP\" shift=\"T1\" time=\"17:30\"></iswc-shift-prices>",
+            "          <p>Total: <code class=\"code\" id=\"total\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:shift",
+              "label": "shift"
+            },
+            {
+              "control": "text",
+              "prop": "attr:time",
+              "label": "time"
+            },
+            {
+              "control": "number",
+              "prop": "attr:amount",
+              "label": "amount"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Las reglas llegan por la propiedad: cada una con su ambito (turno o franja), su valor y si esta vigente.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-shift-prices id=\"conDatos\" base=\"\" amount=\"50000\" currency=\"COP\" shift=\"T1\" time=\"17:30\"></iswc-shift-prices>",
+            "          <script type=\"module\">",
+            "            const reglas = document.getElementById('conDatos');",
+            "            reglas.rules = [",
+            "              { id: 'P-T1', name: 'Consumo del turno', scope: 'shift', shift: 'T1', mode: 'price', value: 45000 },",
+            "              { id: 'P-HH', name: 'Happy hour', scope: 'band', start: '16:00', end: '18:00', mode: 'discount', value: 20 },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin reglas el componente avisa; con reglas que se solapan, la lista lo dice.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-shift-prices id=\"vacio\" base=\"\"></iswc-shift-prices>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-shift-prices&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>rules</code>",
+              "Las reglas, en JSON: <code>{ id, name, scope, shift, start, end, mode, value, active }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se leen las reglas. Vacío = solo la propiedad. Por defecto, <code>iswc-shift-prices</code>."
+            ],
+            [
+              "<code>amount</code>",
+              "El importe al que se aplica la regla."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda (código ISO 4217)."
+            ],
+            [
+              "<code>shift</code>",
+              "El turno que se está cobrando (vacío = ninguno)."
+            ],
+            [
+              "<code>time</code>",
+              "La hora que se está cobrando (<code>HH:MM</code>; vacía = ninguna)."
+            ],
+            [
+              "<code>applied</code>",
+              "El identificador de la regla aplicada (vacío = ninguna)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-shift-price-load</code>",
+              "Se cargaron las reglas: <code>{ rules, overlaps }</code>."
+            ],
+            [
+              "<code>iswc-shift-price-apply</code>",
+              "Se aplicó una regla: <code>{ id, name, mode, value, base, total, currency }</code>."
+            ],
+            [
+              "<code>iswc-shift-price-remove</code>",
+              "Se quitó la regla aplicada: <code>{ base, total, currency }</code>."
+            ],
+            [
+              "<code>iswc-shift-price-overlap</code>",
+              "Hay reglas que se solapan: <code>{ overlaps }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Las reglas de precio por turno o franja: la lista,",
+          "la que se aplica (con el total que queda) y el aviso de las que se solapan."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>rules</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Las reglas: id, name, scope, shift, start, end, mode, value y active."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-shift-prices",
+            "desc": "La base de datos del navegador de la que se leen las reglas."
+          },
+          {
+            "name": "<code>amount</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El importe al que se aplica la regla."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda (código ISO 4217)."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>shift</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El turno que se está cobrando."
+          },
+          {
+            "name": "<code>time</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La hora que se está cobrando (HH:MM)."
+          },
+          {
+            "name": "<code>applied</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El identificador de la regla aplicada."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-shift-price-load</code>",
+            "cuando": "Se cargaron las reglas. <code>detail: { rules, overlaps }</code>."
+          },
+          {
+            "evento": "<code>iswc-shift-price-apply</code>",
+            "cuando": "Se aplicó una regla. <code>detail: { id, name, mode, value, base, total, currency }</code>."
+          },
+          {
+            "evento": "<code>iswc-shift-price-remove</code>",
+            "cuando": "Se quitó la regla aplicada. <code>detail: { base, total, currency }</code>."
+          },
+          {
+            "evento": "<code>iswc-shift-price-overlap</code>",
+            "cuando": "Hay reglas que se solapan. <code>detail: { overlaps }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
