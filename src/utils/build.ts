@@ -313,6 +313,23 @@ function zodPorUrlAbsoluta(): void {
  * la misma fuente que usa el loader.
  */
 function limpiarPrecargasYSellar(): void {
+  const MARCA_INICIO = '<!-- iswc:precarga:inicio -->';
+  const MARCA_FIN = '<!-- iswc:precarga:fin -->';
+  /** Los modulos que la pagina carga con `<script>` FUERA del bloque de precarga llegan tarde (un nivel de red de
+   *  mas): se precargan desde el bloque. El bloque lo escribe el conversor del kit; aqui solo se le anaden las
+   *  precargas que faltan (el pie de las paginas, por ejemplo). */
+  function precargarTarde(html: string): string {
+    const i = html.indexOf(MARCA_INICIO);
+    const j = html.indexOf(MARCA_FIN);
+    if (i < 0 || j <= i) return html;
+    const bloque = html.slice(i, j);
+    const fuera = html.slice(0, i) + html.slice(j);
+    const scripts = [...fuera.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map((m) => m[1] ?? '');
+    const nuevos = scripts.filter((src) => src && !bloque.includes(src));
+    if (!nuevos.length) return html;
+    const lineas = nuevos.map((src) => `  <link rel="modulepreload" href="${src}">`).join('\n');
+    return `${html.slice(0, i + MARCA_INICIO.length)}\n${lineas}${html.slice(i + MARCA_INICIO.length)}`;
+  }
   const hashes = JSON.parse(readFileSync(join(raiz, 'dist', 'cdn', 'asset-hashes.json'), 'utf8')) as {
     files?: Record<string, string>;
   };
@@ -330,7 +347,8 @@ function limpiarPrecargasYSellar(): void {
       return '';
     });
     // 2. sella (`?v=`) lo que quede apuntando a lo publicado y sin sello.
-    const sellado = sinPrecargas.replace(/(\s(?:href|src)\s*=\s*["'])([^"']+)(["'])/g, (todo, antesUrl: string, url: string, cierre: string) => {
+    const conPreload = precargarTarde(sinPrecargas);
+    const sellado = conPreload.replace(/(\s(?:href|src)\s*=\s*["'])([^"']+)(["'])/g, (todo, antesUrl: string, url: string, cierre: string) => {
       if (!url.includes('dist/cdn/') || url.includes('?')) return todo;
       const hash = lookupHash(archivos, url);
       if (!hash) return todo;
