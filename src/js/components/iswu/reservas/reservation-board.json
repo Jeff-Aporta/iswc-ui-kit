@@ -1,0 +1,167 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-reservation-board",
+  "category": "reservas",
+  "title": "&lt;iswc-reservation-board&gt;",
+  "titleHtml": false,
+  "description": "La agenda de reservas por día: la lista del día, el estado de cada reserva, el filtro por estado y por turno y la ficha de la reserva elegida.",
+  "storageKey": "docs-iswc-reservation-board",
+  "events": [
+    {
+      "name": "iswc-reservation-load",
+      "detail": "{ fecha: string; total: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-open",
+      "detail": "{ id: string; reserva: Reserva }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-close",
+      "detail": "{ id: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-change",
+      "detail": "{ id: string; estado: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "La agenda pinta las reservas de UN día, ordenadas por hora, con el estado de cada una.",
+        "Los datos vienen de la base de datos del navegador (motor de DER) o de la propiedad",
+        "<code class=\"code\">reservas</code>.",
+        "Al elegir una reserva se abre su ficha (el cliente, la fecha, la hora, la mesa, el turno, las personas y el estado)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-reservation-board id=\"agenda\" base=\"\" fecha=\"2026-12-12\"",
+            "  reservas='[{\"id\":\"r-1\",\"fecha\":\"2026-12-12\",\"hora\":\"13:00\",\"mesa\":\"Mesa 5\",\"cliente\":\"Sara Gómez\",\"estado\":\"pendiente\",\"turno\":\"comida\",\"personas\":6,\"notas\":\"Mesa junto a la ventana\"},{\"id\":\"r-2\",\"fecha\":\"2026-12-12\",\"hora\":\"19:30\",\"mesa\":\"Mesa 7\",\"cliente\":\"Ana Ruiz\",\"estado\":\"confirmada\",\"turno\":\"cena\",\"personas\":4,\"notas\":\"\"},{\"id\":\"r-3\",\"fecha\":\"2026-12-12\",\"hora\":\"21:00\",\"mesa\":\"Mesa 3\",\"cliente\":\"Luis Prado\",\"estado\":\"cancelada\",\"turno\":\"cena\",\"personas\":2,\"notas\":\"\"}]'></iswc-reservation-board>"
+          ],
+          "target": "#agenda",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:fecha",
+              "label": "fecha"
+            },
+            {
+              "control": "select",
+              "prop": "attr:filtro-estado",
+              "label": "estado",
+              "options": [
+                "",
+                "confirmada",
+                "pendiente",
+                "cancelada"
+              ]
+            },
+            {
+              "control": "select",
+              "prop": "attr:filtro-turno",
+              "label": "turno",
+              "options": [
+                "",
+                "comida",
+                "cena"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": [
+        "Un día sin reservas: la agenda lo dice con texto.",
+        "Un filtro que no deja nada: también lo dice.",
+        "Una reserva cancelada: se ve con su estado (y su mesa deja de estar reservada)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "  <iswc-reservation-board id=\"vacio\" base=\"\" fecha=\"2026-12-13\"></iswc-reservation-board>",
+            "  <iswc-reservation-board id=\"filtrado\" base=\"\" fecha=\"2026-12-12\" estado=\"confirmada\"",
+            "    reservas='[{\"id\":\"r-2\",\"fecha\":\"2026-12-12\",\"hora\":\"19:30\",\"mesa\":\"Mesa 7\",\"cliente\":\"Ana Ruiz\",\"estado\":\"confirmada\",\"turno\":\"cena\",\"personas\":4}]'></iswc-reservation-board>",
+            "</div>"
+          ],
+          "target": "#vacio"
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-reservation-board&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se leen las reservas. Vacío = solo la propiedad. Por defecto, <code>iswc-reservation-board</code>."
+            ],
+            [
+              "<code>fecha</code>",
+              "El día que se ve (ISO <code>YYYY-MM-DD</code>). Vacío = hoy."
+            ],
+            [
+              "<code>filtro-estado</code>",
+              "El filtro por estado (vacío = todos)."
+            ],
+            [
+              "<code>filtro-turno</code>",
+              "El filtro por turno (vacío = todos)."
+            ],
+            [
+              "<code>reservas</code>",
+              "Las reservas (la semilla cuando la base de datos está vacía)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-reservation-load</code>",
+              "<code>{ fecha, total }</code> — las reservas del día se cargaron."
+            ],
+            [
+              "<code>iswc-reservation-open</code>",
+              "<code>{ id, reserva }</code> — se eligió una reserva (se abre su ficha)."
+            ],
+            [
+              "<code>iswc-reservation-close</code>",
+              "<code>{ id }</code> — se cerró la ficha."
+            ],
+            [
+              "<code>iswc-reservation-change</code>",
+              "<code>{ id, estado }</code> — cambió el estado de una reserva."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
