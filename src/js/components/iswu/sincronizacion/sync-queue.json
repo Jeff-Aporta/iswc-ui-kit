@@ -1,0 +1,134 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-sync-queue",
+  "category": "sincronizacion",
+  "title": "&lt;iswc-sync-queue&gt;",
+  "titleHtml": false,
+  "description": "La cola de lo pendiente de sincronizar: lo que falta por salir, en orden de salida y con reintento.",
+  "storageKey": "docs-iswc-sync-queue",
+  "events": [
+    {
+      "name": "iswc-sync-load",
+      "detail": "{ total: number; reintentables: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-sync-retry",
+      "detail": "{ pendiente: Pendiente; total: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente es la cola de lo pendiente de sincronizar:",
+        "los pendientes en ORDEN DE SALIDA (el primero de la lista sale primero) y con REINTENTO.",
+        "Al reintentar avisa (<code class=\"code\">iswc-sync-retry</code>)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-sync-queue id=\"cola\" base=\"\"></iswc-sync-queue>",
+            "          <script type=\"module\">",
+            "            const cola = document.getElementById('cola');",
+            "            cola.pendientes = [",
+            "              { id: 'S-1', tipo: 'Pedido #12', destino: 'Servidor central', estado: 'pendiente', intentos: 0, creado: '2026-12-13 08:10' },",
+            "              { id: 'S-2', tipo: 'Cobro #7', destino: 'Pasarela de pagos', estado: 'error', intentos: 2, error: 'La pasarela no respondio', creado: '2026-12-13 08:12' },",
+            "              { id: 'S-3', tipo: 'Cliente #3', destino: 'Servidor central', estado: 'pendiente', intentos: 0, creado: '2026-12-13 08:15' }",
+            "            ];",
+            "          </script>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:base",
+              "label": "base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reintento",
+      "title": "El reintento",
+      "lede": "El pendiente que falló sale con su error y con el botón de reintentar: al reintentarlo vuelve al final de la cola y suma un intento.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-sync-queue id=\"fallo\" base=\"\"></iswc-sync-queue>",
+            "          <script type=\"module\">",
+            "            const fallo = document.getElementById('fallo');",
+            "            fallo.pendientes = [",
+            "              { id: 'S-9', tipo: 'Factura #44', destino: 'DIAN', estado: 'error', intentos: 1, error: 'El servicio devolvio un error', creado: '2026-12-13 08:20' }",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vacio",
+      "title": "Sin nada pendiente",
+      "lede": "Cuando no hay nada por enviar, la cola avisa que todo está sincronizado.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-sync-queue id=\"vacio\" base=\"\"></iswc-sync-queue>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-sync-queue&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "base",
+              "La base de datos del navegador de los pendientes (vacío = solo la propiedad)."
+            ],
+            [
+              "pendientes",
+              "Los pendientes (la semilla cuando la base de datos está vacía)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle",
+            "Cuando"
+          ],
+          "rows": [
+            [
+              "iswc-sync-load",
+              "{ total, reintentables }",
+              "Se cargaron los pendientes."
+            ],
+            [
+              "iswc-sync-retry",
+              "{ pendiente, total }",
+              "Se reintentó un pendiente."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

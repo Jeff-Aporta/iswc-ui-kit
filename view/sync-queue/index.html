@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cola de sincronizacion · iswc-sync-queue</title>
+<meta name="robots" content="noindex">
+<!-- Pagina de prueba de la cola de sincronizacion: los pendientes de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/props-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-2S4P63ED.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GA5UBARB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-LG2NRZWY.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-R4LMEK6G.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-XOLN6KAH.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/sincronizacion/sync-queue.min.mjs?v=1svxpx">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=fbcry2">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=shbli6"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La pagina de prueba de la cola de sincronizacion: siembra los pendientes de ejemplo en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUES el componente (si no, lee la base vacia).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la pagina (los pendientes de la cola).
+    const BASE = 'iswc-demo-sync';
+    const ENTIDADES = [
+      {
+        plural: 'sincronizacion',
+        singular: 'sincronizacion',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            tipo: { type: 'string', length: 80 },
+            destino: { type: 'string', length: 120 },
+            estado: { type: 'string', length: 20 },
+            intentos: { type: 'int' },
+            error: { type: 'string', length: 200 },
+            creado: { type: 'string', length: 40 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Los pendientes de ejemplo: dos a la espera (el mas viejo sale primero) y uno que fallo.
+    const PENDIENTES = [
+      {
+        id: 'S-1',
+        tipo: 'Pedido #12',
+        destino: 'Servidor central',
+        estado: 'pendiente',
+        intentos: 0,
+        error: '',
+        creado: '2026-12-13 08:10',
+      },
+      {
+        id: 'S-2',
+        tipo: 'Cliente #3',
+        destino: 'Servidor central',
+        estado: 'pendiente',
+        intentos: 0,
+        error: '',
+        creado: '2026-12-13 08:12',
+      },
+      {
+        id: 'S-3',
+        tipo: 'Cobro #7',
+        destino: 'Pasarela de pagos',
+        estado: 'error',
+        intentos: 2,
+        error: 'La pasarela no respondio',
+        creado: '2026-12-13 08:15',
+      },
+    ];
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la pagina es de prueba).
+    await motor.limpiar('sincronizacion');
+    for (const fila of PENDIENTES) await motor.insertar('sincronizacion', { ...fila });
+
+    // El registro: lo que ve la persona (la carga y el reintento).
+    // Los escuchas se ponen ANTES de cargar el componente: si no, la carga se pierde.
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const el of document.querySelectorAll('iswc-sync-queue')) {
+      el.addEventListener('iswc-sync-load', (e) => {
+        anotar(`carga: ${e.detail.total} pendientes · ${e.detail.reintentables} con error`);
+      });
+      el.addEventListener('iswc-sync-retry', (e) => {
+        anotar(`reintento: ${e.detail.pendiente.id} · ${e.detail.pendiente.intentos} intentos · quedan ${e.detail.total}`);
+      });
+    }
+
+    // Ahora si, el componente (lee la base que ya esta sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-sync-queue');
+    }
+    await customElements.whenDefined('iswc-sync-queue');
+
+    // El componente principal: el de la casa (lee los pendientes de la base sembrada).
+    const principal = document.querySelector('#principal');
+    await principal.actualizacionCompleta;
+
+    // El componente que solo vive en las propiedades (sin base de datos).
+    const props = document.querySelector('#props');
+    props.pendientes = [
+      { id: 'P-1', tipo: 'Factura #44', destino: 'DIAN', estado: 'error', intentos: 1, error: 'El servicio devolvio un error', creado: '2026-12-13 08:20' },
+      { id: 'P-2', tipo: 'Mesa #5', destino: 'Servidor central', estado: 'pendiente', intentos: 0, error: '', creado: '2026-12-13 08:22' },
+    ];
+    await props.actualizacionCompleta;
+
+    // La cola vacia.
+    const vacio = document.querySelector('#vacio');
+    await vacio.actualizacionCompleta;
+
+    // Lo que leen la e2e y quien usa la pagina.
+    globalThis.baseSync = BASE;
+    globalThis.leerPendientes = async () => await motor.listar('sincronizacion');
+    // Vuelve a sembrar la cola (la e2e lo usa para dejar el estado como estaba antes de cada caso).
+    globalThis.sembrarSync = async () => {
+      await motor.limpiar('sincronizacion');
+      for (const fila of PENDIENTES) await motor.insertar('sincronizacion', { ...fila });
+    };
+
+    document.documentElement.dataset.syncQueueReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger-text, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-sync-queue&gt;</code>: la cola de sincronizacion</h1>
+    <p>La cola muestra lo pendiente de enviar, en orden de salida (el primero de la lista sale primero). El que fallo sale con su error y con el boton de reintentar: al reintentarlo vuelve al final de la cola y suma un intento.</p>
+  </header>
+
+  <section>
+    <h2>La cola de la casa (los pendientes, sembrados)</h2>
+    <p>Los pendientes salen de la base de datos del navegador (motor de DER).</p>
+    <iswc-sync-queue id="principal" base="iswc-demo-sync"></iswc-sync-queue>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>La cola que solo vive en las propiedades</h2>
+    <p>Sin base de datos: los pendientes llegan por la propiedad <code>pendientes</code>.</p>
+    <iswc-sync-queue id="props" base=""></iswc-sync-queue>
+  </section>
+
+  <section>
+    <h2>Sin nada pendiente</h2>
+    <p>Cuando no hay nada por enviar, la cola avisa que todo esta sincronizado:</p>
+    <iswc-sync-queue id="vacio" base=""></iswc-sync-queue>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

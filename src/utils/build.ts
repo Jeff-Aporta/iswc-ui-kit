@@ -119,6 +119,8 @@ const opts = {
     { archivo: 'view/integration-catalog/index.html', kit: VISTA_KIT, app: ['iswc-integration-catalog', MODULO_ARRANQUE] },
     // La página de prueba del indicador de conexión (los tres estados y el aviso del riesgo de perder información).
     { archivo: 'view/offline-indicator/index.html', kit: VISTA_KIT, app: ['iswc-offline-indicator', MODULO_ARRANQUE] },
+    // La página de prueba de la cola de sincronización (el orden de salida y el reintento).
+    { archivo: 'view/sync-queue/index.html', kit: VISTA_KIT, app: ['iswc-sync-queue', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
