@@ -256,6 +256,10 @@
     "file": "../src/js/components/iswu/forms/year-calendar.json?v=21651672"
   },
   {
+    "tag": "iswc-catalog-grid",
+    "file": "../src/js/components/iswu/catalog/catalog-grid.json?v=f592e3c7"
+  },
+  {
     "tag": "iswc-heading",
     "file": "../src/js/components/iswu/layout/heading.json?v=5ed50198"
   },
