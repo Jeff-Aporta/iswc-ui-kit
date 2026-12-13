@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La división de la cuenta · iswc-split-bill</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la división de la cuenta: los comensales y las cuentas de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JXXIHEYS.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WD4GIVF4.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/checkout/split-bill.min.mjs?v=m88g4z">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/money-input.min.mjs?v=g980ar">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=rnmq3j">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=2rh9fw"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la división de la cuenta: siembra los comensales y las cuentas de ejemplo en la
+  // base de datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus
+  // estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-split-bill');
+    await customElements.whenDefined('iswc-split-bill');
+
+    // La base de datos del navegador de la página: los comensales y las cuentas de ejemplo (los datos de la app).
+    const BASE_DATOS = 'iswc-demo-split-bill';
+    // La base de datos donde el componente guarda el estado del reparto (la que usa por defecto).
+    const BASE_ESTADO = 'iswc-split-bill';
+    const COLUMNAS_COMENSAL = {
+      id: { type: 'string', pk: true, length: 40 },
+      nombre: { type: 'string', length: 60 },
+    };
+    const COLUMNAS_CUENTA = {
+      id: { type: 'string', pk: true, length: 40 },
+      etiqueta: { type: 'string', length: 60 },
+      total: { type: 'number', length: 20 },
+      moneda: { type: 'string', length: 8 },
+      decimales: { type: 'number', length: 4 },
+      personas: { type: 'number', length: 6 },
+    };
+    // El estado del reparto (las mismas columnas que usa el componente).
+    const COLUMNAS_REPARTO = {
+      id: { type: 'string', pk: true, length: 40 },
+      modo: { type: 'string', length: 20 },
+      personas: { type: 'number', length: 6 },
+      montos: { type: 'string', length: 200 },
+    };
+    const { crearMotorNavegador } = await import('@der/navegador');
+    const motor = crearMotorNavegador({
+      base: BASE_DATOS,
+      entidades: [
+        { plural: 'comensales', singular: 'comensal', schema: { columns: { ...COLUMNAS_COMENSAL } } },
+        { plural: 'cuentas', singular: 'cuenta', schema: { columns: { ...COLUMNAS_CUENTA } } },
+      ],
+    });
+    await motor.abrir();
+    // El motor del estado del reparto: se abre LA PRIMERA VEZ que se lee (el componente ya ha abierto
+    // su base al conectar; si los dos la abrieran a la vez, una esperaría a la otra).
+    let motorEstado = null;
+    const estado = async () => {
+      if (!motorEstado) {
+        motorEstado = crearMotorNavegador({
+          base: BASE_ESTADO,
+          entidades: [{ plural: 'repartos', singular: 'reparto', schema: { columns: { ...COLUMNAS_REPARTO } } }],
+        });
+        await motorEstado.abrir();
+      }
+      return motorEstado;
+    };
+
+    const COMENSALES = [
+      { id: 'p1', nombre: 'Ana' },
+      { id: 'p2', nombre: 'Luis' },
+      { id: 'p3', nombre: 'Marta' },
+      { id: 'p4', nombre: 'Pedro' },
+    ];
+    const CUENTAS = [
+      { id: 'c1', etiqueta: 'Mesa de cuatro (consumo alto)', total: 180000, moneda: 'COP', decimales: 0, personas: 4 },
+      { id: 'c2', etiqueta: 'Mesa de dos (consumo medio)', total: 85000, moneda: 'COP', decimales: 0, personas: 2 },
+      { id: 'c3', etiqueta: 'Pedido para llevar (en dólares)', total: 42.5, moneda: 'USD', decimales: 2, personas: 3 },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran los comensales y las cuentas.
+    const yaSembradas = await motor.listar('cuentas');
+    if (!yaSembradas.length) {
+      for (const fila of COMENSALES) await motor.insertar('comensales', { ...fila });
+      for (const fila of CUENTAS) await motor.insertar('cuentas', { ...fila });
+    }
+
+    const comensales = await motor.listar('comensales');
+    const cuentas = await motor.listar('cuentas');
+    const nombres = comensales.map((fila) => String(fila['nombre'] ?? '')).filter(Boolean).join(',');
+
+    // El componente principal: la primera cuenta sembrada, con los nombres de los comensales.
+    const casa = cuentas[0] ?? CUENTAS[0];
+    const principal = document.querySelector('#principal');
+    principal.setAttribute('total', String(casa.total));
+    principal.setAttribute('currency', String(casa.moneda));
+    principal.setAttribute('decimals', String(casa.decimales));
+    principal.setAttribute('people', String(casa.personas));
+    principal.setAttribute('names', nombres);
+
+    // Los ejemplos: uno por cuenta sembrada (con su moneda, sus decimales y sus personas).
+    const ejemplos = document.querySelector('#ejemplos');
+    for (const fila of cuentas) {
+      const caja = document.createElement('div');
+      const etiqueta = document.createElement('p');
+      etiqueta.textContent = `${fila.etiqueta} · ${fila.total}`;
+      const campo = document.createElement('iswc-split-bill');
+      campo.id = `ejemplo-${fila.id}`;
+      campo.setAttribute('base', '');
+      campo.setAttribute('total', String(fila.total));
+      campo.setAttribute('currency', String(fila.moneda));
+      campo.setAttribute('decimals', String(fila.decimales));
+      campo.setAttribute('people', String(fila.personas));
+      caja.appendChild(etiqueta);
+      caja.appendChild(campo);
+      ejemplos.appendChild(caja);
+    }
+
+    // El registro: lo que ve la persona (el reparto, lo asignado y lo que falta).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const campo of document.querySelectorAll('iswc-split-bill')) {
+      campo.addEventListener('iswc-split-bill-change', (e) => {
+        const detalle = e.detail;
+        anotar(`${detalle.mode} · ${detalle.reparto.map((p) => `${p.nombre}:${p.monto}`).join(' / ')} · falta ${detalle.pendiente}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseSplit = BASE_DATOS;
+    globalThis.cuentasSplit = cuentas;
+    globalThis.comensalesSplit = comensales;
+    globalThis.leerCuentasSplit = async () => await motor.listar('cuentas');
+    globalThis.leerRepartosSplit = async () => await (await estado()).listar('repartos');
+
+    // El reinicio (lo usa la e2e): cada cuenta vuelve a como estaba.
+    const iniciales = new Map();
+    for (const campo of document.querySelectorAll('iswc-split-bill')) {
+      iniciales.set(campo, {
+        total: campo.getAttribute('total'),
+        currency: campo.getAttribute('currency'),
+        decimals: campo.getAttribute('decimals'),
+        people: campo.getAttribute('people'),
+        names: campo.getAttribute('names'),
+        mode: campo.getAttribute('mode'),
+        montos: campo.getAttribute('montos'),
+      });
+    }
+    globalThis.reiniciarSplit = () => {
+      for (const [campo, atributos] of iniciales) {
+        for (const [nombre, valor] of Object.entries(atributos)) {
+          campo.setAttribute(nombre, valor ?? '');
+        }
+      }
+    };
+
+    document.documentElement.dataset.splitBillReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  .fila > div { display: flex; flex-direction: column; gap: .375em; }
+  p { margin: 0; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-split-bill&gt;</code>: la división de la cuenta</h1>
+    <p>Los comensales y las cuentas de ejemplo viven en la base de datos del navegador (motor de DER). El componente reparte el total en partes iguales o por monto y avisa del reparto con <code>iswc-split-bill-change</code>.</p>
+  </header>
+
+  <section>
+    <h2>La cuenta de la casa (la primera cuenta sembrada, con los comensales)</h2>
+    <div class="fila">
+      <iswc-split-bill id="principal" base="iswc-split-bill"></iswc-split-bill>
+    </div>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Las cuentas sembradas (una por fila)</h2>
+    <div class="fila" id="ejemplos"></div>
+  </section>
+
+  <section>
+    <h2>Los dos modos</h2>
+    <div class="fila">
+      <div>
+        <p>En partes iguales:</p>
+        <iswc-split-bill id="igual" base="" total="85000" currency="COP" decimals="0" people="3" names="Ana,Luis,Marta"></iswc-split-bill>
+      </div>
+      <div>
+        <p>Por monto:</p>
+        <iswc-split-bill id="monto" base="" total="85000" currency="COP" decimals="0" people="3" names="Ana,Luis,Marta" mode="amount" montos=""></iswc-split-bill>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <div class="fila">
+      <div>
+        <p>Sin total:</p>
+        <iswc-split-bill base="" total="0" currency="COP" decimals="0" people="2"></iswc-split-bill>
+      </div>
+      <div>
+        <p>Una persona:</p>
+        <iswc-split-bill base="" total="85000" currency="COP" decimals="0" people="1"></iswc-split-bill>
+      </div>
+      <div>
+        <p>Muchas personas:</p>
+        <iswc-split-bill base="" total="85000" currency="COP" decimals="0" people="10"></iswc-split-bill>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

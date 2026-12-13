@@ -35,6 +35,9 @@ Y `componente-modifier-picker` (13-dic-2026, Ola 2): `<iswc-modifier-picker>` (l
 lista con su precio, deja elegir entre un mínimo y un máximo, admite una nota por ítem y suma lo que cuestan al
 precio del producto; el catálogo de extras y lo elegido —con su nota— se guardan con el motor de DER del
 navegador).
+Y también `componente-split-bill` (13-dic-2026, Ola 2): `<iswc-split-bill>` (la división de la cuenta: en partes
+iguales —que suman EXACTAMENTE el total— o por monto, con el botón de completar lo que falta; el estado se guarda
+con el motor de DER del navegador).
 
 ## Rutas por equipo
 
@@ -178,7 +181,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    y, con las fuentes fusionadas, `deno task build` rehace el `dist` entero (que es el commit que se sube). Así
    no hay que resolver a mano ni un `_chunks` ni los `?v=` de las páginas de prueba.
 
-### Paso 8 ter — Tres trampas que hacen perder tiempo
+### Paso 8 ter — Diez trampas que hacen perder tiempo
 
 1. **Un método público no puede llamarse como uno del DOM**: `remove()` choca con `Element.remove()` (y
    `append`, `before`, `after`…): el `deno check` avisa («must have an 'override' modifier») y el componente
@@ -212,6 +215,17 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 8. **La aritmética de un campo del catálogo también se reusa**: sus reglas puras están en
    `src/js/components/iswu/forms/utils/` (`money.ts` y `tips.ts`: `redondear`, `propinaDesdePorcentaje`…), y se
    importan desde el componente que las usa (no se copia la fórmula).
+9. **La base de datos del navegador NO admite dos conexiones con tablas distintas**: el motor de DER abre un
+   IndexedDB por base (`der-<base>`) y solo sube de versión (y crea stores) si le faltan tablas: si la página de
+   prueba y el componente usan la MISMA base con entidades DISTINTAS, la segunda conexión se queda bloqueada
+   («Otra pestaña tiene la base abierta: ciérrala y reintenta») y la página se queda esperando. O la página y el
+   componente usan bases DISTINTAS (la de los datos siembra y la del estado del componente), o declaran
+   exactamente las mismas entidades. Si la base del estado la leen desde la página, su motor se abre LA PRIMERA
+   VEZ que se lee (después de que el componente ya abrió la suya), no al principio.
+10. **La página de prueba se edita DESPUÉS del build**: el bloque de precarga (el import map, los modulepreload y
+    el registrador) lo escribe `deno task build` entre las marcas `<!-- iswc:precarga:inicio -->`; si se edita la
+    página a mano después, hay que volver a correr el build (si no, el componente no se registra y el
+    `whenDefined` se queda esperando: la e2e falla por tiempo de espera, no por el componente).
 
 ### Paso 8 quater — Cuatro trampas del rebase y de las e2e (13-dic-2026, `componente-modifier-picker`)
 
