@@ -401,6 +401,27 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    rojo del gate era del entorno y se repite el gate entero.
 
 
+### Paso 8 tredecies — Cuatro trampas del mapa de zonas (13-dic-2026, `componente-delivery-zone-map`)
+
+1. **El SVG dentro de `render()` se pinta con la etiqueta `svg`**: la plantilla `html` solo entiende HTML, asi que
+   un `<polygon>` suelto se crea como elemento desconocido (no como SVG). El fragmento del mapa se pinta con la
+   etiqueta `svg` del modulo `plantilla` (`import { html, repetir, svg }`), que lo parsea en el espacio de nombres
+   SVG; el `<svg viewBox>` de la pagina va en la plantilla `html` (ahi el parser HTML si lo pone en SVG). El
+   `viewBox` se calcula con el marco de todos los poligonos (y su margen) en el modulo puro.
+2. **El clic de una lista con `repetir()` no duplica el evento**: la plantilla anade el oyente UNA vez y llama al
+   valor mas reciente (no hay que memoizar el cierre). Pero si el `detail` del evento lleva el numero crudo, la
+   e2e tiene que compararlo crudo (`7000`), no con el formato (`7.000`): el formato es de la pieza, no del evento.
+3. **Una e2e que depende de la e2e anterior del MISMO archivo se rompe con el cooldown**: el gate salta las
+   pruebas verdes recientes, asi que la que venia despues se queda sin el estado que dejo la otra (el boton de
+   «quitar» sale deshabilitado, el panel de la IA sigue cerrado). Cada prueba tiene que ser INDEPENDIENTE: si el
+   estado no esta, lo pone (abrir el panel, aplicar el descuento, preguntar).
+4. **Al unir los dos lados de un rebase en `kit-tags.ts` hay que dejar UNA sola declaracion**: `APP_TAGS` y `RUTAS`
+   se declaran una vez; el union automatico deja DOS lineas de `APP_TAGS` (una de cada rama) y el build se cae con
+   «Identifier 'APP_TAGS' has already been declared». Se deja la linea que tenga los tags de las dos ramas y se
+   borra la otra. Lo mismo con los `view/*/index.html`: la precarga es del build, se deja la de `origin/main` y se
+   vuelve a generar.
+
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
