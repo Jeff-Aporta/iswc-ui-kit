@@ -673,6 +673,22 @@ consumen: la union, no la copia.
    (`waitForFunction` sobre `el.value`) antes de escribir y de guardar; si no, el guardado ve una credencial vacia.
    Y al cargar no se pisa lo que la persona escribio (`if (this.value) return;`).
 
+### Paso 8 veinticinco — Cuatro trampas del indicador de conexión (13-dic-2026, `componente-offline-indicator`)
+
+1. **`estado` sigue siendo el METODO de los custom states**: la prop del estado de conexión se llama
+   `estadoConexion` (con el atributo `estado`), como la del filtro del catálogo (`estadoIntegracion`). Con la
+   prop llamada `estado`, la pieza se queda sin metodo para los custom states.
+2. **Un boton dentro del shadow se pulsa por su clase, no por su texto**: la e2e lo busca con
+   `shadowRoot.querySelector('button.forzar')` y hace `.click()`. El texto del boton lo pone `t()` (cambia con
+   el idioma) y el `?hidden` lo esconde cuando `forzable` es falso.
+3. **El texto de un slot se lee con `assignedNodes`, no con `textContent`**: el `textContent` del `<slot>` trae
+   el contenido DE REPUESTO (el que pone el componente), no el que proyecta la app. La e2e lee
+   `slot.assignedNodes({ flatten: true })` y, si no hay nada proyectado, cae al texto de repuesto.
+4. **La entidad DER de UN estado es UNA fila con clave fija**: la fila del estado de conexión es la clave `actual`
+   (`id` con `pk: true`), no una tabla que crece. Se lee con `motor.obtener('conexion', 'actual')` y se escribe
+   con `motor.actualizar(...)` (y, si no estaba, `motor.insertar(...)`). La pagina de prueba declara las MISMAS
+   entidades que el componente (si no, la segunda conexion del motor se queda bloqueada).
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
