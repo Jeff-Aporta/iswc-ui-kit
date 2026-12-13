@@ -1,0 +1,156 @@
+@use 'kit' as *;
+
+:host {
+  --iswc-tips-border: var(--iswc-control-border);
+  --iswc-tips-bg: var(--iswc-control-bg);
+  --iswc-tips-text: var(--iswc-control-text);
+  --iswc-tips-focus: var(--iswc-focus, var(--iswc-accent));
+  --iswc-tips-accent: var(--iswc-accent);
+  --iswc-tips-radius: var(--iswc-radius-sm);
+  display: block;
+  inline-size: var(--iswc-field-width);
+  max-inline-size: 100%;
+  font-family: var(--iswc-sans, inherit);
+  color: var(--iswc-text, inherit);
+  box-sizing: border-box;
+
+  .form-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+  }
+
+  .label {
+    font-size: 0.875em;
+    font-weight: 500;
+    color: var(--iswc-text-soft, inherit);
+    inline-size: fit-content;
+    &[hidden] { @include oculto; }
+  }
+
+  .hint,
+  .error-text {
+    font-size: 0.8em;
+    min-inline-size: 0;
+    &[hidden] { @include oculto; }
+  }
+
+  .error-text { color: var(--iswc-color-danger); }
+
+  /* Los dos modos (porcentaje o monto) */
+  .modos {
+    display: inline-flex;
+    gap: 0.25em;
+    padding: 0.15em;
+    border-radius: var(--iswc-tips-radius);
+    background: var(--iswc-control-bg-hover, var(--iswc-tips-bg));
+    inline-size: fit-content;
+  }
+
+  .modo {
+    @include reset-boton;
+    padding: 0.3em 0.75em;
+    border-radius: calc(var(--iswc-tips-radius) * 0.75);
+    font-size: 0.875em;
+    font-family: inherit;
+    color: var(--iswc-text-soft, inherit);
+    cursor: pointer;
+
+    &[aria-checked="true"] {
+      background: var(--iswc-tips-bg);
+      color: var(--iswc-tips-text);
+      box-shadow: 0 0.0625em 0.25em rgb(0 0 0 / 0.18);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--iswc-tips-focus);
+      outline-offset: 1px;
+    }
+
+    &:disabled { cursor: not-allowed; opacity: 0.6; }
+  }
+
+  /* Los porcentajes sugeridos (los botones rapidos) */
+  .sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375em;
+
+    &[hidden] { @include oculto; }
+  }
+
+  .sugerencia {
+    @include reset-boton;
+    padding: 0.25em 0.6em;
+    border: 0.0625em solid var(--iswc-tips-border);
+    border-radius: var(--iswc-tips-radius);
+    font-size: 0.8em;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--iswc-text-soft, inherit);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      border-color: var(--iswc-tips-accent);
+      color: var(--iswc-tips-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--iswc-tips-focus);
+      outline-offset: 1px;
+    }
+
+    &:disabled { cursor: not-allowed; opacity: 0.6; }
+  }
+
+  /* El campo (el valor que se escribe) */
+  .campo {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    box-sizing: border-box;
+    block-size: var(--iswc-control-height);
+    min-block-size: var(--iswc-control-height);
+    padding-inline: 0.75em;
+    background: var(--iswc-tips-bg);
+    border: 0.0625em solid var(--iswc-tips-border);
+    border-radius: var(--iswc-tips-radius);
+    color: var(--iswc-tips-text);
+
+    &:focus-within {
+      outline: 2px solid var(--iswc-tips-focus);
+      outline-offset: 1px;
+    }
+  }
+
+  .input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    @include reset-boton;
+    padding: 0;
+    outline: none;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+
+    &::placeholder { color: var(--iswc-text-dim); }
+    &:disabled { cursor: not-allowed; }
+  }
+
+  .sufijo {
+    color: var(--iswc-text-dim);
+    font-size: 0.9em;
+    white-space: nowrap;
+    user-select: none;
+    &[hidden] { @include oculto; }
+  }
+
+  /* El resumen (la propina y el total) */
+  .resumen {
+    margin: 0;
+    font-size: 0.8em;
+    color: var(--iswc-text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-tips-input",
+  "category": "forms",
+  "title": "&lt;iswc-tips-input&gt;",
+  "titleHtml": false,
+  "description": "La propina de un cobro: por porcentaje sobre el consumo o por importe escrito, con la sugerencia y el cálculo sobre el consumo.",
+  "storageKey": "docs-iswc-tips-input",
+  "events": [
+    {
+      "name": "iswc-tips-change",
+      "detail": "{ mode: 'percent' | 'amount'; percent: number; amount: number; base: number; total: number; currency: string; decimals: number; formatted: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente conoce el consumo (la base) y calcula la propina.",
+        "En modo <b>porcentaje</b> hay botones rápidos y el porcentaje escrito;",
+        "en modo <b>por monto</b> se escribe el importe y el porcentaje sale de la base.",
+        "Emite <code class=\"code\">iswc-tips-change</code> con la propina y el total."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-tips-input id=\"propina\" label=\"Propina\" base=\"85000\" currency=\"COP\" decimals=\"0\" percent=\"10\"></iswc-tips-input>",
+            "          <p>Propina: <code class=\"code\" id=\"propinaVal\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:base",
+              "label": "base",
+              "step": 100
+            },
+            {
+              "control": "number",
+              "prop": "attr:percent",
+              "label": "percent",
+              "min": 0,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "control": "text",
+              "prop": "attr:suggestions",
+              "label": "suggestions"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:disabled",
+              "label": "disabled"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:readonly",
+              "label": "readonly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modos",
+      "title": "Los dos modos",
+      "lede": "El consumo se reparte igual entre los dos: por porcentaje y por monto.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-tips-input label=\"Por porcentaje\" base=\"85000\" currency=\"COP\" decimals=\"0\" percent=\"10\"></iswc-tips-input>",
+            "            <iswc-tips-input label=\"Por monto\" base=\"85000\" currency=\"COP\" decimals=\"0\" mode=\"amount\" value=\"10000\"></iswc-tips-input>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sugerencias",
+      "title": "Las sugerencias",
+      "lede": "Los porcentajes sugeridos son los botones rápidos; se pueden cambiar con `suggestions`.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-tips-input label=\"Sugerencia por defecto\" base=\"85000\" currency=\"COP\" decimals=\"0\"></iswc-tips-input>",
+            "            <iswc-tips-input label=\"Con sugerencia propia\" base=\"85000\" currency=\"COP\" decimals=\"0\" suggestions=\"5,10,20,30\"></iswc-tips-input>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Deshabilitado, solo lectura, obligatorio y con error.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-tips-input label=\"Deshabilitado\" base=\"85000\" currency=\"COP\" decimals=\"0\" disabled></iswc-tips-input>",
+            "            <iswc-tips-input label=\"Solo lectura\" base=\"85000\" currency=\"COP\" decimals=\"0\" percent=\"15\" readonly></iswc-tips-input>",
+            "            <iswc-tips-input label=\"Obligatorio\" base=\"85000\" currency=\"COP\" decimals=\"0\" required></iswc-tips-input>",
+            "            <iswc-tips-input label=\"Con error\" base=\"85000\" currency=\"COP\" decimals=\"0\" error error-text=\"La propina no es válida\"></iswc-tips-input>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-tips-input&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "El consumo sobre el que se calcula la propina."
+            ],
+            [
+              "<code>mode</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El modo: <code>percent</code> (porcentaje) o <code>amount</code> (por monto). Por defecto, <code>percent</code>."
+            ],
+            [
+              "<code>percent</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El porcentaje aplicado (0-100). Por defecto, 10."
+            ],
+            [
+              "<code>value</code>",
+              "El importe de la propina."
+            ],
+            [
+              "<code>suggestions</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los porcentajes sugeridos, separados por comas. Por defecto, <code>10,15,20</code>."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Código de moneda ISO 4217. Por defecto, <code>USD</code>."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Decimales del importe (0-6). Por defecto, 2."
+            ],
+            [
+              "<code>label</code>",
+              "La etiqueta del campo."
+            ],
+            [
+              "<code>hint</code>",
+              "La ayuda del campo."
+            ],
+            [
+              "<code>error-text</code>",
+              "El texto del error (sustituye a la ayuda)."
+            ],
+            [
+              "<code>required</code>",
+              "La propina es obligatoria."
+            ],
+            [
+              "<code>disabled</code>",
+              "El campo está deshabilitado."
+            ],
+            [
+              "<code>readonly</code>",
+              "El campo se lee pero no se escribe."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-tips-change</code>",
+              "La propina cambió: <code>{ mode, percent, amount, base, total, currency, decimals, formatted }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La propina de un cobro: por porcentaje sobre el consumo o por importe escrito,",
+          "con los porcentajes sugeridos y el cálculo sobre el consumo."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El consumo sobre el que se calcula la propina."
+          },
+          {
+            "name": "<code>mode</code>",
+            "type": "percent | amount",
+            "default": "percent",
+            "desc": "Propina por porcentaje o por monto."
+          },
+          {
+            "name": "<code>percent</code>",
+            "type": "number",
+            "default": "10",
+            "desc": "El porcentaje aplicado (0-100)."
+          },
+          {
+            "name": "<code>value</code>",
+            "type": "number",
+            "default": "—",
+            "desc": "El importe de la propina."
+          },
+          {
+            "name": "<code>suggestions</code>",
+            "type": "string",
+            "default": "10,15,20",
+            "desc": "Los porcentajes sugeridos, separados por comas."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "Código de moneda ISO 4217."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Decimales del importe (0-6)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-tips-change</code>",
+            "cuando": "La propina cambió. <code>detail: { mode, percent, amount, base, total, currency, decimals, formatted }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

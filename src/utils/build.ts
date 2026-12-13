@@ -62,6 +62,8 @@ const opts = {
     { archivo: 'view/discount-control/index.html', kit: VISTA_KIT, app: ['iswc-discount-control', MODULO_ARRANQUE] },
     // La página de prueba del carrito (las líneas, la cantidad, la nota por ítem y los totales).
     { archivo: 'view/cart/index.html', kit: VISTA_KIT, app: ['iswc-cart', MODULO_ARRANQUE] },
+    // La página de prueba de la propina (porcentaje o monto, con la sugerencia y el cálculo sobre el consumo).
+    { archivo: 'view/tips-input/index.html', kit: VISTA_KIT, app: ['iswc-tips-input', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

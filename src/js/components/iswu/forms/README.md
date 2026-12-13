@@ -14,6 +14,7 @@ Formularios: campos, selectores, fechas, mascaras y subida de archivos.
 | `iswc-radio-group` | Radio Group | [radio-group.md](radio-group.md) |
 | `iswc-radio` | Radio | [radio.md](radio.md) |
 | `iswc-input` | Input | [input.md](input.md) |
+| `iswc-tips-input` | Tips Input | [tips-input.md](tips-input.md) |
 | `iswc-textarea` | Textarea | [textarea.md](textarea.md) |
 | `iswc-slider` | Slider | [slider.md](slider.md) |
 | `iswc-rating` | Rating | [rating.md](rating.md) |
