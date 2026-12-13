@@ -689,6 +689,21 @@ consumen: la union, no la copia.
    con `motor.actualizar(...)` (y, si no estaba, `motor.insertar(...)`). La pagina de prueba declara las MISMAS
    entidades que el componente (si no, la segunda conexion del motor se queda bloqueada).
 
+### Paso 8 veintiseis — Tres trampas de la cola de sincronización (13-dic-2026, `componente-sync-queue`)
+
+1. **La plantilla `html` NO admite una etiqueta con una parte booleana dentro de un ternario**: un
+   `<iswc-button>` con `?hidden=${…}` dentro de una interpolación condicional no pinta (la parte booleana se
+   queda en el nodo equivocado). El botón que a veces existe se pinta con un `html` anidado dentro del ternario
+   (`${conError ? html`<iswc-button …>…</iswc-button>` : ''}`) y el que no existe, no se pinta.
+2. **El estado de un texto que puede estar vacío se decide con un ternario, no con `?hidden`**: la e2e lee el
+   `textContent` del nodo; si el mensaje de error se oculta con `?hidden`, el texto sigue ahí (y la prueba ve un
+   error que no se ve). El mensaje de error se pinta solo si hay error (`${pendiente.error ? html`<p …>` : ''}`).
+3. **La e2e que comprueba el reintento tiene que DEVOLVER la cola al estado inicial**: el harness reintenta la
+   prueba que sale roja y el reintento encuentra la cola ya reintentada (el pendiente, al final y con un intento
+   más). La página de prueba deja un `globalThis.sembrarSync()` que vuelve a sembrar la base, y la e2e lo llama
+   antes de actuar (`await el.reload()`).
+
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
