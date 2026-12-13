@@ -662,5 +662,9 @@
   {
     "tag": "iswc-customer-profile",
     "file": "../src/js/components/iswu/crm/customer-profile.json?v=2d5b06ec"
+  },
+  {
+    "tag": "iswc-fiscal-document-view",
+    "file": "../src/js/components/iswu/fiscal/fiscal-document-view.json?v=6ae645fb"
   }
 ]
