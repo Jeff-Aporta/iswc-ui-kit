@@ -704,6 +704,10 @@
     "file": "../src/js/components/iswu/integraciones/integration-catalog.json?v=24c0b8f5"
   },
   {
+    "tag": "iswc-sync-queue",
+    "file": "../src/js/components/iswu/sincronizacion/sync-queue.json?v=e2cc7b3d"
+  },
+  {
     "tag": "iswc-offline-indicator",
     "file": "../src/js/components/iswu/offline/offline-indicator.json?v=ae03adca"
   }
