@@ -8,6 +8,7 @@ Delivery: la bandeja de pedidos por estado (recibido, en preparación, en camino
 | Tag | Titulo | Documento |
 |---|---|---|
 | `iswc-delivery-board` | Delivery Board | [delivery-board.md](delivery-board.md) |
+| `iswc-courier-list` | Courier List | [courier-list.md](courier-list.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio
@@ -19,6 +20,7 @@ Delivery: la bandeja de pedidos por estado (recibido, en preparación, en camino
 - El `.ts` lleva la cabecera `// @contexto INDICE.md · <md del dominio>`.
 - La bandeja lee (y marca) en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado): los pedidos (`pedido_delivery`) y sus ítems (`pedido_delivery_item`). Sin base de datos, los datos llegan por las propiedades `orders` e `items`.
 - Una columna por estado: recibido → en preparación → en camino → entregado.
+- La lista de repartidores (`iswc-courier-list`) lee la entidad `repartidor` de la misma base del navegador: cada uno con su estado (libre, ocupado, en descanso o fuera de línea), su carga asignada y su último punto. Es de LECTURA: no escribe nada.
 - La aceptación automática (`accept-mode="auto"`, el defecto) acepta sola los pedidos que LLEGAN; los que ya estaban al abrir la bandeja se aceptan a mano.
 
 ## Documentos relacionados

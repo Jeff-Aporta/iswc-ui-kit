@@ -1,0 +1,184 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-courier-list",
+  "category": "delivery",
+  "title": "&lt;iswc-courier-list&gt;",
+  "titleHtml": false,
+  "description": "La lista de repartidores: cada uno con su estado (libre, ocupado, en descanso o fuera de línea), la carga que tiene asignada y el último punto al que llegó.",
+  "storageKey": "docs-iswc-courier-list",
+  "events": [
+    {
+      "name": "iswc-courier-load",
+      "detail": "{ couriers: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-courier-select",
+      "detail": "{ courier: string; state: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pinta la lista de repartidores: la fila de cada uno con su estado,",
+        "la carga que tiene asignada y el último punto al que llegó, y el botón que lo elige.",
+        "Los datos llegan por la propiedad <code class=\"code\">couriers</code>,",
+        "o se leen de la base de datos del navegador (motor de DER).",
+        "Emite <code class=\"code\">iswc-courier-load</code> y <code class=\"code\">iswc-courier-select</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-courier-list id=\"lista\" base=\"\"></iswc-courier-list>",
+            "          <p>Repartidores: <code class=\"code\" id=\"cuenta\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:filter",
+              "label": "filter",
+              "options": [
+                "all",
+                "available",
+                "busy",
+                "resting",
+                "offline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Los repartidores llegan por la propiedad (o por la base de datos del navegador).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-courier-list id=\"conDatos\" base=\"\"></iswc-courier-list>",
+            "          <script type=\"module\">",
+            "            const lista = document.getElementById('conDatos');",
+            "            lista.couriers = [",
+            "              { id: 'R-1', name: 'Rosa', state: 'available', phone: '310 555 0101', zone: 'Norte', load: 2, lastPoint: 'Cra 45 # 12-30', lastPointAt: new Date(Date.now() - 12 * 60000).toISOString(), deliveries: 31 },",
+            "              { id: 'R-2', name: 'Julián', state: 'busy', zone: 'Sur', load: 4, lastPoint: 'Av 6 # 30-20', lastPointAt: new Date(Date.now() - 40 * 60000).toISOString(), deliveries: 18 },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin repartidores la lista avisa; con el filtro puesto avisa del estado.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-courier-list id=\"vacio\" base=\"\"></iswc-courier-list>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-courier-list&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>couriers</code>",
+              "Los repartidores, en JSON: <code>{ id, name, state, phone, zone, load, lastPoint, lastPointAt, deliveries }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee la lista. Vacío = solo la propiedad. Por defecto, <code>iswc-courier-list</code>."
+            ],
+            [
+              "<code>filter</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El estado que se ve: <code>all</code> (todos), <code>available</code>, <code>busy</code>, <code>resting</code> u <code>offline</code>. Por defecto, <code>all</code>."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-courier-load</code>",
+              "Se cargó la lista: <code>{ couriers }</code>."
+            ],
+            [
+              "<code>iswc-courier-select</code>",
+              "Se eligió un repartidor: <code>{ courier, state }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La lista de repartidores: cada uno con su estado (libre, ocupado, en descanso",
+          "o fuera de línea), la carga que tiene asignada y el último punto al que llegó."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>couriers</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los repartidores: id, name, state, phone, zone, load, lastPoint, lastPointAt, deliveries."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-courier-list",
+            "desc": "La base de datos del navegador de la que se lee la lista."
+          },
+          {
+            "name": "<code>filter</code>",
+            "type": "string",
+            "default": "all",
+            "desc": "El estado que se ve: all, available, busy, resting u offline."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-courier-load</code>",
+            "cuando": "Se cargó la lista. <code>detail: { couriers }</code>."
+          },
+          {
+            "evento": "<code>iswc-courier-select</code>",
+            "cuando": "Se eligió un repartidor. <code>detail: { courier, state }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

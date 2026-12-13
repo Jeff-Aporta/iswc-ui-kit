@@ -80,6 +80,8 @@ const opts = {
     { archivo: 'view/ticket-item-row/index.html', kit: VISTA_KIT, app: ['iswc-ticket-item-row', MODULO_ARRANQUE] },
     // La página de prueba de la bandeja de delivery (las columnas por estado, el canal y la aceptación automática).
     { archivo: 'view/delivery-board/index.html', kit: VISTA_KIT, app: ['iswc-delivery-board', MODULO_ARRANQUE] },
+    // La página de prueba de la lista de repartidores (el estado, la carga asignada y el último punto).
+    { archivo: 'view/courier-list/index.html', kit: VISTA_KIT, app: ['iswc-courier-list', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).

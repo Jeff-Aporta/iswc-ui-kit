@@ -630,5 +630,9 @@
   {
     "tag": "iswc-ticket-item-row",
     "file": "../src/js/components/iswu/kds/ticket-item-row.json?v=8b74b9ca"
+  },
+  {
+    "tag": "iswc-courier-list",
+    "file": "../src/js/components/iswu/delivery/courier-list.json?v=d6bc7199"
   }
 ]
