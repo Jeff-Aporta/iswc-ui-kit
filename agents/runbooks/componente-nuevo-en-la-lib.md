@@ -642,6 +642,20 @@ consumen: la union, no la copia.
    `dist`), el rebase termina sin aplicar nada y el `HEAD` se queda en `origin/main` (parece que el rebase fue bien,
    pero el componente no está). El rango debe incluir el commit de las fuentes: `git rebase --onto origin/main
    <base> <commit-de-fuentes>` (la base es el padre de ese commit).
+### Paso 8 catorce — Tres trampas del catálogo de integraciones (13-dic-2026, `componente-integration-catalog`)
+
+1. **Una pieza puede USAR otro componente de la LIB importando su modulo**: `import '../layout/card.js';` en el
+   catalogo de integraciones. El build mete el modulo de la tarjeta en un chunk COMPARTIDO (no hay copia: el
+   `dist/` no se duplica) y la tarjeta queda DEFINIDA aunque el consumidor solo cargue el tag nuevo. Asi se cumple
+   la dependencia «Depende: `iswc-card`» sin reimplementar la tarjeta: la ficha se pinta con `<iswc-card>` y sus
+   slots (`header`, `header-actions` y el cuerpo). La tarjeta es un `role="button"`: el `Enter` y el `Space` la
+   eligen (la e2e la elige con un `click` sobre el `<iswc-card>`).
+2. **La `<select>` de un filtro necesita `id` para que la e2e la elija**: la plantilla `html` no admite atributos
+   parciales y dos listas con la misma clase no se distinguen. Cada filtro lleva su id (`id="filtro-pais"`,
+   `id="filtro-categoria"`, `id="filtro-estado"`) y la e2e la busca por `#filtro-pais` dentro del shadow.
+3. **`estado` sigue siendo el METODO de los custom states**: la prop del filtro por estado se llama
+   `estadoIntegracion` (con el atributo `estado`), como la del formulario de reservas (`estadoReserva`). Con la
+   prop llamada `estado`, la pieza se queda sin metodo para los custom states.
 
 ## Si no hay red (el VPS sin salida)
 
