@@ -327,6 +327,24 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    `true`**: el atributo solo la enciende, nunca la apaga. Se declara como `enum`
    (`@prop({ enum: ['auto', 'manual'] })`, atributo `accept-mode`), que se apaga de verdad con el valor.
 
+### Paso 8 decies — Dos trampas más (13-dic-2026, `componente-ticket-item-row`)
+
+1. **El rebase encima de `origin/main` choca en TODOS los ficheros GENERADOS** (el `dist/` y las 26 vistas que
+   reescribe el build): son cientos de conflictos que NO son de código y no se resuelven a mano. El camino corto:
+   `git rebase --abort`, `git reset --soft origin/main` (el commit se rehace encima de la base nueva) y se
+   reaplican SOLO los ficheros de FUENTE a mano (`git checkout` de la base para lo generado y `deno task build`
+   para rehacer el `dist/`). Después, `git reset --soft origin/main` otra vez para dejar UN commit limpio.
+   **Cuidado**: `APP_TAGS` y `RUTAS` (en `src/js/kit-tags.ts`) también cambian en `origin/main` (cada agente
+   añade su tag): al reaplicar hay que mirar qué tags tiene la base que no tiene la versión propia, y añadirlos
+   (si no, el `build` se cae con «el tag X no empieza por iswu- (ni está en «registra»)»).
+2. **El botón de una e2e se busca por su `data-estado`, no por su clase**: la e2e de la línea de comanda
+   fallaba con «timeout» porque el selector `#principal iswc-ticket-item-row .boton-listo` no casaba (`#principal`
+   ES el `<iswc-ticket-item-row>`, no un ancestro) y porque el botón del estado actual queda DESHABILITADO: si la
+   corrida anterior dejó la línea en ese estado, el clic no hace nada. Se pulsa con
+   `selector .acciones button[data-estado="..."]`, y si el que se quiere está deshabilitado, se pulsa antes otro
+   que no lo esté (el estado del botón es parte del modelo, no un detalle de la prueba).
+
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
