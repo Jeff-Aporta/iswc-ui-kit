@@ -6,4 +6,4 @@
  * y `deno task pin` lo audita). Prohibido `@main`, `@latest`, SHA corto o GitHub Pages, y prohibido
  * reconstruir CDN/REPO/PIN en la app: el loader expone `L.host`, `L.repo`, `L.shaDefault`.
  */
-export const ISWC_LOADER_HREF = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@06938c354664a9b208f2782125dd9c8e9104bacc/dist/cdn/core/loader.min.mjs';
+export const ISWC_LOADER_HREF = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@af55b48e91a9bacd7d3ccf94f2ec3a1feb001838/dist/cdn/core/loader.min.mjs';
