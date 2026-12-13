@@ -64,6 +64,8 @@ const opts = {
     { archivo: 'view/cart/index.html', kit: VISTA_KIT, app: ['iswc-cart', MODULO_ARRANQUE] },
     // La página de prueba de la propina (porcentaje o monto, con la sugerencia y el cálculo sobre el consumo).
     { archivo: 'view/tips-input/index.html', kit: VISTA_KIT, app: ['iswc-tips-input', MODULO_ARRANQUE] },
+    // La página de prueba de la hoja de cribro (la forma de pago, el descuento, la propina y el resumen).
+    { archivo: 'view/checkout-sheet/index.html', kit: VISTA_KIT, app: ['iswc-checkout-sheet', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

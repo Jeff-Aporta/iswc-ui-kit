@@ -1,0 +1,270 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-checkout-sheet",
+  "category": "checkout",
+  "title": "&lt;iswc-checkout-sheet&gt;",
+  "titleHtml": false,
+  "description": "La hoja de cobro: la forma de pago, el descuento, la propina y el resumen (el consumo, el descuento, la propina y el total).",
+  "storageKey": "docs-iswc-checkout-sheet",
+  "events": [
+    {
+      "name": "iswc-checkout-pay",
+      "detail": "{ consumo, descuento, propina, total, base, currency, metodo, metodoNombre }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-checkout-change",
+      "detail": "{ accion, resumen, metodo }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "Se elige la forma de pago, se aplica el descuento y se deja la propina.",
+        "El resumen muestra el consumo, el descuento, la propina y el total."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-checkout-sheet id=\"cobro\" base=\"\" consumo=\"125000\" currency=\"COP\" decimals=\"0\"></iswc-checkout-sheet>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:consumo",
+              "label": "consumo",
+              "min": 0,
+              "step": 1000
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "number",
+              "prop": "attr:decimals",
+              "label": "decimals",
+              "min": 0,
+              "max": 6,
+              "step": 1
+            },
+            {
+              "control": "text",
+              "prop": "attr:pay-label",
+              "label": "pay-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin consumo no hay nada que cobrar; en solo lectura los controles quedan deshabilitados.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-checkout-sheet id=\"vacio\" base=\"\" consumo=\"0\" currency=\"COP\" decimals=\"0\"></iswc-checkout-sheet>",
+            "<iswc-checkout-sheet id=\"lectura\" base=\"\" consumo=\"125000\" currency=\"COP\" decimals=\"0\" read-only></iswc-checkout-sheet>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-checkout-sheet&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>consumo</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El consumo que se cobra (0)."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La moneda de los importes (USD)."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los decimales del importe (2)."
+            ],
+            [
+              "<code>metodos</code>",
+              "Las formas de pago, en JSON: <code>{ id, nombre, nota }</code>."
+            ],
+            [
+              "<code>metodo</code>",
+              "El identificador de la forma de pago elegida."
+            ],
+            [
+              "<code>descuento</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El descuento aplicado (0)."
+            ],
+            [
+              "<code>propina</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La propina por importe (0)."
+            ],
+            [
+              "<code>propina-porcentaje</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La propina por porcentaje (0)."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador donde se guarda el estado (vacío: no se guarda)."
+            ],
+            [
+              "<code>read-only</code>",
+              "Solo lectura: no se puede cobrar ni cambiar nada."
+            ],
+            [
+              "<code>pay-label</code>",
+              "El texto del botón de cobrar."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-checkout-pay</code>",
+              "Se cobra. <code>detail: { consumo, descuento, propina, total, base, currency, metodo, metodoNombre }</code>."
+            ],
+            [
+              "<code>iswc-checkout-change</code>",
+              "Cambió el cobro. <code>detail: { accion, resumen, metodo }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La hoja de cobro: la forma de pago, el descuento, la propina y el resumen",
+          "(el consumo, el descuento, la propina y el total)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>consumo</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El consumo que se cobra."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de los importes."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del importe."
+          },
+          {
+            "name": "<code>metodos</code>",
+            "type": "JSON",
+            "default": "efectivo, tarjeta, transferencia",
+            "desc": "Las formas de pago."
+          },
+          {
+            "name": "<code>metodo</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El identificador de la forma de pago elegida."
+          },
+          {
+            "name": "<code>descuento</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El descuento aplicado."
+          },
+          {
+            "name": "<code>propina</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "La propina por importe."
+          },
+          {
+            "name": "<code>propina-porcentaje</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "La propina por porcentaje."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-checkout-sheet",
+            "desc": "La base de datos del navegador donde se guarda el estado."
+          },
+          {
+            "name": "<code>read-only</code>",
+            "type": "boolean",
+            "default": "—",
+            "desc": "Solo lectura: no se puede cobrar ni cambiar nada."
+          },
+          {
+            "name": "<code>pay-label</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El texto del botón de cobrar."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-checkout-pay</code>",
+            "cuando": "Se cobra. <code>detail: { consumo, descuento, propina, total, base, currency, metodo, metodoNombre }</code>."
+          },
+          {
+            "evento": "<code>iswc-checkout-change</code>",
+            "cuando": "Cambió el cobro. <code>detail: { accion, resumen, metodo }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-checkout-sheet id=\"cobro\" consumo=\"125000\" currency=\"COP\" decimals=\"0\"></iswc-checkout-sheet>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

@@ -272,6 +272,10 @@
     "file": "../src/js/components/iswu/cart/cart.json?v=5a1fa6c3"
   },
   {
+    "tag": "iswc-checkout-sheet",
+    "file": "../src/js/components/iswu/checkout/checkout-sheet.json?v=b1a7b667"
+  },
+  {
     "tag": "iswc-heading",
     "file": "../src/js/components/iswu/layout/heading.json?v=5ed50198"
   },
