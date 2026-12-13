@@ -96,7 +96,6 @@
             "            start-label=\"Desde\"",
             "            end-label=\"Hasta\"",
             "            locale=\"es\"",
-            "            calendars=\"2\"",
             "            shortcuts=\"this-week last-7-days current-month reset\"",
             "          ></iswc-date-range-input>"
           ]
