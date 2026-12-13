@@ -169,6 +169,20 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 3. **El `push` va sin proxy**: en el nodo con el proxy en modo lista blanca, `github.com` no sale: el build y
    las e2e necesitan `no_proxy='*' NO_PROXY='*'` (el `vendor:scss` baja del CDN), y el `fetch`/`push` de git
    también.
+4. **El rebase se hace solo sobre el commit de las FUENTES**: `git rebase --onto origin/main <base> <commit-de-fuentes>`
+   y, con las fuentes fusionadas, `deno task build` rehace el `dist` entero (que es el commit que se sube). Así
+   no hay que resolver a mano ni un `_chunks` ni los `?v=` de las páginas de prueba.
+
+### Paso 8 ter — Tres trampas que hacen perder tiempo
+
+1. **Un método público no puede llamarse como uno del DOM**: `remove()` choca con `Element.remove()` (y
+   `append`, `before`, `after`…): el `deno check` avisa («must have an 'override' modifier») y el componente
+   pisa la API del elemento. Se nombra distinto (`removeDiscount()`, `quitar()`).
+2. **`--solo` de las pruebas casa con el NOMBRE de la prueba, no con el fichero**: `deno run -A
+   agents/scripts/gate/test-health.mjs --solo=W-DC` (el prefijo de los nombres de la prueba, p. ej. `W-DC-01`).
+   Con el nombre del fichero no corre nada y el resumen sale `total=0`.
+3. **`deno task icons` sin red degrada solo**: avisa («API de Iconify inaccesible») y conserva lo que ya está en
+   disco, así que el `build` sigue. Los parciales SCSS sí hay que sembrarlos (ver más abajo).
 
 ## Si no hay red (el VPS sin salida)
 
