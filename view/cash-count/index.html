@@ -33,18 +33,18 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-7CNFWQGX.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WIPIO75J.mjs">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/cash/cash-count.min.mjs?v=far5tr">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/input.min.mjs?v=bicght">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=eg3xn9">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/input.min.mjs?v=za6g7t">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=y1e7r9">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=ivwr4j"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=z8b09r"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">
   // La página de prueba del conteo de caja: siembra los conteos en la base de datos del navegador (motor de DER por
@@ -220,6 +220,13 @@
     <h2>El conteo con diferencia (T-2)</h2>
     <p>Hay más efectivo del esperado: el conteo no se cierra hasta que se justifique la diferencia.</p>
     <iswc-cash-count id="con-diferencia" count="T-2" currency="COP" decimals="0" base="iswc-demo-cash"
+      denominations='[{"value":50000,"expected":2,"label":"billete de 50.000"},{"value":20000,"expected":5,"label":"billete de 20.000"}]'></iswc-cash-count>
+  </section>
+
+  <section>
+    <h2>El conteo que se cierra con justificacion (T-4)</h2>
+    <p>Su propia instancia: el cierre con justificacion no depende del conteo bloqueado.</p>
+    <iswc-cash-count id="con-cierre" count="T-4" currency="COP" decimals="0" base="iswc-demo-cash"
       denominations='[{"value":50000,"expected":2,"label":"billete de 50.000"},{"value":20000,"expected":5,"label":"billete de 20.000"}]'></iswc-cash-count>
   </section>
 

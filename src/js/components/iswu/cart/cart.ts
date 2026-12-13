@@ -202,8 +202,9 @@ import css from 'iswc:css';
       if (valor === linea.cantidad) return;
       this.#modelo = this.#modelo.map((l) => (l.id === id ? { ...l, cantidad: valor } : l));
       this.solicitarRender();
-      await this.#guardarLineas();
+      // El aviso va con el cambio, no con el guardado: quien lo escucha ve la linea como queda.
       this.#emitir('cantidad');
+      await this.#guardarLineas();
     }
 
     /** Pone la nota de una línea (la nota del ítem). */
@@ -215,8 +216,9 @@ import css from 'iswc:css';
       if (texto === (linea.nota ?? '')) return;
       this.#modelo = this.#modelo.map((l) => (l.id === id ? { ...l, nota: texto || undefined } : l));
       this.solicitarRender();
-      await this.#guardarLineas();
+      // El aviso va con el cambio, no con el guardado: quien lo escucha ve la linea como queda.
       this.#emitir('nota');
+      await this.#guardarLineas();
     }
 
     /** Quita una línea del carrito. */
@@ -226,8 +228,9 @@ import css from 'iswc:css';
       this.#modelo = this.#modelo.filter((l) => l.id !== id);
       this.#notasAbiertas.delete(id);
       this.solicitarRender();
-      await this.#guardarLineas();
+      // El aviso va con el cambio, no con el guardado: quien lo escucha ve la linea como queda.
       this.#emitir('eliminada');
+      await this.#guardarLineas();
     }
 
     /** Vacía el carrito (todas las líneas fuera). */
@@ -237,8 +240,9 @@ import css from 'iswc:css';
       this.#modelo = [];
       this.#notasAbiertas.clear();
       this.solicitarRender();
-      await this.#guardarLineas();
+      // El aviso va con el cambio, no con el guardado: quien lo escucha ve el carrito como queda.
       this.#emitir('limpiado');
+      await this.#guardarLineas();
     }
 
     // ---- vista ------------------------------------------------------------

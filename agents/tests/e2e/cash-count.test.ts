@@ -132,17 +132,20 @@ export default definirPruebas([
     nombre: 'W-CCE-04 con la justificacion, el conteo se cierra, avisa y se guarda en la base de datos',
     categoria: 'what',
     async correr({ expect }) {
-      expect('la justificacion se escribe', await justificar('#con-diferencia', 'sobró un billete de 50.000'), 'el campo no salio');
+      // El conteo cuenta sus denominaciones (el caso es independiente de los demas).
+      expect('la cantidad se escribe en el campo', await contar('#con-cierre', 50000, 3), 'el campo no salio');
       await pagina!.waitForTimeout(200);
-      expect('el cierre se pulsa', await cerrar('#con-diferencia'), 'el boton no salio');
+      expect('la justificacion se escribe', await justificar('#con-cierre', 'sobró un billete de 50.000'), 'el campo no salio');
+      await pagina!.waitForTimeout(200);
+      expect('el cierre se pulsa', await cerrar('#con-cierre'), 'el boton no salio');
       await pagina!.waitForTimeout(400);
-      const estado1 = await estado('#con-diferencia');
+      const estado1 = await estado('#con-cierre');
       expect('el conteo se cierra', estado1.status === 'closed', `estado="${estado1.status}"`);
       expect('el conteo guardado lleva lo contado', estado1.total === 150000, `total=${estado1.total} · conteo=${estado1.conteo} · cerrado=${estado1.cerrado}`);
       const log = await registro();
-      expect('el registro anota el cierre', log.some((linea) => linea.includes('cerrado: T-2')), `log="${log.join(' | ')}"`);
+      expect('el registro anota el cierre', log.some((linea) => linea.includes('cerrado: T-4')), `log="${log.join(' | ')}"`);
       const guardados = await conteos();
-      const fila = guardados.find((f) => String(f['id'] ?? '') === 'T-2');
+      const fila = guardados.find((f) => String(f['id'] ?? '') === 'T-4');
       expect('el conteo cerrado se guarda', fila != null, `ids=${guardados.map((f) => String(f['id'] ?? '')).join(',')}`);
       expect('el conteo guardado queda cerrado', String(fila?.['estado'] ?? '') === 'cerrado', `estado="${fila?.['estado'] ?? ''}"`);
       expect('el conteo guardado lleva la justificacion', String(fila?.['justificacion'] ?? '').includes('sobró un billete'), `justificacion="${fila?.['justificacion'] ?? ''}"`);

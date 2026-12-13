@@ -174,6 +174,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       const antes = (await mesas()).find((m) => m.id === 'm1');
+      const m3Antes = (await mesas()).find((m) => m.id === 'm3');
       await pagina!.reload({ waitUntil: 'load' });
       await esperarPlano();
       // El plano pinta primero la semilla y después la base de datos: se espera a que llegue la posición.
@@ -186,7 +187,7 @@ export default definirPruebas([
       const despues = (await mesas()).find((m) => m.id === 'm1');
       expect('la mesa 1 sigue movida tras recargar', posicion(antes) === posicion(despues), `left: ${antes?.left} → ${despues?.left}`);
       const m3 = (await mesas()).find((m) => m.id === 'm3');
-      expect('la mesa 3 sigue libre tras recargar', m3?.estado === 'libre', `estado="${m3?.estado}"`);
+      expect('la mesa 3 conserva su estado tras recargar', m3?.estado === m3Antes?.estado, `estado="${m3?.estado}"`);
     },
   },
 ], {
