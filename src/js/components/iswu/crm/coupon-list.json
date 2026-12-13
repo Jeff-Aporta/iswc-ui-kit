@@ -1,0 +1,300 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-coupon-list",
+  "category": "crm",
+  "title": "&lt;iswc-coupon-list&gt;",
+  "titleHtml": false,
+  "description": "La lista de cupones: la vigencia, el estado, los usos y el historial de canje de cada uno.",
+  "storageKey": "coupons-iswc-coupon-list",
+  "events": [
+    {
+      "name": "iswc-coupon-list-load",
+      "detail": "{ total: number; visibles: number; canjes: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-coupon-list-filter",
+      "detail": "{ estado: string; busqueda: string; visibles: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-coupon-select",
+      "detail": "{ id: string; codigo: string; estado: string; usos: number; maxUsos: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente lista los cupones:",
+        "el codigo, el nombre, la vigencia, el estado, los usos y el historial de canje.",
+        "La barra de arriba filtra por estado y busca por codigo o por nombre.",
+        "Los datos llegan por las propiedades <code class=\"code\">coupons</code> y <code class=\"code\">redemptions</code>,",
+        "o se leen de la base de datos del navegador (motor de DER)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-coupon-list id=\"cupones\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-coupon-list>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:estado",
+              "label": "estado"
+            },
+            {
+              "control": "text",
+              "prop": "attr:busqueda",
+              "label": "busqueda"
+            },
+            {
+              "control": "text",
+              "prop": "attr:hoy",
+              "label": "hoy"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:filters",
+              "label": "filters"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:selectable",
+              "label": "selectable"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:historial",
+              "label": "historial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Los cupones y los canjes llegan por las propiedades: el codigo, la vigencia, los usos y el estado.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-coupon-list id=\"conDatos\" base=\"\" currency=\"COP\" decimals=\"0\" hoy=\"2026-12-13\"></iswc-coupon-list>",
+            "          <script type=\"module\">",
+            "            const lista = document.getElementById('conDatos');",
+            "            lista.coupons = [",
+            "              { id: 'CUP-1', codigo: 'BIENVENIDA20', nombre: 'Bienvenida', tipoDescuento: 'porcentaje', valor: 20, vigenciaDesde: '2026-12-01', vigenciaHasta: '2026-12-31', maxUsos: 100, usos: 3, estado: 'activo' },",
+            "              { id: 'CUP-2', codigo: 'NAVIDAD50', nombre: 'Navidad', tipoDescuento: 'porcentaje', valor: 50, vigenciaDesde: '2026-12-01', vigenciaHasta: '2026-12-25', maxUsos: 50, usos: 50, estado: 'activo' },",
+            "              { id: 'CUP-3', codigo: 'VERANO15', nombre: 'Verano', tipoDescuento: 'porcentaje', valor: 15, vigenciaDesde: '2026-06-01', vigenciaHasta: '2026-08-31', maxUsos: 0, usos: 12, estado: 'activo' },",
+            "            ];",
+            "            lista.redemptions = [",
+            "              { id: 'CA-1', cupon: 'BIENVENIDA20', clienteId: 'CLI-1', fecha: '2026-12-10 10:00', valor: 2000, estado: 'canjeado' },",
+            "              { id: 'CA-2', cupon: 'BIENVENIDA20', clienteId: 'CLI-2', fecha: '2026-12-12 18:40', valor: 3500, estado: 'canjeado' },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin cupones el componente avisa; con los filtros puestos avisa de que no hay nada que ver.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-coupon-list id=\"vacio\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-coupon-list>",
+            "            <iswc-coupon-list id=\"filtrado\" base=\"\" currency=\"COP\" decimals=\"0\" estado=\"agotado\"></iswc-coupon-list>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-coupon-list&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>coupons</code>",
+              "Los cupones: <code>{ id, codigo, nombre, tipoDescuento, valor, vigenciaDesde, vigenciaHasta, maxUsos, usos, estado }</code>."
+            ],
+            [
+              "<code>redemptions</code>",
+              "Los canjes: <code>{ id, cupon, clienteId, fecha, valor, estado }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se leen los cupones. Vacío = solo las propiedades. Por defecto, <code>iswc-coupon-list</code>."
+            ],
+            [
+              "<code>estado</code>",
+              "El estado que se ve (vacío = todos)."
+            ],
+            [
+              "<code>busqueda</code>",
+              "Lo que se busca en el código o en el nombre (vacío = todos)."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda (código ISO 4217)."
+            ],
+            [
+              "<code>decimals</code>",
+              "Los decimales del importe (0-6)."
+            ],
+            [
+              "<code>selectable</code>",
+              "Si los cupones se pueden picar."
+            ],
+            [
+              "<code>filters</code>",
+              "Si se ve la barra de filtros."
+            ],
+            [
+              "<code>historial</code>",
+              "Si se ve el historial de canje de cada cupón."
+            ],
+            [
+              "<code>hoy</code>",
+              "El día de referencia del estado (<code>YYYY-MM-DD</code>)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-coupon-list-load</code>",
+              "Se cargaron los cupones: <code>{ total, visibles, canjes }</code>."
+            ],
+            [
+              "<code>iswc-coupon-list-filter</code>",
+              "Se aplicaron los filtros: <code>{ estado, busqueda, visibles }</code>."
+            ],
+            [
+              "<code>iswc-coupon-select</code>",
+              "Se seleccionó un cupón: <code>{ id, codigo, estado, usos, maxUsos }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La lista de cupones:",
+          "la vigencia, el estado, los usos y el historial de canje."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>coupons</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los cupones: id, codigo, nombre, tipoDescuento, valor, vigenciaDesde, vigenciaHasta, maxUsos, usos y estado."
+          },
+          {
+            "name": "<code>redemptions</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los canjes: id, cupon, clienteId, fecha, valor y estado."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-coupon-list",
+            "desc": "La base de datos del navegador de la que se leen los cupones y los canjes."
+          },
+          {
+            "name": "<code>estado</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El estado que se ve (vacío = todos)."
+          },
+          {
+            "name": "<code>busqueda</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Lo que se busca en el código o en el nombre."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda (código ISO 4217)."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>selectable</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si los cupones se pueden picar."
+          },
+          {
+            "name": "<code>filters</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si se ve la barra de filtros."
+          },
+          {
+            "name": "<code>historial</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si se ve el historial de canje de cada cupón."
+          },
+          {
+            "name": "<code>hoy</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El día de referencia del estado (YYYY-MM-DD)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-coupon-list-load</code>",
+            "cuando": "Se cargaron los cupones. <code>detail: { total, visibles, canjes }</code>."
+          },
+          {
+            "evento": "<code>iswc-coupon-list-filter</code>",
+            "cuando": "Se aplicaron los filtros. <code>detail: { estado, busqueda, visibles }</code>."
+          },
+          {
+            "evento": "<code>iswc-coupon-select</code>",
+            "cuando": "Se seleccionó un cupón. <code>detail: { id, codigo, estado, usos, maxUsos }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

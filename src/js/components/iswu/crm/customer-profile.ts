@@ -5,6 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
+import { ENTIDAD_CANJES } from './utils/cupones.js';
 import type { CustomerData, CustomerOrder, CustomerProfileEventos, CustomerRedemption } from './schemas/customer-profile.schemas.js';
 import {
   accumulatedValue,
@@ -112,22 +113,6 @@ import css from 'iswc:css';
         clienteId: { type: 'string', length: 40 },
         fecha: { type: 'string', length: 40 },
         total: { type: 'float' },
-        estado: { type: 'string', length: 20 },
-      },
-    },
-  };
-
-  /** The redemptions of the customers (the same entity the testing page seeds). */
-  const ENTIDAD_CANJES = {
-    plural: 'canje',
-    singular: 'canje',
-    schema: {
-      columns: {
-        id: { type: 'string', pk: true, length: 40 },
-        clienteId: { type: 'string', length: 40 },
-        cupon: { type: 'string', length: 60 },
-        fecha: { type: 'string', length: 40 },
-        valor: { type: 'float' },
         estado: { type: 'string', length: 20 },
       },
     },

@@ -690,5 +690,9 @@
   {
     "tag": "iswc-branch-selector",
     "file": "../src/js/components/iswu/locales/branch-selector.json?v=687ded3a"
+  },
+  {
+    "tag": "iswc-coupon-list",
+    "file": "../src/js/components/iswu/crm/coupon-list.json?v=145a1a47"
   }
 ]
