@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La credencial de una integración · iswc-api-credentials</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la credencial: las integraciones de ejemplo y sus credenciales se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/helpers/floating.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-27JRRVBB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-4XOHBBEX.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-D5RPPHJO.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RWYZO5P4.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/api-credentials.min.mjs?v=xzj2o9">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=bo1u0x">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=i8vzv8"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la credencial: siembra las integraciones y sus credenciales en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-api-credentials');
+    await customElements.whenDefined('iswc-api-credentials');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador (la misma que usa el componente: `iswc-api-credentials`).
+    const BASE = 'iswc-api-credentials';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 80 },
+      integracion: { type: 'string', length: 80 },
+      valor: { type: 'string', length: 200 },
+      actualizado: { type: 'string', length: 40 },
+    };
+    const ENTIDADES = [
+      { plural: 'credenciales', singular: 'credencial', schema: { columns: { ...COLUMNAS } } },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const SIEMBRA = [
+      { id: 'stripe', integracion: 'stripe', valor: 'sk_live_51ABCDEF234567890xyz', actualizado: '2026-12-11T10:00:00.000Z' },
+      { id: 'openai', integracion: 'openai', valor: 'sk-proj-9876543210abcdef', actualizado: '2026-12-11T10:05:00.000Z' },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las credenciales de ejemplo.
+    const sembradas = await motor.listar('credenciales');
+    if (!sembradas.length) {
+      for (const fila of SIEMBRA) {
+        await motor.insertar('credenciales', { ...fila });
+      }
+    }
+    const credenciales = await motor.listar('credenciales');
+
+    // El registro: lo que ve la persona (lo que va ocurriendo).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+
+    // Un componente por credencial sembrada (cada uno carga la suya de la base de datos).
+    const ejemplos = document.querySelector('#ejemplos');
+    for (const fila of credenciales) {
+      const caja = document.createElement('div');
+      const etiqueta = document.createElement('p');
+      etiqueta.textContent = fila.integracion;
+      const campo = document.createElement('iswc-api-credentials');
+      campo.id = `ejemplo-${fila.integracion}`;
+      campo.setAttribute('integration', fila.integracion);
+      campo.setAttribute('label', `Clave de ${fila.integracion}`);
+      caja.appendChild(etiqueta);
+      caja.appendChild(campo);
+      ejemplos.appendChild(caja);
+    }
+
+    // Todos los componentes (los sembrados y los de estado) avisan de lo que ocurre.
+    for (const campo of document.querySelectorAll('iswc-api-credentials')) {
+      campo.addEventListener('iswc-credential-save', (e) => {
+        anotar(`guardada ${e.detail.integration} (${e.detail.actualizado})`);
+        window.ultimoEvento = { tipo: 'save', ...e.detail };
+      });
+      campo.addEventListener('iswc-credential-copy', (e) => {
+        anotar(e.detail.ok ? 'copiada' : 'la copia falló');
+        window.ultimoEvento = { tipo: 'copy', ...e.detail };
+      });
+      campo.addEventListener('iswc-credential-error', (e) => {
+        anotar(`error: ${e.detail.message}`);
+        window.ultimoError = { tipo: 'error', ...e.detail };
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseCredenciales = BASE;
+    globalThis.leerCredenciales = async () => await motor.listar('credenciales');
+
+    document.documentElement.dataset.apiCredentialsReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  .fila > div { display: flex; flex-direction: column; gap: .375em; }
+  p { margin: 0; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-color-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-api-credentials&gt;</code>: la credencial de una integración</h1>
+    <p>Las credenciales de ejemplo viven en la base de datos del navegador (motor de DER). Cada campo carga la suya, la enmascara, la copia al portapapeles y la vuelve a guardar.</p>
+  </header>
+
+  <section>
+    <h2>Las integraciones sembradas (una por fila)</h2>
+    <div class="fila" id="ejemplos"></div>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <div class="fila">
+      <div>
+        <p>Sin credencial (aún sin guardar):</p>
+        <iswc-api-credentials id="vacia" integration="nueva" label="Clave de la nueva"></iswc-api-credentials>
+      </div>
+      <div>
+        <p>En claro:</p>
+        <iswc-api-credentials id="clara" integration="stripe" reveal label="Clave de stripe"></iswc-api-credentials>
+      </div>
+      <div>
+        <p>Deshabilitada:</p>
+        <iswc-api-credentials id="deshabilitada" integration="stripe" disabled label="Clave de stripe"></iswc-api-credentials>
+      </div>
+      <div>
+        <p>Solo lectura:</p>
+        <iswc-api-credentials id="lectura" integration="stripe" readonly label="Clave de stripe"></iswc-api-credentials>
+      </div>
+      <div>
+        <p>Obligatoria:</p>
+        <iswc-api-credentials id="obligatoria" integration="nueva" required label="Clave de la nueva"></iswc-api-credentials>
+      </div>
+      <div>
+        <p>Sin integración (no hay dónde guardar):</p>
+        <iswc-api-credentials id="sin-integracion" label="Clave"></iswc-api-credentials>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

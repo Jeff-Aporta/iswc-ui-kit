@@ -657,6 +657,22 @@ consumen: la union, no la copia.
    `estadoIntegracion` (con el atributo `estado`), como la del formulario de reservas (`estadoReserva`). Con la
    prop llamada `estado`, la pieza se queda sin metodo para los custom states.
 
+### Paso 8 veinticuatro — Cuatro trampas de la credencial de una integracion (13-dic-2026, `componente-api-credentials`)
+
+1. **Todo lo que se busca por `id` dentro del shadow necesita ese `id`**: el `<p>` del aviso se buscaba con
+   `querySelector('#aviso')` pero la plantilla solo traia `class="aviso"` → el campo privado era `null` y el
+   `textContent` reventaba («Cannot set properties of null»). El error se escapa porque el `catch` del guardado
+   vuelve a pintar el MISMO aviso. Con un `id` en la plantilla, el aviso sale y el guardado funciona.
+2. **La credencial NO se enmascara con `<iswc-masked-input>`**: su patron descarta todo lo que no es alfanumerico
+   (`apply()` quita `-`, `_`, `=`) y una clave de API pierde simbolos. El campo va como `<iswc-input type="password">`
+   (la base de `<iswc-masked-input>`), con un boton de ver que pone `reveal` y la cola `••••abcd` como sufijo.
+3. **El `from` del `<iswc-copy-button>` se resuelve en el shadow del que cuelga**: el boton busca el destino con
+   `getRootNode()` (el shadow de la pieza), asi que `from="campo.value"` funciona si el `<iswc-input>` de dentro
+   tiene `id="campo"`. Asi la credencial no se copia en un atributo de otro elemento.
+4. **La carga de la credencial guardada es asincrona**: la e2e tiene que esperar a que el campo tenga la credencial
+   (`waitForFunction` sobre `el.value`) antes de escribir y de guardar; si no, el guardado ve una credencial vacia.
+   Y al cargar no se pisa lo que la persona escribio (`if (this.value) return;`).
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
