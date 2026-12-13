@@ -674,5 +674,9 @@
   {
     "tag": "iswc-fiscal-document-list",
     "file": "../src/js/components/iswu/fiscal/fiscal-document-list.json?v=fde04e71"
+  },
+  {
+    "tag": "iswc-reservation-board",
+    "file": "../src/js/components/iswu/reservas/reservation-board.json?v=40af7a04"
   }
 ]
