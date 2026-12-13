@@ -482,11 +482,9 @@ import css from 'iswc:css';
         m.textContent = meta;
         text.appendChild(m);
       }
-      const check = document.createElement('iswc-icon');
-      check.className = 'option__check';
-      check.setAttribute('icon', 'mdi:check');
-      check.setAttribute('aria-hidden', 'true');
-      opt.append(swatches, text, check);
+      // La opción elegida se marca con el realce (fondo), no con un icono de check:
+      // el icono ocupaba sitio y empujaba el texto.
+      opt.append(swatches, text);
       return opt;
     }
 

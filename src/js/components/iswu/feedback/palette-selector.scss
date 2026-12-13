@@ -159,8 +159,6 @@
 
   &[aria-selected="true"] {
     background: var(--iswc-brand-soft, color-mix(in srgb, var(--iswc-accent) 14%, transparent));
-
-    .option__check { visibility: visible; }
   }
 }
 
@@ -173,5 +171,4 @@
 .option__text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; line-height: 1.25; }
 .option__name { font-size: 0.875em; font-weight: 600; }
 .option__meta { overflow: hidden; font-size: 0.75em; color: var(--iswc-text-dim); white-space: nowrap; text-overflow: ellipsis; }
-.option__check { flex: none; width: 1em; height: 1em; visibility: hidden; }
 .empty { margin: 0; padding: 1em; font-size: 0.875em; text-align: center; color: var(--iswc-text-dim); &[hidden] { display: none; }; }
