@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El catálogo de productos con precio y disponibilidad · iswc-catalog-grid</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la grilla del catálogo: las categorías y los productos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AF5FJZTS.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/catalog/catalog-grid.min.mjs?v=m25sjh">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=v9l5te">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=wnh72j"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la grilla del catálogo: siembra las categorías y los productos de ejemplo en la base de datos
+  // del navegador (motor de DER por CDN, con el SHA pinado) y pinta la grilla con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-catalog-grid');
+    await customElements.whenDefined('iswc-catalog-grid');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (las categorías y los productos de ejemplo).
+    const BASE = 'iswc-demo-catalog-grid';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      nombre: { type: 'string', length: 80 },
+      categoria: { type: 'string', length: 60 },
+      precio: { type: 'number', length: 20 },
+      disponible: { type: 'number', length: 2 },
+      descripcion: { type: 'string', length: 160 },
+    };
+    const ENTIDADES = [
+      { plural: 'categorias', singular: 'categoria', schema: { columns: { ...COLUMNAS } } },
+      { plural: 'productos', singular: 'producto', schema: { columns: { ...COLUMNAS } } },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const CATEGORIAS = [
+      { id: 'c1', nombre: 'Entradas' },
+      { id: 'c2', nombre: 'Platos' },
+      { id: 'c3', nombre: 'Bebidas' },
+    ];
+    const PRODUCTOS = [
+      { id: 'p1', nombre: 'Bandeja de mariscos', categoria: 'Entradas', precio: 32000, disponible: 1, descripcion: 'Camarones, calamar y pescado con arroz' },
+      { id: 'p2', nombre: 'Empanadas de carne', categoria: 'Entradas', precio: 12000, disponible: 1, descripcion: 'Seis unidades' },
+      { id: 'p3', nombre: 'Sopa de lentejas', categoria: 'Entradas', precio: 18000, disponible: 0, descripcion: 'Ya no queda' },
+      { id: 'p4', nombre: 'Lomo a la parrilla', categoria: 'Platos', precio: 28000, disponible: 1, descripcion: 'Con guarnición' },
+      { id: 'p5', nombre: 'Arroz con pollo', categoria: 'Platos', precio: 22000, disponible: 1, descripcion: 'Porción personal' },
+      { id: 'p6', nombre: 'Limonada de la casa', categoria: 'Bebidas', precio: 8000, disponible: 1, descripcion: 'Botella de 500 ml' },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las categorías y los productos.
+    const sembradas = await motor.listar('productos');
+    if (!sembradas.length) {
+      for (const fila of CATEGORIAS) {
+        await motor.insertar('categorias', { ...fila });
+      }
+      for (const fila of PRODUCTOS) {
+        await motor.insertar('productos', { ...fila });
+      }
+    }
+
+    const categorias = await motor.listar('categorias');
+    const productos = await motor.listar('productos');
+
+    // Los productos, en la forma que entiende la grilla.
+    const paraGrilla = (filas) => filas.map((f) => ({
+      id: f.id,
+      nombre: f.nombre,
+      categoria: f.categoria,
+      precio: Number(f.precio ?? 0),
+      disponible: Number(f.disponible ?? 0) !== 0,
+      descripcion: f.descripcion ?? '',
+    }));
+
+    // La grilla principal: todos los productos de la base de datos.
+    const principal = document.querySelector('#principal');
+    principal.productos = paraGrilla(productos);
+
+    // La grilla del agotado: solo un producto, sin existencias.
+    const agotado = document.querySelector('#agotado');
+    agotado.productos = paraGrilla(productos.filter((f) => Number(f.disponible ?? 0) === 0));
+
+    // La grilla sin coincidencias: el filtro no deja nada.
+    const vacio = document.querySelector('#vacio');
+    vacio.productos = paraGrilla(productos);
+    vacio.setAttribute('search', 'zzzz');
+
+    // El registro: lo que ve la persona (el filtro y lo que elige).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const grilla of document.querySelectorAll('iswc-catalog-grid')) {
+      grilla.addEventListener('iswc-catalog-filter', (e) => {
+        anotar(`filtro: «${e.detail.search}» / ${e.detail.category || 'todas'} · quedan ${e.detail.count}`);
+      });
+      grilla.addEventListener('iswc-catalog-pick', (e) => {
+        anotar(`elegido: ${e.detail.producto.nombre}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseCatalogo = BASE;
+    globalThis.productosCatalogo = productos;
+    globalThis.categoriasCatalogo = categorias;
+    globalThis.leerProductosCatalogo = async () => await motor.listar('productos');
+
+    document.documentElement.dataset.catalogGridReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-catalog-grid&gt;</code>: el catálogo con precio y disponibilidad</h1>
+    <p>Las categorías y los productos viven en la base de datos del navegador (motor de DER). La grilla filtra por texto y por categoría, muestra el precio con su moneda y marca el agotado.</p>
+  </header>
+
+  <section>
+    <h2>La carta completa (los productos sembrados)</h2>
+    <iswc-catalog-grid id="principal" currency="COP" decimals="0"></iswc-catalog-grid>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>El agotado</h2>
+    <p>El producto sin existencias se marca y no se puede elegir.</p>
+    <iswc-catalog-grid id="agotado" currency="COP" decimals="0"></iswc-catalog-grid>
+  </section>
+
+  <section>
+    <h2>Sin coincidencias</h2>
+    <p>El filtro deja la lista vacía y el componente lo avisa.</p>
+    <iswc-catalog-grid id="vacio" currency="COP" decimals="0"></iswc-catalog-grid>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

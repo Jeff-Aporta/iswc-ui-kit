@@ -1,0 +1,217 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-catalog-grid",
+  "category": "catalog",
+  "title": "&lt;iswc-catalog-grid&gt;",
+  "titleHtml": false,
+  "description": "Grilla del catálogo: productos por categoría, con precio y disponibilidad, filtro por texto y la marca del agotado.",
+  "storageKey": "docs-iswc-catalog-grid",
+  "events": [
+    {
+      "name": "iswc-catalog-filter",
+      "detail": "{ search: string; category: string; count: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-catalog-pick",
+      "detail": "{ id: string; producto: ProductoCatalogo }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "Los productos por categoría, con su precio y su disponibilidad.",
+        "El filtro por texto y el de categoría se combinan, y el agotado se marca."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-catalog-grid id=\"carta\" currency=\"COP\" decimals=\"0\" productos='[{\"id\":\"p1\",\"nombre\":\"Bandeja de mariscos\",\"categoria\":\"Entradas\",\"precio\":32000,\"disponible\":true},{\"id\":\"p2\",\"nombre\":\"Lomo a la parrilla\",\"categoria\":\"Platos\",\"precio\":28000,\"disponible\":true},{\"id\":\"p3\",\"nombre\":\"Sopa de lentejas\",\"categoria\":\"Entradas\",\"precio\":18000,\"disponible\":false}]'></iswc-catalog-grid>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "number",
+              "prop": "attr:decimals",
+              "label": "decimals",
+              "min": 0,
+              "max": 6,
+              "step": 1
+            },
+            {
+              "control": "text",
+              "prop": "attr:search",
+              "label": "search"
+            },
+            {
+              "control": "text",
+              "prop": "attr:category",
+              "label": "category"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "El agotado se marca y no se puede elegir; sin coincidencias, avisa.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-catalog-grid currency=\"USD\" decimals=\"2\" productos='[{\"id\":\"p1\",\"nombre\":\"Cola de camarones\",\"categoria\":\"Entradas\",\"precio\":9.5,\"disponible\":true},{\"id\":\"p2\",\"nombre\":\"Cerveza\",\"categoria\":\"Entradas\",\"precio\":5,\"disponible\":false}]'></iswc-catalog-grid>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-catalog-grid&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>productos</code>",
+              "Los productos, en JSON: <code>{ id, nombre, categoria, precio, disponible }</code>."
+            ],
+            [
+              "<code>search</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El texto del filtro."
+            ],
+            [
+              "<code>category</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La categoría activa (vacío: todas)."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La moneda de los precios (USD)."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los decimales del precio (2)."
+            ],
+            [
+              "<code>empty-text</code>",
+              "El texto cuando el filtro deja la lista vacía."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-catalog-filter</code>",
+              "El filtro cambió. <code>detail: { search, category, count }</code>."
+            ],
+            [
+              "<code>iswc-catalog-pick</code>",
+              "Se eligió un producto. <code>detail: { id, producto }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Grilla del catálogo: los productos agrupados por categoría, con su precio y su",
+          "disponibilidad, el filtro por texto y la marca del agotado."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>productos</code>",
+            "type": "JSON",
+            "default": "[]",
+            "desc": "Los productos que se pintan."
+          },
+          {
+            "name": "<code>search</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El texto del filtro."
+          },
+          {
+            "name": "<code>category</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La categoría activa."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de los precios."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del precio."
+          },
+          {
+            "name": "<code>empty-text</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El texto cuando no queda nada."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-catalog-filter</code>",
+            "cuando": "El filtro cambió. <code>detail: { search, category, count }</code>."
+          },
+          {
+            "evento": "<code>iswc-catalog-pick</code>",
+            "cuando": "Se eligió un producto. <code>detail: { id, producto }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-catalog-grid currency=\"COP\" decimals=\"0\"></iswc-catalog-grid>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}
