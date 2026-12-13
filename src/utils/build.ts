@@ -50,6 +50,8 @@ const opts = {
     { archivo: 'view/tenant-selector/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // La página de prueba de la IA (el botón de IA abre el panel de conversación con el gráfico de la respuesta).
     { archivo: 'view/ai-tool/index.html', kit: VISTA_KIT, app: ['iswc-button', 'iswc-input', MODULO_ARRANQUE] },
+    // La página de prueba del panel de IA (la pregunta en lenguaje natural, la respuesta con su dato y su gráfico).
+    { archivo: 'view/ai-chat-panel/index.html', kit: VISTA_KIT, app: ['iswc-ai-chat-panel', 'iswc-button', 'iswc-input', MODULO_ARRANQUE] },
     // La página de prueba de la asignación de imágenes (la galería, la vista previa y la jerarquía).
     { archivo: 'view/media-assign/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // La página de prueba del campo de importe (moneda, decimales y el valor normalizado).

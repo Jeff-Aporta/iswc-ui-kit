@@ -1,0 +1,78 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-ai-chat-panel",
+  "category": "media",
+  "title": "&lt;iswc-ai-chat-panel&gt;",
+  "titleHtml": false,
+  "description": "El panel de pregunta y respuesta sobre los datos del negocio: la persona pregunta en lenguaje natural y la respuesta trae el dato y el gráfico que lo respalda. Es de solo lectura: no escribe en la base de datos.",
+  "storageKey": "docs-iswc-ai-chat-panel",
+  "styles": ".stage{max-width:40em}",
+  "events": [
+    {
+      "name": "iswc-ai-chat-question",
+      "detail": "{ pregunta: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-ai-chat-answer",
+      "detail": "{ pregunta: string; texto: string; series: unknown[] }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-ai-chat-error",
+      "detail": "{ mensaje: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": "La persona pregunta en lenguaje natural; la respuesta trae el dato y el gráfico que lo respalda. El panel lee la conversación de la base de datos del navegador y nunca escribe en ella.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"stage\"><iswc-ai-chat-panel id=\"panel\" base=\"\"></iswc-ai-chat-panel></div>",
+          "target": "#panel",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:base",
+              "label": "base"
+            },
+            {
+              "control": "text",
+              "prop": "attr:clave",
+              "label": "clave"
+            },
+            {
+              "control": "text",
+              "prop": "attr:titulo",
+              "label": "titulo"
+            },
+            {
+              "control": "text",
+              "prop": "attr:placeholder",
+              "label": "placeholder"
+            },
+            {
+              "control": "select",
+              "prop": "attr:grafico",
+              "label": "grafico",
+              "options": ["barras", "linea", "ninguno"],
+              "default": "barras"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Cómo contesta</strong>El panel pregunta con <code class=\"code\">iswc-ai-chat-question</code> y espera: la app lee los datos y contesta con <code class=\"code\">responder({ texto, series })</code>, y el panel pinta el dato con su gráfico.</iswc-callout>"
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"warning\"><strong slot=\"title\">Solo lectura</strong>El panel no escribe en la base de datos del navegador. La conversación la guarda <code class=\"code\">&lt;iswc-ai-tool&gt;</code> (o la app), y el panel la relee con <code class=\"code\">reload()</code>.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

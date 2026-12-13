@@ -528,6 +528,10 @@
     "file": "../src/js/components/iswm/media/ai-tool.json?v=0c2ff579"
   },
   {
+    "tag": "iswc-ai-chat-panel",
+    "file": "../src/js/components/iswm/media/ai-chat-panel.json?v=ab3878f6"
+  },
+  {
     "tag": "iswc-avatar",
     "file": "../src/js/components/iswm/media/avatar.json?v=5f950c72"
   },

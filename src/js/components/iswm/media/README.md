@@ -16,6 +16,7 @@ Multimedia: iconos, imagenes, video, audio y codigos.
 | `iswc-video-playlist` | Video Playlist | [video-playlist.md](video-playlist.md) |
 | `iswc-parallax-collage` | Parallax Collage | [parallax-collage.md](parallax-collage.md) |
 | `iswc-ai-tool` | AI Tool | [ai-tool.md](ai-tool.md) |
+| `iswc-ai-chat-panel` | AI Chat Panel | [ai-chat-panel.md](ai-chat-panel.md) |
 | `iswc-person` | Person | [person.md](person.md) |
 | `iswc-barcode` | Barcode | [barcode.md](barcode.md) |
 | `iswc-barcode-scanner` | Barcode Scanner | [barcode-scanner.md](barcode-scanner.md) |
@@ -48,6 +49,10 @@ del registro el 12-dic-2027), pero no es un componente publico.
 - El `.json` es el contrato que leen la galeria, el audit y el constructor de apps.
 - El SCSS entra por `@use 'iswc:css'` (el alias) o por el modulo compartido `kit`.
 - El `.ts` lleva la cabecera `// @contexto INDICE.md · <md del dominio>`.
+
+La familia de IA tiene UNA conversación y UN gráfico: los usa `<iswc-ai-tool>` (que escribe) y `<iswc-ai-chat-panel>`
+(que solo lee). El panel no dibuja su propio gráfico ni define su propia entidad: las toma de `utils/ai-grafico.ts` y de
+`utils/ai-conversacion.ts`.
 
 ## Guardianes
 
