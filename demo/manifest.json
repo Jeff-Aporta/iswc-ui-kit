@@ -221,7 +221,7 @@
   },
   {
     "tag": "iswc-option",
-    "file": "../src/js/components/iswu/forms/option.json?v=de33045c"
+    "file": "../src/js/components/iswu/forms/option.json?v=4be9ebdc"
   },
   {
     "tag": "iswc-pin-input",
@@ -245,7 +245,7 @@
   },
   {
     "tag": "iswc-select",
-    "file": "../src/js/components/iswu/forms/select.json?v=aa83db62"
+    "file": "../src/js/components/iswu/forms/select.json?v=aa6bc3f0"
   },
   {
     "tag": "iswc-signature",
