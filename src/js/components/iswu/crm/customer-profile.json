@@ -1,0 +1,229 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-customer-profile",
+  "category": "crm",
+  "title": "&lt;iswc-customer-profile&gt;",
+  "titleHtml": false,
+  "description": "La ficha del cliente: sus datos, el historial de compra, los canjes y el valor acumulado (las compras anuladas no suman).",
+  "storageKey": "docs-iswc-customer-profile",
+  "events": [
+    {
+      "name": "iswc-customer-load",
+      "detail": "{ customer: string; orders: number; redemptions: number; totalValue: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-customer-order",
+      "detail": "{ id: string; date: string; total: number; currency: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "La ficha pinta los datos del cliente, el historial de compra, los canjes y el valor acumulado.",
+        "Los datos vienen de la base de datos del navegador (motor de DER) o de las propiedades",
+        "<code class=\"code\">customerData</code>, <code class=\"code\">orders</code> y <code class=\"code\">redemptions</code>.",
+        "Las compras anuladas NO suman en el valor acumulado."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-customer-profile id=\"ficha\" customer=\"C-1\" base=\"\" currency=\"COP\" decimals=\"0\"></iswc-customer-profile>",
+            "          <p>Valor acumulado: <code class=\"code\" id=\"total\">—</code></p>"
+          ],
+          "target": "#ficha",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:customer",
+              "label": "customer"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "num",
+              "prop": "attr:decimals",
+              "label": "decimals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Sin base de datos, la ficha se pinta con lo que llega en las propiedades.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-customer-profile id=\"conDatos\" customer=\"C-1\" base=\"\" currency=\"COP\" decimals=\"0\"",
+            "            customer-data='{\"id\":\"C-1\",\"name\":\"Ana Restrepo\",\"document\":\"CC 1.234.567\",\"phone\":\"300 123 4567\",\"email\":\"ana@correo.co\",\"group\":\"Frecuente\",\"since\":\"2026-02-11\"}'",
+            "            orders='[{\"id\":\"O-3\",\"customerId\":\"C-1\",\"date\":\"2026-11-04\",\"total\":180000,\"state\":\"pagada\"},{\"id\":\"O-2\",\"customerId\":\"C-1\",\"date\":\"2026-09-20\",\"total\":95000,\"state\":\"pagada\"},{\"id\":\"O-1\",\"customerId\":\"C-1\",\"date\":\"2026-07-02\",\"total\":40000,\"state\":\"anulada\"}]'",
+            "            redemptions='[{\"id\":\"R-2\",\"customerId\":\"C-1\",\"coupon\":\"VERANO-2026\",\"date\":\"2026-10-01\",\"value\":25000,\"state\":\"canjeado\"}]'></iswc-customer-profile>"
+          ],
+          "target": "#conDatos"
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": [
+        "Un cliente sin compras: el historial lo dice y el valor acumulado es cero.",
+        "Un cliente que no existe: la ficha avisa que no hay cliente que mostrar."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-customer-profile id=\"sinCompras\" customer=\"C-2\" base=\"\" currency=\"COP\" decimals=\"0\"",
+            "              customer-data='{\"id\":\"C-2\",\"name\":\"Luis Vega\",\"document\":\"CC 9.876.543\"}'></iswc-customer-profile>",
+            "            <iswc-customer-profile id=\"sinCliente\" customer=\"C-9\" base=\"\"></iswc-customer-profile>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-customer-profile&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee la ficha. Vacío = solo las propiedades. Por defecto, <code>iswc-customer-profile</code>."
+            ],
+            [
+              "<code>customer</code>",
+              "El id del cliente que se muestra (vacío = el primero de la base de datos)."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La moneda de los importes. Por defecto, <code>USD</code>."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los decimales de los importes. Por defecto, <code>2</code>."
+            ],
+            [
+              "<code>customer-data</code>",
+              "El cliente (JSON), cuando la base de datos está vacía."
+            ],
+            [
+              "<code>orders</code>",
+              "Las compras del historial (JSON), cuando la base de datos está vacía."
+            ],
+            [
+              "<code>redemptions</code>",
+              "Los canjes (JSON), cuando la base de datos está vacía."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-customer-load</code>",
+              "Los datos se cargaron: <code>{ customer, orders, redemptions, totalValue }</code>."
+            ],
+            [
+              "<code>iswc-customer-order</code>",
+              "Se eligió una compra del historial: <code>{ id, date, total, currency }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La ficha del cliente: sus datos, el historial de compra, los canjes y el valor acumulado.",
+          "Las compras anuladas, canceladas o reembolsadas no suman en el valor acumulado."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-customer-profile",
+            "desc": "La base de datos del navegador de la que se lee la ficha."
+          },
+          {
+            "name": "<code>customer</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id del cliente que se muestra."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de los importes."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales de los importes."
+          },
+          {
+            "name": "<code>customer-data</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "El cliente (la semilla cuando la base de datos está vacía)."
+          },
+          {
+            "name": "<code>orders</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Las compras del historial (la semilla cuando la base de datos está vacía)."
+          },
+          {
+            "name": "<code>redemptions</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Los canjes (la semilla cuando la base de datos está vacía)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-customer-load</code>",
+            "cuando": "Los datos se cargaron. <code>detail: { customer, orders, redemptions, totalValue }</code>."
+          },
+          {
+            "evento": "<code>iswc-customer-order</code>",
+            "cuando": "Se eligió una compra del historial. <code>detail: { id, date, total, currency }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

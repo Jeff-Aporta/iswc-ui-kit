@@ -658,5 +658,9 @@
   {
     "tag": "iswc-cash-session",
     "file": "../src/js/components/iswu/cash/cash-session.json?v=98824035"
+  },
+  {
+    "tag": "iswc-customer-profile",
+    "file": "../src/js/components/iswu/crm/customer-profile.json?v=2d5b06ec"
   }
 ]

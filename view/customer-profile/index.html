@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ficha del cliente · iswc-customer-profile</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la ficha del cliente: los clientes, sus compras y sus canjes se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/crm/customer-profile.min.mjs?v=8twmjz">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=n92acf">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=nanwrz"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba de la ficha del cliente: siembra los clientes, sus compras y sus canjes en la base de
+  // datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (los clientes, sus compras y sus canjes). Las MISMAS entidades
+    // que usa el componente (si no, la segunda conexión se queda bloqueada).
+    const BASE = 'iswc-demo-crm';
+    const ENTIDADES = [
+      {
+        plural: 'cliente',
+        singular: 'cliente',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 80 },
+            documento: { type: 'string', length: 40 },
+            telefono: { type: 'string', length: 30 },
+            correo: { type: 'string', length: 80 },
+            grupo: { type: 'string', length: 60 },
+            desde: { type: 'string', length: 40 },
+          },
+        },
+      },
+      {
+        plural: 'orden',
+        singular: 'orden',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            clienteId: { type: 'string', length: 40 },
+            fecha: { type: 'string', length: 40 },
+            total: { type: 'float' },
+            estado: { type: 'string', length: 20 },
+          },
+        },
+      },
+      {
+        plural: 'canje',
+        singular: 'canje',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            clienteId: { type: 'string', length: 40 },
+            cupon: { type: 'string', length: 60 },
+            fecha: { type: 'string', length: 40 },
+            valor: { type: 'float' },
+            estado: { type: 'string', length: 20 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('cliente');
+    await motor.limpiar('orden');
+    await motor.limpiar('canje');
+
+    await motor.insertar('cliente', {
+      id: 'C-1',
+      nombre: 'Ana Restrepo',
+      documento: 'CC 1.234.567',
+      telefono: '300 123 4567',
+      correo: 'ana@correo.co',
+      grupo: 'Frecuente',
+      desde: '2026-02-11',
+    });
+    await motor.insertar('cliente', {
+      id: 'C-2',
+      nombre: 'Luis Vega',
+      documento: 'CC 9.876.543',
+      telefono: '310 222 3344',
+      correo: 'luis@correo.co',
+      grupo: 'Nuevo',
+      desde: '2026-11-20',
+    });
+
+    // Las compras de Ana: dos pagadas y una anulada (la anulada NO suma en el valor acumulado).
+    await motor.insertar('orden', {
+      id: 'O-3',
+      clienteId: 'C-1',
+      fecha: '2026-11-04',
+      total: 180000,
+      estado: 'pagada',
+    });
+    await motor.insertar('orden', {
+      id: 'O-2',
+      clienteId: 'C-1',
+      fecha: '2026-09-20',
+      total: 95000,
+      estado: 'pagada',
+    });
+    await motor.insertar('orden', {
+      id: 'O-1',
+      clienteId: 'C-1',
+      fecha: '2026-07-02',
+      total: 40000,
+      estado: 'anulada',
+    });
+    await motor.insertar('orden', {
+      id: 'O-4',
+      clienteId: 'C-2',
+      fecha: '2026-11-22',
+      total: 32000,
+      estado: 'pagada',
+    });
+
+    // Los canjes de Ana: uno canjeado y otro anulado.
+    await motor.insertar('canje', {
+      id: 'R-2',
+      clienteId: 'C-1',
+      cupon: 'VERANO-2026',
+      fecha: '2026-10-01',
+      valor: 25000,
+      estado: 'canjeado',
+    });
+    await motor.insertar('canje', {
+      id: 'R-1',
+      clienteId: 'C-1',
+      cupon: 'INVIERNO-2026',
+      fecha: '2026-08-15',
+      valor: 15000,
+      estado: 'anulado',
+    });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-customer-profile');
+    }
+    await customElements.whenDefined('iswc-customer-profile');
+
+    // El registro: lo que ve la persona (la carga y la compra elegida).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const pieza of document.querySelectorAll('iswc-customer-profile')) {
+      pieza.addEventListener('iswc-customer-load', (e) => {
+        anotar(`cargado: ${e.detail.customer} · compras ${e.detail.orders} · canjes ${e.detail.redemptions} · valor ${e.detail.totalValue}`);
+      });
+      pieza.addEventListener('iswc-customer-order', (e) => {
+        anotar(`compra: ${e.detail.id} · total ${e.detail.total}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseCrm = BASE;
+    globalThis.leerClientes = async () => await motor.listar('cliente');
+    globalThis.leerOrdenes = async () => await motor.listar('orden');
+    globalThis.leerCanjes = async () => await motor.listar('canje');
+    // Espera a que la pieza esté pintada (el modelo llega de la base, que es asíncrona).
+    const esperar = async (tiene, intentos = 80) => {
+      for (let i = 0; i < intentos; i++) {
+        const nodo = tiene();
+        if (nodo) return nodo;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return null;
+    };
+    globalThis.esperarFicha = async (id) => await esperar(() => {
+      const pieza = document.querySelector(id);
+      const perfil = pieza?.profile;
+      return perfil ? pieza : null;
+    });
+
+    document.documentElement.dataset.customerProfileReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-customer-profile&gt;</code>: la ficha del cliente</h1>
+    <p>Los datos del cliente, el historial de compra, los canjes y el valor acumulado. Los datos vienen de la base de datos del navegador (motor de DER): la base manda sobre las propiedades.</p>
+  </header>
+
+  <section>
+    <h2>La ficha de Ana (C-1)</h2>
+    <p>Tres compras (una anulada, que no suma) y dos canjes (uno anulado). El valor acumulado son las dos compras pagadas.</p>
+    <iswc-customer-profile id="principal" customer="C-1" base="iswc-demo-crm" currency="COP" decimals="0"></iswc-customer-profile>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>La ficha de Luis (C-2)</h2>
+    <p>Un cliente nuevo: una compra y ningún canje.</p>
+    <iswc-customer-profile id="segundo" customer="C-2" base="iswc-demo-crm" currency="COP" decimals="0"></iswc-customer-profile>
+  </section>
+
+  <section>
+    <h2>Sin base de datos (solo propiedades)</h2>
+    <p>La misma ficha pintada con lo que llega en las propiedades: el cliente, sus compras y sus canjes.</p>
+    <iswc-customer-profile id="propiedades" customer="C-3" base="" currency="COP" decimals="0"
+      customer-data='{"id":"C-3","name":"Marta Gómez","document":"CC 5.555.555","phone":"320 333 4455","email":"marta@correo.co","group":"Frecuente","since":"2026-03-05"}'
+      orders='[{"id":"O-9","customerId":"C-3","date":"2026-10-30","total":75000,"state":"pagada"}]'
+      redemptions='[{"id":"R-9","customerId":"C-3","coupon":"CUMPLE-2026","date":"2026-10-30","value":10000,"state":"canjeado"}]'></iswc-customer-profile>
+  </section>
+
+  <section>
+    <h2>Un cliente que no existe</h2>
+    <p>La ficha avisa que no hay cliente que mostrar.</p>
+    <iswc-customer-profile id="inexistente" customer="C-9" base="iswc-demo-crm"></iswc-customer-profile>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>
