@@ -151,7 +151,8 @@ riesgo (no se pierde nada) y el aviso no sale.
 
 El estado se recuerda en la base de datos del navegador (el motor de DER, por CDN con el SHA
 pinado): una fila con el estado y los pendientes. La base de datos manda cuando tiene fila; si no,
-manda la propiedad.
+manda la propiedad. Lo que pone la app por la propiedad tambien se guarda (el estado y los
+pendientes), salvo que la base ya tenga fila (entonces manda ella).
 
 ## Dependencias y componentes relacionados
 

@@ -88,8 +88,11 @@ import css from 'iswc:css';
     /** Si se puso en modo avión desde esta sesión (no se quita solo al volver la conexión). */
     #forzado = false;
 
-    /** Si ya se leyo la base de datos (para no leerla dos veces). */
+    /** Si ya se empezo a leer la base de datos (para no leerla dos veces). */
     #leido = false;
+
+    /** Si la carga de la base de datos ya termino (entonces se puede guardar). */
+    #cargado = false;
 
     /** La funcion de quitar los escuchas del navegador. */
     #soltarEscucha: (() => void) | null = null;
@@ -135,6 +138,7 @@ import css from 'iswc:css';
       this.#estado = normalizarEstado(this.estadoConexion || 'online');
       this.solicitarRender();
       this.#avisaCambio();
+      if (this.#cargado) void this.#guardar();
     }
 
     /** Los pendientes que se escriben en la propiedad cambian. */
@@ -144,6 +148,7 @@ import css from 'iswc:css';
       this.#pendientes = Math.max(0, Math.trunc(Number(this.pendientes) || 0));
       this.solicitarRender();
       this.#avisaCambio();
+      if (this.#cargado) void this.#guardar();
     }
 
     // ---- public API ---------------------------------------------------------
@@ -253,13 +258,14 @@ import css from 'iswc:css';
       if (this.#leido) return;
       this.#leido = true;
       const guardado = await leerEstado(this.base);
-      if (guardado) {
+      if (guardado && !this.#forzado) {
         this.#desdeBase = true;
         this.#estado = guardado.estado;
         this.#pendientes = guardado.pendientes;
         this.#forzado = guardado.estado === 'forced';
         this.solicitarRender();
       }
+      this.#cargado = true;
       this.emit('iswc-offline-load', {
         estado: this.#estado,
         pendientes: this.#pendientes,

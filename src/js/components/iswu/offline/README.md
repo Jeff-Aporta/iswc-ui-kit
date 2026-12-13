@@ -22,6 +22,7 @@ Conexión: el estado de la red de la app y el aviso del riesgo de perder informa
 - El aviso de riesgo sale cuando no hay conexion Y hay cambios sin sincronizar; con el modo avion sale siempre.
 - `estado` es un metodo de los custom states: la propiedad del estado de conexion se llama `estadoConexion`.
 - El estado se recuerda en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado). La entidad vive UNA sola vez en `utils/offline-der.ts`.
+- La fila de la base manda cuando hay fila; si no, manda la propiedad de la app (y lo que la app pone se guarda).
 - La logica pura (los estados, el icono y cuando hay riesgo) vive en `utils/offline-indicator.ts`: se prueba sin navegador.
 
 ## Documentos relacionados

@@ -9,6 +9,7 @@
 //   W-OFI-04  el estado se recuerda en la base de datos del navegador.
 //   W-OFI-05  el boton de modo avion pone y quita el modo avion (y avisa).
 //   W-OFI-06  el aviso propio (el slot) sustituye al texto del componente.
+//   W-OFI-07  el estado que pone la app se recuerda en la base de datos del navegador.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
 
@@ -132,6 +133,25 @@ export default definirPruebas([
     async correr({ expect }) {
       const propio = await aviso('#con-aviso');
       expect('sale el texto de la app', propio.includes('se guardan en el dispositivo'), `aviso="${propio}"`);
+    },
+  },
+  {
+    nombre: 'W-OFI-07 el estado que pone la app se recuerda en la base de datos',
+    categoria: 'what',
+    async correr({ expect }) {
+      await pagina!.evaluate(() => {
+        const el = document.querySelector('#propio') as (HTMLElement & Record<string, unknown>) | null;
+        if (!el) return;
+        el['pendientes'] = 6;
+      });
+      await pagina!.waitForTimeout(600);
+      const filas = await pagina!.evaluate(async () => {
+        const leer = (globalThis as unknown as { leerConexionPropiaDemo?: () => Promise<Record<string, unknown>[]> }).leerConexionPropiaDemo;
+        return leer ? await leer() : [];
+      });
+      expect('la base guarda los pendientes que puso la app', Number(filas[0]?.['pendientes']) === 6, `pendientes="${filas[0]?.['pendientes'] ?? ''}"`);
+      const pendientes = await texto('#propio', 'pendientes');
+      expect('la pastilla muestra los pendientes nuevos', pendientes.includes('6'), `texto="${pendientes}"`);
     },
   },
 ], {
