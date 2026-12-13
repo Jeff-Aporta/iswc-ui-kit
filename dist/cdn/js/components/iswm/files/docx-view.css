@@ -1,0 +1,1 @@
+:host{display:block;width:100%;box-sizing:border-box;color:var(--iswc-text, inherit)}.root{display:flex;flex-direction:column;height:100%}:host([height]) .root{height:var(--iswc-file-height)}iswc-empty-state{margin:.75em}.body{font:.95em/1.5 system-ui,sans-serif;white-space:normal;overflow:auto}.body :is(h1,h2,h3){margin:.8em 0 .35em}.body p{margin:.4em 0}
