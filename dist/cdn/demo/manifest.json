@@ -654,5 +654,9 @@
   {
     "tag": "iswc-cash-count",
     "file": "../src/js/components/iswu/cash/cash-count.json?v=6434c711"
+  },
+  {
+    "tag": "iswc-cash-session",
+    "file": "../src/js/components/iswu/cash/cash-session.json?v=98824035"
   }
 ]
