@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/layout/README.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
@@ -111,6 +111,38 @@ class IswcTableChip extends IswcReactive {
 
   override onDisconnected(): void {
     this.#motor = null;
+  }
+
+  /** El número cambió: si la pastilla vive de los atributos, se repinta con el nuevo. */
+  @watch('numero') alCambiarNumero(): void {
+    this.#sincronizarAtributos();
+  }
+
+  /** La capacidad cambió: si la pastilla vive de los atributos, se repinta con la nueva. */
+  @watch('capacidad') alCambiarCapacidad(): void {
+    this.#sincronizarAtributos();
+  }
+
+  /** Los comensales sentados cambiaron: si la pastilla vive de los atributos, se repinta con los nuevos. */
+  @watch('comensales') alCambiarComensales(): void {
+    this.#sincronizarAtributos();
+  }
+
+  /** El sector cambió: si la pastilla vive de los atributos, se repinta con el nuevo. */
+  @watch('sector') alCambiarSector(): void {
+    this.#sincronizarAtributos();
+  }
+
+  /** El estado cambió: si la pastilla vive de los atributos, se repinta con el nuevo. */
+  @watch('estadoMesa') alCambiarEstadoMesa(): void {
+    this.#sincronizarAtributos();
+  }
+
+  /** Sin fila en la base de datos, la pastilla vive de los atributos: si cambian, se repinta. */
+  #sincronizarAtributos(): void {
+    if (this.#desdeBase || !this.isConnected) return;
+    this.#modelo = this.#modeloDeAtributos();
+    this.solicitarRender();
   }
 
   override actualizado(): void {

@@ -109,6 +109,8 @@ No tiene slots: la mesa llega por atributos o por la base de datos.
 - La mesa reservada lleva la «R» a la vista (además del estado).
 - Con el atributo `mesa` (el id de la mesa), la pastilla lee esa mesa de la base de datos del navegador y manda
   sobre los atributos; si no la encuentra, se queda con los atributos.
+- Sin fila en la base de datos, la pastilla vive de los atributos: si cambian (el número, la capacidad, los
+  comensales, el sector o el estado), se repinta con los nuevos.
 - Un clic (o `Intro` con el foco en la pastilla) avisa de la mesa elegida con `iswc-table-chip-select`.
 
 ## Dependencias y componentes relacionados

@@ -42,6 +42,10 @@ Y también `componente-split-bill` (13-dic-2026, Ola 2): `<iswc-split-bill>` (la
 iguales —que suman EXACTAMENTE el total— o por monto, con el botón de completar lo que falta; el estado se guarda
 con el motor de DER del navegador).
 
+Y `componente-seat-panel` (13-dic-2026, Ola 3): `<iswc-seat-panel>` (el panel de una mesa: la abre y la cierra, le
+asigna el garzón y lista los comensales con su cuenta; la cuenta se suma con las reglas del carrito y todo se
+guarda con el motor de DER del navegador).
+
 ## Rutas por equipo
 
 | Recurso | Ruta |
@@ -278,6 +282,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    (igual que el plano del salón). Es de lectura: no escribe nada.
 
 
+
 ### Paso 8 septies — Tres trampas del tablero de la cocina (13-dic-2026, `componente-kds-board`)
 
 1. **El puerto 8851 de las e2e es COMPARTIDO entre agentes**: si otro esclavo tiene su e2e en marcha, el
@@ -292,6 +297,23 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 3. **Al marcar «listo» una comanda, la COMANDA entera solo queda guardada como lista si no le queda ningún ítem
    pendiente**: una comanda con ítems en dos estaciones sigue «pendiente» (sale de una columna, pero no de la
    otra). Para probar el guardado en la base, se usa una comanda con un solo ítem en una sola estación.
+
+
+### Paso 8 octies — Cuatro trampas del panel de mesa (13-dic-2026, `componente-seat-panel`)
+
+1. **La e2e que espera un aviso del registro tiene que mirar TODAS las anotaciones**: el registro acumula y una
+   acción puede emitir más de un evento (el de la acción y el de «cambió»), así que la ÚLTIMA anotación puede no
+   ser la que se espera. Se busca con
+   `Array.from(document.querySelectorAll('#log li')).some((li) => (li.textContent ?? '').includes(texto))`.
+2. **Una pieza que se pinta con los atributos NO se repinta sola al cambiarlos**: si su modelo se copia al
+   conectar, cambiar el atributo no llega al modelo. La pastilla de mesa lo vigila con `@watch` sobre el número,
+   la capacidad, los comensales, el sector y el estado (así el panel de mesa puede usarla en su cabecera).
+3. **La e2e tiene que ser IDEMPOTENTE**: el harness reintenta la prueba que sale roja y el reintento encuentra la
+   página en el estado que dejó el intento anterior (la mesa ya cerrada, el garzón ya cambiado). Cada prueba
+   deja la página en el estado que necesita antes de actuar (si la mesa no está abierta, se abre).
+4. **La fila guardada no pierde las columnas de otro motor**: el motor de DER (el de navegador) solo AÑADE las
+   columnas que falten al migrar; las que puso otra pieza (por ejemplo `garzon_id`) se quedan. Por eso la mesa
+   puede guardar el garzón aunque la pastilla de mesa no lo conozca.
 
 
 ## Si no hay red (el VPS sin salida)
