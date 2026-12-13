@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La pastilla de mesa: número, capacidad, sector y estado · iswc-table-chip</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba de la pastilla de mesa: las mesas se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/layout/table-chip.min.mjs?v=9x4gsc">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=vqll0u">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=xo9ybi"></script>
+<!-- iswc:precarga:fin -->
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  .salon { display: flex; gap: .75em; flex-wrap: wrap; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-table-chip&gt;</code>: la pastilla de una mesa</h1>
+    <p>Las mesas viven en la base de datos del navegador (motor de DER por CDN, con el SHA pinado). Cada pastilla dice el número de la mesa, su capacidad, su sector y su estado; la mesa reservada lleva la «R». Un clic avisa de la mesa elegida.</p>
+  </header>
+
+  <section>
+    <h2>Las mesas del salón (de la base de datos)</h2>
+    <div class="salon" id="mesas"></div>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Variantes</h2>
+    <div class="fila">
+      <div>
+        <p>Con comensales sentados (2 de 4):</p>
+        <iswc-table-chip id="con-comensales" numero="8" capacidad="4" comensales="2" sector="barra" estado="ocupada"></iswc-table-chip>
+      </div>
+      <div>
+        <p>Sin capacidad ni sector:</p>
+        <iswc-table-chip id="simple" numero="9" estado="libre"></iswc-table-chip>
+      </div>
+      <div>
+        <p>Sin número (la mesa vacía):</p>
+        <iswc-table-chip id="vacia" estado="reservada"></iswc-table-chip>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+
+<script type="module">
+  // La página de prueba de la pastilla: siembra las mesas del salón en la base de datos del navegador (motor de DER
+  // por CDN, con el SHA pinado) y pinta una pastilla por mesa.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la pastilla (las mesas del salón).
+    const BASE = 'iswc-demo-table-chip';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      numero: { type: 'string', length: 20 },
+      capacidad: { type: 'int' },
+      comensales: { type: 'int' },
+      sector: { type: 'string', length: 40 },
+      estado: { type: 'string', length: 20 },
+    };
+    const ENTIDADES = [{ plural: 'mesas', singular: 'mesa', schema: { columns: { ...COLUMNAS } } }];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Las mesas del salón: dos sectores y los tres estados (con la reservada del «R»).
+    const MESAS = [
+      { id: 'm1', numero: '1', capacidad: 2, comensales: 0, sector: 'terraza', estado: 'libre' },
+      { id: 'm2', numero: '2', capacidad: 4, comensales: 3, sector: 'terraza', estado: 'ocupada' },
+      { id: 'm3', numero: '3', capacidad: 4, comensales: 0, sector: 'terraza', estado: 'reservada' },
+      { id: 'm4', numero: '4', capacidad: 6, comensales: 0, sector: 'barra', estado: 'libre' },
+      { id: 'm5', numero: '5', capacidad: 6, comensales: 2, sector: 'barra', estado: 'ocupada' },
+      { id: 'm6', numero: '6', capacidad: 8, comensales: 0, sector: 'barra', estado: 'reservada' },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las mesas del salón.
+    const sembradas = await motor.listar('mesas');
+    if (!sembradas.length) {
+      for (const mesa of MESAS) {
+        await motor.insertar('mesas', { ...mesa });
+      }
+    }
+
+    // El log (lo que ve la persona: la mesa elegida).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+
+    // El componente se carga DESPUÉS de la siembra: así la pastilla lee la mesa de la base de datos.
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-table-chip');
+
+    // Una pastilla por mesa del salón (cada una lee su mesa de la base de datos).
+    const salon = document.querySelector('#mesas');
+    for (const mesa of MESAS) {
+      const chip = document.createElement('iswc-table-chip');
+      chip.setAttribute('base', BASE);
+      chip.setAttribute('mesa', mesa.id);
+      chip.setAttribute('data-mesa', mesa.id);
+      chip.addEventListener('iswc-table-chip-select', (e) => {
+        anotar(`elegida: ${e.detail.numero} · ${e.detail.estado} · sector ${e.detail.sector} · ${e.detail.capacidad} comensales`);
+      });
+      salon.appendChild(chip);
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseTableChip = BASE;
+    globalThis.mesasTableChip = MESAS;
+    globalThis.leerMesasTableChip = async () => await motor.listar('mesas');
+
+    // Las pastillas se leen de la base de datos al conectar: se espera a que todas tengan su número.
+    const esperarPastillas = async () => {
+      for (let intento = 0; intento < 100; intento += 1) {
+        const chips = Array.from(document.querySelectorAll('#mesas iswc-table-chip'));
+        const listas = chips.filter((chip) => {
+          const sombra = chip.shadowRoot;
+          const numero = sombra?.querySelector('.numero')?.textContent?.trim() ?? '';
+          return numero !== '';
+        });
+        if (chips.length === MESAS.length && listas.length === chips.length) return true;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return false;
+    };
+    await esperarPastillas();
+
+    document.documentElement.dataset.tableChipReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+</body>
+</html>

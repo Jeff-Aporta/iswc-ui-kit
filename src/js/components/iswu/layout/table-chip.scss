@@ -1,0 +1,84 @@
+@use 'kit' as *;
+/* <iswc-table-chip> — la pastilla de una mesa: número, capacidad, sector y estado (con la «R» de la reservada). */
+@use 'mixins' as *;
+
+:host {
+  display: inline-flex;
+  font-family: var(--iswc-font-family);
+  color: var(--iswc-text);
+  --_borde: var(--iswc-control-border);
+  --_fondo: var(--iswc-control-bg);
+  --_texto: var(--iswc-control-text);
+}
+
+/* La pastilla: el número manda y el resto va en letra pequeña. */
+.chip {
+  @include reset-boton;
+  box-sizing: border-box;
+  display: inline-grid;
+  gap: 0.1em;
+  min-inline-size: 3.5em;
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+  color: var(--_texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &[data-estado='ocupada'] {
+    border-color: var(--iswc-color-brand);
+    background: color-mix(in srgb, var(--iswc-color-brand) 14%, var(--iswc-bg-elev));
+  }
+
+  &[data-estado='reservada'] {
+    border-color: var(--iswc-color-warning);
+    background: color-mix(in srgb, var(--iswc-color-warning) 14%, var(--iswc-bg-elev));
+  }
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+/* La cabeza de la pastilla: el número y la «R» de la reservada. */
+.cabeza {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+
+/* Los datos de la mesa: la capacidad, el sector y el estado. */
+.datos {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: 0.72em;
+  line-height: 1.1;
+  color: var(--iswc-text-soft);
+}
+
+.numero {
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* La «R» de la mesa reservada. */
+.reserva {
+  font-size: 0.8em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--iswc-warning-text);
+}
+
+/* La capacidad (los comensales sentados sobre los que caben). */
+.capacidad {
+  font-variant-numeric: tabular-nums;
+}
+
+/* El sector de la mesa. */
+.sector {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

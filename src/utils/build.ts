@@ -56,6 +56,8 @@ const opts = {
     { archivo: 'view/money-input/index.html', kit: VISTA_KIT, app: ['iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del plano del salón (las mesas arrastrables, su estado y el filtro por sector).
     { archivo: 'view/floor-plan/index.html', kit: VISTA_KIT, app: ['iswc-floor-plan', MODULO_ARRANQUE] },
+    // La página de prueba de la pastilla de mesa (el número, la capacidad, el sector, el estado y la «R»).
+    { archivo: 'view/table-chip/index.html', kit: VISTA_KIT, app: ['iswc-table-chip', MODULO_ARRANQUE] },
     // La página de prueba de la grilla del catálogo (productos, precio, disponibilidad y el filtro por texto).
     { archivo: 'view/catalog-grid/index.html', kit: VISTA_KIT, app: ['iswc-catalog-grid', MODULO_ARRANQUE] },
     // La página de prueba del control de descuentos (la lista, el descuento aplicado y el total).

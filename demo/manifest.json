@@ -308,6 +308,10 @@
     "file": "../src/js/components/iswu/layout/floor-plan.json?v=a46d7efc"
   },
   {
+    "tag": "iswc-table-chip",
+    "file": "../src/js/components/iswu/layout/table-chip.json?v=824751d7"
+  },
+  {
     "tag": "iswc-grid-layout",
     "file": "../src/js/components/iswu/layout/grid-layout.json?v=56305817"
   },

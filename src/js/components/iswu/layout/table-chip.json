@@ -1,0 +1,199 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-table-chip",
+  "category": "layout",
+  "title": "&lt;iswc-table-chip&gt;",
+  "titleHtml": false,
+  "description": "La pastilla de una mesa: su número, su capacidad, su sector y su estado, con la «R» de la reservada.",
+  "storageKey": "docs-iswc-table-chip",
+  "events": [
+    {
+      "name": "iswc-table-chip-select",
+      "detail": "{ id: string; numero: string; capacidad: number; comensales: number; sector: string; estado: 'libre' | 'ocupada' | 'reservada' }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": [
+        "La pastilla de una mesa: el número manda y, debajo, la capacidad, el sector y el estado.",
+        "La mesa reservada lleva la <strong>«R»</strong>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-table-chip id=\"chip1\" numero=\"3\" capacidad=\"4\" sector=\"terraza\" estado=\"reservada\">",
+            "</iswc-table-chip>",
+            "<p class=\"lede\">Un clic en la pastilla avisa de la mesa elegida.</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Los tres estados del salón: libre, ocupada y reservada.",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>La capacidad se ve como «sentados / caben» cuando hay comensales sentados (por ejemplo <code>2/4</code>).</p>"
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Los datos llegan por atributos. Si se le dice qué mesa es (<code>mesa</code>), la pastilla la lee de la base de datos del navegador (motor de DER por CDN) y manda sobre los atributos.",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>La pastilla es de lectura: no guarda nada. Quien guarda la mesa es la pieza que la maneja.</p>"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>numero</code>",
+              "El número de la mesa."
+            ],
+            [
+              "<code>capacidad</code>",
+              "Cuántos comensales caben."
+            ],
+            [
+              "<code>comensales</code>",
+              "Cuántos comensales hay sentados."
+            ],
+            [
+              "<code>sector</code>",
+              "El sector de la mesa."
+            ],
+            [
+              "<code>estado</code>",
+              "El estado de la mesa: <code>libre</code>, <code>ocupada</code> o <code>reservada</code>."
+            ],
+            [
+              "<code>base</code>",
+              "Nombre de la base DER donde se lee la mesa."
+            ],
+            [
+              "<code>mesa</code>",
+              "El id de la mesa que se lee de la base (vacío = solo los atributos)."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-table-chip-select</code>",
+              "Se eligió la mesa. <code>detail: { id, numero, capacidad, comensales, sector, estado }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La pastilla de una mesa: su número, su capacidad, su sector y su estado, con la «R» de la reservada.",
+          "Los datos llegan por atributos o por la base de datos del navegador (motor de DER, por CDN)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>numero</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El número de la mesa (vacío = sin número)."
+          },
+          {
+            "name": "<code>capacidad</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "Cuántos comensales caben (0 = no se dice)."
+          },
+          {
+            "name": "<code>comensales</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "Cuántos comensales hay sentados (0 = no se dice)."
+          },
+          {
+            "name": "<code>sector</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El sector de la mesa (vacío = no se dice)."
+          },
+          {
+            "name": "<code>estado</code>",
+            "type": "string",
+            "default": "libre",
+            "desc": "El estado de la mesa: <code>libre</code>, <code>ocupada</code> o <code>reservada</code>."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-table-chip",
+            "desc": "Nombre de la base DER donde se lee la mesa."
+          },
+          {
+            "name": "<code>mesa</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id de la mesa que se lee de la base (vacío = solo los atributos)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-table-chip-select</code>",
+            "cuando": "Se eligió la mesa. <code>detail: { id, numero, capacidad, comensales, sector, estado }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-table-chip numero=\"3\" capacidad=\"4\" sector=\"terraza\" estado=\"reservada\"></iswc-table-chip>",
+          "```",
+          "```js",
+          "chip.addEventListener('iswc-table-chip-select', (e) => abrirFicha(e.detail.id));",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}
