@@ -3,6 +3,8 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
+import { jerarquiaDe } from '../_shared/jerarquia.js';
+import type { NodoJerarquia } from '../_shared/jerarquia.js';
 import { TenantSelectorPropsSchema } from './schemas/tenant-selector.schemas.js';
 import type {
   TenantChangeDetail,
@@ -41,7 +43,7 @@ const INICIAL: TenantSelectorProps = {
 };
 
 /** Un nodo de la jerarquía con su profundidad y su camino (raíz → nodo). */
-type NodoJerarquia = { opcion: TenantOpcion; profundidad: number; camino: TenantOpcion[] };
+type Nodo = NodoJerarquia<TenantOpcion>;
 
 class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
   static override tag = 'iswc-tenant-selector';
@@ -62,7 +64,7 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
     const { opciones, activa } = this.props;
     const opcion = opciones.find((o) => String(o.id) === valor);
     if (!opcion || String(activa) === valor) return;
-    const nodos = this.#jerarquia();
+    const nodos = jerarquiaDe(opciones);
     const nodo = nodos.get(String(opcion.id));
     emit<TenantChangeDetail>(this, 'iswc-tenant-change', {
       id: opcion.id,
@@ -71,44 +73,20 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
     });
   };
 
-  /** La jerarquía de las opciones: id → nodo con su profundidad y su camino (raíz → nodo). */
-  #jerarquia(): Map<string, NodoJerarquia> {
-    const opciones = this.props.opciones;
-    const porId = new Map(opciones.map((o) => [String(o.id), o]));
-    const nodos = new Map<string, NodoJerarquia>();
-    const resolver = (id: string, vistos: Set<string>): NodoJerarquia | null => {
-      const guardado = nodos.get(id);
-      if (guardado) return guardado;
-      const opcion = porId.get(id);
-      if (!opcion || vistos.has(id)) return null;
-      const padre = opcion.padreId == null ? undefined : porId.get(String(opcion.padreId));
-      const padreNodo = padre ? resolver(String(padre.id), new Set([...vistos, id])) : null;
-      const nodo: NodoJerarquia = {
-        opcion,
-        profundidad: padreNodo ? padreNodo.profundidad + 1 : 0,
-        camino: padreNodo ? [...padreNodo.camino, opcion] : [opcion],
-      };
-      nodos.set(id, nodo);
-      return nodo;
-    };
-    for (const opcion of opciones) resolver(String(opcion.id), new Set());
-    return nodos;
-  }
-
   /** La opción activa (o la primera, si no hay ninguna activa). */
-  #activa(opciones: TenantOpcion[], nodos: Map<string, NodoJerarquia>): NodoJerarquia | null {
+  #activa(opciones: TenantOpcion[], nodos: Map<string, Nodo>): Nodo | null {
     const id = String(this.props.activa ?? opciones[0]!.id);
     return nodos.get(id) ?? null;
   }
 
   /** La etiqueta de la opción en el desplegable: con la sangría de su nivel en la jerarquía. */
-  #etiqueta(nodo: NodoJerarquia): string {
+  #etiqueta(nodo: Nodo): string {
     const sangria = '— '.repeat(nodo.profundidad);
     return `${sangria}${nodo.opcion.nombre}`;
   }
 
   /** Qué datos cambian con el nodo (su alcance y su detalle). */
-  #alcanceTexto(nodo: NodoJerarquia | null): string {
+  #alcanceTexto(nodo: Nodo | null): string {
     if (!nodo) return '';
     const partes = [nodo.opcion.alcance ?? '', nodo.opcion.datos ?? ''].filter((p) => p.trim() !== '');
     return partes.join(' · ');
@@ -120,7 +98,7 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
       this.#root.replaceChildren(crearNodo('iswc-tag', { color: 'neutral', part: 'sin-opciones' }, sinOpciones));
       return;
     }
-    const nodos = this.#jerarquia();
+    const nodos = jerarquiaDe(opciones);
     const activa = this.#activa(opciones, nodos);
     const hayJerarquia = [...nodos.values()].some((n) => n.profundidad > 0);
     const verJerarquia = jerarquia === 'visible' || (jerarquia === 'auto' && hayJerarquia);

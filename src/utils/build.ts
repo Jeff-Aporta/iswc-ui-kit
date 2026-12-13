@@ -96,6 +96,8 @@ const opts = {
     { archivo: 'view/customer-profile/index.html', kit: VISTA_KIT, app: ['iswc-customer-profile', MODULO_ARRANQUE] },
     // La página de prueba de la agenda de reservas (las reservas del día, el filtro y la ficha).
     { archivo: 'view/reservation-board/index.html', kit: VISTA_KIT, app: ['iswc-reservation-board', MODULO_ARRANQUE] },
+    // La página de prueba del selector de local (la jerarquía de la cadena, la búsqueda y el aviso del alcance).
+    { archivo: 'view/branch-selector/index.html', kit: VISTA_KIT, app: ['iswc-branch-selector', MODULO_ARRANQUE] },
     // La página de prueba del documento fiscal (el QR, el folio, el CUFE, los datos del emisor y el botón de imprimir).
     { archivo: 'view/fiscal-document-view/index.html', kit: VISTA_KIT, app: ['iswc-fiscal-document-view', 'iswc-qrcode', MODULO_ARRANQUE] },
     // La página de prueba del selector de audiencia (el grupo, el segmento con su criterio y la audiencia que no incluye a nadie).

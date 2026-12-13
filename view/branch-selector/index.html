@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El selector de local · iswc-branch-selector</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del selector de local: los locales se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-IO477YKS.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-LG2NRZWY.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/locales/branch-selector.min.mjs?v=oi2tts">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=wb77sq">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=s6i1xm"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del selector de local: siembra la cadena, sus zonas y sus locales en la base de datos del
+  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el selector con su jerarquía, su búsqueda y su aviso.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-branch-selector');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de los locales (las filas: id, nombre, tipo, padre_id, codigo, estado...).
+    const BASE = 'iswc-demo-locales';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      nombre: { type: 'string', length: 80 },
+      tipo: { type: 'string', length: 20 },
+      padre_id: { type: 'string', length: 40 },
+      codigo: { type: 'string', length: 20 },
+      estado: { type: 'string', length: 20 },
+      alcance: { type: 'string', length: 120 },
+      datos: { type: 'string', length: 160 },
+    };
+    const ENTIDADES = [
+      { plural: 'locales', singular: 'local', schema: { columns: { ...COLUMNAS } } },
+      {
+        plural: 'selecciones_local',
+        singular: 'seleccion_local',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            local_id: { type: 'string', length: 40 },
+            actualizado: { type: 'string', length: 20 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Siembra (siempre): la e2e elige un local, así que la página deja la base como estaba.
+    await motor.limpiar('locales');
+    await motor.limpiar('selecciones_local');
+    const FILAS = [
+      { id: 'c-1', nombre: 'Cadena Norte', tipo: 'cadena', padre_id: '', alcance: 'toda la cadena', datos: '12 locales' },
+      { id: 'z-1', nombre: 'Zona Centro', tipo: 'zona', padre_id: 'c-1', alcance: 'los locales de la zona', datos: '4 locales' },
+      { id: 'z-2', nombre: 'Zona Norte', tipo: 'zona', padre_id: 'c-1', alcance: 'los locales de la zona', datos: '8 locales' },
+      { id: 'l-1', nombre: 'Local Centro', tipo: 'local', padre_id: 'z-1', codigo: 'SUC-03', estado: 'activo', alcance: 'solo este local', datos: 'ventas, mesas y caja' },
+      { id: 'l-2', nombre: 'Local Plaza', tipo: 'local', padre_id: 'z-1', codigo: 'SUC-04', estado: 'activo', alcance: 'solo este local', datos: 'ventas y mesas' },
+      { id: 'l-3', nombre: 'Local Estación', tipo: 'local', padre_id: 'z-2', codigo: 'SUC-07', estado: 'inactivo', alcance: 'solo este local', datos: 'ventas y delivery' },
+    ];
+    for (const fila of FILAS) await motor.insertar('locales', { ...fila });
+
+    // El selector con la base de datos (la cadena, sus zonas y sus locales).
+    const selector = document.createElement('iswc-branch-selector');
+    selector.setAttribute('id', 'selector');
+    selector.setAttribute('base', BASE);
+
+    // Un selector SIN base de datos: los locales llegan por la propiedad.
+    const semilla = document.createElement('iswc-branch-selector');
+    semilla.setAttribute('id', 'semilla');
+    semilla.setAttribute('base', '');
+    semilla.setAttribute('alcance', 'visible');
+    semilla.setAttribute('locales', JSON.stringify([
+      { id: 'c-9', nombre: 'Cadena Sur', tipo: 'cadena', alcance: 'toda la cadena', datos: '6 locales' },
+      { id: 'z-9', nombre: 'Zona Sur', tipo: 'zona', padreId: 'c-9', alcance: 'los locales de la zona', datos: '3 locales' },
+      { id: 'l-9', nombre: 'Local Rio', tipo: 'local', padreId: 'z-9', codigo: 'SUC-11', alcance: 'solo este local', datos: 'ventas y caja' },
+    ]));
+
+    // Un selector SIN locales (el aviso de que no hay nada que mostrar).
+    const vacio = document.createElement('iswc-branch-selector');
+    vacio.setAttribute('id', 'vacio');
+    vacio.setAttribute('base', '');
+    vacio.setAttribute('locales', '[]');
+
+    // El registro (lo que ve el usuario: qué local se eligió y con qué alcance).
+    const log = document.getElementById('log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    const eventos = [];
+    for (const pieza of [selector, semilla, vacio]) {
+      pieza.addEventListener('iswc-branch-load', (e) => {
+        eventos.push({ tipo: 'load', id: pieza.getAttribute('id'), total: e.detail.total, origen: e.detail.origen });
+      });
+      pieza.addEventListener('iswc-branch-change', (e) => {
+        eventos.push({ tipo: 'change', id: pieza.getAttribute('id'), local: e.detail.id, nombre: e.detail.nombre, jerarquia: e.detail.jerarquia, alcance: e.detail.alcance });
+        anotar(`${pieza.getAttribute('id')}: ${e.detail.nombre} (${e.detail.jerarquia.join(' > ')}) — ${e.detail.alcance}`);
+      });
+    }
+
+    document.getElementById('selector-caja').append(selector);
+    document.getElementById('semilla-caja').append(semilla);
+    document.getElementById('vacio-caja').append(vacio);
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseLocales = BASE;
+    globalThis.eventosLocales = eventos;
+    globalThis.leerSeleccionDemo = async () => await motor.listar('selecciones_local');
+
+    document.documentElement.dataset.selectorReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-branch-selector&gt;</code>: el selector de local de una cadena</h1>
+    <p>Los locales viven en la base de datos del navegador (motor de DER). El selector pinta la jerarquía (la cadena, sus zonas y sus locales), deja buscar por nombre o por código y avisa del alcance de los datos: qué se ve al cambiar de local. La elección se guarda en la base de datos.</p>
+  </header>
+
+  <section>
+    <h2>La cadena (con la base de datos)</h2>
+    <div id="selector-caja"></div>
+  </section>
+
+  <section>
+    <h2>Los locales en la propiedad (sin base de datos)</h2>
+    <div id="semilla-caja"></div>
+  </section>
+
+  <section>
+    <h2>Una cadena sin locales</h2>
+    <div id="vacio-caja"></div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

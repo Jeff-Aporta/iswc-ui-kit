@@ -1,0 +1,71 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-branch-selector",
+  "category": "locales",
+  "title": "&lt;iswc-branch-selector&gt;",
+  "titleHtml": false,
+  "description": "El selector de local de una cadena: la jerarquía (cadena, zona y local) y el aviso del alcance de los datos.",
+  "storageKey": "docs-iswc-branch-selector",
+  "events": [
+    {
+      "name": "iswc-branch-load",
+      "detail": "{ total, origen }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-branch-change",
+      "detail": "BranchChangeDetail",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "El selector de local de una cadena: la lista con la jerarquía (la cadena, sus zonas y sus locales), el camino del nodo activo y el aviso del alcance de los datos (qué se ve al cambiar de local).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-branch-selector id=\"s\"></iswc-branch-selector>"
+          ],
+          "target": "#s",
+          "controls": [
+            {
+              "control": "json",
+              "prop": "props:locales",
+              "label": "locales",
+              "default": "[\n  {\n    \"id\": \"c-1\",\n    \"nombre\": \"Cadena Norte\",\n    \"tipo\": \"cadena\",\n    \"alcance\": \"toda la cadena\",\n    \"datos\": \"12 locales\"\n  },\n  {\n    \"id\": \"z-1\",\n    \"nombre\": \"Zona Centro\",\n    \"tipo\": \"zona\",\n    \"padreId\": \"c-1\",\n    \"alcance\": \"los locales de la zona\",\n    \"datos\": \"4 locales\"\n  },\n  {\n    \"id\": \"l-1\",\n    \"nombre\": \"Local Centro\",\n    \"tipo\": \"local\",\n    \"padreId\": \"z-1\",\n    \"codigo\": \"SUC-03\",\n    \"alcance\": \"solo este local\",\n    \"datos\": \"ventas, mesas y caja\"\n  }\n]"
+            },
+            {
+              "control": "text",
+              "prop": "props:activa",
+              "label": "activa"
+            },
+            {
+              "control": "select",
+              "prop": "props:alcance",
+              "label": "alcance",
+              "options": ["auto", "visible", "oculta"],
+              "default": "auto"
+            },
+            {
+              "control": "text",
+              "prop": "attr:etiqueta",
+              "label": "etiqueta"
+            },
+            {
+              "control": "text",
+              "prop": "props:busqueda",
+              "label": "busqueda"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>En la cabecera de una app con varios locales de una misma cadena.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Cuándo no</strong>Para elegir el cliente de la app: eso es <code>iswc-tenant-selector</code>.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}
