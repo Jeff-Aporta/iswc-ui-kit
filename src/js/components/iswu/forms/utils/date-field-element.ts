@@ -3,9 +3,9 @@ import { SectionField } from './date-field-core.js';
 import { splitDateTime, uses12Hour } from './date-utils.js';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import type { DateFieldKind, DefineDateFieldOpts, DateFieldEventos } from "../schemas/date-field-element.schemas";
+import type { DateFieldKind, DefineDateFieldOpts, DateFieldEventos } from "../schemas.ts";
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
 /**

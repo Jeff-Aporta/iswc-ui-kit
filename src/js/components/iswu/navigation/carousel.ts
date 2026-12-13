@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import type { CarouselEventos } from './schemas/carousel.schemas.js';
+import { type CarouselEventos } from './schemas.ts';
 
 /**
  * <iswc-carousel> + <iswc-carousel-item> — Web Components (vanilla, zero dependencies).

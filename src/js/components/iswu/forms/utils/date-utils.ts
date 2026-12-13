@@ -8,7 +8,7 @@
  */
 
 import { formato, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import type { ClockTime, WeekdayLabelsOpts, MonthLabelsOpts, FormatDateOpts, FormatTimeOpts } from "../schemas/date-utils.schemas";
+import type { ClockTime, WeekdayLabelsOpts, MonthLabelsOpts, FormatDateOpts, FormatTimeOpts } from "../schemas.ts";
 
 export const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 export const ISO_TIME = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/;

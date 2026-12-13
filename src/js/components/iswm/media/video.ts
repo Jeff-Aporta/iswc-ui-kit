@@ -5,9 +5,8 @@ import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs
 // El componente vive en esta LIB (no en el núcleo): se pide por su ruta RELATIVA.
 import '../../iswu/actions/check-icon-button';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
-import type { IswcCheckIconButton } from "./schemas/video.schemas.js";
+import { type IswcCheckIconButton, type VideoEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { VideoEventos } from './schemas/video.schemas.js';
 
 /**
  * <iswc-video> — Web Component (vanilla).

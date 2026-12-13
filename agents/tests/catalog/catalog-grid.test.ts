@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { categoriasDe, filtrarProductos, normalizarTexto } from '../../../src/js/components/iswu/catalog/utils/catalogo.ts';
-import type { ProductoCatalogo } from '../../../src/js/components/iswu/catalog/schemas/catalog-grid.schemas.ts';
+import { type ProductoCatalogo } from '../../../src/js/components/iswu/catalog/schemas.ts';
 
 const RAIZ = Deno.cwd();
 

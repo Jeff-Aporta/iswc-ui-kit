@@ -8,7 +8,7 @@
  */
 
 import { prettyHtml, softFormat, dedent, formatDiff } from '@jeff-aporta/iswc-base/core/code.min.mjs';
-import type { CodeFormatConfig, NormalizedFormatConfig } from "../schemas/code-format.schemas";
+import type { CodeFormatConfig, NormalizedFormatConfig } from "../schemas.ts";
 
 export const DEFAULT_FORMAT: CodeFormatConfig = Object.freeze({
   tabWidth: 2,

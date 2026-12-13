@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import './button.js';
 import css from 'iswc:css';
-import type { FabEventos } from './schemas/fab.schemas.js';
+import { type FabEventos } from './schemas.ts';
 
 /**
  * <iswc-fab> — Floating Action Button (vanilla, zero dependencies).

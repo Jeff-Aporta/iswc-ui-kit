@@ -6,7 +6,7 @@
  * Es la UNICA implementacion de estas reglas: el componente las usa y las pruebas las comprueban sin
  * necesitar un navegador.
  */
-import type { EstadoOrden, Pago } from '../schemas/order-void.schemas.js';
+import { type EstadoOrden, type Pago } from '../schemas.ts';
 
 /** Los estados de la orden. */
 export const ESTADOS_ORDEN = ['abierta', 'cerrada', 'anulada'] as const;

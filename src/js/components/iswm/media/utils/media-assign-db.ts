@@ -13,7 +13,7 @@
  * El motor se carga LAZILY (import dinámico) y se comparte con el resto del plugin (ver `base/der-navegador.ts`).
  */
 import { motorDer, type MotorDer } from '../../../../base/der-navegador.js';
-import type { MediaAsignacion } from '../schemas/media-assign.schemas.js';
+import { type MediaAsignacion } from '../schemas.ts';
 
 /** Las columnas de la fila de una asignación. */
 const COLUMNAS = {

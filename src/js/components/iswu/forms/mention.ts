@@ -4,7 +4,7 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import './input.js';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import type { MentionEventos } from './schemas/mention.schemas.js';
+import { type MentionEventos } from './schemas.ts';
 
 /**
  * <iswc-mention> — Input con autocompletado al tipear @usuario o #etiqueta.

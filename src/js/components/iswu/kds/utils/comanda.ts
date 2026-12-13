@@ -7,7 +7,7 @@
  * la línea de comanda (`<iswc-ticket-item-row>`) hablen de la MISMA tabla `comanda_items`: una sola
  * definición.
  */
-import type { EstadoItem, LineaComanda } from '../schemas/ticket-item-row.schemas.js';
+import { type EstadoItem, type LineaComanda } from '../schemas.ts';
 
 /** La entidad de las estaciones de la cocina (la columna de cada estación del tablero). */
 export const ENTIDAD_ESTACIONES = {

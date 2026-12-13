@@ -3,12 +3,12 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type CatalogGridEventos, type ProductoCatalogo } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
 import { categoriasDe, filtrarProductos } from './utils/catalogo.js';
 import '../forms/input.js';
 import css from 'iswc:css';
-import type { CatalogGridEventos, ProductoCatalogo } from './schemas/catalog-grid.schemas.js';
 
 /**
  * `<iswc-catalog-grid>` — la grilla del catálogo: los productos agrupados por categoría, con su precio y su

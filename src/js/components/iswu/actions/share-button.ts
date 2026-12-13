@@ -4,7 +4,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { sharePayload } from './utils/web-share.js';
 import css from 'iswc:css';
-import type { ShareButtonEventos } from './schemas/share-button.schemas.js';
+import { type ShareButtonEventos } from './schemas.ts';
 
 /**
  * <iswc-share-button> — Web Share API; si el SO no tiene share, copia al portapapeles.

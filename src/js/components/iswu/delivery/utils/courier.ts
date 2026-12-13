@@ -6,7 +6,7 @@
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
 import { sentAt } from '../../_shared/tiempo.js';
-import type { Courier, CourierFilter, CourierState } from '../schemas/courier-list.schemas.js';
+import { type Courier, type CourierFilter, type CourierState } from '../schemas.ts';
 
 /** The states of a courier (the order of the list: the free ones first). */
 export const COURIER_STATES: readonly CourierState[] = ['available', 'busy', 'resting', 'offline'];

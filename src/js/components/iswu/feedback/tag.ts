@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import type { TagEventos } from './schemas/tag.schemas.js';
+import { type TagEventos } from './schemas.ts';
 
 /**
  * <iswc-tag> — Web Component (vanilla).

@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import type { ScrollerEventos } from './schemas/scroller.schemas.js';
+import { type ScrollerEventos } from './schemas.ts';
 
 /**
  * <iswc-scroller> — Web Component (vanilla, zero dependencies).

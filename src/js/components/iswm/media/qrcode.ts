@@ -3,7 +3,7 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import type { QrcodeEstado, QrcodeEventos, QRInstance, QRLib } from './schemas/qrcode.schemas.js';
+import { type QrcodeEstado, type QrcodeEventos, type QRInstance, type QRLib } from './schemas.ts';
 import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from './utils/qrcode-mesas.js';
 
 /**

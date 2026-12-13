@@ -21,7 +21,7 @@ import '../actions/dropdown';
 import './month-calendar.js';
 import './year-calendar.js';
 import css from 'iswc:css';
-import type { DatePickerEventos } from './schemas/date-picker.schemas.js';
+import { type DatePickerEventos } from './schemas.ts';
 /**
  * <iswc-date-picker> — Calendario inline (equivalente a DateCalendar de MUI X).
  *

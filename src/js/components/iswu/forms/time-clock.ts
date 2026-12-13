@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/time-clock.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { formatTime, from12Hour, pad, parseTime, to12Hour, toTime, uses12Hour } from './utils/date-utils.js';
-import type { Meridiem, OptionInput, ParsedTime, RingItem, View, CommitOpts, PickOpts, TimeClockEventos } from './schemas/time-clock.schemas.js';
+import { type Meridiem, type OptionInput, type ParsedTime, type RingItem, type TimeClockView as View, type CommitOpts, type PickOpts, type TimeClockEventos } from './schemas.ts';
 import css from 'iswc:css';
 
 /**

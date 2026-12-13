@@ -1,15 +1,15 @@
 // @contexto INDICE.md · src/js/components/iswu/layout/README.md
 /**
  * Playground <iswc-heading>: level / color / mix / mix-with / size / texto.
- * @param {import('@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.ts').PreviewMountContext} ctx
+ * @param {import('@jeff-aporta/iswc-base/previews/_kit/schemas.ts').PreviewMountContext} ctx
  */
 
 /** `<iswc-heading>` con `level`, `color`, `mix`, `mixWith`, `size`. */
 
 /** Input element con `value`/`checked`/`disabled` y `textContent`. */
 
-import type { _HeadingLike, _InputLike } from "../schemas/heading.preview.schemas";
-export async function mount(ctx: import('@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.ts').PreviewMountContext): Promise<void> {
+import type { _HeadingLike, _InputLike } from "../schemas.ts";
+export async function mount(ctx: import('@jeff-aporta/iswc-base/previews/_kit/schemas.ts').PreviewMountContext): Promise<void> {
   const root = ctx.main;
   const el = root.querySelector<HTMLElement>('#hdLive') as _HeadingLike | null;
   if (!el) return;

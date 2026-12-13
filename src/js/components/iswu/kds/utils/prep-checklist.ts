@@ -6,7 +6,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban sin
  * necesidad de un navegador.
  */
-import type { PrepPoint, PrepRecipe } from '../schemas/prep-checklist.schemas.js';
+import { type PrepPoint, type PrepRecipe } from '../schemas.ts';
 
 /** Un texto (lo que sea) como cadena limpia. */
 function texto(valor: unknown): string {

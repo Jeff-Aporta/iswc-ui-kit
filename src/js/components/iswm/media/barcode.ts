@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
 import css from 'iswc:css';
-import type { BarcodeEventos } from './schemas/barcode.schemas.js';
+import { type BarcodeEventos } from './schemas.ts';
 
 /**
  * <iswc-barcode> — Generador de códigos de barras en SVG.

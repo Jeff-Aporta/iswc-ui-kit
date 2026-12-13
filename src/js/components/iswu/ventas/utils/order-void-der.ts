@@ -13,7 +13,7 @@
  */
 import { motorDer } from '../../../../base/der-navegador.js';
 import { normalizarPagos } from './order-void.js';
-import type { Anulacion, Pago } from '../schemas/order-void.schemas.js';
+import { type Anulacion, type Pago } from '../schemas.ts';
 
 /** Las columnas de la fila con la anulacion. */
 export const COLUMNAS_ANULACION = {

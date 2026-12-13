@@ -4,11 +4,9 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { getNumberAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { PaginationTextosSchema } from './schemas/pagination.schemas.js';
-import type { PaginationChangeDetail, PaginationSizeDetail, PaginationTextos } from './schemas/pagination.schemas.js';
+import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos } from './schemas.ts';
 import '../forms/select';
 import css from 'iswc:css';
-import type { PaginationEventos } from './schemas/pagination.schemas.js';
 
 /**
  * <iswc-pagination> — paginación numérica: pista de números desplazable (flechas, Shift+rueda, arrastre táctil) y selector

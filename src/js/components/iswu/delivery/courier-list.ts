@@ -3,7 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type Courier, type CourierFilter, type CourierListEventos, type CourierState } from './schemas.ts';
 import {
   COURIER_FILTERS,
   filterCouriers,
@@ -11,7 +12,6 @@ import {
   normalizeCouriers,
   sortCouriers,
 } from './utils/courier.js';
-import type { Courier, CourierFilter, CourierListEventos, CourierState } from './schemas/courier-list.schemas.js';
 import css from 'iswc:css';
 
 /**

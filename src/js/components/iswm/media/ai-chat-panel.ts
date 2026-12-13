@@ -3,14 +3,13 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type AiMensaje, type AiSerie, type AiChatEventos } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
 import '../../iswu/actions/button';
 import '../../iswu/forms/input';
 import { listarMensajes } from './utils/ai-conversacion.js';
 import { graficoDe } from './utils/ai-grafico.js';
-import type { AiMensaje, AiSerie } from './schemas/ai-tool.schemas.js';
-import type { AiChatEventos } from './schemas/ai-chat-panel.schemas.js';
 import css from 'iswc:css';
 
 registrarTerminos('es', {

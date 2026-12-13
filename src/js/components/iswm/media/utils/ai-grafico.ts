@@ -7,7 +7,7 @@
  * barras o la línea, la rejilla y las etiquetas. Los colores salen de los tokens `--iswc-chart-*`.
  */
 import { niceTicks, scaleBand, scaleLinear, svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { AiSerie } from '../schemas/ai-tool.schemas.js';
+import { type AiSerie } from '../schemas.ts';
 
 /** El tipo de gráfico que se pinta. */
 export type TipoGrafico = 'barras' | 'linea';

@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, normalizeIntent } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import type { ToastItemEventos } from './schemas/toast-item.schemas.js';
+import { type ToastItemEventos } from './schemas.ts';
 
 /**
  * <iswc-toast-item> — Web Component (vanilla).

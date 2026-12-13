@@ -6,7 +6,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
-import type { CustomerData, CustomerOrder, CustomerRedemption } from '../schemas/customer-profile.schemas.js';
+import { type CustomerData, type CustomerOrder, type CustomerRedemption } from '../schemas.ts';
 
 /** The states of an order that DO NOT count for the accumulated value. */
 export const ORDENES_ANULADOS = ['anulada', 'anulado', 'cancelada', 'cancelado', 'reembolsada', 'reembolsado'] as const;

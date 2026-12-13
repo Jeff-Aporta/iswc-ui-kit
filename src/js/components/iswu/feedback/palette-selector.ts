@@ -4,7 +4,7 @@ import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { PALETTES, PALETTE_FAMILIES, paletteSeeds } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
 import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
-import type { Palette, PaletteCruda, PaletteSelectorEventos } from "./schemas/palette-selector.schemas.js";
+import { type Palette, type PaletteCruda, type PaletteSelectorEventos } from './schemas.ts';
 import css from 'iswc:css';
 
 /**

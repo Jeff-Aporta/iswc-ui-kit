@@ -5,7 +5,7 @@
 
 /** Tipado del payload que espera `navigator.share` — subset estricto. */
 
-import type { ShareData, ShareResult, NativeShareData } from "../schemas/web-share.schemas";
+import type { ShareData, ShareResult, NativeShareData } from "../schemas.ts";
 export async function sharePayload(data: ShareData = {}): Promise<ShareResult> {
   const payload: NativeShareData = {
     title: data.title || document.title || '',

@@ -32,7 +32,7 @@ export default definirPruebas([
       expect('evento del cambio de estado', ts.includes("'iswc-reserva-cambio'"), 'no emite el evento del cambio');
       expect('evento de las mesas reservadas', ts.includes("'iswc-mesas-reservadas'"), 'no emite el evento de las mesas');
       expect('la ficha se cierra con Escape', ts.includes("'Escape'"), 'no cierra con Escape');
-      const schemas = (await leer('src/js/components/iswu/forms/schemas/full-calendar.schemas.ts')) ?? '';
+      const schemas = (await leer('src/js/components/iswu/forms/schemas.ts')) ?? '';
       expect('los eventos están tipados', schemas.includes("'iswc-reserva-click'") && schemas.includes("'iswc-mesas-reservadas'"), 'faltan tipos de eventos');
       expect('la reserva está tipada', schemas.includes('export type Reserva'), 'falta el tipo de la reserva');
     },

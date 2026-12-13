@@ -4,14 +4,8 @@ import { IswcFormControl } from '@jeff-aporta/iswc-base/core/iswc-form-control.m
 import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
-import type {
-  SegmentCriterion,
-  SegmentGroup,
-  SegmentPickerEventos,
-  SegmentSegment,
-  SegmentSelection,
-} from './schemas/segment-picker.schemas.js';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type SegmentCriterion, type SegmentGroup, type SegmentPickerEventos, type SegmentSegment, type SegmentSelection } from './schemas.ts';
 import {
   CRITERIOS,
   criterionOf,

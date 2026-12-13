@@ -5,7 +5,7 @@
  * `iswc-file-view` e `iswc-file-edit` son las unicas entradas publicas de la familia.
  */
 
-import type { FileKind, FileDispatch } from "../schemas/mime-map.schemas";
+import type { FileKind, FileDispatch } from "../schemas.ts";
 const BY_MIME: Record<string, FileKind> = {
   'text/plain': 'txt',
   'text/markdown': 'txt',

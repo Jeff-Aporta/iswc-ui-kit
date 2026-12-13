@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/media/parallax-collage.md
-import type { Capa } from './schemas/parallax-collage.schemas.js';
+import { type Capa } from './schemas.ts';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 

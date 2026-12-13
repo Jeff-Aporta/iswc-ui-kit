@@ -3,10 +3,10 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type CustomerData, type CustomerOrder, type CustomerProfileEventos, type CustomerRedemption } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
 import { ENTIDAD_CANJES } from './utils/cupones.js';
-import type { CustomerData, CustomerOrder, CustomerProfileEventos, CustomerRedemption } from './schemas/customer-profile.schemas.js';
 import {
   accumulatedValue,
   customerOfRow,

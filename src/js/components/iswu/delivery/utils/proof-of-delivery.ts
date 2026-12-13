@@ -5,7 +5,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
-import type { ProofEvidence } from '../schemas/proof-of-delivery.schemas.js';
+import { type ProofEvidence } from '../schemas.ts';
 
 /** How many digits the delivery code has. */
 export const CODIGO_LONGITUD = 4;

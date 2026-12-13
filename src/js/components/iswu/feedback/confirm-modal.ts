@@ -2,7 +2,7 @@
 import { define, emit } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcDialog } from '../layout/dialog.js';
 import css from 'iswc:css';
-import type { ConfirmModalEventos } from './schemas/confirm-modal.schemas.js';
+import { type ConfirmModalEventos } from './schemas.ts';
 
 /**
  * <iswc-confirm-modal> — ALIAS de `<iswc-dialog>` en modo confirmación.

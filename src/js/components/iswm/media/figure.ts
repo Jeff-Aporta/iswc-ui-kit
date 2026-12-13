@@ -1,10 +1,9 @@
 // @contexto INDICE.md · src/components/media/figure.md
 import { emitCancelable, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import type { FigureFit, FigureOpenDetail, FigureVariant } from './schemas/figure.schemas.js';
+import { type FigureFit, type FigureOpenDetail, type FigureVariant, type FigureEventos } from './schemas.ts';
 import './theme-img.js';
 import css from 'iswc:css';
-import type { FigureEventos } from './schemas/figure.schemas.js';
 
 /**
  * <iswc-figure> — figura de contenido: imagen (dual tema opcional) + pie + enlace

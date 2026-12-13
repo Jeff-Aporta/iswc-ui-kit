@@ -3,9 +3,9 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type FiscalDocument, type FiscalDocumentCrudo, type FiscalDocumentEventos, type FiscalItem } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
-import type { FiscalDocument, FiscalDocumentCrudo, FiscalDocumentEventos, FiscalItem } from './schemas/fiscal-document-view.schemas.js';
 import {
   ENTIDAD_DOCUMENTOS_FISCALES,
   camposFiscalesDeFila,

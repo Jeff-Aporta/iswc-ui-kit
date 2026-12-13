@@ -3,7 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type TipsInputEventos } from './schemas.ts';
 import css from 'iswc:css';
 import { analizarImporte, formatoMoneda, separadorDecimal, simboloMoneda, textoImporte } from './utils/money.js';
 import {
@@ -18,7 +19,6 @@ import {
   redondear,
   textoPorcentaje,
 } from './utils/tips.js';
-import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
 
 /**
  * <iswc-tips-input> — La propina de un cobro: por porcentaje sobre el consumo o por importe escrito.

@@ -9,7 +9,7 @@
  * La entidad de la reserva (la tabla `reservas` del motor de DER) NO vive aqui: es la que ya usa el
  * calendario (`forms/utils/full-calendar-reservas.ts`). Una sola definicion para las dos piezas.
  */
-import type { Reserva } from '../../forms/schemas/full-calendar.schemas.js';
+import { type Reserva } from '../../forms/schemas.ts';
 
 /** Los campos que escribe la persona (los del formulario). */
 export type CampoReserva = 'fecha' | 'hora' | 'mesa' | 'turno' | 'cliente' | 'personas' | 'notas';

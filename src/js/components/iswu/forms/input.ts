@@ -5,10 +5,10 @@ import { isOtpAutocomplete, listenWebOtp } from './utils/input-tokens.js';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type InputEventos } from './schemas.ts';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { InputEventos } from './schemas/input.schemas.js';
 /**
  * <iswc-input> — Campo de texto form-associated (vanilla + Shadow DOM).
  *

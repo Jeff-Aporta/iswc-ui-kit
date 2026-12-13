@@ -60,7 +60,7 @@ export default definirPruebas([
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-split-bill', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del cambio', ficha.events?.some((e) => e.name === 'iswc-split-bill-change') ?? false, 'falta iswc-split-bill-change');
-      const tipos = Deno.readTextFileSync(join(CARPETA, 'schemas', 'split-bill.schemas.ts'), 'utf8');
+      const tipos = Deno.readTextFileSync(join(CARPETA, 'schemas.ts'), 'utf8');
       expect('el tipo de los eventos existe', tipos.includes('iswc-split-bill-change'), 'falta el tipo del evento');
     },
   },

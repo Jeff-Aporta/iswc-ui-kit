@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import '../actions/check-icon-button';
 import { findThemeContainer } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { guardarAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
-import type { IswcCheckIconButtonEvent, ThemeChangeDetail, ThemeName, ThemeToggleEventos } from './schemas/theme-toggle.schemas.js';
+import { type IswcCheckIconButtonEvent, type ThemeChangeDetail, type ThemeName, type ThemeToggleEventos } from './schemas.ts';
 import css from 'iswc:css';
 
 /**

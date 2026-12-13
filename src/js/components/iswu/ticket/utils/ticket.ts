@@ -6,7 +6,7 @@
  * las lineas): aqui solo se aniaden la propina y el descuento del ticket entero.
  */
 import { calcularTotales } from '../../cart/utils/carrito.js';
-import type { EncabezadoTicket, ItemTicket, TotalesTicket } from '../schemas/ticket-preview.schemas.js';
+import { type EncabezadoTicket, type ItemTicket, type TotalesTicket } from '../schemas.ts';
 
 /** Un numero finito (o cero). */
 function numero(valor: unknown): number {

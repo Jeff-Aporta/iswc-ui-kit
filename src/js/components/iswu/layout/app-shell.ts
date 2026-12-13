@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import './drawer.js';
 import '../feedback/toast';
 import css from 'iswc:css';
-import type { AppShellEventos } from './schemas/app-shell.schemas.js';
+import { type AppShellEventos } from './schemas.ts';
 
 /**
  * <iswc-app-shell> — Armazón de aplicación: barra superior fija + vista con scroll propio.

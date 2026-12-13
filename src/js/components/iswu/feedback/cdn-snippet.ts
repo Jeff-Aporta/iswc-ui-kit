@@ -9,7 +9,7 @@ import {
 } from '@jeff-aporta/iswc-base/core/cdn-ref.min.mjs';
 import { paint } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import { SKILL_DOCS } from './utils/llm-agent-prompt.js';
-import type { SkillDoc } from "./schemas/llm-agent-prompt.schemas.js";
+import { type SkillDoc } from './schemas.ts';
 import '../code/code';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';

@@ -30,7 +30,7 @@ export default definirPruebas([
       expect('evento de guardado', ts.includes("'iswc-tree-saved'"), 'no emite iswc-tree-saved');
       expect('evento de restauración', ts.includes("'iswc-tree-restored'"), 'no emite iswc-tree-restored');
       expect('región de anuncios', ts.includes('role="status"'), 'no hay región viva');
-      const schemas = (await leer('src/js/components/iswu/navigation/schemas/tree.schemas.ts')) ?? '';
+      const schemas = (await leer('src/js/components/iswu/navigation/schemas.ts')) ?? '';
       expect('los eventos están tipados', schemas.includes("'iswc-tree-reorder'") && schemas.includes("'iswc-tree-saved'") && schemas.includes("'iswc-tree-restored'"), 'faltan tipos de eventos');
     },
   },

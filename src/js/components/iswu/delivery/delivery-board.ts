@@ -3,7 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type AcceptMode, type DeliveryBoardEventos, type DeliveryItem, type DeliveryOrder, type DeliveryState } from './schemas.ts';
 import { elapsedSeconds, formatStopwatch, sentAt } from '../_shared/tiempo.js';
 import {
   DEFAULT_ACCEPT_MODE,
@@ -15,7 +16,6 @@ import {
   ordersByState,
   stateName,
 } from './utils/delivery.js';
-import type { AcceptMode, DeliveryBoardEventos, DeliveryItem, DeliveryOrder, DeliveryState } from './schemas/delivery-board.schemas.js';
 import css from 'iswc:css';
 
 /**

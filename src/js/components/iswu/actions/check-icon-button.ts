@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import './button.js';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import type { CheckIconButtonEventos } from './schemas/check-icon-button.schemas.js';
+import { type CheckIconButtonEventos } from './schemas.ts';
 
 /**
  * <iswc-check-icon-button> — botón icon-only con dos estados (unchecked / checked).

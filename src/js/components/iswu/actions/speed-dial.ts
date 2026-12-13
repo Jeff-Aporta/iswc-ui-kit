@@ -6,7 +6,7 @@ import './check-icon-button.js';
 import { clampTo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import type { SpeedDialEventos } from './schemas/speed-dial.schemas.js';
+import { type SpeedDialEventos } from './schemas.ts';
 
 /**
  * <iswc-speed-dial> — FAB que despliega un abanico de acciones.

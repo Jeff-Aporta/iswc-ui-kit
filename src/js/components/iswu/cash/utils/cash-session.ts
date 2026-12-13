@@ -6,7 +6,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban
  * sin necesidad de un navegador.
  */
-import type { CashMovement, CashSessionSummary } from '../schemas/cash-session.schemas.js';
+import { type CashMovement, type CashSessionSummary } from '../schemas.ts';
 
 /** Los tipos de movimiento que el turno entiende. */
 export const TIPOS_MOVIMIENTO = ['sale', 'payment', 'in', 'out'] as const;

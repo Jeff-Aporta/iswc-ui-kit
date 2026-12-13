@@ -5,7 +5,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
-import type { SegmentCriterion, SegmentGroup, SegmentSegment, SegmentSelection } from '../schemas/segment-picker.schemas.js';
+import { type SegmentCriterion, type SegmentGroup, type SegmentSegment, type SegmentSelection } from '../schemas.ts';
 
 /** The kinds of audience the picker offers (in the order they are shown). */
 export const CRITERIOS = ['grupo', 'segmento', 'no-inclusivo'] as const;

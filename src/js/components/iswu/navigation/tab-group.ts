@@ -6,7 +6,7 @@ import { observarIdioma, resolverLocale, termino } from '@jeff-aporta/iswc-base/
 
 import { readUrlNav, readUrlTabs, writeUrlNav, writeUrlTab } from './utils/url-nav.js';
 import css from 'iswc:css';
-import type { TabGroupEventos, TabEventos } from './schemas/tab-group.schemas.js';
+import { type TabGroupEventos, type TabEventos } from './schemas.ts';
 
 /**
  * <iswc-tab-group>, <iswc-tab>, <iswc-tab-panel> — Web Components (vanilla, zero dependencies).

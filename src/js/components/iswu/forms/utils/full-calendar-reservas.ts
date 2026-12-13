@@ -19,7 +19,7 @@
  * pinta el calendario y qué mesas quedan reservadas en una fecha.
  */
 import { motorDer } from '../../../../base/der-navegador.js';
-import type { CalEvent, Reserva } from '../schemas/full-calendar.schemas.js';
+import { type CalEvent, type Reserva } from '../schemas.ts';
 
 /** Los estados que ANNULAN la reserva: una mesa anulada no queda reservada. */
 export const ESTADOS_ANULADOS = ['cancelada', 'cancelado', 'anulada', 'anulado'];

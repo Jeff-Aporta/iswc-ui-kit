@@ -8,7 +8,7 @@
  * necesidad de un navegador.
  */
 import { redondear } from '../../forms/utils/tips.js';
-import type { OverlapReason, PriceMode, PriceScope, ShiftPriceOverlap, ShiftPriceRule } from '../schemas/shift-prices.schemas.js';
+import { type OverlapReason, type PriceMode, type PriceScope, type ShiftPriceOverlap, type ShiftPriceRule } from '../schemas.ts';
 
 /** La base de datos del navegador de la que se leen las reglas (si no hay, se usa la propiedad). */
 export const DEFAULT_BASE = 'iswc-shift-prices';

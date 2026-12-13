@@ -2,7 +2,7 @@
 /** Contrato src|content de la familia file-preview (S-FP1). */
 
 /** Si ambos llegan, gana content. */
-import type { FileSource } from '../schemas/file-source.schemas';
+import type { FileSource } from '../schemas.ts';
 
 
 // ── load-cdn ──

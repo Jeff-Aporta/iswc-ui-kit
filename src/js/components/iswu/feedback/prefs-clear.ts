@@ -5,7 +5,7 @@ import { clearAllComponentPrefs, peekComponentPrefsRoot } from '@jeff-aporta/isw
 import { leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import { clearIswcStorage, listIswcKeys } from '@jeff-aporta/iswc-base/core/iswc-storage.min.mjs';
 // Solo tipos: el schema Zod no entra al bundle del CDN (sumaría ~330 KB al componente).
-import type { PrefsClearDetail, PrefsClearScope, PrefsClearEventos } from './schemas/prefs-clear.schemas.js';
+import { type PrefsClearDetail, type PrefsClearScope, type PrefsClearEventos } from './schemas.ts';
 import css from 'iswc:css';
 
 /**

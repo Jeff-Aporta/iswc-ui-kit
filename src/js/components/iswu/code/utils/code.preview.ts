@@ -2,8 +2,8 @@
 /**
  * Behavior preview: <iswc-code>
  */
-import type { PreviewMountContext } from '@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.ts';
-import type { CodeDoc, IswcCodeEl, IswcFormatEl } from "../schemas/code.preview.schemas";
+import { type PreviewMountContext } from '@jeff-aporta/iswc-base/previews/_kit/schemas.ts';
+import type { CodeDoc, IswcCodeEl, IswcFormatEl } from "../schemas.ts";
 
 const SAMPLES: Record<string, string> = {
   javascript: `function greet(name) {\n  return \`Hola, \${name}\`;\n}\n\nconsole.log(greet('IS'));`,

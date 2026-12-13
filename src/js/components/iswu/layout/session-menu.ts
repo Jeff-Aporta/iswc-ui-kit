@@ -4,7 +4,7 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import '../actions/dropdown';
 import '../actions/dropdown-item';
 import './login.js';
-import type { LoginChoice, LoginDropdownSubmit, LoginMode, SessionMenuEventos } from './schemas/session-menu.schemas.js';
+import { type LoginChoice, type LoginDropdownSubmit, type LoginMode, type SessionMenuEventos } from './schemas.ts';
 import css from 'iswc:css';
 
 /**

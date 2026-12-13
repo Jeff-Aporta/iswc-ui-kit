@@ -3,7 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir, svg } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type DeliveryZone, type DeliveryZoneMapEventos } from './schemas.ts';
 import {
   DEFAULT_BASE,
   centroid,
@@ -15,7 +16,6 @@ import {
   viewBoxOf,
   zoneById,
 } from './utils/zone-map.js';
-import type { DeliveryZone, DeliveryZoneMapEventos } from './schemas/delivery-zone-map.schemas.js';
 import css from 'iswc:css';
 
 /**

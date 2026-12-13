@@ -17,7 +17,7 @@ import {
   normalizarLineas,
   unirLinea,
 } from '../../../src/js/components/iswu/cart/utils/carrito.ts';
-import type { LineaCarrito } from '../../../src/js/components/iswu/cart/schemas/cart.schemas.ts';
+import { type LineaCarrito } from '../../../src/js/components/iswu/cart/schemas.ts';
 
 const RAIZ = Deno.cwd();
 

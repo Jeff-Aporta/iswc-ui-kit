@@ -15,7 +15,7 @@ import {
   normalizarEncabezado,
   normalizarItems,
 } from '../../../src/js/components/iswu/ticket/utils/ticket.ts';
-import type { ItemTicket } from '../../../src/js/components/iswu/ticket/schemas/ticket-preview.schemas.ts';
+import { type ItemTicket } from '../../../src/js/components/iswu/ticket/schemas.ts';
 
 const RAIZ = Deno.cwd();
 

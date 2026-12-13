@@ -11,8 +11,8 @@ import { daysInMonth, pad, parseISO, splitDateTime } from './date-utils.js';
 
 /* ──────────────────────────── Tipos locales ───────────────────────────── */
 
-import { type SectionType, type LayoutItem } from "../schemas/date-field-core.schemas";
-import type { SectionMeta, Parts, FieldKind, SectionFieldOptions } from "../schemas/date-field-core.schemas";
+import { type SectionType, type LayoutItem } from "../schemas.ts";
+import type { SectionMeta, Parts, FieldKind, SectionFieldOptions } from "../schemas.ts";
 
 /** Metadatos por sección (dígitos que caben, rango, etiqueta accesible). */
 

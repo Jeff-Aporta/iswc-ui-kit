@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import type { CalEvent, FullCalendarEventos, Reserva, View } from "./schemas/full-calendar.schemas.js";
+import { type CalEvent, type FullCalendarEventos, type Reserva, type View } from './schemas.ts';
 import {
   esReservaActiva,
   guardarEstadoReserva,

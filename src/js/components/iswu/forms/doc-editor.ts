@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/doc-editor.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import type { DocEditorEventos } from './schemas/doc-editor.schemas.js';
+import { type DocEditorEventos } from './schemas.ts';
 
 /**
  * <iswc-doc-editor> — EL editor de documentos (grupo 16 del plan del ecosistema).

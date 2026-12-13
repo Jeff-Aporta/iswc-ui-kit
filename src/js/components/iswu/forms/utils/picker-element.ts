@@ -5,7 +5,7 @@ import { formatDate, formatTime, splitDateTime, todayISO, toTime } from './date-
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import type { PickerPanelDef, PickerField, DefinePickerInputOpts, PickerInputEventos } from "../schemas/picker-element.schemas";
+import type { PickerPanelDef, PickerField, DefinePickerInputOpts, PickerInputEventos } from "../schemas.ts";
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 
 /**

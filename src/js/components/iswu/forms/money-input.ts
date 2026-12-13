@@ -2,11 +2,11 @@
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type MoneyInputEventos } from './schemas.ts';
 import css from 'iswc:css';
 import './input.js';
 import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, simboloMoneda, textoImporte } from './utils/money.js';
-import type { MoneyInputEventos } from './schemas/money-input.schemas.js';
 
 /**
  * <iswc-money-input> — Campo de importe (moneda y decimales) form-associated.

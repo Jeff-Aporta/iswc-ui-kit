@@ -5,7 +5,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban
  * sin necesidad de un navegador.
  */
-import type { LineaCarrito, TotalesCarrito } from '../schemas/cart.schemas.js';
+import { type LineaCarrito, type TotalesCarrito } from '../schemas.ts';
 
 /** Un número finito (o cero). */
 function numero(valor: unknown): number {

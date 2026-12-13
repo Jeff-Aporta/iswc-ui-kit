@@ -35,7 +35,7 @@ sueltos con `@prop`) o `IswcElement` (estático).
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import { Componente, html } from '../../../src/js/base/componente.js';
-import type { IswuXProps } from '../../../src/js/consts/schemas/componentes.schemas.js';
+import type { IswuXProps } from '../../../src/js/consts/schemas.ts';
 
 class IswuX extends Componente<IswuXProps> {
   static override tag = 'iswu-x';
@@ -76,7 +76,7 @@ define(IswuX);
 
 ## 4. Props con Zod
 
-1. Schema en `src/js/consts/schemas/componentes.schemas.ts`: `export const IswuXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
+1. Schema en `src/js/consts/schemas.ts`: `export const IswuXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
 2. Registro en `src/js/base/props-registro.ts`: `registrarClaves('iswu-x', IswuXPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 

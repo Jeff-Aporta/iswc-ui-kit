@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import type { CommandPaletteEventos } from './schemas/command-palette.schemas.js';
+import { type CommandPaletteEventos } from './schemas.ts';
 
 /**
  * <iswc-command-palette> — Paleta de comandos al estilo Cmd+K / Ctrl+K.

@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import type { TextEditorEventos, TextEditorOpts } from '../schemas/text-editor.schemas.js';
+import { type TextEditorEventos, type TextEditorOpts } from '../schemas.ts';
 
 /**
  * Fábrica del EDITOR DE TEXTO (grupo 16 del plan del ecosistema).

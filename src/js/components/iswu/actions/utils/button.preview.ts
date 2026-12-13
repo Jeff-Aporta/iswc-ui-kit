@@ -7,7 +7,7 @@
  * “appearance” = variant real del componente.
  */
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
-import type { MountCtx } from "../schemas/button.preview.schemas";
+import type { MountCtx } from "../schemas.ts";
 
 const START_ICONS: Record<string, string> = {
   'i-floppy': 'mdi:content-save-outline',

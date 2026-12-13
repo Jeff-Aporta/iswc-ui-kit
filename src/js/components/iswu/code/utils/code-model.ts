@@ -23,7 +23,7 @@
  * }
  */
 
-import type { CodeMarkKind, CodeMarkTone, CodeMark, CodeMarkInput, CodeDocument, CodeDocOpts, CodeDocumentInput } from "../schemas/code-model.schemas";
+import type { CodeMarkKind, CodeMarkTone, CodeMark, CodeMarkInput, CodeDocument, CodeDocOpts, CodeDocumentInput } from "../schemas.ts";
 const CODE_DOC_SCHEMA = 'iswc-code-doc/v1';
 
 /** Anotación externa sobre el texto (highlight / tooltip / message). */

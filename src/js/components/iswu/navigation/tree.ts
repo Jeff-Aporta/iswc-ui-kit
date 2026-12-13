@@ -4,7 +4,7 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import '../forms/checkbox';
 import css from 'iswc:css';
-import type { TreeEventos } from './schemas/tree.schemas.js';
+import { type TreeEventos } from './schemas.ts';
 import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSlots, itemsDe } from './utils/tree-orden.js';
 
 /**

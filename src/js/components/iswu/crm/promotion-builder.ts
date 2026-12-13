@@ -2,12 +2,7 @@
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import type {
-  PromotionBuilderEventos,
-  PromotionDraft,
-  PromotionStep,
-  PromotionSummary,
-} from './schemas/promotion-builder.schemas.js';
+import { type PromotionBuilderEventos, type PromotionDraft, type PromotionStep, type PromotionSummary } from './schemas.ts';
 import {
   AUDIENCE_TYPES,
   DISCOUNT_TYPES,

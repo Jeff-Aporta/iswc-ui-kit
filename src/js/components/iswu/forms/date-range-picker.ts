@@ -4,7 +4,7 @@ import { observarIdioma, registrarTerminos, resolverLocale, termino } from '@jef
 import { addMonths, monthKey, parseISO, startOfMonth, toISO } from './utils/date-utils.js';
 import './date-picker.js';
 import css from 'iswc:css';
-import type { DateRangePickerEventos } from './schemas/date-range-picker.schemas.js';
+import { type DateRangePickerEventos } from './schemas.ts';
 
 /**
  * <iswc-date-range-picker> — Rango de fechas con varios meses a la vista

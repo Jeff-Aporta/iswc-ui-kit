@@ -4,10 +4,10 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type TextareaEventos } from './schemas.ts';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { TextareaEventos } from './schemas/textarea.schemas.js';
 /**
  * <iswc-textarea> — Área de texto form-associated (vanilla + Shadow DOM).
  *

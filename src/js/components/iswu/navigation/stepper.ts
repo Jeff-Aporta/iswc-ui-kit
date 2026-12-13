@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/navigation/stepper.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import type { StepperEventos } from './schemas/stepper.schemas.js';
+import { type StepperEventos } from './schemas.ts';
 
 /**
  * <iswc-stepper> + <iswc-stepper-step> — Web Components (vanilla, zero dependencies).

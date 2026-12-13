@@ -3,7 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type KdsBoardEventos, type Order, type OrderItem, type Station, type Ticket } from './schemas.ts';
 import {
   ENTIDAD_COMANDA_ITEMS,
   ENTIDAD_COMANDAS,
@@ -20,7 +21,6 @@ import {
   ticketsByStation,
   ticketsOfStation,
 } from './utils/kds.js';
-import type { KdsBoardEventos, Order, OrderItem, Station, Ticket } from './schemas/kds-board.schemas.js';
 import css from 'iswc:css';
 
 /**

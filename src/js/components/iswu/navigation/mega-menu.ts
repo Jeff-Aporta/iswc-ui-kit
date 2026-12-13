@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import type { MegaMenuEventos } from './schemas/mega-menu.schemas.js';
+import { type MegaMenuEventos } from './schemas.ts';
 
 /**
  * <iswc-mega-menu> — Mega-menú para e-commerce/portal masivo. Abre un panel

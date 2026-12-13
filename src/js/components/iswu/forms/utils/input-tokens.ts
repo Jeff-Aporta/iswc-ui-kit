@@ -8,7 +8,7 @@
  *  *  alfanumérico
  *  Cualquier otro carácter cuenta como literal (se imprime tal cual).
  */
-import type { MaskTokenDef, SlotToken, Slot } from '../schemas/input-tokens.schemas';
+import type { MaskTokenDef, SlotToken, Slot } from '../schemas.ts';
 
 const MASK_TOKENS: Record<string, MaskTokenDef> = {
   '0': { re: /\d/,       transform: (c: string) => c, required: true  },

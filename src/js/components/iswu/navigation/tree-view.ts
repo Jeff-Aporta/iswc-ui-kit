@@ -6,7 +6,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import './tree.js';
 import '../feedback/tag';
 import css from 'iswc:css';
-import type { TreeViewEventos } from './schemas/tree-view.schemas.js';
+import { type TreeViewEventos } from './schemas.ts';
 
 /**
  * <iswc-tree-view> — la jerarquía con arrastre entre ramas y estado por nodo (datos en DER navegador).

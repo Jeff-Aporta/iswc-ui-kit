@@ -7,7 +7,7 @@
  * Es la UNICA implementacion de estas reglas: el componente las usa y las pruebas las comprueban sin
  * necesidad de un navegador.
  */
-import type { FiscalDocument, FiscalDocumentCrudo, FiscalEmisor, FiscalItem, FiscalItemCrudo, FiscalReceptor } from '../schemas/fiscal-document-view.schemas.js';
+import { type FiscalDocument, type FiscalDocumentCrudo, type FiscalEmisor, type FiscalItem, type FiscalItemCrudo, type FiscalReceptor } from '../schemas.ts';
 
 /**
  * La entidad de los documentos fiscales (la que siembran las paginas de prueba).

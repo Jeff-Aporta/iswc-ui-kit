@@ -8,9 +8,8 @@ import '../forms/option';
 import './dialog';
 import '../feedback/toast';
 import '../feedback/tooltip';
-import type { LoginAccount, LoginSession } from './schemas/login.schemas.js';
+import { type LoginAccount, type LoginSession, type LoginEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { LoginEventos } from './schemas/login.schemas.js';
 
 /**
  * <iswc-login> — Puerta de acceso reutilizable: single y multi-cuenta.

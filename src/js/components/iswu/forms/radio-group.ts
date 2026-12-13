@@ -2,9 +2,9 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './radio.js';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type IswcRadioElement, type RadioGroupEventos } from './schemas.ts';
 import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import type { IswcRadioElement, RadioGroupEventos } from "./schemas/radio-group.schemas.js";
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 /**

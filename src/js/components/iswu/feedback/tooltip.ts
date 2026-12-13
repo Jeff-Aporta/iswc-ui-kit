@@ -4,7 +4,7 @@ import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import '@jeff-aporta/iswc-base/helpers/floating.min.mjs';
 import css from 'iswc:css';
-import type { TooltipEventos } from './schemas/tooltip.schemas.js';
+import { type TooltipEventos } from './schemas.ts';
 
 /**
  * <iswc-tooltip> — tip contextual anclado vía `for`.

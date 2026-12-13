@@ -1,8 +1,7 @@
 // @contexto INDICE.md · src/components/feedback/stream-bubble.md
 import { crearNodo, escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
-import { StreamBubblePropsSchema } from './schemas/stream-bubble.schemas.js';
-import type { StreamBubblePaso, StreamBubbleProps, StreamBubbleTextos } from './schemas/stream-bubble.schemas.js';
+import { StreamBubblePropsSchema, type StreamBubblePaso, type StreamBubbleProps, type StreamBubbleTextos } from './schemas.ts';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 

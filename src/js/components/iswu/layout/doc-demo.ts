@@ -26,9 +26,8 @@ import './preview-component.js';
 import '../feedback/theme-toggle';
 import '../feedback/palette-selector';
 import '../code/code';
-import type { LoaderLike } from "./schemas/doc-demo.schemas.js";
+import { type LoaderLike, type DemoEventos, type DocDemoEventos } from './schemas.ts';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import type { DemoEventos, DocDemoEventos } from './schemas/doc-demo.schemas.js';
 
 /** CSS del shell vía aliases del loader (apps pueden override con `page-styles`). */
 const DEFAULT_PAGE_STYLES = [

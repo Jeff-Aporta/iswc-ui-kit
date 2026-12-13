@@ -7,8 +7,7 @@ import { pospuesta } from '@jeff-aporta/iswc-base/lib/ai/descarga.min.mjs';
 import { herramienta, mbDe, pesoDe } from '@jeff-aporta/iswc-base/lib/ai/herramientas.min.mjs';
 import { ejecutar } from '@jeff-aporta/iswc-base/lib/ai/motores.min.mjs';
 import type { Caja, Entrada, Herramienta, Opcion, Opciones, Salida } from '@iswc/ai-schemas';
-import { AiToolPropsSchema } from './schemas/ai-tool.schemas.js';
-import type { AiCampo, AiMensaje, AiSerie, AiToolErrorDetalle, AiToolPreguntaDetalle, AiToolProps, AiToolResultadoDetalle, AiToolRespuestaDetalle, AiZona } from './schemas/ai-tool.schemas.js';
+import { AiToolPropsSchema, type AiCampo, type AiMensaje, type AiSerie, type AiToolErrorDetalle, type AiToolPreguntaDetalle, type AiToolProps, type AiToolResultadoDetalle, type AiToolRespuestaDetalle, type AiZona, type AiToolEventos } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
 import '../../iswu/feedback/progress-bar';
 import '../../iswu/forms/dropzone';
@@ -22,7 +21,6 @@ import './media-recorder.js';
 import { guardarMensaje, listarMensajes } from './utils/ai-conversacion.js';
 import { graficoDe } from './utils/ai-grafico.js';
 import css from 'iswc:css';
-import type { AiToolEventos } from './schemas/ai-tool.schemas.js';
 
 registrarTerminos('es', {
   iaAbrir: 'Abrir el panel de IA',

@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { ModalBase } from './utils/modal-base.js';
 import { bloquearScroll } from './utils/scroll-lock.js';
 import css from 'iswc:css';
-import type { DialogEventos } from './schemas/dialog.schemas.js';
+import { type DialogEventos } from './schemas.ts';
 
 /**
  * <iswc-dialog> — Web Component (vanilla, zero dependencies).

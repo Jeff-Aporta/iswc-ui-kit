@@ -3,14 +3,7 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import type {
-  MediaAsignacion,
-  MediaAssignChangeDetail,
-  MediaAssignEventos,
-  MediaImagen,
-  MediaNodo,
-  MediaProducto,
-} from './schemas/media-assign.schemas.js';
+import { type MediaAsignacion, type MediaAssignChangeDetail, type MediaAssignEventos, type MediaImagen, type MediaNodo, type MediaProducto } from './schemas.ts';
 import { borrarAsignacion, guardarAsignacion, leerAsignaciones } from './utils/media-assign-db.js';
 
 /**

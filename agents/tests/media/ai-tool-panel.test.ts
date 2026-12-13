@@ -38,7 +38,7 @@ export default definirPruebas([
       expect('el evento de la pregunta', ts.includes("'iswc-ai-pregunta'"), 'no emite el evento de la pregunta');
       expect('el evento de la respuesta', ts.includes("'iswc-ai-answer'"), 'no emite el evento de la respuesta');
       expect('el estado de pensando', ts.includes("this.t('iaPensando')"), 'no pinta el estado de pensando');
-      const schemas = (await leer('src/js/components/iswm/media/schemas/ai-tool.schemas.ts')) ?? '';
+      const schemas = (await leer('src/js/components/iswm/media/schemas.ts')) ?? '';
       expect('los eventos están tipados', schemas.includes("'iswc-ai-pregunta'") && schemas.includes("'iswc-ai-answer'"), 'faltan tipos de eventos');
       expect('la serie está tipada', schemas.includes('export type AiSerie'), 'falta el tipo de la serie');
       expect('el mensaje está tipado', schemas.includes('export type AiMensaje'), 'falta el tipo del mensaje');

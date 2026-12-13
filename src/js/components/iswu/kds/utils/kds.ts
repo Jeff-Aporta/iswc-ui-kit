@@ -6,7 +6,7 @@
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
 import { elapsedMinutes, elapsedSeconds, formatStopwatch, sentAt } from '../../_shared/tiempo.js';
-import type { Order, OrderItem, Station, Ticket } from '../schemas/kds-board.schemas.js';
+import { type Order, type OrderItem, type Station, type Ticket } from '../schemas.ts';
 
 /** The minutes after which an order is late (when the station does not say otherwise). */
 export const DEFAULT_WARNING_MINUTES = 10;

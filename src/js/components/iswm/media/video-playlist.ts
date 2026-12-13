@@ -36,9 +36,8 @@ import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import './video.js';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
-import type { IswcVideo, VideoList, MediaObsBag, ActivateOptions, ApplyActiveOptions } from "./schemas/video-playlist.schemas.js";
+import { type IswcVideo, type VideoList, type MediaObsBag, type ActivateOptions, type ApplyActiveOptions, type VideoPlaylistEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { VideoPlaylistEventos } from './schemas/video-playlist.schemas.js';
 
 // Tipo mínimo del <iswc-video> hijo. Sólo accedemos a `media`, `play`, `pause`
 // y atributos — no hace falta arrastrar todo el componente.

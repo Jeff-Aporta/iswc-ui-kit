@@ -3,7 +3,7 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import type { ProofEvidence, ProofOfDeliveryEventos, ProofStatus } from './schemas/proof-of-delivery.schemas.js';
+import { type ProofEvidence, type ProofOfDeliveryEventos, type ProofStatus } from './schemas.ts';
 import {
   CODIGO_LONGITUD,
   codeIsComplete,

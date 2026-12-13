@@ -18,7 +18,7 @@ import {
   textoAlcance,
   tonoDeAlcance,
 } from '../../../src/js/components/iswu/locales/utils/branch-selector.ts';
-import type { Local } from '../../../src/js/components/iswu/locales/schemas/branch-selector.schemas.ts';
+import { type Local } from '../../../src/js/components/iswu/locales/schemas.ts';
 
 const RAIZ = Deno.cwd();
 

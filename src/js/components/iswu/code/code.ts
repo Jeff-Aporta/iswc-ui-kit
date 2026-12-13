@@ -36,15 +36,13 @@ import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { listLanguages, registerLanguage, resolveLanguage, inferLanguage, softFormat, softFormatMode } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import { formatCode, normalizeFormatConfig, DEFAULT_FORMAT } from './utils/code-format.js';
 import { applyThemeConfig, brandMonoTheme, parseThemeConfig } from './utils/code-theme.js';
-import type { CodeThemeConfig } from './schemas/code-theme.schemas.js';
+import { type CodeThemeConfig, type CodeMark, type CodeDocument, type CodeDocOpts, type CodeFormatConfig, type CodeLangDef, type IswcTooltipEl, type HighlightLine, type HighlightResult, type CodeEventos } from './schemas.ts';
 import {
   code2json, json2code, parseCodeDocument, normalizeMark, rebaseMarks,
 } from './utils/code-model.js';
 import { tokenizeCode, lineToHtml, tokenClass, escapeHtml, tokensToText } from '@jeff-aporta/iswc-base/core/code-highlight.min.mjs';
 import '../feedback/tooltip';
-import type { CodeMark, CodeDocument, CodeDocOpts, CodeFormatConfig, CodeLangDef, IswcTooltipEl, HighlightLine, HighlightResult } from "./schemas/code.schemas.js";
 import css from 'iswc:css';
-import type { CodeEventos } from './schemas/code.schemas.js';
 
 // Tipos locales (los _shared sólo los declaran vía JSDoc; replicamos forma).
 

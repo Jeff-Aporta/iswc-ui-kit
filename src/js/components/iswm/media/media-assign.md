@@ -215,5 +215,5 @@ el.addEventListener('iswc-media-assign-change', (e) => {
 ## Fuentes
 
 - [`./media-assign.ts`](./media-assign.ts) — la implementación.
-- [`./schemas/media-assign.schemas.ts`](./schemas/media-assign.schemas.ts) — los tipos de las props y del evento.
+- [`./schemas.ts`](./schemas.ts) — los tipos de las props y del evento.
 - [`./utils/media-assign-db.ts`](./utils/media-assign-db.ts) — las asignaciones en la base de datos del navegador.

@@ -1,8 +1,7 @@
 // @contexto INDICE.md · src/components/media/image-editor.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import type { CropRect, DragHandle, DragState } from "./schemas/image-editor.schemas.js";
+import { type CropRect, type DragHandle, type DragState, type ImageEditorEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { ImageEditorEventos } from './schemas/image-editor.schemas.js';
 
 /**
  * <iswc-image-editor> — Editor de imagen con crop, zoom y rotación.

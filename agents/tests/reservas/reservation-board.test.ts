@@ -20,7 +20,7 @@ import {
   reservasDeFecha,
   turnosPresentes,
 } from '../../../src/js/components/iswu/reservas/utils/reservation-board.ts';
-import type { Reserva } from '../../../src/js/components/iswu/forms/schemas/full-calendar.schemas.ts';
+import { type Reserva } from '../../../src/js/components/iswu/forms/schemas.ts';
 
 const RAIZ = Deno.cwd();
 

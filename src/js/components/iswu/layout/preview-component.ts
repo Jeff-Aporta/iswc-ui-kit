@@ -15,13 +15,9 @@
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { renderDefinition } from '@jeff-aporta/iswc-base/previews/_kit/render.min.mjs';
 import './drawer.js';
-import type {
-  IswcComponentPreviewLike,
-  PreviewMountContext,
-} from '@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.js';
-import type { DrawerEl } from "./schemas/preview-component.schemas.js";
+import { type IswcComponentPreviewLike, type PreviewMountContext } from '@jeff-aporta/iswc-base/previews/_kit/schemas.ts';
+import { type DrawerEl, type PreviewComponentEventos } from './schemas.ts';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import type { PreviewComponentEventos } from './schemas/preview-component.schemas.js';
 
 /** Ancho a partir del cual el TOC deja de caber al lado del contenido. */
 const COMPACT_QUERY = '(max-width: 900px)';

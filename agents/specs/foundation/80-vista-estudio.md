@@ -46,7 +46,7 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 - [HS-ESTUDIO-02] Las dos páginas de la vista están en el build (`src/utils/build.ts`), con el
   shell y los tags que la vista pinta.
 - [HS-ESTUDIO-03] El shell tiene los cuatro archivos (`iswm-estudio-medios.ts`, `.scss`, `.md`,
-  `.json`) y su prop `titulo` con su schema Zod en `src/js/consts/schemas/componentes.schemas.ts`
+  `.json`) y su prop `titulo` con su schema Zod en `src/js/consts/schemas.ts`
   y su registro en `src/js/base/props-registro.ts`.
 
 ## 5. Casos borde y errores

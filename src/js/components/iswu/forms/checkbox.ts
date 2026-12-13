@@ -1,11 +1,11 @@
 // @contexto INDICE.md · src/components/forms/checkbox.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type CheckboxEventos } from './schemas.ts';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { CheckboxEventos } from './schemas/checkbox.schemas.js';
 /**
  * <iswc-checkbox> — Casilla form-associated: entra en FormData y en la validación del <form>.
  *

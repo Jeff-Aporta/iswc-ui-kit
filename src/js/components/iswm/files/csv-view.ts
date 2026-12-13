@@ -6,7 +6,7 @@ import { loadText, resolveFileSource } from './utils/file-source.js';
 import { pintarEstado, sincronizarAlto } from './utils/file-estado.js';
 import { parseCsv } from './utils/csv-parse.js';
 import css from 'iswc:css';
-import type { CsvViewEventos } from './schemas/csv-view.schemas.js';
+import { type CsvViewEventos } from './schemas.ts';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];

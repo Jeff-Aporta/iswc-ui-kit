@@ -2,7 +2,7 @@
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcDespachador } from './utils/despachador.js';
 import css from 'iswc:css';
-import type { FileViewEventos } from './schemas/file-view.schemas.js';
+import { type FileViewEventos } from './schemas.ts';
 
 (() => {
   /**

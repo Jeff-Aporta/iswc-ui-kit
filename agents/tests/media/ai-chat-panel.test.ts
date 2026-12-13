@@ -73,7 +73,7 @@ export default definirPruebas([
       expect('el panel pinta el grafico con el motor del kit', fuente.includes("from './utils/ai-grafico.js'") && fuente.includes('graficoDe'), 'no usa el grafico compartido');
       expect('el panel no dibuja el grafico por su cuenta', !fuente.includes('createElementNS') && !fuente.includes('svgEl('), 'dibuja el grafico por su cuenta');
       expect('el panel no define su propia entidad', !fuente.includes('plural:') && !fuente.includes('schema:'), 'define su propia entidad');
-      expect('los tipos del panel son los de la IA', fuente.includes("from './schemas/ai-tool.schemas.js'"), 'no reusa los tipos compartidos');
+      expect('los tipos del panel son los de la IA', fuente.includes("from './schemas.ts'"), 'no reusa los tipos compartidos');
       expect('el panel usa el molde reactivo del kit', fuente.includes('IswcReactive') && fuente.includes('render()'), 'no usa el molde reactivo');
     },
   },

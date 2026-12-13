@@ -5,7 +5,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
-import type { CashCountLine, Denomination } from '../schemas/cash-count.schemas.js';
+import { type CashCountLine, type Denomination } from '../schemas.ts';
 
 /** The longest justification that is kept (the one that closes a count with a difference). */
 export const JUSTIFICACION_MAXIMO = 500;

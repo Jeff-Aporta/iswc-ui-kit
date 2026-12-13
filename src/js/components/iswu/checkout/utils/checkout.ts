@@ -6,7 +6,7 @@
  * sin necesidad de un navegador.
  */
 import { redondear } from '../../forms/utils/tips.js';
-import type { EstadoCobro, MetodoPago, ResumenCobro } from '../schemas/checkout-sheet.schemas.js';
+import { type EstadoCobro, type MetodoPago, type ResumenCobro } from '../schemas.ts';
 
 /** Las formas de pago de siempre (si la lista que llega está vacía). */
 export const METODOS_POR_DEFECTO: readonly MetodoPago[] = [

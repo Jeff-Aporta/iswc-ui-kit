@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { RadioEventos } from './schemas/radio.schemas.js';
+import { type RadioEventos } from './schemas.ts';
 
 /**
  * <iswc-radio> — Opción de radio. NO es form-associated a propósito: el valor lo

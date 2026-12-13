@@ -5,7 +5,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
-import type { DeliveryZone, ZonePoint } from '../schemas/delivery-zone-map.schemas.js';
+import { type DeliveryZone, type ZonePoint } from '../schemas.ts';
 
 /** The default browser database the map reads. */
 export const DEFAULT_BASE = 'iswc-delivery-zone-map';

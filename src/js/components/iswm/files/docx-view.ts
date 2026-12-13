@@ -3,9 +3,8 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { loadArrayBuffer, resolveFileSource, loadCdnScript, MAMMOTH_CDN } from './utils/file-source.js';
 import { pintarEstado, sincronizarAlto } from './utils/file-estado.js';
-import type { MammothApi } from "./schemas/docx-view.schemas.js";
+import { type MammothApi, type DocxViewEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { DocxViewEventos } from './schemas/docx-view.schemas.js';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];

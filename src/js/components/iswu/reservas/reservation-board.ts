@@ -3,10 +3,10 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
-import type { Reserva } from '../forms/schemas/full-calendar.schemas.js';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type Reserva } from '../forms/schemas.ts';
+import { type ReservationBoardEventos } from './schemas.ts';
 import { guardarEstadoReserva, leerReservas } from '../forms/utils/full-calendar-reservas.js';
-import type { ReservationBoardEventos } from './schemas/reservation-board.schemas.js';
 import {
   conEstado,
   estadosPresentes,

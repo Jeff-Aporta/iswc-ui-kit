@@ -3,13 +3,13 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type ApiCredentialsEventos } from './schemas.ts';
 import css from 'iswc:css';
 import './input.js';
 import '../actions/button.js';
 import '../actions/copy-button.js';
 import { colaMascarada, puedeGuardar } from './utils/credentials.js';
-import type { ApiCredentialsEventos } from './schemas/api-credentials.schemas.js';
 
 /**
  * <iswc-api-credentials> — La credencial (clave de API) de una integración.

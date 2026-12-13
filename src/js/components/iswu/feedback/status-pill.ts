@@ -1,7 +1,6 @@
 // @contexto INDICE.md · src/components/feedback/status-pill.md
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
-import { StatusPillPropsSchema } from './schemas/status-pill.schemas.js';
-import type { StatusPillProps, StatusPillStatus } from './schemas/status-pill.schemas.js';
+import { StatusPillPropsSchema, type StatusPillProps, type StatusPillStatus } from './schemas.ts';
 import './spinner.js';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';

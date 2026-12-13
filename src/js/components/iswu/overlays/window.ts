@@ -6,7 +6,7 @@ import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import type { WindowEventos } from './schemas/window.schemas.js';
+import { type WindowEventos } from './schemas.ts';
 
 /**
  * <iswc-window> — Ventana flotante (estilo escritorio).

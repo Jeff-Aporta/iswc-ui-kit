@@ -27,7 +27,7 @@ export default definirPruebas([
       }
       const catalogo = await leer('demo/manifest.json');
       expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-seat-panel'), 'falta en demo/manifest.json');
-      const schemas = await leer('src/js/components/iswu/layout/schemas/seat-panel.schemas.ts');
+      const schemas = await leer('src/js/components/iswu/layout/schemas.ts');
       expect('el tipo de los eventos existe', (schemas ?? '').includes('SeatPanelEventos'), 'falta el tipo de los eventos');
     },
   },

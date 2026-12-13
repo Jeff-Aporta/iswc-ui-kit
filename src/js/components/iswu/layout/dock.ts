@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import type { DockEventos } from './schemas/dock.schemas.js';
+import { type DockEventos } from './schemas.ts';
 
 
 /**

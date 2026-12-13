@@ -11,9 +11,9 @@ import {
   createPopupDismiss,
 } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { bloquearScroll } from '../layout/utils/scroll-lock';
-import type { Placement } from '@jeff-aporta/iswc-base/core/schemas/position.schemas.ts';
+import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type ModoOpciones, type OpcionOpciones, type OpcionesConfirmar, type OpcionesEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { ModoOpciones, OpcionOpciones, OpcionesConfirmar, OpcionesEventos } from './schemas/opciones.schemas.js';
 
 registrarTerminos('es', { opciones: 'Opciones', confirmar: 'Confirmar' });
 

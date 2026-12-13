@@ -57,7 +57,7 @@ export default definirPruebas([
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-prep-checklist', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del cambio', ficha.events?.some((e) => e.name === 'iswc-prep-checklist-change') ?? false, 'falta iswc-prep-checklist-change');
-      const tipos = Deno.readTextFileSync(join(CARPETA, 'schemas', 'prep-checklist.schemas.ts'), 'utf8');
+      const tipos = Deno.readTextFileSync(join(CARPETA, 'schemas.ts'), 'utf8');
       expect('el tipo de los eventos existe', tipos.includes('iswc-prep-checklist-change'), 'falta el tipo del evento');
     },
   },

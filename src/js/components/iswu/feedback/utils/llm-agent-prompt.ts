@@ -8,7 +8,7 @@
 /** Doc individual de skill/prompt referenciada por el prompt canónico. */
 
 /** Doc general del kit. El MD del módulo lo aporta el panel (config.docs). Solo dos. */
-import type { SkillDoc, LoadAgentPromptOpts, BuildLlmPromptOpts } from "../schemas/llm-agent-prompt.schemas";
+import type { SkillDoc, LoadAgentPromptOpts, BuildLlmPromptOpts } from "../schemas.ts";
 export const SKILL_DOCS: readonly SkillDoc[] = [
   {
     label: 'Skill · kit (general)',

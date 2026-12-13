@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { daysInMonth, isoOf, monthLabels, pad } from './utils/date-utils.js';
 import css from 'iswc:css';
-import type { MonthCalendarEventos } from './schemas/month-calendar.schemas.js';
+import { type MonthCalendarEventos } from './schemas.ts';
 
 /**
  * <iswc-month-calendar> — Rejilla de los 12 meses de un año (MUI MonthCalendar).

@@ -2,13 +2,13 @@
 import { placementHaciaCentro } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
-import type { Validez } from '@jeff-aporta/iswc-base/core/schemas/iswc-form-control.schemas.ts';
+import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type ComboboxEventos } from './schemas.ts';
 import './option.js';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import type { ComboboxEventos } from './schemas/combobox.schemas.js';
 
 /**
  * <iswc-combobox> — Input + listbox filtrable.

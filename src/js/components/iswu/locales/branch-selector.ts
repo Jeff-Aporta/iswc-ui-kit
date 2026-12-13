@@ -3,8 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
-import type { Resultado } from '@jeff-aporta/iswc-base/core/schemas/plantilla.schemas.ts';
-import type { BranchSelectorEventos, Local } from './schemas/branch-selector.schemas.js';
+import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type BranchSelectorEventos, type Local } from './schemas.ts';
 import {
   guardarSeleccion,
   leerLocales,

@@ -4,9 +4,8 @@ import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attr
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { loadArrayBuffer, resolveFileSource, JSZIP_CDN, loadCdnScript, PPTX_PREVIEW_CDN } from './utils/file-source.js';
 import { pintarEstado, sincronizarAlto } from './utils/file-estado.js';
-import type { ZipLike } from "./schemas/pptx-view.schemas.js";
+import { type ZipLike, type PptxViewEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { PptxViewEventos } from './schemas/pptx-view.schemas.js';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];

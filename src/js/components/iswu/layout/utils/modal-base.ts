@@ -56,7 +56,7 @@ import { emit } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import type { ModalBaseCtor, ModalBaseEventos } from "../schemas/modal-base.schemas";
+import type { ModalBaseCtor, ModalBaseEventos } from "../schemas.ts";
 const BASE_OBSERVED: readonly string[] = ['open', 'label', 'without-header', 'light-dismiss', 'no-backdrop'];
 
 const SOPORTA_POPOVER = 'showPopover' in HTMLElement.prototype;

@@ -6,7 +6,7 @@ import {
   setComponentPrefs,
 } from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
 import css from 'iswc:css';
-import type { ScrollspyEventos } from './schemas/scrollspy.schemas.js';
+import { type ScrollspyEventos } from './schemas.ts';
 
 /**
  * <iswc-scrollspy> — Web Component (vanilla, zero dependencies).

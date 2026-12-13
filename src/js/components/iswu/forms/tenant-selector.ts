@@ -5,14 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { jerarquiaDe } from '../_shared/jerarquia.js';
 import type { NodoJerarquia } from '../_shared/jerarquia.js';
-import { TenantSelectorPropsSchema } from './schemas/tenant-selector.schemas.js';
-import type {
-  TenantChangeDetail,
-  TenantOpcion,
-  TenantSelectEl,
-  TenantSelectorEventos,
-  TenantSelectorProps,
-} from './schemas/tenant-selector.schemas.js';
+import { TenantSelectorPropsSchema, type TenantChangeDetail, type TenantOpcion, type TenantSelectEl, type TenantSelectorEventos, type TenantSelectorProps } from './schemas.ts';
 import './select.js';
 import '../navigation/breadcrumb.js';
 import '../navigation/breadcrumb-item.js';

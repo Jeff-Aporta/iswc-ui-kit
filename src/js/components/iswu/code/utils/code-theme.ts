@@ -45,7 +45,7 @@
  * @property {string} [infoHighlight]
  */
 
-import type { CodeThemeConfig } from "../schemas/code-theme.schemas";
+import type { CodeThemeConfig } from "../schemas.ts";
 export const THEME_PROP_MAP = Object.freeze({
   background: '--iswc-code-bg',
   foreground: '--iswc-code-fg',

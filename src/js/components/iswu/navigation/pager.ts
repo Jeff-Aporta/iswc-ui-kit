@@ -3,9 +3,8 @@ import { emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import type { PagerDirection, PagerNavigateDetail } from './schemas/pager.schemas.js';
+import { type PagerDirection, type PagerNavigateDetail, type PagerEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { PagerEventos } from './schemas/pager.schemas.js';
 
 /**
  * <iswc-pager> — paso a la página anterior / siguiente con el título de cada una

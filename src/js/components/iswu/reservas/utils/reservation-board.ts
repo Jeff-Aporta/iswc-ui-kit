@@ -5,7 +5,7 @@
  *
  * Aquí no hay DOM ni base de datos: la lógica se prueba sola.
  */
-import type { Reserva } from '../../forms/schemas/full-calendar.schemas.js';
+import { type Reserva } from '../../forms/schemas.ts';
 
 /** La fecha de hoy (ISO, `YYYY-MM-DD`) en la zona local. */
 export function fechaDeHoy(): string {

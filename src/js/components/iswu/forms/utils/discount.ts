@@ -6,7 +6,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban sin
  * necesidad de un navegador.
  */
-import type { Discount } from '../schemas/discount-control.schemas.js';
+import { type Discount } from '../schemas.ts';
 
 /** Redondea a los decimales del importe (dos por defecto). */
 export function round(value: number, decimals = 2): number {

@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
-import type { DropzoneEventos } from './schemas/dropzone.schemas.js';
+import { type DropzoneEventos } from './schemas.ts';
 
 /**
  * <iswc-dropzone> — Zona de drop con preview, cola y progreso por archivo.

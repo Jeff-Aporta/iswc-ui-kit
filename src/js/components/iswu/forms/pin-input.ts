@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { isOtpAutocomplete, listenWebOtp } from './utils/input-tokens.js';
 import css from 'iswc:css';
-import type { PinInputEventos } from './schemas/pin-input.schemas.js';
+import { type PinInputEventos } from './schemas.ts';
 
 /**
  * <iswc-pin-input> — Web Component (vanilla, zero dependencies).

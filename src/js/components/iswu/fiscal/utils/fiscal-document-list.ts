@@ -8,7 +8,7 @@
  * necesidad de un navegador.
  */
 import { numero, texto } from './fiscal-document.js';
-import type { FiscalDocumentFila, FiscalDocumentFiltros } from '../schemas/fiscal-document-list.schemas.js';
+import { type FiscalDocumentFila, type FiscalDocumentFiltros } from '../schemas.ts';
 
 /** Los filtros de siempre (los que no filtran nada). */
 export const FILTROS_VACIOS: FiscalDocumentFiltros = { desde: '', hasta: '', tipo: '', estado: '' };

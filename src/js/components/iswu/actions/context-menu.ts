@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import type { ContextMenuEventos } from './schemas/context-menu.schemas.js';
+import { type ContextMenuEventos } from './schemas.ts';
 
 /**
  * <iswc-context-menu> — Menú emergente anclado al clic derecho del ratón sobre

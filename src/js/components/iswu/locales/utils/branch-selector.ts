@@ -19,7 +19,7 @@
  */
 import { motorDer } from '../../../../base/der-navegador.js';
 import { jerarquiaDe } from '../../_shared/jerarquia.js';
-import type { Local } from '../schemas/branch-selector.schemas.js';
+import { type Local } from '../schemas.ts';
 
 /** Las columnas de la fila de un nodo (cadena, zona o local). */
 export const COLUMNAS_LOCAL = {

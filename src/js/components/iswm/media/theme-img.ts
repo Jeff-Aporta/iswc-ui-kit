@@ -6,9 +6,9 @@ import {
   readTheme,
   watchThemeContainer,
 } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { type MediaShape } from '@jeff-aporta/iswc-base/core/schemas/attrs.schemas.ts';
+import { type MediaShape } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { type ThemeImgEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { ThemeImgEventos } from './schemas/theme-img.schemas.js';
 
 /**
  * <iswc-theme-img> — una sola imagen que cambia dark ↔ light según el tema.

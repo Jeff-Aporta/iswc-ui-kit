@@ -6,7 +6,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban
  * sin necesidad de un navegador.
  */
-import type { ProductoCatalogo } from '../schemas/catalog-grid.schemas.js';
+import { type ProductoCatalogo } from '../schemas.ts';
 
 /** El texto en minúsculas y sin tildes (para que la búsqueda no dependa de cómo se escribió). */
 export function normalizarTexto(texto: string): string {

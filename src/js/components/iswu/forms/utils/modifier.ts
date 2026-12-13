@@ -6,7 +6,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban sin
  * necesidad de un navegador.
  */
-import type { Extra, ModifierSummary, SelectedExtra } from '../schemas/modifier-picker.schemas.js';
+import { type Extra, type ModifierSummary, type SelectedExtra } from '../schemas.ts';
 
 /** Redondea a los decimales del importe (dos por defecto). */
 export function round(value: number, decimals = 2): number {

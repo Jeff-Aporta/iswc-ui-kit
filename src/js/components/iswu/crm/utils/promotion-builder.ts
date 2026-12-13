@@ -5,15 +5,7 @@
  *
  * Estas reglas viven aquí (y no en el componente) para que las pruebas las comprueben sin navegador.
  */
-import type {
-  PromotionAudience,
-  PromotionAudienceType,
-  PromotionBenefit,
-  PromotionDiscountType,
-  PromotionDraft,
-  PromotionSpecs,
-  PromotionSummary,
-} from '../schemas/promotion-builder.schemas.js';
+import { type PromotionAudience, type PromotionAudienceType, type PromotionBenefit, type PromotionDiscountType, type PromotionDraft, type PromotionSpecs, type PromotionSummary } from '../schemas.ts';
 
 /** Los tipos de descuento que ofrece el asistente. */
 export const DISCOUNT_TYPES = ['porcentaje', 'monto'] as const;

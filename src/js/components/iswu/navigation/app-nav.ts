@@ -1,9 +1,8 @@
 // @contexto INDICE.md · src/components/navigation/app-nav.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import type { AppNavRow } from './schemas/app-nav.schemas.js';
+import { type AppNavRow, type AppNavEventos } from './schemas.ts';
 import css from 'iswc:css';
-import type { AppNavEventos } from './schemas/app-nav.schemas.js';
 
 /**
  * <iswc-app-nav> — Filas de pestañas para la barra de una app (primaria + secundarias).

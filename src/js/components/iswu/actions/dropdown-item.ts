@@ -4,7 +4,7 @@ import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs
 
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import type { DropdownItemEventos } from './schemas/dropdown-item.schemas.js';
+import { type DropdownItemEventos } from './schemas.ts';
 
 /**
  * <iswc-dropdown-item> — ítem de menú para iswc-dropdown.

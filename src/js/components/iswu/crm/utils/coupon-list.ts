@@ -5,7 +5,7 @@
  *
  * Estas reglas viven aqui (y no en el componente) para que las pruebas las comprueben sin navegador.
  */
-import type { CanjeFila, CouponFila, CouponFiltros } from '../schemas/coupon-list.schemas.js';
+import { type CanjeFila, type CouponFila, type CouponFiltros } from '../schemas.ts';
 
 /** Los estados que puede tener un cupon. */
 export const ESTADOS_CUPON = ['activo', 'programado', 'vencido', 'agotado', 'pausado', 'cancelado'] as const;

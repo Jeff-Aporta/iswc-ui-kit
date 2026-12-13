@@ -6,7 +6,7 @@
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
 import { sentAt } from '../../_shared/tiempo.js';
-import type { AcceptMode, DeliveryItem, DeliveryOrder, DeliveryState } from '../schemas/delivery-board.schemas.js';
+import { type AcceptMode, type DeliveryItem, type DeliveryOrder, type DeliveryState } from '../schemas.ts';
 
 /** The states of a delivery order, in the order of the columns. */
 export const DELIVERY_STATES: readonly DeliveryState[] = ['received', 'preparing', 'onway', 'delivered'];

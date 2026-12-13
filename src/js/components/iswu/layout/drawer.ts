@@ -4,7 +4,7 @@ import { bloquearScroll } from './utils/scroll-lock.js';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import type { DrawerEventos } from './schemas/drawer.schemas.js';
+import { type DrawerEventos } from './schemas.ts';
 
 registrarTerminos('es', { anchoPanel: 'Ancho del panel' });
 

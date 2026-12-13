@@ -38,7 +38,7 @@ export default definirPruebas([
       expect('estado caducado', ts.includes("estado('caducado'"), 'no marca el estado caducado');
       expect('estado revocado', ts.includes("estado('revocado'"), 'no marca el estado revocado');
       expect('región viva', ts.includes('role="status"'), 'no hay región viva');
-      const schemas = (await leer('src/js/components/iswm/media/schemas/qrcode.schemas.ts')) ?? '';
+      const schemas = (await leer('src/js/components/iswm/media/schemas.ts')) ?? '';
       expect('los eventos están tipados', schemas.includes("'iswc-qrcode-estado'") && schemas.includes("'iswc-render'"), 'faltan tipos de eventos');
       expect('el estado está tipado', schemas.includes('QrcodeEstado'), 'falta el tipo del estado');
     },

@@ -16,7 +16,7 @@
  * El motor se carga LAZILY (import dinámico): una herramienta que no abre el panel no pide el DER.
  */
 import { motorDer, type MotorDer } from '../../../../base/der-navegador.js';
-import type { AiMensaje, AiSerie } from '../schemas/ai-tool.schemas.js';
+import { type AiMensaje, type AiSerie } from '../schemas.ts';
 
 /** Las columnas de la fila (un mensaje de la conversación). */
 const COLUMNAS = {

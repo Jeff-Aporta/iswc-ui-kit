@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/README.md
 /**
  * Behavior de iswc-doc-editor: refleja el JSON vivo del editor en el `<pre>`.
- * @param {import('@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.ts').PreviewMountContext} ctx
+ * @param {import('@jeff-aporta/iswc-base/previews/_kit/schemas.ts').PreviewMountContext} ctx
  */
 let sync: (() => void) | null = null;
 let editor: HTMLElement | null = null;
 
-export async function mount(ctx: import('@jeff-aporta/iswc-base/previews/_kit/schemas/preview.schemas.ts').PreviewMountContext): Promise<void> {
+export async function mount(ctx: import('@jeff-aporta/iswc-base/previews/_kit/schemas.ts').PreviewMountContext): Promise<void> {
   const doc = ctx.main.querySelector<HTMLElement>('#doc');
   const out = ctx.main.querySelector<HTMLElement>('#out');
   if (!doc || !out) return;

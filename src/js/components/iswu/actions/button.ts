@@ -2,7 +2,7 @@
 import { applyToneRamp, isCssColorValue, DEFAULT_BUTTON_SHAPE, normalizeButtonShape, DEFAULT_INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import type { ButtonEventos } from './schemas/button.schemas.js';
+import { type ButtonEventos } from './schemas.ts';
 
 /**
  * <iswc-button> — Web Component (vanilla).

@@ -4,7 +4,7 @@ import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attr
 import { loadText, resolveFileSource } from './utils/file-source.js';
 import { pintarEstado, sincronizarAlto } from './utils/file-estado.js';
 import css from 'iswc:css';
-import type { TxtViewEventos } from './schemas/txt-view.schemas.js';
+import { type TxtViewEventos } from './schemas.ts';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];
