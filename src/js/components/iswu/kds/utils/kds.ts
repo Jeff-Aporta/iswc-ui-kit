@@ -5,6 +5,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
+import { elapsedMinutes, elapsedSeconds, formatStopwatch, sentAt } from '../../_shared/tiempo.js';
 import type { Order, OrderItem, Station, Ticket } from '../schemas/kds-board.schemas.js';
 
 /** The minutes after which an order is late (when the station does not say otherwise). */
@@ -99,33 +100,16 @@ export function normalizeItems(items: readonly Partial<OrderItem>[] | null | und
 }
 
 /** The instant an order was sent (milliseconds since the epoch; 0 when it cannot be read). */
-export function sentAt(value: unknown): number {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
-  const text = str(value);
-  if (!text) return 0;
-  const time = Date.parse(text);
-  return Number.isFinite(time) ? time : 0;
-}
+export { sentAt };
 
 /** The seconds that have passed since the order was sent (never less than zero). */
-export function elapsedSeconds(sent: number, now: number): number {
-  if (!sent) return 0;
-  const seconds = Math.floor((now - sent) / 1000);
-  return seconds > 0 ? seconds : 0;
-}
+export { elapsedSeconds };
 
 /** The minutes that have passed since the order was sent (never less than zero). */
-export function elapsedMinutes(sent: number, now: number): number {
-  return Math.floor(elapsedSeconds(sent, now) / 60);
-}
+export { elapsedMinutes };
 
 /** The stopwatch as it is shown (mm:ss; more than an hour keeps the hours out). */
-export function formatStopwatch(seconds: number): string {
-  const total = Math.max(0, Math.trunc(num(seconds)));
-  const minutes = Math.floor(total / 60);
-  const rest = total % 60;
-  return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
-}
+export { formatStopwatch };
 
 /**
  * The tickets of the board: for each station, the pending orders that have items of that station, with
