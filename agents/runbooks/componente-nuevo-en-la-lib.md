@@ -31,6 +31,11 @@ Y también `componente-floor-plan` (13-dic-2026, Ola 3): `<iswc-floor-plan>` (el
 arrastran con el puntero —y con las flechas del teclado—, cada una tiene su estado y su sector, y el plano
 filtra por sector; guarda posición y estado con el motor de DER del navegador).
 
+Y `componente-modifier-picker` (13-dic-2026, Ola 2): `<iswc-modifier-picker>` (los extras de un producto: los
+lista con su precio, deja elegir entre un mínimo y un máximo, admite una nota por ítem y suma lo que cuestan al
+precio del producto; el catálogo de extras y lo elegido —con su nota— se guardan con el motor de DER del
+navegador).
+
 ## Rutas por equipo
 
 | Recurso | Ruta |
@@ -207,6 +212,25 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 8. **La aritmética de un campo del catálogo también se reusa**: sus reglas puras están en
    `src/js/components/iswu/forms/utils/` (`money.ts` y `tips.ts`: `redondear`, `propinaDesdePorcentaje`…), y se
    importan desde el componente que las usa (no se copia la fórmula).
+
+### Paso 8 quater — Cuatro trampas del rebase y de las e2e (13-dic-2026, `componente-modifier-picker`)
+
+1. **Después del rebase, comprueba que NO quedan marcadores de conflicto**: `git checkout --ours` (o `--theirs`)
+   NO siempre deja el fichero resuelto, y el `build` solo reescribe el bloque de precarga: un `<<<<<<<` que
+   sobrevive rompe la página («Unexpected token '<<'») y hace fallar la e2e de OTRO componente (la que espera
+   `data-app-ready`). Se comprueba con `grep -rn "^<<<<<<< " --include="*.html" --include="*.ts" .` (y se
+   resuelve con `git show origin/main:<fichero> > <fichero>` y un `deno task build`).
+2. **`E2E_FILES` casa con la RUTA COMPLETA**: con el nombre del componente basta (`modifier-picker`)… salvo que
+   el CARPETO del worktree lo contenga (aquí `/root/esclavos/wt/componente-modifier-picker`): entonces el filtro
+   casa con TODOS los ficheros y se corre la batería entera. Se filtra con un trozo de ruta:
+   `E2E_FILES='e2e/modifier-picker'`.
+3. **Las e2e tienen que ser INDEPENDIENTES**: el harness reintenta la prueba que sale roja y el reintento
+   arranca con el estado que dejó el intento anterior (además el registro de la página se acumula). Por eso cada
+   prueba empieza por dejar el componente como estaba (desmarcar lo marcado y borrar las notas) y las esperas
+   miran la ÚLTIMA anotación del registro, no el texto entero.
+4. **El `cooldown` puede poner el gate en verde SIN correr las pruebas**: el resumen cuenta como «ok» las
+   pruebas saltadas por cooldown. Para una corrida real: `deno run -A agents/scripts/gate/e2e/run.ts
+   --sin-cooldown` (o `TEST_COOLDOWN=0`).
 
 ## Si no hay red (el VPS sin salida)
 
