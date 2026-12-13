@@ -192,6 +192,10 @@
     "file": "../src/js/components/iswu/forms/mention.json?v=15338eaf"
   },
   {
+    "tag": "iswc-modifier-picker",
+    "file": "../src/js/components/iswu/forms/modifier-picker.json?v=09400874"
+  },
+  {
     "tag": "iswc-money-input",
     "file": "../src/js/components/iswu/forms/money-input.json?v=b2f0d4b9"
   },
