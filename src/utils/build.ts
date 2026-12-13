@@ -72,6 +72,8 @@ const opts = {
     { archivo: 'view/modifier-picker/index.html', kit: VISTA_KIT, app: ['iswc-modifier-picker', MODULO_ARRANQUE] },
     // La página de prueba del ticket (la comanda o la precuenta: los ítems, las notas y los totales).
     { archivo: 'view/ticket-preview/index.html', kit: VISTA_KIT, app: ['iswc-ticket-preview', MODULO_ARRANQUE] },
+    // La página de prueba del tablero de la cocina (las columnas por estación, el cronómetro y el «listo»).
+    { archivo: 'view/kds-board/index.html', kit: VISTA_KIT, app: ['iswc-kds-board', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

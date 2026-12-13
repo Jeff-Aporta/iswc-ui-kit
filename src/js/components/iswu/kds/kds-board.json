@@ -1,0 +1,261 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-kds-board",
+  "category": "kds",
+  "title": "&lt;iswc-kds-board&gt;",
+  "titleHtml": false,
+  "description": "El tablero de la cocina: una columna por estación, con el cronómetro de cada comanda, la alerta de retraso, el timbre del pedido nuevo y el marcado de «listo».",
+  "storageKey": "docs-iswc-kds-board",
+  "events": [
+    {
+      "name": "iswc-kds-load",
+      "detail": "{ orders: number; stations: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-kds-ready",
+      "detail": "{ order: string; station: string; items: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-kds-bell",
+      "detail": "{ station: string; order: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-kds-alert",
+      "detail": "{ order: string; station: string; minutes: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pinta el tablero de la cocina: una columna por estación,",
+        "las comandas con su cronómetro, la alerta de retraso y el botón de «listo».",
+        "Los datos llegan por las propiedades <code class=\"code\">stations</code>, <code class=\"code\">orders</code> e <code class=\"code\">items</code>,",
+        "o se leen de la base de datos del navegador (motor de DER).",
+        "Emite <code class=\"code\">iswc-kds-load</code>, <code class=\"code\">iswc-kds-ready</code>, <code class=\"code\">iswc-kds-bell</code> y <code class=\"code\">iswc-kds-alert</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-kds-board id=\"tablero\" warning-minutes=\"10\"></iswc-kds-board>",
+            "          <p>Comandas: <code class=\"code\" id=\"cuenta\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:warning-minutes",
+              "label": "warning-minutes"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:bell",
+              "label": "bell"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:sound",
+              "label": "sound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "Las estaciones, las comandas y sus ítems llegan por las propiedades (o por la base de datos del navegador).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-kds-board id=\"conDatos\"></iswc-kds-board>",
+            "          <script type=\"module\">",
+            "            const tablero = document.getElementById('conDatos');",
+            "            tablero.stations = [",
+            "              { id: 'parrilla', name: 'Parrilla', order: 1, warningMinutes: 8 },",
+            "              { id: 'fritos', name: 'Fritos', order: 2, warningMinutes: 5 },",
+            "            ];",
+            "            tablero.orders = [",
+            "              { id: 'K-1042', table: 'Mesa 7', channel: 'Salón', guest: 'Ana', priority: 'high', sentAt: new Date(Date.now() - 12 * 60000).toISOString() },",
+            "            ];",
+            "            tablero.items = [",
+            "              { id: 'i1', orderId: 'K-1042', name: 'Lomo a la parrilla', stationId: 'parrilla', quantity: 2, note: 'Término medio' },",
+            "              { id: 'i2', orderId: 'K-1042', name: 'Papas fritas', stationId: 'fritos', quantity: 1 },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin comandas el tablero avisa; el retraso se marca en la tarjeta.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-kds-board id=\"vacio\"></iswc-kds-board>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-kds-board&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>stations</code>",
+              "Las estaciones (las columnas), en JSON: <code>{ id, name, order, warningMinutes }</code>."
+            ],
+            [
+              "<code>orders</code>",
+              "Las comandas, en JSON: <code>{ id, table, channel, guest, note, state, priority, sentAt }</code>."
+            ],
+            [
+              "<code>items</code>",
+              "Los ítems de las comandas, en JSON: <code>{ id, orderId, name, stationId, quantity, note, state }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee el tablero. Vacío = solo las propiedades. Por defecto, <code>iswc-kds-board</code>."
+            ],
+            [
+              "<code>warning-minutes</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los minutos después de los cuales una comanda se avisa como retrasada. Por defecto, <code>10</code>."
+            ],
+            [
+              "<code>bell</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Si el timbre suena con cada pedido nuevo. Por defecto, sí."
+            ],
+            [
+              "<code>sound</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Si el timbre se oye. Por defecto, sí (el evento se emite igual)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-kds-load</code>",
+              "Se cargó el tablero: <code>{ orders, stations }</code>."
+            ],
+            [
+              "<code>iswc-kds-ready</code>",
+              "Se marcó una comanda como lista: <code>{ order, station, items }</code>."
+            ],
+            [
+              "<code>iswc-kds-bell</code>",
+              "Sonó el timbre: <code>{ station, order }</code>."
+            ],
+            [
+              "<code>iswc-kds-alert</code>",
+              "Una comanda pasó el umbral de retraso: <code>{ order, station, minutes }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El tablero de la cocina: una columna por estación, con el cronómetro",
+          "de cada comanda, la alerta de retraso, el timbre del pedido nuevo",
+          "y el marcado de «listo»."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>stations</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Las estaciones (las columnas): id, name, order, warningMinutes."
+          },
+          {
+            "name": "<code>orders</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Las comandas: id, table, channel, guest, note, state, priority, sentAt."
+          },
+          {
+            "name": "<code>items</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los ítems de las comandas: id, orderId, name, stationId, quantity, note, state."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-kds-board",
+            "desc": "La base de datos del navegador de la que se lee el tablero."
+          },
+          {
+            "name": "<code>warning-minutes</code>",
+            "type": "number",
+            "default": "10",
+            "desc": "Los minutos después de los cuales una comanda se avisa como retrasada."
+          },
+          {
+            "name": "<code>bell</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si el timbre suena con cada pedido nuevo."
+          },
+          {
+            "name": "<code>sound</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si el timbre se oye (el evento se emite igual)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-kds-load</code>",
+            "cuando": "Se cargó el tablero. <code>detail: { orders, stations }</code>."
+          },
+          {
+            "evento": "<code>iswc-kds-ready</code>",
+            "cuando": "Se marcó una comanda como lista. <code>detail: { order, station, items }</code>."
+          },
+          {
+            "evento": "<code>iswc-kds-bell</code>",
+            "cuando": "Sonó el timbre. <code>detail: { station, order }</code>."
+          },
+          {
+            "evento": "<code>iswc-kds-alert</code>",
+            "cuando": "Una comanda pasó el umbral de retraso. <code>detail: { order, station, minutes }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
