@@ -1,6 +1,6 @@
 # Componentes · crm
 
-Clientes y fidelización: la ficha del cliente (sus datos, el historial de compra, los canjes y el valor acumulado).
+Clientes y fidelización: la ficha del cliente (sus datos, el historial de compra, los canjes y el valor acumulado) y el selector de audiencia (grupo, segmento o nadie).
 
 ## Componentes
 
@@ -8,6 +8,7 @@ Clientes y fidelización: la ficha del cliente (sus datos, el historial de compr
 | Tag | Titulo | Documento |
 |---|---|---|
 | `iswc-customer-profile` | Customer Profile | [customer-profile.md](customer-profile.md) |
+| `iswc-segment-picker` | Segment Picker | [segment-picker.md](segment-picker.md) |
 <!-- /generado:componentes -->
 
 ## Reglas del dominio
@@ -22,6 +23,9 @@ Clientes y fidelización: la ficha del cliente (sus datos, el historial de compr
 - El historial y los canjes son SOLO del cliente que se muestra (el atributo `customer`); sin `customer` sale el primero de la base de datos.
 - El valor acumulado es la suma de las compras que CUENTAN: las anuladas, canceladas y reembolsadas NO suman.
 - Los imports van en camelCase en la API y en el vocabulario del dominio en la base de datos (la fila `nombre` es el `name` de la prop).
+- El selector de audiencia lee en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado) las entidades `grupo_cliente` y `segmento`. Sin base de datos, los datos llegan por las propiedades `groups` y `segments`.
+- Los tres criterios del selector son `grupo`, `segmento` y `no-inclusivo` (la audiencia que no incluye a nadie). El criterio que esta a la vista se anuncia con `role="status"`.
+- El selector es un control de formulario: entrega al `FormData` el id de la audiencia elegida (o `no-inclusivo`).
 
 ## Documentos relacionados
 

@@ -1,0 +1,151 @@
+@use 'kit' as *;
+
+:host {
+  --iswc-segment-bg: var(--iswc-bg);
+  --iswc-segment-surface: var(--iswc-bg-elev);
+  --iswc-segment-text: var(--iswc-text);
+  --iswc-segment-muted: var(--iswc-text-soft);
+  --iswc-segment-border: var(--iswc-border);
+  --iswc-segment-radius: var(--iswc-radius-sm);
+  --iswc-segment-accent: var(--iswc-accent);
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  font-family: var(--iswc-sans, inherit);
+  color: var(--iswc-segment-text);
+}
+
+.base {
+  @include columna-flex(0.5em);
+  padding: 0.75em;
+  background: var(--iswc-segment-bg);
+  border: 0.0625em solid var(--iswc-segment-border);
+  border-radius: var(--iswc-segment-radius);
+}
+
+.criteria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--iswc-segment-muted);
+}
+
+.criterion-option {
+  @include flex(0.375em, center, row);
+  padding: 0.25em 0.5em;
+  background: var(--iswc-segment-surface);
+  border: 0.0625em solid var(--iswc-segment-border);
+  border-radius: var(--iswc-segment-radius);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--iswc-segment-accent);
+  }
+
+  &:has(input:focus-visible) {
+    @include foco-visible(var(--iswc-segment-accent), 2px, 1px);
+  }
+}
+
+.criterion-name {
+  font-size: 0.9375em;
+}
+
+.criterion {
+  margin: 0;
+  font-size: 0.9375em;
+  font-weight: 600;
+}
+
+.selection {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--iswc-segment-muted);
+}
+
+.note {
+  margin: 0;
+  padding: 0.5em;
+  font-size: 0.875em;
+  color: var(--iswc-segment-muted);
+  background: var(--iswc-segment-surface);
+  border-radius: var(--iswc-segment-radius);
+}
+
+.options {
+  @include columna-flex(0.5em);
+}
+
+.search-label {
+  font-size: 0.8125em;
+  color: var(--iswc-segment-muted);
+}
+
+.search {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 0.375em 0.5em;
+  font: inherit;
+  color: inherit;
+  background: var(--iswc-segment-surface);
+  border: 0.0625em solid var(--iswc-segment-border);
+  border-radius: var(--iswc-segment-radius);
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-segment-accent), 2px, 1px);
+  }
+}
+
+.list {
+  display: grid;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option-label {
+  @include flex(0.5em, center, row);
+  padding: 0.375em 0.5em;
+  background: var(--iswc-segment-surface);
+  border: 0.0625em solid var(--iswc-segment-border);
+  border-radius: var(--iswc-segment-radius);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--iswc-segment-accent);
+  }
+
+  &:has(input:focus-visible) {
+    @include foco-visible(var(--iswc-segment-accent), 2px, 1px);
+  }
+}
+
+.option-name {
+  font-weight: 600;
+}
+
+.option-detail {
+  font-size: 0.8125em;
+  color: var(--iswc-segment-muted);
+}
+
+.option-criterion {
+  font-size: 0.8125em;
+  color: var(--iswc-segment-muted);
+}
+
+.empty {
+  margin: 0;
+  font-size: 0.875em;
+  color: var(--iswc-segment-muted);
+}

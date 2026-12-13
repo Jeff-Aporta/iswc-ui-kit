@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El selector de audiencia · iswc-segment-picker</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del selector de audiencia: los grupos de clientes y los segmentos se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-control.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/crm/segment-picker.min.mjs?v=cart0q">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=9y3ww2">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=7anzwb"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del selector de audiencia: siembra los grupos de clientes y los segmentos en la base de
+  // datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (los grupos de clientes y los segmentos). Las MISMAS entidades
+    // que usa el componente (si no, la segunda conexión se queda bloqueada).
+    const BASE = 'iswc-demo-segmentos';
+    const ENTIDADES = [
+      {
+        plural: 'grupo_cliente',
+        singular: 'grupo_cliente',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 80 },
+            descripcion: { type: 'string', length: 160 },
+            clientes: { type: 'int' },
+          },
+        },
+      },
+      {
+        plural: 'segmento',
+        singular: 'segmento',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 80 },
+            criterio: { type: 'string', length: 160 },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('grupo_cliente');
+    await motor.limpiar('segmento');
+
+    await motor.insertar('grupo_cliente', {
+      id: 'G-1',
+      nombre: 'Frecuentes',
+      descripcion: 'Compraron en los últimos 30 días',
+      clientes: 120,
+    });
+    await motor.insertar('grupo_cliente', {
+      id: 'G-2',
+      nombre: 'VIP',
+      descripcion: 'Gastaron más de $500.000 en el año',
+      clientes: 18,
+    });
+    await motor.insertar('grupo_cliente', {
+      id: 'G-3',
+      nombre: 'Cafesinos',
+      descripcion: 'Solo toman café',
+      clientes: 64,
+    });
+
+    await motor.insertar('segmento', {
+      id: 'S-1',
+      nombre: 'Compra alta',
+      criterio: '3 o más visitas en 30 días',
+    });
+    await motor.insertar('segmento', {
+      id: 'S-2',
+      nombre: 'Nuevo',
+      criterio: 'Registro en los últimos 15 días',
+    });
+    await motor.insertar('segmento', {
+      id: 'S-3',
+      nombre: 'Dormidos',
+      criterio: 'Sin comprar en más de 90 días',
+    });
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-segment-picker');
+    }
+    await customElements.whenDefined('iswc-segment-picker');
+
+    // El registro: lo que ve la persona (la carga y el cambio de audiencia).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const pieza of document.querySelectorAll('iswc-segment-picker')) {
+      pieza.addEventListener('iswc-segment-load', (e) => {
+        anotar(`cargado: grupos ${e.detail.groups} · segmentos ${e.detail.segments} · criterio ${e.detail.criterion}`);
+      });
+      pieza.addEventListener('iswc-segment-change', (e) => {
+        anotar(`audiencia: ${e.detail.type} · ${e.detail.name || e.detail.id || 'sin elegir'} · ${e.detail.criterion}`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseSegmentos = BASE;
+    globalThis.leerGrupos = async () => await motor.listar('grupo_cliente');
+    globalThis.leerSegmentos = async () => await motor.listar('segmento');
+    // Espera a que la pieza esté pintada (el modelo llega de la base, que es asíncrona).
+    const esperar = async (tiene, intentos = 80) => {
+      for (let i = 0; i < intentos; i++) {
+        const nodo = tiene();
+        if (nodo) return nodo;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return null;
+    };
+    globalThis.esperarSelector = async (id) => await esperar(() => {
+      const pieza = document.querySelector(id);
+      return pieza?.groupCount ? pieza : null;
+    });
+
+    document.documentElement.dataset.segmentPickerReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-segment-picker&gt;</code>: el selector de audiencia</h1>
+    <p>Elige a quién aplica la promoción: un grupo de clientes, un segmento (con su criterio a la vista) o nadie. Los datos vienen de la base de datos del navegador (motor de DER): la base manda sobre las propiedades.</p>
+  </header>
+
+  <section>
+    <h2>La audiencia por grupo</h2>
+    <p>Tres grupos de clientes. Al elegir uno, su criterio (la descripción) queda a la vista.</p>
+    <iswc-segment-picker id="principal" criterion="grupo" base="iswc-demo-segmentos"></iswc-segment-picker>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>La audiencia por segmento</h2>
+    <p>Los segmentos muestran su criterio (qué hace que un cliente entre en el segmento).</p>
+    <iswc-segment-picker id="porSegmento" criterion="segmento" base="iswc-demo-segmentos"></iswc-segment-picker>
+  </section>
+
+  <section>
+    <h2>La audiencia que no incluye a nadie</h2>
+    <p>El criterio «no inclusivo» no tiene lista: la promoción no aplica a nadie.</p>
+    <iswc-segment-picker id="nada" criterion="no-inclusivo" base="iswc-demo-segmentos"></iswc-segment-picker>
+  </section>
+
+  <section>
+    <h2>Sin base de datos (solo propiedades)</h2>
+    <p>El mismo selector pintado con lo que llega en las propiedades: los grupos y los segmentos.</p>
+    <iswc-segment-picker id="propiedades" criterion="grupo" base=""
+      groups='[{"id":"G-9","name":"Tarde","description":"Compran después de las 6 p. m.","clients":9}]'
+      segments='[{"id":"S-9","name":"Promesa","criterion":"Pidió volver la próxima semana"}]'></iswc-segment-picker>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

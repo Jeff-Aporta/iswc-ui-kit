@@ -1,0 +1,209 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-segment-picker",
+  "category": "crm",
+  "title": "&lt;iswc-segment-picker&gt;",
+  "titleHtml": false,
+  "description": "Elige la audiencia de una promoción: un grupo de clientes, un segmento (con su criterio a la vista) o nadie.",
+  "storageKey": "docs-iswc-segment-picker",
+  "events": [
+    {
+      "name": "iswc-segment-load",
+      "detail": "{ groups: number; segments: number; criterion: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-segment-change",
+      "detail": "{ type: string; id: string; name: string; criterion: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El selector elige la audiencia: un grupo de clientes, un segmento o nadie.",
+        "El criterio que está a la vista sale siempre debajo de los criterios.",
+        "Los datos vienen de la base de datos del navegador (motor de DER) o de las propiedades",
+        "<code class=\"code\">groups</code> y <code class=\"code\">segments</code>."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-segment-picker id=\"selector\" criterion=\"grupo\" base=\"\"",
+            "            groups='[{\"id\":\"G-1\",\"name\":\"Frecuentes\",\"description\":\"Los que compraron en los últimos 30 días\",\"clients\":120},{\"id\":\"G-2\",\"name\":\"VIP\",\"description\":\"Los que gastaron más de $500.000\",\"clients\":18}]'",
+            "            segments='[{\"id\":\"S-1\",\"name\":\"Compra alta\",\"criterion\":\"3 o más visitas en 30 días\"},{\"id\":\"S-2\",\"name\":\"Nuevo\",\"criterion\":\"Registro en los últimos 15 días\"}]'></iswc-segment-picker>",
+            "          <p>Audiencia elegida: <code class=\"code\" id=\"elegida\">—</code></p>"
+          ],
+          "target": "#selector",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:criterion",
+              "label": "criterion",
+              "options": [
+                "grupo",
+                "segmento",
+                "no-inclusivo"
+              ]
+            },
+            {
+              "control": "text",
+              "prop": "attr:value",
+              "label": "value"
+            },
+            {
+              "control": "text",
+              "prop": "attr:search",
+              "label": "search"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "criterios",
+      "title": "Los criterios",
+      "lede": [
+        "Con «segmento» la lista muestra el criterio de cada segmento.",
+        "Con «no inclusivo» no hay lista: la audiencia no incluye a nadie."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-segment-picker id=\"porSegmento\" criterion=\"segmento\" base=\"\"",
+            "              segments='[{\"id\":\"S-1\",\"name\":\"Compra alta\",\"criterion\":\"3 o más visitas en 30 días\"},{\"id\":\"S-2\",\"name\":\"Nuevo\",\"criterion\":\"Registro en los últimos 15 días\"}]'></iswc-segment-picker>",
+            "            <iswc-segment-picker id=\"porNada\" criterion=\"no-inclusivo\" base=\"\"></iswc-segment-picker>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-segment-picker&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se leen los grupos y los segmentos. Vacío = solo las propiedades. Por defecto, <code>iswc-segment-picker</code>."
+            ],
+            [
+              "<code>criterion</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El tipo de audiencia: <code>grupo</code>, <code>segmento</code> o <code>no-inclusivo</code>."
+            ],
+            [
+              "<code>value</code>",
+              "El id del grupo o del segmento elegido (el valor que entrega al formulario)."
+            ],
+            [
+              "<code>search</code>",
+              "El texto que filtra la lista."
+            ],
+            [
+              "<code>groups</code>",
+              "Los grupos (JSON), cuando la base de datos está vacía."
+            ],
+            [
+              "<code>segments</code>",
+              "Los segmentos (JSON), cuando la base de datos está vacía."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-segment-load</code>",
+              "Los datos se cargaron: <code>{ groups, segments, criterion }</code>."
+            ],
+            [
+              "<code>iswc-segment-change</code>",
+              "Cambió la audiencia: <code>{ type, id, name, criterion }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El selector de audiencia: un grupo de clientes, un segmento (con su criterio a la vista) o nadie.",
+          "Elige una sola audiencia, la deja a la vista y la entrega al formulario con su id."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-segment-picker",
+            "desc": "La base de datos del navegador de la que se leen los grupos y los segmentos."
+          },
+          {
+            "name": "<code>criterion</code>",
+            "type": "string",
+            "default": "grupo",
+            "desc": "El tipo de audiencia: <code>grupo</code>, <code>segmento</code> o <code>no-inclusivo</code>."
+          },
+          {
+            "name": "<code>value</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id del grupo o del segmento elegido."
+          },
+          {
+            "name": "<code>search</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El texto que filtra la lista."
+          },
+          {
+            "name": "<code>groups</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Los grupos (la semilla cuando la base de datos está vacía)."
+          },
+          {
+            "name": "<code>segments</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Los segmentos (la semilla cuando la base de datos está vacía)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-segment-load</code>",
+            "cuando": "Los datos se cargaron. <code>detail: { groups, segments, criterion }</code>."
+          },
+          {
+            "evento": "<code>iswc-segment-change</code>",
+            "cuando": "Cambió la audiencia. <code>detail: { type, id, name, criterion }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
