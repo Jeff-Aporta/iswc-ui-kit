@@ -587,6 +587,24 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    MISMO motor de DER del navegador que el calendario (`src/js/components/iswu/forms/utils/full-calendar-reservas.ts`),
    así que el tipo de la reserva es el del calendario (`Reserva`) y no hay tabla ni tipo paralelos.
 
+### Paso 8 nonages — Cuatro trampas del formulario de reservas (13-dic-2026, `componente-reservation-form`)
+
+1. **La plantilla `html` PROHIBE interpolar texto dentro de `<textarea>`, `<title>`, `<style>` y `<script>`**: al
+   pintar, el nucleo lanza «html: valor en texto crudo» y el shadow se queda VACIO (la pagina marca «listo» y la
+   e2e lee cero campos: el fallo parece del componente y no de la plantilla). El `<textarea>` se ata con
+   `.value=${...}` (propiedad), nunca con texto dentro de la etiqueta.
+2. **Un `@prop` de texto con defecto NO vacio necesita `vacio: true` para que el atributo vacio signifique algo**:
+   con `@prop()` normal, `base=""` vuelve al defecto, asi que la pieza creia que si tenia base de datos (y
+   escribia en otra base). Para «sin base de datos» (solo avisos) va `@prop({ vacio: true })`.
+3. **Dos agentes pueden crear a la vez la CARPETA del DOMINIO** (aquí `reservas`): el `README.md` del dominio entra
+   en conflicto ADD/ADD y se resuelve por UNION (las filas de los dos componentes en la tabla y las reglas de los
+   dos). Lo mismo con `demo/manifest.json`, `src/js/kit-tags.ts` (`APP_TAGS` y `RUTAS`) y `view/index.html`: union
+   de las dos partes, nunca «lo mio».
+4. **Si el dominio ya tiene la entidad, se REUSA (no hay tabla paralela)**: la reserva ya vivia en la tabla
+   `reservas` del calendario (`forms/utils/full-calendar-reservas.ts`), asi que la pieza nueva (el formulario) no
+   declara entidad: anade solo la operacion que faltaba (`guardarReserva`) en el modulo comun. Dos componentes
+   del mismo dominio comparten la entidad y el tipo `Reserva` de schemas.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
