@@ -316,6 +316,17 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    puede guardar el garzón aunque la pastilla de mesa no lo conozca.
 
 
+### Paso 8 nonies — Dos trampas más (13-dic-2026, `componente-delivery-board`)
+
+1. **`export { x } from '...'` NO crea el vinculo local**: al mover una funcion a un modulo compartido
+   (`_shared/tiempo.ts`) y dejar `export { sentAt } from '...';` en el fichero que la USA, el modulo se
+   queda sin el nombre (`ReferenceError: sentAt is not defined` en el navegador y en el typecheck). Se
+   importa primero y se reexporta despues: `import { sentAt } from '...'; export { sentAt };`.
+   Asi las pruebas que importan el nombre viejo siguen en verde.
+2. **Una accion que se enciende sola (la aceptacion automatica) NO puede ser un booleano con defecto
+   `true`**: el atributo solo la enciende, nunca la apaga. Se declara como `enum`
+   (`@prop({ enum: ['auto', 'manual'] })`, atributo `accept-mode`), que se apaga de verdad con el valor.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
