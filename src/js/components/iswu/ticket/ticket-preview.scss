@@ -1,0 +1,228 @@
+@use 'kit' as *;
+@use 'mixins' as *;
+
+:host {
+  @include papel;
+  --iswc-ticket-border: var(--iswc-border);
+  --iswc-ticket-bg: var(--iswc-bg);
+  --iswc-ticket-text: var(--iswc-text);
+  --iswc-ticket-muted: var(--iswc-text-soft);
+  --iswc-ticket-radius: var(--iswc-radius-sm);
+  --iswc-ticket-accent: var(--iswc-accent);
+  --iswc-ticket-print-bg: var(--iswc-ticket-paper-bg, #ffffff);
+  --iswc-ticket-print-text: var(--iswc-ticket-paper-text, #000000);
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 32em;
+  box-sizing: border-box;
+  font-family: var(--iswc-sans, inherit);
+  color: var(--iswc-ticket-text);
+}
+
+.base {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 1em;
+  background: var(--iswc-ticket-bg);
+  border: 0.0625em solid var(--iswc-ticket-border);
+  border-radius: var(--iswc-ticket-radius);
+  box-shadow: var(--iswc-shadow);
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  text-align: center;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.negocio {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--iswc-ticket-muted);
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em 1em;
+  margin: 0.25em 0 0;
+  font-size: 0.8em;
+}
+
+.dato {
+  display: flex;
+  gap: 0.35em;
+
+  dt { color: var(--iswc-ticket-muted); }
+  dd { margin: 0; font-weight: 500; }
+}
+
+.items {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875em;
+
+  th {
+    padding-block: 0.25em;
+    border-block-end: 0.0625em solid var(--iswc-ticket-border);
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--iswc-ticket-muted);
+    text-align: start;
+  }
+
+  th:last-child,
+  td:last-child { text-align: end; }
+
+  td {
+    padding-block: 0.3em;
+    border-block-end: 0.0625em dashed var(--iswc-ticket-border);
+    vertical-align: top;
+  }
+}
+
+.titulo-oculto {
+  @include oculto;
+}
+
+.item-nombre {
+  font-weight: 500;
+}
+
+.item-comensal {
+  margin-inline-start: 0.35em;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--iswc-ticket-muted);
+}
+
+.item-cantidad,
+.item-importe {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.item-nota {
+  padding-block: 0.15em 0.35em;
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--iswc-ticket-muted);
+}
+
+.vacio {
+  font-size: 0.875em;
+  color: var(--iswc-ticket-muted);
+  text-align: center;
+
+  &[hidden] { @include oculto; }
+}
+
+.notas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 0.85em;
+
+  &[hidden] { @include oculto; }
+}
+
+.notas-titulo {
+  margin: 0;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.nota {
+  margin: 0;
+  color: var(--iswc-ticket-muted);
+}
+
+.totales {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  margin-block-start: 0.25em;
+  font-size: 0.875em;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+
+  &[hidden] { @include oculto; }
+}
+
+.total-etiqueta { color: var(--iswc-ticket-muted); }
+
+.total-valor {
+  font-variant-numeric: tabular-nums;
+}
+
+.total-final {
+  padding-block-start: 0.35em;
+  border-block-start: 0.0625em solid var(--iswc-ticket-border);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.articulos {
+  margin: 0.15em 0 0;
+  font-size: 0.8em;
+  color: var(--iswc-ticket-muted);
+  text-align: end;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5em;
+  margin-block-start: 0.25em;
+
+  &[hidden] { @include oculto; }
+}
+
+.imprimir {
+  @include reset-boton;
+  padding: 0.35em 0.9em;
+  border: 0.0625em solid var(--iswc-ticket-border);
+  border-radius: var(--iswc-ticket-radius);
+  background: var(--iswc-control-bg, var(--iswc-ticket-bg));
+  color: var(--iswc-ticket-text);
+  font-family: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-ticket-accent), 2px, 1px);
+  }
+}
+
+/* Al imprimir: solo el papel (el fondo de la pagina se va). */
+@media print {
+  :host {
+    max-inline-size: none;
+    color: var(--iswc-ticket-print-text);
+  }
+
+  .base {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: var(--iswc-ticket-print-bg);
+    color: var(--iswc-ticket-print-text);
+  }
+
+  .acciones { display: none; }
+}

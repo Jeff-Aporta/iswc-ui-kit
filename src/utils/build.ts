@@ -68,6 +68,8 @@ const opts = {
     { archivo: 'view/checkout-sheet/index.html', kit: VISTA_KIT, app: ['iswc-checkout-sheet', 'iswc-money-input', 'iswc-tips-input', MODULO_ARRANQUE] },
     // La página de prueba de los extras (el mínimo y el máximo, la nota por ítem y el precio que suma al producto).
     { archivo: 'view/modifier-picker/index.html', kit: VISTA_KIT, app: ['iswc-modifier-picker', MODULO_ARRANQUE] },
+    // La página de prueba del ticket (la comanda o la precuenta: los ítems, las notas y los totales).
+    { archivo: 'view/ticket-preview/index.html', kit: VISTA_KIT, app: ['iswc-ticket-preview', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

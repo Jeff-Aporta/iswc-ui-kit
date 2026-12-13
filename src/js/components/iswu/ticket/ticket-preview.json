@@ -1,0 +1,266 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-ticket-preview",
+  "category": "ticket",
+  "title": "&lt;iswc-ticket-preview&gt;",
+  "titleHtml": false,
+  "description": "La vista imprimible de la comanda o la precuenta: los ítems, las notas y los totales, con la forma de un papel.",
+  "storageKey": "docs-iswc-ticket-preview",
+  "events": [
+    {
+      "name": "iswc-ticket-load",
+      "detail": "{ comanda: string; items: number; variante: 'comanda' | 'precuenta' }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-ticket-print",
+      "detail": "{ variante: 'comanda' | 'precuenta'; total: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente pinta la comanda o la precuenta: la cabecera, los ítems,",
+        "las notas de cada ítem y los totales.",
+        "Los datos llegan por las propiedades <code class=\"code\">ticket</code> e <code class=\"code\">items</code>",
+        "o se leen de la base de datos del navegador (motor de DER).",
+        "Emite <code class=\"code\">iswc-ticket-load</code> al cargar y <code class=\"code\">iswc-ticket-print</code> al imprimir."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-ticket-preview id=\"ticket\" negocio=\"Restaurante La Barra\" variante=\"precuenta\" currency=\"COP\" decimals=\"0\"></iswc-ticket-preview>",
+            "          <p>Total: <code class=\"code\" id=\"ticketTotal\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:negocio",
+              "label": "negocio"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:imprimible",
+              "label": "imprimible"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variantes",
+      "title": "Las dos variantes",
+      "lede": "La comanda es lo que va a la cocina; la precuenta es lo que ve el cliente.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-ticket-preview variante=\"comanda\" negocio=\"Restaurante La Barra\" currency=\"COP\" decimals=\"0\"></iswc-ticket-preview>",
+            "            <iswc-ticket-preview variante=\"precuenta\" negocio=\"Restaurante La Barra\" currency=\"COP\" decimals=\"0\"></iswc-ticket-preview>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Los datos",
+      "lede": "La cabecera y los ítems llegan por las propiedades (o por la base de datos del navegador).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-ticket-preview id=\"conDatos\" variante=\"precuenta\" currency=\"COP\" decimals=\"0\"></iswc-ticket-preview>",
+            "          <script type=\"module\">",
+            "            const ticket = document.getElementById('conDatos');",
+            "            ticket.ticket = { id: 'K-1042', mesa: 'Mesa 7', comensales: 4, canal: 'Salón', fecha: '2026-12-12 21:40', nota: 'Sin cebolla en el lomo', propina: 17000 };",
+            "            ticket.items = [",
+            "              { id: 'i1', nombre: 'Bandeja de mariscos', precio: 32000, cantidad: 1 },",
+            "              { id: 'i2', nombre: 'Lomo a la parrilla', precio: 28000, cantidad: 2, nota: 'Sin cebolla', comensal: 'Ana' },",
+            "              { id: 'i3', nombre: 'Limonada de la casa', precio: 8000, cantidad: 3 },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "El ticket vacío avisa; sin botón de imprimir, el papel sale limpio.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-ticket-preview variante=\"precuenta\" currency=\"COP\" decimals=\"0\"></iswc-ticket-preview>",
+            "            <iswc-ticket-preview variante=\"precuenta\" currency=\"COP\" decimals=\"0\" imprimible=\"false\"></iswc-ticket-preview>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-ticket-preview&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>ticket</code>",
+              "La cabecera de la comanda, en JSON: <code>{ id, mesa, comensal, comensales, canal, fecha, nota, propina, descuento, moneda }</code>."
+            ],
+            [
+              "<code>items</code>",
+              "Los ítems del ticket, en JSON: <code>{ id, nombre, precio, cantidad, nota, descuento, comensal }</code>."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de la que se lee la comanda. Vacío = solo las propiedades. Por defecto, <code>iswc-ticket-preview</code>."
+            ],
+            [
+              "<code>variante</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "<code>comanda</code> o <code>precuenta</code>. Por defecto, <code>precuenta</code>."
+            ],
+            [
+              "<code>negocio</code>",
+              "El nombre del negocio que va en la cabecera."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Código de moneda ISO 4217. Por defecto, <code>USD</code>."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Decimales del importe (0-6). Por defecto, <code>2</code>."
+            ],
+            [
+              "<code>ticket-id</code>",
+              "El identificador de la comanda a leer de la base (vacío = la primera)."
+            ],
+            [
+              "<code>imprimible</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Si se muestra el botón de imprimir. Por defecto, sí (para esconderlo se escribe la propiedad)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-ticket-load</code>",
+              "Se cargó la comanda: <code>{ comanda, items, variante }</code>."
+            ],
+            [
+              "<code>iswc-ticket-print</code>",
+              "Se pidió imprimir el ticket: <code>{ variante, total }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La vista imprimible de la comanda o la precuenta: los ítems,",
+          "las notas y los totales, con la forma de un papel."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>ticket</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "La cabecera de la comanda (la mesa, el comensal, la fecha, la nota, la propina)."
+          },
+          {
+            "name": "<code>items</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los ítems del ticket (nombre, precio, cantidad, nota, descuento, comensal)."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-ticket-preview",
+            "desc": "La base de datos del navegador de la que se lee la comanda."
+          },
+          {
+            "name": "<code>variante</code>",
+            "type": "comanda | precuenta",
+            "default": "precuenta",
+            "desc": "La comanda (lo que va a la cocina) o la precuenta (lo que va al cliente)."
+          },
+          {
+            "name": "<code>negocio</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El nombre del negocio que va en la cabecera."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "Código de moneda ISO 4217."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>ticket-id</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El identificador de la comanda a leer de la base."
+          },
+          {
+            "name": "<code>imprimible</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si se muestra el botón de imprimir."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-ticket-load</code>",
+            "cuando": "Se cargó la comanda. <code>detail: { comanda, items, variante }</code>."
+          },
+          {
+            "evento": "<code>iswc-ticket-print</code>",
+            "cuando": "Se pidió imprimir el ticket. <code>detail: { variante, total }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
