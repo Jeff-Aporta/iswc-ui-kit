@@ -1,0 +1,291 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-reservation-form",
+  "category": "reservas",
+  "title": "&lt;iswc-reservation-form&gt;",
+  "titleHtml": false,
+  "description": "El alta y la edición de una reserva: la fecha, la hora, la mesa, el turno y el cliente.",
+  "storageKey": "docs-iswc-reservation-form",
+  "events": [
+    {
+      "name": "iswc-reservation-submit",
+      "detail": "{ reserva: Reserva; modo: 'alta' | 'edicion' }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-save",
+      "detail": "{ reserva: Reserva }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-cancel",
+      "detail": "{ id: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-change",
+      "detail": "{ campo: string; valor: string; reserva: Reserva }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-reservation-invalid",
+      "detail": "{ campos: string[] }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente es el formulario de la reserva:",
+        "la fecha, la hora, la mesa, el turno y el cliente.",
+        "Los comensales y las notas son opcionales.",
+        "Al enviar avisa (<code class=\"code\">iswc-reservation-submit</code>)",
+        "y, si hay base de datos, la guarda (motor de DER)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-reservation-form id=\"ficha\" base=\"\"></iswc-reservation-form>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:estado",
+              "label": "estado"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:guardar",
+              "label": "guardar"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:con-notas",
+              "label": "con-notas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listas",
+      "title": "Las listas",
+      "lede": "Si hay mesas, turnos o clientes, se eligen de una lista; si no, se teclean.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-reservation-form id=\"conListas\" base=\"\"></iswc-reservation-form>",
+            "          <script type=\"module\">",
+            "            const ficha = document.getElementById('conListas');",
+            "            ficha.mesas = [",
+            "              { id: 'M-1', numero: '1', sector: 'Salon', capacidad: 4 },",
+            "              { id: 'M-2', numero: '2', sector: 'Salon', capacidad: 6 },",
+            "            ];",
+            "            ficha.turnos = [",
+            "              { id: 'T-AM', nombre: 'Almuerzo' },",
+            "              { id: 'T-NO', nombre: 'Noche' },",
+            "            ];",
+            "            ficha.clientes = [",
+            "              { id: 'C-1', nombre: 'Ana Ruiz', telefono: '3001112233' },",
+            "              { id: 'C-2', nombre: 'Luis Paz', telefono: '3004445566' },",
+            "            ];",
+            "          </script>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin datos el formulario avisa de los campos que faltan; el boton de guardar manda la reserva.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-reservation-form id=\"vacio\" base=\"\"></iswc-reservation-form>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-reservation-form&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>reserva</code>",
+              "La reserva que se edita: <code>{ id, fecha, hora, mesa, turno, cliente, estado, personas, notas }</code>."
+            ],
+            [
+              "<code>reserva-id</code>",
+              "El código de la reserva que se edita (se lee de la base de datos)."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador de las reservas. Por defecto, <code>iswc-reservas</code>."
+            ],
+            [
+              "<code>mesas</code>",
+              "Las mesas que se pueden elegir: <code>{ id, numero, sector, capacidad }</code>."
+            ],
+            [
+              "<code>turnos</code>",
+              "Los turnos que se pueden elegir: <code>{ id, nombre }</code>."
+            ],
+            [
+              "<code>clientes</code>",
+              "Los clientes que se pueden elegir: <code>{ id, nombre, telefono }</code>."
+            ],
+            [
+              "<code>estado</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El estado de la reserva nueva. Por defecto, <code>pendiente</code>."
+            ],
+            [
+              "<code>guardar</code>",
+              "Si el envío guarda la reserva en la base de datos. Por defecto, sí."
+            ],
+            [
+              "<code>con-notas</code>",
+              "Si se ven las notas de la reserva. Por defecto, sí."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-reservation-submit</code>",
+              "Se envió el formulario: <code>{ reserva, modo }</code>."
+            ],
+            [
+              "<code>iswc-reservation-save</code>",
+              "La reserva se guardó: <code>{ reserva }</code>."
+            ],
+            [
+              "<code>iswc-reservation-cancel</code>",
+              "Se canceló el formulario: <code>{ id }</code>."
+            ],
+            [
+              "<code>iswc-reservation-change</code>",
+              "Cambió un campo: <code>{ campo, valor, reserva }</code>."
+            ],
+            [
+              "<code>iswc-reservation-invalid</code>",
+              "Se quiso enviar con campos que faltan: <code>{ campos }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El alta y la edición de una reserva: la fecha, la hora,",
+          "la mesa, el turno y el cliente."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>reserva</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "La reserva que se edita: id, fecha, hora, mesa, turno, cliente, estado, personas y notas."
+          },
+          {
+            "name": "<code>reserva-id</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El código de la reserva que se edita (se lee de la base de datos)."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-reservas",
+            "desc": "La base de datos del navegador de las reservas."
+          },
+          {
+            "name": "<code>mesas</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Las mesas que se pueden elegir: id, numero, sector y capacidad."
+          },
+          {
+            "name": "<code>turnos</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los turnos que se pueden elegir: id y nombre."
+          },
+          {
+            "name": "<code>clientes</code>",
+            "type": "JSON",
+            "default": "—",
+            "desc": "Los clientes que se pueden elegir: id, nombre y telefono."
+          },
+          {
+            "name": "<code>estado</code>",
+            "type": "string",
+            "default": "pendiente",
+            "desc": "El estado de la reserva nueva."
+          },
+          {
+            "name": "<code>guardar</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si el envío guarda la reserva en la base de datos."
+          },
+          {
+            "name": "<code>con-notas</code>",
+            "type": "boolean",
+            "default": "true",
+            "desc": "Si se ven las notas de la reserva."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-reservation-submit</code>",
+            "cuando": "Se envió el formulario. <code>detail: { reserva, modo }</code>."
+          },
+          {
+            "evento": "<code>iswc-reservation-save</code>",
+            "cuando": "La reserva se guardó. <code>detail: { reserva }</code>."
+          },
+          {
+            "evento": "<code>iswc-reservation-cancel</code>",
+            "cuando": "Se canceló el formulario. <code>detail: { id }</code>."
+          },
+          {
+            "evento": "<code>iswc-reservation-change</code>",
+            "cuando": "Cambió un campo. <code>detail: { campo, valor, reserva }</code>."
+          },
+          {
+            "evento": "<code>iswc-reservation-invalid</code>",
+            "cuando": "Se quiso enviar con campos que faltan. <code>detail: { campos }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

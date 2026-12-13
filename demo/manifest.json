@@ -682,5 +682,9 @@
   {
     "tag": "iswc-promotion-builder",
     "file": "../src/js/components/iswu/crm/promotion-builder.json?v=48920c6c"
+  },
+  {
+    "tag": "iswc-reservation-form",
+    "file": "../src/js/components/iswu/reservas/reservation-form.json?v=e934888a"
   }
 ]

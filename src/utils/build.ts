@@ -108,6 +108,8 @@ const opts = {
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del checklist de preparación (los puntos de la receta y el marcado de los hechos).
     { archivo: 'view/prep-checklist/index.html', kit: VISTA_KIT, app: ['iswc-prep-checklist', MODULO_ARRANQUE] },
+    // La página de prueba del formulario de reservas (el alta, la edición y el guardado).
+    { archivo: 'view/reservation-form/index.html', kit: VISTA_KIT, app: ['iswc-reservation-form', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

@@ -101,6 +101,29 @@ export async function leerReservas(base: string): Promise<Reserva[]> {
   }));
 }
 
+/** Guarda una reserva en la base de datos del navegador (la crea si no estaba, la actualiza si estaba). */
+export async function guardarReserva(base: string, reserva: Reserva): Promise<void> {
+  if (!base) return;
+  const motor = await motorDer(base, ENTIDADES_RESERVAS);
+  const fila = await motor.obtener('reservas', reserva.id);
+  const datos = {
+    id: reserva.id,
+    fecha: reserva.fecha ?? '',
+    hora: reserva.hora ?? '',
+    mesa: reserva.mesa ?? '',
+    cliente: reserva.cliente ?? '',
+    estado: reserva.estado ?? 'pendiente',
+    turno: reserva.turno ?? '',
+    personas: reserva.personas ?? 0,
+    notas: reserva.notas ?? '',
+  };
+  if (fila) {
+    await motor.actualizar('reservas', reserva.id, datos);
+    return;
+  }
+  await motor.insertar('reservas', datos);
+}
+
 /** Cambia el estado de una reserva en la base de datos del navegador (la crea si no estaba). */
 export async function guardarEstadoReserva(base: string, id: string, estado: string): Promise<void> {
   if (!base || !id) return;
