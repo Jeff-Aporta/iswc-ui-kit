@@ -1,0 +1,205 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-floor-plan",
+  "category": "layout",
+  "title": "&lt;iswc-floor-plan&gt;",
+  "titleHtml": false,
+  "description": "El plano del salón: las mesas se arrastran, cada una tiene su estado y su sector, y el plano filtra por sector.",
+  "storageKey": "docs-iswc-floor-plan",
+  "events": [
+    {
+      "name": "iswc-floor-plan-move",
+      "detail": "{ id: string; x: number; y: number; sector: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-floor-plan-state",
+      "detail": "{ id: string; estado: string; anterior: string | null }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-floor-plan-filter",
+      "detail": "{ sector: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": [
+        "El plano del salón: cada mesa se arrastra con el puntero (o con las flechas del teclado),",
+        "tiene su <strong>estado</strong> (libre, ocupada, reservada) y su <strong>sector</strong>, y el",
+        "plano filtra por sector."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-floor-plan id=\"plano1\" base=\"demo-plano\">",
+            "</iswc-floor-plan>",
+            "<p class=\"lede\">Arrastra una mesa: se queda donde la sueltas. Un clic pasa su estado al siguiente (libre → ocupada → reservada).</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filtro",
+      "title": "Filtro por sector",
+      "lede": "Las pastillas del filtro dejan ver solo las mesas del sector elegido (la de «Todos» las deja todas).",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>El filtro no cambia los datos: solo lo que se ve. La posición y el estado de cada mesa se guardan en la base de datos del navegador (motor de DER por CDN).</p>"
+        }
+      ]
+    },
+    {
+      "id": "teclado",
+      "title": "Teclado",
+      "lede": "Las flechas mueven la mesa enfocada (con <code class=\"code\">Shift</code> el paso es cinco veces mayor) y <code class=\"code\">Intro</code> pasa su estado al siguiente.",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>El arrastre con el puntero y el de teclado dejan la mesa en el mismo sitio: el estado (libre, ocupada, reservada) y el sector se conservan.</p>"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "Nombre de la base DER donde se guarda la posición y el estado de las mesas."
+            ],
+            [
+              "<code>filtro-sector</code>",
+              "El sector del filtro (vacío = todos)."
+            ],
+            [
+              "<code>paso</code>",
+              "El paso del movimiento con el teclado (en % del plano)."
+            ],
+            [
+              "<code>arrastrable</code>",
+              "Si las mesas se pueden arrastrar."
+            ],
+            [
+              "<code>mesas</code>",
+              "Las mesas del plano (propiedad, no atributo)."
+            ],
+            [
+              "<code>sectores</code>",
+              "Los sectores del salón (propiedad, no atributo)."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-floor-plan-move</code>",
+              "La mesa se movió. <code>detail: { id, x, y, sector }</code>."
+            ],
+            [
+              "<code>iswc-floor-plan-state</code>",
+              "Cambió el estado de la mesa. <code>detail: { id, estado, anterior }</code>."
+            ],
+            [
+              "<code>iswc-floor-plan-filter</code>",
+              "Cambió el filtro por sector. <code>detail: { sector }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El plano del salón: las mesas se arrastran, cada una tiene su estado y su sector,",
+          "y el plano filtra por sector (la base de datos es el motor de navegador de DER, por CDN)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-floor-plan",
+            "desc": "Nombre de la base DER donde se guarda la posición y el estado de las mesas."
+          },
+          {
+            "name": "<code>filtro-sector</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El sector del filtro (vacío = todos)."
+          },
+          {
+            "name": "<code>paso</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "El paso del movimiento con el teclado (en % del plano)."
+          },
+          {
+            "name": "<code>arrastrable</code>",
+            "type": "boolean",
+            "default": "sí",
+            "desc": "Si las mesas se pueden arrastrar."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-floor-plan-move</code>",
+            "cuando": "La mesa se movió. <code>detail: { id, x, y, sector }</code>."
+          },
+          {
+            "evento": "<code>iswc-floor-plan-state</code>",
+            "cuando": "Cambió el estado de la mesa. <code>detail: { id, estado, anterior }</code>."
+          },
+          {
+            "evento": "<code>iswc-floor-plan-filter</code>",
+            "cuando": "Cambió el filtro por sector. <code>detail: { sector }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-floor-plan id=\"plano\" base=\"salon\"></iswc-floor-plan>",
+          "```",
+          "```js",
+          "plano.mesas = [{ id: 'm1', numero: '1', sector: 'terraza', estado: 'ocupada', x: 20, y: 30 }];",
+          "plano.sectores = [{ id: 'terraza', nombre: 'Terraza' }];",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

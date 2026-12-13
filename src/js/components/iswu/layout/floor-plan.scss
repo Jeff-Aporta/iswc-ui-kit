@@ -1,0 +1,111 @@
+@use 'kit' as *;
+/* <iswc-floor-plan> — el plano del salón: las mesas se arrastran sobre el lienzo. */
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  font-family: var(--iswc-font-family);
+  color: var(--iswc-text);
+  --_borde: var(--iswc-control-border);
+  --_fondo: var(--iswc-control-bg);
+  --_texto: var(--iswc-control-text);
+}
+
+.base {
+  display: grid;
+  gap: 0.5em;
+}
+
+/* El filtro por sector: una pastilla por sector (y la de «Todos»). */
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+
+.chip {
+  @include reset-boton;
+  font: inherit;
+  font-size: 0.85em;
+  line-height: 1.2;
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--_borde);
+  border-radius: 999em;
+  background: var(--_fondo);
+  color: var(--_texto);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: var(--iswc-accent);
+    border-color: var(--iswc-accent);
+    color: var(--iswc-on-brand);
+  }
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+/* Lo que ve la persona: cuántas mesas quedan con el filtro puesto. */
+.resumen {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--iswc-text-soft);
+}
+
+/* El lienzo del plano: las mesas se colocan por porcentaje. */
+.plano {
+  position: relative;
+  min-block-size: 22em;
+  border: 1px solid var(--iswc-border);
+  border-radius: var(--iswc-radius);
+  background: var(--iswc-bg-elev);
+  overflow: hidden;
+}
+
+/* La mesa: se arrastra con el puntero y se mueve con las flechas. */
+.mesa {
+  @include reset-boton;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 0.1em;
+  place-items: center;
+  min-inline-size: 3.75em;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--_fondo);
+  color: var(--_texto);
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+
+  &[data-estado='ocupada'] {
+    border-color: var(--iswc-color-brand);
+    background: color-mix(in srgb, var(--iswc-color-brand) 14%, var(--iswc-bg-elev));
+  }
+
+  &[data-estado='reservada'] {
+    border-color: var(--iswc-color-warning);
+    background: color-mix(in srgb, var(--iswc-color-warning) 14%, var(--iswc-bg-elev));
+  }
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+}
+
+/* La mesa que se está arrastrando. */
+:host(:state(arrastrando)) .mesa,
+:host([data-arrastrando]) .mesa {
+  cursor: grabbing;
+  z-index: 1;
+}
+
+.numero {
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.estado {
+  font-size: 0.72em;
+  line-height: 1.1;
+  color: var(--iswc-text-soft);
+}

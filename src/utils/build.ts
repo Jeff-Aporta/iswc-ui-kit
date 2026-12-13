@@ -54,6 +54,8 @@ const opts = {
     { archivo: 'view/media-assign/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // La página de prueba del campo de importe (moneda, decimales y el valor normalizado).
     { archivo: 'view/money-input/index.html', kit: VISTA_KIT, app: ['iswc-money-input', MODULO_ARRANQUE] },
+    // La página de prueba del plano del salón (las mesas arrastrables, su estado y el filtro por sector).
+    { archivo: 'view/floor-plan/index.html', kit: VISTA_KIT, app: ['iswc-floor-plan', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
