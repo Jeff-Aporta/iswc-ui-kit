@@ -30,11 +30,11 @@ const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as {
 // El pie de las páginas: la paleta y el modo. Son los componentes del kit (nada propio) y el build
 // lo inyecta IGUAL en todas las páginas (`view/**` y `demo/**`): una sola implementación.
 const PIE_TAGS = ['iswc-palette-selector', 'iswc-theme-toggle'];
-// Las marcas del bloque inyectado (para reinyectarlo sin duplicar).
-const MARCA_PIE_ESTILO = 'iswc:pie:estilo:inicio';
-const MARCA_PIE_ESTILO_FIN = 'iswc:pie:estilo:fin';
-const MARCA_PIE = 'iswc:pie:inicio';
-const MARCA_PIE_FIN = 'iswc:pie:fin';
+// Las marcas del bloque inyectado (con el comentario entero: el build las sustituye exactas).
+const MARCA_PIE_ESTILO = '<!-- iswc:pie:estilo:inicio -->';
+const MARCA_PIE_ESTILO_FIN = '<!-- iswc:pie:estilo:fin -->';
+const MARCA_PIE = '<!-- iswc:pie:inicio -->';
+const MARCA_PIE_FIN = '<!-- iswc:pie:fin -->';
 
 const opts = {
   raiz,
@@ -172,12 +172,19 @@ function sello(rel: string): string {
   return hash ? `?v=${hash}` : '';
 }
 
-/** Sustituye el bloque entre dos marcas (o lo inserta antes del ancla si no está). */
+/**
+ * Sustituye el bloque entre dos marcas (o lo inserta antes del ancla si no está). El bloque va con
+ * la MISMA sangría que tenía (el build del kit reindenta el HTML: si no, la sangría crece sola).
+ */
 function bloqueEntre(html: string, inicio: string, fin: string, nuevo: string, ancla: string): string {
   const a = html.indexOf(inicio);
   const b = html.indexOf(fin);
   if (a !== -1 && b !== -1 && b > a) {
-    return html.slice(0, a) + nuevo + html.slice(b + fin.length);
+    const linea = html.lastIndexOf('\n', a) + 1;
+    const finLinea = html.indexOf('\n', b + fin.length);
+    const sangria = /^[ \t]*/.exec(html.slice(linea, a))?.[0] ?? '  ';
+    const bloque = nuevo.split('\n').map((l) => (l.trim() ? sangria + l.trim() : l)).join('\n');
+    return html.slice(0, linea) + bloque + (finLinea === -1 ? '' : html.slice(finLinea));
   }
   const i = html.indexOf(ancla);
   if (i === -1) return `${html}\n${nuevo}\n`;
@@ -195,18 +202,18 @@ function pieEnPaginas(paginas: string[]): void {
     if (!existsSync(ruta)) continue;
     const sub = '../'.repeat(pagina.split('/').length - 1) || './';
     const estilo = [
-      `  <!-- ${MARCA_PIE_ESTILO} -->`,
+      `  ${MARCA_PIE_ESTILO}`,
       `  <link rel="stylesheet" href="${sub}dist/cdn/styles/pie.css${sello('styles/pie.css')}">`,
-      `  <!-- ${MARCA_PIE_ESTILO_FIN} -->`,
+      `  ${MARCA_PIE_ESTILO_FIN}`,
     ].join('\n');
     const pie = [
-      `  <!-- ${MARCA_PIE} -->`,
+      `  ${MARCA_PIE}`,
       '  <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">',
       '    <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>',
       '    <iswc-theme-toggle scope="root"></iswc-theme-toggle>',
       '  </footer>',
       `  <script type="module" src="${sub}dist/cdn/js/base/pie.min.mjs${sello('js/base/pie.min.mjs')}"></script>`,
-      `  <!-- ${MARCA_PIE_FIN} -->`,
+      `  ${MARCA_PIE_FIN}`,
     ].join('\n');
     const html = readFileSync(ruta, 'utf8');
     const conEstilo = bloqueEntre(html, MARCA_PIE_ESTILO, MARCA_PIE_ESTILO_FIN, estilo, '</head>');
