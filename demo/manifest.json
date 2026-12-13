@@ -152,6 +152,10 @@
     "file": "../src/js/components/iswu/forms/doc-editor.json?v=362e7033"
   },
   {
+    "tag": "iswc-discount-control",
+    "file": "../src/js/components/iswu/forms/discount-control.json?v=4ab0a490"
+  },
+  {
     "tag": "iswc-dropzone",
     "file": "../src/js/components/iswu/forms/dropzone.json?v=91775ce2"
   },

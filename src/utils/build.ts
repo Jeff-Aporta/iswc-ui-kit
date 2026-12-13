@@ -58,6 +58,8 @@ const opts = {
     { archivo: 'view/floor-plan/index.html', kit: VISTA_KIT, app: ['iswc-floor-plan', MODULO_ARRANQUE] },
     // La página de prueba de la grilla del catálogo (productos, precio, disponibilidad y el filtro por texto).
     { archivo: 'view/catalog-grid/index.html', kit: VISTA_KIT, app: ['iswc-catalog-grid', MODULO_ARRANQUE] },
+    // La página de prueba del control de descuentos (la lista, el descuento aplicado y el total).
+    { archivo: 'view/discount-control/index.html', kit: VISTA_KIT, app: ['iswc-discount-control', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

@@ -1,0 +1,221 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-discount-control",
+  "category": "forms",
+  "title": "&lt;iswc-discount-control&gt;",
+  "titleHtml": false,
+  "description": "Los descuentos y las promociones que aplican a un importe: los lista, deja aplicar uno y calcula el importe del descuento y el total que queda.",
+  "storageKey": "docs-iswc-discount-control",
+  "events": [
+    {
+      "name": "iswc-discount-apply",
+      "detail": "{ id: string; name: string; type: 'percent' | 'amount'; value: number; amount: number; discount: number; total: number; currency: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-discount-remove",
+      "detail": "{ amount: number; discount: number; total: number; currency: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "Los descuentos y las promociones que <strong>aplican</strong> a un importe: los lista,",
+        "deja aplicar uno y calcula <strong>el importe del descuento</strong> y el total que queda.",
+        "El descuento aplicado se guarda en la base de datos del navegador (motor de DER por CDN)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-discount-control id=\"descuentos\" base=\"demo-descuentos\" amount=\"125000\" currency=\"COP\" discounts='[{\"id\":\"promo-casa\",\"name\":\"Promo de la casa\",\"type\":\"percent\",\"value\":10},{\"id\":\"quince\",\"name\":\"Quince deivery\",\"type\":\"amount\",\"value\":15000},{\"id\":\"bienvenida\",\"name\":\"Bienvenida\",\"type\":\"percent\",\"value\":20,\"minAmount\":200000},{\"id\":\"cerrado\",\"name\":\"Promo cerrada\",\"type\":\"percent\",\"value\":50,\"active\":false}]'></iswc-discount-control>",
+            "          <p class=\"lede\">Elige un descuento: el resumen calcula lo que descuenta y el total. El que exige un importe mínimo se ve desactivado y dice por qué.</p>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:amount",
+              "label": "amount",
+              "step": 1000
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tipos",
+      "title": "Tipos de descuento",
+      "lede": "Un descuento puede ser un porcentaje del importe o un monto fijo (y nunca descuenta más de lo que hay).",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>El descuento por porcentaje se calcula sobre el importe base; el de monto fijo se recorta al importe (el total nunca baja de cero).</p>"
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin descuentos, con un descuento aplicado y sin importe (todo a cero).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-discount-control base=\"demo-descuentos-vacio\" amount=\"125000\" currency=\"COP\"></iswc-discount-control>",
+            "            <iswc-discount-control base=\"demo-descuentos-sin-importe\" amount=\"0\" currency=\"COP\" discounts='[{\"id\":\"d1\",\"name\":\"Diez por ciento\",\"type\":\"percent\",\"value\":10}]'></iswc-discount-control>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-discount-control&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>amount</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El importe base al que se aplica el descuento (0)."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Código de moneda ISO 4217 (USD)."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Decimales del importe, de 0 a 6 (2)."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Nombre de la base de datos del navegador (iswc-discount-control)."
+            ],
+            [
+              "<code>applied</code>",
+              "El id del descuento aplicado."
+            ],
+            [
+              "<code>discounts</code>",
+              "Los descuentos (json): la semilla cuando la base está vacía."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-discount-apply</code>",
+              "Se aplicó un descuento. <code>detail: { id, name, type, value, amount, discount, total, currency }</code>."
+            ],
+            [
+              "<code>iswc-discount-remove</code>",
+              "Se quitó el descuento. <code>detail: { amount, discount, total, currency }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Los descuentos y las promociones que aplican a un importe: los lista,",
+          "deja aplicar uno y calcula el importe del descuento y el total que queda."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>amount</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El importe base."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "Código de moneda ISO 4217."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-discount-control",
+            "desc": "Base de datos del navegador."
+          },
+          {
+            "name": "<code>applied</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id del descuento aplicado."
+          },
+          {
+            "name": "<code>discounts</code>",
+            "type": "json",
+            "default": "[]",
+            "desc": "Los descuentos (la semilla)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-discount-apply</code>",
+            "cuando": "Se aplicó un descuento. <code>detail: { id, name, type, value, amount, discount, total, currency }</code>."
+          },
+          {
+            "evento": "<code>iswc-discount-remove</code>",
+            "cuando": "Se quitó el descuento. <code>detail: { amount, discount, total, currency }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-discount-control base=\"pedido-42\" amount=\"125000\" currency=\"COP\"></iswc-discount-control>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}
