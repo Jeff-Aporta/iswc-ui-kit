@@ -1,0 +1,232 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-split-bill",
+  "category": "checkout",
+  "title": "&lt;iswc-split-bill&gt;",
+  "titleHtml": false,
+  "description": "La división de la cuenta: en partes iguales o por monto, y el reparto del total entre las personas.",
+  "storageKey": "docs-iswc-split-bill",
+  "events": [
+    {
+      "name": "iswc-split-bill-change",
+      "detail": "{ mode: 'equal' | 'amount'; total: number; personas: number; reparto: { nombre: string; monto: number }[]; asignado: number; pendiente: number; currency: string; decimals: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El componente reparte el total entre las personas: en partes iguales o por monto.",
+        "En modo <b>partes iguales</b> las partes suman exactamente el total;",
+        "en modo <b>por monto</b> cada persona escribe lo que paga y el componente dice lo que falta.",
+        "Emite <code class=\"code\">iswc-split-bill-change</code> con el reparto."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-split-bill id=\"division\" total=\"85000\" currency=\"COP\" decimals=\"0\" people=\"4\" names=\"Ana,Luis,Marta,Pedro\"></iswc-split-bill>",
+            "          <p>Reparto: <code class=\"code\" id=\"divisionReparto\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:total",
+              "label": "total",
+              "step": 100
+            },
+            {
+              "control": "number",
+              "prop": "attr:people",
+              "label": "people",
+              "min": 1,
+              "max": 20,
+              "step": 1
+            },
+            {
+              "control": "text",
+              "prop": "attr:names",
+              "label": "names"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modos",
+      "title": "Los dos modos",
+      "lede": "En partes iguales (el total se reparte solo) o por monto (cada persona escribe lo que paga).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-split-bill Partes iguales\" total=\"85000\" currency=\"COP\" decimals=\"0\" people=\"3\"></iswc-split-bill>",
+            "            <iswc-split-bill Por monto\" total=\"85000\" currency=\"COP\" decimals=\"0\" people=\"3\" mode=\"amount\" names=\"Ana,Luis,Marta\"></iswc-split-bill>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reparto",
+      "title": "El reparto",
+      "lede": "El resto (la unidad decimal que no se divide) se reparte entre las primeras personas: las partes suman exactamente el total.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-split-bill total=\"85000\" currency=\"COP\" decimals=\"0\" people=\"3\"></iswc-split-bill>",
+            "            <iswc-split-bill total=\"100\" currency=\"USD\" decimals=\"2\" people=\"3\"></iswc-split-bill>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Sin total, con una sola persona y con muchas personas.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-split-bill Sin total\" total=\"0\" currency=\"COP\" decimals=\"0\" people=\"2\"></iswc-split-bill>",
+            "            <iswc-split-bill Una persona\" total=\"85000\" currency=\"COP\" decimals=\"0\" people=\"1\"></iswc-split-bill>",
+            "            <iswc-split-bill Muchas personas\" total=\"85000\" currency=\"COP\" decimals=\"0\" people=\"10\"></iswc-split-bill>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API",
+      "lede": "Los atributos, los métodos y el evento.",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Qué es"
+          ],
+          "rows": [
+            [
+              "<code>total</code>",
+              "El total que se reparte."
+            ],
+            [
+              "<code>mode</code>",
+              "<code>equal</code> (partes iguales) o <code>amount</code> (por monto)."
+            ],
+            [
+              "<code>people</code>",
+              "El número de personas (1-20)."
+            ],
+            [
+              "<code>names</code>",
+              "Los nombres de las personas, separados por comas."
+            ],
+            [
+              "<code>montos</code>",
+              "Los importes escritos, separados por comas."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda (código ISO 4217)."
+            ],
+            [
+              "<code>decimals</code>",
+              "Los decimales del importe."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-split-bill-change</code>",
+              "Cambió el reparto: <code>{ mode, total, personas, reparto, asignado, pendiente, currency, decimals }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "La división de la cuenta: en partes iguales o por monto, y el reparto del total entre las personas."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>total</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El total que se reparte."
+          },
+          {
+            "name": "<code>mode</code>",
+            "type": "equal | amount",
+            "default": "equal",
+            "desc": "El reparto en partes iguales o por monto."
+          },
+          {
+            "name": "<code>people</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "El número de personas (1-20)."
+          },
+          {
+            "name": "<code>names</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Los nombres de las personas, separados por comas."
+          },
+          {
+            "name": "<code>montos</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Los importes escritos, separados por comas."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "Código de moneda ISO 4217."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Decimales del importe (0-6)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-split-bill-change</code>",
+            "cuando": "Cambió el reparto. <code>detail: { mode, total, personas, reparto, asignado, pendiente, currency, decimals }</code>."
+          }
+        ]
+      }
+    }
+  }
+}

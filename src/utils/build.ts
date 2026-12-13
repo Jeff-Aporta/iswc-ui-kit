@@ -66,6 +66,8 @@ const opts = {
     { archivo: 'view/tips-input/index.html', kit: VISTA_KIT, app: ['iswc-tips-input', MODULO_ARRANQUE] },
     // La página de prueba de la hoja de cribro (la forma de pago, el descuento, la propina y el resumen).
     { archivo: 'view/checkout-sheet/index.html', kit: VISTA_KIT, app: ['iswc-checkout-sheet', 'iswc-money-input', 'iswc-tips-input', MODULO_ARRANQUE] },
+    // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
+    { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

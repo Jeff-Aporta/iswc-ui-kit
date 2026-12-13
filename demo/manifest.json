@@ -276,6 +276,10 @@
     "file": "../src/js/components/iswu/checkout/checkout-sheet.json?v=b1a7b667"
   },
   {
+    "tag": "iswc-split-bill",
+    "file": "../src/js/components/iswu/checkout/split-bill.json?v=808e2386"
+  },
+  {
     "tag": "iswc-heading",
     "file": "../src/js/components/iswu/layout/heading.json?v=5ed50198"
   },
