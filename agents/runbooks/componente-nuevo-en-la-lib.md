@@ -197,6 +197,16 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    shadow puede estar todavía vacío y la e2e lee cero líneas (sale «intermitente»). La página espera a que el
    componente tenga las líneas (`await el.actualizacionCompleta` y, si guardan, un bucle hasta que el modelo
    tenga lo sembrado) y LUEGO marca la lista.
+7. **Un campo que ya está en el catálogo se REUSA, no se reimplementa**: si el componente necesita un importe o
+   una propina, el catálogo ya tiene `<iswc-money-input>` (Ola 1) y `<iswc-tips-input>` (Ola 2). Se integran con
+   `static override deps = ['iswc-money-input', 'iswc-tips-input']` (el loader los pide al conectar) y con el
+   evento de cada uno (`iswc-money-change`, `iswc-tips-change`) en la plantilla. **El valor NO se ata al estado
+   del componente con `.value=${…}`**: eso reescribe lo que la persona está escribiendo; el valor se escribe solo
+   cuando el cambio viene de FUERA del campo (la base de datos o el anfitrión), con una bandera «eco» que
+   consume el propio evento del campo.
+8. **La aritmética de un campo del catálogo también se reusa**: sus reglas puras están en
+   `src/js/components/iswu/forms/utils/` (`money.ts` y `tips.ts`: `redondear`, `propinaDesdePorcentaje`…), y se
+   importan desde el componente que las usa (no se copia la fórmula).
 
 ## Si no hay red (el VPS sin salida)
 
