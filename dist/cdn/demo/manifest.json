@@ -694,5 +694,9 @@
   {
     "tag": "iswc-coupon-list",
     "file": "../src/js/components/iswu/crm/coupon-list.json?v=145a1a47"
+  },
+  {
+    "tag": "iswc-integration-catalog",
+    "file": "../src/js/components/iswu/integraciones/integration-catalog.json?v=24c0b8f5"
   }
 ]
