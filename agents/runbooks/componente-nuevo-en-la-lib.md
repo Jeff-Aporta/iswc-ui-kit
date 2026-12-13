@@ -154,6 +154,22 @@ git fetch origin main && git rebase origin/main && deno task test:all && git pus
 los generados y se **rehace el build** (`deno task build`): el `dist` se regenera desde las fuentes ya fusionadas.
 Si el push choca, `git pull --rebase` y se repite.
 
+### Paso 8 bis — El rebase con otro componente en el mismo repo
+
+Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RUTAS`), `demo/manifest.json`,
+`src/utils/build.ts` y `view/index.html` a la vez: el rebase choca en esos cuatro ficheros.
+
+1. **El commit del `dist` se tira y se rehace**: en el rebase, `git rebase --skip` (o quitar la línea del `dist`
+   del todo de la rebase) y, con las fuentes ya fusionadas, `deno task build` regenera el `dist` entero; ese
+   `dist` es el commit que se sube. Nunca se resuelven a mano los `_chunks` (los nombres dependen del build).
+2. **`kit-tags.ts`: se combinan las dos listas**, no se elige una. `APP_TAGS` es UNA sola línea: se deja la de
+   `origin/main` y se le añade el tag nuevo; si se pegan las dos líneas, el build falla con
+   `Identifier 'APP_TAGS' has already been declared`. Lo mismo en `RUTAS` (una entrada por tag) y en las
+   listas de `view/index.html` y de `src/utils/build.ts` (una entrada por página de prueba: las de los dos).
+3. **El `push` va sin proxy**: en el nodo con el proxy en modo lista blanca, `github.com` no sale: el build y
+   las e2e necesitan `no_proxy='*' NO_PROXY='*'` (el `vendor:scss` baja del CDN), y el `fetch`/`push` de git
+   también.
+
 ## Si no hay red (el VPS sin salida)
 
 El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
