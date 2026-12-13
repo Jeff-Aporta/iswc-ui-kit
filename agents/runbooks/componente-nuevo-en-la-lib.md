@@ -1,0 +1,181 @@
+---
+name: componente-nuevo-en-la-lib
+description: Crear un componente NUEVO en una LIB del kit ISWC (iswc-ui-kit): los cuatro archivos, el registro en la LIB, la pagina de prueba con el motor de DER, la e2e y el dist. Usar cuando el plan de crafting pida un componente que aun no existe (Ola 1 del plan de crafting, inventario de administerlo-eats) o cuando haya que añadir un componente a la LIB sin duplicar lo que ya hay.
+disparadores:
+  - componente nuevo
+  - iswc-money-input
+  - crear un componente
+  - cuatro archivos
+  - iswc-preview/v1
+  - pagina de prueba
+  - e2e del componente
+  - Ola 1 del plan de crafting
+  - inventario de componentes
+---
+
+# Runbook: crear un componente nuevo en la LIB (iswc-ui-kit)
+
+> Ubicación: este runbook vive en el **repo de la LIB** (aquí, `iswc-ui-kit/agents/runbooks/`), como manda el
+> estándar (`agents/ESTANDAR-AGENTES.md` §7: "los runbooks y scripts de un proyecto viven EN SU REPO").
+
+Encargo: en la LIB `iswc-ui-kit` (el kit de interfaz, prefijo público `iswc-*`), nace un componente nuevo
+(el plan de crafting de `administralo-eats` los pide uno a uno: `iswc-money-input`, `iswc-catalog-grid`…).
+
+Lo hizo `componente-money-input` (13-dic-2026, Ola 1): `<iswc-money-input>` (importe con moneda y decimales,
+emite `iswc-money-change` con el valor normalizado y bloquea la entrada no numérica).
+
+## Rutas por equipo
+
+| Recurso | Ruta |
+|---|---|
+| La LIB (este repo) | `/root/work/transversales/iswc-full/base/iswc-ui-kit` (PC: `D:/VPS/transversales/iswc-full/base/iswc-ui-kit`) |
+| Worktree del encargo | `/root/esclavos/wt/<encargo>` (la rama `wt-<encargo>`) |
+| El kit (iswc-base, el pin) | `/root/work/transversales/iswc-full/base/is-webcomponents` (el SHA pinado de `deno.json`) |
+| El motor de DER (navegador) | `/root/work/transversales/der` (el SHA del import map) |
+| El plan de los componentes | `/root/work/transversales/muestralo-full/apps/administralo-eats/agents/specs/{inventario,plan}-componentes.md` |
+
+## Reglas que no se rompen
+
+1. **Los cuatro archivos**: `<tag>.ts`, `<tag>.scss`, `<tag>.md` y `<tag>.json` (ficha `iswc-preview/v1`), en
+   `src/js/components/iswu/<dominio>/`, con el tipo de los eventos en `schemas/<tag>.schemas.ts`.
+2. **Una sola implementación**: antes de crear, se mira `demo/manifest.json` y el dominio; si algo existe
+   parcial, se MEJORA (nunca un duplicado, ni una copia con otro nombre).
+3. **El registro es en la LIB**: `APP_TAGS` + `RUTAS` de `src/js/kit-tags.ts` y la ficha en `demo/manifest.json`
+   (si no, la prueba `W-VD-04` sale en rojo: el catálogo tiene que cubrir los tags registrados).
+4. **El `dist/` se commitea**: `deno task build` lo rehace y el dist va en el commit (es lo que se sirve).
+5. **Nada en rojo**: el gate completo (`build`, `check`, `pin`, `test:health`, `test:e2e`) antes del push.
+6. **Commits selectivos** (nunca `git add -A` sin revisar) y **sin `Co-Authored-By`**.
+
+## To-do (los 8 pasos)
+
+### Paso 1 — Worktree limpio desde `origin/main`
+
+```bash
+cd <repo de la LIB> && git fetch origin main && git worktree add <ruta-hermana> -b wt-<encargo> origin/main
+```
+**Verifica**: `git status -s` sale vacío y la rama es `wt-<encargo>`.
+**Si falla**: si la red está bloqueada (proxy en modo lista blanca), se trabaja con el `origin/main` que ya
+está en la caché de git; el push queda pendiente (Paso 8).
+
+### Paso 2 — Leer la fila del componente en el plan
+
+```bash
+grep -n "<tag>" <repo-muestralo>/apps/administralo-eats/agents/specs/plan-componentes.md
+grep -n "<tag>" <repo-muestralo>/apps/administralo-eats/agents/specs/inventario-componentes.md
+```
+**Verifica**: se sabe el comportamiento exacto (qué acepta, qué emite) y en qué módulos se usa.
+**Si falla**: el encargo manda; la desviación se anota en el informe.
+
+### Paso 3 — Auditar el catálogo (lo que ya existe)
+
+```bash
+grep -n "<tag>" demo/manifest.json src/js/kit-tags.ts
+ls src/js/components/iswu/<dominio>/
+```
+**Verifica**: no hay un componente equivalente (si lo hay, se MEJORA el que hay).
+**Si falla**: si hay algo parcial (un campo de texto con máscara), el componente nuevo se apoya en él
+(`<iswc-money-input>` se apoya en `<iswc-input>`; no reimplementa etiqueta, error ni foco).
+
+### Paso 4 — Los cuatro archivos (y el módulo puro de la aritmética)
+
+- `<tag>.ts`: la clase (molde reactivo del kit: `IswcReactive`/`IswcFormChrome`), los `@prop`, los estados
+  (`this.estado('x', …)`), los eventos tipados y `this.t()` para los textos.
+- `<tag>.scss`: solo tokens `--iswc-*` y medidas en `em` (lo que se puede reusar lo trae el componente de base).
+- `<tag>.md`: frontmatter (`tag`, `tags`, `category`, `status`, `source`, `style`, `preview`) y las secciones
+  del estándar (Propósito, Cuándo usarlo, API, Accesibilidad, Reglas para LLM…).
+- `<tag>.json`: la ficha `iswc-preview/v1` (con su bloque `demo` y sus `controls`).
+- `schemas/<tag>.schemas.ts`: el tipo de los eventos (`declare static events`).
+
+**Verifica**: `deno check <tag>.ts` no mete errores nuevos (ojo: el kit llega por CDN minificado y el
+`deno task check` del repo NO comprueba `src/js/components/`; los errores de la base minificada son ruido).
+**Si falla**: si el componente es puro (sin DOM), su lógica va a un módulo aparte (p. ej.
+`utils/money.ts`): así se prueba sin navegador.
+
+### Paso 5 — El registro en la LIB
+
+- `src/js/kit-tags.ts`: el tag en `APP_TAGS` y su ruta en `RUTAS` (`js/components/iswu/<dominio>/<tag>`).
+- `demo/manifest.json`: la entrada del tag con su ficha (`file: "../src/js/components/iswu/<dominio>/<tag>.json?v=…"`;
+  el `?v=` lo pone el build).
+- `src/utils/build.ts`: si el componente tiene página de prueba, su línea en `html` (con sus tags).
+
+**Verifica**: `deno task build` sale verde y `dist/cdn/plugin.json` trae el tag con su ruta.
+**Si falla**: si el build dice «el tag X no empieza por iswu-», es que falta el tag en `registra`/`APP_TAGS`.
+
+### Paso 6 — La página de prueba (con datos del motor de DER)
+
+`view/<tag-sin-prefijo>/index.html` (aquí `view/money-input/index.html`):
+
+- Siembra los datos con el motor de DER del navegador (`@der/navegador`, CDN con SHA pinado) y los pinta.
+- Muestra **todos los estados y variantes** (vacío, con valor, deshabilitado, solo lectura, con error, límites…).
+- Enlaza el evento del componente a un registro visible (lo que ve la persona).
+- Deja lo que la e2e necesita en `globalThis` y marca `document.documentElement.dataset.<tag>Ready = '1'`.
+- El enlace va en el índice de prueba (`view/index.html`).
+
+**Verifica**: la página se sirve y el componente aparece (`deno task build` inyecta el bloque de precarga
+entre las marcas `<!-- iswc:precarga:inicio -->` y `<!-- iswc:precarga:fin -->`; NO se edita a mano).
+**Si falla**: si el `dist` no está, `deno task build`; si el kit no carga, es la red (Paso 7).
+
+### Paso 7 — Las pruebas (WHAT) y el gate
+
+- `agents/tests/<dominio>/<tag>.test.ts` (salud, sin navegador): el registro (tag en `APP_TAGS`/`RUTAS`, ficha
+  en el catálogo), los cuatro archivos y la lógica pura del componente.
+- `agents/tests/e2e/<tag>.test.ts` (navegador): el comportamiento que se ve — el GOAL del componente.
+
+```bash
+deno task build
+deno run -A agents/scripts/gate/test-health.mjs --solo=<PREFIJO>
+E2E_FILES=<tag> deno task test:e2e
+deno task test:all
+```
+**Verifica**: el gate entero en verde (`peor exit = 0`).
+**Si falla**: la e2e usa el **espejo local del CDN** (`agents/scripts/gate/e2e/espejo-cdn.ts`), que sirve el kit
+del repo local al SHA pinado: las e2e funcionan sin red. Si la e2e falla por el kit, es que el pin del `deno.json`
+no está en el repo local del kit.
+
+### Paso 8 — Commit, rebase y push
+
+```bash
+git add <rutas tocadas>          # NUNCA `git add -A` a ciegas
+git commit -m "feat(<dominio>): <el componente y su>"
+git fetch origin main && git rebase origin/main && deno task test:all && git push origin HEAD:main
+```
+**Verifica**: el gate en verde tras el rebase y el push sin conflictos.
+**Si falla**: si el rebase choca con el `dist` (ficheros generados), se toma la versión de `origin/main` para
+los generados y se **rehace el build** (`deno task build`): el `dist` se regenera desde las fuentes ya fusionadas.
+Si el push choca, `git pull --rebase` y se repite.
+
+## Si no hay red (el VPS sin salida)
+
+El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
+
+1. **Los parciales SCSS del kit**: `deno task vendor:scss` los baja del CDN. Si no hay red, se siembran a mano
+   desde el repo local del kit **al mismo SHA pinado** (el contenido de un SHA es inmutable), en
+   `.cache/iswc-base/scss/` (gitignored), con la cabecera que el script espera:
+   `// @vendor <fecha> Jeff-Aporta/is-webcomponents@<sha40> <origen>`.
+2. **El CDN en el navegador**: las e2e usan el espejo local (`espejo-cdn.ts`), que sirve el `dist/cdn` del kit
+   extraído del SHA pinado y reescribe en vuelo las URLs del CDN.
+
+Con eso, `deno task build` y `deno task test:all` salen en verde sin salida a internet. Lo que **no** se puede
+sin red es el `push` (el proxy en modo lista blanca bloquea `github.com`): el encargo queda commiteado en la
+rama y el push lo hace el orquestador (o un nodo con salida).
+
+## Informe
+
+Se responde SOLO este bloque, sin texto antes ni después:
+
+```
+RUNBOOK: componente-nuevo-en-la-lib
+NODO: <PC|VPS>
+REPO: <ruta del repo>
+TAG: <el tag del componente>
+FICHEROS: <los cuatro archivos + los de registro>
+PRUEBAS: <salida del gate>
+COMMIT: <sha corto>
+PUSH: <hecho | NO (motivo)>
+PENDIENTES: <lo que queda>
+RESULTADO: <OK|FALLO>
+```
+
+Y la última línea, siempre:
+
+[[ENCARGO TERMINADO]]
