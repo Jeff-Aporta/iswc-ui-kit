@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El asistente de promoción · iswc-promotion-builder</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del asistente de promoción: los grupos, los segmentos y las promociones se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-control.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-6B6EJXQP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/crm/promotion-builder.min.mjs?v=zldy6r">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/crm/segment-picker.min.mjs?v=cart0q">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/money-input.min.mjs?v=mzobo4">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/navigation/stepper.min.mjs?v=e29em0">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=mvnswt">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=mo2c79"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del asistente de promoción: siembra los grupos de clientes, los segmentos y las promociones en la
+  // base de datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página. Las MISMAS entidades que usa el componente (si no, la segunda conexión
+    // se queda bloqueada).
+    const BASE = 'iswc-demo-promociones';
+    const ENTIDADES = [
+      {
+        plural: 'grupo_cliente',
+        singular: 'grupo_cliente',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 80 },
+            descripcion: { type: 'string', length: 160 },
+            clientes: { type: 'int' },
+          },
+        },
+      },
+      {
+        plural: 'segmento',
+        singular: 'segmento',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 80 },
+            criterio: { type: 'string', length: 160 },
+          },
+        },
+      },
+      {
+        plural: 'promocion',
+        singular: 'promocion',
+        schema: {
+          columns: {
+            id: { type: 'string', pk: true, length: 40 },
+            nombre: { type: 'string', length: 120 },
+            tipo_descuento: { type: 'string', length: 20 },
+            valor: { type: 'int' },
+            audiencia_tipo: { type: 'string', length: 20 },
+            audiencia_id: { type: 'string', length: 40 },
+            vigencia_desde: { type: 'string', length: 20 },
+            vigencia_hasta: { type: 'string', length: 20 },
+            max_usos: { type: 'int' },
+            minimo_consumo: { type: 'int' },
+            uno_por_cliente: { type: 'int' },
+          },
+        },
+      },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
+    await motor.limpiar('grupo_cliente');
+    await motor.limpiar('segmento');
+    await motor.limpiar('promocion');
+
+    await motor.insertar('grupo_cliente', {
+      id: 'G-1',
+      nombre: 'Frecuentes',
+      descripcion: 'Compraron en los últimos 30 días',
+      clientes: 120,
+    });
+    await motor.insertar('grupo_cliente', {
+      id: 'G-2',
+      nombre: 'VIP',
+      descripcion: 'Gastaron más de $500.000 en el año',
+      clientes: 18,
+    });
+    await motor.insertar('segmento', {
+      id: 'S-1',
+      nombre: 'Compra alta',
+      criterio: '3 o más visitas en 30 días',
+    });
+    await motor.insertar('segmento', {
+      id: 'S-2',
+      nombre: 'Nuevo',
+      criterio: 'Registro en los últimos 15 días',
+    });
+
+    // El registro: lo que ve la persona (los escuchas ANTES de cargar el componente, si no se pierden).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const pieza of document.querySelectorAll('iswc-promotion-builder')) {
+      pieza.addEventListener('iswc-promotion-load', (e) => {
+        anotar(`cargado: promociones ${e.detail.promotions}`);
+      });
+      pieza.addEventListener('iswc-promotion-step', (e) => {
+        anotar(`paso: ${e.detail.from} → ${e.detail.to}`);
+      });
+      pieza.addEventListener('iswc-promotion-change', (e) => {
+        anotar(`cambio: ${e.detail.field}`);
+      });
+      pieza.addEventListener('iswc-promotion-save', (e) => {
+        anotar(`guardado: ${e.detail.name} · ${e.detail.discountType} ${e.detail.discountValue} · ${e.detail.audienceType} ${e.detail.audienceId}`);
+      });
+      pieza.addEventListener('iswc-promotion-invalid', (e) => {
+        anotar(`no se pudo guardar: paso ${e.detail.step}`);
+      });
+    }
+
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-promotion-builder');
+    }
+    await customElements.whenDefined('iswc-promotion-builder');
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.basePromociones = BASE;
+    globalThis.leerPromociones = async () => await motor.listar('promocion');
+    globalThis.leerGrupos = async () => await motor.listar('grupo_cliente');
+    globalThis.leerSegmentos = async () => await motor.listar('segmento');
+    const esperar = async (tiene, intentos = 80) => {
+      for (let i = 0; i < intentos; i++) {
+        const nodo = tiene();
+        if (nodo) return nodo;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return null;
+    };
+    // Espera a que la pieza esté pintada (el modelo llega de la base, que es asíncrona).
+    globalThis.esperarAsistente = async (id) => await esperar(() => {
+      const pieza = document.querySelector(id);
+      return pieza?.shadowRoot?.querySelector('input.nombre') ? pieza : null;
+    });
+
+    document.documentElement.dataset.promotionBuilderReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-promotion-builder&gt;</code>: el asistente de promoción</h1>
+    <p>Tres pasos (beneficio, audiencia y especificaciones) con el resumen lateral y el guardado. Los grupos, los segmentos y las promociones vienen de la base de datos del navegador (motor de DER): la base manda sobre las propiedades.</p>
+  </header>
+
+  <section>
+    <h2>El asistente completo</h2>
+    <p>El nombre, el beneficio, la audiencia (el selector del catálogo), la vigencia y el guardado.</p>
+    <iswc-promotion-builder id="principal" base="iswc-demo-promociones"></iswc-promotion-builder>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Sin base de datos (solo propiedades)</h2>
+    <p>El mismo asistente pintado con lo que llega en las propiedades: los grupos y los segmentos. Sin base de datos no se guarda (queda en memoria).</p>
+    <iswc-promotion-builder id="propiedades" base=""
+      groups='[{"id":"G-9","name":"Tarde"},{"id":"G-10","name":"Madrugadores"}]'
+      segments='[{"id":"S-9","name":"Promesa"}]'></iswc-promotion-builder>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

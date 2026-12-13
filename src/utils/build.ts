@@ -102,6 +102,8 @@ const opts = {
     { archivo: 'view/segment-picker/index.html', kit: VISTA_KIT, app: ['iswc-segment-picker', MODULO_ARRANQUE] },
     // La página de prueba del historial de documentos (la lista, los filtros por fecha, por tipo y por estado).
     { archivo: 'view/fiscal-document-list/index.html', kit: VISTA_KIT, app: ['iswc-fiscal-document-list', MODULO_ARRANQUE] },
+    // La página de prueba del asistente de promoción (los tres pasos, el resumen lateral y el guardado).
+    { archivo: 'view/promotion-builder/index.html', kit: VISTA_KIT, app: ['iswc-promotion-builder', 'iswc-segment-picker', 'iswc-money-input', 'iswc-stepper', MODULO_ARRANQUE] },
     // La página de prueba de la división de la cuenta (partes iguales o por monto y el reparto del total).
     { archivo: 'view/split-bill/index.html', kit: VISTA_KIT, app: ['iswc-split-bill', 'iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del checklist de preparación (los puntos de la receta y el marcado de los hechos).

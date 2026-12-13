@@ -1,0 +1,364 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-promotion-builder",
+  "category": "crm",
+  "title": "&lt;iswc-promotion-builder&gt;",
+  "titleHtml": false,
+  "description": "El asistente de creación de una promoción: tres pasos (beneficio, audiencia y especificaciones) con el resumen lateral y el guardado.",
+  "storageKey": "docs-iswc-promotion-builder",
+  "events": [
+    {
+      "name": "iswc-promotion-load",
+      "detail": "{ promotions: number; id: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-promotion-step",
+      "detail": "{ from: number; to: number; step: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-promotion-change",
+      "detail": "{ id: string; step: number; field: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-promotion-save",
+      "detail": "{ id: string; name: string; discountType: string; discountValue: number; audienceType: string; audienceId: string; validFrom: string; validTo: string; maxUses: number; minAmount: number; onePerCustomer: boolean }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-promotion-invalid",
+      "detail": "{ reason: string; step: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El asistente tiene tres pasos: el beneficio (el nombre, el tipo de descuento y su valor), la audiencia (a quién aplica) y las especificaciones (la vigencia, los usos y el mínimo).",
+        "El resumen lateral se actualiza con cada cambio y dice qué paso está listo y cuál falta.",
+        "El indicador de pasos es <code class=\"code\">&lt;iswc-stepper&gt;</code>, la audiencia es <code class=\"code\">&lt;iswc-segment-picker&gt;</code> y los importes son <code class=\"code\">&lt;iswc-money-input&gt;</code>: el catálogo no se reimplementa."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-promotion-builder id=\"asistente\" base=\"\"",
+            "            groups='[{\"id\":\"G-1\",\"name\":\"Frecuentes\"},{\"id\":\"G-2\",\"name\":\"VIP\"}]'",
+            "            segments='[{\"id\":\"S-1\",\"name\":\"Compra alta\"}]'></iswc-promotion-builder>",
+            "          <p>Guardado: <code class=\"code\" id=\"guardado\">—</code></p>"
+          ],
+          "target": "#asistente",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:name",
+              "label": "name"
+            },
+            {
+              "control": "select",
+              "prop": "attr:discount-type",
+              "label": "discount-type",
+              "options": [
+                "porcentaje",
+                "monto"
+              ]
+            },
+            {
+              "control": "number",
+              "prop": "attr:discount-value",
+              "label": "discount-value"
+            },
+            {
+              "control": "select",
+              "prop": "attr:audience-type",
+              "label": "audience-type",
+              "options": [
+                "grupo",
+                "segmento",
+                "no-inclusivo"
+              ]
+            },
+            {
+              "control": "text",
+              "prop": "attr:audience-id",
+              "label": "audience-id"
+            },
+            {
+              "control": "text",
+              "prop": "attr:valid-from",
+              "label": "valid-from"
+            },
+            {
+              "control": "text",
+              "prop": "attr:valid-to",
+              "label": "valid-to"
+            },
+            {
+              "control": "number",
+              "prop": "attr:max-uses",
+              "label": "max-uses"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audiencia",
+      "title": "La audiencia",
+      "lede": [
+        "El paso de la audiencia es el selector del catálogo: un grupo de clientes, un segmento o la audiencia que no incluye a nadie.",
+        "La pieza guarda el tipo y el id de la audiencia que se elige."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-promotion-builder id=\"conAudiencia\" base=\"\"",
+            "            groups='[{\"id\":\"G-1\",\"name\":\"Frecuentes\"},{\"id\":\"G-2\",\"name\":\"VIP\"}]'",
+            "            segments='[{\"id\":\"S-1\",\"name\":\"Compra alta\"}]'></iswc-promotion-builder>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-promotion-builder&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador donde se lee y se guarda. Vacío = solo memoria. Por defecto, <code>iswc-promotion-builder</code>."
+            ],
+            [
+              "<code>promotion</code>",
+              "El id de la promoción que se edita (vacío = una nueva)."
+            ],
+            [
+              "<code>name</code>",
+              "El nombre de la promoción."
+            ],
+            [
+              "<code>discount-type</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El tipo de beneficio: <code>porcentaje</code> o <code>monto</code>."
+            ],
+            [
+              "<code>discount-value</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El valor del beneficio."
+            ],
+            [
+              "<code>audience-type</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "El tipo de audiencia: <code>grupo</code>, <code>segmento</code> o <code>no-inclusivo</code>."
+            ],
+            [
+              "<code>audience-id</code>",
+              "El id del grupo o del segmento elegido."
+            ],
+            [
+              "<code>valid-from</code>",
+              "La fecha desde la que vale (YYYY-MM-DD)."
+            ],
+            [
+              "<code>valid-to</code>",
+              "La fecha hasta la que vale (YYYY-MM-DD)."
+            ],
+            [
+              "<code>max-uses</code>",
+              "Los usos máximos (0 = sin límite)."
+            ],
+            [
+              "<code>min-amount</code>",
+              "El consumo mínimo (0 = sin mínimo)."
+            ],
+            [
+              "<code>one-per-customer</code>",
+              "Un uso por cliente."
+            ],
+            [
+              "<code>currency</code>",
+              "La moneda de los importes."
+            ],
+            [
+              "<code>groups</code>",
+              "Los grupos (la semilla cuando la base de datos está vacía)."
+            ],
+            [
+              "<code>segments</code>",
+              "Los segmentos (la semilla cuando la base de datos está vacía)."
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "<code>iswc-promotion-load</code>",
+              "Los datos se cargaron: <code>{ promotions, id }</code>."
+            ],
+            [
+              "<code>iswc-promotion-step</code>",
+              "Cambió el paso: <code>{ from, to, step }</code>."
+            ],
+            [
+              "<code>iswc-promotion-change</code>",
+              "Cambió un dato: <code>{ id, step, field }</code>."
+            ],
+            [
+              "<code>iswc-promotion-save</code>",
+              "La promoción se guardó (con todos sus datos)."
+            ],
+            [
+              "<code>iswc-promotion-invalid</code>",
+              "No se pudo guardar: <code>{ reason, step }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El asistente de creación de una promoción: tres pasos (beneficio, audiencia y especificaciones).",
+          "El resumen lateral dice lo que ya está puesto y qué paso falta, y la promoción se guarda en la base de datos del navegador."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-promotion-builder",
+            "desc": "La base de datos del navegador donde se lee y se guarda."
+          },
+          {
+            "name": "<code>promotion</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id de la promoción que se edita."
+          },
+          {
+            "name": "<code>name</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El nombre de la promoción."
+          },
+          {
+            "name": "<code>discount-type</code>",
+            "type": "string",
+            "default": "porcentaje",
+            "desc": "El tipo de beneficio: <code>porcentaje</code> o <code>monto</code>."
+          },
+          {
+            "name": "<code>discount-value</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El valor del beneficio."
+          },
+          {
+            "name": "<code>audience-type</code>",
+            "type": "string",
+            "default": "grupo",
+            "desc": "El tipo de audiencia: <code>grupo</code>, <code>segmento</code> o <code>no-inclusivo</code>."
+          },
+          {
+            "name": "<code>audience-id</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El id del grupo o del segmento elegido."
+          },
+          {
+            "name": "<code>valid-from</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La fecha desde la que vale (YYYY-MM-DD)."
+          },
+          {
+            "name": "<code>valid-to</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "La fecha hasta la que vale (YYYY-MM-DD)."
+          },
+          {
+            "name": "<code>max-uses</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "Los usos máximos (0 = sin límite)."
+          },
+          {
+            "name": "<code>min-amount</code>",
+            "type": "number",
+            "default": "0",
+            "desc": "El consumo mínimo (0 = sin mínimo)."
+          },
+          {
+            "name": "<code>one-per-customer</code>",
+            "type": "boolean",
+            "default": "—",
+            "desc": "Un uso por cliente."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de los importes."
+          },
+          {
+            "name": "<code>groups</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Los grupos (la semilla cuando la base de datos está vacía)."
+          },
+          {
+            "name": "<code>segments</code>",
+            "type": "json",
+            "default": "—",
+            "desc": "Los segmentos (la semilla cuando la base de datos está vacía)."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-promotion-load</code>",
+            "cuando": "Los datos se cargaron. <code>detail: { promotions, id }</code>."
+          },
+          {
+            "evento": "<code>iswc-promotion-step</code>",
+            "cuando": "Cambió el paso. <code>detail: { from, to, step }</code>."
+          },
+          {
+            "evento": "<code>iswc-promotion-change</code>",
+            "cuando": "Cambió un dato de la promoción. <code>detail: { id, step, field }</code>."
+          },
+          {
+            "evento": "<code>iswc-promotion-save</code>",
+            "cuando": "La promoción se guardó (con todos sus datos)."
+          },
+          {
+            "evento": "<code>iswc-promotion-invalid</code>",
+            "cuando": "No se pudo guardar. <code>detail: { reason, step }</code>."
+          }
+        ]
+      }
+    }
+  }
+}
