@@ -38,10 +38,10 @@ function paginas(): string[] {
   return salida.sort();
 }
 
-/** El bloque `<footer …>…</footer>` de una página (el pie). */
+/** El bloque `<footer …>…</footer>` de una página (el pie), sin su sangría (cada página va indentada a su modo). */
 function pie(html: string): string | null {
   const m = html.match(/<footer[^>]*data-iswc-pie[^>]*>[\s\S]*?<\/footer>/);
-  return m ? m[0] : null;
+  return m ? m[0].split('\n').map((l) => l.trim()).join('\n') : null;
 }
 
 export default definirPruebas([
