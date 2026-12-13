@@ -1,0 +1,261 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-money-input",
+  "category": "forms",
+  "title": "&lt;iswc-money-input&gt;",
+  "titleHtml": false,
+  "description": "Campo de importe con su moneda y sus decimales: normaliza lo que se escribe y avisa del valor normalizado.",
+  "storageKey": "docs-iswc-money-input",
+  "events": [
+    {
+      "name": "iswc-money-change",
+      "detail": "{ value: number; currency: string; decimals: number; formatted: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El importe con su moneda y sus decimales. El campo bloquea lo que no es número,",
+        "muestra el importe con su moneda y emite <code class=\"code\">iswc-money-change</code>",
+        "con el valor ya normalizado."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-money-input id=\"importe\" label=\"Importe\" currency=\"COP\" decimals=\"2\" value=\"12500.5\"></iswc-money-input>",
+            "          <p>Valor: <code class=\"code\" id=\"importeVal\">—</code></p>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "number",
+              "prop": "attr:decimals",
+              "label": "decimals",
+              "min": 0,
+              "max": 6,
+              "step": 1
+            },
+            {
+              "control": "number",
+              "prop": "attr:value",
+              "label": "value",
+              "step": 0.01
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:disabled",
+              "label": "disabled"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:readonly",
+              "label": "readonly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monedas",
+      "title": "Monedas",
+      "lede": "El símbolo va en el adorno y el código en el otro; el importe se muestra con su moneda.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-money-input label=\"Pesos\" currency=\"COP\" decimals=\"0\" value=\"12500\"></iswc-money-input>",
+            "            <iswc-money-input label=\"Dólares\" currency=\"USD\" decimals=\"2\" value=\"12500.5\"></iswc-money-input>",
+            "            <iswc-money-input label=\"Euros\" currency=\"EUR\" decimals=\"2\" value=\"12500.5\"></iswc-money-input>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decimales",
+      "title": "Decimales",
+      "lede": "El campo recorta los decimales de más y al confirmar deja el importe con sus decimales fijos.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-money-input label=\"Sin decimales\" currency=\"COP\" decimals=\"0\" value=\"12500\"></iswc-money-input>",
+            "            <iswc-money-input label=\"Dos decimales\" currency=\"USD\" decimals=\"2\" value=\"12500.567\"></iswc-money-input>",
+            "            <iswc-money-input label=\"Tres decimales\" currency=\"USD\" decimals=\"3\" value=\"12500.567\"></iswc-money-input>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Deshabilitado, solo lectura, obligatorio y con error.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div style=\"display:flex;flex-direction:column;gap:0.75rem\">",
+            "            <iswc-money-input label=\"Deshabilitado\" currency=\"COP\" decimals=\"0\" value=\"12500\" disabled></iswc-money-input>",
+            "            <iswc-money-input label=\"Solo lectura\" currency=\"COP\" decimals=\"0\" value=\"12500\" readonly></iswc-money-input>",
+            "            <iswc-money-input label=\"Obligatorio\" currency=\"COP\" decimals=\"0\" required></iswc-money-input>",
+            "            <iswc-money-input label=\"Con error\" currency=\"COP\" decimals=\"0\" error error-text=\"El importe no es válido\"></iswc-money-input>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-money-input&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>value</code>",
+              "Importe inicial (número o texto)."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Código de moneda ISO 4217 (USD)."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Decimales del importe, de 0 a 6 (2)."
+            ],
+            [
+              "<code>locale</code>",
+              "Locale del formato (el del documento)."
+            ],
+            [
+              "<code>min</code>",
+              "Límite inferior del importe."
+            ],
+            [
+              "<code>max</code>",
+              "Límite superior del importe."
+            ],
+            [
+              "<code>align</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Alineación de las cifras: start o end (end)."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-money-change</code>",
+              "El importe cambió. <code>detail: { value, currency, decimals, formatted }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Campo de importe con su moneda y sus decimales: normaliza lo que se escribe,",
+          "muestra el importe con su moneda y avisa del valor ya normalizado."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>value</code>",
+            "type": "number | string",
+            "default": "—",
+            "desc": "Importe inicial."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "Código de moneda ISO 4217."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Decimales del importe (0-6)."
+          },
+          {
+            "name": "<code>locale</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "Locale del formato."
+          },
+          {
+            "name": "<code>min</code>",
+            "type": "number",
+            "default": "—",
+            "desc": "Límite inferior del importe."
+          },
+          {
+            "name": "<code>max</code>",
+            "type": "number",
+            "default": "—",
+            "desc": "Límite superior del importe."
+          },
+          {
+            "name": "<code>align</code>",
+            "type": "string",
+            "default": "end",
+            "desc": "Alineación de las cifras."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-money-change</code>",
+            "cuando": "El importe cambió. <code>detail: { value, currency, decimals, formatted }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-money-input label=\"Importe\" currency=\"COP\" decimals=\"2\" value=\"12500.5\"></iswc-money-input>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

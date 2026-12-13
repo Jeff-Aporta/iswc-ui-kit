@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El importe con su moneda y sus decimales · iswc-money-input</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del campo de importe: las preferencias y los importes de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZK64ACE3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3LMGULSZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-ISWU7PCU.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/money-input.min.mjs?v=85jesa">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=nr3z15">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=wwnd72"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La página de prueba del campo de importe: siembra las preferencias y los importes de ejemplo en la base de datos
+  // del navegador (motor de DER por CDN, con el SHA pinado) y pinta el campo con todos sus estados y variantes.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-money-input');
+    await customElements.whenDefined('iswc-money-input');
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la página (las preferencias de la demo y los importes de ejemplo).
+    const BASE = 'iswc-demo-money-input';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      etiqueta: { type: 'string', length: 60 },
+      valor: { type: 'number', length: 20 },
+      moneda: { type: 'string', length: 8 },
+      decimales: { type: 'number', length: 4 },
+      locale: { type: 'string', length: 20 },
+    };
+    const ENTIDADES = [
+      { plural: 'preferencias', singular: 'preferencia', schema: { columns: { ...COLUMNAS } } },
+      { plural: 'importes', singular: 'importe', schema: { columns: { ...COLUMNAS } } },
+    ];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    const PREFERENCIAS = [
+      { id: 'p1', etiqueta: 'Moneda y decimales de la casa', valor: 0, moneda: 'COP', decimales: 0, locale: 'es-CO' },
+    ];
+    const IMPORTES = [
+      { id: 'i1', etiqueta: 'Total del día', valor: 125000, moneda: 'COP', decimales: 0, locale: 'es-CO' },
+      { id: 'i2', etiqueta: 'Pago recibido', valor: 12500.5, moneda: 'USD', decimales: 2, locale: 'es-CO' },
+      { id: 'i3', etiqueta: 'Propina', valor: 12.345, moneda: 'USD', decimales: 3, locale: 'es-CO' },
+    ];
+
+    // Siembra (una sola vez): si la tabla está vacía, se siembran las preferencias y los importes.
+    const sembradas = await motor.listar('preferencias');
+    if (!sembradas.length) {
+      for (const fila of PREFERENCIAS) {
+        await motor.insertar('preferencias', { ...fila });
+      }
+      for (const fila of IMPORTES) {
+        await motor.insertar('importes', { ...fila });
+      }
+    }
+
+    const preferencias = await motor.listar('preferencias');
+    const importes = await motor.listar('importes');
+    const base = preferencias[0] ?? PREFERENCIAS[0];
+
+    // El campo principal: el de la casa (con la moneda y los decimales de las preferencias).
+    const principal = document.querySelector('#principal');
+    principal.setAttribute('currency', base.moneda);
+    principal.setAttribute('decimals', String(base.decimales));
+    principal.setAttribute('value', String(base.valor));
+    principal.setAttribute('label', 'Importe');
+
+    // Los ejemplos: uno por importe sembrado (con su moneda y sus decimales).
+    const ejemplos = document.querySelector('#ejemplos');
+    for (const fila of importes) {
+      const caja = document.createElement('div');
+      const etiqueta = document.createElement('p');
+      etiqueta.textContent = fila.etiqueta;
+      const campo = document.createElement('iswc-money-input');
+      campo.id = `ejemplo-${fila.id}`;
+      campo.setAttribute('label', fila.etiqueta);
+      campo.setAttribute('currency', fila.moneda);
+      campo.setAttribute('decimals', String(fila.decimales));
+      campo.setAttribute('value', String(fila.valor));
+      caja.appendChild(etiqueta);
+      caja.appendChild(campo);
+      ejemplos.appendChild(caja);
+    }
+
+    // El registro: lo que ve la persona (el importe normalizado y su formato).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+    for (const campo of document.querySelectorAll('iswc-money-input')) {
+      campo.addEventListener('iswc-money-change', (e) => {
+        anotar(`${e.detail.value} · ${e.detail.formatted} · ${e.detail.currency} (${e.detail.decimals})`);
+      });
+    }
+
+    // Lo que leen la e2e y quien usa la página.
+    globalThis.baseMoney = BASE;
+    globalThis.importesMoney = importes;
+    globalThis.leerImportesMoney = async () => await motor.listar('importes');
+
+    document.documentElement.dataset.moneyInputReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  .fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+  .fila > div { display: flex; flex-direction: column; gap: .375em; }
+  p { margin: 0; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-money-input&gt;</code>: el importe con su moneda y sus decimales</h1>
+    <p>Las preferencias y los importes de ejemplo viven en la base de datos del navegador (motor de DER). El campo bloquea lo que no es número, normaliza el importe y avisa del valor con <code>iswc-money-change</code>.</p>
+  </header>
+
+  <section>
+    <h2>El campo de la casa (moneda y decimales de las preferencias)</h2>
+    <div class="fila">
+      <iswc-money-input id="principal" currency="COP" decimals="0" label="Importe"></iswc-money-input>
+    </div>
+    <ul id="log"></ul>
+  </section>
+
+  <section>
+    <h2>Los importes sembrados (uno por fila)</h2>
+    <div class="fila" id="ejemplos"></div>
+  </section>
+
+  <section>
+    <h2>Estados</h2>
+    <div class="fila">
+      <div>
+        <p>Deshabilitado:</p>
+        <iswc-money-input currency="COP" decimals="0" value="12500" disabled></iswc-money-input>
+      </div>
+      <div>
+        <p>Solo lectura:</p>
+        <iswc-money-input currency="COP" decimals="0" value="12500" readonly></iswc-money-input>
+      </div>
+      <div>
+        <p>Obligatorio:</p>
+        <iswc-money-input currency="COP" decimals="0" required></iswc-money-input>
+      </div>
+      <div>
+        <p>Con error:</p>
+        <iswc-money-input currency="COP" decimals="0" error error-text="El importe no es válido"></iswc-money-input>
+      </div>
+      <div>
+        <p>Negativo:</p>
+        <iswc-money-input currency="USD" decimals="2" value="-25.5"></iswc-money-input>
+      </div>
+      <div>
+        <p>Con límites (0 a 1000):</p>
+        <iswc-money-input currency="USD" decimals="2" min="0" max="1000" value="25.5"></iswc-money-input>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

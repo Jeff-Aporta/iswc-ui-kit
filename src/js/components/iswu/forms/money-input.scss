@@ -1,0 +1,27 @@
+/* iswc-money-input: la caja, los estados y las variantes vienen de <iswc-input>;
+   aquí solo queda lo propio del importe: la alineación de las cifras y el ancho del campo. */
+:host {
+  display: inline-block;
+  max-inline-size: 100%;
+  font: inherit;
+  color: var(--iswc-text);
+}
+
+:host([full-width]) {
+  display: block;
+}
+
+/* Las cifras se alinean a la derecha y con ancho fijo (las columnas de dinero cuadran). */
+.field::part(input) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+:host([align='start']) .field::part(input) {
+  text-align: start;
+}
+
+.field::part(prefix),
+.field::part(suffix) {
+  font-variant-numeric: tabular-nums;
+}
