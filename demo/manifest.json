@@ -636,13 +636,11 @@
     "file": "../src/js/components/iswu/delivery/courier-list.json?v=d6bc7199"
   },
   {
-  {
     "tag": "iswc-prep-checklist",
     "file": "../src/js/components/iswu/kds/prep-checklist.json?v=8e331f1a"
   },
   {
     "tag": "iswc-proof-of-delivery",
     "file": "../src/js/components/iswu/delivery/proof-of-delivery.json?v=aca83ede"
-  }
   }
 ]
