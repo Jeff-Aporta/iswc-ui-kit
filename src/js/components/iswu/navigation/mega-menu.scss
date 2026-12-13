@@ -37,7 +37,12 @@ iswc-button.trigger {
   margin: 0;
   box-shadow: 0 1.875em 5em rgb(0 0 0 / 42%), 0 0 0 .0625em color-mix(in srgb, var(--iswc-text) 4%, transparent) inset;
   color: var(--iswc-text);
-  max-block-size: 75vh;
+  /* El ancho y el alto que fija el motor del kit (el panel se recorta a lo que cabe en la ventana
+     y hace scroll interno). `box-sizing: border-box` para que el ancho pedido incluya el padding:
+     si no, el panel es mas ancho de lo que se pide y se sale por la derecha. */
+  box-sizing: border-box;
+  max-inline-size: var(--iswc-floating-max-inline-size, none);
+  max-block-size: min(75vh, var(--iswc-floating-max-block-size, 75vh));
   overflow: auto;
   position: fixed;
   /* Explicit: sin esto `display:grid` anula el display:none del UA en dialog cerrado

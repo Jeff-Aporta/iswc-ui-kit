@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/forms/combobox.md
-import { placementHaciaCentro } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
@@ -263,19 +263,44 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       return Math.max(minimo, Math.min(natural || minimo, tope));
     }
 
+    /**
+     * Coloca el listbox con el motor del kit (`computePosition`): el panel se voltea o se desplaza
+     * para quedar COMPLETO dentro de la ventana, con un margen; si es mas alto que la ventana, se
+     * recorta y hace scroll interno. Nada de matematicas propias aqui.
+     */
     #positionList(): void {
-      const rect = this.#base.getBoundingClientRect();
-      const spaceBelow = window.innerHeight - rect.bottom - 8;
-      const openUp = placementHaciaCentro(rect).startsWith('top');
       const em = parseFloat(getComputedStyle(this).fontSize) || 16;
-      const maxH = Math.min(14 * em, Math.max(7.5 * em, openUp ? rect.top - 8 : spaceBelow));
-      Object.assign(this.#listbox.style, {
-        left: `${rect.left}px`,
-        width: `${this.#anchoPanel()}px`,
-        maxHeight: `${maxH}px`,
-        top: openUp ? 'auto' : `${rect.bottom + 0.25 * em}px`,
-        bottom: openUp ? `${window.innerHeight - rect.top + 0.25 * em}px` : 'auto',
+      const margin = 0.5 * em;
+      const width = this.#anchoPanel();
+      this.#listbox.style.width = `${width}px`;
+      // La altura disponible se mide desde el disparador: es el hueco que queda hacia el borde
+      // de la ventana en el lado en el que el panel se abre.
+      const rect = this.#base.getBoundingClientRect();
+      const result = computePosition({
+        anchor: this.#base,
+        popupEl: this.#listbox,
+        placement: 'bottom-start',
+        distance: 0.25 * em,
+        flip: true,
+        shift: true,
+        flipPadding: margin,
+        shiftPadding: margin,
+        strategy: 'fixed',
+        boundary: 'viewport',
       });
+      if (!result) return;
+      const arriba = result.placement.startsWith('top');
+      const disponible = arriba ? rect.top - margin : window.innerHeight - rect.bottom - margin;
+      const maxH = Math.min(14 * em, Math.max(7.5 * em, disponible));
+      Object.assign(this.#listbox.style, {
+        left: `${result.left}px`,
+        top: `${result.top}px`,
+        right: 'auto',
+        bottom: 'auto',
+        width: `${width}px`,
+        maxHeight: `${maxH}px`,
+      });
+      this.#listbox.dataset.currentPlacement = result.placement;
     }
 
     #syncOpen(): void {

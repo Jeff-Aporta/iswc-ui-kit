@@ -10,8 +10,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@11330e112af975be2d735598cc99be8f01bbec43/dist/cdn/build/construir-app.ts';
-import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@11330e112af975be2d735598cc99be8f01bbec43/dist/cdn/build/asset-url.ts';
+import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@06938c354664a9b208f2782125dd9c8e9104bacc/dist/cdn/build/construir-app.ts';
+import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@06938c354664a9b208f2782125dd9c8e9104bacc/dist/cdn/build/asset-url.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
@@ -68,6 +68,8 @@ const opts = {
     { archivo: 'view/money-input/index.html', kit: VISTA_KIT, app: ['iswc-money-input', MODULO_ARRANQUE] },
     // La página de prueba del select (la opción marcada con el realce, el panel y el icono en medio del texto).
     { archivo: 'view/select/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
+    // La página de prueba de los paneles flotantes (un panel pegado a cada borde de la ventana).
+    { archivo: 'view/paneles-viewport/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
     // La página de prueba de la credencial (enmascarada, copiada y guardada en la base de datos del navegador).
     { archivo: 'view/api-credentials/index.html', kit: VISTA_KIT, app: ['iswc-api-credentials', MODULO_ARRANQUE] },
     // La página de prueba del plano del salón (las mesas arrastrables, su estado y el filtro por sector).

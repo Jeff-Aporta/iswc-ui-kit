@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import './input.js';
 import css from 'iswc:css';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { type MentionEventos } from './schemas.ts';
 
 /**
@@ -242,13 +242,28 @@ import { type MentionEventos } from './schemas.ts';
       this.#popup.querySelector('.iswc-active')?.scrollIntoView({ block: 'nearest' });
     }
 
+    /**
+     * Coloca el popup con el motor del kit (`computePosition`): se voltea o se desplaza para quedar
+     * COMPLETO dentro de la ventana. El ancla es la caja del campo, no el host: la etiqueta y la
+     * ayuda también miden.
+     */
     #positionPopup(): void {
-      // Debajo de la caja del campo, no del host: la etiqueta y la ayuda también miden.
-      const box = this.#input.parentElement!.getBoundingClientRect();
-      const root = this.#popup.parentElement!.getBoundingClientRect();
+      const box = this.#input.parentElement!;
       const em = parseFloat(getComputedStyle(this).fontSize) || 16;
-      this.#popup.style.left = '0px';
-      this.#popup.style.top = `${box.bottom - root.top + 0.25 * em}px`;
+      const result = computePosition({
+        anchor: box,
+        popupEl: this.#popup,
+        placement: 'bottom-start',
+        distance: 0.25 * em,
+        flip: true,
+        shift: true,
+        strategy: 'absolute',
+        boundary: 'viewport',
+      });
+      if (!result) return;
+      this.#popup.style.left = `${result.left}px`;
+      this.#popup.style.top = `${result.top}px`;
+      this.#popup.dataset.currentPlacement = result.placement;
     }
 
     #hidePopup(): void {

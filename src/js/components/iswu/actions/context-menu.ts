@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/context-menu.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import { type ContextMenuEventos } from './schemas.ts';
 
@@ -118,27 +118,27 @@ import { type ContextMenuEventos } from './schemas.ts';
       panel.style.top = '0px';
       if (!panel.open) panel.show();
 
-      const margin = 8;
-      const rect = panel.getBoundingClientRect();
-      // `position: fixed` se resuelve contra el viewport SALVO que un ancestro
-      // cree containing block (transform, filter, contain, will-change...).
-      // Con left/top en 0 el panel deberia estar en el origen del viewport: lo
-      // que se desvie es justo el offset del containing block, y se compensa.
-      const originX = rect.left;
-      const originY = rect.top;
-      const vw = document.documentElement.clientWidth;
-      const vh = document.documentElement.clientHeight;
-
-      let left = x;
-      let top = y;
-      // Voltear sobre el punto si se sale; si tampoco cabe, pegar al borde.
-      if (left + rect.width + margin > vw) left = x - rect.width;
-      if (left < margin) left = Math.max(margin, vw - rect.width - margin);
-      if (top + rect.height + margin > vh) top = y - rect.height;
-      if (top < margin) top = Math.max(margin, vh - rect.height - margin);
-
-      panel.style.left = `${Math.round(left - originX)}px`;
-      panel.style.top = `${Math.round(top - originY)}px`;
+      // El motor del kit coloca el panel: se voltea o se desplaza para quedar COMPLETO dentro de la
+      // ventana, con un margen; si no cabe de alto, se recorta y hace scroll interno.
+      // El ancla es el punto del clic (ancla virtual de tamaño cero).
+      const ancla = {
+        getBoundingClientRect: () =>
+          new DOMRect(x, y, 0, 0),
+      };
+      const result = computePosition({
+        anchor: ancla,
+        popupEl: panel,
+        placement: 'bottom-start',
+        distance: 0,
+        flip: true,
+        shift: true,
+        strategy: 'fixed',
+        boundary: 'viewport',
+      });
+      if (result) {
+        panel.style.left = `${Math.round(result.left)}px`;
+        panel.style.top = `${Math.round(result.top)}px`;
+      }
       panel.style.visibility = '';
 
       this.setAttribute('open', '');

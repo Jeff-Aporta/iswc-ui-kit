@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/navigation/mega-menu.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { type MegaMenuEventos } from './schemas.ts';
 
 /**
@@ -153,8 +153,10 @@ import { type MegaMenuEventos } from './schemas.ts';
       emit(this, 'iswc-show');
       this.#clearTimers();
       this.#trigger.setAttribute('aria-expanded', 'true');
-      this.#positionPanel();
+      // El panel se muestra ANTES de colocarlo: el motor necesita medirlo, y un panel oculto
+      // mide cero (y se colocaría sin saber cuánto ocupa).
       this.#panel.show();
+      this.#positionPanel();
       this.#capa.attach();
       this.setAttribute('open', '');
       // Roles + aria-labelledby sobre columnas slotted + items focuseables.
@@ -433,12 +435,22 @@ import { type MegaMenuEventos } from './schemas.ts';
         : maxW;
       this.#panel.style.width = raw && !Number.isFinite(parsed) ? raw : `${panelWidth}px`;
       this.#panel.style.maxWidth = `${maxW}px`;
-      const top = rect.bottom + 0.5 * em;
-      this.#panel.style.top = `${top}px`;
-      const left = placement.endsWith('-end')
-        ? Math.max(rect.right - panelWidth, 8)
-        : Math.max(rect.left, 8);
-      this.#panel.style.left = `${Math.min(left, window.innerWidth - panelWidth - 8)}px`;
+      // El motor del kit coloca el panel: se voltea o se desplaza para quedar COMPLETO dentro de la
+      // ventana, con un margen. Nada de matematicas propias aqui.
+      const result = computePosition({
+        anchor: this.#trigger,
+        popupEl: this.#panel,
+        placement,
+        distance: 0.5 * em,
+        flip: true,
+        shift: true,
+        strategy: 'fixed',
+        boundary: 'viewport',
+      });
+      if (!result) return;
+      this.#panel.style.top = `${result.top}px`;
+      this.#panel.style.left = `${result.left}px`;
+      this.#panel.dataset.currentPlacement = result.placement;
     };
 
     #scheduleOpen() {
