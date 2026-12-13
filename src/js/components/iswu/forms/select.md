@@ -14,7 +14,7 @@ preview: ./select.json
 
 Select form-associated con paridad funcional con el
 Select de MUI:
-colors, error, selección múltiple con chips o checkmarks, agrupación, opciones ricas y typeahead.
+colors, error, selección múltiple con chips, agrupación, opciones ricas y typeahead.
 El listbox vive en un <dialog> del top layer, así que nunca lo recorta
 el overflow de un ancestro.
 
@@ -62,13 +62,11 @@ import './select.js';
 | `clearable` | boolean | Fuente define default/restricción. |
 | `open` | boolean | Fuente define default/restricción. |
 | `variant` | string/según contrato | Fuente define default/restricción. |
-| `checkmarks` | boolean | Fuente define default/restricción. |
 | `selection-display` | string/según contrato | Fuente define default/restricción. |
 | `limit-tags` | string/según contrato | Fuente define default/restricción. |
 | `error` | boolean | Fuente define default/restricción. |
 | `error-text` | string/según contrato | Fuente define default/restricción. |
 | `full-width` | boolean | Fuente define default/restricción. |
-| `auto-width` | boolean | Fuente define default/restricción. |
 | `max-visible` | string/según contrato | Fuente define default/restricción. |
 
 #### Propiedades públicas
@@ -83,11 +81,9 @@ import './select.js';
 | `disabled` | lectura/escritura | Declarada por clase. |
 | `required` | lectura/escritura | Declarada por clase. |
 | `clearable` | lectura/escritura | Declarada por clase. |
-| `checkmarks` | lectura/escritura | Declarada por clase. |
 | `error` | lectura/escritura | Declarada por clase. |
 | `errorText` | lectura/escritura | Declarada por clase. |
 | `fullWidth` | lectura/escritura | Declarada por clase. |
-| `autoWidth` | lectura/escritura | Declarada por clase. |
 | `maxVisible` | lectura/escritura | Declarada por clase. |
 | `limitTags` | lectura/escritura | Declarada por clase. |
 | `selectionDisplay` | lectura/escritura | Declarada por clase. |
@@ -164,7 +160,6 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | `error-text` | Personalizable con `::part(error-text)`. |
 | `dialog` | Personalizable con `::part(dialog)`. |
 | `listbox` | Personalizable con `::part(listbox)`. |
-| `check` | Icono check que marca la opción seleccionada. |
 | `group` | `<optgroup>` del listado. |
 | `group-label` | Etiqueta del `<optgroup>`. |
 | `option` | Cada opción del listado. |
@@ -200,6 +195,10 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | `--iswc-select-danger` | Token leído o definido por componente. |
 | `--iswc-color-danger-500` | Token leído o definido por componente. |
 | `--iswc-select-danger-text` | Token leído o definido por componente. |
+| `--iswc-select-panel-max-width` | Tope del ancho del panel (15.625em = 250px). |
+| `--iswc-select-selected-bg` | Fondo de la opción seleccionada. |
+| `--iswc-select-selected-text` | Color del texto de la opción seleccionada. |
+| `--iswc-select-active-ring` | Anillo de la opción con el foco del teclado. |
 | `--iswc-danger-text` | Token leído o definido por componente. |
 | `--iswc-color-danger-600` | Token leído o definido por componente. |
 | `--iswc-sans` | Token leído o definido por componente. |
@@ -227,10 +226,10 @@ Documentación de cabecera preservada desde fuente:
 > <iswc-select> — Select form-associated con listbox en <dialog modal> (top layer),
 > así el desplegable nunca se pierde por overflow/clipping de ancestros.
 > Atributos: name, value, multiple, placeholder, label, hint, disabled, required,
->            clearable, open, variant, checkmarks, selection-display, limit-tags,
->            error, error-text, full-width, auto-width, max-visible
+>            clearable, open, variant, selection-display, limit-tags,
+>            error, error-text, full-width, max-visible
 > Slots: default (<iswc-option>), label, hint, start
-> Parts: base, trigger, listbox, group, group-label, option, check, option-start,
+> Parts: base, trigger, listbox, group, group-label, option, option-start,
 >        option-description, tag, clear, label, hint, error-text
 > Events: iswc-change { value, values }, iswc-show, iswc-hide
 > En modo `multiple` con `name`, el valor de formulario se envía como FormData
@@ -249,6 +248,33 @@ Tags del módulo: `<iswc-select>`.
 ## Accesibilidad
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-haspopup`, `aria-expanded`, `aria-controls`, `aria-label`, `aria-hidden`, `aria-describedby`, `aria-invalid`, `aria-required`, `aria-multiselectable`, `aria-disabled`, `aria-labelledby`, `aria-selected`, `aria-activedescendant`.
+
+## El panel abierto
+
+El listbox se abre al ancho del disparador o al del texto más largo (el que sea mayor), sin pasar
+del tope `--iswc-select-panel-max-width` (15.625em = 250px con la letra del kit). La opción que no
+cabe se envuelve en varias líneas: el texto se lee entero, nunca se corta con puntos suspensivos.
+El disparador cerrado sí puede recortar con puntos suspensivos, pero su `title` lleva el texto
+completo de la opción elegida.
+
+## La opción seleccionada
+
+La opción seleccionada se marca con el realce (fondo y texto, con los tokens
+`--iswc-select-selected-bg` y `--iswc-select-selected-text`) y con `aria-selected`. No hay icono de
+check: ocupaba sitio y empujaba el texto, que salía cortado. La opción que tiene el foco del
+teclado se distingue con un anillo por dentro (`--iswc-select-active-ring`).
+
+## Iconos dentro del texto
+
+El contenido de `<iswc-option>` acepta HTML: un `<iswc-icon>` puede ir antes, en medio o después
+del texto, y se alinea a la línea base.
+
+```html
+<iswc-select label="Color" placeholder="Elige…">
+  <iswc-option value="verde">Verde <iswc-icon icon="mdi:leaf"></iswc-icon> de montaña</iswc-option>
+  <iswc-option value="azul">Azul <iswc-icon icon="mdi:water"></iswc-icon> de mar</iswc-option>
+</iswc-select>
+```
 
 ## Ejemplo avanzado
 

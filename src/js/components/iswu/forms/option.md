@@ -147,6 +147,16 @@ Tags del módulo: `<iswc-option>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-selected`, `aria-disabled`.
 
+## Iconos dentro del texto
+
+El contenido del slot por defecto puede traer HTML: un `<iswc-icon>` puede ir antes, en medio o
+después del texto, y se alinea a la línea base. El texto se envuelve si no cabe (nunca se corta
+con puntos suspensivos).
+
+```html
+<iswc-option value="verde">Verde <iswc-icon icon="mdi:leaf"></iswc-icon> de montaña</iswc-option>
+```
+
 ## Ejemplo avanzado
 
 ```html

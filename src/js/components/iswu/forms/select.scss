@@ -7,6 +7,13 @@
   --iswc-select-focus: var(--iswc-focus, var(--iswc-accent));
   --iswc-select-danger: var(--iswc-color-danger);
   --iswc-select-danger-text: var(--iswc-danger-text, var(--iswc-color-danger-strong));
+  /* Tope del ancho del panel (15.625em = 250px con la letra del kit). */
+  --iswc-select-panel-max-width: 15.625em;
+  /* Realce de la opción seleccionada (sin icono: el icono ocupaba sitio y cortaba el texto). */
+  --iswc-select-selected-bg: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+  --iswc-select-selected-text: var(--iswc-brand-text, var(--iswc-accent, inherit));
+  /* Realce de la opción que tiene el foco del teclado (distinto del de la seleccionada). */
+  --iswc-select-active-ring: var(--iswc-select-focus);
   display: block;
   inline-size: var(--iswc-field-width);
   max-inline-size: 100%;
@@ -200,9 +207,9 @@
     line-height: 1.3;
     &:hover { background: var(--iswc-control-bg-hover); }
 
-    /* Opción activa (teclado o puntero): fondo suave como en los menús nativos, no un recuadro. */
+    /* Opción activa (teclado o puntero): un anillo por dentro, para que se distinga de la seleccionada. */
     &[data-active] {
-      background: color-mix(in srgb, currentColor 10%, transparent);
+      box-shadow: inset 0 0 0 0.125em var(--iswc-select-active-ring);
     }
 
     &[data-disabled] {
@@ -211,10 +218,11 @@
       pointer-events: none;
     }
 
-    &[aria-selected="true"] {
-      background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
-      color: var(--iswc-brand-text, var(--iswc-accent, inherit));
-      .check { visibility: visible; }
+    /* La seleccionada se marca con el realce (fondo y texto), nunca con un icono. */
+    &[data-selected] {
+      background: var(--iswc-select-selected-bg);
+      color: var(--iswc-select-selected-text);
+      font-weight: 500;
       .option-desc { color: inherit; opacity: 0.75; }
     }
   }
@@ -224,15 +232,23 @@
     min-inline-size: 0;
   }
 
+  /* El texto se envuelve: si no cabe en el panel, se lee en varias líneas (nunca con puntos suspensivos). */
   .option-label {
     display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
 
     .opt-default {
       color: var(--iswc-text-soft);
       font-weight: 400;
+    }
+
+    /* Un icono puede ir antes, en medio o después del texto: se alinea a la línea base. */
+    iswc-icon {
+      display: inline-flex;
+      vertical-align: -0.15em;
+      margin-inline: 0.15em;
     }
   }
 
@@ -241,9 +257,8 @@
     font-size: 0.8em;
     line-height: 1.35;
     color: var(--iswc-text-dim);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .option-start {
@@ -253,17 +268,6 @@
     line-height: 0;
     font-size: 1.15em;
     color: var(--iswc-text-dim);
-  }
-
-  /* Sin `checkmarks` el marco no existe: solo el icono ocupa su hueco */
-  .mark {
-    display: contents;
-  }
-
-  .check {
-    flex: none;
-    visibility: hidden;
-    color: var(--iswc-accent);
   }
 }
 
@@ -297,20 +301,6 @@
   --iswc-select-focus: var(--iswc-select-danger);
 
 .label { color: var(--iswc-select-danger-text); }
-}
-
-/* --- checkmarks (solo en multiple) --------------------------------- */
-
-:host([multiple][checkmarks]) {
-.mark { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; inline-size: 1.15em; block-size: 1.15em; border: 1px solid var(--iswc-control-border); border-radius: 0.25em; }
-.check { font-size: 0.85em; color: var(--iswc-on-brand); }
-
-  .option[aria-selected="true"] {
-    .mark {
-      background: var(--iswc-accent);
-      border-color: var(--iswc-accent);
-    }
-  }
 }
 
 /* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5), única medida en px a propósito; el escritorio no cambia. */

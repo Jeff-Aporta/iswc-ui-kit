@@ -18,11 +18,19 @@
     min-inline-size: 0;
   }
 
+  /* El texto se envuelve: si no cabe, se lee en varias líneas (nunca con puntos suspensivos). */
   .label {
     display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  /* Un icono puede ir antes, en medio o después del texto: se alinea a la línea base. */
+  ::slotted(iswc-icon) {
+    display: inline-flex;
+    vertical-align: -0.15em;
+    margin-inline: 0.15em;
   }
 
   /* Los slots con nombre solo ocupan sitio si traen contenido */
@@ -37,14 +45,20 @@
 }
 
 :host(:has([slot="description"])) {
-.description { display: block; font-size: 0.8em; line-height: 1.35; color: var(--iswc-text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.description { display: block; font-size: 0.8em; line-height: 1.35; color: var(--iswc-text-dim); white-space: normal; overflow-wrap: anywhere; }
 }
 
 :host([disabled]) {
   @include deshabilitado(.55);
 }
 
-:host(:is([selected], [data-active])) {
+/* La seleccionada se marca con el realce (fondo y texto), no con un icono. */
+:host([selected]) {
 .option { background: var(--iswc-accent-bg, rgb(224 49 49 / 12%)); color: var(--iswc-brand-text, var(--iswc-color-brand-stronger)); }
 .description { color: inherit; opacity: 0.75; }
+}
+
+/* La que tiene el foco del teclado se distingue con un anillo por dentro. */
+:host([data-active]) {
+.option { box-shadow: inset 0 0 0 0.125em var(--iswc-focus, var(--iswc-accent)); }
 }

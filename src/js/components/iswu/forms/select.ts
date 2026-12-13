@@ -14,10 +14,10 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
  * así el desplegable nunca se pierde por overflow/clipping de ancestros.
  *
  * Atributos: name, value, multiple, placeholder, label, hint, disabled, required,
- *            clearable, open, variant, checkmarks, selection-display, limit-tags,
- *            error, error-text, full-width, auto-width, max-visible
+ *            clearable, open, variant, selection-display, limit-tags,
+ *            error, error-text, full-width, max-visible
  * Slots: default (<iswc-option>), label, hint, start
- * Parts: base, trigger, listbox, group, group-label, option, check, option-start,
+ * Parts: base, trigger, listbox, group, group-label, option, option-start,
  *        option-description, tag, clear, label, hint, error-text
  * Events: iswc-change { value, values }, iswc-show, iswc-hide
  *
@@ -72,6 +72,8 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
   const APPEARANCE = ['outlined', 'filled', 'underlined'];
   /** Tope del listbox en em del host. */
   const DEFAULT_MAX_HEIGHT_EM = 16;
+  /** Tope del ancho del panel en em del host (15.625em = 250px con el tamaño de letra del kit). */
+  const DEFAULT_PANEL_MAX_WIDTH_EM = 15.625;
 
   type SelectOption = {
     value: string;
@@ -237,7 +239,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
         this.#apply();
       } else if (name === 'required') this.sincronizarFormulario();
       else if (name === 'clearable') this.#syncClear();
-      else if (name === 'checkmarks' || name === 'max-visible' || name === 'auto-width') {
+      else if (name === 'max-visible') {
         this.#renderList();
       } else this.#syncMeta();
     }
@@ -270,11 +272,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
 
     @prop({ type: 'bool' }) accessor clearable: boolean = false;
 
-    @prop({ type: 'bool' }) accessor checkmarks: boolean = false;
-
     @prop({ type: 'bool' }) accessor fullWidth: boolean = false;
-
-    @prop({ type: 'bool' }) accessor autoWidth: boolean = false;
 
     /** Altura del listbox en nº de opciones (0 = sin límite propio) */
     get maxVisible(): number { return positive(this.getAttribute('max-visible')); }
@@ -518,9 +516,11 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
           this.#showTags(false);
           this.#display.textContent = placeholder;
           this.#display.classList.add('iswc-placeholder');
+          this.#trigger.title = this.getAttribute('title') || '';
           return;
         }
         this.#display.classList.remove('iswc-placeholder');
+        this.#trigger.title = this.#values.map((v) => this.#labelOf(v)).join(', ');
         if (mode === 'tags') {
           this.#showTags(true);
           this.#renderTags();
@@ -539,6 +539,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       this.#display.classList.toggle('iswc-placeholder', empty);
       if (empty) {
         this.#display.textContent = placeholder;
+        this.#trigger.title = this.getAttribute('title') || '';
         return;
       }
       const opt = this.#optionByValue(selected);
@@ -554,6 +555,9 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       if (opt) fillLabel(labelEl, opt);
       else labelEl.textContent = this.#labelOf(selected);
       this.#display.appendChild(labelEl);
+      // El disparador cerrado puede cortar el texto con puntos suspensivos: el `title`
+      // lleva el texto entero de la opción elegida.
+      this.#trigger.title = opt?.label || this.getAttribute('title') || '';
     }
 
     #showTags(on: boolean): void {
@@ -623,7 +627,11 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       row.setAttribute('part', 'option');
       row.setAttribute('role', 'option');
       row.dataset.index = String(index);
-      row.setAttribute('aria-selected', String(this.#values.includes(opt.value)));
+      const marcada = this.#values.includes(opt.value);
+      row.setAttribute('aria-selected', String(marcada));
+      // La seleccionada se marca con el realce (fondo y texto), no con un icono: el icono
+      // ocupaba sitio y empujaba el texto, que salía cortado.
+      row.toggleAttribute('data-selected', marcada);
       const optTitle = opt.el.getAttribute('title') || opt.label || opt.value;
       if (optTitle) row.title = optTitle;
       if (opt.disabled) {
@@ -631,16 +639,6 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
         row.setAttribute('data-disabled', '');
       }
       if (index === this.#activeIndex) row.setAttribute('data-active', '');
-
-      const mark = document.createElement('span');
-      mark.className = 'mark';
-      mark.setAttribute('part', 'check');
-      const check = document.createElement('iswc-icon');
-      check.className = 'check';
-      check.setAttribute('icon', 'mdi:check');
-      check.setAttribute('aria-hidden', 'true');
-      mark.appendChild(check);
-      row.appendChild(mark);
 
       if (opt.start.length) {
         const start = document.createElement('span');
@@ -698,24 +696,42 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       return Math.ceil(rowH * n + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom));
     }
 
+    /**
+     * Ancho del panel: el del disparador o el del texto más largo (el que sea mayor),
+     * sin pasar del tope (`--iswc-select-panel-max-width`, 15.625em por defecto).
+     * El texto que no cabe en ese ancho se envuelve: nunca se corta con puntos suspensivos.
+     */
+    #anchoPanel(): number {
+      const em = parseFloat(getComputedStyle(this).fontSize) || 16;
+      const token = getComputedStyle(this).getPropertyValue('--iswc-select-panel-max-width').trim();
+      const topeEm = token.endsWith('em') ? parseFloat(token) || DEFAULT_PANEL_MAX_WIDTH_EM : DEFAULT_PANEL_MAX_WIDTH_EM;
+      const tope = Math.min(topeEm * em, window.innerWidth - 16);
+      const minimo = this.#base.getBoundingClientRect().width;
+      // El ancho natural se mide con el texto entero: el panel a `max-content` se ajusta a la opción más larga.
+      let natural = 0;
+      if (this.#dialog.open) {
+        const previo = this.#listbox.style.width;
+        this.#listbox.style.width = 'max-content';
+        natural = this.#listbox.getBoundingClientRect().width;
+        this.#listbox.style.width = previo;
+      }
+      return Math.max(minimo, Math.min(natural || minimo, tope));
+    }
+
     #positionList(): void {
       const rect = this.#base.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom - 8;
       const openUp = placementHaciaCentro(rect).startsWith('top');
       const em = parseFloat(getComputedStyle(this).fontSize) || 16;
       const maxH = Math.min(this.#heightCap(), Math.max(7.5 * em, openUp ? rect.top - 8 : spaceBelow));
-      const width = Math.max(rect.width, 10);
-      const auto = this.autoWidth;
+      const width = this.#anchoPanel();
       Object.assign(this.#listbox.style, {
         left: `${rect.left}px`,
-        width: auto ? 'auto' : `${width}px`,
-        minWidth: auto ? `${width}px` : '',
-        maxWidth: auto ? `${Math.max(width, window.innerWidth - 16)}px` : '',
+        width: `${width}px`,
         maxHeight: `${maxH}px`,
         top: openUp ? 'auto' : `${rect.bottom + 0.25 * em}px`,
         bottom: openUp ? `${window.innerHeight - rect.top + 0.25 * em}px` : 'auto',
       });
-      if (!auto) return;
       const overflow = this.#listbox.getBoundingClientRect().right - (window.innerWidth - 8);
       if (overflow > 0) this.#listbox.style.left = `${Math.max(8, rect.left - overflow)}px`;
     }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iswc-select · sin icono de check</title>
+<meta name="robots" content="noindex">
+<!-- Página de prueba del select: la opción marcada con el realce (sin icono de check), el panel que cabe el texto y el icono en medio de la etiqueta. -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="4dd66f1b3b832f55578351ad0c0ce13db8df8f36">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-CHUIQVZY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-DVCGMOMG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-H2PGS5HV.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-II7SFFNL.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-IRBKFLCL.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-J735KFF3.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-K6Y42375.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-LXLQVWDU.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-VNNEUB5D.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-W3M2NARX.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/position.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-4DJ4JSFT.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JBKQMF4Q.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/select.min.mjs?v=i2cpxi">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=v18tv7">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@4dd66f1b3b832f55578351ad0c0ce13db8df8f36/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=vkngae"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // Mismo arranque que la demo: marca `data-app-ready` al terminar (watchdog de 6 s).
+  const L = globalThis.iswcLoader;
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 6000);
+  try {
+    const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=v18tv7');
+    await L.load(...KIT_TAGS, 'iswc-select');
+    document.documentElement.dataset.selectListo = '1';
+  } catch (e) {
+    document.documentElement.dataset.selectError = String(e && e.message ? e.message : e);
+  } finally {
+    clearTimeout(watchdog);
+    listo();
+  }
+</script>
+</head>
+<body>
+<main class="page">
+  <h1>&lt;iswc-select&gt; · sin icono de check</h1>
+  <p class="intro">La opción seleccionada se marca con el realce (no hay icono). El panel se abre al ancho del texto más largo, con tope, y el texto largo se envuelve. Cada opción puede llevar un icono en medio.</p>
+
+  <section>
+    <h2>Con opción elegida y texto largo</h2>
+    <iswc-select id="sel" label="Persona" placeholder="Elige…" value="oliver">
+      <iswc-option value="oliver">Oliver Hansen</iswc-option>
+      <iswc-option value="larga">Una opción con un texto bastante más largo que el disparador, para que se lea en varias líneas</iswc-option>
+      <iswc-option value="verde">Verde <iswc-icon icon="mdi:music-note"></iswc-icon> de montaña</iswc-option>
+    </iswc-select>
+  </section>
+
+  <section>
+    <h2>Disparador estrecho</h2>
+    <iswc-select id="corto" label="Corto" placeholder="…" value="larga" style="max-width:9rem">
+      <iswc-option value="larga">Una opción con un texto bastante más largo que el disparador, para que se lea en varias líneas</iswc-option>
+      <iswc-option value="corta">Corta</iswc-option>
+    </iswc-select>
+  </section>
+</main>
+
+<style>
+  body { margin: 0; background: var(--iswc-bg); color: var(--iswc-text); font-family: var(--iswc-sans, system-ui, sans-serif); }
+  .page { display: grid; gap: 1.25rem; max-inline-size: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  h2 { font-size: .95rem; margin: 0 0 .5rem; color: var(--iswc-text-soft); }
+  .intro { margin: 0; color: var(--iswc-text-dim); }
+  section { display: grid; gap: .5rem; padding: 1rem; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
+</style>
+</body>
+</html>

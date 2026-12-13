@@ -65,6 +65,8 @@ const opts = {
     { archivo: 'view/media-assign/index.html', kit: VISTA_KIT, app: [MODULO_ARRANQUE] },
     // La página de prueba del campo de importe (moneda, decimales y el valor normalizado).
     { archivo: 'view/money-input/index.html', kit: VISTA_KIT, app: ['iswc-money-input', MODULO_ARRANQUE] },
+    // La página de prueba del select (la opción marcada con el realce, el panel y el icono en medio del texto).
+    { archivo: 'view/select/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
     // La página de prueba de la credencial (enmascarada, copiada y guardada en la base de datos del navegador).
     { archivo: 'view/api-credentials/index.html', kit: VISTA_KIT, app: ['iswc-api-credentials', MODULO_ARRANQUE] },
     // La página de prueba del plano del salón (las mesas arrastrables, su estado y el filtro por sector).

@@ -70,6 +70,9 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
 
   const OBSERVED = ['value', 'placeholder'];
 
+  /** Tope del ancho del panel en em del host (15.625em = 250px con la letra del kit). */
+  const DEFAULT_PANEL_MAX_WIDTH_EM = 15.625;
+
   class IswcCombobox extends IswcFormChrome {
     static override tag = 'iswc-combobox';
     declare static events: ComboboxEventos;
@@ -240,6 +243,26 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       if (disabled) this.open = false;
     }
 
+    /**
+     * Ancho del panel: el del campo o el del texto más largo (el que sea mayor),
+     * sin pasar del tope (`--iswc-combobox-panel-max-width`, 15.625em por defecto).
+     */
+    #anchoPanel(): number {
+      const em = parseFloat(getComputedStyle(this).fontSize) || 16;
+      const token = getComputedStyle(this).getPropertyValue('--iswc-combobox-panel-max-width').trim();
+      const topeEm = token.endsWith('em') ? parseFloat(token) || DEFAULT_PANEL_MAX_WIDTH_EM : DEFAULT_PANEL_MAX_WIDTH_EM;
+      const tope = Math.min(topeEm * em, window.innerWidth - 16);
+      const minimo = this.#base.getBoundingClientRect().width;
+      let natural = 0;
+      if (this.#dialog.open) {
+        const previo = this.#listbox.style.width;
+        this.#listbox.style.width = 'max-content';
+        natural = this.#listbox.getBoundingClientRect().width;
+        this.#listbox.style.width = previo;
+      }
+      return Math.max(minimo, Math.min(natural || minimo, tope));
+    }
+
     #positionList(): void {
       const rect = this.#base.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom - 8;
@@ -248,7 +271,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       const maxH = Math.min(14 * em, Math.max(7.5 * em, openUp ? rect.top - 8 : spaceBelow));
       Object.assign(this.#listbox.style, {
         left: `${rect.left}px`,
-        width: `${Math.max(rect.width, 10)}px`,
+        width: `${this.#anchoPanel()}px`,
         maxHeight: `${maxH}px`,
         top: openUp ? 'auto' : `${rect.bottom + 0.25 * em}px`,
         bottom: openUp ? `${window.innerHeight - rect.top + 0.25 * em}px` : 'auto',

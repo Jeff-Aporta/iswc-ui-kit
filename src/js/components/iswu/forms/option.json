@@ -10,7 +10,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Opción de un <code class=\"code\">&lt;iswc-combobox&gt;</code> o <code class=\"code\">&lt;iswc-select&gt;</code>. El <code class=\"code\">value</code> es lo que expone el control; el contenido es lo que ve el usuario.",
+      "lede": "Opción de un <code class=\"code\">&lt;iswc-combobox&gt;</code> o <code class=\"code\">&lt;iswc-select&gt;</code>. El <code class=\"code\">value</code> es lo que expone el control; el contenido es lo que ve el usuario. El contenido puede traer HTML: un <code class=\"code\">&lt;iswc-icon&gt;</code> puede ir antes, en medio o después del texto, y se alinea a la línea base.",
       "blocks": [
         {
           "kind": "demo",
@@ -20,7 +20,11 @@
             "            <iswc-option value=\"mde\">Medellín</iswc-option>",
             "            <iswc-option value=\"cal\">Cali</iswc-option>",
             "            <iswc-option value=\"brr\" disabled>Barranquilla (sin cobertura)</iswc-option>",
-            "          </iswc-combobox>"
+            "          </iswc-combobox>",
+            "            <iswc-select label=\"Con icono en medio\" placeholder=\"Elige…\" style=\"max-width:320px;margin-top:1rem\">",
+            "              <iswc-option value=\"verde\">Verde <iswc-icon icon=\"mdi:music-note\"></iswc-icon> de montaña</iswc-option>",
+            "              <iswc-option value=\"azul\">Azul <iswc-icon icon=\"mdi:home-outline\"></iswc-icon> de mar</iswc-option>",
+            "            </iswc-select>"
           ],
           "controls": [
             {
@@ -64,6 +68,9 @@
           "  <iswc-option value=\"cal\">Cali</iswc-option>",
           "  <iswc-option value=\"brr\" disabled>Barranquilla (sin cobertura)</iswc-option>",
           "</iswc-combobox>",
+          "```",
+          "```html",
+          "<iswc-option value=\"verde\">Verde <iswc-icon icon=\"mdi:music-note\"></iswc-icon> de montaña</iswc-option>",
           "```"
         ]
       }

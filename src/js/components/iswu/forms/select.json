@@ -43,7 +43,7 @@
       "lede": [
         "Select form-associated con paridad funcional con el",
         "          <a href=\"https://mui.com/material-ui/react-select/\" target=\"_blank\" rel=\"noreferrer\">Select de MUI</a>:",
-        "          variants, error, selección múltiple con chips o checkmarks, agrupación, opciones ricas y typeahead.",
+        "          variants, error, selección múltiple con chips, agrupación, opciones ricas y typeahead.",
         "          El listbox vive en un <code class=\"code\">&lt;dialog&gt;</code> del top layer, así que nunca lo recorta",
         "          el <code class=\"code\">overflow</code> de un ancestro."
       ],
@@ -75,7 +75,6 @@
                 "Error + filled",
                 "normal",
                 "full-width",
-                "auto-width",
                 "max-visible 4.5",
                 "tags (default)",
                 "text",
@@ -148,11 +147,6 @@
               "label": "full-width"
             },
             {
-              "control": "boolean",
-              "prop": "attr:auto-width",
-              "label": "auto-width"
-            },
-            {
               "control": "number",
               "prop": "attr:max-visible",
               "label": "max-visible",
@@ -181,11 +175,6 @@
               "min": 0,
               "max": 100,
               "step": 1
-            },
-            {
-              "control": "boolean",
-              "prop": "attr:checkmarks",
-              "label": "checkmarks"
             },
             {
               "control": "boolean",
@@ -328,17 +317,19 @@
     },
     {
       "id": "width",
-      "title": "Ancho",
+      "title": "Ancho del panel",
       "lede": [
-        "<code class=\"code\">full-width</code> estira el control al 100 % del contenedor.",
-        "          <code class=\"code\">auto-width</code> hace que el listbox se ajuste a su contenido en lugar de al ancho",
-        "          del trigger (el <code class=\"code\">autoWidth</code> de MUI); se mantiene dentro del viewport."
+        "El listbox se abre al ancho del disparador o al del texto más largo (el que sea mayor),",
+        "          sin pasar del tope <code class=\"code\">--iswc-select-panel-max-width</code> (15.625em = 250px).",
+        "          La opción que no cabe se envuelve en varias líneas: el texto nunca se corta con puntos suspensivos.",
+        "          El disparador cerrado sí puede recortar con puntos suspensivos, pero su <code class=\"code\">title</code>",
+        "          lleva el texto entero de la opción elegida."
       ],
       "blocks": [
         {
           "kind": "demo",
           "html": [
-            "<div style=\"display:flex;gap:1rem;max-width:32rem\">",
+            "<div style=\"display:flex;gap:1rem;max-width:32rem;flex-wrap:wrap\">",
             "            <iswc-select label=\"normal\" placeholder=\"Ancho por defecto…\">",
             "              <iswc-option value=\"a\">Opción A</iswc-option>",
             "              <iswc-option value=\"b\">Opción B</iswc-option>",
@@ -349,8 +340,8 @@
             "            </iswc-select>",
             "          </div>",
             "          <div style=\"max-width:11rem;margin-top:1rem\">",
-            "            <iswc-select auto-width label=\"auto-width\" placeholder=\"Estrecho…\">",
-            "              <iswc-option value=\"a\">Contenido bastante más ancho que el trigger</iswc-option>",
+            "            <iswc-select label=\"texto largo\" placeholder=\"Estrecho…\">",
+            "              <iswc-option value=\"a\">Contenido bastante más ancho que el disparador</iswc-option>",
             "              <iswc-option value=\"b\">Corto</iswc-option>",
             "              <iswc-option value=\"c\">Otra opción de longitud considerable</iswc-option>",
             "            </iswc-select>",
@@ -439,29 +430,6 @@
       ]
     },
     {
-      "id": "checkmarks",
-      "title": "Checkmarks",
-      "lede": [
-        "<code class=\"code\">checkmarks</code> dibuja una casilla a la izquierda de cada opción del listbox, marcada",
-        "          cuando la opción está seleccionada. Solo aplica en <code class=\"code\">multiple</code>."
-      ],
-      "blocks": [
-        {
-          "kind": "demo",
-          "html": [
-            "<iswc-select label=\"Personas\" checkmarks multiple selection-display=\"text\" placeholder=\"Selecciona…\" value=\"oliver,april\" style=\"max-width:22rem\">",
-            "            <iswc-option value=\"oliver\">Oliver Hansen</iswc-option>",
-            "            <iswc-option value=\"van\">Van Henry</iswc-option>",
-            "            <iswc-option value=\"april\">April Tucker</iswc-option>",
-            "            <iswc-option value=\"ralph\">Ralph Hubbard</iswc-option>",
-            "            <iswc-option value=\"omar\">Omar Alexander</iswc-option>",
-            "            <iswc-option value=\"carlos\">Carlos Abbott</iswc-option>",
-            "          </iswc-select>"
-          ]
-        }
-      ]
-    },
-    {
       "id": "groups",
       "title": "Agrupación",
       "lede": [
@@ -491,7 +459,9 @@
       "lede": [
         "<code class=\"code\">iswc-option</code> acepta un slot <code class=\"code\">start</code> (icono o avatar) y un slot",
         "          <code class=\"code\">description</code> (texto secundario). El texto del slot por defecto sigue siendo la",
-        "          etiqueta: lo de los slots con nombre no cuenta como tal."
+        "          etiqueta: lo de los slots con nombre no cuenta como tal.",
+        "          El contenido del slot por defecto puede traer HTML: un <code class=\"code\">&lt;iswc-icon&gt;</code> puede ir",
+        "          antes, en medio o después del texto, y se alinea a la línea base."
       ],
       "blocks": [
         {
@@ -518,6 +488,38 @@
             "              Carpeta local",
             "              <span slot=\"description\">Solo en este equipo</span>",
             "            </iswc-option>",
+            "          </iswc-select>",
+            "          <iswc-select label=\"icono en medio del texto\" placeholder=\"Elige…\" style=\"max-width:24rem;margin-top:1rem\">",
+            "            <iswc-option value=\"verde\">Verde <iswc-icon icon=\"mdi:music-note\"></iswc-icon> de montaña</iswc-option>",
+            "            <iswc-option value=\"azul\">Azul <iswc-icon icon=\"mdi:home-outline\"></iswc-icon> de mar</iswc-option>",
+            "          </iswc-select>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selected",
+      "title": "Opción seleccionada",
+      "lede": [
+        "La opción seleccionada se marca con el realce (fondo y texto con tokens <code class=\"code\">--iswc-select-selected-bg</code>",
+        "          y <code class=\"code\">--iswc-select-selected-text</code>) y con <code class=\"code\">aria-selected</code>.",
+        "          No hay icono de check: el icono ocupaba sitio y empujaba el texto, que salía cortado.",
+        "          La opción que tiene el foco del teclado se distingue con un anillo por dentro.",
+        "          En la selección múltiple, la marca se ve en el texto del disparador (los chips)."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-select label=\"Personas\" selection-display=\"text\" placeholder=\"Selecciona…\" value=\"oliver\" style=\"max-width:22rem\">",
+            "            <iswc-option value=\"oliver\">Oliver Hansen</iswc-option>",
+            "            <iswc-option value=\"van\">Van Henry</iswc-option>",
+            "            <iswc-option value=\"april\">April Tucker</iswc-option>",
+            "          </iswc-select>",
+            "          <iswc-select label=\"Múltiple\" multiple selection-display=\"text\" placeholder=\"Selecciona…\" value=\"oliver,april\" style=\"max-width:22rem;margin-top:1rem\">",
+            "            <iswc-option value=\"oliver\">Oliver Hansen</iswc-option>",
+            "            <iswc-option value=\"van\">Van Henry</iswc-option>",
+            "            <iswc-option value=\"april\">April Tucker</iswc-option>",
             "          </iswc-select>"
           ]
         }
@@ -695,10 +697,6 @@
               "nº de chips visibles en modo <code>tags</code>; el resto se resume en <code>+N</code>"
             ],
             [
-              "<code>checkmarks</code>",
-              "boolean — casilla por opción en el listbox (solo <code>multiple</code>)"
-            ],
-            [
               "<code>appearance</code>",
               "<code>outlined</code> (default) · <code>filled</code> · <code>underlined</code>"
             ],
@@ -711,12 +709,12 @@
               "boolean — <code>width: 100%</code>"
             ],
             [
-              "<code>auto-width</code>",
-              "boolean — listbox al ancho del contenido, no del trigger"
-            ],
-            [
               "<code>max-visible</code>",
               "alto máximo del listbox en nº de opciones (admite decimales)"
+            ],
+            [
+              "<code>--iswc-select-panel-max-width</code>",
+              "tope del ancho del panel (15.625em = 250px por defecto); el texto que no cabe se envuelve"
             ],
             [
               "<code>placeholder</code> <code>label</code> <code>hint</code>",
@@ -740,7 +738,7 @@
             ],
             [
               "parts",
-              "<code>label</code> <code>base</code> <code>trigger</code> <code>clear</code> <code>hint</code> <code>error-text</code> <code>dialog</code> <code>listbox</code> <code>group</code> <code>group-label</code> <code>option</code> <code>check</code> <code>option-start</code> <code>option-description</code> <code>tag</code>"
+              "<code>label</code> <code>base</code> <code>trigger</code> <code>clear</code> <code>hint</code> <code>error-text</code> <code>dialog</code> <code>listbox</code> <code>group</code> <code>group-label</code> <code>option</code> <code>option-start</code> <code>option-description</code> <code>tag</code>"
             ],
             [
               "custom states",
@@ -752,7 +750,7 @@
             ],
             [
               "tokens",
-              "<code>--iswc-select-border-radius</code> <code>--iswc-select-border</code> <code>--iswc-select-bg</code> <code>--iswc-select-text</code> <code>--iswc-select-focus</code> <code>--iswc-select-danger</code> <code>--iswc-select-danger-text</code>"
+              "<code>--iswc-select-border-radius</code> <code>--iswc-select-border</code> <code>--iswc-select-bg</code> <code>--iswc-select-text</code> <code>--iswc-select-focus</code> <code>--iswc-select-danger</code> <code>--iswc-select-danger-text</code> <code>--iswc-select-panel-max-width</code> <code>--iswc-select-selected-bg</code> <code>--iswc-select-selected-text</code> <code>--iswc-select-active-ring</code>"
             ]
           ]
         },
@@ -806,7 +804,7 @@
         "content": [
           "Select form-associated con paridad funcional con el",
           "          <a href=\"https://mui.com/material-ui/react-select/\" target=\"_blank\" rel=\"noreferrer\">Select de MUI</a>:",
-          "          variants, error, selección múltiple con chips o checkmarks, agrupación, opciones ricas y typeahead.",
+          "          variants, error, selección múltiple con chips, agrupación, opciones ricas y typeahead.",
           "          El listbox vive en un <code class=\"code\">&lt;dialog&gt;</code> del top layer, así que nunca lo recorta",
           "          el <code class=\"code\">overflow</code> de un ancestro."
         ]
@@ -834,10 +832,6 @@
             "desc": "nº de chips visibles en modo <code>tags</code>; el resto se resume en <code>+N</code>"
           },
           {
-            "metodo": "<code>checkmarks</code>",
-            "desc": "boolean — casilla por opción en el listbox (solo <code>multiple</code>)"
-          },
-          {
             "metodo": "<code>appearance</code>",
             "desc": "<code>outlined</code> (default) · <code>filled</code> · <code>underlined</code>"
           },
@@ -848,10 +842,6 @@
           {
             "metodo": "<code>full-width</code>",
             "desc": "boolean — <code>width: 100%</code>"
-          },
-          {
-            "metodo": "<code>auto-width</code>",
-            "desc": "boolean — listbox al ancho del contenido, no del trigger"
           },
           {
             "metodo": "<code>max-visible</code>",
@@ -879,7 +869,7 @@
           },
           {
             "metodo": "parts",
-            "desc": "<code>label</code> <code>base</code> <code>trigger</code> <code>clear</code> <code>hint</code> <code>error-text</code> <code>dialog</code> <code>listbox</code> <code>group</code> <code>group-label</code> <code>option</code> <code>check</code> <code>option-start</code> <code>option-description</code> <code>tag</code>"
+            "desc": "<code>label</code> <code>base</code> <code>trigger</code> <code>clear</code> <code>hint</code> <code>error-text</code> <code>dialog</code> <code>listbox</code> <code>group</code> <code>group-label</code> <code>option</code> <code>option-start</code> <code>option-description</code> <code>tag</code>"
           },
           {
             "metodo": "custom states",
@@ -891,7 +881,7 @@
           },
           {
             "metodo": "tokens",
-            "desc": "<code>--iswc-select-border-radius</code> <code>--iswc-select-border</code> <code>--iswc-select-bg</code> <code>--iswc-select-text</code> <code>--iswc-select-focus</code> <code>--iswc-select-danger</code> <code>--iswc-select-danger-text</code>"
+            "desc": "<code>--iswc-select-border-radius</code> <code>--iswc-select-border</code> <code>--iswc-select-bg</code> <code>--iswc-select-text</code> <code>--iswc-select-focus</code> <code>--iswc-select-danger</code> <code>--iswc-select-danger-text</code> <code>--iswc-select-panel-max-width</code> <code>--iswc-select-selected-bg</code> <code>--iswc-select-selected-text</code> <code>--iswc-select-active-ring</code>"
           },
           {
             "metodo": "<code>value</code>",
