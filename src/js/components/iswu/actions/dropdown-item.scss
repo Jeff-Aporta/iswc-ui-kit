@@ -77,5 +77,10 @@
   background: var(--iswc-bg-elev);
   border: 1px solid var(--iswc-border);
   box-shadow: var(--iswc-popover-shadow, var(--iswc-shadow, 0 .5em 1.5em rgba(0, 0, 0, 0.3)));
+  /* El motor de posicion (core/position.ts) recorta el panel a la altura disponible y publica el
+     limite: el submenu queda COMPLETO dentro de la ventana y su contenido hace scroll interno. */
+  max-block-size: var(--iswc-floating-max-block-size, none);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .submenu[hidden] { @include oculto; }

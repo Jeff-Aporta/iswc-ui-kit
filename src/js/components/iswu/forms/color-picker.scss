@@ -131,6 +131,11 @@
     /* El JS fija width al del trigger; esto evita saltos antes del layout. */
     min-inline-size: 13em;
     max-inline-size: min(18em, calc(100vw - 1em));
+    /* El motor de posicion (core/position.ts) recorta el panel a la altura disponible y publica el
+       limite: el panel queda COMPLETO dentro de la ventana y su contenido hace scroll interno. */
+    max-block-size: var(--iswc-floating-max-block-size, none);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .row {
