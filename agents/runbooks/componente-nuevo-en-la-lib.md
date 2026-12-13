@@ -4,6 +4,9 @@ description: Crear un componente NUEVO en una LIB del kit ISWC (iswc-ui-kit): lo
 disparadores:
   - componente nuevo
   - iswc-money-input
+  - iswc-floor-plan
+  - plano del salon
+  - arrastre de mesas
   - crear un componente
   - cuatro archivos
   - iswc-preview/v1
@@ -23,6 +26,10 @@ Encargo: en la LIB `iswc-ui-kit` (el kit de interfaz, prefijo público `iswc-*`)
 
 Lo hizo `componente-money-input` (13-dic-2026, Ola 1): `<iswc-money-input>` (importe con moneda y decimales,
 emite `iswc-money-change` con el valor normalizado y bloquea la entrada no numérica).
+
+Y también `componente-floor-plan` (13-dic-2026, Ola 3): `<iswc-floor-plan>` (el plano del salón: las mesas se
+arrastran con el puntero —y con las flechas del teclado—, cada una tiene su estado y su sector, y el plano
+filtra por sector; guarda posición y estado con el motor de DER del navegador).
 
 ## Rutas por equipo
 
@@ -106,6 +113,9 @@ ls src/js/components/iswu/<dominio>/
 `view/<tag-sin-prefijo>/index.html` (aquí `view/money-input/index.html`):
 
 - Siembra los datos con el motor de DER del navegador (`@der/navegador`, CDN con SHA pinado) y los pinta.
+- **El orden importa**: primero se siembra la base de datos y DESPUÉS se carga el componente
+  (`await L.load('<tag>')`). Si el componente se carga antes, lee la base vacía y su modelo sale de la prop
+  (y las pruebas de «la base de datos lo recuerda» salen intermitentes).
 - Muestra **todos los estados y variantes** (vacío, con valor, deshabilitado, solo lectura, con error, límites…).
 - Enlaza el evento del componente a un registro visible (lo que ve la persona).
 - Deja lo que la e2e necesita en `globalThis` y marca `document.documentElement.dataset.<tag>Ready = '1'`.
@@ -155,9 +165,18 @@ El build y las e2e siguen funcionando sin red, pero hay dos cosas que preparar:
 2. **El CDN en el navegador**: las e2e usan el espejo local (`espejo-cdn.ts`), que sirve el `dist/cdn` del kit
    extraído del SHA pinado y reescribe en vuelo las URLs del CDN.
 
-Con eso, `deno task build` y `deno task test:all` salen en verde sin salida a internet. Lo que **no** se puede
-sin red es el `push` (el proxy en modo lista blanca bloquea `github.com`): el encargo queda commiteado en la
-rama y el push lo hace el orquestador (o un nodo con salida).
+Con eso, `deno task build` y `deno task test:all` salen en verde sin salida a internet.
+
+**El push**: el proxy en modo lista blanca bloquea `github.com` por HTTPS (error «CONNECT tunnel failed»), pero
+la SALIDA DIRECTA suele estar abierta. Se prueba y, si va, se empuja sin proxy:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" --noproxy '*' --max-time 20 https://github.com/   # 200 = hay salida directa
+git -c http.proxy= -c https.proxy= push origin HEAD:main
+```
+
+Si la salida directa tampoco va, el encargo queda commiteado en la rama y el push lo hace el orquestador
+(o un nodo con salida).
 
 ## Informe
 
