@@ -79,7 +79,7 @@
   border-radius: var(--iswc-promotion-radius);
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-promotion-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-promotion-accent), 0.125em, 0.0625em);
   }
 }
 
@@ -112,7 +112,7 @@
   }
 
   &:has(input:focus-visible) {
-    @include foco-visible(var(--iswc-promotion-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-promotion-accent), 0.125em, 0.0625em);
   }
 }
 
@@ -200,7 +200,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-promotion-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-promotion-accent), 0.125em, 0.0625em);
   }
 
   &[disabled] {

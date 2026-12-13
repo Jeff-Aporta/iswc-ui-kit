@@ -50,7 +50,7 @@
 .estado {
   margin-inline-start: auto;
   padding: 0.05em 0.5em;
-  border-radius: 999px;
+  border-radius: 999em;
   background: var(--iswc-control-bg);
   font-size: 0.75em;
   font-weight: 600;
@@ -97,7 +97,7 @@
   }
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-cash-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-cash-accent), 0.125em, 0.0625em);
   }
 
   &:disabled {

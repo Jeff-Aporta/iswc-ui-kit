@@ -101,6 +101,7 @@ import css from 'iswc:css';
     declare static events: CartEventos;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
+    static override deps = ['iswc-icon'];
 
     /** Las líneas del carrito (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor lineas: LineaCarrito[] = [];
@@ -292,6 +293,8 @@ import css from 'iswc:css';
     #plantillaLinea(linea: LineaCarrito): Resultado {
       const moneda = linea.moneda ?? this.currency;
       const notaAbierta = this.#notasAbiertas.has(linea.id);
+      // La nota se ve si se ha abierto o si la línea ya trae texto (una nota guardada no se esconde).
+      const notaVisible = notaAbierta || Boolean(linea.nota);
       return html`
         <li class="linea" part="linea" data-id=${linea.id}>
           <div class="linea-info">
@@ -306,7 +309,7 @@ import css from 'iswc:css';
               ?disabled=${this.readOnly}
               aria-label=${this.t('menos', linea.nombre)}
               @click=${() => this.#cambiarCantidad(linea, -1)}
-            >-</button>
+            ><iswc-icon icon="mdi:minus" aria-hidden="true"></iswc-icon></button>
             <input
               class="cantidad-campo"
               part="cantidad-campo"
@@ -326,7 +329,7 @@ import css from 'iswc:css';
               ?disabled=${this.readOnly}
               aria-label=${this.t('mas', linea.nombre)}
               @click=${() => this.#cambiarCantidad(linea, 1)}
-            >+</button>
+            ><iswc-icon icon="mdi:plus" aria-hidden="true"></iswc-icon></button>
           </div>
           <span class="linea-importe" part="linea-importe">${this.#importe(importeDeLinea(linea), moneda)}</span>
           <button
@@ -338,7 +341,7 @@ import css from 'iswc:css';
             aria-label=${this.t('notaDe', linea.nombre)}
             @click=${() => this.#abrirNota(linea.id)}
           >${this.t('nota')}</button>
-          <div class="nota" part="nota" ?hidden=${!notaAbierta}>
+          <div class="nota" part="nota" ?hidden=${!notaVisible}>
             <input
               class="nota-campo"
               part="nota-campo"
@@ -356,7 +359,7 @@ import css from 'iswc:css';
             ?disabled=${this.readOnly}
             aria-label=${this.t('quitarLinea', linea.nombre)}
             @click=${() => this.quitar(linea.id)}
-          >×</button>
+          ><iswc-icon icon="mdi:close" aria-hidden="true"></iswc-icon></button>
         </li>`;
     }
 

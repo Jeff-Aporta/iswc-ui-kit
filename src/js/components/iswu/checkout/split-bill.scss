@@ -73,7 +73,7 @@
   &[aria-checked="true"] {
     background: var(--iswc-control-bg);
     color: var(--iswc-control-text);
-    box-shadow: 0 .0625em .25em rgb(0 0 0 / .18);
+    box-shadow: var(--iswc-shadow);
   }
 
   &:focus-visible {

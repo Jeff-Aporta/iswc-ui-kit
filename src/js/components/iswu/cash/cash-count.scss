@@ -100,7 +100,7 @@
   border-radius: var(--iswc-cash-radius);
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-cash-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-cash-accent), 0.125em, 0.0625em);
   }
 
   &:disabled {
@@ -141,7 +141,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-cash-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-cash-accent), 0.125em, 0.0625em);
   }
 
   &:disabled {

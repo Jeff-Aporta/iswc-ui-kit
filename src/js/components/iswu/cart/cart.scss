@@ -120,6 +120,13 @@
   font-weight: 600;
 }
 
+/* Los botones con ícono (el de menos, el de más y el de quitar). */
+.boton iswc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .boton-nota {
   grid-area: nota;
 }
@@ -141,6 +148,9 @@
   grid-area: nota-campo;
   display: flex;
   justify-content: flex-end;
+
+  /* `hidden` tiene que ganar: sin esto la caja de la nota se ve siempre (aunque esté vacía). */
+  &[hidden] { display: none; }
 }
 
 .nota-campo {
@@ -188,6 +198,9 @@
   justify-content: space-between;
   gap: var(--iswc-space-s);
   font-size: .875em;
+
+  /* El descuento en cero no se muestra (su fila entera se oculta). */
+  &[hidden] { display: none; }
 }
 
 .total-etiqueta {
@@ -217,6 +230,22 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--iswc-space-xs);
+}
+
+/* En una pantalla estrecha la línea se apila (si no, el carrito se sale de la pantalla). */
+@media (max-width: 40em) {
+  .linea {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'info importe'
+      'cantidad nota'
+      'nota-campo nota-campo'
+      'quitar quitar';
+  }
+
+  .boton-quitar {
+    justify-self: end;
+  }
 }
 
 .vaciar {

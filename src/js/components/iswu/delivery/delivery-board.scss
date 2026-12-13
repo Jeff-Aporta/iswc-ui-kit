@@ -69,7 +69,7 @@
   justify-content: center;
   min-inline-size: 1.5em;
   padding: 0.1em 0.4em;
-  border-radius: 999px;
+  border-radius: 999em;
   background: var(--iswc-control-bg);
   color: var(--iswc-delivery-muted);
   font-size: 0.8em;
@@ -106,7 +106,7 @@
 
 .channel {
   padding: 0.05em 0.4em;
-  border-radius: 999px;
+  border-radius: 999em;
   background: var(--iswc-control-bg);
   color: var(--iswc-delivery-text);
   font-size: 0.75em;
@@ -189,7 +189,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-delivery-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-delivery-accent), 0.125em, 0.0625em);
   }
 }
 

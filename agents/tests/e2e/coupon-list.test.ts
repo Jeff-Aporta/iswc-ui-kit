@@ -174,7 +174,8 @@ export default definirPruebas([
       expect('el cupon activo tiene dos canjes', delActivo.length === 2, `canjes=${delActivo.length}`);
       expect('el canje va del mas nuevo al mas antiguo', delActivo[0]?.fecha.includes('2026-12-12') ?? false, `fecha="${delActivo[0]?.fecha ?? ''}"`);
       expect('el canje dice el cliente', delActivo[0]?.cliente === 'CLI-2', `cliente="${delActivo[0]?.cliente ?? ''}"`);
-      expect('el canje dice el valor', (delActivo[0]?.valor ?? '').includes('3500'), `valor="${delActivo[0]?.valor ?? ''}"`);
+      // El importe sale con el formateador de moneda del kit: los miles van separados ('3.500,00 COP').
+      expect('el canje dice el valor', (delActivo[0]?.valor ?? '').replace(/[^\d]/g, '').includes('3500'), `valor="${delActivo[0]?.valor ?? ''}"`);
       const delAgotado = await canjes('#principal', 'NAVIDAD50');
       expect('el cupon agotado tiene su canje', delAgotado.length === 1, `canjes=${delAgotado.length}`);
       const delProgramado = await canjes('#principal', 'INVIERNO30');

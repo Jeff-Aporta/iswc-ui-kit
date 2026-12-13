@@ -19,7 +19,7 @@
   gap: 0.1em;
   min-inline-size: 3.5em;
   padding: 0.3em 0.6em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -37,7 +37,7 @@
     background: color-mix(in srgb, var(--iswc-color-warning) 14%, var(--iswc-bg-elev));
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 /* La cabeza de la pastilla: el número y la «R» de la reservada. */

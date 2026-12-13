@@ -126,7 +126,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-zone-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-zone-accent), 0.125em, 0.0625em);
   }
 
   &[aria-pressed='true'] {

@@ -60,7 +60,7 @@
   padding: 0.25em 0.375em;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-branch-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-branch-accent), 0.125em, 0.0625em);
   }
 }
 
@@ -85,7 +85,7 @@
   }
 
   &:focus-within {
-    @include foco-visible(var(--iswc-branch-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-branch-accent), 0.125em, 0.0625em);
   }
 }
 

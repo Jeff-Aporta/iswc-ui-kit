@@ -124,5 +124,5 @@
 }
 
 .item:focus-within {
-  @include foco-visible(var(--iswc-sync-queue-accent), 2px, 1px);
+  @include foco-visible(var(--iswc-sync-queue-accent), 0.125em, 0.0625em);
 }

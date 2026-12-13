@@ -51,7 +51,7 @@
 
 .estado {
   padding: 0.05em 0.5em;
-  border-radius: 999px;
+  border-radius: 999em;
   background: var(--iswc-bg-soft);
   color: var(--iswc-order-void-muted);
   font-size: 0.85em;
@@ -122,7 +122,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-color-brand), 2px, 2px);
+    @include foco-visible(var(--iswc-color-brand), 0.125em, 0.125em);
   }
 
   &[disabled] {

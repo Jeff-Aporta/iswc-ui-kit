@@ -59,12 +59,12 @@
     &[aria-checked="true"] {
       background: var(--iswc-tips-bg);
       color: var(--iswc-tips-text);
-      box-shadow: 0 0.0625em 0.25em rgb(0 0 0 / 0.18);
+      box-shadow: var(--iswc-shadow);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--iswc-tips-focus);
-      outline-offset: 1px;
+      outline: 0.125em solid var(--iswc-tips-focus);
+      outline-offset: 0.0625em;
     }
 
     &:disabled { cursor: not-allowed; opacity: 0.6; }
@@ -96,8 +96,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--iswc-tips-focus);
-      outline-offset: 1px;
+      outline: 0.125em solid var(--iswc-tips-focus);
+      outline-offset: 0.0625em;
     }
 
     &:disabled { cursor: not-allowed; opacity: 0.6; }
@@ -118,8 +118,8 @@
     color: var(--iswc-tips-text);
 
     &:focus-within {
-      outline: 2px solid var(--iswc-tips-focus);
-      outline-offset: 1px;
+      outline: 0.125em solid var(--iswc-tips-focus);
+      outline-offset: 0.0625em;
     }
   }
 

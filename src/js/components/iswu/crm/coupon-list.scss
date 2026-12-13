@@ -79,7 +79,7 @@
   font-size: 0.875em;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-coupon-list-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-coupon-list-accent), 0.125em, 0.0625em);
   }
 }
 
@@ -95,7 +95,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-coupon-list-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-coupon-list-accent), 0.125em, 0.0625em);
   }
 
   &:disabled {
@@ -141,7 +141,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-coupon-list-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-coupon-list-accent), 0.125em, 0.0625em);
   }
 }
 
@@ -204,7 +204,7 @@
 }
 
 .canjes-titulo:focus-visible {
-  @include foco-visible(var(--iswc-coupon-list-accent), 2px, 1px);
+  @include foco-visible(var(--iswc-coupon-list-accent), 0.125em, 0.0625em);
 }
 
 .canje-lista {

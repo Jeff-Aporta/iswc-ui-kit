@@ -79,8 +79,17 @@ Editar texto tiene tambien una sola implementacion: el editor de texto
 (`utils/text-editor-core.ts`), con su contexto como parametro. `iswc-inline-edit` es el contexto
 en linea y `iswc-txt-edit` el de fichero (vive en el dominio de files).
 
-## Reglas del dominio
+## El dinero (UNA sola implementacion)
 
+La aritmetica del dinero vive en `utils/money.ts` y la usan todos los que la necesitan (`iswc-money-input`,
+`iswc-cart`, `iswc-tips-input`): normalizar lo escrito, decidir el separador decimal y formatear el importe
+con su moneda.
+
+- El importe se formatea con `Intl.NumberFormat` en modo moneda, con `useGrouping: 'always'`: los miles
+  SIEMPRE van separados. Sin eso, en espanol los numeros de cuatro cifras no se agrupan (`8000 COP`) y al
+  lado de uno de cinco (`32.000 COP`) el dinero se lee mal.
+
+## Reglas del dominio
 - Los cuatro archivos de cada componente: `<nombre>.ts`, `<nombre>.scss`, `<nombre>.md` y `<nombre>.json`.
 - El `.md` del componente es su ficha: props, eventos, slots y ejemplos.
 - El `.json` es el contrato que leen la galeria, el audit y el constructor de apps.

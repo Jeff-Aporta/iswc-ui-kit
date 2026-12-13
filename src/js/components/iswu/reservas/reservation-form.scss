@@ -86,8 +86,8 @@ textarea.control {
 }
 
 .control:focus-visible {
-  outline: 2px solid var(--iswc-reservation-form-accent);
-  outline-offset: 1px;
+  outline: 0.125em solid var(--iswc-reservation-form-accent);
+  outline-offset: 0.0625em;
 }
 
 .control[aria-invalid='true'] {
@@ -129,8 +129,8 @@ textarea.control {
 
 .guardar:focus-visible,
 .cancelar:focus-visible {
-  outline: 2px solid var(--iswc-reservation-form-accent);
-  outline-offset: 1px;
+  outline: 0.125em solid var(--iswc-reservation-form-accent);
+  outline-offset: 0.0625em;
 }
 
 .guardar:disabled,

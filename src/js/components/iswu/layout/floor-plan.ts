@@ -212,26 +212,28 @@ class IswcFloorPlan extends IswcReactive {
         </div>
         <p class="resumen" part="resumen" role="status" aria-live="polite">${this.t('resumenMesas', visibles.length, this.#modelo.length)}</p>
         <div class="plano" part="plano" role="group" aria-label=${this.t('planoDelSalon')}>
-          ${repetir(visibles, (m) => m.id, (m) => html`
-            <button
-              class="mesa"
-              part="mesa"
-              type="button"
-              data-id=${m.id}
-              data-estado=${m.estado}
-              data-sector=${m.sector}
-              style=${`left:${m.x}%;top:${m.y}%`}
-              aria-label=${this.#ariaDeMesa(m)}
-              @pointerdown=${(e: PointerEvent) => this.#arrancarArrastre(e, m)}
-              @pointermove=${(e: PointerEvent) => this.#mover(e, m)}
-              @pointerup=${(e: PointerEvent) => this.#soltar(e, m)}
-              @pointercancel=${(e: PointerEvent) => this.#soltar(e, m)}
-              @keydown=${(e: KeyboardEvent) => this.#tecla(e, m)}
-              @click=${() => this.#activar(m)}
-            >
-              <span class="numero" part="numero">${m.numero}</span>
-              <span class="estado" part="estado">${this.#textoDeEstado(m.estado)}</span>
-            </button>`)}
+          <div class="lienzo">
+            ${repetir(visibles, (m) => m.id, (m) => html`
+              <button
+                class="mesa"
+                part="mesa"
+                type="button"
+                data-id=${m.id}
+                data-estado=${m.estado}
+                data-sector=${m.sector}
+                style=${`left:${m.x}%;top:${m.y}%`}
+                aria-label=${this.#ariaDeMesa(m)}
+                @pointerdown=${(e: PointerEvent) => this.#arrancarArrastre(e, m)}
+                @pointermove=${(e: PointerEvent) => this.#mover(e, m)}
+                @pointerup=${(e: PointerEvent) => this.#soltar(e, m)}
+                @pointercancel=${(e: PointerEvent) => this.#soltar(e, m)}
+                @keydown=${(e: KeyboardEvent) => this.#tecla(e, m)}
+                @click=${() => this.#activar(m)}
+              >
+                <span class="numero" part="numero">${m.numero}</span>
+                <span class="estado" part="estado">${this.#textoDeEstado(m.estado)}</span>
+              </button>`)}
+          </div>
         </div>
       </div>
     `;
@@ -319,11 +321,11 @@ class IswcFloorPlan extends IswcReactive {
     return this.#modelo.filter((m) => m.sector === this.filtroSector);
   }
 
-  /** La caja del plano (la que recibe el arrastre). */
+  /** La caja del lienzo (la que recibe el arrastre: el área donde caen las mesas). */
   #cajaDelPlano(): DOMRect | null {
-    const plano = this.shadowRoot?.querySelector('.plano');
-    if (!plano) return null;
-    return plano.getBoundingClientRect();
+    const lienzo = this.shadowRoot?.querySelector('.lienzo');
+    if (!lienzo) return null;
+    return lienzo.getBoundingClientRect();
   }
 
   /** La etiqueta de la mesa (lo que oye el lector de pantalla). */

@@ -30,7 +30,7 @@
   display: grid;
   gap: 0.25em;
   padding: 0.45em 0.7em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -48,7 +48,7 @@
   accent-color: var(--iswc-accent);
   margin: 0;
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
   &:disabled { @include no-permitido; }
 }
 
@@ -73,14 +73,14 @@
 .note {
   width: 100%;
   padding: 0.3em 0.5em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--iswc-bg-elev);
   color: var(--iswc-text);
   font: inherit;
   font-size: 0.875em;
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 /* El resumen: el precio del producto, el de los extras y el total. */
@@ -89,7 +89,7 @@
   gap: 0.15em;
   margin: 0;
   padding: 0.5em 0.7em;
-  border: 1px solid var(--iswc-border);
+  border: 0.0625em solid var(--iswc-border);
   border-radius: var(--iswc-radius-sm);
   background: var(--iswc-bg-elev);
 }
@@ -103,7 +103,7 @@
 
 .row.total {
   font-weight: 600;
-  border-block-start: 1px solid var(--iswc-border);
+  border-block-start: 0.0625em solid var(--iswc-border);
   padding-block-start: 0.25em;
 }
 
@@ -124,7 +124,7 @@
   @include reset-boton;
   justify-self: start;
   padding: 0.35em 0.75em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -135,7 +135,7 @@
     @include no-permitido;
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 /* El estado sin extras. */

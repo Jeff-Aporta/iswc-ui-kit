@@ -118,7 +118,7 @@
   text-align: start;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-customer-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-customer-accent), 0.125em, 0.0625em);
   }
 
   &:hover {

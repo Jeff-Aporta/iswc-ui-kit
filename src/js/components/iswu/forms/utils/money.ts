@@ -108,11 +108,14 @@ export function formatoMoneda(valor: number, currency: string, locale: string, d
   const limite = limitarDecimales(decimales);
   const codigo = (currency || 'USD').toUpperCase();
   const numero = Number.isFinite(valor) ? valor : 0;
+  // `useGrouping: 'always'` es lo que hace que los miles SIEMPRE se separen: en español los números
+  // de cuatro cifras no se agrupan (8000), y el dinero se lee mejor con el millar siempre (8.000).
   const fmt = formateador(`mon|${locale}|${codigo}|${limite}`, () => new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: codigo,
     minimumFractionDigits: limite,
     maximumFractionDigits: limite,
+    useGrouping: 'always',
   }));
   if (!fmt) return `${textoImporte(numero, limite, '.')} ${codigo}`;
   return fmt.format(numero);

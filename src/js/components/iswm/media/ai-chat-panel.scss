@@ -43,5 +43,5 @@
 .linea { fill: none; stroke: var(--iswc-chart-1); stroke-width: 2; stroke-linejoin: round; }
 .punto { fill: var(--iswc-chart-1); }
 .rejilla { stroke: var(--iswc-border-soft); stroke-width: 1; }
-.eje, .valor { fill: var(--iswc-text-dim); font-family: var(--iswc-sans); font-size: 9px; }
+.eje, .valor { fill: var(--iswc-text-dim); font-family: var(--iswc-sans); font-size: 0.5625em; }
 .valor { fill: var(--iswc-text); }

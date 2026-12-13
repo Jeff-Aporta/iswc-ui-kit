@@ -4,6 +4,8 @@
 
 :host {
   display: block;
+  /* El plano ocupa todo el ancho del contenedor (la fila de la página lo deja encogido si no). */
+  inline-size: 100%;
   font-family: var(--iswc-font-family);
   color: var(--iswc-text);
   --_borde: var(--iswc-control-border);
@@ -29,7 +31,7 @@
   font-size: 0.85em;
   line-height: 1.2;
   padding: 0.3em 0.75em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: 999em;
   background: var(--_fondo);
   color: var(--_texto);
@@ -41,7 +43,7 @@
     color: var(--iswc-on-brand);
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 /* Lo que ve la persona: cuántas mesas quedan con el filtro puesto. */
@@ -54,11 +56,34 @@
 /* El lienzo del plano: las mesas se colocan por porcentaje. */
 .plano {
   position: relative;
+  /* Todo el ancho del contenedor y con la altura que toca (la proporción manda; el mínimo, el suelo). */
+  inline-size: 100%;
+  /* El mínimo de ancho: en un contenedor que se encoge (una fila en flex), el lienzo no se queda angosto. */
+  min-inline-size: 22em;
+  aspect-ratio: 16 / 10;
   min-block-size: 22em;
-  border: 1px solid var(--iswc-border);
+  /* El margen de dentro: las mesas del borde no se cortan (el lienzo las espera). */
+  padding: 3em;
+  box-sizing: border-box;
+  border: 0.0625em solid var(--iswc-border);
   border-radius: var(--iswc-radius);
   background: var(--iswc-bg-elev);
   overflow: hidden;
+}
+
+/* El área donde caen las mesas (el porcentaje de la mesa es de aquí, no del marco). */
+.lienzo {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* En una pantalla estrecha el lienzo se encoge (el mínimo es para pantallas anchas). */
+@media (max-width: 40em) {
+  .plano {
+    min-inline-size: 0;
+    padding: 1.5em;
+  }
 }
 
 /* La mesa: se arrastra con el puntero y se mueve con las flechas. */
@@ -71,7 +96,7 @@
   place-items: center;
   min-inline-size: 3.75em;
   padding: 0.4em 0.6em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -89,7 +114,7 @@
     background: color-mix(in srgb, var(--iswc-color-warning) 14%, var(--iswc-bg-elev));
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 /* La mesa que se está arrastrando. */

@@ -18,7 +18,7 @@
   gap: 0.75em;
   box-sizing: border-box;
   padding: 0.875em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--iswc-bg-elev);
   color: var(--iswc-text);
@@ -45,7 +45,7 @@
   box-sizing: border-box;
   min-block-size: var(--iswc-control-height);
   padding: 0 0.75em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -54,7 +54,7 @@
   line-height: 1;
   cursor: pointer;
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 .cerrar {
@@ -75,7 +75,7 @@
   box-sizing: border-box;
   min-block-size: var(--iswc-control-height);
   padding: 0 0.625em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -89,7 +89,7 @@
     background: color-mix(in srgb, var(--iswc-color-brand) 16%, var(--iswc-bg-elev));
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 .sin-garzon {
@@ -112,7 +112,7 @@
   justify-content: space-between;
   gap: 0.75em;
   padding: 0.375em 0.5em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
 }
@@ -145,7 +145,7 @@
   gap: 0.75em;
   margin: 0;
   padding-top: 0.5em;
-  border-top: 1px solid var(--_borde);
+  border-top: 0.0625em solid var(--_borde);
   font-weight: 600;
 }
 

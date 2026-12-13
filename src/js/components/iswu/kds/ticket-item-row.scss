@@ -54,7 +54,7 @@
 
 .estado {
   padding: 0.15em 0.6em;
-  border-radius: 999px;
+  border-radius: 999em;
   border: 0.0625em solid var(--iswc-ticket-item-border);
   background: var(--iswc-control-bg);
   font-size: 0.8em;
@@ -82,7 +82,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-accent), 0.125em, 0.0625em);
   }
 
   &[disabled] {

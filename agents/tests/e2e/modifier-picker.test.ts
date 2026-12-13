@@ -128,7 +128,8 @@ export default definirPruebas([
       expect('la lista pinta los cuatro extras', lista.length === 4, `extras=${lista.length}`);
       const queso = lista.find((x) => x.id === 'queso');
       expect('el extra muestra su nombre', queso?.nombre === 'Queso extra', `nombre="${queso?.nombre}"`);
-      expect('el extra muestra su precio', (queso?.precio ?? '').includes('3000'), `precio="${queso?.precio}"`);
+      // El precio sale con el formateador de moneda del kit: los miles van separados ('3.000,00 COP').
+      expect('el extra muestra su precio', (queso?.precio ?? '').replace(/[^\d]/g, '').includes('3000'), `precio="${queso?.precio}"`);
       expect('el extra no marcado no tiene nota', queso?.tieneNota === false, 'tiene nota sin estar elegido');
       const picante = lista.find((x) => x.id === 'picante');
       expect('el extra que no esta disponible esta desactivado', picante?.deshabilitado === true, 'no esta desactivado');

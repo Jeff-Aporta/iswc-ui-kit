@@ -30,7 +30,7 @@
   align-items: center;
   gap: 0.25em 0.75em;
   padding: 0.45em 0.7em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -48,7 +48,7 @@
     cursor: not-allowed;
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 .name {
@@ -75,7 +75,7 @@
   gap: 0.15em;
   margin: 0;
   padding: 0.5em 0.7em;
-  border: 1px solid var(--iswc-border);
+  border: 0.0625em solid var(--iswc-border);
   border-radius: var(--iswc-radius-sm);
   background: var(--iswc-bg-elev);
 }
@@ -89,7 +89,7 @@
 
 .row.total {
   font-weight: 600;
-  border-block-start: 1px solid var(--iswc-border);
+  border-block-start: 0.0625em solid var(--iswc-border);
   padding-block-start: 0.25em;
 }
 
@@ -103,7 +103,7 @@
   @include reset-boton;
   justify-self: start;
   padding: 0.35em 0.75em;
-  border: 1px solid var(--_borde);
+  border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
   background: var(--_fondo);
   color: var(--_texto);
@@ -115,7 +115,7 @@
     cursor: not-allowed;
   }
 
-  &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }
 }
 
 /* Lo que oye el lector de pantalla (el descuento aplicado). */

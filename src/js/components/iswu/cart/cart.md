@@ -130,6 +130,9 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 - Las líneas se pintan en el orden en que llegan; cada una con su nombre, su precio de unidad y su importe.
 - La cantidad se cambia con los botones (`-` y `+`) o escribiéndola en el campo: a cero, la línea se quita.
 - La nota del ítem se escribe en el campo que abre el botón «Nota»; la nota se guarda al salir del campo.
+- La fila de la nota no se ve hasta que se abre con el botón «Nota» (o si la línea ya trae texto: una nota guardada no se esconde).
+- Los importes salen con el formateador de moneda del kit (`Intl`): los miles siempre van separados (`8.000 COP`, `32.000 COP`).
+- El descuento en cero no se muestra (la fila entera se oculta).
 - El subtotal es la suma de las líneas antes de los descuentos; el descuento es la suma de los descuentos de las líneas; el total es el subtotal menos el descuento.
 - El descuento de una línea nunca puede ser mayor que el importe de esa línea.
 - Cada cambio avisa con `iswc-cart-change` (las líneas, los totales y qué pasó: `anadida`, `cantidad`, `nota`, `eliminada`, `limpiado` o `carga`).
@@ -143,6 +146,7 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 - [`<iswc-catalog-grid>`](../catalog/catalog-grid.md): de dónde salen los productos que se añaden.
 - [`<iswc-discount-control>`](../forms/discount-control.md): la lista de descuentos y promociones que se pueden aplicar (el del carrito es el que ya lleva la línea).
 - `<iswc-input>`: el campo de texto del kit (el que se puede usar en el pie del carrito).
+- `<iswc-icon>`: los íconos de los botones de cantidad (`mdi:minus`, `mdi:plus`) y el de quitar la línea (`mdi:close`).
 
 ## Accesibilidad
 

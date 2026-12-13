@@ -228,7 +228,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    @include foco-visible(var(--iswc-fiscal-accent), 2px, 1px);
+    @include foco-visible(var(--iswc-fiscal-accent), 0.125em, 0.0625em);
   }
 }
 

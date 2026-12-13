@@ -119,6 +119,8 @@ No tiene slots: las mesas y los sectores llegan por propiedades.
 ## Comportamiento
 
 - Las mesas se colocan por porcentaje del lienzo (`x`, `y`), así el plano se adapta a su tamaño.
+- El lienzo ocupa todo el ancho de su contenedor (`inline-size: 100%`) y su alto sale de la proporción (con un
+  mínimo de `22em`): las mesas nunca se cortan por el borde, porque el lienzo tiene un margen de dentro.
 - Con el puntero: al arrastrar una mesa, esta sigue al puntero; al soltar, se guarda la posición y se avisa con
   `iswc-floor-plan-move`.
 - Con el teclado: las flechas mueven la mesa enfocada el paso de `paso` (`Shift` multiplica el paso por cinco) y
