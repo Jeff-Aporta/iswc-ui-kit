@@ -1,0 +1,205 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-cart",
+  "category": "cart",
+  "title": "&lt;iswc-cart&gt;",
+  "titleHtml": false,
+  "description": "El carrito: las líneas del pedido, la cantidad de cada una, la nota por ítem y los totales (subtotal, descuento y total).",
+  "storageKey": "docs-iswc-cart",
+  "events": [
+    {
+      "name": "iswc-cart-change",
+      "detail": "{ lineas: LineaCarrito[]; totales: TotalesCarrito; accion: AccionCarrito }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "Las líneas del pedido con su cantidad y su nota por ítem.",
+        "El subtotal, el descuento y el total se calculan solos."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-cart id=\"carrito\" currency=\"COP\" decimals=\"0\" lineas='[{\"id\":\"l1\",\"productoId\":\"p1\",\"nombre\":\"Bandeja de mariscos\",\"precio\":32000,\"cantidad\":1},{\"id\":\"l2\",\"productoId\":\"p2\",\"nombre\":\"Lomo a la parrilla\",\"precio\":28000,\"cantidad\":2,\"nota\":\"sin cebolla\",\"descuento\":5000}]'></iswc-cart>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "number",
+              "prop": "attr:decimals",
+              "label": "decimals",
+              "min": 0,
+              "max": 6,
+              "step": 1
+            },
+            {
+              "control": "text",
+              "prop": "attr:base",
+              "label": "base"
+            },
+            {
+              "control": "text",
+              "prop": "attr:empty-text",
+              "label": "empty-text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "El carrito vacío avisa; en solo lectura los controles quedan deshabilitados.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-cart id=\"vacio\" currency=\"COP\" decimals=\"0\"></iswc-cart>",
+            "<iswc-cart id=\"lectura\" currency=\"COP\" decimals=\"0\" read-only lineas='[{\"id\":\"l1\",\"nombre\":\"Limonada de la casa\",\"precio\":8000,\"cantidad\":3}]'></iswc-cart>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-cart&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>lineas</code>",
+              "Las líneas del carrito, en JSON: <code>{ id, productoId, nombre, precio, cantidad, nota, descuento }</code>."
+            ],
+            [
+              "<code>currency</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La moneda de los importes (USD)."
+            ],
+            [
+              "<code>decimals</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Los decimales del importe (2)."
+            ],
+            [
+              "<code>base</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "La base de datos del navegador donde se guardan las líneas (vacío: no se guardan)."
+            ],
+            [
+              "<code>empty-text</code>",
+              "El texto cuando el carrito está vacío."
+            ],
+            [
+              "<code>read-only</code>",
+              "Solo lectura: las líneas no se pueden cambiar."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-cart-change</code>",
+              "El carrito cambió. <code>detail: { lineas, totales, accion }</code>."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "El carrito: las líneas del pedido con su cantidad y su nota por ítem, y los totales",
+          "(el subtotal, el descuento y el total)."
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>lineas</code>",
+            "type": "JSON",
+            "default": "[]",
+            "desc": "Las líneas del carrito."
+          },
+          {
+            "name": "<code>currency</code>",
+            "type": "string",
+            "default": "USD",
+            "desc": "La moneda de los importes."
+          },
+          {
+            "name": "<code>decimals</code>",
+            "type": "number",
+            "default": "2",
+            "desc": "Los decimales del importe."
+          },
+          {
+            "name": "<code>base</code>",
+            "type": "string",
+            "default": "iswc-cart",
+            "desc": "La base de datos del navegador donde se guardan las líneas."
+          },
+          {
+            "name": "<code>empty-text</code>",
+            "type": "string",
+            "default": "—",
+            "desc": "El texto cuando el carrito está vacío."
+          },
+          {
+            "name": "<code>read-only</code>",
+            "type": "boolean",
+            "default": "—",
+            "desc": "Solo lectura: las líneas no se pueden cambiar."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-cart-change</code>",
+            "cuando": "El carrito cambió. <code>detail: { lineas, totales, accion }</code>."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-cart id=\"carrito\" currency=\"COP\" decimals=\"0\"></iswc-cart>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

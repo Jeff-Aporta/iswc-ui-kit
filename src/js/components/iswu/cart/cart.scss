@@ -1,0 +1,242 @@
+@use 'kit' as *;
+
+/* iswc-cart: el carrito (las líneas del pedido, su cantidad, su nota y los totales). */
+:host {
+  --_borde: var(--iswc-border);
+  --_borde-suave: var(--iswc-border-soft);
+  --_fondo: var(--iswc-bg-elev);
+  --_texto: var(--iswc-text);
+  --_texto-suave: var(--iswc-text-soft);
+  --_marca: var(--iswc-color-brand);
+  --_peligro: var(--iswc-danger-text);
+  display: block;
+  color: var(--_texto);
+  font-family: var(--iswc-sans, inherit);
+}
+
+.base {
+  display: grid;
+  gap: var(--iswc-space-m);
+}
+
+/* Las líneas del carrito. */
+.lista {
+  display: grid;
+  gap: var(--iswc-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  grid-template-areas:
+    'info cantidad importe nota quitar'
+    'nota-campo nota-campo nota-campo nota-campo nota-campo';
+  align-items: center;
+  gap: var(--iswc-space-xs) var(--iswc-space-s);
+  padding: var(--iswc-space-xs) var(--iswc-space-s);
+  border: .0625em solid var(--_borde-suave);
+  border-radius: var(--iswc-radius);
+  background: var(--_fondo);
+  box-sizing: border-box;
+}
+
+.linea-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: var(--iswc-space-2xs);
+  min-inline-size: 0;
+}
+
+.linea-nombre {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linea-precio {
+  color: var(--_texto-suave);
+  font-size: .8125em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Los controles de la cantidad. */
+.cantidad {
+  grid-area: cantidad;
+  display: flex;
+  align-items: center;
+  gap: var(--iswc-space-2xs);
+}
+
+.cantidad-campo {
+  inline-size: 3.5em;
+  padding: .125em .25em;
+  border: .0625em solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--iswc-control-bg);
+  color: var(--_texto);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-accent));
+  }
+
+  &[readonly] {
+    @include deshabilitado(.75);
+  }
+}
+
+.boton {
+  @include reset-boton(.125em .5em, .0625em solid var(--_borde-suave));
+  border-radius: var(--iswc-radius-sm);
+  background: var(--iswc-control-bg);
+  color: var(--_texto);
+  cursor: pointer;
+  font-size: .875em;
+
+  &:hover {
+    background: var(--iswc-control-bg-hover);
+  }
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-accent));
+  }
+
+  &[disabled] {
+    @include deshabilitado(.55);
+    cursor: not-allowed;
+  }
+}
+
+.boton-mas,
+.boton-menos {
+  min-inline-size: 1.75em;
+  font-weight: 600;
+}
+
+.boton-nota {
+  grid-area: nota;
+}
+
+.boton-quitar {
+  grid-area: quitar;
+  color: var(--_peligro);
+}
+
+.linea-importe {
+  grid-area: importe;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* La nota del ítem (se abre y se cierra con el botón). */
+.nota {
+  grid-area: nota-campo;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nota-campo {
+  inline-size: 100%;
+  max-inline-size: 24em;
+  padding: .25em .5em;
+  border: .0625em solid var(--_borde);
+  border-radius: var(--iswc-radius-sm);
+  background: var(--iswc-control-bg);
+  color: var(--_texto);
+  font: inherit;
+  font-size: .875em;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-accent));
+  }
+
+  &[readonly] {
+    @include deshabilitado(.75);
+  }
+}
+
+/* El aviso del carrito vacío. */
+.vacio {
+  padding: var(--iswc-space-m);
+  border: .0625em dashed var(--_borde-suave);
+  border-radius: var(--iswc-radius);
+  color: var(--_texto-suave);
+  font-size: .875em;
+  text-align: center;
+}
+
+/* Los totales (el subtotal, el descuento y el total). */
+.totales {
+  display: grid;
+  gap: var(--iswc-space-2xs);
+  padding-block-start: var(--iswc-space-xs);
+  border-block-start: .0625em solid var(--_borde-suave);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iswc-space-s);
+  font-size: .875em;
+}
+
+.total-etiqueta {
+  color: var(--_texto-suave);
+}
+
+.total-valor {
+  font-variant-numeric: tabular-nums;
+}
+
+.total-final {
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.articulos {
+  margin: 0;
+  color: var(--_texto-suave);
+  font-size: .8125em;
+  text-align: end;
+}
+
+/* Los botones de abajo (vaciar el carrito y lo que viene en el pie). */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--iswc-space-xs);
+}
+
+.vaciar {
+  @include reset-boton(.25em .75em, .0625em solid var(--_borde));
+  border-radius: var(--iswc-radius-sm);
+  color: var(--_texto-suave);
+  cursor: pointer;
+  font-size: .8125em;
+
+  &:hover {
+    background: var(--iswc-control-bg-hover);
+    color: var(--_texto);
+  }
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-accent));
+  }
+
+  &[disabled] {
+    @include deshabilitado(.55);
+    cursor: not-allowed;
+  }
+}

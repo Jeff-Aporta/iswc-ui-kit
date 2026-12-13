@@ -60,6 +60,8 @@ const opts = {
     { archivo: 'view/catalog-grid/index.html', kit: VISTA_KIT, app: ['iswc-catalog-grid', MODULO_ARRANQUE] },
     // La página de prueba del control de descuentos (la lista, el descuento aplicado y el total).
     { archivo: 'view/discount-control/index.html', kit: VISTA_KIT, app: ['iswc-discount-control', MODULO_ARRANQUE] },
+    // La página de prueba del carrito (las líneas, la cantidad, la nota por ítem y los totales).
+    { archivo: 'view/cart/index.html', kit: VISTA_KIT, app: ['iswc-cart', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
