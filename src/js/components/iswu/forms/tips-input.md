@@ -50,7 +50,7 @@ import './tips-input.js';
 | `base` | number | El consumo sobre el que se calcula la propina. |
 | `mode` | string | `percent` (por defecto) o `amount` (por monto). |
 | `percent` | number | El porcentaje aplicado (0-100). Por defecto `10`. |
-| `value` | number | El importe de la propina. |
+| `amount` | number | El importe de la propina. |
 | `suggestions` | string | Los porcentajes sugeridos, separados por comas. Por defecto `10,15,20`. |
 | `currency` | string | Código de moneda ISO 4217. Por defecto `USD`. |
 | `decimals` | number | Decimales del importe (0-6). Por defecto `2`. |
@@ -70,8 +70,8 @@ import './tips-input.js';
 | `base` | lectura/escritura | El consumo. |
 | `mode` | lectura/escritura | El modo (`percent` o `amount`). |
 | `percent` | lectura/escritura | El porcentaje vigente. |
-| `value` | lectura/escritura | El importe vigente de la propina. |
-| `amount` | solo lectura | El importe de la propina (igual que `value`). |
+| `amount` | lectura/escritura | El importe vigente de la propina. |
+
 | `total` | solo lectura | El consumo con la propina. |
 | `formatted` | solo lectura | La propina con su moneda ('$8.500,00'). |
 | `suggestions` | lectura/escritura | Los porcentajes sugeridos. |
@@ -186,9 +186,9 @@ El control es form-associated: entrega al `<form>` el importe de la propina con 
 
 ## Errores comunes
 
-- Confundir `base` (el consumo) con `value` (la propina): la base es lo que se paga.
-- Esperar que `value` sea el importe al escribir el porcentaje: en modo porcentaje, `value` es el importe DERIVADO.
-- Usar `amount` en vez de `value`: `amount` es de solo lectura (el espejo de `value`).
+- Confundir `base` (el consumo) con `amount` (la propina): la base es lo que se paga.
+- Esperar que `amount` sea el importe al escribir el porcentaje: en modo porcentaje, `amount` es el importe DERIVADO.
+- Poner el importe en `value` (el nombre que usa el control de formulario del kit): aquí el atributo es `amount`.
 - No poner `decimals="0"` con una moneda sin decimales: el importe sale con decimales de más.
 
 ## Reglas para LLM

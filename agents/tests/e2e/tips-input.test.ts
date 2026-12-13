@@ -34,9 +34,9 @@ let pagina: Pagina | null = null;
 /** El estado del componente: el valor, el porcentaje y el último evento. */
 function estado(selector: string): Promise<{ valor: number; porcentaje: number; total: number; evento: Detalle | null }> {
   return pagina!.evaluate((sel) => {
-    const el = document.querySelector(sel) as (HTMLElement & { value: number; percent: number; total: number }) | null;
+    const el = document.querySelector(sel) as (HTMLElement & { amount: number; percent: number; total: number }) | null;
     const evento = (window as unknown as { ultimoEventoTips?: Detalle }).ultimoEventoTips;
-    return { valor: el?.value ?? NaN, porcentaje: el?.percent ?? NaN, total: el?.total ?? NaN, evento: evento ?? null };
+    return { valor: el?.amount ?? NaN, porcentaje: el?.percent ?? NaN, total: el?.total ?? NaN, evento: evento ?? null };
   }, selector);
 }
 
@@ -57,7 +57,7 @@ export default definirPruebas([
           base: Number(c.getAttribute('base') ?? '0'),
           moneda: c.getAttribute('currency') ?? '',
           decimales: c.getAttribute('decimals') ?? '',
-          valor: (c as unknown as { value: number }).value,
+          valor: (c as unknown as { amount: number }).amount,
         }));
       });
       expect('la página pinta los tres consumos sembrados', ejemplos.length === 3, `ejemplos=${ejemplos.length}`);

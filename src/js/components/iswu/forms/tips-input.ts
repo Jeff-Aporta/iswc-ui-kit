@@ -28,13 +28,13 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
  * es lo que se escribe y el porcentaje sale de la base.
  *
  * En cada modo manda un valor: el porcentaje (modo porcentaje) o el importe (modo importe). El otro se
- * deriva de el y del consumo, y ambos quedan reflejados en `percent` y `value`.
+ * deriva de el y del consumo, y ambos quedan reflejados en `percent` y `amount`.
  *
  * Atributos
  *   base          el consumo sobre el que se calcula la propina (numero)
  *   mode          percent | amount (por defecto percent)
  *   percent       el porcentaje aplicado (0-100)
- *   value         el importe de la propina
+ *   amount        el importe de la propina
  *   suggestions   los porcentajes sugeridos, separados por comas ("10,15,20")
  *   currency      codigo de moneda ISO 4217 (default 'USD')
  *   decimals      decimales del importe (0-6, default 2)
@@ -104,7 +104,7 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
     @prop({ type: 'num', reflect: false }) accessor percent: number = PORCENTAJE_DEFECTO;
 
     /** El importe de la propina. */
-    @prop({ type: 'num', reflect: false }) accessor value: number = 0;
+    @prop({ type: 'num', reflect: false }) accessor amount: number = 0;
 
     /** Los porcentajes sugeridos (los botones rapidos), separados por comas. */
     @prop() accessor suggestions: string = '10,15,20';
@@ -172,11 +172,6 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
 
     // ---- API publica ------------------------------------------------------
 
-    /** El importe de la propina (numero). */
-    get amount(): number {
-      return this.#importe;
-    }
-
     /** El total del consumo con la propina (numero). */
     get total(): number {
       return redondear(this.base + this.#importe, this.decimals);
@@ -237,16 +232,16 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
     }
 
     /** El importe escrito manda (en modo importe) o se traduce a porcentaje. */
-    @watch('value')
-    alCambiarValue(): void {
+    @watch('amount')
+    alCambiarAmount(): void {
       if (!this.#listo) return;
-      if (this.#espejos.delete('value')) return;
+      if (this.#espejos.delete('amount')) return;
       if (this.mode === MODO_IMPORTE) {
-        this.#importe = this.value;
+        this.#importe = Number(this.amount);
         this.#porcentaje = porcentajeDesdeImporte(this.base, this.#importe);
         this.#espejoPorcentaje();
       } else {
-        this.#porcentaje = porcentajeDesdeImporte(this.base, this.value);
+        this.#porcentaje = porcentajeDesdeImporte(this.base, Number(this.amount));
         this.#importe = propinaDesdePorcentaje(this.base, this.#porcentaje, this.decimals);
         this.#espejoPorcentaje();
       }
@@ -301,8 +296,8 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
     /** Escribe el importe en la prop (sin disparar su propia derivacion). */
     #espejoImporte(): void {
       if (this.value === this.#importe) return;
-      this.#espejos.add('value');
-      this.value = this.#importe;
+      this.#espejos.add('amount');
+      this.amount = this.#importe;
     }
 
     /** Repinta, entrega el valor al formulario y avisa. */
@@ -324,7 +319,7 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
       const c = this.estadoChrome();
       this.#sincronizarEtiquetas();
       const inactivo = this.inhabilitado || this.readonly;
-      for (const boton of this.#modos.querySelectorAll<HTMLElement>('.modo')) {
+      for (const boton of this.#modos.querySelectorAll<HTMLButtonElement>('.modo')) {
         const activo = boton.dataset.modo === this.mode;
         boton.setAttribute('aria-checked', String(activo));
         boton.setAttribute('tabindex', activo ? '0' : '-1');
@@ -340,7 +335,7 @@ import type { TipsInputEventos } from './schemas/tips-input.schemas.js';
       this.#sufijo.textContent = simboloMoneda(this.currency, this.locale);
       this.#sufijo.hidden = this.mode === MODO_PORCENTAJE;
       this.#sugerencias.hidden = this.mode !== MODO_PORCENTAJE || inactivo;
-      for (const boton of this.#sugerencias.querySelectorAll<HTMLElement>('.sugerencia')) {
+      for (const boton of this.#sugerencias.querySelectorAll<HTMLButtonElement>('.sugerencia')) {
         const elegido = Number(boton.dataset.percent) === this.#porcentaje;
         boton.setAttribute('aria-pressed', String(elegido));
         boton.disabled = inactivo;

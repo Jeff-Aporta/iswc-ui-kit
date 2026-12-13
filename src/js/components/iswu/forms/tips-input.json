@@ -233,7 +233,7 @@
             "desc": "El porcentaje aplicado (0-100)."
           },
           {
-            "name": "<code>value</code>",
+            "name": "<code>amount</code>",
             "type": "number",
             "default": "—",
             "desc": "El importe de la propina."
