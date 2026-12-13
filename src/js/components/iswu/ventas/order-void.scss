@@ -1,0 +1,156 @@
+@use 'kit' as *;
+/* <iswc-order-void> — la anulacion de una orden cerrada: la cabecera con la orden, sus pagos, el aviso,
+ * el motivo (obligatorio) y el boton de anular.
+ *
+ * El aviso es el que dice lo que va a pasar (los pagos se reinician y no se puede deshacer): mientras la
+ * orden esta cerrada va en ambar; cuando ya quedo anulada, en verde.
+ */
+
+:host {
+  --iswc-order-void-bg: var(--iswc-bg);
+  --iswc-order-void-surface: var(--iswc-bg-elev);
+  --iswc-order-void-text: var(--iswc-text);
+  --iswc-order-void-muted: var(--iswc-text-soft);
+  --iswc-order-void-border: var(--iswc-border);
+  --iswc-order-void-radius: var(--iswc-radius-sm);
+  --iswc-order-void-accent: var(--iswc-accent);
+  --iswc-order-void-danger: var(--iswc-color-danger);
+  --iswc-order-void-warning: var(--iswc-color-warning);
+  --iswc-order-void-success: var(--iswc-color-success);
+
+  display: block;
+  box-sizing: border-box;
+  font-family: var(--iswc-sans, inherit);
+  color: var(--iswc-order-void-text);
+
+  --_gap: 0.75em;
+  --_pad: 0.875em;
+}
+
+.base {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  padding: var(--_pad);
+  background: var(--iswc-order-void-surface);
+  border: 0.0625em solid var(--iswc-order-void-border);
+  border-radius: var(--iswc-order-void-radius);
+  box-sizing: border-box;
+}
+
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.orden-id {
+  font-weight: 600;
+}
+
+.estado {
+  padding: 0.05em 0.5em;
+  border-radius: 999px;
+  background: var(--iswc-bg-soft);
+  color: var(--iswc-order-void-muted);
+  font-size: 0.85em;
+}
+
+.total {
+  margin-inline-start: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.375em;
+}
+
+.pago {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.375em 0.5em;
+  border: 0.0625em solid var(--iswc-order-void-border);
+  border-radius: var(--iswc-order-void-radius);
+  font-size: 0.925em;
+}
+
+.pago-metodo {
+  font-weight: 500;
+}
+
+.pago-monto {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.pago-estado {
+  color: var(--iswc-order-void-muted);
+  font-size: 0.9em;
+}
+
+.pago[data-pagado] .pago-estado {
+  color: var(--iswc-order-void-success);
+}
+
+.aviso {
+  margin: 0;
+  padding: 0.5em 0.7em;
+  border-inline-start: 0.25em solid var(--iswc-order-void-warning);
+  border-radius: var(--iswc-order-void-radius);
+  background: var(--iswc-warning-soft);
+  color: var(--iswc-warning-text);
+  font-size: 0.925em;
+  line-height: 1.4;
+
+  ::slotted(*) { margin: 0; }
+}
+
+.anular {
+  @include reset-boton(0.5em 0.9em, 0.0625em solid var(--iswc-order-void-accent));
+  align-self: start;
+  background: var(--iswc-order-void-accent);
+  color: var(--iswc-on-brand);
+  border-radius: var(--iswc-order-void-radius);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include foco-visible(var(--iswc-color-brand), 2px, 2px);
+  }
+
+  &[disabled] {
+    @include deshabilitado(0.6);
+  }
+}
+
+/* La orden ya anulada: el aviso pasa a verde y el boton no pinta. */
+:host(:state(anulada)) {
+  --iswc-order-void-accent: var(--iswc-order-void-success);
+}
+
+:host(:state(anulada)) .aviso {
+  border-inline-start-color: var(--iswc-order-void-success);
+  background: var(--iswc-success-soft);
+  color: var(--iswc-success-text);
+}
+
+/* La orden que no esta cerrada: no se puede anular y el aviso lo dice. */
+:host(:state(bloqueada)) .aviso {
+  border-inline-start-color: var(--iswc-order-void-danger);
+  background: var(--iswc-danger-soft);
+  color: var(--iswc-danger-text);
+}
+
+/* Falta el motivo: el aviso lo recuerda. */
+:host(:state(sin-motivo)) .aviso {
+  border-inline-start-color: var(--iswc-order-void-danger);
+  background: var(--iswc-danger-soft);
+  color: var(--iswc-danger-text);
+}

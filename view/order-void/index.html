@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La anulación de la orden · iswc-order-void</title>
+<meta name="robots" content="noindex">
+<!-- Pagina de prueba de la anulacion de orden: el estado se siembra en la base de datos del navegador (motor de DER). -->
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
+<!-- iswc:precarga:inicio -->
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="870bfc7e31f90961d2ece91dd598ff2e6cc4be28">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-4UGJYICT.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-7IBSWVMF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-BA4QHCA4.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-GHSNVSS6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-HR244ZRY.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-USDNRHPF.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/_chunks/chunk-ZVCVBQWN.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/plantilla.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-LG2NRZWY.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QXFSKTIB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/ventas/order-void.min.mjs?v=5nvys7">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=d3mme5">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@870bfc7e31f90961d2ece91dd598ff2e6cc4be28/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=mhgh3z"></script>
+<!-- iswc:precarga:fin -->
+<script type="module">
+  // La pagina de prueba de la anulacion de orden: siembra el estado de ejemplo en la base de datos del navegador
+  // (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  try {
+    // El orden importa: primero la base de datos sembrada, DESPUES el componente (si no, lee la base vacia).
+    const { crearMotorNavegador } = await import('@der/navegador');
+
+    // La base de datos del navegador de la pagina: la MISMA entidad que usa el componente.
+    const BASE = 'iswc-demo-orden';
+    const COLUMNAS = {
+      id: { type: 'string', pk: true, length: 40 },
+      orden: { type: 'string', length: 40 },
+      motivo: { type: 'string', length: 600 },
+      pagos: { type: 'string', length: 20000 },
+      anuladaEn: { type: 'string', length: 40 },
+    };
+    const ENTIDADES = [{ plural: 'anulacion_orden', singular: 'anulacion_orden', schema: { columns: { ...COLUMNAS } } }];
+    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    await motor.abrir();
+
+    // El registro: lo que ve la persona (lo que avisa el componente).
+    const log = document.querySelector('#log');
+    const anotar = (texto) => {
+      const li = document.createElement('li');
+      li.textContent = texto;
+      log.prepend(li);
+    };
+
+    // Los escuchas se ponen ANTES de cargar el componente: si no, se pierden.
+    for (const el of document.querySelectorAll('iswc-order-void')) {
+      el.addEventListener('iswc-order-void', (e) => {
+        anotar(`anulada: orden=${e.detail.orden} motivo="${e.detail.motivo}" pagos=${e.detail.pagos.length}`);
+      });
+      el.addEventListener('iswc-order-void-load', (e) => {
+        anotar(`carga: orden=${e.detail.orden} anulada=${e.detail.anulada}`);
+      });
+      el.addEventListener('iswc-order-void-blocked', (e) => {
+        anotar(`bloqueada: orden=${e.detail.orden} motivo="${e.detail.reason}"`);
+      });
+    }
+
+    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la pagina es de prueba).
+    await motor.limpiar('anulacion_orden');
+    await motor.insertar('anulacion_orden', {
+      id: 'O-9',
+      orden: 'O-9',
+      motivo: 'Error en el cobro',
+      pagos: JSON.stringify([{ id: 'p1', metodo: 'tarjeta', monto: 18500, estado: 'pendiente' }]),
+      anuladaEn: new Date().toISOString(),
+    });
+
+    // Ahora si, el componente (lee la base que ya esta sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+      await L.load('iswc-order-void');
+    }
+    await customElements.whenDefined('iswc-order-void');
+
+    // Todos los componentes: el pintado (para que la e2e lea el shadow).
+    for (const el of document.querySelectorAll('iswc-order-void')) {
+      await el.actualizacionCompleta;
+    }
+
+    // Lo que leen la e2e y quien usa la pagina.
+    globalThis.baseOrdenesDemo = BASE;
+    globalThis.leerAnulacionesDemo = async () => await motor.listar('anulacion_orden');
+
+    document.documentElement.dataset.orderVoidReady = '1';
+    listo();
+  } catch (error) {
+    document.querySelector('#error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  p { margin: 0 0 .5em; font-size: .875em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  .casos { display: grid; gap: .75em; }
+  #error { color: var(--iswc-danger-text, #f87171); }
+</style>
+</head>
+<body>
+  <header>
+    <h1><code>&lt;iswc-order-void&gt;</code>: la anulación de la orden</h1>
+    <p>La anulación de una orden cerrada: avisa de lo que va a pasar, pide el motivo (obligatorio) y reinicia sus pagos. El estado se siembra en la base de datos del navegador (motor de DER).</p>
+  </header>
+
+  <section>
+    <h2>La orden cerrada (la que se puede anular)</h2>
+    <div class="casos">
+      <iswc-order-void
+        id="cerrada"
+        base="iswc-demo-orden"
+        currency="USD"
+        decimals="2"
+        orden='{"id":"O-1","estado":"cerrada","total":42000}'
+        pagos='[{"id":"p1","metodo":"tarjeta","monto":42000,"estado":"pagado"}]'
+      ></iswc-order-void>
+    </div>
+  </section>
+
+  <section>
+    <h2>La orden abierta (no se puede anular)</h2>
+    <div class="casos">
+      <iswc-order-void
+        id="abierta"
+        orden='{"id":"O-2","estado":"abierta","total":12500}'
+        pagos='[]'
+      ></iswc-order-void>
+    </div>
+  </section>
+
+  <section>
+    <h2>La orden ya anulada (vemida de la base de datos)</h2>
+    <div class="casos">
+      <iswc-order-void
+        id="anulada"
+        base="iswc-demo-orden"
+        orden='{"id":"O-9","estado":"cerrada","total":18500}'
+        pagos='[{"id":"p1","metodo":"tarjeta","monto":18500,"estado":"pagado"}]'
+      ></iswc-order-void>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="log"></ul>
+    <p id="error"></p>
+  </section>
+</body>
+</html>

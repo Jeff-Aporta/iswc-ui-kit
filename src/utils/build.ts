@@ -121,6 +121,8 @@ const opts = {
     { archivo: 'view/offline-indicator/index.html', kit: VISTA_KIT, app: ['iswc-offline-indicator', MODULO_ARRANQUE] },
     // La página de prueba de la cola de sincronización (el orden de salida y el reintento).
     { archivo: 'view/sync-queue/index.html', kit: VISTA_KIT, app: ['iswc-sync-queue', MODULO_ARRANQUE] },
+    // La pagina de prueba de la anulacion de orden (el motivo obligatorio, el aviso y el reinicio de los pagos).
+    { archivo: 'view/order-void/index.html', kit: VISTA_KIT, app: ['iswc-order-void', MODULO_ARRANQUE] },
     // El índice de prueba del kit (la lista de páginas de prueba).
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],

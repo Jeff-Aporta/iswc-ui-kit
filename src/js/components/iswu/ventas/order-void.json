@@ -1,0 +1,99 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-order-void",
+  "category": "ventas",
+  "title": "&lt;iswc-order-void&gt;",
+  "titleHtml": false,
+  "description": "Anula una orden cerrada y reinicia sus pagos, con motivo obligatorio y aviso.",
+  "storageKey": "docs-iswc-order-void",
+  "events": [
+    {
+      "name": "iswc-order-void",
+      "detail": "{ orden: string; motivo: string; pagos: Pago[]; fecha: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-order-void-load",
+      "detail": "{ orden: string; anulada: boolean; motivo: string; fecha: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-order-void-blocked",
+      "detail": "{ orden: string; reason: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "La pieza avisa de lo que va a pasar, pide el motivo (obligatorio) y, al anular, reinicia los",
+        "pagos de la orden (vuelven a pendiente) y avisa con el motivo y la fecha."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-order-void id=\"anular\" orden='{\"id\":\"O-1\",\"estado\":\"cerrada\",\"total\":42000}' pagos='[{\"id\":\"p1\",\"metodo\":\"tarjeta\",\"monto\":42000,\"estado\":\"pagado\"}]'></iswc-order-void>",
+            "          <script type=\"module\">",
+            "            const pieza = document.getElementById('anular');",
+            "            pieza.addEventListener('iswc-order-void', (e) => {",
+            "              console.log('anulada', e.detail.orden, e.detail.motivo);",
+            "            });",
+            "          </script>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:motivo",
+              "label": "motivo"
+            },
+            {
+              "control": "text",
+              "prop": "attr:base",
+              "label": "base"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "moneda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Los estados de la orden",
+      "lede": [
+        "Solo se anula una orden CERRADA. Una orden abierta no se puede anular: la pieza lo avisa y el",
+        "botón no está."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-order-void orden='{\"id\":\"O-2\",\"estado\":\"abierta\",\"total\":12000}' pagos='[]'></iswc-order-void>",
+            "<iswc-order-void orden='{\"id\":\"O-3\",\"estado\":\"cerrada\",\"total\":30500}' pagos='[{\"id\":\"p1\",\"metodo\":\"efectivo\",\"monto\":20000,\"estado\":\"pagado\"},{\"id\":\"p2\",\"metodo\":\"tarjeta\",\"monto\":10500,\"estado\":\"pendiente\"}]'></iswc-order-void>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aviso",
+      "title": "El aviso",
+      "lede": "El aviso se puede sustituir por el slot `aviso` (lo que dice la app).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-order-void orden='{\"id\":\"O-4\",\"estado\":\"cerrada\",\"total\":8000}' pagos='[{\"id\":\"p1\",\"metodo\":\"tarjeta\",\"monto\":8000,\"estado\":\"pagado\"}]'>",
+            "          <span slot=\"aviso\">La orden vuelve a la cola de cobro.</span>",
+            "        </iswc-order-void>"
+          ]
+        }
+      ]
+    }
+  ]
+}
