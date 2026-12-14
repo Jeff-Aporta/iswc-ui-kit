@@ -47,7 +47,7 @@ export type Hijos = Array<Node | string | null | undefined> | Node | string | nu
 
 /**
  * demo.schemas.ts — playground `iswc-preview/v1` de cada componente (`<tag>.json`) y el índice de la
- * galería (`demo/manifest.json`). La forma canónica completa vive en el kit
+ * galería (`view/demo/manifest.json`). La forma canónica completa vive en el kit
  * (`@iswc/component-schemas`, pineado en deno.json; los guardianes validan contra ella); aquí va lo
  * que la galería usa en runtime, con `.passthrough()` para no romper campos extra.
  */
@@ -98,7 +98,7 @@ export type DefinicionDemo = z.infer<typeof DefinicionDemoSchema>;
 
 /**
  * El índice de la galería: una línea por componente (`{ tag, file }`), con `file` relativo a
- * `demo/`. Admite el sufijo de cache-busting (`?v=<hash>`) que usa el build.
+ * `view/demo/`. Admite el sufijo de cache-busting (`?v=<hash>`) que usa el build.
  */
 export const ManifestDemoSchema = z.array(z.object({ tag: z.string(), file: z.string().regex(/\.json(?:\?.*)?$/) }));
 export type ManifestDemo = z.infer<typeof ManifestDemoSchema>;

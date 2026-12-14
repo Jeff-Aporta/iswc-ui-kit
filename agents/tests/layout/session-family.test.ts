@@ -24,7 +24,7 @@ const ALIAS = ['iswc-login-dropdown'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(readFileSync(join(RAIZ, 'demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
+    return JSON.parse(readFileSync(join(RAIZ, 'view/demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
   } catch {
     return [];
   }

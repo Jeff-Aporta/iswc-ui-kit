@@ -66,7 +66,7 @@ function shasDeLaApp(): string[] {
   const pin = deno.imports?.['@jeff-aporta/iswc-base/'] ?? '';
   const delPin = pin.match(/is-webcomponents@([0-9a-f]{40})/);
   if (delPin?.[1]) shas.add(delPin[1]);
-  const carpetas = ['view', 'views', 'demo', 'src', 'assets'];
+  const carpetas = ['view', 'views', 'src'];
   const visitar = (dir: string): void => {
     if (!existsSync(dir)) return;
     for (const entrada of readdirSync(dir, { withFileTypes: true })) {

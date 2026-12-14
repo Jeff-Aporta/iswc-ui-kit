@@ -3,7 +3,7 @@
 //
 //   deno task medir -- [--url=<ruta>] [--json=<ruta>] [--warm] [--corridas=<n>] [--espera=<ms>]
 //
-//   --url      pagina a medir, relativa a la raiz del repo (def. `demo/index.html`).
+//   --url      pagina a medir, relativa a la raiz del repo (def. `view/demo/index.html`).
 //   --warm     segunda visita en el MISMO contexto (cache HTTP caliente). Sin la bandera, solo la visita en frio.
 //   --corridas  repeticiones (def. 1).
 //   --espera   ms que se sigue observando tras el hito (def. 3000).
@@ -37,7 +37,7 @@ function opcionesDeArgv(argv) {
 }
 
 const opc = opcionesDeArgv(process.argv.slice(2));
-const pagina = String(opc.url ?? 'demo/index.html');
+const pagina = String(opc.url ?? 'view/demo/index.html');
 const esperas = Number(opc.espera ?? 3000);
 const corridas = Math.max(1, Number(opc.corridas ?? 1));
 

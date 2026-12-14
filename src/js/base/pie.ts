@@ -2,8 +2,8 @@
 /**
  * pie.ts — el pie de las páginas de la LIB: la paleta y el modo.
  *
- * El MARCADO del pie lo inyecta el build (`deno task build`) en TODAS las páginas (`view/**` y
- * `demo/**`): un `<footer>` con `<iswc-palette-selector>` y `<iswc-theme-toggle>`, los componentes
+ * El MARCADO del pie lo inyecta el build (`deno task build`) en TODAS las páginas (`view/**`, el
+ * playground `view/demo/**` incluido): un `<footer>` con `<iswc-palette-selector>` y `<iswc-theme-toggle>`, los componentes
  * del kit (nada propio). Aquí solo se CARGAN esos dos componentes por su tag (el loader los trae)
  * y se avisa si el loader no está.
  *

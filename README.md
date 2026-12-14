@@ -7,13 +7,13 @@ Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `cre
 - **Repo**: `Jeff-Aporta/iswc-ui-kit` · **Prefijos de tags**: `iswu-` (principal), `iswm-` (medios), `iswv-` (vistas). Los tags `iswc-*` no cambiaron de nombre.
 - **Publicación**: https://jeff-aporta.github.io/iswc-ui-kit/ · loader único `dist/cdn/iswuLoader.min.mjs` (alias `iswmLoader.min.mjs` e `iswvLoader.min.mjs`, que importan el loader único).
 - **Contenido (consolidación de dic-2026)**: este repo reúne `iswc-ui` (interfaz: actions, code, feedback, forms, layout, navigation, overlays), `iswc-medios` (media, files, pdf-viewer, vista `estudio`) e `iswc-views` (vistas por template: `views/admin-agentes.template.html`). Los README/AGENTS originales de los absorbidos están en `docs/absorbidos/`.
-- **Demo**: la raíz (`demo/`) — el playground de TODO (componentes y vistas): `demo/index.html` (el shell compartido del kit, `<iswc-doc-demo>` + `montarGaleria`), `demo/manifest.json` (el catálogo) y `demo/<v>/index.html` (la página de cada vista). La raíz `index.html` redirige a `demo/` conservando `?s=` y el ancla.
+- **Demo**: dentro de `view/` (`view/demo/`) — el playground de TODO (componentes y vistas): `view/demo/index.html` (el shell compartido del kit, `<iswc-doc-demo>` + `montarGaleria`), `view/demo/manifest.json` (el catálogo) y `view/demo/<v>/index.html` (la página de cada vista). La raíz `index.html` redirige a `view/demo/` conservando `?s=` y el ancla.
 
 ## Comandos
 
 ```bash
 deno install                 # dependencias (npm: por deno.json; sin package.json)
-deno task icons              # íconos usados → assets/iconify/<set>/<n>.svg
+deno task icons              # íconos usados → src/assets/iconify/<set>/<n>.svg
 deno task build              # icons + src/ → dist/cdn/ (SCSS, ?v=<hash>, registrador, plugin.json)
 deno task dev                # build en vigilancia
 deno task serve              # http://127.0.0.1:4300/
@@ -28,11 +28,10 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 
 ```
 iswc-ui-kit/
-├── index.html                  ← redirige a demo/ (conserva ?s= y el ancla)
-├── demo/                       ← el playground de TODO: index.html, manifest.json y <v>/index.html
+├── index.html                  ← redirige a view/demo/ (conserva ?s= y el ancla)
 ├── deno.json · tsconfig.json   ← `iswc.host`: dónde se publica
-├── assets/                     ← dl.js (rutas) · iconify/<set>/<n>.svg
 ├── src/
+│   ├── assets/                 ← dl.js (rutas) · iconify/<set>/<n>.svg
 │   ├── js/
 │   │   ├── iswc.ts             ← pin canónico del kit
 │   │   ├── kit-tags.ts         ← REGISTRO ÚNICO de tags (kit, app, vistas) + RUTAS
@@ -44,6 +43,7 @@ iswc-ui-kit/
 │   ├── utils/build.ts          ← build (construirApp con `plugin`)
 │   └── vendor/iswc-base/       ← tools del kit (no editar)
 ├── views/                      ← vistas por template (ex iswc-views)
+├── view/demo/                  ← el playground de TODO: index.html, manifest.json y <v>/index.html
 ├── view/estudio/               ← la vista: solo index.html + README.md (sin componentes)
 ├── view/tree-view/             ← la pagina de prueba de `iswc-tree-view` (arrastre y estado por mesa)
 ├── view/btn-ref/               ← la pagina de testing de `iswc-btn-ref` (el picker, con datos DER)
@@ -69,7 +69,7 @@ Las paginas de prueba de los componentes (una por componente): se abren solas, c
 2. UI con el kit (`iswc-*`): no reinventar botones, campos, diálogos, tablas, toasts, iconos ni formatos.
 3. Colores solo por tokens `--iswc-*`; estilos en `.scss` hermano del componente.
 4. Cada componente: `.ts` + `.scss` + `.md` + `.json`, registrado UNA vez en `src/js/kit-tags.ts` (`APP_TAGS` +
-   `RUTAS`) y en `demo/manifest.json`.
+   `RUTAS`) y en `view/demo/manifest.json`.
 5. Tipos con Zod en `src/js/consts/schemas/*.schemas.ts`; datos externos se parsean, nunca `as`.
 6. Pines fijos: un SHA de 40 hex del kit en toda la LIB; tools vendorizadas al mismo SHA. Nunca `@main`.
 7. `src/vendor/` no se edita: se cambia en el kit y se re-vendoriza (`deno task vendor:ISWC`).

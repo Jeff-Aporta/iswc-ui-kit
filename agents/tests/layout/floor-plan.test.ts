@@ -25,8 +25,8 @@ export default definirPruebas([
       for (const ext of ['ts', 'scss', 'md', 'json']) {
         expect(`floor-plan.${ext}`, existsSync(join(RAIZ, 'src/js/components/iswu/layout', `floor-plan.${ext}`)), 'no existe');
       }
-      const catalogo = await leer('demo/manifest.json');
-      expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-floor-plan'), 'falta en demo/manifest.json');
+      const catalogo = await leer('view/demo/manifest.json');
+      expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-floor-plan'), 'falta en view/demo/manifest.json');
     },
   },
   {

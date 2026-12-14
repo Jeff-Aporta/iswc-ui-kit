@@ -31,7 +31,7 @@ const codigo = (): string => readFileSync(join(CARPETA, 'proof-of-delivery.ts'),
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -45,7 +45,7 @@ export default definirPruebas([
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-proof-of-delivery'), 'no esta en APP_TAGS');
       expect('el tag tiene ruta publicada', RUTAS['iswc-proof-of-delivery'] === 'js/components/iswu/delivery/proof-of-delivery', `ruta="${RUTAS['iswc-proof-of-delivery'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-proof-of-delivery');
-      expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en demo/manifest.json');
+      expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('delivery/proof-of-delivery.json') ?? false, `ficha="${ficha?.file ?? ''}"`);
     },
   },

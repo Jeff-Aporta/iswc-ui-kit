@@ -25,8 +25,8 @@ export default definirPruebas([
       for (const ext of ['ts', 'scss', 'md', 'json']) {
         expect(`table-chip.${ext}`, existsSync(join(RAIZ, 'src/js/components/iswu/layout', `table-chip.${ext}`)), 'no existe');
       }
-      const catalogo = await leer('demo/manifest.json');
-      expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-table-chip'), 'falta en demo/manifest.json');
+      const catalogo = await leer('view/demo/manifest.json');
+      expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-table-chip'), 'falta en view/demo/manifest.json');
     },
   },
   {
