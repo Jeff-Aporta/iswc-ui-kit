@@ -436,9 +436,9 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
       <span class="tab-end" part="end"><slot name="end"></slot></span>
     </span>
     <slot name="close-button">
-      <button type="button" class="tab-close" part="close-button" tabindex="-1" data-tab-close>
+      <span class="tab-close" part="close-button" role="presentation" data-tab-close>
         <iswc-icon icon="mdi:close" aria-hidden="true"></iswc-icon>
-      </button>
+      </span>
     </slot>
     <span class="indicator" part="active-indicator" aria-hidden="true"></span>
   `;
@@ -468,12 +468,32 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
       });
     }
 
+    /**
+     * Cerrar con el teclado.
+     *
+     * La X de la pestaña es un elemento presentacional (`role=presentation`, sin
+     * `tabindex`): un control enfocable dentro del `role="tab"` sería un
+     * interactivo anidado (axe `nested-interactive`) y la pestaña es el único
+     * control enfocable de la fila. Como la X no es alcanzable con el teclado,
+     * la tecla `Delete` sobre la pestaña enfocada hace de vía de teclado (la
+     * convención de los navegadores con pestañas cerrables).
+     */
+    #onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key !== 'Delete') return;
+      if (!this.hasAttribute('closable')) return;
+      if (this.hasAttribute('disabled')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      emit(this, 'iswc-tab-close', { tab: this, name: this.getAttribute('panel') });
+    };
+
     /** Alta en el observador de idioma: repinta el texto del botón de cierre al cambiar `lang`. */
     #idioma = { solicitarRender: (): void => this.#syncState() };
 
     override connectedCallback(): void {
       this.#mounted = true;
       this.setAttribute('role', 'tab');
+      this.addEventListener('keydown', this.#onKeyDown);
       this.#syncState();
       this.#padreTablist();
       observarIdioma(this.#idioma, true);
@@ -496,6 +516,7 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
     }
 
     override onDisconnected(): void {
+      this.removeEventListener('keydown', this.#onKeyDown);
       observarIdioma(this.#idioma, false);
     }
 
@@ -508,15 +529,18 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
 
     #syncState() {
       const close = this.shadowRoot!.querySelector<HTMLElement>('[data-tab-close]');
-      // El host es el `role=tab` y el único enfocable (foco itinerante, HOW-7): un `<button>` dentro sería un
-      // interactivo anidado (axe `nested-interactive`). Solo la pestaña activa entra en el orden de Tab.
+      // El host es el `role=tab` y el único enfocable (foco itinerante, HOW-7): la X es un
+      // elemento presentacional, no un `<button>` (un control enfocable dentro sería un
+      // interactivo anidado: axe `nested-interactive`). Solo la pestaña activa entra en el orden de Tab.
       const disabled = this.hasAttribute('disabled');
       this.tabIndex = this.hasAttribute('active') && !disabled ? 0 : -1;
       if (disabled) this.setAttribute('aria-disabled', 'true');
       else this.removeAttribute('aria-disabled');
       if (close) close.hidden = !this.hasAttribute('closable');
       // `iswc-tab` no pasa por el ciclo reactivo: el texto se resuelve al sincronizar (conexión, atributos, idioma).
-      if (close) close.setAttribute('aria-label', termino(resolverLocale(this), 'cerrar'));
+      // La X es presentacional: su nombre va en `title` (el aviso al pasar el ratón), no en `aria-label`
+      // (un `aria-label` sobre `role="presentation"` es un atributo prohibido: axe `aria-prohibited-attr`).
+      if (close) close.setAttribute('title', termino(resolverLocale(this), 'cerrar'));
       this.setAttribute('aria-selected', String(this.hasAttribute('active')));
       this.toggleAttribute('data-active', this.hasAttribute('active'));
     }

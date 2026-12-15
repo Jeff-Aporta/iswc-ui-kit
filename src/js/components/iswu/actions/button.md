@@ -272,6 +272,9 @@ Documentación de cabecera preservada desde fuente:
 >  formnovalidate, formtarget                                (form association)
 >  aria-label, aria-pressed, aria-expanded, aria-haspopup,
 >  aria-current                                              (se reenvían al inner)
+>  tabindex     se reenvía al <button> interno (el control y el que está en el
+>               orden de tabulación); el host NO lo conserva. `el.focus()`
+>               enfoca el botón interno.
 > Slots
 >  default   etiqueta del botón
 >  start     icono / nodo a la izquierda

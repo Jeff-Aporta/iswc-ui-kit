@@ -38,10 +38,13 @@ import { type ButtonEventos } from './schemas.ts';
  *  formnovalidate, formtarget                                (form association)
  *  aria-label, aria-pressed, aria-expanded, aria-haspopup,
  *  aria-current                                              (se reenvían al inner)
- *  tabindex     se reenvía al <button> interno, que es el que está en el
- *               orden de tabulación. `tabindex="-1"` lo saca del recorrido:
- *               es lo que necesita un componente que envuelva iswc-button y
- *               quiera ser él mismo el control accesible.
+ *  tabindex     se reenvía al <button> interno, que es el control y el que
+ *               está en el orden de tabulación; el host NO lo conserva (un
+ *               host enfocable con `aria-pressed` es un elemento genérico con
+ *               estado de widget: axe `aria-allowed-attr`). `tabindex="-1"`
+ *               lo saca del recorrido: es lo que necesita un componente que
+ *               envuelva iswc-button y quiera ser ÉL el control accesible.
+ *               `el.focus()` sigue enfocando el botón interno.
  *
  * Slots
  *  default   etiqueta del botón
@@ -125,14 +128,14 @@ import { type ButtonEventos } from './schemas.ts';
   const ARIA_FORWARD = [
     "aria-label", "aria-pressed", "aria-expanded", "aria-haspopup",
     "aria-current", "aria-controls",
-    // `tabindex` va en la misma lista porque tiene el mismo problema: el que
-    // entra en el orden de tabulación es el <button> del Shadow DOM, no el
-    // host, así que ponerlo fuera no lo saca del recorrido. Lo necesita
-    // cualquier componente que envuelva iswc-button y quiera ser ÉL el control
-    // accesible (iswc-check-icon-button): sin esto quedan dos paradas de tab,
-    // la del host envolvente y la del botón interno.
-    "tabindex",
   ];
+
+  // El `tabindex` NO va en ARIA_FORWARD: se reenvía al <button> interno (que es
+  // el control y el que entra en el orden de tabulación) y se RETIRA del host.
+  // Un host enfocable que además lleva `aria-pressed` es un elemento genérico
+  // con estado de widget (axe `aria-allowed-attr`): el estado pertenece al
+  // botón interno, el host es solo el envoltorio.
+  const TABINDEX = "tabindex";
 
   /** Textos del anuncio de carga en español; otro idioma los pide a `core/localize` (solo entonces se descarga). */
   const TEXTOS = { estadoCargando: 'Cargando', listo: 'Listo' } as const;
@@ -159,7 +162,7 @@ import { type ButtonEventos } from './schemas.ts';
      * estos tokens vía CSS class o inline style.
      */
 
-    static override observed = [...OBSERVED, ...ARIA_FORWARD];
+    static override observed = [...OBSERVED, ...ARIA_FORWARD, TABINDEX];
 
     /** `color` es doble: familia semántica (la resuelve el CSS) o color CSS
      *  literal (la rampa la deriva aquí). */
@@ -175,6 +178,10 @@ import { type ButtonEventos } from './schemas.ts';
     #wired = false; // idem-potente: re-registrar listeners de eventos
     /** Nombre accesible puesto por el componente (el de la etiqueta visible se oculta al cargar). */
     #nombreFallback = '';
+    /** Último `tabindex` que el autor puso en el host: el que se reenvía al <button> interno. */
+    #tabindex: string | null = null;
+    /** Marca la retirada del `tabindex` del host (la hacemos nosotros: no invalida el valor reenviado). */
+    #retirandoTabindex = false;
 
     constructor() {
       super();
@@ -210,6 +217,7 @@ import { type ButtonEventos } from './schemas.ts';
       this.#syncToneColor();
       this.#syncTag();       // <button> o <a> según href
       this.#syncAttrs();     // propaga atributos al inner
+      this.#propagarTabindex(this.getAttribute(TABINDEX));
       this.#syncCaret();
       this.#syncDisabled();
       this.#updateIconOnly();
@@ -223,6 +231,8 @@ import { type ButtonEventos } from './schemas.ts';
       if (name === "href") {
         this.#syncTag();
         this.#syncAttrs();
+        // El nodo interno cambia (<button> ↔ <a>): el tabindex reenviado se vuelve a poner.
+        this.#propagarTabindex(this.#tabindex);
         this.#updateLinkState();
       } else if (name === "disabled") {
         this.#syncDisabled();
@@ -234,6 +244,10 @@ import { type ButtonEventos } from './schemas.ts';
         this.#syncHue();
       } else if (name === "color") {
         this.#syncToneColor();
+      } else if (name === TABINDEX) {
+        // La retirada la hacemos nosotros: el valor reenviado al <button> sigue valiendo.
+        if (this.#retirandoTabindex) return;
+        this.#propagarTabindex(newVal);
       } else if (name === "shape") {
         // Red de seguridad: un valor fuera de la enum vuelve al default.
         if (newVal && !VALID_SHAPE.includes(newVal)) {
@@ -375,6 +389,39 @@ import { type ButtonEventos } from './schemas.ts';
       this.#btn.addEventListener("click", this.#boundClick);
     }
 
+    /**
+     * Reenvía el `tabindex` del autor al <button> interno y lo retira del host.
+     *
+     * El control es el <button> interno: es el que lleva el rol y el estado ARIA
+     * y el que entra en el orden de tabulación. El host es el envoltorio, así que
+     * no debe quedarse como una segunda parada de tab: con `tabindex` en el host
+     * y `aria-pressed` en el mismo host, axe ve un elemento genérico con estado de
+     * widget (`aria-allowed-attr`).
+     */
+    #propagarTabindex(valor: string | null): void {
+      this.#tabindex = valor;
+      const b = this.#btn;
+      if (b) {
+        if (valor == null) b.removeAttribute(TABINDEX);
+        else b.setAttribute(TABINDEX, valor);
+      }
+      if (this.getAttribute(TABINDEX) !== null) {
+        this.#retirandoTabindex = true;
+        this.removeAttribute(TABINDEX);
+        this.#retirandoTabindex = false;
+      }
+    }
+
+    /**
+     * El foco va al botón interno: el host ya no es una parada de tabulación,
+     * pero `el.focus()` sigue siendo la API del componente.
+     */
+    override focus(options?: FocusOptions): void {
+      const b = this.#btn;
+      if (b && typeof b.focus === "function") b.focus(options);
+      else super.focus(options);
+    }
+
     #syncAttrs() {
       const b = this.#btn;
       const isLink = b.tagName.toLowerCase() === "a";
@@ -474,7 +521,7 @@ import { type ButtonEventos } from './schemas.ts';
       if (disabled) {
         this.#btn.setAttribute("tabindex", "-1");
       } else {
-        const propio = this.getAttribute("tabindex");
+        const propio = this.#tabindex;
         if (propio == null) this.#btn.removeAttribute("tabindex");
         else this.#btn.setAttribute("tabindex", propio);
       }
