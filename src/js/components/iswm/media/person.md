@@ -43,8 +43,8 @@ Los datos van por atributos o por `el.props = { … }` (se mezcla con lo anterio
 
 | Atributo / prop | Tipo | Default | Notas |
 | --- | --- | --- | --- |
-| `usuario` | string | "" | Se muestra si no hay `nombre`. |
-| `nombre` | string \| null | `null` | Nombre visible. |
+| `usuario` | string | "" | Se muestra si no hay `nombre` (va al `name` del avatar). |
+| `nombre` | string \| null | `null` | Nombre visible (va al `name` del avatar). |
 | `detalle` | string | "" | Segunda línea. |
 | `compacto` | boolean | `false` | Solo el avatar; el nombre pasa al `title`. |
 
@@ -92,11 +92,12 @@ No participa en formularios.
 ## Comportamiento
 
 - Escala con el font-size del contexto.
-- Las iniciales salen del nombre (dos palabras) o de los dos primeros caracteres.
+- Las iniciales las pone `iswc-avatar` (la pieza canonica de la identidad): dos palabras → la inicial de cada una; una palabra → sus dos primeros caracteres.
+- Esta pieza se construye ENCIMA del avatar: le da el `name` y le anade el texto; la regla de las iniciales no vive aqui.
 
 ## Dependencias y componentes relacionados
 
-Usa `iswc-avatar`.
+Usa `iswc-avatar` (la pieza canonica de la identidad, grupo 28 del plan del ecosistema).
 
 ## Accesibilidad
 

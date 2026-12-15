@@ -9,6 +9,9 @@ import css from 'iswc:css';
  * <iswc-person> — una persona en línea: avatar con iniciales, nombre (o usuario) y un detalle. Escala con el
  * font-size del contexto.
  *
+ * Se construye ENCIMA de `<iswc-avatar>`: la pieza de la identidad (y la regla de las iniciales) es del avatar;
+ * aquí solo va el texto.
+ *
  * CSS parts: persona, avatar, nombre, detalle.
  */
 
@@ -21,14 +24,6 @@ TEMPLATE.innerHTML = /* html */ `
     <span class="texto"><span class="nombre" part="nombre"></span><span class="detalle" part="detalle" hidden></span></span>
   </span>
 `;
-
-/** Iniciales de un nombre (máximo 2) o del usuario. */
-function iniciales(nombre: string | null, usuario: string): string {
-  const base = (nombre || usuario || '?').trim();
-  const partes = base.split(/\s+/).filter(Boolean);
-  const dos = partes.length > 1 ? `${partes[0]![0]}${partes[1]![0]}` : base.slice(0, 2);
-  return dos.toUpperCase();
-}
 
 class IswcPerson extends PropsElement<PersonProps> {
   static override tag = 'iswc-person';
@@ -56,7 +51,8 @@ class IswcPerson extends PropsElement<PersonProps> {
     const { usuario, nombre, detalle, compacto } = this.props;
     const visible = nombre || usuario;
     this.#persona.title = compacto ? visible : '';
-    this.#avatar.setAttribute('initials', iniciales(nombre, usuario));
+    // Las iniciales son cosa del avatar (la pieza canonica de la identidad): aqui solo se le da el nombre.
+    this.#avatar.setAttribute('name', visible || '?');
     this.#avatar.setAttribute('label', visible);
     this.#texto.hidden = compacto;
     this.#nombre.textContent = visible;

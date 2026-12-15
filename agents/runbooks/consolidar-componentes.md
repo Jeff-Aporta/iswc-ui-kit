@@ -43,6 +43,10 @@ es su alias (el puente mínimo, con fecha).
 Y lo hizo `consolidar-pagination` (12-dic-2026, grupo 18): la paginación es UNA pieza (`iswc-pagination`, con
 tres modos) e `iswc-pager` es su alias (el modo `prev-next` ya fijado).
 
+Y lo hizo `consolidar-avatar` (12-dic-2026, grupo 28): la identidad de una persona es UNA pieza, `iswc-avatar`
+(la imagen, las iniciales y el nombre: ahí vive LA regla de las iniciales) e `iswc-person` se construye ENCIMA de
+ella (le da el `name` y le añade el texto). Aquí no había copia: lo que sobraba era la regla duplicada.
+
 ## Rutas por equipo
 
 | Recurso | PC (Windows) | VPS (Linux) |
@@ -435,6 +439,25 @@ ya fijado. `iswc-scroller` e `iswc-carousel` NO son lo mismo (el plan los deja p
    de la clase lo declara una sola vez para los dos tags).
 8. **El `dist` se rehace**: el modulo del alias desaparece de `dist/cdn/` y su ficha (`pager.json`) se queda
    (la galeria la sigue leyendo).
+## El caso de la PERSONA: una pieza con el texto encima (grupo 28)
+
+Lo hizo `consolidar-avatar` (12-dic-2026, grupo 28 del plan del ecosistema): la identidad de una persona es
+**una sola pieza**, `iswc-avatar`. `iswc-person` NO es un avatar paralelo: se construye **encima** de él (le da
+el `name` y le añade el texto del nombre y el detalle).
+
+### Las reglas que salen de ese caso
+
+1. **La regla de las iniciales vive en la pieza canónica**: el avatar acepta `name` y de ahí saca las iniciales
+   (dos palabras → la inicial de cada una; una palabra → sus dos primeras letras). Nadie más la reimplementa.
+2. **Quien compone no la reimplementa**: `iswc-person` pasó el `name` al avatar y borró su propia función de
+   iniciales. La prueba mira que la persona no vuelve a calcularlas.
+3. **Composición ≠ duplicado**: los dos tags siguen siendo públicos, cada uno con sus cuatro ficheros y su demo;
+   no hay alias ni puente porque no hay dos implementaciones.
+4. **Una prueba WHAT mínima** (`agents/tests/medios/identidad-persona.test.ts`): una sola pieza publica de la
+   identidad, la regla en la canónica, la persona encima, los cuatro ficheros y la demo de los dos, y ninguna
+   segunda pieza que registre el tag del avatar.
+5. **Lo que NO entra en el grupo**: el avatar de la sesión (`iswc-session-menu`) y el del login no son la
+   identidad de una persona: siguen siendo piezas propias.
 
 ## Si no hay red (el VPS sin salida)
 
@@ -483,6 +506,14 @@ se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
    del commit pineado): `_kit.scss`, `kit/_familias.scss`, `kit/_funciones.scss`, `kit/_mixins.scss`,
    `_mixins.scss`, `diagram-kit.scss`, `popover-panel.scss`, `modal-chrome.scss` y `focus-ring.scss` en
    `.cache/iswc-base/scss/`.
+8. **El `dist/` que sale en el VPS NO es el mismo que el del PC**: los chunks tienen el MISMO contenido pero otro
+   nombre (`chunk-<hash>` sale del camino, y el camino cambia entre Windows y Linux). Un build en el VPS renombra
+   ~50 chunks sin cambiar ni un byte. Por eso el `dist/` que hay en el repo (el del PC) se deja como está: el
+   commit de la consolidación va con el código, y el `dist/` se rehace donde se publique (el PC).
+9. **El typecheck de las piezas que no cubre `deno task check`**: `deno task check` solo mira `kit-tags.ts`,
+   `src/js/base/`, `boot.ts`, `consts/` y `iswm/estudio/`. Las piezas de `iswm/media/` se pueden comprobar aparte
+   contra las FUENTES del núcleo (`/tmp/kernel-pin/src/core/*.ts`, con un import map propio): con el `.min.mjs`
+   del CDN la clase base no tiene tipos y salen errores que no son del código (los mismos en el PC).
 
 ### El gate sin red, paso a paso (12-dic-2026, comprobado)
 
