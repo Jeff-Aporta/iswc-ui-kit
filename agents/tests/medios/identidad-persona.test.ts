@@ -8,6 +8,7 @@
 //   W-IDENT-03  la persona se construye encima del avatar (le pasa el nombre)
 //   W-IDENT-04  los dos conservan sus cuatro ficheros y su demo
 //   W-IDENT-05  no hay una segunda pieza de avatar en el plugin
+//   W-IDENT-06  la persona toma sus datos en ingles (name, username, detail) y lee los viejos como alias
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
@@ -93,6 +94,30 @@ export default definirPruebas([
         if (modulo.includes(`'${CANONICA}'`)) duenos.push(tag);
       }
       expect(`solo ${CANONICA} registra el tag`, duenos.length === 1 && duenos[0] === CANONICA, `la registrada mas de una vez: ${duenos.join(', ')}`);
+    },
+  },
+  {
+    nombre: 'W-IDENT-06 la persona toma sus datos en ingles y lee los viejos como alias',
+    categoria: 'what',
+    correr({ expect }) {
+      const persona = readFileSync(join(RAIZ, `${MEDIOS}/person.ts`), 'utf8');
+      expect('la persona declara el atributo name', persona.includes("'name'"), 'no declara el atributo name');
+      expect('la persona declara el atributo username', persona.includes("'username'"), 'no declara el atributo username');
+      expect('la persona declara el atributo detail', persona.includes("'detail'"), 'no declara el atributo detail');
+      expect('la persona lee el alias nombre', persona.includes("nombre: 'name'"), 'no traduce el alias nombre');
+      expect('la persona lee el alias usuario', persona.includes("usuario: 'username'"), 'no traduce el alias usuario');
+      expect('la persona lee el alias detalle', persona.includes("detalle: 'detail'"), 'no traduce el alias detalle');
+      const ficha = JSON.parse(readFileSync(join(RAIZ, `${MEDIOS}/person.json`), 'utf8')) as {
+        sections?: Array<{ blocks?: Array<{ html?: string[]; controls?: Array<{ prop?: string }> }> }>;
+      };
+      const bloques = (ficha.sections ?? []).flatMap((s) => s.blocks ?? []);
+      const html = bloques.flatMap((b) => b.html ?? []).join(' ');
+      expect('la demo usa el atributo name', html.includes('name='), `html: ${html}`);
+      expect('la demo ya no usa el atributo nombre', !html.includes('nombre='), `html: ${html}`);
+      const controles = bloques.flatMap((b) => b.controls ?? []).map((c) => c.prop ?? '');
+      expect('el playground controla name', controles.includes('attr:name'), `controles: ${controles.join(', ')}`);
+      expect('el playground controla username', controles.includes('attr:username'), `controles: ${controles.join(', ')}`);
+      expect('el playground controla detail', controles.includes('attr:detail'), `controles: ${controles.join(', ')}`);
     },
   },
 ]);

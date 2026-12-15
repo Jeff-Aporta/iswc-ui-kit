@@ -68,7 +68,7 @@ class IswmEstudioMedios extends Componente<IswmEstudioMediosProps> {
             <iswc-icon icon="mdi:account-group"></iswc-icon>
             <b>Persona</b>
           </span>
-          <iswc-person nombre="${PERSONA.nombre}" detalle="${PERSONA.detalle}"></iswc-person>
+          <iswc-person name="${PERSONA.nombre}" detail="${PERSONA.detalle}"></iswc-person>
         </iswc-card>
         <iswc-card variant="outlined" part="tarjeta">
           <span slot="header" class="cab">

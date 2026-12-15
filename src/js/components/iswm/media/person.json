@@ -15,24 +15,24 @@
         {
           "kind": "demo",
           "html": [
-            "<iswc-person id=\"p\" usuario=\"ana\" nombre=\"Ana Gestora\" detalle=\"Gestora\"></iswc-person>"
+            "<iswc-person id=\"p\" username=\"ana\" name=\"Ana Gestora\" detail=\"Gestora\"></iswc-person>"
           ],
           "target": "#p",
           "controls": [
             {
               "control": "text",
-              "prop": "attr:nombre",
-              "label": "nombre"
+              "prop": "attr:name",
+              "label": "name"
             },
             {
               "control": "text",
-              "prop": "attr:usuario",
-              "label": "usuario"
+              "prop": "attr:username",
+              "label": "username"
             },
             {
               "control": "text",
-              "prop": "attr:detalle",
-              "label": "detalle"
+              "prop": "attr:detail",
+              "label": "detail"
             },
             {
               "control": "boolean",

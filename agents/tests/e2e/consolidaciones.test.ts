@@ -9,6 +9,7 @@
  *   W-CON-E2E-03  el modo `prev-next` emite `iswc-pager-navigate` con el lado pulsado.
  *   W-CON-E2E-04  el progreso es una pieza: el anillo, la barra (`shape="bar"`) y el alias `iswc-progress-bar`.
  *   W-CON-E2E-05  la identidad es una pieza: el avatar saca las iniciales del nombre y la persona lo monta dentro.
+ *   W-CON-E2E-06  la persona toma sus datos en ingles (name, username, detail) y sigue leyendo los viejos (alias).
  *
  * El CDN se resuelve con el espejo local del gate (`scripts/gate/e2e/espejo-cdn.ts`).
  */
@@ -118,6 +119,46 @@ export default definirPruebas([
         return av ? (av.shadowRoot?.querySelector('[part="initials"]')?.textContent ?? '') : null;
       });
       expect('la persona monta el avatar con las mismas iniciales', interno?.trim() === 'AR', `interno: ${String(interno)}`);
+    },
+  },
+  {
+    nombre: 'W-CON-E2E-06 la persona toma sus datos en ingles y sigue leyendo los viejos (alias)',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      const datos = await pag.evaluate(() => {
+        const leer = (el: Element): { nombre: string; detalle: string } => {
+          const sombra = (el as HTMLElement).shadowRoot;
+          return {
+            nombre: (sombra?.querySelector('[part="name"]')?.textContent ?? '').trim(),
+            detalle: (sombra?.querySelector('[part="detail"]')?.textContent ?? '').trim(),
+          };
+        };
+        const nuevo = document.createElement('iswc-person');
+        nuevo.setAttribute('name', 'Ana Gestora');
+        nuevo.setAttribute('username', 'ana');
+        nuevo.setAttribute('detail', 'Gestora');
+        const viejo = document.createElement('iswc-person');
+        viejo.setAttribute('nombre', 'Luis Vega');
+        viejo.setAttribute('usuario', 'luis');
+        viejo.setAttribute('detalle', 'Cajero');
+        const ambos = document.createElement('iswc-person');
+        ambos.setAttribute('nombre', 'Nombre viejo');
+        ambos.setAttribute('name', 'Nombre nuevo');
+        ambos.setAttribute('detalle', 'Detalle viejo');
+        ambos.setAttribute('detail', 'Detalle nuevo');
+        const caja = document.createElement('div');
+        caja.append(nuevo, viejo, ambos);
+        document.body.appendChild(caja);
+        return { nuevo: leer(nuevo), viejo: leer(viejo), ambos: leer(ambos) };
+      });
+      expect('la persona muestra el nombre en ingles', datos.nuevo.nombre === 'Ana Gestora', JSON.stringify(datos.nuevo));
+      expect('la persona muestra el detalle en ingles', datos.nuevo.detalle === 'Gestora', JSON.stringify(datos.nuevo));
+      expect('la persona sigue leyendo el nombre viejo', datos.viejo.nombre === 'Luis Vega', JSON.stringify(datos.viejo));
+      expect('la persona sigue leyendo el detalle viejo', datos.viejo.detalle === 'Cajero', JSON.stringify(datos.viejo));
+      expect('el nombre canonico gana al viejo', datos.ambos.nombre === 'Nombre nuevo', JSON.stringify(datos.ambos));
+      expect('el detalle canonico gana al viejo', datos.ambos.detalle === 'Detalle nuevo', JSON.stringify(datos.ambos));
     },
   },
 ], {

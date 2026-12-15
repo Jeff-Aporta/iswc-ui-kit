@@ -6,7 +6,7 @@
 .avatar { flex: none; font-size: 1.9em; }
 .texto { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; &[hidden] { display: none; }; }
 
-.nombre,
-.detalle { @include truncar; }
-.nombre { font-weight: 600; }
-.detalle { color: var(--iswc-text-dim); font-size: 0.82em; &[hidden] { display: none; }; }
+.name,
+.detail { @include truncar; }
+.name { font-weight: 600; }
+.detail { color: var(--iswc-text-dim); font-size: 0.82em; &[hidden] { display: none; }; }
