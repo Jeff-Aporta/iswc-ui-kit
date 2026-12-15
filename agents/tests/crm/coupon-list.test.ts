@@ -42,7 +42,7 @@ const codigo = (): string => readFileSync(join(CARPETA, 'coupon-list.ts'), 'utf8
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -72,7 +72,7 @@ export default definirPruebas([
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-coupon-list'), 'no esta en APP_TAGS');
       expect('el tag tiene ruta publicada', RUTAS['iswc-coupon-list'] === 'js/components/iswu/crm/coupon-list', `ruta="${RUTAS['iswc-coupon-list'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-coupon-list');
-      expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en demo/manifest.json');
+      expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('crm/coupon-list.json') ?? false, `ficha="${ficha?.file ?? ''}"`);
     },
   },

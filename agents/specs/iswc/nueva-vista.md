@@ -1,6 +1,6 @@
 ---
 name: nueva-vista
-description: Crear una vista view/<v>/ en una app ISWC (página aislada en view/, componentes en src/js/components/, playground en demo/). Úsala cuando nace un dominio nuevo de la app.
+description: Crear una vista view/<v>/ en una app ISWC (página aislada en view/, componentes en src/js/components/, playground en view/demo/). Úsala cuando nace un dominio nuevo de la app.
 ---
 
 # Nueva vista `view/<v>/`
@@ -17,7 +17,7 @@ src/js/components/<prefijo>/<dominio>/
 ├── all.ts                     ← barril (hijos antes que el shell)
 └── <utils>.ts                 ← dominio sin DOM: stores, modelos, cálculos
 
-demo/<v>/index.html    ← la vista en el playground (la página aislada con datos de muestra)
+view/demo/<v>/index.html    ← la vista en el playground (la página aislada con datos de muestra)
 ```
 
 > En `view/` SOLO hay vistas: ningún componente (ni `.ts`/`.scss`), ni `components/`, ni `utils/` de lógica.
@@ -30,7 +30,7 @@ demo/<v>/index.html    ← la vista en el playground (la página aislada con dat
    les reasigna `props`. Los hijos nunca hablan con el store.
 4. Registro: `VIEW_TAGS.<v> = [hijos…, shell]` en `src/js/kit-tags.ts`, y el shell en `SHELLS` de
    `<iswu-app>`.
-5. Galería: cada componente de la vista en `demo/manifest.json`; la vista se presenta en el playground (`demo/<v>/index.html`).
+5. Galería: cada componente de la vista en `view/demo/manifest.json`; la vista se presenta en el playground (`view/demo/<v>/index.html`).
 6. Lo que usen dos vistas sube a `src/js/` (componentes a `src/js/components/<prefijo>/<dominio>/`, lógica a
    `src/js/core` o `src/js/dominio`).
 7. Pruebas: `agents/tests/vistas/` (utils) y `tests/e2e/` (UI); `deno task test:all` en verde.

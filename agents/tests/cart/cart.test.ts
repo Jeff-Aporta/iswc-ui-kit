@@ -27,7 +27,7 @@ const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'cart');
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -48,7 +48,7 @@ export default definirPruebas([
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-cart'), 'no esta en APP_TAGS');
       expect('el tag tiene ruta publicada', RUTAS['iswc-cart'] === 'js/components/iswu/cart/cart', `ruta="${RUTAS['iswc-cart'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-cart');
-      expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en demo/manifest.json');
+      expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('cart/cart.json') ?? false, `ficha="${ficha?.file ?? ''}"`);
     },
   },

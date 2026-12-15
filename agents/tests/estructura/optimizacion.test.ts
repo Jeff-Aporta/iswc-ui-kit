@@ -44,7 +44,7 @@ function ficheros(base: string, fuera = new Set(['node_modules', 'dist', 'vendor
  * Los HTML de la LIB (la demo y las vistas). El `index.html` de la raiz NO es una pagina: redirige a la demo.
  */
 function paginas(): string[] {
-  const out = ['demo/index.html'];
+  const out = ['view/demo/index.html'];
   const carpeta = join(RAIZ, 'view');
   if (!existsSync(carpeta)) return out;
   for (const e of readdirSync(carpeta, { withFileTypes: true })) {
@@ -91,7 +91,7 @@ export default definirPruebas([
     correr({ expect }) {
       const mutable: string[] = [];
       // Solo lo que se publica (el codigo y las paginas): las herramientas del repo llevan la URL en plantillas.
-      const raices = ['src', 'view', 'demo'];
+      const raices = ['src', 'view'];
       const sueltas = ['deno.json', 'index.html'];
       const rutas = [...raices.flatMap((r) => ficheros(join(RAIZ, r))), ...sueltas.map((r) => join(RAIZ, r))];
       for (const ruta of rutas) {

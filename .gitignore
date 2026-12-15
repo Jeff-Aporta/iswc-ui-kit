@@ -22,3 +22,8 @@ agents/tests/e2e/.cobertura/
 
 # Parciales del kit vendorizados (deno task vendor:scss): se regeneran, no se versionan.
 .cache/
+
+# Temporales de los agentes (se regeneran, no se versionan).
+.tmp-dts/
+/capturas/
+/agents/capturas/

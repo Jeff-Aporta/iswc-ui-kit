@@ -287,7 +287,7 @@ de tenant (`iswc-tenant-selector`, de dominio) NO entran: siguen siendo componen
    nombre viejo (no se renombran: son el API publico).
 5. **Los tipos van a un solo fichero de esquemas**: `schemas/session-menu.schemas.ts` lleva los tipos de los
    dos modos; el fichero del alias se borra (no hay codigo muerto).
-6. **La ficha del alias conserva su demo**: su `.json` sigue en `demo/manifest.json` y su demo sigue
+6. **La ficha del alias conserva su demo**: su `.json` sigue en `view/demo/manifest.json` y su demo sigue
    funcionando (el alias es el mismo tag con el modo fijado). Su `.md` pasa a `status: alias`.
 
 ## El caso de los DOS tags que son la MISMA pieza con otro contexto (grupo 16: el editor de texto)
@@ -390,7 +390,7 @@ se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
 
 ### Lo que falta para que el build sea identico al de la red (12-dic-2026, VPS sin salida)
 
-1. **`deno task icons`** (baja los SVG de `assets/iconify/`) y **`deno task vendor:scss`** (baja los parciales
+1. **`deno task icons`** (baja los SVG de `src/assets/iconify/`) y **`deno task vendor:scss`** (baja los parciales
    SCSS del nucleo) no bajan: se sustituyen por sus equivalentes locales (el nucleo del pin en
    `.cache/iswc-base/scss/`). Los iconos ya estan commiteados: no cambian.
 2. **El conversor pide `plugins.json` del CDN**: parcheando la copia local de `construir-app.ts` para que lo lea

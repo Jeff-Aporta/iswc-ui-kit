@@ -13,24 +13,24 @@ src/js/components/iswm/estudio/   ← los componentes de la vista (ya no en `vie
 ├── all.ts                        ← barril de la vista
 └── muestras.ts                   ← dominio sin DOM (los datos de muestra)
 
-demo/estudio/index.html           ← la vista en el playground (la página aislada del autor)
+view/demo/estudio/index.html           ← la vista en el playground (la página aislada del autor)
 ```
 
 | Dentro | Fuera |
 | --- | --- |
-| La página del estudio: cabecera con las etiquetas y la rejilla de tarjetas (figura, persona, QR) | El playground de la LIB (`demo/`): ese es el que muestra cada componente con su playground |
+| La página del estudio: cabecera con las etiquetas y la rejilla de tarjetas (figura, persona, QR) | El playground de la LIB (`view/demo/`): ese es el que muestra cada componente con su playground |
 
 - **Shell**: `<iswm-estudio-medios>`; es el único tag de la vista.
 - **Registro**: `VIEW_TAGS.estudio` en `src/js/kit-tags.ts` (el registro único de tags) y su ruta
   publicada en `RUTAS` (`js/components/iswm/estudio/iswm-estudio-medios`).
-- **Catálogo**: su línea en `demo/manifest.json` (el guardián de demos falla si falta).
+- **Catálogo**: su línea en `view/demo/manifest.json` (el guardián de demos falla si falta).
 - **Pruebas**: en `agents/tests/vistas/` (la regla de vistas y demo, sin navegador).
 - Una vista no importa componentes de otra; lo compartido sube a `src/js/components/iswm/`.
 
 ## Contrato
 
 - La vista se abre sola en `view/estudio/index.html` y se presenta en el playground en
-  `demo/estudio/index.html`.
+  `view/demo/estudio/index.html`.
 - El shell no tiene `props` ni atributos: pinta siempre lo mismo, con los datos de muestra.
 - Todo lo que la vista pinta son componentes (del kit `iswc-*` o del plugin `iswm-*`): nada de
   HTML suelto con estructura.

@@ -1,19 +1,21 @@
-// @contexto INDICE.md · skills/iswc-foundation/SKILL.md
-// vistas-y-demo.test.ts — el guardián de la regla del autor (10-dic-2026): `view/` contiene SOLO
-// vistas y `demo/` (en la RAÍZ) es el playground de TODO, vistas incluidas.
-//
-//   W-VD-01  toda carpeta de `view/` es una vista y tiene su `index.html`
-//   W-VD-02  en `view/` no se define ningún componente: ni `.ts`/`.scss` de componente, ni `components/`
-//   W-VD-03  `demo/` existe en la raíz, con `index.html` y `manifest.json`
-//   W-VD-04  el catálogo de `demo/` lista TODOS los tags registrados (APP_TAGS + VIEW_TAGS)
-//   W-VD-05  el playground presenta las vistas (una entrada por vista, con su página aislada)
-//   W-VD-06  cada tag registrado tiene su módulo y su ficha en `src/js/components/…` (donde vive)
-import { existsSync, readdirSync, statSync } from 'node:fs';
+// @contexto INDICE.md · agents/specs/foundation/70-pruebas-gate-y-sync.md
+/**
+ * view-demo.test.ts — el playground de la LIB (la galería) vive en `view/demo/`, y `view/` solo lleva vistas.
+ *
+ *   W-VD-01  toda carpeta de `view/` (salvo `view/demo/`) es una vista y tiene su `index.html`
+ *   W-VD-02  en `view/` (salvo `view/demo/`) no se define ningún componente: ni `.ts`/`.scss` de componente, ni `components/`
+ *   W-VD-03  el playground vive en `view/demo/`, con `index.html` y `manifest.json`
+ *   W-VD-04  el catálogo de `view/demo/` lista TODOS los tags registrados (APP_TAGS + VIEW_TAGS)
+ *   W-VD-05  el playground presenta las vistas (una entrada por vista, con su página aislada)
+ *   W-VD-06  cada tag registrado tiene su módulo y su ficha donde vive (src/js/components/…)
+ */
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();
+const PLAYGROUND = 'view/demo';
 const leer = (rel: string): string | null => {
   try {
     return Deno.readTextFileSync(join(RAIZ, rel));
@@ -22,11 +24,13 @@ const leer = (rel: string): string | null => {
   }
 };
 
-/** Las carpetas de `view/`: cada una es una vista. */
+/** Las carpetas de `view/`: cada una es una vista (el playground `view/demo/` no lo es). */
 const vistas = (): string[] => {
   const dir = join(RAIZ, 'view');
   if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && e.name !== 'demo')
+    .map((e) => e.name);
 };
 
 /** Ficheros (recursivo) que cuelgan de un directorio. */
@@ -69,25 +73,25 @@ export default definirPruebas([
     },
   },
   {
-    nombre: 'W-VD-03 demo/ existe en la raíz con index.html y manifest.json',
+    nombre: 'W-VD-03 el playground vive en view/demo/ con index.html y manifest.json',
     categoria: 'what',
     correr({ expect }) {
-      expect('demo/', existsSync(join(RAIZ, 'demo')), 'no existe demo/ en la raíz');
-      expect('demo/index.html', existsSync(join(RAIZ, 'demo', 'index.html')), 'no existe');
-      expect('demo/manifest.json', existsSync(join(RAIZ, 'demo', 'manifest.json')), 'no existe');
+      expect(`${PLAYGROUND}/`, existsSync(join(RAIZ, PLAYGROUND)), `no existe ${PLAYGROUND}/`);
+      expect(`${PLAYGROUND}/index.html`, existsSync(join(RAIZ, PLAYGROUND, 'index.html')), 'no existe');
+      expect(`${PLAYGROUND}/manifest.json`, existsSync(join(RAIZ, PLAYGROUND, 'manifest.json')), 'no existe');
     },
   },
   {
-    nombre: 'W-VD-04 el catálogo de demo/ lista todos los tags registrados',
+    nombre: 'W-VD-04 el catálogo de view/demo/ lista todos los tags registrados',
     categoria: 'what',
     correr({ expect }) {
-      const texto = leer('demo/manifest.json');
-      expect('demo/manifest.json', texto !== null, 'no se puede leer');
+      const texto = leer(`${PLAYGROUND}/manifest.json`);
+      expect(`${PLAYGROUND}/manifest.json`, texto !== null, 'no se puede leer');
       if (!texto) return;
       const catalogo = JSON.parse(texto) as { tag: string }[];
       const enCatalogo = new Set(catalogo.map((e) => e.tag));
       for (const tag of [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()]) {
-        expect(`${tag} en el catálogo`, enCatalogo.has(tag), 'falta su línea en demo/manifest.json');
+        expect(`${tag} en el catálogo`, enCatalogo.has(tag), `falta su línea en ${PLAYGROUND}/manifest.json`);
       }
     },
   },
@@ -95,11 +99,11 @@ export default definirPruebas([
     nombre: 'W-VD-05 el playground presenta las vistas (con su página aislada)',
     categoria: 'what',
     correr({ expect }) {
-      const playground = leer('demo/index.html');
-      expect('demo/index.html', playground !== null, 'no se puede leer');
+      const playground = leer(`${PLAYGROUND}/index.html`);
+      expect(`${PLAYGROUND}/index.html`, playground !== null, 'no se puede leer');
       if (!playground) return;
       for (const vista of Object.keys(VIEW_TAGS)) {
-        expect(`demo/${vista}/index.html`, existsSync(join(RAIZ, 'demo', vista, 'index.html')), 'la vista no tiene su página en el playground');
+        expect(`${PLAYGROUND}/${vista}/index.html`, existsSync(join(RAIZ, PLAYGROUND, vista, 'index.html')), 'la vista no tiene su página en el playground');
         expect(`la vista ${vista} en el playground`, playground.includes(`${vista}/index.html`), 'el playground no la presenta');
       }
     },

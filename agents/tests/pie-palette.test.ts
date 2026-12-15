@@ -13,7 +13,7 @@ import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 const RAIZ = Deno.cwd();
 
 /** Las carpetas donde viven las páginas de la LIB. */
-const CARPETAS = ['view', 'demo'];
+const CARPETAS = ['view'];
 
 /** Todas las páginas HTML de la LIB (rutas relativas al repo). */
 function paginas(): string[] {

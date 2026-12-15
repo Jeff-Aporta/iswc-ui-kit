@@ -22,7 +22,7 @@ const leer = (ruta: string): string => {
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(leer(join(RAIZ, 'demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(leer(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }

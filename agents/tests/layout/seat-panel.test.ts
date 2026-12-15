@@ -25,8 +25,8 @@ export default definirPruebas([
       for (const ext of ['ts', 'scss', 'md', 'json']) {
         expect(`seat-panel.${ext}`, existsSync(join(RAIZ, 'src/js/components/iswu/layout', `seat-panel.${ext}`)), 'no existe');
       }
-      const catalogo = await leer('demo/manifest.json');
-      expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-seat-panel'), 'falta en demo/manifest.json');
+      const catalogo = await leer('view/demo/manifest.json');
+      expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-seat-panel'), 'falta en view/demo/manifest.json');
       const schemas = await leer('src/js/components/iswu/layout/schemas.ts');
       expect('el tipo de los eventos existe', (schemas ?? '').includes('SeatPanelEventos'), 'falta el tipo de los eventos');
     },

@@ -132,6 +132,10 @@ export default definirPruebas([
       for (const ventana of VENTANAS) {
         await pagina!.setViewportSize({ width: ventana.ancho, height: ventana.alto });
         await pagina!.waitForTimeout(200);
+        // Cierra lo que deje abierto la prueba anterior: un select abierto pone su
+        // lista en el top layer y se traga el clic del mega-menu.
+        await pagina!.keyboard.press('Escape');
+        await pagina!.waitForTimeout(150);
         await pagina!.locator('#mega-inf-izq .trigger').click();
         await pagina!.waitForTimeout(300);
         const r = await rectMegaMenu();

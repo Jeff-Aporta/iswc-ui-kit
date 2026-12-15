@@ -102,9 +102,9 @@ el gráfico que ya usa `<iswc-ai-tool>`).
 
 1. **Los cuatro archivos**: `<tag>.ts`, `<tag>.scss`, `<tag>.md` y `<tag>.json` (ficha `iswc-preview/v1`), en
    `src/js/components/iswu/<dominio>/`, con el tipo de los eventos en `schemas/<tag>.schemas.ts`.
-2. **Una sola implementación**: antes de crear, se mira `demo/manifest.json` y el dominio; si algo existe
+2. **Una sola implementación**: antes de crear, se mira `view/demo/manifest.json` y el dominio; si algo existe
    parcial, se MEJORA (nunca un duplicado, ni una copia con otro nombre).
-3. **El registro es en la LIB**: `APP_TAGS` + `RUTAS` de `src/js/kit-tags.ts` y la ficha en `demo/manifest.json`
+3. **El registro es en la LIB**: `APP_TAGS` + `RUTAS` de `src/js/kit-tags.ts` y la ficha en `view/demo/manifest.json`
    (si no, la prueba `W-VD-04` sale en rojo: el catálogo tiene que cubrir los tags registrados).
 4. **El `dist/` se commitea**: `deno task build` lo rehace y el dist va en el commit (es lo que se sirve).
 5. **Nada en rojo**: el gate completo (`build`, `check`, `pin`, `test:health`, `test:e2e`) antes del push.
@@ -133,7 +133,7 @@ grep -n "<tag>" <repo-muestralo>/apps/administralo-eats/agents/specs/inventario-
 ### Paso 3 — Auditar el catálogo (lo que ya existe)
 
 ```bash
-grep -n "<tag>" demo/manifest.json src/js/kit-tags.ts
+grep -n "<tag>" view/demo/manifest.json src/js/kit-tags.ts
 ls src/js/components/iswu/<dominio>/
 ```
 **Verifica**: no hay un componente equivalente (si lo hay, se MEJORA el que hay).
@@ -158,7 +158,7 @@ ls src/js/components/iswu/<dominio>/
 ### Paso 5 — El registro en la LIB
 
 - `src/js/kit-tags.ts`: el tag en `APP_TAGS` y su ruta en `RUTAS` (`js/components/iswu/<dominio>/<tag>`).
-- `demo/manifest.json`: la entrada del tag con su ficha (`file: "../src/js/components/iswu/<dominio>/<tag>.json?v=…"`;
+- `view/demo/manifest.json`: la entrada del tag con su ficha (`file: "../src/js/components/iswu/<dominio>/<tag>.json?v=…"`;
   el `?v=` lo pone el build).
 - `src/utils/build.ts`: si el componente tiene página de prueba, su línea en `html` (con sus tags).
 
@@ -213,7 +213,7 @@ Si el push choca, `git pull --rebase` y se repite.
 
 ### Paso 8 bis — El rebase con otro componente en el mismo repo
 
-Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RUTAS`), `demo/manifest.json`,
+Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RUTAS`), `view/demo/manifest.json`,
 `src/utils/build.ts` y `view/index.html` a la vez: el rebase choca en esos cuatro ficheros.
 
 1. **El commit del `dist` se tira y se rehace**: en el rebase, `git rebase --skip` (o quitar la línea del `dist`
@@ -395,7 +395,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    (`// @vendor <fecha> Jeff-Aporta/is-webcomponents@<sha40> <origen>`): sin ella, el `vendor:scss` los vuelve a
    bajar del CDN y se cae otra vez.
 2. **El rebase se puede cerrar con `git rebase --skip` en los commits GENERADOS**: el commit de las fuentes entra
-   con sus conflictos (`kit-tags.ts`, `demo/manifest.json` y `view/index.html`: se COMBINAN las dos partes, nunca
+   con sus conflictos (`kit-tags.ts`, `view/demo/manifest.json` y `view/index.html`: se COMBINAN las dos partes, nunca
    se elige una), y los commits del `dist/` y de las vistas se SALTAN (`git rebase --skip`): con las fuentes ya
    fusionadas, `deno task build` rehace el `dist/` entero y las 27 vistas (los `?v=` y los `_chunks` se regeneran
    solos). Al final, un commit de `dist` con el resultado.
@@ -416,10 +416,10 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    pinta con `render()`, cada repintado RECREA el `<iswc-pin-input>` del shadow y se pierde lo que la persona está
    escribiendo (y el foco). Con `static template` el shadow se clona una vez y el estado se escribe a mano en
    `actualizado()` (el texto del estado, la vista previa de la foto) y los custom states con `this.estado(...)`.
-2. **Al combinar `demo/manifest.json` en un rebase, el JSON tiene que PARSEAR**: al quitar los marcadores a mano
+2. **Al combinar `view/demo/manifest.json` en un rebase, el JSON tiene que PARSEAR**: al quitar los marcadores a mano
    puede quedar una llave ` { ` de más (o de menos) y el `deno task build` se cae en `sellarManifiesto()` con
    «Expected property name or '}' in JSON». Se comprueba antes del build:
-   `python3 -c "import json;json.load(open('demo/manifest.json'))"`.
+   `python3 -c "import json;json.load(open('view/demo/manifest.json'))"`.
 3. **La e2e puede escribir en las casillas del pin de verdad**: el `<iswc-pin-input>` pinta `input.cell` dentro de
    su shadow; se escribe el dígito y se suelta `new Event('input', { bubbles: true })` en cada celda (la pieza
    escucha el `input` en el contenedor de las celdas). Así se prueba la integración real, no solo el método
@@ -518,7 +518,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    Si el `.cache/iswc-base/scss/` se copió de otro repo con OTRO pin, no vale (la cabecera lleva el SHA): se
    regenera con red o se deja el `.cache` del pin que dice `deno.json`.
 2. **El rebase con otro componente rompe los CUATRO ficheros compartidos**: `src/js/kit-tags.ts` (`APP_TAGS` y
-   `RUTAS`), `demo/manifest.json`, `src/utils/build.ts` (la lista de páginas de prueba) y `view/index.html` (el
+   `RUTAS`), `view/demo/manifest.json`, `src/utils/build.ts` (la lista de páginas de prueba) y `view/index.html` (el
    índice de prueba). Se resuelven como UNIÓN (las dos partes), NUNCA con «lo mío». Ojo al comentario de
    `TAGS_ALIAS`: al fusionar se puede perder el `/**` que lo abre y el `kit-tags.ts` deja de compilar
    (`Expected ';', '}' or <eof>`); se comprueba que el bloque empieza por `/**`.
@@ -553,10 +553,10 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 
 ### Paso 8 veintidóses — Tres trampas del asistente de promoción (13-dic-2026, `componente-promotion-builder`)
 
-1. **Al resolver un conflicto del `demo/manifest.json` hay que dejar la UNION de las entradas**: si se rehace
+1. **Al resolver un conflicto del `view/demo/manifest.json` hay que dejar la UNION de las entradas**: si se rehace
    el final del JSON a mano, se pierde la entrada del otro agente (la que se acabó de añadir en `origin/main`)
    y salen en rojo `W-VD-04`, `W-DEMO-03` y la prueba del componente del otro. La forma segura: se toma el
-   manifiesto de `origin/main` tal cual (`git show origin/main:demo/manifest.json`) y se AÑADE la entrada
+   manifiesto de `origin/main` tal cual (`git show origin/main:view/demo/manifest.json`) y se AÑADE la entrada
    nueva; el `build` rehace los `?v=`.
 2. **Un radio que ya está marcado NO dispara `change`**: al vaciar el selector de audiencia (su `value` a `''`)
    el navegador CONSERVA el radio marcado, así que el clic siguiente no cambia nada y la e2e ve la audiencia
@@ -611,7 +611,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    escribia en otra base). Para «sin base de datos» (solo avisos) va `@prop({ vacio: true })`.
 3. **Dos agentes pueden crear a la vez la CARPETA del DOMINIO** (aquí `reservas`): el `README.md` del dominio entra
    en conflicto ADD/ADD y se resuelve por UNION (las filas de los dos componentes en la tabla y las reglas de los
-   dos). Lo mismo con `demo/manifest.json`, `src/js/kit-tags.ts` (`APP_TAGS` y `RUTAS`) y `view/index.html`: union
+   dos). Lo mismo con `view/demo/manifest.json`, `src/js/kit-tags.ts` (`APP_TAGS` y `RUTAS`) y `view/index.html`: union
    de las dos partes, nunca «lo mio».
 4. **Si el dominio ya tiene la entidad, se REUSA (no hay tabla paralela)**: la reserva ya vivia en la tabla
    `reservas` del calendario (`forms/utils/full-calendar-reservas.ts`), asi que la pieza nueva (el formulario) no

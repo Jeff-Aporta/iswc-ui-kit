@@ -49,12 +49,12 @@ Llamar además `L.loadPageStyles(['iswc-palettes-default'])` es inocuo (no dupli
 ### Iconos sin depender de api.iconify.design
 
 Los iconos internos del shell, el nav y el session-menu (`mdi:menu`, `mdi:login`, `mdi:logout`,
-`mdi:close`, `mdi:eye-outline`…) están en la carpeta local del kit, `assets/iconify/<set>/<nombre>.svg`.
+`mdi:close`, `mdi:eye-outline`…) están en la carpeta local del kit, `src/assets/iconify/<set>/<nombre>.svg`.
 Fuera del origen del kit, `<iswc-icon>` los pide a la API de Iconify (que puede responder 429). Para
 forzar la carpeta local declara la base UNA vez en `<html>`:
 
 ```html
-<html data-icons="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<SHA>/assets/iconify/">
+<html data-icons="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<SHA>/src/assets/iconify/">
 ```
 
 Un icono que no esté en esa carpeta (p. ej. los de tus pestañas) cae a la API con el aviso

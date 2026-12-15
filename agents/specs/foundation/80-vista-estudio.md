@@ -16,9 +16,9 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 ## 2. Requisitos WHAT
 
 - [W-VIEW-02] La vista se abre sola (`view/estudio/index.html`) y muestra su shell con los datos de
-  ejemplo, sin pedir nada a nadie. En el playground se presenta en `demo/estudio/index.html` (lo mismo).
+  ejemplo, sin pedir nada a nadie. En el playground se presenta en `view/demo/estudio/index.html` (lo mismo).
 - [W-VIEW-03] El shell de la vista está registrado una sola vez (`VIEW_TAGS.estudio` en
-  `src/js/kit-tags.ts`) y tiene su línea en el catálogo de la galería (`demo/manifest.json`).
+  `src/js/kit-tags.ts`) y tiene su línea en el catálogo de la galería (`view/demo/manifest.json`).
 - [W-VIEW-04] La página de la vista y su demo llevan las marcas de precarga: el build escribe ahí el
   import map, los modulepreload y el registrador del plugin.
 - [W-ESTUDIO-01] El shell muestra tres piezas, en este orden: la figura (con su pie), la persona y
@@ -42,7 +42,7 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 
 - [HS-ESTUDIO-01] La vista tiene esta forma: `view/estudio/` con `index.html` y `README.md` (nada más);
   sus componentes (el shell y su barril `all.ts`) y sus datos (los `utils/`) en
-  `src/js/components/iswm/estudio/`; y su página en el playground, `demo/estudio/index.html`.
+  `src/js/components/iswm/estudio/`; y su página en el playground, `view/demo/estudio/index.html`.
 - [HS-ESTUDIO-02] Las dos páginas de la vista están en el build (`src/utils/build.ts`), con el
   shell y los tags que la vista pinta.
 - [HS-ESTUDIO-03] El shell tiene los cuatro archivos (`iswm-estudio-medios.ts`, `.scss`, `.md`,
@@ -62,7 +62,7 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
   `view/` (`agents/tests/vistas/vistas-y-demo.test.ts`).
 - [W-VIEW-03] El shell está en `VIEW_TAGS` y en el catálogo de la galería
   (`agents/tests/vistas/vistas-y-demo.test.ts`).
-- [W-VIEW-04] Las dos páginas (`view/estudio/index.html` y `demo/estudio/index.html`) llevan las marcas
+- [W-VIEW-04] Las dos páginas (`view/estudio/index.html` y `view/demo/estudio/index.html`) llevan las marcas
   de precarga (`agents/tests/vistas/vistas-y-demo.test.ts`).
 - [W-COMP-08] El shell tiene sus cuatro archivos, su ficha con las seis secciones y su demo con
   playground en la galería (`agents/tests/vistas/vistas-y-demo.test.ts`).

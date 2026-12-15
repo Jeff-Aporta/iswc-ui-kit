@@ -35,8 +35,8 @@ export default definirPruebas([
       for (const ext of ['.ts', '.scss', '.md', '.json']) {
         expect(`btn-ref${ext}`, existsSync(`${BASE}/btn-ref${ext}`), 'falta el fichero');
       }
-      const manifiesto = leer('demo/manifest.json');
-      expect('en el catalogo de la demo', manifiesto.includes('"iswc-btn-ref"'), 'falta su linea en demo/manifest.json');
+      const manifiesto = leer('view/demo/manifest.json');
+      expect('en el catalogo de la demo', manifiesto.includes('"iswc-btn-ref"'), 'falta su linea en view/demo/manifest.json');
     },
   },
   {

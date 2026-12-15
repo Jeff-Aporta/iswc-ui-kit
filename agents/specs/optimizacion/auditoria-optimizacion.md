@@ -145,13 +145,13 @@ de la demo, no de las vistas; y las vistas no cambian de peso). Lo que sí cambi
 
 | Qué | Antes | Ahora |
 | --- | --- | --- |
-| Precargas de CSS inútiles en `demo/index.html` | 3 | 0 |
+| Precargas de CSS inútiles en `view/demo/index.html` | 3 | 0 |
 | Modulos que la pagina carga tarde y NO venian precargados (el pie) | 1 por pagina | 0 |
-| Referencias a lo publicado sin `?v=` en `demo/index.html` | 3 | 0 |
+| Referencias a lo publicado sin `?v=` en `view/demo/index.html` | 3 | 0 |
 | Cumplimiento del contrato de rendimiento del kit | 3 incumplimientos | cumple |
 | `any` en `src/js` | 25 | 0 |
 
-**Aviso (preexistente, no de este encargo)**: la página `demo/index.html` **no llega a pintar** en este worktree: el
+**Aviso (preexistente, no de este encargo)**: la página `view/demo/index.html` **no llega a pintar** en este worktree: el
 registrador local no registra los tags que el loader del kit le pide (`iswcLoader.loadPlugin(iswc-ui-kit): iswuLoader.min.mjs
 no registró iswc-accordion-group, …`). Es el pin del kit (`4dd66f1b`), que es anterior al reparto en plugins: la demo
 necesita el kit que ya registra el plugin. Por eso las mediciones de este encargo son de vistas.
