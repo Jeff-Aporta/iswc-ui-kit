@@ -106,7 +106,8 @@ export const BUILTIN_THEMES = Object.freeze({
     activeLine: 'rgba(0, 0, 0, 0.22)',
     activeGutter: 'rgba(0, 0, 0, 0.22)',
     matchingBracket: '#ffeb3b',
-    comment: '#697098',
+    // Sobre el fondo del codigo (#1e2730) el comentario necesita 4.5:1: este tono da 5.05.
+    comment: '#8494c4',
     keyword: '#c792ea',
     string: '#c3e88d',
     number: '#f78c6c',

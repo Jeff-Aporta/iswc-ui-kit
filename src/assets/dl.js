@@ -15,5 +15,5 @@ await descargarIconos({
   roots: ['index.html', 'src', 'view'],
   // Ids que el barrido no ve: los pintan los componentes del kit (la galeria y el
   // playground), asi que sin ellos la demo los pide a la API de Iconify (CORS).
-  extra: ['mdi:code-tags-check', 'mdi:puzzle-outline', 'mdi:refresh'],
+  extra: ['mdi:chat', 'mdi:code-tags-check', 'mdi:puzzle-outline', 'mdi:refresh'],
 });
