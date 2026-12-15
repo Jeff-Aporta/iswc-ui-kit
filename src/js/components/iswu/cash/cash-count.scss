@@ -134,7 +134,9 @@
 .cerrar {
   padding: 0.5em 0.875em;
   font: inherit;
-  color: var(--iswc-cash-bg);
+  /* El texto del boton va sobre el acento: con el fondo de pagina puede quedar
+     en 3:1. El helper del kit elige blanco o negro segun el fondo. */
+  color: oklch(from var(--iswc-cash-accent) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
   background: var(--iswc-cash-accent);
   border: 0.0625em solid var(--iswc-cash-accent);
   border-radius: var(--iswc-cash-radius);

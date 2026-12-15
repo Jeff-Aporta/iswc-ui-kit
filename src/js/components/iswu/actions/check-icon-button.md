@@ -156,7 +156,7 @@ Documentación de cabecera preservada desde fuente:
 
 - [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 - [`../media/icon.js`](../media/icon.js)
-- [`./button.js`](./button.js) — la superficie pintada es un `<iswc-button variant="text">`;
+- La superficie pintada es un `<span>` decorativo (dentro de un control interactivo no puede haber nada enfocable: axe `nested-interactive`). El control accesible es el host (`role=button`, `tabindex`, teclado).
   el control accesible sigue siendo el host.
 
 Tags del módulo: `<iswc-check-icon-button>`.

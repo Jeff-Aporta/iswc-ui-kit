@@ -588,7 +588,7 @@ import { type SpeedDialEventos } from './schemas.ts';
     constructor() {
       super();
       this.shadowRoot!.innerHTML = /* html */ `
-        <a part="action" class="action" role="menuitem" tabindex="-1">
+        <a part="action" class="action" tabindex="-1">
           <span class="label"><slot></slot></span>
           <span class="ico"><slot name="icon"><iswc-icon icon="mdi:star-outline"></iswc-icon></slot></span>
         </a>
@@ -597,6 +597,9 @@ import { type SpeedDialEventos } from './schemas.ts';
     override connectedCallback(): void {
       const link = this.shadowRoot?.querySelector<HTMLAnchorElement>('a');
       if (!link) return;
+      // El <div role="menu"> del dial exige que sus HIJOS directos sean menuitem:
+      // el rol va en el host (el <a> interno queda como enlace, sin rol).
+      if (!this.hasAttribute('role')) this.setAttribute('role', 'menuitem');
       const href = this.getAttribute('href');
       if (href) link.setAttribute('href', href);
       const label = this.getAttribute('label');

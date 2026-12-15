@@ -50,7 +50,7 @@ import './code.js';
 ## Ejemplo mínimo
 
 ```html
-<iswc-code lang="javascript" line-numbers wrap
+<iswc-code data-language="javascript" line-numbers wrap
   value="const n = 1;&#10;console.log(n);"></iswc-code>
 ```
 
@@ -242,7 +242,7 @@ calcula por bloque contiguo, así que dos tablas separadas por prosa no se
 contaminan entre sí, y las líneas que no son `--stat` quedan intactas.
 
 ```html
-<iswc-code lang="commit" readonly compact wrap="false"
+<iswc-code data-language="commit" readonly compact wrap="false"
   value="src/app.js | 12 ++++----&#10;src/lib/parse.ts | 2 +-"></iswc-code>
 ```
 
@@ -316,7 +316,7 @@ Con `readonly` no hay caret ni línea activa; se puede seleccionar y copiar.
 ## Ejemplo avanzado
 
 ```html
-<iswc-code id="ed" lang="typescript" wrap line-numbers></iswc-code>
+<iswc-code id="ed" data-language="typescript" wrap line-numbers></iswc-code>
 <script type="module">
   const ed = document.getElementById('ed');
   ed.addEventListener('iswc-ready', () => {

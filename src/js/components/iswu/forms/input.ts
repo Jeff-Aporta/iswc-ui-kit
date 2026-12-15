@@ -167,10 +167,40 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
       super.actualizado();
       this.#anclar();
       this.#leerRanuras();
+      this.#nombreAccesible();
       this.#clearBtn?.setAttribute('aria-label', this.t('limpiar'));
       this.#toggleBtn?.setAttribute('label', this.t('mostrarContrasena'));
       this.#toggleBtn?.setAttribute('checked-label', this.t('ocultarContrasena'));
       this.estado('invalid', this.estadoChrome().invalido);
+    }
+
+    /**
+     * El <input> nativo necesita nombre accesible propio: con etiqueta visible lo
+     * aporta el <label for="input">; sin ella, el aria-label del host se reenvia
+     * (el host no tiene role: aria-label ahi esta prohibido) y, si tampoco hay,
+     * se usa el placeholder como nombre (el title NO sirve como nombre accesible).
+     */
+    #nombreAccesible(): void {
+      const nativo = this.#input;
+      if (!nativo) return;
+      const conEtiqueta = !!this.estadoChrome().etiqueta || this.#etiquetaSloteada;
+      // Sin etiqueta visible, el <label> oculto NO puede quedar asociado: axe lo
+      // marca como "explicit <label> that is hidden".
+      const etiqueta = this.shadowRoot?.getElementById('label');
+      if (etiqueta) {
+        if (conEtiqueta) etiqueta.setAttribute('for', 'input');
+        else etiqueta.removeAttribute('for');
+      }
+      const ariaHost = this.getAttribute('aria-label');
+      if (ariaHost) {
+        nativo.setAttribute('aria-label', ariaHost);
+        // El host no declara role: aria-label en el host es aria-prohibited-attr.
+        if (!this.hasAttribute('role')) this.removeAttribute('aria-label');
+      }
+      if (!conEtiqueta && !nativo.hasAttribute('aria-label')) {
+        const alt = this.getAttribute('placeholder') || this.getAttribute('name');
+        if (alt) nativo.setAttribute('aria-label', alt);
+      }
     }
 
     /** Los nodos de la vista ya pintada (la pinta el molde al conectar). */

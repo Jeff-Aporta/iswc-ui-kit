@@ -599,7 +599,7 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
       </button>
       <span class="checkbox" part="checkbox">
         <slot name="checkbox">
-          <iswc-checkbox aria-hidden="true"></iswc-checkbox>
+          <iswc-checkbox aria-hidden="true" tabindex="-1"></iswc-checkbox>
         </slot>
       </span>
       <span class="icon" part="icon" hidden><slot name="icon"></slot></span>

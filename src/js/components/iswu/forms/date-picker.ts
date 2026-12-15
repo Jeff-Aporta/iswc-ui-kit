@@ -63,9 +63,9 @@ import { type DatePickerEventos } from './schemas.ts';
         </div>
         <iswc-button variant="plain" pill class="nav-btn" data-nav="1">›</iswc-button>
       </div>
-      <div class="day-view">
-        <div class="weekdays" part="weekdays"></div>
-        <div class="grid" part="grid" role="grid"></div>
+      <div class="day-view" role="grid">
+        <div class="weekdays" part="weekdays" role="row"></div>
+        <div class="grid" part="grid" role="rowgroup"></div>
       </div>
       <iswc-month-calendar class="month-view" part="month-view" hidden></iswc-month-calendar>
       <iswc-year-calendar class="year-view" part="year-view" hidden></iswc-year-calendar>

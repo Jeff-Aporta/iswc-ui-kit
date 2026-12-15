@@ -286,7 +286,9 @@ import { type CarouselEventos } from './schemas.ts';
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-label', `Slide ${i + 1}`);
         btn.dataset.index = String(i);
-        btn.setAttribute('aria-controls', `${hostNs}-slide-${i}`);
+        // aria-controls debe apuntar a un id EXISTENTE (aria-valid-attr-value).
+        const destino = items[i]?.id;
+        if (destino) btn.setAttribute('aria-controls', destino);
         if (i === this.active) btn.setAttribute('aria-selected', 'true');
         btn.addEventListener('click', () => this.#goTo(i));
         this.#indicators.appendChild(btn);

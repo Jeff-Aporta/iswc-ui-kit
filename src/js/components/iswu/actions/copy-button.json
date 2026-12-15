@@ -327,7 +327,7 @@
             "            <iswc-copy-button from=\"my-phone\"></iswc-copy-button>",
             "          </div>",
             "          <div class=\"cluster\">",
-            "            <input id=\"my-input\" class=\"from-input\" type=\"text\" value=\"Texto del usuario\" />",
+            "            <input id=\"my-input\" class=\"from-input\" type=\"text\" value=\"Texto del usuario\" aria-label=\"Texto del usuario\" />",
             "            <iswc-copy-button from=\"my-input.value\"></iswc-copy-button>",
             "          </div>",
             "          <div class=\"cluster\">",

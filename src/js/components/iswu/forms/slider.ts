@@ -661,6 +661,8 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
           ? String(this.#ariaValueText(this.#displayValue(v), i))
           : this.#labelText(v, i));
         if (this.label) thumb.setAttribute('aria-label', `${this.label}${this.#values.length > 1 ? ` ${i + 1}` : ''}`);
+        // role="slider" necesita nombre accesible propio: sin `label`, se usa el valor.
+        else if (!thumb.hasAttribute('aria-label')) thumb.setAttribute('aria-label', thumb.getAttribute('aria-valuetext') || 'Valor');
         const bubble = thumb.querySelector<HTMLElement>('.value-label');
         if (bubble) bubble.textContent = this.#labelText(v, i);
       });

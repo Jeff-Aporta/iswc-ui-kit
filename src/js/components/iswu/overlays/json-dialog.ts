@@ -29,7 +29,7 @@ const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
   <iswc-dialog class="dialogo" part="dialogo" backdrop-variant="basic">
     <iswc-callout class="errores" part="errores" color="warning" role="alert" hidden><ul></ul></iswc-callout>
-    <iswc-code class="editor" part="editor" lang="json" placeholder="{}"></iswc-code>
+    <iswc-code class="editor" part="editor" data-language="json" placeholder="{}"></iswc-code>
     <iswc-button class="cerrar" slot="footer" variant="plain"></iswc-button>
     <iswc-button class="aplicar" slot="footer" variant="filled" color="brand"></iswc-button>
   </iswc-dialog>

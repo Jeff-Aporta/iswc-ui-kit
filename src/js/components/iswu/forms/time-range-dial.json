@@ -23,8 +23,14 @@
   ],
   "sections": [
     {
+      "id": "s0",
       "title": "Tamaños",
-      "html": "<div class=\"row\"><iswc-time-range-dial start=\"21:00\" end=\"06:00\"></iswc-time-range-dial><iswc-time-range-dial style=\"--iswc-dial-size:8em\" start=\"09:00\" end=\"18:00\"></iswc-time-range-dial><iswc-time-range-dial style=\"--iswc-dial-size:16em\" label=\"Auto VPS\" start=\"21:00\" end=\"06:00\"></iswc-time-range-dial></div>"
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"row\"><iswc-time-range-dial start=\"21:00\" end=\"06:00\"></iswc-time-range-dial><iswc-time-range-dial style=\"--iswc-dial-size:8em\" start=\"09:00\" end=\"18:00\"></iswc-time-range-dial><iswc-time-range-dial style=\"--iswc-dial-size:16em\" label=\"Auto VPS\" start=\"21:00\" end=\"06:00\"></iswc-time-range-dial></div>"
+        }
+      ]
     }
   ],
   "ficha": {

@@ -51,7 +51,7 @@ import css from 'iswc:css';
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
   <div part="root" class="root">
-    <textarea class="seed" part="seed" aria-hidden="true"></textarea>
+    <textarea class="seed" part="seed" aria-hidden="true" tabindex="-1"></textarea>
     <div class="editor-host" part="editor"></div>
     <iswc-tooltip part="tooltip" class="doc-tip" trigger="none" placement="top" distance="8"></iswc-tooltip>
   </div>
@@ -68,12 +68,12 @@ function isIswcTooltipEl(value: Element | null): value is IswcTooltipEl {
 
 // wrap, readonly, disabled, autofocus, compact, name y placeholder los declara su `@prop`.
 const OBSERVED = [
-  'lang', 'value', 'document', 'format', 'theme', 'theme-config',
+  'lang', 'data-language', 'value', 'document', 'format', 'theme', 'theme-config',
   'line-numbers', 'mode', 'tab-size', 'min-height',
 ];
 
 const PROP_UPGRADE = [
-  'lang', 'value', 'document', 'format-config', 'theme-config',
+  'data-language', 'value', 'document', 'format-config', 'theme-config',
   'line-numbers', 'wrap', 'readonly', 'disabled', 'autofocus', 'compact',
   'mode', 'tab-size', 'name', 'placeholder', 'min-height', 'marks',
 ];
@@ -143,6 +143,13 @@ class IswcCode extends IswcReactive {
   }
 
   override onConnected(): void {
+    // Puente (2026-12-14): el atributo legacy `lang` migra a `data-language`
+    // (el host ya declara `lang` en el marcado, antes de que existiera el puente).
+    const legacy = this.getAttribute('lang');
+    if (legacy != null && legacy !== '') {
+      this.setAttribute('data-language', legacy);
+      this.removeAttribute('lang');
+    }
     upgradeProperties(this, PROP_UPGRADE);
     this.#syncThemeFromPage();
     this.#syncLayoutDom();
@@ -175,6 +182,14 @@ class IswcCode extends IswcReactive {
         if (value != null) this.setDocument(value);
         break;
       case 'lang':
+        // Puente (2026-12-14): `lang` no es BCP-47 valido para estos lenguajes
+        // (html, json, diff...) y el host lo declaraba. Se migra a `data-language`.
+        if (value != null && value !== '') {
+          this.setAttribute('data-language', value);
+          this.removeAttribute('lang');
+        }
+        break;
+      case 'data-language':
         this.#applyLang();
         break;
       case 'format':
@@ -226,8 +241,8 @@ class IswcCode extends IswcReactive {
     this.#setValue(v == null ? '' : String(v), true);
   }
 
-  override get lang(): string { return this.getAttribute('lang') || 'javascript'; }
-  override set lang(v: string) { setStringAttr(this, 'lang', v || 'javascript'); }
+  override get lang(): string { return this.getAttribute('data-language') || 'javascript'; }
+  override set lang(v: string) { setStringAttr(this, 'data-language', v || 'javascript'); }
 
   get lineNumbers(): boolean {
     // Inline / compact (snippets de docs): sin números salvo petición explícita.
@@ -620,9 +635,11 @@ class IswcCode extends IswcReactive {
     const lines = (text ?? '').split('\n').length;
     const scroll = document.createElement('div');
     scroll.className = 'ic-scroll';
+    // Region desplazable sin contenido enfocable: debe ser alcanzable con teclado.
+    scroll.setAttribute('tabindex', '0');
     const pre = document.createElement('pre');
     pre.className = 'ic-native';
-    pre.setAttribute('aria-label', `Código en ${lang}, ${lines} ${lines === 1 ? 'línea' : 'líneas'}`);
+    // role="code" no admite aria-label (aria-prohibited-attr): el nombre vive en el host.
     pre.setAttribute('role', 'code');
     const { lines: painted } = this.#paintLines(pre, text, true);
     scroll.append(pre);
@@ -876,7 +893,6 @@ class IswcCode extends IswcReactive {
     this.estado('readonly', this.readonly);
     this.toggleAttribute('data-disabled', this.disabled);
     this.toggleAttribute('data-readonly', this.readonly);
-    this.setAttribute('aria-readonly', this.readonly ? 'true' : 'false');
     if (this.disabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');
   }
