@@ -28,10 +28,7 @@ import { type SignatureEventos } from './schemas.ts';
 
   const OBSERVED = ['width', 'height', 'pen-color', 'line-width', 'background', 'hint'];
 
-  interface Point {
-    x: number;
-    y: number;
-  }
+type Point = { x: number; y: number; }
   type Stroke = Point[];
 
   class IswcSignature extends IswcElement {

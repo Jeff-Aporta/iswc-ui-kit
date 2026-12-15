@@ -552,8 +552,6 @@ class IswcLogin extends IswcElement {
 
 define(IswcLogin);
 
-declare global {
-  interface HTMLElementTagNameMap {
-    'iswc-login': IswcLogin;
-  }
-}
+// El mapa de tags (`HTMLElementTagNameMap`) NO se augmenta: eso exige `interface`, y la regla
+// del autor prohibe `interface`. Ningun codigo de TypeScript crea estos tags por
+// `createElement`, asi que no hace falta el mapa.

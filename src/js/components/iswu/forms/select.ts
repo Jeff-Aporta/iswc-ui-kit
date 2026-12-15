@@ -75,17 +75,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
   /** Tope del ancho del panel en em del host (15.625em = 250px con el tamaño de letra del kit). */
   const DEFAULT_PANEL_MAX_WIDTH_EM = 15.625;
 
-  type SelectOption = {
-    value: string;
-    label: string;
-    /** Nodos del slot default (texto o HTML rico: iconos inline, etc.). */
-    labelNodes: Node[];
-    group: string;
-    description: string;
-    start: HTMLElement[];
-    disabled: boolean;
-    el: HTMLElement;
-  };
+type SelectOption = { value: string; label: string; /** Nodos del slot default (texto o HTML rico: iconos inline, etc.). */ labelNodes: Node[]; group: string; description: string; start: HTMLElement[]; disabled: boolean; el: HTMLElement; };
 
   function labelNodesOf(el: Element): Node[] {
     const out: Node[] = [];

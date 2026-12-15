@@ -522,8 +522,14 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
       if (idx === -1) return;
       let next = -1;
       switch (e.key) {
-        case 'ArrowDown': next = Math.min(idx + 1, visible.length - 1); e.preventDefault(); break;
-        case 'ArrowUp': next = Math.max(idx - 1, 0); e.preventDefault(); break;
+        case 'ArrowDown':
+          next = Math.min(idx + 1, visible.length - 1);
+          e.preventDefault();
+          break;
+        case 'ArrowUp':
+          next = Math.max(idx - 1, 0);
+          e.preventDefault();
+          break;
         case 'ArrowRight':
           if (item.hasAttribute('expanded')) {
             next = Math.min(idx + 1, visible.length - 1);
@@ -543,8 +549,14 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
           }
           e.preventDefault();
           break;
-        case 'Home': next = 0; e.preventDefault(); break;
-        case 'End': next = visible.length - 1; e.preventDefault(); break;
+        case 'Home':
+          next = 0;
+          e.preventDefault();
+          break;
+        case 'End':
+          next = visible.length - 1;
+          e.preventDefault();
+          break;
         case ' ':
         case 'Enter':
           this.#select(item);

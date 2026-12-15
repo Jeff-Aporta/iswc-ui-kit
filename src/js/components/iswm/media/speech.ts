@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/media/speech.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { type SpeechRecognitionEvent, type SpeechRecognitionErrorEvent, type SpeechRecognitionInstance, type SpeechRecognitionCtor, type SpeechRecognitionConstructorBag, type SpeechEventos } from './schemas.ts';
+import { type SpeechRecognitionEvent, type SpeechRecognitionErrorEvent, type SpeechRecognitionInstance, type SpeechRecognitionCtor, type SpeechEventos } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -25,7 +25,10 @@ import css from 'iswc:css';
 // sólo el subset que el componente usa para que `rec.lang = 'es-ES'` typecheckee.
 
 declare global {
-  interface Window extends SpeechRecognitionConstructorBag { }
+  // Los constructores cuelgan de la ventana: se declaran como variables globales
+  // (`var`) porque la `Window` de la libreria no se puede redeclarar con `type`.
+  var SpeechRecognition: SpeechRecognitionCtor | undefined;
+  var webkitSpeechRecognition: SpeechRecognitionCtor | undefined;
 }
 
 (() => {

@@ -446,7 +446,8 @@ import css from 'iswc:css';
       const monthStart = new Date(this.#cursor.getFullYear(), this.#cursor.getMonth(), 1);
       const monthEnd = new Date(this.#cursor.getFullYear(), this.#cursor.getMonth() + 1, 0);
       const offset = (monthStart.getDay() - firstDay + 7) % 7;
-      const start = new Date(monthStart); start.setDate(start.getDate() - offset);
+      const start = new Date(monthStart);
+      start.setDate(start.getDate() - offset);
       const totalDays = Math.ceil((offset + monthEnd.getDate()) / 7) * 7;
       const today = new Date();
       const wd = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
@@ -455,7 +456,8 @@ import css from 'iswc:css';
       let html = `<div class="month">`;
       for (let i = 0; i < 7; i++) html += `<div class="wk-head">${dayOffset(i)}</div>`;
       for (let i = 0; i < totalDays; i++) {
-        const d = new Date(start); d.setDate(start.getDate() + i);
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
         const iso = ymd(d);
         const inMonth = d.getMonth() === this.#cursor.getMonth();
         const isToday = sameDay(d, today);
@@ -479,7 +481,8 @@ import css from 'iswc:css';
       // inicio de la semana
       const day = refDate.getDay();
       const offset = (day - firstDay + 7) % 7;
-      const weekStart = new Date(refDate); weekStart.setDate(refDate.getDate() - offset);
+      const weekStart = new Date(refDate);
+      weekStart.setDate(refDate.getDate() - offset);
       const daysCount = view === 'week' ? 7 : 1;
       const headerDay = (i: number): Date => {
         const d = new Date(weekStart);
@@ -548,8 +551,10 @@ import css from 'iswc:css';
     if (view === 'week') {
       const day = d.getDay();
       const offset = (day + 6) % 7;
-      const start = new Date(d); start.setDate(d.getDate() - offset);
-      const end = new Date(start); end.setDate(start.getDate() + 6);
+      const start = new Date(d);
+      start.setDate(d.getDate() - offset);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
       const fmt: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short' };
       return `${start.toLocaleDateString(locale, fmt)} – ${end.toLocaleDateString(locale, fmt)}`;
     }

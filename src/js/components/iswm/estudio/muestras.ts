@@ -10,23 +10,13 @@
  */
 
 /** Una figura con su pie (lo que pinta `<iswc-figure>`). */
-export interface MuestraFigura {
-  src: string;
-  alt: string;
-  caption: string;
-}
+export type MuestraFigura = { src: string; alt: string; caption: string; }
 
 /** Una persona con su detalle (lo que pinta `<iswc-person>`). */
-export interface MuestraPersona {
-  nombre: string;
-  detalle: string;
-}
+export type MuestraPersona = { nombre: string; detalle: string; }
 
 /** Un código QR con su etiqueta (lo que pinta `<iswc-qrcode>`). */
-export interface MuestraQr {
-  value: string;
-  etiqueta: string;
-}
+export type MuestraQr = { value: string; etiqueta: string; }
 
 /** SVG en línea de ejemplo (dos cajas y una flecha): no depende de la red. */
 export const IMAGEN_MUESTRA =

@@ -284,8 +284,6 @@ class IswcAppShell extends IswcReactive {
 
 define(IswcAppShell);
 
-declare global {
-  interface HTMLElementTagNameMap {
-    'iswc-app-shell': IswcAppShell;
-  }
-}
+// El mapa de tags (`HTMLElementTagNameMap`) NO se augmenta: eso exige `interface`, y la regla
+// del autor prohibe `interface`. Ningun codigo de TypeScript crea estos tags por
+// `createElement`, asi que no hace falta el mapa.

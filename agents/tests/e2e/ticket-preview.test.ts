@@ -17,13 +17,7 @@ const PAGINA = new URL('view/ticket-preview/index.html', BASE).href;
 type Navegador = Awaited<ReturnType<typeof chromium.launch>>;
 type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
-type ItemVista = {
-  cantidad: string;
-  nombre: string;
-  comensal: string;
-  importe: string;
-  nota: string;
-};
+type ItemVista = { cantidad: string; nombre: string; comensal: string; importe: string; nota: string; };
 
 let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;

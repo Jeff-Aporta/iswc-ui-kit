@@ -21,14 +21,7 @@ export type CodigoError = 'obligatorio' | 'fecha' | 'hora' | 'personas' | 'notas
 export type ErroresReserva = Partial<Record<CampoReserva, CodigoError>>;
 
 /** Una opcion de una lista (la mesa, el turno o el cliente). */
-export type OpcionReserva = {
-  /** El identificador de la opcion (lo que se guarda). */
-  id: string;
-  /** El texto que se ve. */
-  texto: string;
-  /** El detalle (el sector de la mesa, el telefono del cliente). */
-  detalle: string;
-};
+export type OpcionReserva = { /** El identificador de la opcion (lo que se guarda). */ id: string; /** El texto que se ve. */ texto: string; /** El detalle (el sector de la mesa, el telefono del cliente). */ detalle: string; };
 
 /** Los campos del formulario, en el orden en que se ven. */
 export const CAMPOS_RESERVA: readonly CampoReserva[] = ['fecha', 'hora', 'mesa', 'turno', 'cliente', 'personas', 'notas'];

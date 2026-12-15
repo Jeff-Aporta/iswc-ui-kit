@@ -7,24 +7,10 @@
  */
 
 /** La ficha de una integración (la fila de la tabla `integraciones`). */
-export type Integracion = {
-  id: string;
-  proveedor: string;
-  pais: string;
-  categoria: string;
-  estado: string;
-  descripcion: string;
-  version: string;
-  documentacion: string;
-  secretRef: string;
-};
+export type Integracion = { id: string; proveedor: string; pais: string; categoria: string; estado: string; descripcion: string; version: string; documentacion: string; secretRef: string; };
 
 /** Los tres filtros del catálogo. */
-export type FiltroIntegraciones = {
-  pais: string;
-  categoria: string;
-  estado: string;
-};
+export type FiltroIntegraciones = { pais: string; categoria: string; estado: string; };
 
 /** Los estados que puede tener una integración. */
 export const ESTADOS_INTEGRACION = ['activa', 'pendiente', 'error'] as const;

@@ -46,13 +46,7 @@ export type AiZona = HTMLElement & { files: { file: File }[] };
 export type AiSerie = { etiqueta: string; valor: number };
 
 /** Un mensaje de la conversación: lo pregunta la persona o lo responde el asistente. */
-export type AiMensaje = {
-  id: string;
-  rol: 'persona' | 'asistente';
-  texto: string;
-  series: AiSerie[];
-  fecha: number;
-};
+export type AiMensaje = { id: string; rol: 'persona' | 'asistente'; texto: string; series: AiSerie[]; fecha: number; };
 
 export type AiToolResultadoDetalle = { herramienta: string; salida: Salida; entrada: Entrada };
 export type AiToolErrorDetalle = { herramienta: string; mensaje: string };
@@ -60,12 +54,7 @@ export type AiToolPreguntaDetalle = { pregunta: string };
 export type AiToolRespuestaDetalle = { pregunta: string; texto: string; series: AiSerie[] };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type AiToolEventos = {
-  'iswc-ai-result': { herramienta: string; salida: unknown; entrada: unknown };
-  'iswc-ai-error': { herramienta: string; mensaje: string };
-  'iswc-ai-pregunta': { pregunta: string };
-  'iswc-ai-answer': { pregunta: string; texto: string; series: AiSerie[] };
-};
+export type AiToolEventos = { 'iswc-ai-result': { herramienta: string; salida: unknown; entrada: unknown }; 'iswc-ai-error': { herramienta: string; mensaje: string }; 'iswc-ai-pregunta': { pregunta: string }; 'iswc-ai-answer': { pregunta: string; texto: string; series: AiSerie[] }; };
 
 /**
  * ai-chat-panel.schemas.ts — tipos de `<iswc-ai-chat-panel>`.
@@ -90,11 +79,7 @@ export type AiChatRespuestaDetalle = { pregunta: string; texto: string; series: 
 export type AiChatErrorDetalle = { mensaje: string };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type AiChatEventos = {
-  'iswc-ai-chat-question': AiChatPreguntaDetalle;
-  'iswc-ai-chat-answer': AiChatRespuestaDetalle;
-  'iswc-ai-chat-error': AiChatErrorDetalle;
-};
+export type AiChatEventos = { 'iswc-ai-chat-question': AiChatPreguntaDetalle; 'iswc-ai-chat-answer': AiChatRespuestaDetalle; 'iswc-ai-chat-error': AiChatErrorDetalle; };
 
 /**
  * avatar.schemas.ts — tipos de `<iswc-avatar>`.
@@ -111,20 +96,13 @@ export type AvatarEventos = { 'iswc-error': undefined };
  */
 
 /** Código detectado por BarcodeDetector. */
-export type DetectedBarcode = {
-  rawValue: string;
-  format: string;
-};
+export type DetectedBarcode = { rawValue: string; format: string; };
 
 /** Instancia creada por BarcodeDetector. */
-type BarcodeDetectorInstance = {
-  detect(source: CanvasImageSource): Promise<DetectedBarcode[]>;
-};
+type BarcodeDetectorInstance = { detect(source: CanvasImageSource): Promise<DetectedBarcode[]>; };
 
 /** Constructor de BarcodeDetector. */
-export type BarcodeDetectorCtor = {
-  new (init?: { formats?: string[] }): BarcodeDetectorInstance;
-};
+export type BarcodeDetectorCtor = { new (init?: { formats?: string[] }): BarcodeDetectorInstance; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type BarcodeScannerEventos = { 'iswc-error': { message: string }; 'iswc-detect': { barcodes: DetectedBarcode[]; rawValue: string; format: string } };
@@ -308,32 +286,16 @@ export type PersonProps = z.infer<typeof PersonPropsSchema>;
  */
 
 /** Instancia creada por la factoría de qrcode-generator. */
-export type QRInstance = {
-  addData(data: string): void;
-  make(): void;
-  getModuleCount(): number;
-  isDark(row: number, column: number): boolean;
-};
+export type QRInstance = { addData(data: string): void; make(): void; getModuleCount(): number; isDark(row: number, column: number): boolean; };
 
 /** Factoría de qrcode-generator: tipo de QR y nivel de corrección. */
-export type QRLib = {
-  (typeNumber: number, errorCorrectionLevel: string): QRInstance;
-};
+export type QRLib = { (typeNumber: number, errorCorrectionLevel: string): QRInstance; };
 
 /** El estado del QR: vivo, caducado (pasó la fecha), revocado (caducado a propósito) o vacío. */
 export type QrcodeEstado = 'activo' | 'caducado' | 'revocado' | 'vacio';
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type QrcodeEventos = {
-  'iswc-render': { svg: SVGElement };
-  'iswc-qrcode-estado': {
-    estado: QrcodeEstado;
-    modo: string;
-    codigo: string;
-    contenido: string;
-    caduca: number | null;
-  };
-};
+export type QrcodeEventos = { 'iswc-render': { svg: SVGElement }; 'iswc-qrcode-estado': { estado: QrcodeEstado; modo: string; codigo: string; contenido: string; caduca: number | null; }; };
 
 /**
  * speech.ts — Tipos del subset de Web Speech API que usa `<iswc-speech>`.
@@ -343,52 +305,21 @@ export type QrcodeEventos = {
  * compartan exactamente el mismo modelo.
  */
 
-type SpeechRecognitionAlternative = {
-  readonly transcript: string;
-  readonly confidence: number;
-};
+type SpeechRecognitionAlternative = { readonly transcript: string; readonly confidence: number; };
 
-type SpeechRecognitionResult = {
-  readonly isFinal: boolean;
-  readonly length: number;
-  readonly [index: number]: SpeechRecognitionAlternative;
-};
+type SpeechRecognitionResult = { readonly isFinal: boolean; readonly length: number; readonly [index: number]: SpeechRecognitionAlternative; };
 
-type SpeechRecognitionResultList = {
-  readonly length: number;
-  readonly [index: number]: SpeechRecognitionResult;
-};
+type SpeechRecognitionResultList = { readonly length: number; readonly [index: number]: SpeechRecognitionResult; };
 
-export type SpeechRecognitionEvent = Event & {
-  readonly resultIndex: number;
-  readonly results: SpeechRecognitionResultList;
-};
+export type SpeechRecognitionEvent = Event & { readonly resultIndex: number; readonly results: SpeechRecognitionResultList; };
 
-export type SpeechRecognitionErrorEvent = Event & {
-  readonly error: string;
-  readonly message?: string;
-};
+export type SpeechRecognitionErrorEvent = Event & { readonly error: string; readonly message?: string; };
 
-export type SpeechRecognitionInstance = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((ev: SpeechRecognitionEvent) => void) | null;
-  onerror: ((ev: SpeechRecognitionErrorEvent) => void) | null;
-  onend: (() => void) | null;
-  start(): void;
-  stop(): void;
-  abort?(): void;
-};
+export type SpeechRecognitionInstance = { lang: string; continuous: boolean; interimResults: boolean; onresult: ((ev: SpeechRecognitionEvent) => void) | null; onerror: ((ev: SpeechRecognitionErrorEvent) => void) | null; onend: (() => void) | null; start(): void; stop(): void; abort?(): void; };
 
-export type SpeechRecognitionCtor = {
-  new (): SpeechRecognitionInstance;
-};
+export type SpeechRecognitionCtor = { new (): SpeechRecognitionInstance; };
 
-export type SpeechRecognitionConstructorBag = {
-  SpeechRecognition?: SpeechRecognitionCtor;
-  webkitSpeechRecognition?: SpeechRecognitionCtor;
-};
+export type SpeechRecognitionConstructorBag = { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type SpeechEventos = { 'iswc-error': { message: string }; 'iswc-result': { transcript: string; isFinal: boolean }; 'iswc-speak-end': undefined };

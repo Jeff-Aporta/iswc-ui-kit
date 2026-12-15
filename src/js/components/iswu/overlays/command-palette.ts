@@ -59,19 +59,7 @@ import { type CommandPaletteEventos } from './schemas.ts';
 
   const OBSERVED = ['hotkey', 'placeholder', 'max-results', 'empty-text'];
 
-  interface Command {
-    id: string;
-    title?: string;
-    group?: string;
-    icon?: string;
-    hint?: string;
-    keys?: string | string[];
-    shortcut?: string | string[];
-    hotkey?: string | string[];
-    keywords?: string[];
-    disabled?: boolean;
-    run?: () => void;
-  }
+type Command = { id: string; title?: string; group?: string; icon?: string; hint?: string; keys?: string | string[]; shortcut?: string | string[]; hotkey?: string | string[]; keywords?: string[]; disabled?: boolean; run?: () => void; }
 
   /** Letras/numeros previos a la query (LIFO). Solo memoria de la sesion. */
   type History = string[];

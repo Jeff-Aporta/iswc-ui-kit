@@ -17,12 +17,7 @@ export const DEFAULT_BASE = 'iswc-shift-prices';
 export const MINUTOS_DIA = 1440;
 
 /** El contexto en el que se mira si una regla aplica (el turno y la hora). */
-export type PriceContext = {
-  /** El turno que se esta cobrando (vacio = ninguno). */
-  shift: string;
-  /** La hora (`HH:MM`) que se esta cobrando (vacia = ninguna). */
-  time: string;
-};
+export type PriceContext = { /** El turno que se esta cobrando (vacio = ninguno). */ shift: string; /** La hora (`HH:MM`) que se esta cobrando (vacia = ninguna). */ time: string; };
 
 /** Un texto limpio (sin los espacios de los bordes). */
 function texto(value: unknown): string {

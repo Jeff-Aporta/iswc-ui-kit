@@ -71,12 +71,7 @@ const ENTIDAD_MESAS = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = {
-  abrir(): Promise<void>;
-  listar(plural: string): Promise<Record<string, unknown>[]>;
-  insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>;
-  actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
-};
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
 /** Las teclas que mueven una mesa (el paso va en el sentido de la flecha). */
 const DIRECCIONES: Record<string, [number, number]> = {

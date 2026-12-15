@@ -64,21 +64,9 @@ import { type TreeViewEventos } from './schemas.ts';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-    insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>;
-    actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
-  type Nodo = {
-    id: string;
-    etiqueta: string;
-    tipo: string;
-    padre: string | null;
-    orden: number;
-    estado: string | null;
-  };
+type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; orden: number; estado: string | null; };
 
   const PLANTILLA = document.createElement('template');
   PLANTILLA.innerHTML = /* html */ `

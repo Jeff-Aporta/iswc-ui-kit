@@ -535,9 +535,6 @@ class IswcLoginDropdown extends IswcSessionMenu {
 
 define(IswcLoginDropdown, true);
 
-declare global {
-  interface HTMLElementTagNameMap {
-    'iswc-session-menu': IswcSessionMenu;
-    'iswc-login-dropdown': IswcLoginDropdown;
-  }
-}
+// El mapa de tags (`HTMLElementTagNameMap`) NO se augmenta: eso exige `interface`, y la regla
+// del autor prohibe `interface`. Ningun codigo de TypeScript crea estos tags por
+// `createElement`, asi que no hace falta el mapa.

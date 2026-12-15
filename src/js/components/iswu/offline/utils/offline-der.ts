@@ -31,11 +31,7 @@ export const ENTIDADES_CONEXION = [
 ];
 
 /** El estado de conexion que se lee de la base de datos. */
-export type EstadoGuardado = {
-  estado: EstadoConexion;
-  pendientes: number;
-  actualizado: string;
-};
+export type EstadoGuardado = { estado: EstadoConexion; pendientes: number; actualizado: string; };
 
 /** El estado de conexion de una fila de la base de datos. */
 export function estadoDeFila(fila: Record<string, unknown>): EstadoGuardado {

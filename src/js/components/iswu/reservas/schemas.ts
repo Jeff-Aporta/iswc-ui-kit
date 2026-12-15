@@ -15,16 +15,7 @@
 /** Los eventos del componente: `declare static events` en la clase. */
 import type { Reserva } from '../forms/schemas.ts';
 import type { CampoReserva } from './utils/reservation-form.js';
-export type ReservationBoardEventos = {
-  /** Las reservas del día se cargaron: el día y cuántas hay. */
-  'iswc-reservation-load': { fecha: string; total: number };
-  /** Se eligió una reserva: su id y la reserva. */
-  'iswc-reservation-open': { id: string; reserva: Reserva };
-  /** Se cerró la ficha de una reserva: su id. */
-  'iswc-reservation-close': { id: string };
-  /** Cambió el estado de una reserva: su id y el estado nuevo. */
-  'iswc-reservation-change': { id: string; estado: string };
-};
+export type ReservationBoardEventos = { /** Las reservas del día se cargaron: el día y cuántas hay. */ 'iswc-reservation-load': { fecha: string; total: number }; /** Se eligió una reserva: su id y la reserva. */ 'iswc-reservation-open': { id: string; reserva: Reserva }; /** Se cerró la ficha de una reserva: su id. */ 'iswc-reservation-close': { id: string }; /** Cambió el estado de una reserva: su id y el estado nuevo. */ 'iswc-reservation-change': { id: string; estado: string }; };
 
 /**
  * reservation-form.schemas.ts — los tipos de `<iswc-reservation-form>`.
@@ -34,15 +25,4 @@ export type ReservationBoardEventos = {
 export type ModoReserva = 'alta' | 'edicion';
 
 /** Los eventos del componente: `declare static events` en la clase. */
-export type ReservationFormEventos = {
-  /** Se envio el formulario y la reserva es valida. */
-  'iswc-reservation-submit': { reserva: Reserva; modo: ModoReserva };
-  /** Se cancelo el formulario (la reserva vuelve a como estaba). */
-  'iswc-reservation-cancel': { id: string };
-  /** Cambio un campo del formulario. */
-  'iswc-reservation-change': { campo: CampoReserva; valor: string; reserva: Reserva };
-  /** La reserva se guardo en la base de datos del navegador. */
-  'iswc-reservation-save': { reserva: Reserva };
-  /** Se quiso enviar el formulario con campos que faltan o estan mal. */
-  'iswc-reservation-invalid': { campos: CampoReserva[] };
-};
+export type ReservationFormEventos = { /** Se envio el formulario y la reserva es valida. */ 'iswc-reservation-submit': { reserva: Reserva; modo: ModoReserva }; /** Se cancelo el formulario (la reserva vuelve a como estaba). */ 'iswc-reservation-cancel': { id: string }; /** Cambio un campo del formulario. */ 'iswc-reservation-change': { campo: CampoReserva; valor: string; reserva: Reserva }; /** La reserva se guardo en la base de datos del navegador. */ 'iswc-reservation-save': { reserva: Reserva }; /** Se quiso enviar el formulario con campos que faltan o estan mal. */ 'iswc-reservation-invalid': { campos: CampoReserva[] }; };

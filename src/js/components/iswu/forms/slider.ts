@@ -815,13 +815,25 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
       switch (e.key) {
         case 'ArrowLeft':
-        case 'ArrowDown': delta = -unit; break;
+        case 'ArrowDown':
+          delta = -unit;
+          break;
         case 'ArrowRight':
-        case 'ArrowUp': delta = unit; break;
-        case 'PageDown': delta = -big; break;
-        case 'PageUp': delta = big; break;
-        case 'Home': absolute = min; break;
-        case 'End': absolute = max; break;
+        case 'ArrowUp':
+          delta = unit;
+          break;
+        case 'PageDown':
+          delta = -big;
+          break;
+        case 'PageUp':
+          delta = big;
+          break;
+        case 'Home':
+          absolute = min;
+          break;
+        case 'End':
+          absolute = max;
+          break;
         default: return;
       }
 

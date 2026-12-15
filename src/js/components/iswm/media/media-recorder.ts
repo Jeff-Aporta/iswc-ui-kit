@@ -104,7 +104,8 @@ import { type MediaRecorderEventos } from './schemas.ts';
       if (this.hasAttribute('disabled')) return;
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        if (this.#rec) this.stop(); else this.start();
+        if (this.#rec) this.stop();
+        else this.start();
       }
     };
 

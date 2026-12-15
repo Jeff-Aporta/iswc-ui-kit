@@ -95,12 +95,7 @@ const ENTITY_SELECTION = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = {
-  abrir(): Promise<void>;
-  listar(plural: string): Promise<Record<string, unknown>[]>;
-  insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>;
-  actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
-};
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
 /** Lo que se guarda de cada extra tocado (si está elegido y su nota). */
 type EstadoExtra = { selected: boolean; note: string };

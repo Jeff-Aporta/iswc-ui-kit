@@ -17,16 +17,7 @@ const PAGINA = new URL('view/tips-input/index.html', BASE).href;
 type Navegador = Awaited<ReturnType<typeof chromium.launch>>;
 type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
-type Detalle = {
-  mode: 'percent' | 'amount';
-  percent: number;
-  amount: number;
-  base: number;
-  total: number;
-  currency: string;
-  decimals: number;
-  formatted: string;
-};
+type Detalle = { mode: 'percent' | 'amount'; percent: number; amount: number; base: number; total: number; currency: string; decimals: number; formatted: string; };
 
 let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;

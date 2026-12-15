@@ -35,10 +35,7 @@ export type ModalBaseEventos = { 'iswc-show': Record<string, never>; 'iswc-after
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DialogEventos = ModalBaseEventos & {
-  'iswc-dialog-confirm': { trigger: HTMLElement | null };
-  'iswc-dialog-cancel': { trigger: HTMLElement | null };
-};
+export type DialogEventos = ModalBaseEventos & { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; };
 
 /**
  * doc-demo.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -78,28 +75,13 @@ export type DrawerEventos = ModalBaseEventos;
  */
 
 /** Una mesa del plano: su número, su sector, su estado y dónde está (en % del plano). */
-export type Mesa = {
-  id: string;
-  numero: string;
-  sector: string;
-  estado: string;
-  x: number;
-  y: number;
-  capacidad?: number;
-};
+export type Mesa = { id: string; numero: string; sector: string; estado: string; x: number; y: number; capacidad?: number; };
 
 /** Un sector del salón (los del filtro). */
-export type Sector = {
-  id: string;
-  nombre: string;
-};
+export type Sector = { id: string; nombre: string; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type FloorPlanEventos = {
-  'iswc-floor-plan-move': { id: string; x: number; y: number; sector: string };
-  'iswc-floor-plan-state': { id: string; estado: string; anterior: string | null };
-  'iswc-floor-plan-filter': { sector: string };
-};
+export type FloorPlanEventos = { 'iswc-floor-plan-move': { id: string; x: number; y: number; sector: string }; 'iswc-floor-plan-state': { id: string; estado: string; anterior: string | null }; 'iswc-floor-plan-filter': { sector: string }; };
 
 /**
  * login.schemas.ts — `accounts` y `sessions` de <iswc-login>.
@@ -142,14 +124,7 @@ export type LoginEventos = { 'iswc-remember-change': { remember: boolean }; 'isw
  * El preview hace `querySelector<MainEl>('iswc-main')`: el tipo tiene que
  * ser un elemento real (hereda `scrollTop` y `addEventListener` de `Element`).
  */
-export type MainEl = HTMLElement & {
-  /** Sube el scroll del contenedor a 0. */
-  scrollToTop: (opts?: ScrollToOptions) => void;
-  /** Guarda la posición actual en el storage del kit. */
-  saveScroll: () => void;
-  /** Borra la posición guardada. */
-  clearRememberedScroll: () => void;
-};
+export type MainEl = HTMLElement & { /** Sube el scroll del contenedor a 0. */ scrollToTop: (opts?: ScrollToOptions) => void; /** Guarda la posición actual en el storage del kit. */ saveScroll: () => void; /** Borra la posición guardada. */ clearRememberedScroll: () => void; };
 
 /**
  * page-header.schemas.ts — props de `<iswc-page-header>`.
@@ -179,10 +154,7 @@ export type PageHeaderProps = z.infer<typeof PageHeaderPropsSchema>;
  * con `?.`: un drawer sin esos métodos sigue siendo un HTMLElement válido
  * (y el código cae al `setAttribute('open','')` de siempre).
  */
-export type DrawerEl = HTMLElement & {
-  show?: () => void;
-  hide?: () => void;
-};
+export type DrawerEl = HTMLElement & { show?: () => void; hide?: () => void; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type PreviewComponentEventos = { 'iswc-preview-ready': { tag: string } };
@@ -239,9 +211,7 @@ export type ControlPanel = z.infer<typeof ControlPanelSchema>;
  * ahí las opciones son siempre objetos: este tipo dice exactamente eso,
  * en vez de dejar que el consumidor tenga que Narrowar la unión.
  */
-export type ControlPanelEnriquecido = Omit<ControlPanel, 'options'> & {
-  options?: OpcionPanel[];
-};
+export type ControlPanelEnriquecido = Omit<ControlPanel, 'options'> & { options?: OpcionPanel[]; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type PreviewControlsEventos = { 'iswc-controls-change': { def: unknown; valor: unknown } };
@@ -261,62 +231,22 @@ export type ScrollspyEventos = { 'iswc-deactivated': { id: string; link: HTMLEle
 export type EstadoMesaPanel = 'libre' | 'ocupada';
 
 /** La mesa del panel: su número, su sector, su estado y el garzón que la atiende. */
-export type MesaPanel = {
-  id: string;
-  numero: string;
-  capacidad: number;
-  sector: string;
-  estado: EstadoMesaPanel;
-  garzonId: string;
-};
+export type MesaPanel = { id: string; numero: string; capacidad: number; sector: string; estado: EstadoMesaPanel; garzonId: string; };
 
 /** Un comensal sentado en la mesa. */
-export type ComensalPanel = {
-  id: string;
-  nombre: string;
-};
+export type ComensalPanel = { id: string; nombre: string; };
 
 /** Una línea de la cuenta de un comensal (la misma forma que una línea del carrito). */
-export type LineaCuenta = {
-  id: string;
-  comensalId: string;
-  nombre: string;
-  precio: number;
-  cantidad: number;
-  descuento: number;
-};
+export type LineaCuenta = { id: string; comensalId: string; nombre: string; precio: number; cantidad: number; descuento: number; };
 
 /** Un garzón (a quien se le puede asignar la mesa). */
-export type Garzon = {
-  id: string;
-  nombre: string;
-};
+export type Garzon = { id: string; nombre: string; };
 
 /** La cuenta de un comensal: sus líneas y lo que suman. */
-export type CuentaComensal = {
-  id: string;
-  nombre: string;
-  lineas: number;
-  importe: number;
-};
+export type CuentaComensal = { id: string; nombre: string; lineas: number; importe: number; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type SeatPanelEventos = {
-  /** La mesa se abrió. */
-  'iswc-seat-panel-open': { mesa: string; garzon: string };
-  /** La mesa se cerró (con lo que había que cobrar). */
-  'iswc-seat-panel-close': { mesa: string; total: number };
-  /** La mesa cambió de garzón. */
-  'iswc-seat-panel-garzon': { mesa: string; garzon: string };
-  /** El panel cambió (la mesa, el garzón, los comensales o la cuenta). */
-  'iswc-seat-panel-change': {
-    mesa: string;
-    estado: EstadoMesaPanel;
-    garzon: string;
-    comensales: number;
-    total: number;
-  };
-};
+export type SeatPanelEventos = { /** La mesa se abrió. */ 'iswc-seat-panel-open': { mesa: string; garzon: string }; /** La mesa se cerró (con lo que había que cobrar). */ 'iswc-seat-panel-close': { mesa: string; total: number }; /** La mesa cambió de garzón. */ 'iswc-seat-panel-garzon': { mesa: string; garzon: string }; /** El panel cambió (la mesa, el garzón, los comensales o la cuenta). */ 'iswc-seat-panel-change': { mesa: string; estado: EstadoMesaPanel; garzon: string; comensales: number; total: number; }; };
 
 /**
  * session-menu.schemas.ts — tipos de `<iswc-session-menu>` (la sesion en la barra: el acceso y el menu
@@ -345,10 +275,7 @@ const LoginDropdownSubmitSchema = z.object({
 export type LoginDropdownSubmit = z.infer<typeof LoginDropdownSubmitSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SessionMenuEventos = {
-  'iswc-login-submit': { username: string; password: string };
-  'iswc-logout': Record<string, never>;
-};
+export type SessionMenuEventos = { 'iswc-login-submit': { username: string; password: string }; 'iswc-logout': Record<string, never>; };
 
 /**
  * Contratos de `spa-state.ts`: estado de una SPA serializado en la URL
@@ -358,60 +285,9 @@ export type SessionMenuEventos = {
 /** Estado de la vista: JSON plano (lo que viaja en `?s=`). */
 export type EstadoSpa = Record<string, unknown>;
 
-export type OpcionesSpaState = {
-  /** Parámetro de la query. Default `s`. */
-  param?: string;
-  /** Espera antes de reescribir la URL tras un cambio que no es de vista. Default 300 ms. */
-  debounceMs?: number;
-  /** Tope por valor (longitud de cadena o del JSON); lo que lo supera no viaja en la URL. */
-  maxValue?: number;
-  /** Tope del base64 completo; si se supera tras recortar, la URL no se reescribe. */
-  maxB64Len?: number;
-  /** Clave que se marca en `history.state` (para distinguir entradas propias). */
-  historyKey?: string | null;
-  /** Estado inicial (sin `?s=`, en `reset` y `clearQuery`). */
-  initial?: EstadoSpa | (() => EstadoSpa);
-  /** Recorte propio de lo que viaja en la URL (por defecto, `maxValue`). */
-  slimForUrl?: (estado: EstadoSpa) => EstadoSpa;
-  /** Valida/normaliza lo leído de la URL (por defecto, cualquier objeto). */
-  normalize?: (crudo: unknown, actual: EstadoSpa) => EstadoSpa;
-  /** Combina un parcial con el estado (por defecto, spread). */
-  merge?: (estado: EstadoSpa, parcial: EstadoSpa) => EstadoSpa;
-  /** Identidad de la vista: si cambia, la URL entra al historial; si no, se reemplaza la entrada. */
-  viewOf?: (estado: EstadoSpa) => string;
-  /**
-   * Enlaces SPA: los `<a>` de la misma página que solo cambian `?<param>=` navegan sin
-   * recargar (incluso dentro de shadow DOM). Default true; `data-spa="off"` en un enlace lo excluye.
-   */
-  links?: boolean;
-  /** Se llama una vez tras leer la URL al arrancar. */
-  onInit?: (estado: EstadoSpa, api: SpaState) => void;
-};
+export type OpcionesSpaState = { /** Parámetro de la query. Default `s`. */ param?: string; /** Espera antes de reescribir la URL tras un cambio que no es de vista. Default 300 ms. */ debounceMs?: number; /** Tope por valor (longitud de cadena o del JSON); lo que lo supera no viaja en la URL. */ maxValue?: number; /** Tope del base64 completo; si se supera tras recortar, la URL no se reescribe. */ maxB64Len?: number; /** Clave que se marca en `history.state` (para distinguir entradas propias). */ historyKey?: string | null; /** Estado inicial (sin `?s=`, en `reset` y `clearQuery`). */ initial?: EstadoSpa | (() => EstadoSpa); /** Recorte propio de lo que viaja en la URL (por defecto, `maxValue`). */ slimForUrl?: (estado: EstadoSpa) => EstadoSpa; /** Valida/normaliza lo leído de la URL (por defecto, cualquier objeto). */ normalize?: (crudo: unknown, actual: EstadoSpa) => EstadoSpa; /** Combina un parcial con el estado (por defecto, spread). */ merge?: (estado: EstadoSpa, parcial: EstadoSpa) => EstadoSpa; /** Identidad de la vista: si cambia, la URL entra al historial; si no, se reemplaza la entrada. */ viewOf?: (estado: EstadoSpa) => string; /* Enlaces SPA: los `<a>` de la misma página que solo cambian `?<param>=` navegan sin recargar (incluso dentro de shadow DOM). Default true; `data-spa="off"` en un enlace lo excluye. */ links?: boolean; /** Se llama una vez tras leer la URL al arrancar. */ onInit?: (estado: EstadoSpa, api: SpaState) => void; };
 
-export type SpaState = {
-  readonly PARAM: string;
-  /** Copia del estado actual. */
-  get(): EstadoSpa;
-  /** Aplica un parcial; reescribe la URL (push si cambió la vista, replace si no) y notifica. */
-  merge(parcial: EstadoSpa): EstadoSpa;
-  /**
-   * Reemplaza el estado completo (no mezcla): la navegación homogénea de la app.
-   * Push si cambia la vista, replace si no (o el `modo` que se indique).
-   */
-  navigate(estado: EstadoSpa, modo?: 'push' | 'replace'): EstadoSpa;
-  /** URL que tendría la app con ese parcial aplicado (para enlaces `href`). */
-  hrefFor(parcial?: EstadoSpa): string;
-  /** Vuelve al estado inicial conservando `?s=` coherente. */
-  reset(): EstadoSpa;
-  /** Vuelve al estado inicial y deja la URL sin query (la portada). */
-  clearQuery(): EstadoSpa;
-  /** Suscripción a cambios (incluye atrás/adelante del navegador). Devuelve la baja. */
-  subscribe(fn: (estado: EstadoSpa) => void): () => void;
-  /** Estado leído al arrancar. */
-  boot: EstadoSpa;
-  /** Quita los listeners del navegador (pruebas y desmontaje). */
-  destroy(): void;
-};
+export type SpaState = { readonly PARAM: string; /** Copia del estado actual. */ get(): EstadoSpa; /** Aplica un parcial; reescribe la URL (push si cambió la vista, replace si no) y notifica. */ merge(parcial: EstadoSpa): EstadoSpa; /* Reemplaza el estado completo (no mezcla): la navegación homogénea de la app. Push si cambia la vista, replace si no (o el `modo` que se indique). */ navigate(estado: EstadoSpa, modo?: 'push' | 'replace'): EstadoSpa; /** URL que tendría la app con ese parcial aplicado (para enlaces `href`). */ hrefFor(parcial?: EstadoSpa): string; /** Vuelve al estado inicial conservando `?s=` coherente. */ reset(): EstadoSpa; /** Vuelve al estado inicial y deja la URL sin query (la portada). */ clearQuery(): EstadoSpa; /** Suscripción a cambios (incluye atrás/adelante del navegador). Devuelve la baja. */ subscribe(fn: (estado: EstadoSpa) => void): () => void; /** Estado leído al arrancar. */ boot: EstadoSpa; /** Quita los listeners del navegador (pruebas y desmontaje). */ destroy(): void; };
 
 /**
  * table-chip.schemas.ts — tipos de `<iswc-table-chip>`.
@@ -421,23 +297,7 @@ export type SpaState = {
 export type EstadoMesa = 'libre' | 'ocupada' | 'reservada';
 
 /** Una mesa: su número, su capacidad, su sector y su estado. */
-export type MesaChip = {
-  id: string;
-  numero: string;
-  capacidad: number;
-  comensales: number;
-  sector: string;
-  estado: EstadoMesa;
-};
+export type MesaChip = { id: string; numero: string; capacidad: number; comensales: number; sector: string; estado: EstadoMesa; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type TableChipEventos = {
-  'iswc-table-chip-select': {
-    id: string;
-    numero: string;
-    capacidad: number;
-    comensales: number;
-    sector: string;
-    estado: EstadoMesa;
-  };
-};
+export type TableChipEventos = { 'iswc-table-chip-select': { id: string; numero: string; capacidad: number; comensales: number; sector: string; estado: EstadoMesa; }; };

@@ -473,9 +473,13 @@ import css from 'iswc:css';
           if (!horizontal) { next += (event.shiftKey ? 10 : 1) * flip; handled = true; }
           break;
         case 'Home':
-          next = this.primary === 'end' ? 100 : 0; handled = true; break;
+          next = this.primary === 'end' ? 100 : 0;
+          handled = true;
+          break;
         case 'End':
-          next = this.primary === 'end' ? 0 : 100; handled = true; break;
+          next = this.primary === 'end' ? 0 : 100;
+          handled = true;
+          break;
         case 'Enter':
           if (this._isCollapsed) {
             this.position = this._positionBeforeCollapse;

@@ -66,10 +66,7 @@ const ENTIDAD_MESAS = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = {
-  abrir(): Promise<void>;
-  listar(plural: string): Promise<Record<string, unknown>[]>;
-};
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
 class IswcTableChip extends IswcReactive {
   static override tag = 'iswc-table-chip';

@@ -133,13 +133,7 @@ import { type DateRangePickerEventos } from './schemas.ts';
   }
 
   /** Un mes del rango, con su seccion en el DOM. */
-  interface Seccion {
-    key: string;
-    el: HTMLElement;
-    head: HTMLElement;
-    body: HTMLElement;
-    picker: HTMLElement | null;
-  }
+type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElement; picker: HTMLElement | null; }
 
   class IswcDateRangePicker extends IswcElement {
     static override tag = 'iswc-date-range-picker';

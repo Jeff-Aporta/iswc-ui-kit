@@ -19,16 +19,7 @@ const PAGINA = new URL('view/cash-session/index.html', BASE).href;
 type Navegador = Awaited<ReturnType<typeof chromium.launch>>;
 type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
-type Resumen = {
-  opening: number;
-  sales: number;
-  payments: number;
-  cashIn: number;
-  cashOut: number;
-  expected: number;
-  counted: number;
-  difference: number;
-};
+type Resumen = { opening: number; sales: number; payments: number; cashIn: number; cashOut: number; expected: number; counted: number; difference: number; };
 
 let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;

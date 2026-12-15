@@ -143,12 +143,7 @@ import css from 'iswc:css';
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-    insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>;
-    actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** The detail of the amount field (`<iswc-money-input>`). */
   type DetalleImporte = { value: number };

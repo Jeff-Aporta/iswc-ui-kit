@@ -405,11 +405,19 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 
       switch (e.key) {
         case 'ArrowLeft':
-        case 'ArrowDown': next = from - unit; break;
+        case 'ArrowDown':
+          next = from - unit;
+          break;
         case 'ArrowRight':
-        case 'ArrowUp': next = from + unit; break;
-        case 'Home': next = 0; break;
-        case 'End': next = this.max; break;
+        case 'ArrowUp':
+          next = from + unit;
+          break;
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = this.max;
+          break;
         case 'Delete':
         case 'Backspace':
           if (!this.clearable) return;

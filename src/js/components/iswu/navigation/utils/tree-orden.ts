@@ -86,17 +86,9 @@ export function sincronizarSlots(raiz: Element): void {
 }
 
 /** El motor de DER del navegador (una sola vez por página). */
-type Motor = {
-  abrir(): Promise<void>;
-  obtener(tabla: string, pk: string): Promise<{ orden?: unknown } | null>;
-  actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<unknown>;
-  insertar(tabla: string, fila: Record<string, unknown>): Promise<unknown>;
-  eliminar(tabla: string, pk: string): Promise<boolean>;
-};
+type Motor = { abrir(): Promise<void>; obtener(tabla: string, pk: string): Promise<{ orden?: unknown } | null>; actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<unknown>; insertar(tabla: string, fila: Record<string, unknown>): Promise<unknown>; eliminar(tabla: string, pk: string): Promise<boolean>; };
 
-type ModuloDer = {
-  crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): Motor;
-};
+type ModuloDer = { crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): Motor; };
 
 /** La entidad DER del orden de los árboles: una fila por árbol. */
 export const ENTIDADES = [
