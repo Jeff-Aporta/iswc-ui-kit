@@ -1,10 +1,10 @@
 // @contexto INDICE.md · agents/skills/README.md
 /**
- * harness.ts — Stagehand estándar de las apps iswc (UI como caja negra, DETERMINISTA).
+ * harness.ts — Playwright estándar de las apps iswc (UI como caja negra, DETERMINISTA).
  *
- * El gate no usa `act()`/`extract()` (LLM): opera la página con utilidades que atraviesan shadow
- * roots, porque el locator de Stagehand no los atraviesa. Lo que no es UI (API, datos) se verifica
- * con los controladores de cliente de la app, nunca con `fetch` a mano.
+ * El gate no usa IA: opera la página con utilidades que atraviesan shadow roots, porque el
+ * locator de CSS no los atraviesa. Lo que no es UI (API, datos) se verifica con los
+ * controladores de cliente de la app, nunca con `fetch` a mano.
  *
  * Uso en `tests/e2e/<NN>.<tema>.test.ts`:
  *
@@ -19,12 +19,11 @@
  *   ], { antes: async () => { s = await abrir('index.html'); }, despues: async () => { await s?.cerrar(); } });
  *
  * Reglas: cada prueba afirma algo o se salta con motivo (nunca un verde vacío); se limpia lo que se
- * crea; credenciales fuera del repo (falta = salto con motivo).
+ * crea; sin claves de IA: el navegador del sistema es lo único que hace falta.
  */
-import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
-import { type CredencialesMiniMax, crearGeneradorMiniMax } from './minimax.ts';
+import { chromium, type Browser, type Page } from 'playwright';
 
-/** Edge del sistema: Stagehand buscaría el Chrome del usuario si no se le da ruta (regla: siempre Edge). */
+/** Edge del sistema: nunca el Chrome del usuario (regla del repo: siempre Edge). */
 const RUTAS_EDGE = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
@@ -33,23 +32,18 @@ const RUTAS_EDGE = [
 ];
 const rutaEdge = (): string | undefined => RUTAS_EDGE.find((r) => { try { return Deno.statSync(r).isFile; } catch { return false; } });
 
-type Pagina = { goto(url: string, o?: { waitUntil?: string }): Promise<unknown>; evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>; on(evento: string, fn: (m: { type(): string; text(): string }) => void): void; };
-
 /**
  * Abre la ruta (relativa a la raíz de la app) y espera a que el arranque marque `data-app-ready`.
- * `llm`: credenciales de `credencialesMiniMax()` para usar `stagehand.act()`/`extract()` (fuera del gate).
  */
-export async function abrir(ruta = 'index.html', opciones: { llm?: CredencialesMiniMax } = {}) {
+export async function abrir(ruta = 'index.html') {
   const base = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
-  const browser = await localBrowser.launch({ headless: Deno.env.get('E2E_HEADLESS') !== 'false', executablePath: rutaEdge() });
-  // Stagehand 4.1 exige adjuntar el navegador antes de usar su contexto. Sin modelo por defecto: el gate
-  // no usa act()/extract(); con `llm`, el modelo es MiniMax con la clave de dev-token.json.
-  const stagehand = await Stagehand.create({
-    browser,
-    ...(opciones.llm ? { model: { generate: crearGeneradorMiniMax(opciones.llm) }, domSettleTimeoutMs: 600 } : {}),
-  } as Parameters<typeof Stagehand.create>[0]);
-  const [page] = (await browser.context.pages()) as unknown as Pagina[];
-  if (!page) throw new Error('harness: el navegador no abrió página');
+  const executablePath = rutaEdge();
+  const browser: Browser = await chromium.launch({
+    headless: Deno.env.get('E2E_HEADLESS') !== 'false',
+    ...(executablePath ? { executablePath } : { channel: 'msedge' }),
+  });
+  const contexto = await browser.newContext();
+  const page = await contexto.newPage();
   const errores: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
   await page.goto(new URL(ruta, base).href, { waitUntil: 'load' });
@@ -57,17 +51,16 @@ export async function abrir(ruta = 'index.html', opciones: { llm?: CredencialesM
   await esperar(page, () => document.documentElement.hasAttribute('data-app-ready'), 15_000);
   return {
     page,
-    stagehand,
     errores: () => [...errores],
     cerrar: async () => {
-      await stagehand.close?.().catch(() => {});
+      await contexto.close().catch(() => {});
       await browser.close().catch(() => {});
     },
   };
 }
 
 /** Sondea `cond` en la página hasta que sea verdadera (timeout en ms). */
-export async function esperar(page: Pagina, cond: () => boolean, timeoutMs = 10_000): Promise<void> {
+export async function esperar(page: Page, cond: () => boolean, timeoutMs = 10_000): Promise<void> {
   const fin = Date.now() + timeoutMs;
   while (Date.now() < fin) {
     if (await page.evaluate((c: string) => Boolean(new Function(`return (${c})()`)()), cond.toString())) return;
@@ -80,7 +73,7 @@ export async function esperar(page: Pagina, cond: () => boolean, timeoutMs = 10_
  * Atraviesa shadow roots: `ruta` = selectores encadenados (cada uno dentro del shadow del anterior).
  * `que`: 'text' (textContent recortado) | 'existe' | 'click' (dispara click en el elemento).
  */
-export function enSombra(page: Pagina, ruta: string[], que: 'text' | 'existe' | 'click' = 'existe'): Promise<string | boolean | null> {
+export function enSombra(page: Page, ruta: string[], que: 'text' | 'existe' | 'click' = 'existe'): Promise<string | boolean | null> {
   return page.evaluate(({ ruta, que }) => {
     let nodo: Element | null = null;
     let raiz: ParentNode = document;
