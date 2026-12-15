@@ -30,7 +30,7 @@ const OTRAS = ['iswc-scroller', 'iswc-carousel'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }

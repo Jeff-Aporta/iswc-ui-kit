@@ -25,7 +25,7 @@ const MEDIOS = 'src/js/components/iswm/media';
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(readFileSync(join(RAIZ, 'demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
+    return JSON.parse(readFileSync(join(RAIZ, 'view/demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -78,7 +78,7 @@ export default definirPruebas([
       }
       const enGaleria = new Set(catalogo().map((e) => e.tag));
       for (const tag of [CANONICA, PERSONA]) {
-        expect(`${tag} esta en la galeria`, enGaleria.has(tag), 'falta en demo/manifest.json');
+        expect(`${tag} esta en la galeria`, enGaleria.has(tag), 'falta en view/demo/manifest.json');
       }
     },
   },
