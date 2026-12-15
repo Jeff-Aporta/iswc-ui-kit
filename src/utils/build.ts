@@ -10,9 +10,9 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@d56a76e93a23eb5c467b321a053d2369ea933b1d/dist/cdn/build/construir-app.ts';
-import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@d56a76e93a23eb5c467b321a053d2369ea933b1d/dist/cdn/build/asset-url.ts';
-import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@d56a76e93a23eb5c467b321a053d2369ea933b1d/dist/cdn/build/hash.ts';
+import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b29f5df31fce1056dc18a7e059399f1a72e347bc/dist/cdn/build/construir-app.ts';
+import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b29f5df31fce1056dc18a7e059399f1a72e347bc/dist/cdn/build/asset-url.ts';
+import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b29f5df31fce1056dc18a7e059399f1a72e347bc/dist/cdn/build/hash.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.

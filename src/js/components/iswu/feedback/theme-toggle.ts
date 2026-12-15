@@ -80,9 +80,19 @@ import css from 'iswc:css';
       this.#syncFromScope();
       this.#watchScope();
       this.#render();
+      // El host es el control (switch): teclado desde el host.
+      this.addEventListener('keydown', this.#onKeydown);
     }
 
+    /** Enter y espacio alternan el tema (el boton de dentro ya no es el control). */
+    #onKeydown = (e: KeyboardEvent): void => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      this.#btn.click();
+    };
+
     override disconnectedCallback(): void {
+      this.removeEventListener('keydown', this.#onKeydown);
       this.#mounted = false;
       this.#scopeObs?.disconnect();
       this.#scopeObs = null;
@@ -178,6 +188,12 @@ import css from 'iswc:css';
       this.setAttribute('role', 'switch');
       this.setAttribute('aria-checked', want ? 'true' : 'false');
       this.setAttribute('aria-label', want ? claro : oscuro);
+      // El control es el HOST (switch enfocable con teclado): el boton de dentro
+      // solo pinta. Un control dentro de otro control es axe: nested-interactive.
+      this.setAttribute('tabindex', this.hasAttribute('disabled') ? '-1' : '0');
+      btn.setAttribute('role', 'presentation');
+      btn.setAttribute('tabindex', '-1');
+      btn.setAttribute('aria-hidden', 'true');
     }
   }
 
