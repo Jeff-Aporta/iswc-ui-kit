@@ -1,17 +1,13 @@
 @use 'kit' as *;
-/* <iswc-pagination> — fila de páginas numeradas. */
+/* <iswc-pagination> — UNA pieza de paginación: pista de números, pie de tabla y anterior/siguiente. */
+
 :host { container-type: inline-size; display: block; width: 100%; max-width: 100%; min-width: 0; color: inherit; font-size: 1em; }
 :host([hidden]) { @include oculto; }
 :host([disabled]) { opacity: 0.55; pointer-events: none; }
+
+/* Modos numéricos (la pista de números y el pie de tabla): todo lo de aquí NO aplica al modo prev-next. */
+:host(:not([mode='prev-next'])) {
 .base { --_alto: 2.15em; --_hueco: 0.15em; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55em 0.85em; width: 100%; min-width: 0; padding: 0.35em 0; }
-
-/* Lateral estrecho: chips y select más bajos para no dominar la columna. */
-:host([compact]) {
-  font-size: 0.78em;
-
-.base { --_alto: 1.55em; --_hueco: 0.08em; gap: 0.25em 0.4em; padding: 0.1em 0; }
-.carril { flex-basis: 10em; min-width: min(100%, 10em); }
-}
 
 .resumen { position: absolute; width: 0.0625em; height: 0.0625em; margin: -0.0625em; padding: 0; overflow: hidden; border: 0; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .tamano { width: auto; min-width: 4.2em; max-width: 6em; font-size: 0.7em; &::part(base) { min-height: 1.75em; padding-inline: 0.55em 0.25em; border-radius: 0.35em; } }
@@ -44,7 +40,7 @@
   }
 }
 
-/* layout="range" (tabla): todo a la derecha, texto suave del contexto, controles de ícono cuadrados.
+/* mode="range" (tabla): todo a la derecha, texto suave del contexto, controles de ícono cuadrados.
    Escala con font-size y toma currentColor, así se adapta al pie de cualquier tabla o tema. */
 .base.rango { flex-wrap: nowrap; justify-content: flex-end; gap: 0.5em 1.5em; padding: 0.25em 0; color: inherit; font-variant-numeric: tabular-nums; }
 .tamano-caja { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; }
@@ -56,3 +52,52 @@
 /* Angosto: se va el rótulo del tamaño y luego los botones de extremos; rango y flechas siempre quedan. */
 @container (max-width: 30em) { .tamano-rotulo { display: none; } .base.rango { gap: 0.25em 0.75em; } }
 @container (max-width: 22em) { .flecha.primera, .flecha.ultima { display: none; } }
+}
+
+/* Lateral estrecho: chips y select más bajos para no dominar la columna. */
+:host([compact]:not([mode='prev-next'])) {
+  font-size: 0.78em;
+
+.base { --_alto: 1.55em; --_hueco: 0.08em; gap: 0.25em 0.4em; padding: 0.1em 0; }
+.carril { flex-basis: 10em; min-width: min(100%, 10em); }
+}
+
+/* mode="prev-next": el pie de una hoja (anterior / siguiente con el título de cada uno). */
+:host([mode='prev-next']) {
+  box-sizing: border-box;
+  color: var(--iswc-text);
+
+.base { display: grid; grid-template-columns: 1fr 1fr; gap: var(--iswc-pagination-gap, var(--iswc-pager-gap, 0.875em)); }
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+  min-width: 0;
+  padding: 0.875em 1em;
+  border: 1px solid var(--iswc-border);
+  border-radius: var(--iswc-pagination-radius, var(--iswc-pager-radius, 0.75em));
+  background: var(--iswc-bg-soft);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.side[hidden] { display: none; }
+.side:hover { border-color: var(--iswc-color-brand); transform: translateY(-0.0625em); }
+.side:focus-visible { @include foco-visible(var(--iswc-color-brand), 2px, 2px); }
+.next { grid-column: 2; align-items: flex-end; text-align: right; }
+.label { color: var(--iswc-text-dim); font-size: 0.78em; font-weight: 400; }
+.title { overflow-wrap: anywhere; }
+
+@media (max-width: 47.5em) {
+  .base { grid-template-columns: 1fr; }
+  .next { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side { transition: none; }
+}
+}

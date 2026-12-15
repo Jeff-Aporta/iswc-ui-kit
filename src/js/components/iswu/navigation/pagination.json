@@ -4,7 +4,7 @@
   "category": "navigation",
   "title": "&lt;iswc-pagination&gt;",
   "titleHtml": false,
-  "description": "Paginación numérica con pista desplazable y selector de tamaño.",
+  "description": "LA pieza de la paginación: pista de números (mode=\"numbers\"), pie de tabla (mode=\"range\") y anterior/siguiente con título (mode=\"prev-next\").",
   "storageKey": "docs-iswc-pagination",
   "events": [
     {
@@ -16,6 +16,11 @@
       "name": "iswc-page-size-change",
       "detail": "PaginationSizeDetail",
       "cancelable": false
+    },
+    {
+      "name": "iswc-pager-navigate",
+      "detail": "PagerNavigateDetail",
+      "cancelable": true
     }
   ],
   "sections": [
@@ -112,7 +117,40 @@
         },
         {
           "kind": "html",
-          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>Pie de una lista o de una tabla propia.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Cuándo no</strong>Anterior / siguiente con título: <code class=\"code\">iswc-pager</code>.</iswc-callout>"
+          "html": "<iswc-callout tone=\"info\"><strong slot=\"title\">Cuándo usarlo</strong>Pie de una lista o de una tabla propia.</iswc-callout><iswc-callout tone=\"warning\"><strong slot=\"title\">Cuándo no</strong>La paginación es UNA pieza: para anterior / siguiente con título usa <code class=\"code\">mode=\"prev-next\"</code>.</iswc-callout>"
+        }
+      ]
+    },
+    {
+      "id": "prev-next",
+      "title": "Anterior / siguiente",
+      "lede": "El mismo componente en el modo <code class=\"code\">prev-next</code>: el pie de una hoja, con el título de la otra página a cada lado. Es el modo del alias viejo <code class=\"code\">iswc-pager</code>.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-pagination mode=\"prev-next\" prev=\"Introducción\" next=\"Instalación\"></iswc-pagination>"
+          ],
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:prev",
+              "label": "prev",
+              "placeholder": "Introducción"
+            },
+            {
+              "control": "text",
+              "prop": "attr:next",
+              "label": "next",
+              "placeholder": "Instalación"
+            },
+            {
+              "control": "text",
+              "prop": "attr:next-href",
+              "label": "next-href",
+              "placeholder": "#siguiente"
+            }
+          ]
         }
       ]
     }

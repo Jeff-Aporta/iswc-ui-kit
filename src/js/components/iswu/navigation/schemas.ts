@@ -48,10 +48,14 @@ export type CarouselEventos = { 'iswc-carousel-slide-end': undefined; 'iswc-caro
 export type MegaMenuEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-after-hide': undefined; 'iswc-select': { href: string | null; text: string } };
 
 /**
- * pager.schemas.ts — tipos de `<iswc-pager>`.
+ * Tipos del modo prev-next de `<iswc-pagination>` (su alias `<iswc-pager>`).
  */
 
 /** Lado del paginador. */
+/** Modo de la paginacion: `numbers` (pista de numeros), `range` (pie de tabla) o `prev-next` (anterior/siguiente con titulo). */
+const PaginationModoSchema = z.enum(["numbers", "range", "prev-next"]);
+export type PaginationModo = z.infer<typeof PaginationModoSchema>;
+
 const PagerDirectionSchema = z.enum(["prev", "next"]);
 export type PagerDirection = z.infer<typeof PagerDirectionSchema>;
 
@@ -84,7 +88,7 @@ const PaginationSizeDetailSchema = z.object({ pageSize: z.number() });
 export type PaginationSizeDetail = z.infer<typeof PaginationSizeDetailSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PaginationEventos = { 'iswc-page-change': PaginationChangeDetail; 'iswc-page-size-change': PaginationSizeDetail };
+export type PaginationEventos = { 'iswc-page-change': PaginationChangeDetail; 'iswc-page-size-change': PaginationSizeDetail; 'iswc-pager-navigate': PagerNavigateDetail };
 
 /**
  * scroller.schemas.ts — tipos de `<iswc-scroller>`.

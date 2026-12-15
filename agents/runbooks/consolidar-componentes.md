@@ -40,6 +40,8 @@ públicas de "ver y editar ficheros"; las hojas por tipo (`iswc-txt-view`, `iswc
 Y lo hizo `consolidar-login` (12-dic-2026, grupo 20): la sesión en la barra es UNA pieza con dos modos:
 `iswc-session-menu` (modo `login` = el acceso, modo `session` = el menú de la sesión) e `iswc-login-dropdown`
 es su alias (el puente mínimo, con fecha).
+Y lo hizo `consolidar-pagination` (12-dic-2026, grupo 18): la paginación es UNA pieza (`iswc-pagination`, con
+tres modos) e `iswc-pager` es su alias (el modo `prev-next` ya fijado).
 
 ## Rutas por equipo
 
@@ -403,6 +405,36 @@ en consola: «Cannot read properties of null (reading 'style')»).
 (el nucleo del pin en `/tmp/kernel-pin`, los `.min.mjs` del kit reescritos a `http://127.0.0.1:<puerto>/kit/`) y
 una pagina minima que importa el modulo construido. Con eso se ve el `shadowRoot.innerHTML` y se comprueba que la
 forma que toca se pinta (el `aria-valuenow`, el ancho del indicador y el texto central).
+## El caso de la PAGINACION con tres modos (grupo 18)
+
+Lo hizo `consolidar-pagination` (12-dic-2026, grupo 18 del plan del ecosistema): la paginación es **una sola
+pieza**, `iswc-pagination`, con tres modos (`numbers`, `range` y `prev-next`). El tag viejo `iswc-pager`
+(anterior / siguiente con el título de cada una) es su **alias**: la misma pieza con el modo `prev-next`
+ya fijado. `iswc-scroller` e `iswc-carousel` NO son lo mismo (el plan los deja publicos).
+
+### Las reglas que salen de ese caso
+
+1. **El alias vive en el modulo canonico**: `class IswcPager extends IswcPagination { static override tag =
+   'iswc-pager'; protected override modoPorDefecto(): PaginationModo { return 'prev-next'; } }`. El `.ts` del
+   alias se borra (y su `.scss` y su fichero de schemas: los tipos del alias se mudan al `schemas` canonico).
+2. **El modo lo fija el atributo, con un puente**: la pieza tiene `mode` (`numbers` | `range` | `prev-next`) y
+   el atributo viejo `layout` (`numbers` | `range`) queda como puente con fecha (se retira el 12-dic-2027).
+   El modo por defecto lo fija `modoPorDefecto()`, que el alias sobreescribe.
+3. **El atributo se fija al conectar, no en el constructor** (el DOM prohibe atributos ahi): `if
+   (!this.hasAttribute('mode') && !this.hasAttribute('layout')) this.setAttribute('mode', this.modoPorDefecto())`.
+   El puente (`layout`) no se pisa: si esta puesto, no se escribe `mode`.
+4. **Una sola hoja**: las hojas de los dos modos se fusionan en el `.scss` canonico, separadas por el modo
+   (`:host(:not([mode='prev-next'])) { ... }` para lo numerico y `:host([mode='prev-next']) { ... }` para el
+   pie de la hoja). Sin ese corte, `.base` (flex de la pista) y `.base` (rejilla del pie) se pisan.
+5. **El `part` sigue siendo el mismo** en el modo que ya lo tenia (`base`): quien consume la pieza no se
+   entera del cambio.
+6. **Los tokens propio de la pieza son los canonicos** (`--iswc-pagination-gap`, `--iswc-pagination-radius`),
+   con el nombre viejo como puente encadenado: `var(--iswc-pagination-gap, var(--iswc-pager-gap, 0.875em))`.
+7. **El evento del modo `prev-next` conserva su nombre** (`iswc-pager-navigate`): es la API pública de ese
+   modo y el alias lo usa igual. El tipo del evento vive en el `schemas` canonico (el `declare static events`
+   de la clase lo declara una sola vez para los dos tags).
+8. **El `dist` se rehace**: el modulo del alias desaparece de `dist/cdn/` y su ficha (`pager.json`) se queda
+   (la galeria la sigue leyendo).
 
 ## Si no hay red (el VPS sin salida)
 
@@ -435,8 +467,13 @@ se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
    del nucleo local, el `dist/` sale igual (si no, el cierre de tags del HTML sale vacio).
 3. **Los chunks se renombran aunque su contenido no cambie**: es normal (el hash del chunk depende del grafo,
    no solo de sus bytes). El `build(dist)` que se commitea los trae con su nombre nuevo; no es ruido.
+   Ojo: **incluso un build de la MISMA fuente sin cambios renombra los chunks** (el hash no se reproduce byte
+   a byte entre entornos), asi que el `dist/` commiteado no se regenera igual: se commitea el que sale.
 4. **El typecheck**: con el nucleo local por `.ts` (fuentes con tipos) salen errores que el CDN no da (el CDN
    sirve `.min.mjs`, sin tipos). Para el gate, el check va con el `.min.mjs` local (mismo pin, mismos bytes).
+   Para revisar EL FICHERO que se toca (el `check` del gate no mira los componentes), vale un segundo mapa
+   de imports TIPADO (cada `core/*.min.mjs` → su `.ts`): ahi si se ven los errores de tipo de verdad; los
+   errores que salen en otros ficheros del kit son preexistentes y no son de este encargo.
 5. **Una prueba que abre el CDN en el navegador sale en rojo por el entorno**: se comprueba en la base
    (`git worktree add --detach /tmp/base-check HEAD`) y se reporta; **no se salta ni se desactiva**.
 6. **`deno task build` se cae en `vendor:scss`** (sin red): el gate se corre por pasos, con el equivalente
@@ -495,6 +532,8 @@ deno run -A agents/scripts/gate/test-health.mjs
 **Si falla**: si el build pide red, es que falta `--cached-only`; si el typecheck da «static override ... not
 declared in the base class 'S'», es el `.min.mjs` local sin tipos (el CDN no da ese error): se compara con el
 archivo de la base para saber si el error es mio.
+6. **El `dist/` se commitea entero**: los ficheros borrados (el modulo del alias) y los nuevos (los chunks
+   renombrados) van en el mismo commit; `git add -A` no, pero los borrados si (`git add -u`).
 
 ## Informe
 
