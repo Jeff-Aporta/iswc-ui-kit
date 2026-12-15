@@ -475,8 +475,24 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
       this.#mounted = true;
       this.setAttribute('role', 'tab');
       this.#syncState();
+      this.#padreTablist();
       observarIdioma(this.#idioma, true);
       // Si está dentro de un tab-group, parent lo descubre y conecta.
+    }
+
+    /**
+     * Un tab necesita un padre `role="tablist"`. Dentro de un <iswc-tab-group> lo es
+     * (el contenedor de tabs del grupo, en su shadow). Suelto (p.ej. en el
+     * playground del kit) no hay ninguno: se le pone el rol al padre que no tenga
+     * ninguno (axe:aria-required-parent).
+     */
+    #padreTablist(): void {
+      const padre = this.parentElement;
+      if (!padre) return;
+      if (padre.getAttribute('role')) return;
+      // Solo se toca un contenedor de HTML: el de otro componente no es asunto nuestro.
+      if (padre.tagName.includes('-')) return;
+      padre.setAttribute('role', 'tablist');
     }
 
     override onDisconnected(): void {

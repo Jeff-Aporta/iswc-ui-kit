@@ -285,6 +285,8 @@ Hijo del núcleo: `<iswc-md-render>` (la vista previa del modo markdown).
 Si la accesibilidad del editor es un requisito duro del proyecto, añade
 `role` y etiquetas desde el consumidor sobre el elemento host.
 
+- Las listas editables son `<ul>` con un `<li contenteditable="true">` cada una: un `<ul contenteditable>` con texto directo es una lista sin celdas.
+
 ## Ejemplo avanzado
 
 ```html

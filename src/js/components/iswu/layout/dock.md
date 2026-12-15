@@ -161,6 +161,8 @@ El ítem se renderiza como `<a tabindex="0">`, alcanzable con teclado. `label`
 alimenta el texto accesible. La magnificación es puramente visual: no cambia
 orden de foco ni contenido anunciado.
 
+- Sin `href` el ancla interna es `role="button"` (con `href` es un enlace): con rol generico el `aria-label` era un atributo prohibido.
+
 ## Ejemplo avanzado
 
 ```html

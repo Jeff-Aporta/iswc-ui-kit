@@ -642,6 +642,9 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
       icono.addEventListener('slotchange', verIcono);
       verIcono();
       this.#sync();
+      // El iswc-checkbox se sincroniza al conectar (despues que el item) y devuelve
+      // el tabindex a "0": la casilla decorativa se corrige en el turno siguiente.
+      queueMicrotask(() => this.#casillaDecorativa());
     }
 
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null) {
@@ -669,7 +672,23 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
         }
       }
       const cb = this.shadowRoot!.querySelector<HTMLElement>('iswc-checkbox');
-      if (cb) (cb as unknown as { checked: boolean }).checked = this.hasAttribute('selected');
+      if (cb) {
+        (cb as unknown as { checked: boolean }).checked = this.hasAttribute('selected');
+        // La casilla es decorativa (aria-hidden): el iswc-checkbox se sincroniza solo
+        // y vuelve a poner tabindex="0", asi que se corrige DESPUES de su sincronizacion.
+        cb.setAttribute('tabindex', '-1');
+      }
+    }
+
+    /**
+     * El iswc-checkbox se sincroniza solo (en su conectar y en cada cambio) y siempre
+     * deja tabindex="0". Como aqui la casilla es decorativa (aria-hidden), hay que
+     * volver a dejarla fuera del recorrido DESPUES de que el componente la configure.
+     */
+    #casillaDecorativa(): void {
+      const cb = this.shadowRoot!.querySelector<HTMLElement>('iswc-checkbox');
+      if (!cb) return;
+      if (cb.getAttribute('tabindex') !== '-1') cb.setAttribute('tabindex', '-1');
     }
 
     override focus() {

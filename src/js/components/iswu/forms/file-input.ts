@@ -56,7 +56,9 @@ import css from 'iswc:css';
             <span class="dropzone-text"></span>
           </span>
         </slot>
-        <input part="input" class="native" type="file" tabindex="-1" aria-hidden="true" />
+        <!-- El input nativo esta oculto: dentro de un control interactivo no puede
+             haber nada enfocable (ni con tabindex="-1"): axe:nested-interactive. -->
+        <input part="input" class="native" type="file" hidden aria-hidden="true" />
       </div>
       <ul part="file-list" class="file-list" hidden></ul>
     </div>

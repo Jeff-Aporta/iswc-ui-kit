@@ -74,7 +74,7 @@ import './carousel.js';
 
 | Slot | Uso |
 | --- | --- |
-| `default` | Contenido proyectado. |
+| `default` | Contenido proyectado (los `<iswc-carousel-item>`; el componente les asigna un `slot="slide-N"` y pone en el shadow el id del slide, para el cross-ARIA del indicador). |
 | `prev-icon` | Contenido proyectado. |
 | `next-icon` | Contenido proyectado. |
 
@@ -205,6 +205,8 @@ Tags del módulo: `<iswc-carousel>`, `<iswc-carousel-item>`.
 ## Accesibilidad
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`, `aria-hidden`, `aria-selected`.
+
+- Cada indicador (`role="tab"`) apunta con `aria-controls` al id del slide. Ese id vive en el shadow del carrusel (el `<slot>` que proyecta el slide), que es donde el indicador puede resolverlo.
 
 ## Ejemplo avanzado
 

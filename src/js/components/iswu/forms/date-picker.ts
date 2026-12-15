@@ -559,7 +559,10 @@ import { type DatePickerEventos } from './schemas.ts';
       for (let r = 0; r < rows; r++) {
         const row = document.createElement('div');
         row.className = 'week';
-        row.setAttribute('role', 'row');
+        // Una fila con celdas visibles: las celdas de relleno estan ocultas
+        // (visibility:hidden) y una fila sin celdas visibles viola
+        // aria-required-children (como en el data-grid del data-kit).
+        let celdasVisibles = this.showWeekNumbers;
 
         if (this.showWeekNumbers) {
           const firstOfRow = new Date(year, month, 1 - lead + r * 7);
@@ -584,6 +587,7 @@ import { type DatePickerEventos } from './schemas.ts';
             continue;
           }
 
+          celdasVisibles = true;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'day';
@@ -604,6 +608,8 @@ import { type DatePickerEventos } from './schemas.ts';
           btn.tabIndex = iso === focusTarget ? 0 : -1;
           row.appendChild(btn);
         }
+        if (celdasVisibles) row.setAttribute('role', 'row');
+        else row.removeAttribute('role');
         weeks.push(row);
       }
 

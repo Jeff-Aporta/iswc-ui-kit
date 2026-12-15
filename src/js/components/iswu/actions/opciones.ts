@@ -118,7 +118,7 @@ const plantillaOpcion = (o: OpcionOpciones, tabindex: string) => html`<button
   data-value=${o.value}
   data-tono=${o.tono ?? ''}
   aria-current=${o.selected ? 'true' : null}
-  aria-label=${o.label || o.value || null}
+  aria-label=${o.label || o.value || 'Opción'}
   ?disabled=${!!o.disabled}
 >
   <iswc-icon class="icon" part="icon" icon=${o.icon || null} ?hidden=${!o.icon} aria-hidden="true"></iswc-icon>

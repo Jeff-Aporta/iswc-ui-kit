@@ -69,6 +69,8 @@ Al pulsarlo, o con `Enter` y `Espacio`, el dock emite `iswc-select` con `{ item 
 
 Pinta un enlace enfocable y usa `label` como `aria-label`.
 
+- Sin `href` el ancla interna es `role="button"`; con `href` es un enlace y conserva su `aria-label`.
+
 ## Reglas para LLM
 
 - Va dentro de `<iswc-dock>`.

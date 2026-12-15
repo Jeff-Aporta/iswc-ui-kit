@@ -8,7 +8,7 @@ import{a as he}from"../../../../_chunks/chunk-JAQH67RI.mjs";import{a as pe,b as 
   data-value=${d.value}
   data-tono=${d.tono??""}
   aria-current=${d.selected?"true":null}
-  aria-label=${d.label||d.value||null}
+  aria-label=${d.label||d.value||"Opci\xF3n"}
   ?disabled=${!!d.disabled}
 >
   <iswc-icon class="icon" part="icon" icon=${d.icon||null} ?hidden=${!d.icon} aria-hidden="true"></iswc-icon>

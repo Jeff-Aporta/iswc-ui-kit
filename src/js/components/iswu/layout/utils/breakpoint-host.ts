@@ -160,6 +160,9 @@ export class BreakpointHost extends IswcElement {
     else this.removeAttribute('aria-label');
     if (labelledby) this.setAttribute('aria-labelledby', labelledby);
     else this.removeAttribute('aria-labelledby');
-    this.setAttribute('aria-orientation', orientacion);
+    // `aria-orientation` no es valido en un landmark (role=region): la direccion
+    // se deja en un dato, que es donde la leen los estilos.
+    this.dataset.orientacion = orientacion;
+    this.removeAttribute('aria-orientation');
   }
 }

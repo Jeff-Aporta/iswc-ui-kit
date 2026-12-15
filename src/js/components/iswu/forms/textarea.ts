@@ -3,6 +3,7 @@ import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/isw
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type TextareaEventos } from './schemas.ts';
@@ -33,6 +34,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
  */
 
 (() => {
+  registrarTerminos('es', { campo: 'Campo' });
   const RESIZE = ['none', 'vertical', 'both', 'auto'];
   const APPEARANCES = ['outlined', 'filled', 'underlined'];
   const PLACEMENTS = ['top', 'start'];
@@ -106,7 +108,38 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
       super.actualizado();
       this.#anclar();
       this.#leerRanuras();
+      this.#nombreAccesible();
       this.estado('invalid', this.estadoChrome().invalido);
+    }
+
+    /**
+     * El <textarea> nativo necesita nombre accesible propio: con etiqueta visible lo
+     * aporta el <label for="textarea">; sin ella, el aria-label del host se reenvia
+     * y, si no hay, se usa el placeholder, el title o el name.
+     */
+    #nombreAccesible(): void {
+      const nativo = this.#textarea;
+      if (!nativo) return;
+      const conEtiqueta = !!this.estadoChrome().etiqueta || this.#etiquetaSloteada;
+      // Sin etiqueta visible, el <label> oculto NO puede quedar asociado: axe lo
+      // marca como "explicit <label> that is hidden".
+      const etiqueta = this.shadowRoot?.getElementById('label');
+      if (etiqueta) {
+        if (conEtiqueta) etiqueta.setAttribute('for', 'textarea');
+        else etiqueta.removeAttribute('for');
+      }
+      const ariaHost = this.getAttribute('aria-label');
+      if (ariaHost) {
+        nativo.setAttribute('aria-label', ariaHost);
+        // El host no declara role: aria-label en el host es aria-prohibited-attr.
+        if (!this.hasAttribute('role')) this.removeAttribute('aria-label');
+      }
+      if (!conEtiqueta && !nativo.hasAttribute('aria-label')) {
+        const alt = this.getAttribute('placeholder') || this.getAttribute('title') || this.getAttribute('name');
+        // Sin nada (p.ej. el playground, que monta el componente pelado) el textarea
+        // se queda sin nombre: axe:label. Un texto por defecto es mejor que nada.
+        nativo.setAttribute('aria-label', alt || termino(resolverLocale(this), 'campo'));
+      }
     }
 
     /** Los nodos de la vista ya pintada (la pinta el molde al conectar). */

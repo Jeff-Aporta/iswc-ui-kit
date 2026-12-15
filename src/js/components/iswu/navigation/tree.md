@@ -240,6 +240,8 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-hidden
 - Cada movimiento se anuncia en una región `role="status"` (`::part(live)`), para el lector de pantalla.
 - El estado `reorderable` (`:state(reorderable)`) marca el árbol reordenable.
 
+- La casilla decorativa (`aria-hidden`) queda con `tabindex="-1"`: el `iswc-checkbox` se sincroniza solo y vuelve a dejar `tabindex="0"`.
+
 ## Ejemplo avanzado
 
 ```html

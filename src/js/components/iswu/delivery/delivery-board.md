@@ -176,6 +176,8 @@ import './delivery-board.js';
 - Los botones (aceptar, despachar y entregar) son `button` nativos: se activan con `Enter` y `Space`; el shadow delega el foco (`delegatesFocus`).
 - El canal y el cronómetro llevan su `aria-label` (lo que se ve no basta para el lector de pantalla).
 
+- Las columnas son una región desplazable: llevan `tabindex="0"` y su `aria-label` para que se pueda enfocar y recorrer con teclado.
+
 ## Ejemplo avanzado
 
 ```html

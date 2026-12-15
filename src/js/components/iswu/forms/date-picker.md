@@ -231,6 +231,8 @@ Tags del módulo: `<iswc-date-picker>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`, `aria-hidden`, `aria-selected`.
 
+- La fila solo lleva `role="row"` si tiene celdas visibles: las celdas de relleno están ocultas y una fila sin celdas visibles viola `aria-required-children`.
+
 ## Ejemplo avanzado
 
 ```html

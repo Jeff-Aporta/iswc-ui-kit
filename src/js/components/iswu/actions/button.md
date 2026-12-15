@@ -317,6 +317,8 @@ Tags del módulo: `<iswc-button>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`, `aria-pressed`, `aria-expanded`, `aria-haspopup`, `aria-current`, `aria-hidden`, `aria-disabled`, `aria-busy`.
 
+- Los `aria-*` que el autor pone en el host se reenvían al `<button>` interno (el que llega a AT). Al cargar, la etiqueta visible se oculta: el nombre accesible se hereda del host (aria-label/title) o del texto de la etiqueta.
+
 ## Ejemplo avanzado
 
 ```html

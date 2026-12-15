@@ -180,6 +180,8 @@ Tags del módulo: `<iswc-file-input>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-labelledby`, `aria-describedby`, `aria-hidden`, `aria-disabled`, `aria-label`.
 
+- El `<input type="file">` nativo va oculto: dentro de la zona (control interactivo) no puede haber nada enfocable.
+
 ## Ejemplo avanzado
 
 ```html

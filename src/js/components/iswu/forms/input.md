@@ -272,6 +272,8 @@ Tags del módulo: `<iswc-input>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-describedby`, `aria-label`, `aria-invalid`.
 
+- El `<input>` nativo lleva nombre accesible propio: con etiqueta visible la aporta el `<label for="input">`; sin ella se reenvía el `aria-label` del host y, si no hay, se usan el `placeholder`, el `title`, el `name` o un texto por defecto.
+
 ## Ejemplo avanzado
 
 ```html

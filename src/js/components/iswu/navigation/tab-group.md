@@ -214,6 +214,8 @@ Tags del módulo: `<iswc-tab-group>`, `<iswc-tab>`, `<iswc-tab-panel>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`, `aria-hidden`, `aria-selected`.
 
+- Un tab necesita un padre `role="tablist"`: dentro del grupo lo es (el contenedor de tabs del grupo); suelto, el tab se lo pone a su padre.
+
 ## Ejemplo avanzado
 
 ```html

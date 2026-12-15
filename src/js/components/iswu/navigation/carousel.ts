@@ -56,7 +56,7 @@ import { type CarouselEventos } from './schemas.ts';
   TG_TEMPLATE.innerHTML = /* html */ `
     <div class="carousel" part="base" role="region">
       <div class="viewport" part="viewport" tabindex="0" aria-live="polite">
-        <div class="track" part="track"><slot></slot></div>
+        <div class="track" part="track"></div>
       </div>
       <div class="indicators" part="indicators" role="tablist"></div>
       <button type="button" class="ctrl prev" part="controls" tabindex="-1">
@@ -273,9 +273,21 @@ import { type CarouselEventos } from './schemas.ts';
         hostNs = `iswc-carousel-${Math.random().toString(36).slice(2, 10)}`;
         this.id = hostNs;
       }
-      items.forEach((item: HTMLElement, i: number) => {
-        if (!item.id) item.id = `${hostNs}-slide-${i}`;
+      // Un <slot> por slide: el id del slide va en el slot (que vive en el shadow
+      // del carrusel). El indicador esta en ese mismo shadow, asi que su
+      // aria-controls apunta a un id que existe de verdad (axe:aria-valid-attr-value
+      // no resuelve ids que estan en el arbol de la luz).
+      const slots = items.map((item: HTMLElement, i: number) => {
+        const slot = document.createElement('slot');
+        slot.name = `slide-${i}`;
+        slot.id = `${hostNs}-slide-${i}`;
+        item.setAttribute('slot', `slide-${i}`);
+        return slot;
       });
+      // El slot por defecto queda al final: los slides que lleguen mas tarde
+      // (sin slot asignado) se siguen viendo.
+      const porDefecto = document.createElement('slot');
+      this.#track.replaceChildren(...slots, porDefecto);
       // Build indicators
       this.#indicators.innerHTML = '';
       this.#indicators.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
@@ -286,9 +298,10 @@ import { type CarouselEventos } from './schemas.ts';
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-label', `Slide ${i + 1}`);
         btn.dataset.index = String(i);
-        // aria-controls debe apuntar a un id EXISTENTE (aria-valid-attr-value).
-        const destino = items[i]?.id;
-        if (destino) btn.setAttribute('aria-controls', destino);
+        // aria-controls debe apuntar a un id EXISTENTE (aria-valid-attr-value):
+        // el id del slide es el del slot que lo proyecta (mismo shadow que el indicador).
+        const destino = `${hostNs}-slide-${i}`;
+        btn.setAttribute('aria-controls', destino);
         if (i === this.active) btn.setAttribute('aria-selected', 'true');
         btn.addEventListener('click', () => this.#goTo(i));
         this.#indicators.appendChild(btn);

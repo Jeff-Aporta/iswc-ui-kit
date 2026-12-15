@@ -123,7 +123,6 @@ import { type MentionEventos } from './schemas.ts';
       if (!input) return;
       this.#inputListo = true;
       input.setAttribute('aria-autocomplete', 'list');
-      input.setAttribute('aria-expanded', String(this.isOpen));
       input.addEventListener('keydown', (e: KeyboardEvent) => this.#onKey(e));
       input.addEventListener('blur', () => this.#hidePopup());
     }
@@ -238,7 +237,6 @@ import { type MentionEventos } from './schemas.ts';
       });
       this.#popup.hidden = false;
       this.#capa.attach();
-      this.#input.setAttribute('aria-expanded', 'true');
       this.#popup.querySelector('.iswc-active')?.scrollIntoView({ block: 'nearest' });
     }
 
@@ -270,7 +268,6 @@ import { type MentionEventos } from './schemas.ts';
       this.#popup.hidden = true;
       this.#capa.detach();
       this.#popup.innerHTML = '';
-      this.#input.setAttribute('aria-expanded', 'false');
     }
 
     #onKey(e: KeyboardEvent): void {

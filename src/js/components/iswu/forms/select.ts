@@ -29,7 +29,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
     <div class="form-control">
-      <label part="label" class="label" hidden><slot name="label"><span class="label-text"></span></slot></label>
+      <label part="label" class="label" id="label" hidden><slot name="label"><span class="label-text"></span></slot></label>
       <div part="base" class="base">
         <div part="trigger" class="trigger" role="combobox" tabindex="0"
           aria-haspopup="listbox" aria-expanded="false" aria-controls="listbox">
@@ -63,7 +63,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
 
   // Los demás atributos los declara cada `@prop` (y name, disabled y required, `IswcFormControl`; label, hint,
   // error y error-text, `IswcFormChrome`).
-  registrarTerminos('es', { seleccioneOpcion: 'Seleccione una opción' });
+  registrarTerminos('es', { seleccioneOpcion: 'Seleccione una opción', selector: 'Selector' });
 
   const OBSERVED = ['value', 'variant', 'selection-display', 'limit-tags', 'max-visible'];
 
@@ -484,11 +484,25 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
 
       if (this.required) this.#trigger.setAttribute('aria-required', 'true');
       else this.#trigger.removeAttribute('aria-required');
-      if (labelAttr) this.#trigger.setAttribute('aria-label', labelAttr);
+      // Nombre accesible del trigger (role=combobox): la etiqueta visible, el aria-label
+      // del host o un texto por defecto. Sin esto el combobox se queda sin nombre.
+      const ariaHost = (this.getAttribute('aria-label') || '').trim();
+      const etiquetaVisible = !!labelAttr || labelSlotted;
+      if (etiquetaVisible) {
+        // La etiqueta visible nombra al trigger: asi el valor seleccionado sigue
+        // siendo el contenido y no el nombre accesible.
+        this.#trigger.setAttribute('aria-labelledby', 'label');
+        this.#trigger.removeAttribute('aria-label');
+      } else {
+        this.#trigger.removeAttribute('aria-labelledby');
+        this.#trigger.setAttribute('aria-label', ariaHost || this.t('selector'));
+      }
       // title del host → trigger (tooltips nativos del listbox/trigger)
-      const hostTitle = this.getAttribute('title') || this.getAttribute('aria-label') || labelAttr;
+      const hostTitle = this.getAttribute('title') || ariaHost || labelAttr;
       if (hostTitle) this.#trigger.title = hostTitle;
       else this.#trigger.removeAttribute('title');
+      // El host no declara role: aria-label en el host es aria-prohibited-attr.
+      if (ariaHost && !this.hasAttribute('role')) this.removeAttribute('aria-label');
       this.#listbox.setAttribute('aria-multiselectable', String(this.multiple));
       this.#renderDisplay();
     }

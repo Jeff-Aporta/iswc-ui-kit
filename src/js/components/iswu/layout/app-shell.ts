@@ -105,7 +105,7 @@ const HTML_TEMPLATE = `
 </header>
 <div class="body" part="body">
   <aside class="sidebar" part="sidebar" hidden><slot name="sidebar"></slot></aside>
-  <main class="main" part="main">
+  <main class="main" part="main" tabindex="0">
     <slot></slot>
     <footer class="footer" part="footer"><slot name="footer"></slot></footer>
   </main>

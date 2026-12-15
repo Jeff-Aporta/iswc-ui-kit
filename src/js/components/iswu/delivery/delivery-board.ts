@@ -76,6 +76,7 @@ import css from 'iswc:css';
     stopwatch: 'Cronómetro',
     deliveryCode: 'Código de entrega',
     noOrders: 'No hay pedidos',
+    columns: 'Columnas de pedidos',
     orderNumber: (id: string) => `#${id}`,
     ordersOf: (count: number) => `${count} ${count === 1 ? 'pedido' : 'pedidos'}`,
     accepted: (id: string) => `Pedido ${id} aceptado`,
@@ -316,7 +317,7 @@ import css from 'iswc:css';
       return html`
         <div class="base" part="base">
           <p class="aviso" part="aviso" role="status" aria-live="polite">${this.#aviso()}</p>
-          <div class="columns" part="columns">
+          <div class="columns" part="columns" tabindex="0" aria-label=${this.t('columns')}>
             ${repetir(DELIVERY_STATES, (estado: DeliveryState) => estado, (estado: DeliveryState) => this.#columnTemplate(estado, columnas[estado]))}
           </div>
           <div class="empty" part="empty" ?hidden=${total > 0}>

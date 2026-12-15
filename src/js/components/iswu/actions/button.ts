@@ -173,6 +173,8 @@ import { type ButtonEventos } from './schemas.ts';
     #btn;          // inner <button> or <a>
     #rootEl!: HTMLElement;       // shadow root first child wrapper
     #wired = false; // idem-potente: re-registrar listeners de eventos
+    /** Nombre accesible puesto por el componente (el de la etiqueta visible se oculta al cargar). */
+    #nombreFallback = '';
 
     constructor() {
       super();
@@ -193,7 +195,10 @@ import { type ButtonEventos } from './schemas.ts';
 
       // slotchange → detectar icon-only
       shadow.querySelectorAll<HTMLSlotElement>("slot").forEach(slot => {
-        slot.addEventListener("slotchange", () => this.#updateIconOnly());
+        slot.addEventListener("slotchange", () => {
+          this.#updateIconOnly();
+          this.#nombreAccesible();
+        });
       });
     }
 
@@ -402,11 +407,53 @@ import { type ButtonEventos } from './schemas.ts';
         else b.setAttribute(prop, v);
       }
 
+      // Los aria-* del autor se reenvían al <button> interno: el host los conserva
+      // (el API del componente los expone en el host y el <button> interno es el que
+      // llega a AT).
       for (const attr of ARIA_FORWARD) {
         const v = this.getAttribute(attr);
         if (v == null) b.removeAttribute(attr);
         else b.setAttribute(attr, v);
       }
+
+      this.#nombreAccesible();
+    }
+
+    /**
+     * El <button> interno necesita nombre accesible propio. En estado de carga la
+     * etiqueta visible se oculta (visibility:hidden), asi que el nombre se pierde
+     * y el boton se queda sin nombre (axe:button-name): se hereda del host
+     * (aria-label/title) y, si no hay, del texto de la etiqueta.
+     */
+    #nombreAccesible(): void {
+      const b = this.#btn;
+      if (!b) return;
+      const aria = (b.getAttribute("aria-label") || "").trim();
+      const titulo = (b.getAttribute("title") || "").trim();
+      if (titulo) return;
+      if (aria && aria !== this.#nombreFallback) return;
+      if (!this.hasAttribute("loading")) {
+        if (this.#nombreFallback) {
+          b.removeAttribute("aria-label");
+          this.#nombreFallback = "";
+        }
+        return;
+      }
+      const nombre = this.#textoEtiqueta() || TEXTOS.estadoCargando;
+      b.setAttribute("aria-label", nombre);
+      this.#nombreFallback = nombre;
+    }
+
+    /** El texto de la etiqueta (el slot por defecto) tal como lo ve el autor. */
+    #textoEtiqueta(): string {
+      const slot = this.shadowRoot?.querySelector<HTMLSlotElement>("slot:not([name])");
+      if (!slot) return "";
+      let texto = "";
+      for (const nodo of slot.assignedNodes({ flatten: true })) {
+        if (nodo.nodeType === Node.TEXT_NODE) texto += nodo.textContent ?? "";
+        else if (nodo.nodeType === Node.ELEMENT_NODE) texto += (nodo as HTMLElement).textContent ?? "";
+      }
+      return texto.trim();
     }
 
     #syncDisabled(formDisabled?: boolean): void {
@@ -503,6 +550,8 @@ import { type ButtonEventos } from './schemas.ts';
       } else {
         this.#syncDisabled();
       }
+      // La etiqueta visible se oculta al cargar: el nombre accesible se repara.
+      this.#nombreAccesible();
     }
 
     /**

@@ -102,7 +102,7 @@ import { type ToastItemEventos } from './schemas.ts';
 
     /** Texto del botón de cierre en el idioma heredado (repinta al cambiar `lang`). */
     override actualizado(): void {
-      this.#closeBtn.setAttribute('label', this.t('cerrar'));
+      this.#closeBtn.setAttribute('aria-label', this.t('cerrar'));
     }
 
     override connectedCallback(): void {

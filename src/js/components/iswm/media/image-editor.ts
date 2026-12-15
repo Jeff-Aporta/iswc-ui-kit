@@ -48,7 +48,7 @@ import css from 'iswc:css';
       super();
       this.shadowRoot!.innerHTML = /* html */ `
         <div part="root" class="root">
-          <div part="viewport" class="viewport" tabindex="0" aria-label="Lienzo del editor. Use flechas para mover el recorte.">
+          <div part="viewport" class="viewport" tabindex="0" role="group" aria-label="Lienzo del editor. Use flechas para mover el recorte.">
             <canvas part="canvas" class="canvas" aria-hidden="true"></canvas>
             <div part="selection" class="selection" hidden role="group" aria-label="Selección de recorte">
               <span class="handle nw" data-handle="nw" tabindex="0" role="button" aria-label="Esquina superior izquierda"></span>
@@ -265,11 +265,11 @@ import css from 'iswc:css';
         this.#selection.style.width = `${on.width}px`;
         this.#selection.style.height = `${on.height}px`;
       }
-      // F0.3 g12 [a11y/canvas]: aria-valuetext anuncia dimensiones actuales
-      // (incluyendo recorte) para que un lector diga "120x80 px, zoom 100%".
+      // F0.3 g12 [a11y/canvas]: las dimensiones actuales (incluyendo recorte) las
+      // anuncia el <output> (aria-live): en el host (role=application) el
+      // aria-valuetext no es valido.
       const cr = this.#cropRect;
       const vtext = `imagen ${img.naturalWidth}×${img.naturalHeight} px, recorte ${Math.round(cr.width)}×${Math.round(cr.height)} px, zoom ${(z * 100).toFixed(0)}%, rotación ${this.rotation}°`;
-      this.setAttribute('aria-valuetext', vtext);
       this.#status.textContent = vtext;
     }
 

@@ -13,5 +13,7 @@ await descargarIconos({
   // La salida (los SVG) es `src/assets/iconify/`: los assets viven dentro de `src/`.
   salida: 'src/assets',
   roots: ['index.html', 'src', 'view'],
-  // extra: ['mdi:broom'],  // ids que el barrido no ve: armados en ejecución o pintados por los componentes del kit
+  // Ids que el barrido no ve: los pintan los componentes del kit (la galeria y el
+  // playground), asi que sin ellos la demo los pide a la API de Iconify (CORS).
+  extra: ['mdi:code-tags-check', 'mdi:puzzle-outline', 'mdi:refresh'],
 });

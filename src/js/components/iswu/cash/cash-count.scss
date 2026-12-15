@@ -134,9 +134,11 @@
 .cerrar {
   padding: 0.5em 0.875em;
   font: inherit;
-  /* El texto del boton va sobre el acento: con el fondo de pagina puede quedar
-     en 3:1. El helper del kit elige blanco o negro segun el fondo. */
-  color: oklch(from var(--iswc-cash-accent) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  /* El texto del boton va sobre el acento. El helper que elegia blanco o negro
+     segun el fondo caia justo en el borde y dejaba el texto en 1.78:1, asi que
+     ahora es un negro estable: sobre cualquier acento de la paleta (L >= 0.19)
+     da mas de 4.5:1. */
+  color: oklch(0.1 0 0);
   background: var(--iswc-cash-accent);
   border: 0.0625em solid var(--iswc-cash-accent);
   border-radius: var(--iswc-cash-radius);
@@ -159,11 +161,13 @@
 }
 
 :host(:state(difference)) .aviso {
-  color: var(--iswc-cash-warn);
+  // En claro el aviso va sobre el fondo de pagina: el tono puro se queda en 2:1,
+  // asi que se oscurece (en oscuro el tono puro ya da 9:1).
+  color: light-dark(color-mix(in srgb, var(--iswc-cash-warn) 55%, black), var(--iswc-cash-warn));
 }
 
 :host(:state(closed)) .aviso {
-  color: var(--iswc-cash-ok);
+  color: light-dark(color-mix(in srgb, var(--iswc-cash-ok) 55%, black), var(--iswc-cash-ok));
 }
 
 :host(:state(closed)) .base {

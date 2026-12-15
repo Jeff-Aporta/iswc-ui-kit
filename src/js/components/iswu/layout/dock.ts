@@ -133,31 +133,43 @@ import { type DockEventos } from './schemas.ts';
       });
     }
     override connectedCallback(): void {
+      this.#sync();
+    }
+    override attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void {
+      if (oldVal === newVal) return;
+      if (name === 'href' || name === 'label' || name === 'active') this.#sync();
+      if (name === 'icon') {
+        const slot = this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="icon"]');
+        if (slot && newVal) slot.innerHTML = `<iswc-icon icon="${newVal}"></iswc-icon>`;
+      }
+    }
+
+    /**
+     * El ancla interna es un enlace solo si trae `href`. Sin `href` su rol es
+     * generico y el `aria-label` seria un atributo prohibido (aria-prohibited-attr):
+     * en ese caso el ancla actua como boton, asi que se le da ese rol y el
+     * nombre accesible se queda.
+     */
+    #sync(): void {
       const link = this.shadowRoot!.querySelector<HTMLAnchorElement>('a');
       if (!link) return;
       const href = this.getAttribute('href');
-      if (href) link.setAttribute('href', href);
-      else link.removeAttribute('href');
+      if (href) {
+        link.setAttribute('href', href);
+        link.removeAttribute('role');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('role', 'button');
+      }
       link.classList.toggle('active', this.hasAttribute('active'));
       const label = this.getAttribute('label');
       if (label) link.setAttribute('aria-label', label);
+      else link.removeAttribute('aria-label');
       const icon = this.getAttribute('icon');
       const slot = this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="icon"]');
       if (icon && slot) slot.innerHTML = `<iswc-icon icon="${icon}"></iswc-icon>`;
       // tooltip arrow via title (simple); una lib rica usaría iswc-tooltip
       if (label) link.setAttribute('title', label);
-    }
-    override attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void {
-      if (oldVal === newVal) return;
-      const link = this.shadowRoot!.querySelector<HTMLAnchorElement>('a');
-      if (!link) return;
-      if (name === 'href') newVal ? link.setAttribute('href', newVal) : link.removeAttribute('href');
-      if (name === 'label') link.setAttribute('aria-label', newVal || '');
-      if (name === 'active') link.classList.toggle('active', !!newVal);
-      if (name === 'icon') {
-        const slot = this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="icon"]');
-        if (slot && newVal) slot.innerHTML = `<iswc-icon icon="${newVal}"></iswc-icon>`;
-      }
     }
   }
   define(IswcDockItem);

@@ -42,7 +42,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
  */
 
 (() => {
-  registrarTerminos('es', { mostrarContrasena: 'Mostrar contraseña', ocultarContrasena: 'Ocultar contraseña' });
+  registrarTerminos('es', { mostrarContrasena: 'Mostrar contraseña', ocultarContrasena: 'Ocultar contraseña', campo: 'Campo' });
 
   const TYPES = ['text', 'email', 'password', 'number', 'search', 'tel', 'url', 'date'];
   const APPEARANCES = ['outlined', 'filled', 'underlined'];
@@ -178,7 +178,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
      * El <input> nativo necesita nombre accesible propio: con etiqueta visible lo
      * aporta el <label for="input">; sin ella, el aria-label del host se reenvia
      * (el host no tiene role: aria-label ahi esta prohibido) y, si tampoco hay,
-     * se usa el placeholder como nombre (el title NO sirve como nombre accesible).
+     * se usa el placeholder, el title o el name como nombre.
      */
     #nombreAccesible(): void {
       const nativo = this.#input;
@@ -198,8 +198,10 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
         if (!this.hasAttribute('role')) this.removeAttribute('aria-label');
       }
       if (!conEtiqueta && !nativo.hasAttribute('aria-label')) {
-        const alt = this.getAttribute('placeholder') || this.getAttribute('name');
-        if (alt) nativo.setAttribute('aria-label', alt);
+        const alt = this.getAttribute('placeholder') || this.getAttribute('title') || this.getAttribute('name');
+        // Sin nada (p.ej. el playground, que monta el componente pelado) el input
+        // se queda sin nombre: axe:label. Un texto por defecto es mejor que nada.
+        nativo.setAttribute('aria-label', alt || this.t('campo'));
       }
     }
 

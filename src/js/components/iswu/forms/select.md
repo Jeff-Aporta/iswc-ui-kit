@@ -249,6 +249,8 @@ Tags del módulo: `<iswc-select>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-haspopup`, `aria-expanded`, `aria-controls`, `aria-label`, `aria-hidden`, `aria-describedby`, `aria-invalid`, `aria-required`, `aria-multiselectable`, `aria-disabled`, `aria-labelledby`, `aria-selected`, `aria-activedescendant`.
 
+- El trigger (`role="combobox"`) se nombra con la etiqueta visible (`aria-labelledby`) y, si no la hay, con el `aria-label` del host o con un texto por defecto.
+
 ## El panel abierto
 
 El listbox se abre al ancho del disparador o al del texto más largo (el que sea mayor), sin pasar

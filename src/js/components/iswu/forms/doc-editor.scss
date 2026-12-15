@@ -88,9 +88,6 @@
   ul { padding-left: 0; list-style: none; }
   li {
     display: flex; gap: .5em; align-items: start;
-    &::before {
-      content: ''; width: 1em; flex: 0 0 auto;
-    }
   }
 }
 .iswc-checked { text-decoration: line-through; color: var(--iswc-text-soft); }

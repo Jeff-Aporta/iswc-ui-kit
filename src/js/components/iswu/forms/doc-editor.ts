@@ -232,20 +232,28 @@ import { type DocEditorEventos } from './schemas.ts';
       if (def.tag === 'hr') {
         root.appendChild(ed);
       } else if (block.type === 'todo') {
+        // La casilla editable va dentro de un <li>: un <ul contenteditable> con texto
+        // directo es una lista sin celdas (axe:list).
+        const li = document.createElement('li');
+        li.contentEditable = 'true';
+        li.dataset.placeholder = def.placeholder ?? '';
+        li.textContent = block.text;
+        const list = document.createElement(def.tag);
+        list.appendChild(li);
+        root.appendChild(list);
         const check = document.createElement('input');
         check.type = 'checkbox';
         check.className = 'check';
         check.checked = !!block.checked;
-        check.addEventListener('change', () => { block.checked = check.checked; ed.classList.toggle('iswc-checked', block.checked); this.#emit(); });
-        ed.contentEditable = 'true';
-        ed.dataset.placeholder = def.placeholder ?? '';
-        ed.textContent = block.text;
+        // La casilla necesita nombre propio (axe:label): el texto de la tarea.
+        check.setAttribute('aria-label', block.text.trim() || 'Tarea');
+        check.addEventListener('change', () => { block.checked = check.checked; li.classList.toggle('iswc-checked', block.checked); this.#emit(); });
+        // La casilla va fuera del bloque editable: dentro de un contenteditable el click se va a la edicion.
         const wrap = document.createElement('div');
         wrap.className = 'row';
         wrap.appendChild(check);
-        wrap.appendChild(ed);
-        root.appendChild(wrap);
-        this.#bindEditable(ed, block);
+        root.insertBefore(wrap, list);
+        this.#bindEditable(li, block);
       } else if (def.item === 'li' || def.item === 'li-todo') {
         const li = document.createElement('li');
         li.contentEditable = 'true';
@@ -266,7 +274,13 @@ import { type DocEditorEventos } from './schemas.ts';
     }
 
     #bindEditable(el: HTMLElement, block: Block): void {
-      const onInput = (): void => { block.text = el.textContent ?? ''; this.#emit(); };
+      const onInput = (): void => {
+        block.text = el.textContent ?? '';
+        // El nombre de la casilla de una tarea es su texto.
+        const casilla = el.parentElement?.querySelector<HTMLInputElement>('input.check');
+        if (casilla) casilla.setAttribute('aria-label', block.text.trim() || 'Tarea');
+        this.#emit();
+      };
       el.addEventListener('input', onInput);
       el.addEventListener('focus', () => emit(this, 'iswc-focus', { id: block.id }));
       el.addEventListener('keydown', (e: KeyboardEvent) => this.#onKey(e, el, block));
