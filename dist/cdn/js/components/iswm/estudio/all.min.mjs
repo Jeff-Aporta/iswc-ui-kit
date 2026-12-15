@@ -19,7 +19,7 @@ import{define as q}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents
             <iswc-icon icon="mdi:account-group"></iswc-icon>
             <b>Persona</b>
           </span>
-          <iswc-person nombre="${w.nombre}" detalle="${w.detalle}"></iswc-person>
+          <iswc-person name="${w.nombre}" detail="${w.detalle}"></iswc-person>
         </iswc-card>
         <iswc-card variant="outlined" part="tarjeta">
           <span slot="header" class="cab">
