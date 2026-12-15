@@ -308,7 +308,7 @@
     // 1. El loader del kit (publica `globalThis.iswcLoader`).
     const { iswcLoader: L } = await import(kit + 'core/loader.min.mjs');
     // 2. El registrador de la lib: registra sus tags en el loader del kit (uno a uno, con su modulo).
-    await import('../dist/cdn/iswuLoader.min.mjs?v=nvy0u4');
+    await import('../../dist/cdn/iswuLoader.min.mjs?v=nvy0u4');
     // 3. Host del kit: configura el loader, tema/paleta y el shell <iswc-doc-demo> (igual que la demo del kit).
     await import(kit + 'preview/doc-demo-host.min.mjs');
     // 4. El catalogo de la lib (el manifiesto de las fichas).
