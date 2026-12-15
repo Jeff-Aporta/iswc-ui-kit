@@ -80,7 +80,7 @@ import './money-input.js';
 | `min` | lectura/escritura | El límite inferior (`null` si no hay). |
 | `max` | lectura/escritura | El límite superior (`null` si no hay). |
 | `formatted` | solo lectura | El importe con su moneda ('$1.234,50'). |
-| `symbol` | solo lectura | El símbolo de la moneda ('$', '€'…). |
+| `symbol` | solo lectura | El símbolo de la moneda ('$', '€'…). Si la moneda no tiene símbolo propio (COP, MXN…), `Intl` devuelve el código: el adorno de delante queda vacío para que el código no se repita. |
 | `label` | lectura/escritura | La etiqueta (del chrome del formulario). |
 | `hint` | lectura/escritura | La ayuda (del chrome del formulario). |
 | `error` | lectura/escritura | La marca de error (del chrome del formulario). |
@@ -196,6 +196,7 @@ El campo es form-associated: entra en el `FormData` con su `name` y entrega el i
 
 - Escribir `attr="false"`: los booleanos se activan por presencia (`required`, `disabled`, `clearable`…).
 - Poner el símbolo de la moneda a mano en el `value`: el campo pone el símbolo solo (en el adorno) y el `value` es el número.
+- Esperar el código de la moneda en los dos adornos: el código va en UN solo adorno (el de detrás) y el símbolo, si lo hay, en el de delante.
 - Esperar un `value` con el separador del locale: `value` es siempre un número (el texto es `text`).
 - Usar `decimals="2"` y esperar que el backend reciba '1.234,50': al formulario va '1234.50' (con punto).
 
