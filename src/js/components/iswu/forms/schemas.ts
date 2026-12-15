@@ -13,13 +13,7 @@ import { z } from 'zod';
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ApiCredentialsEventos = {
-  'iswc-credential-save': { integration: string; actualizado: string };
-  'iswc-credential-copy': { ok: boolean };
-  'iswc-credential-error': { message: string };
-  'iswc-credential-input': { length: number };
-  'iswc-credential-change': { length: number };
-};
+export type ApiCredentialsEventos = { 'iswc-credential-save': { integration: string; actualizado: string }; 'iswc-credential-copy': { ok: boolean }; 'iswc-credential-error': { message: string }; 'iswc-credential-input': { length: number }; 'iswc-credential-change': { length: number }; };
 
 /**
  * btn-ref.schemas.ts — tipos de `<iswc-btn-ref>`.
@@ -29,32 +23,16 @@ export type ApiCredentialsEventos = {
 export type BtnRefRegistro = Record<string, unknown>;
 
 /** La definicion de la entidad DER que el componente recibe (`esquema`). */
-export type BtnRefEsquema = {
-  plural: string;
-  singular?: string;
-  schema?: { columns?: Record<string, { type?: string; pk?: boolean; listar?: boolean }> };
-};
+export type BtnRefEsquema = { plural: string; singular?: string; schema?: { columns?: Record<string, { type?: string; pk?: boolean; listar?: boolean }> }; };
 
 /**
  * El motor DER de navegador (lo que el componente usa para leer y dar de alta).
  * Es el contrato minimo del motor (`crearMotorNavegador`): consultar, obtener e insertar.
  */
-export type BtnRefMotor = {
-  abrir(): Promise<void>;
-  consultar(plural: string, spec?: { where?: unknown; page?: number; pageSize?: number }): Promise<BtnRefRegistro[]>;
-  obtener(plural: string, pk: unknown): Promise<BtnRefRegistro | null>;
-  insertar(plural: string, fila: BtnRefRegistro): Promise<BtnRefRegistro>;
-};
+export type BtnRefMotor = { abrir(): Promise<void>; consultar(plural: string, spec?: { where?: unknown; page?: number; pageSize?: number }): Promise<BtnRefRegistro[]>; obtener(plural: string, pk: unknown): Promise<BtnRefRegistro | null>; insertar(plural: string, fila: BtnRefRegistro): Promise<BtnRefRegistro>; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type BtnRefEventos = IswcFormControlEventos & {
-  'iswc-btn-ref-pick': { value: string; label: string; record: BtnRefRegistro };
-  'iswc-btn-ref-create': { value: string; label: string; record: BtnRefRegistro };
-  'iswc-selected-record': { record: BtnRefRegistro; records: BtnRefRegistro[]; value: string; label: string };
-  'iswc-change': { value: string };
-  'iswc-input': { value: string };
-  'iswc-typing-end': { value: string };
-};
+export type BtnRefEventos = IswcFormControlEventos & { 'iswc-btn-ref-pick': { value: string; label: string; record: BtnRefRegistro }; 'iswc-btn-ref-create': { value: string; label: string; record: BtnRefRegistro }; 'iswc-selected-record': { record: BtnRefRegistro; records: BtnRefRegistro[]; value: string; label: string }; 'iswc-change': { value: string }; 'iswc-input': { value: string }; 'iswc-typing-end': { value: string }; };
 
 /**
  * checkbox.schemas.ts — tipos de `<iswc-checkbox>`.
@@ -210,40 +188,13 @@ export type FormatTimeOpts = z.infer<typeof FormatTimeOptsSchema>;
 export type DiscountType = 'percent' | 'amount';
 
 /** Un descuento o una promoción. */
-export type Discount = {
-  /** El identificador (el que se aplica y el que se guarda). */
-  id: string;
-  /** El nombre que ve la persona. */
-  name: string;
-  /** Cómo descuenta: `percent` (porcentaje) o `amount` (monto fijo). */
-  type: DiscountType;
-  /** El valor: el porcentaje (0-100) o el monto fijo. */
-  value: number;
-  /** El importe mínimo para que el descuento sea aplicable (si lo hay). */
-  minAmount?: number;
-  /** La descripción (la nota de la promoción). */
-  description?: string;
-  /** Si el descuento está vigente (`false` = no se puede aplicar). */
-  active?: boolean;
-};
+export type Discount = { /** El identificador (el que se aplica y el que se guarda). */ id: string; /** El nombre que ve la persona. */ name: string; /** Cómo descuenta: `percent` (porcentaje) o `amount` (monto fijo). */ type: DiscountType; /** El valor: el porcentaje (0-100) o el monto fijo. */ value: number; /** El importe mínimo para que el descuento sea aplicable (si lo hay). */ minAmount?: number; /** La descripción (la nota de la promoción). */ description?: string; /** Si el descuento está vigente (`false` = no se puede aplicar). */ active?: boolean; };
 
 /** El resumen del descuento aplicado (lo que avisa el componente). */
-export type DiscountSummary = {
-  /** El importe base (el consumo al que se le aplica el descuento). */
-  amount: number;
-  /** Lo que descuenta (cero si no hay descuento aplicado). */
-  discount: number;
-  /** El total después del descuento. */
-  total: number;
-  /** La moneda (código ISO 4217). */
-  currency: string;
-};
+export type DiscountSummary = { /** El importe base (el consumo al que se le aplica el descuento). */ amount: number; /** Lo que descuenta (cero si no hay descuento aplicado). */ discount: number; /** El total después del descuento. */ total: number; /** La moneda (código ISO 4217). */ currency: string; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DiscountControlEvents = {
-  'iswc-discount-apply': { id: string; name: string; type: DiscountType; value: number } & DiscountSummary;
-  'iswc-discount-remove': DiscountSummary;
-};
+export type DiscountControlEvents = { 'iswc-discount-apply': { id: string; name: string; type: DiscountType; value: number } & DiscountSummary; 'iswc-discount-remove': DiscountSummary; };
 
 /**
  * doc-editor.schemas.ts — tipos de `<iswc-doc-editor>`.
@@ -261,10 +212,7 @@ export type ModoEditor = 'bloques' | 'markdown';
  * `iswc-change` lleva siempre los tres campos: en modo `bloques`, `blocks` es el array de bloques y
  * `value` su JSON; en modo `markdown`, `blocks` va vacío y `value` es el texto markdown.
  */
-export type DocEditorEventos = {
-  'iswc-focus': { id: string };
-  'iswc-change': { mode: ModoEditor; blocks: Bloque[]; value: string };
-};
+export type DocEditorEventos = { 'iswc-focus': { id: string }; 'iswc-change': { mode: ModoEditor; blocks: Bloque[]; value: string }; };
 
 /**
  * dropzone.schemas.ts — tipos de `<iswc-dropzone>`.
@@ -329,14 +277,7 @@ const ViewSchema = z.union([z.literal('month'), z.literal('week'), z.literal('da
 export type View = z.infer<typeof ViewSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FullCalendarEventos = {
-  'iswc-view-change': { view: View; date: string };
-  'iswc-day-click': { date: string };
-  'iswc-event-click': { event: CalEvent | undefined; date: string };
-  'iswc-reserva-click': { reserva: Reserva; fecha: string };
-  'iswc-reserva-cambio': { reserva: Reserva; estado: string };
-  'iswc-mesas-reservadas': { fecha: string; mesas: string[] };
-};
+export type FullCalendarEventos = { 'iswc-view-change': { view: View; date: string }; 'iswc-day-click': { date: string }; 'iswc-event-click': { event: CalEvent | undefined; date: string }; 'iswc-reserva-click': { reserva: Reserva; fecha: string }; 'iswc-reserva-cambio': { reserva: Reserva; estado: string }; 'iswc-mesas-reservadas': { fecha: string; mesas: string[] }; };
 
 /**
  * text-editor.schemas.ts — tipos del EDITOR DE TEXTO (la pieza que `iswc-inline-edit` e
@@ -413,65 +354,23 @@ export type MentionEventos = IswcFormControlEventos & { 'iswc-change': { value: 
  */
 
 /** Un extra (un modificador del producto): lo que se puede elegir y lo que suma al producto. */
-export type Extra = {
-  /** El identificador (el que se guarda y el que se avisa). */
-  id: string;
-  /** El nombre que ve la persona. */
-  name: string;
-  /** Lo que suma al producto (cero si el extra es gratis). */
-  price: number;
-  /** Si el extra está disponible (`false` = no se puede elegir). */
-  available?: boolean;
-};
+export type Extra = { /** El identificador (el que se guarda y el que se avisa). */ id: string; /** El nombre que ve la persona. */ name: string; /** Lo que suma al producto (cero si el extra es gratis). */ price: number; /** Si el extra está disponible (`false` = no se puede elegir). */ available?: boolean; };
 
 /** Un extra elegido (con su nota, si la tiene). */
-export type SelectedExtra = {
-  /** El identificador del extra. */
-  id: string;
-  /** El nombre que ve la persona. */
-  name: string;
-  /** Lo que suma al producto. */
-  price: number;
-  /** La nota del ítem (lo que la persona escribe para ese extra). */
-  note: string;
-};
+export type SelectedExtra = { /** El identificador del extra. */ id: string; /** El nombre que ve la persona. */ name: string; /** Lo que suma al producto. */ price: number; /** La nota del ítem (lo que la persona escribe para ese extra). */ note: string; };
 
 /** El resumen de la selección (lo que avisa el componente). */
-export type ModifierSummary = {
-  /** Los extras elegidos (con su nota). */
-  selected: SelectedExtra[];
-  /** Cuántos extras hay elegidos. */
-  count: number;
-  /** El mínimo de extras a elegir. */
-  min: number;
-  /** El máximo de extras a elegir (0 = sin máximo). */
-  max: number;
-  /** Lo que suman los extras (el precio que se suma al producto). */
-  extraTotal: number;
-  /** El precio del producto con los extras sumados. */
-  total: number;
-  /** El precio del producto sin extras. */
-  productPrice: number;
-  /** La moneda (código ISO 4217). */
-  currency: string;
-  /** `true` cuando la selección cumple el mínimo (y no pasa del máximo). */
-  valid: boolean;
-};
+export type ModifierSummary = { /** Los extras elegidos (con su nota). */ selected: SelectedExtra[]; /** Cuántos extras hay elegidos. */ count: number; /** El mínimo de extras a elegir. */ min: number; /** El máximo de extras a elegir (0 = sin máximo). */ max: number; /** Lo que suman los extras (el precio que se suma al producto). */ extraTotal: number; /** El precio del producto con los extras sumados. */ total: number; /** El precio del producto sin extras. */ productPrice: number; /** La moneda (código ISO 4217). */ currency: string; /** `true` cuando la selección cumple el mínimo (y no pasa del máximo). */ valid: boolean; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ModifierPickerEvents = {
-  'iswc-modifier-change': ModifierSummary;
-  'iswc-modifier-apply': ModifierSummary;
-};
+export type ModifierPickerEvents = { 'iswc-modifier-change': ModifierSummary; 'iswc-modifier-apply': ModifierSummary; };
 
 /**
  * money-input.schemas.ts — tipos de `<iswc-money-input>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MoneyInputEventos = {
-  'iswc-money-change': { value: number; currency: string; decimals: number; formatted: string };
-};
+export type MoneyInputEventos = { 'iswc-money-change': { value: number; currency: string; decimals: number; formatted: string }; };
 
 /**
  * month-calendar.schemas.ts — tipos de `<iswc-month-calendar>`.
@@ -736,18 +635,7 @@ export type TimeClockEventos = { 'iswc-view-change': { view: TimeClockView }; 'i
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type TipsInputEventos = {
-  'iswc-tips-change': {
-    mode: 'percent' | 'amount';
-    percent: number;
-    amount: number;
-    base: number;
-    total: number;
-    currency: string;
-    decimals: number;
-    formatted: string;
-  };
-};
+export type TipsInputEventos = { 'iswc-tips-change': { mode: 'percent' | 'amount'; percent: number; amount: number; base: number; total: number; currency: string; decimals: number; formatted: string; }; };
 
 /**
  * year-calendar.schemas.ts — tipos de `<iswc-year-calendar>`.

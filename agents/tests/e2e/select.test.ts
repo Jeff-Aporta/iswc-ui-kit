@@ -21,29 +21,9 @@ type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
-type Fila = {
-  valor: string;
-  texto: string;
-  marcada: boolean;
-  /** El color de fondo de la fila (el realce se ve en que NO es transparente). */
-  fondo: string;
-  conCheck: boolean;
-  conIcono: boolean;
-  iconoEnMedio: boolean;
-  scroll: number;
-  cliente: number;
-  altoLinea: number;
-  alto: number;
-  puntos: boolean;
-};
+type Fila = { valor: string; texto: string; marcada: boolean; /** El color de fondo de la fila (el realce se ve en que NO es transparente). */ fondo: string; conCheck: boolean; conIcono: boolean; iconoEnMedio: boolean; scroll: number; cliente: number; altoLinea: number; alto: number; puntos: boolean; };
 
-type Panel = {
-  ancho: number;
-  anchoDisparador: number;
-  tope: number;
-  filas: Fila[];
-  titulo: string;
-};
+type Panel = { ancho: number; anchoDisparador: number; tope: number; filas: Fila[]; titulo: string; };
 
 /** Abre el select y lee su panel (el listbox vive en el shadow, en el top layer). */
 async function abrir(selector: string): Promise<Panel> {

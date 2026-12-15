@@ -24,16 +24,7 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** Lo que se ve en el panel (el texto visible: lo oculto no cuenta). */
-type Panel = {
-  numero: string;
-  estado: string;
-  comensales: { nombre: string; cuenta: string }[];
-  total: string;
-  vacio: string;
-  cerrarVisible: boolean;
-  abrirVisible: boolean;
-  garzones: { id: string; nombre: string; presionado: string }[];
-};
+type Panel = { numero: string; estado: string; comensales: { nombre: string; cuenta: string }[]; total: string; vacio: string; cerrarVisible: boolean; abrirVisible: boolean; garzones: { id: string; nombre: string; presionado: string }[]; };
 
 /** El panel tal como se ve. */
 function panel(): Promise<Panel> {

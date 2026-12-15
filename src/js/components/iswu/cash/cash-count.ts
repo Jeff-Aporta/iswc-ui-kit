@@ -107,12 +107,7 @@ import {
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-    insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>;
-    actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   /** A row of the browser database (a row comes as a plain object). */
   type Fila = Record<string, unknown>;

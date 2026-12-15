@@ -66,50 +66,17 @@ import css from 'iswc:css';
     text: 'mdi:information-outline',
   };
 
-  interface ToastCreateOptions {
-    color?: string;
-    variant?: string;
-    icon?: string | boolean | null;
-    duration?: number | null;
-    allowHtml?: boolean;
-    caption?: string;
-    log?: unknown;
-    /** Botones bajo el mensaje (Deshacer, Reintentar…). Por defecto cierran el toast tras `onClick`. */
-    actions?: ToastAction[];
-  }
+type ToastCreateOptions = { color?: string; variant?: string; icon?: string | boolean | null; duration?: number | null; allowHtml?: boolean; caption?: string; log?: unknown; /** Botones bajo el mensaje (Deshacer, Reintentar…). Por defecto cierran el toast tras `onClick`. */ actions?: ToastAction[]; }
 
-  interface ToastAction {
-    label: string;
-    onClick?: (item: HTMLElement) => unknown;
-    color?: string;
-    variant?: string;
-    /** false = el toast sigue abierto después del clic. */
-    dismiss?: boolean;
-  }
+type ToastAction = { label: string; onClick?: (item: HTMLElement) => unknown; color?: string; variant?: string; /** false = el toast sigue abierto después del clic. */ dismiss?: boolean; }
 
-  interface ToastPromiseCallbacks {
-    loading?: string | ToastPromiseMsg | ((value: unknown) => unknown);
-    success?: string | ToastPromiseMsg | ((value: unknown) => unknown);
-    error?: string | ToastPromiseMsg | ((value: unknown) => unknown);
-  }
+type ToastPromiseCallbacks = { loading?: string | ToastPromiseMsg | ((value: unknown) => unknown); success?: string | ToastPromiseMsg | ((value: unknown) => unknown); error?: string | ToastPromiseMsg | ((value: unknown) => unknown); }
 
-  interface ToastPromiseMsg {
-    message: string;
-    options?: ToastCreateOptions;
-  }
+type ToastPromiseMsg = { message: string; options?: ToastCreateOptions; }
 
-  interface NormalizedMsg {
-    message: string;
-    options: ToastCreateOptions;
-  }
+type NormalizedMsg = { message: string; options: ToastCreateOptions; }
 
-  interface IswcToastItemEl extends HTMLElement {
-    color?: string;
-    duration?: number;
-    log?: unknown;
-    show(): void;
-    restartTimer?(): void;
-  }
+type IswcToastItemEl = HTMLElement & { color?: string; duration?: number; log?: unknown; show(): void; restartTimer?(): void; }
 
   class IswcToast extends IswcReactive {
     static override tag = 'iswc-toast';

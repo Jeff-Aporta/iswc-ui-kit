@@ -43,17 +43,7 @@ import { type DropzoneEventos } from './schemas.ts';
   const newId = (): string => `f${(nextId++)}_${Date.now().toString(36)}`;
 
   type FileStatus = 'queued' | 'uploading' | 'done' | 'error';
-  interface FileRecord {
-    id: string;
-    file: File;
-    name: string;
-    size: number;
-    type: string;
-    status: FileStatus;
-    progress: number;
-    url: string;
-    error?: string;
-  }
+type FileRecord = { id: string; file: File; name: string; size: number; type: string; status: FileStatus; progress: number; url: string; error?: string; }
 
   class IswcDropzone extends IswcReactive {
     static override tag = 'iswc-dropzone';
@@ -109,7 +99,10 @@ import { type DropzoneEventos } from './schemas.ts';
     }
 
     override connectedCallback(): void {
-    super.connectedCallback(); this.#sync(); this.#render(); }
+    super.connectedCallback();
+    this.#sync();
+    this.#render();
+    }
 
     override attributeChangedCallback(): void {
       if (this.hasAttribute('multiple')) this.#input.multiple = true;

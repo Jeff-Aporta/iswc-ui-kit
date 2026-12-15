@@ -12,14 +12,7 @@ import { z } from 'zod';
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ConfirmModalEventos = {
-  'iswc-dialog-confirm': { trigger: HTMLElement | null };
-  'iswc-dialog-cancel': { trigger: HTMLElement | null };
-  'iswc-confirm-show': { trigger: HTMLElement | null };
-  'iswc-confirm-hide': { trigger: HTMLElement | null };
-  'iswc-confirm-confirm': { trigger: HTMLElement | null };
-  'iswc-confirm-cancel': { trigger: HTMLElement | null };
-};
+export type ConfirmModalEventos = { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; 'iswc-confirm-show': { trigger: HTMLElement | null }; 'iswc-confirm-hide': { trigger: HTMLElement | null }; 'iswc-confirm-confirm': { trigger: HTMLElement | null }; 'iswc-confirm-cancel': { trigger: HTMLElement | null }; };
 
 /**
  * empty-state.schemas.ts — props de `<iswc-empty-state>`.
@@ -118,14 +111,7 @@ export type PaletteSelectorEventos = { 'iswc-palette-change': { value: string; p
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PopconfirmEventos = {
-  'iswc-dialog-confirm': { trigger: HTMLElement | null };
-  'iswc-dialog-cancel': { trigger: HTMLElement | null };
-  'iswc-popconfirm-show': { trigger: HTMLElement | null };
-  'iswc-popconfirm-hide': { trigger: HTMLElement | null };
-  'iswc-popconfirm-confirm': { trigger: HTMLElement | null };
-  'iswc-popconfirm-cancel': { trigger: HTMLElement | null };
-};
+export type PopconfirmEventos = { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; 'iswc-popconfirm-show': { trigger: HTMLElement | null }; 'iswc-popconfirm-hide': { trigger: HTMLElement | null }; 'iswc-popconfirm-confirm': { trigger: HTMLElement | null }; 'iswc-popconfirm-cancel': { trigger: HTMLElement | null }; };
 
 /**
  * prefs-clear.schemas.ts — tipos de `<iswc-prefs-clear>`.

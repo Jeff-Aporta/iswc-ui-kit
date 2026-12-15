@@ -27,12 +27,7 @@ export type ButtonGroupEventos = { 'iswc-change': { value: string | string[]; va
  * playground busca ahí sus nodos. Si no hay contexto, el behavior cae al
  * `document`.
  */
-export type MountCtx = {
-  /** Contenedor principal del preview. */
-  main?: HTMLElement;
-  /** Raíz del preview. */
-  root?: HTMLElement;
-};
+export type MountCtx = { /** Contenedor principal del preview. */ main?: HTMLElement; /** Raíz del preview. */ root?: HTMLElement; };
 
 /**
  * button.schemas.ts — tipos de `<iswc-button>`.
@@ -60,9 +55,7 @@ export type CheckIconButtonEventos = { 'iswc-change': { checked: boolean } };
  * Es el `CustomEvent<T>` del navegador, visto por el preview: cada
  * consumidor declara la forma de su detalle (aquí, `{ value?: string }`).
  */
-export type CustomEventWithDetail<T = unknown> = {
-  detail?: T;
-};
+export type CustomEventWithDetail<T = unknown> = { detail?: T; };
 
 /**
  * context-menu.schemas.ts — tipos de `<iswc-context-menu>`.
@@ -103,14 +96,7 @@ export type DropdownItemEventos = { 'iswc-dropdown-item-select': { item: HTMLEle
  * Al ser un HTMLElement de verdad, `querySelector<DropdownItemEl>` y el
  * type guard del slot funcionan sin casts.
  */
-export type DropdownItemEl = HTMLElement & {
-  /** Item deshabilitado: el dropdown lo salta al navegar con flechas. */
-  disabled?: boolean;
-  /** Rol del item dentro del menú. */
-  type?: string;
-  /** Cierra el submenú propio del item (si lo tiene). */
-  closeSubmenu?: () => void;
-};
+export type DropdownItemEl = HTMLElement & { /** Item deshabilitado: el dropdown lo salta al navegar con flechas. */ disabled?: boolean; /** Rol del item dentro del menú. */ type?: string; /** Cierra el submenú propio del item (si lo tiene). */ closeSubmenu?: () => void; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type DropdownEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined; 'iswc-select': { item: DropdownItemEl } };
@@ -133,24 +119,10 @@ export type OpcionesEventos = { 'iswc-elegir': { value: string }; 'iswc-abrir': 
 export type ModoOpciones = 'auto' | 'dropdown' | 'modal' | 'drawer';
 
 /** Una opción del panel. */
-export type OpcionOpciones = {
-  value: string;
-  label?: string;
-  icon?: string;
-  tono?: string;
-  disabled?: boolean;
-  selected?: boolean;
-};
+export type OpcionOpciones = { value: string; label?: string; icon?: string; tono?: string; disabled?: boolean; selected?: boolean; };
 
 /** Opciones de la confirmación (`confirmar`). */
-export type OpcionesConfirmar = {
-  titulo?: string;
-  mensaje?: string;
-  aceptar?: string;
-  cancelar?: string;
-  tono?: string;
-  modo?: ModoOpciones;
-};
+export type OpcionesConfirmar = { titulo?: string; mensaje?: string; aceptar?: string; cancelar?: string; tono?: string; modo?: ModoOpciones; };
 
 /**
  * share-button.schemas.ts — tipos de `<iswc-share-button>`.

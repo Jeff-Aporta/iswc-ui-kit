@@ -115,20 +115,11 @@ export type TabEventos = { 'iswc-tab-close': { tab: HTMLElement; name: string | 
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type TreeViewEventos = {
-  'iswc-tree-view-move': { id: string; etiqueta: string; from: string | null; to: string; estado: string | null };
-  'iswc-tree-view-state': { id: string; etiqueta: string; estado: string | null; anterior: string | null };
-};
+export type TreeViewEventos = { 'iswc-tree-view-move': { id: string; etiqueta: string; from: string | null; to: string; estado: string | null }; 'iswc-tree-view-state': { id: string; etiqueta: string; estado: string | null; anterior: string | null }; };
 
 /**
  * tree.schemas.ts — tipos de `<iswc-tree>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TreeEventos = {
-  'iswc-tree-toggle': { item: HTMLElement; expanded: boolean };
-  'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] };
-  'iswc-tree-reorder': { item: HTMLElement; parent: HTMLElement | null; order: string[] };
-  'iswc-tree-saved': { key: string; order: string[] };
-  'iswc-tree-restored': { key: string; order: string[] };
-};
+export type TreeEventos = { 'iswc-tree-toggle': { item: HTMLElement; expanded: boolean }; 'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] }; 'iswc-tree-reorder': { item: HTMLElement; parent: HTMLElement | null; order: string[] }; 'iswc-tree-saved': { key: string; order: string[] }; 'iswc-tree-restored': { key: string; order: string[] }; };

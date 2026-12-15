@@ -133,10 +133,22 @@ import css from 'iswc:css';
       const ar = this.getAttribute('aspect');
       const aspect = ar ? evalAspect(ar) : null;
       switch (e.key) {
-        case 'ArrowLeft':  x -= step; handled = true; break;
-        case 'ArrowRight': x += step; handled = true; break;
-        case 'ArrowUp':    y -= step; handled = true; break;
-        case 'ArrowDown':  y += step; handled = true; break;
+        case 'ArrowLeft':
+          x -= step;
+          handled = true;
+          break;
+        case 'ArrowRight':
+          x += step;
+          handled = true;
+          break;
+        case 'ArrowUp':
+          y -= step;
+          handled = true;
+          break;
+        case 'ArrowDown':
+          y += step;
+          handled = true;
+          break;
         case 'Enter':
           // Enter sobre el viewport/handles confirma el crop actual.
           this.cropped();

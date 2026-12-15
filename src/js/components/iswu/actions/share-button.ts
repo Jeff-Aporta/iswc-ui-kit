@@ -43,7 +43,9 @@ import { type ShareButtonEventos } from './schemas.ts';
     }
 
     override connectedCallback(): void {
-    super.connectedCallback(); this.#sync(); }
+    super.connectedCallback();
+    this.#sync();
+    }
     override attributeChangedCallback() { this.#sync(); }
 
     get shareTitle() { return this.getAttribute('share-title') ?? ''; }

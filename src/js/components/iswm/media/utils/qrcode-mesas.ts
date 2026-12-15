@@ -19,13 +19,7 @@ import { motorDer, type MotorDer } from '../../../../base/der-navegador.js';
 export type TablaQr = 'mesas' | 'cajas';
 
 /** Una fila de la base de datos del navegador: la mesa o la caja del QR. */
-export type RegistroQr = {
-  id: string;
-  etiqueta?: string;
-  url?: string;
-  caduca?: number;
-  revocado?: number;
-};
+export type RegistroQr = { id: string; etiqueta?: string; url?: string; caduca?: number; revocado?: number; };
 
 /** Las columnas de la fila (las mismas en las dos tablas). */
 const COLUMNAS = {

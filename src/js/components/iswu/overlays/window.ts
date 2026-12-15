@@ -49,9 +49,9 @@ import { type WindowEventos } from './schemas.ts';
   type WindowState = 'normal' | 'minimized' | 'maximized';
   const boxIds = new WeakMap<Element, number>();
   let boxSeq = 0;
-  interface Rect { x: number; y: number; w: number; h: number; }
-  interface DragState { x: number; y: number; rect: Rect; }
-  interface ResizeState { x: number; y: number; rect: Rect; }
+type Rect = { x: number; y: number; w: number; h: number; }
+type DragState = { x: number; y: number; rect: Rect; }
+type ResizeState = { x: number; y: number; rect: Rect; }
 
   class IswcWindow extends IswcReactive {
     static override tag = 'iswc-window';

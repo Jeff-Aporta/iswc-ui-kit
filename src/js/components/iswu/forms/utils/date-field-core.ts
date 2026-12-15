@@ -145,7 +145,10 @@ export class SectionField {
   }
 
   configure({ kind, locale, ampm, seconds }: {
-    kind?: FieldKind; locale?: string; ampm?: boolean; seconds?: boolean;
+    kind?: FieldKind;
+    locale?: string;
+    ampm?: boolean;
+    seconds?: boolean;
   }): void {
     if (kind !== undefined) this.#kind = kind;
     if (locale !== undefined) this.#locale = locale;

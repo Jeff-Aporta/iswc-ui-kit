@@ -23,9 +23,6 @@ import css from 'iswc:css';
 // BarcodeDetector no está en lib.dom.d.ts (aún no es estándar en todos los
 // navegadores). Declaramos el subset que usamos para tipar el código.
 declare global {
-  interface Window {
-    BarcodeDetector?: BarcodeDetectorCtor;
-  }
   // Constructor global (Firefox aún lo expone como global, no en window).
   // eslint-disable-next-line no-var
   var BarcodeDetector: BarcodeDetectorCtor | undefined;
@@ -123,7 +120,8 @@ function getBarcodeDetector(): BarcodeDetectorCtor | undefined {
       if (this.hasAttribute('disabled')) return;
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        if (this.#stream) this.stop(); else this.start();
+        if (this.#stream) this.stop();
+        else this.start();
       }
     };
 

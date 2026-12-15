@@ -255,7 +255,9 @@ const normalizeIswcTag = (tag: string): string => {
               };
             })
           : [];
-      } catch { this.#deps = []; }
+      } catch {
+        this.#deps = [];
+      }
     }
 
     /** Tags link/script de una dep (van embebidos en el snippet principal). */

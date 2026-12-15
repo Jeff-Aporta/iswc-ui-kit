@@ -124,28 +124,14 @@ export type CodeDocumentInput = z.infer<typeof CodeDocumentInputSchema>;
 const CodeDocSchema = CodeDocumentSchema;
 export type CodeDoc = z.infer<typeof CodeDocSchema>;
 
-type CodeElement = HTMLElement & {
-  lang: string;
-  mode: 'inline' | 'block';
-  value: string;
-  lineNumbers: boolean | string;
-  ready: boolean;
-  themeConfig: CodeThemeConfig | null;
-  setMarks(marks: readonly CodeMarkInput[]): void;
-  code2json(opts: { marks?: readonly CodeMarkInput[] }): CodeDocument;
-  setDocument(doc: CodeDocument): void;
-  format(): void;
-  refresh(): void;
-};
+type CodeElement = HTMLElement & { lang: string; mode: 'inline' | 'block'; value: string; lineNumbers: boolean | string; ready: boolean; themeConfig: CodeThemeConfig | null; setMarks(marks: readonly CodeMarkInput[]): void; code2json(opts: { marks?: readonly CodeMarkInput[] }): CodeDocument; setDocument(doc: CodeDocument): void; format(): void; refresh(): void; };
 
 const IswcCodeElSchema = z.custom<CodeElement>(
   (value) => typeof HTMLElement !== "undefined" && value instanceof HTMLElement,
 );
 export type IswcCodeEl = z.infer<typeof IswcCodeElSchema>;
 
-type FormatElement = HTMLElement & {
-  format(): void;
-};
+type FormatElement = HTMLElement & { format(): void; };
 
 const IswcFormatElSchema = z.custom<FormatElement>(
   (value) => typeof HTMLElement !== "undefined" && value instanceof HTMLElement,
@@ -168,9 +154,7 @@ const CodeLangDefSchema = z.object({
 });
 export type CodeLangDef = z.infer<typeof CodeLangDefSchema>;
 
-type TooltipElement = HTMLElement & {
-  open: boolean;
-};
+type TooltipElement = HTMLElement & { open: boolean; };
 
 const IswcTooltipElSchema = z.custom<TooltipElement>(
   (value) => typeof HTMLElement !== "undefined" && value instanceof HTMLElement,

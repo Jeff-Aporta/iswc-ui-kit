@@ -120,10 +120,7 @@ import css from 'iswc:css';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Un dato de la cabecera (la etiqueta y su valor). */
   type DatoCabecera = { etiqueta: string; valor: string };

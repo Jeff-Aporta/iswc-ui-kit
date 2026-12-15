@@ -172,7 +172,9 @@ import { type DocEditorEventos } from './schemas.ts';
               type: b.type,
             }));
         } else this.#blocks = [];
-      } catch { this.#blocks = []; }
+      } catch {
+        this.#blocks = [];
+      }
       if (!this.#blocks.length) this.#blocks = [{ id: 'b0', type: 'paragraph', text: '', checked: false }];
     }
 

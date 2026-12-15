@@ -86,10 +86,7 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Una fila de la base de datos del navegador (una fila viene como un objeto plano). */
   type Fila = Record<string, unknown>;

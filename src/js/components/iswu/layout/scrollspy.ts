@@ -112,11 +112,7 @@ import { type ScrollspyEventos } from './schemas.ts';
     '[data-scrollspy-trigger]',
   ];
 
-  interface TriggerEntry {
-    el: HTMLElement;
-    ratio: number;
-    active: boolean;
-  }
+type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
 
   class IswcScrollspy extends IswcElement {
     static override tag = 'iswc-scrollspy';

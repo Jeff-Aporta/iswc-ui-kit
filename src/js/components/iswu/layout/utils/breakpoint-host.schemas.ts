@@ -8,10 +8,4 @@ export type BreakpointFlags = Partial<Record<Breakpoint, boolean>>;
 
 export type LerpwFn = (b0?: string, b1?: string) => number;
 
-export type BreakpointDetalle = {
-  width: number;
-  height: number;
-  sizew: Breakpoint;
-  boolszw: BreakpointFlags;
-  lerpw: LerpwFn;
-};
+export type BreakpointDetalle = { width: number; height: number; sizew: Breakpoint; boolszw: BreakpointFlags; lerpw: LerpwFn; };

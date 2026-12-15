@@ -55,12 +55,7 @@ export function discountAmount(discount: Discount, base: number, decimals = 2): 
 export type DiscountReason = 'ok' | 'inactive' | 'minAmount';
 
 /** Un descuento ya evaluado contra un importe. */
-export type EvaluatedDiscount = {
-  discount: Discount;
-  applicable: boolean;
-  reason: DiscountReason;
-  amount: number;
-};
+export type EvaluatedDiscount = { discount: Discount; applicable: boolean; reason: DiscountReason; amount: number; };
 
 /** Los descuentos evaluados contra un importe (los que no se pueden aplicar dicen por qué). */
 export function evaluateDiscounts(list: Discount[], base: number, decimals = 2): EvaluatedDiscount[] {

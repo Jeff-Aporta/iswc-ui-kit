@@ -76,12 +76,7 @@ import { colaMascarada, puedeGuardar } from './utils/credentials.js';
   };
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-  type Motor = {
-    abrir(): Promise<void>;
-    obtener(plural: string, pk: string): Promise<Record<string, unknown> | null>;
-    insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>;
-    actualizar(plural: string, pk: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
-  };
+type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Promise<Record<string, unknown> | null>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, pk: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** Los atributos que el campo de dentro ya sabe resolver: se le pasan tal cual. */
   const REENVIADOS: string[] = [

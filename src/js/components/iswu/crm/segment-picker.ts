@@ -107,10 +107,7 @@ import css from 'iswc:css';
   const ENTIDADES = [ENTIDAD_GRUPOS, ENTIDAD_SEGMENTOS];
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** A row of the browser database (a row comes as a plain object). */
   type Fila = Record<string, unknown>;

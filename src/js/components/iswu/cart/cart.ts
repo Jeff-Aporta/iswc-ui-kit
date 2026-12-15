@@ -88,13 +88,7 @@ import css from 'iswc:css';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-    insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>;
-    actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>;
-    eliminar(plural: string, id: string): Promise<boolean>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; eliminar(plural: string, id: string): Promise<boolean>; };
 
   class IswcCart extends IswcReactive {
     static override tag = 'iswc-cart';

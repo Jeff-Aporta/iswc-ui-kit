@@ -60,14 +60,7 @@ export function extraTotal(selected: SelectedExtra[], decimals = 2): number {
 }
 
 /** El resultado de elegir (o quitar) un extra. */
-export type ToggleResult = {
-  /** La selección que queda. */
-  selected: SelectedExtra[];
-  /** `true` si la selección cambió. */
-  changed: boolean;
-  /** `true` si el extra no se pudo elegir (no está disponible o ya se llegó al máximo). */
-  blocked: boolean;
-};
+export type ToggleResult = { /** La selección que queda. */ selected: SelectedExtra[]; /** `true` si la selección cambió. */ changed: boolean; /** `true` si el extra no se pudo elegir (no está disponible o ya se llegó al máximo). */ blocked: boolean; };
 
 /** Elige un extra (o lo quita si ya estaba): el máximo manda y lo no disponible no se elige. */
 export function toggleExtra(selected: SelectedExtra[], extra: Extra, max: number): ToggleResult {

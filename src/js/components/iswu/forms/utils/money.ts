@@ -8,14 +8,7 @@
  */
 
 /** El análisis del texto escrito: el texto limpio, el valor normalizado y su signo. */
-export type AnalisisImporte = {
-  /** El texto que se queda en el campo (sin letras, con un solo separador decimal). */
-  texto: string;
-  /** El valor normalizado (número, con los decimales del campo). */
-  valor: number;
-  /** `true` cuando el importe es negativo. */
-  negativo: boolean;
-};
+export type AnalisisImporte = { /** El texto que se queda en el campo (sin letras, con un solo separador decimal). */ texto: string; /** El valor normalizado (número, con los decimales del campo). */ valor: number; /** `true` cuando el importe es negativo. */ negativo: boolean; };
 
 /** Los decimales admitidos (0 a 6): fuera del rango se recorta al borde. */
 export function limitarDecimales(decimales: number): number {

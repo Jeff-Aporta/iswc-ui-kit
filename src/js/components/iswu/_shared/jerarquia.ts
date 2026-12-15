@@ -7,18 +7,10 @@
  */
 
 /** Una opción de la jerarquía (lo mínimo: su id, su nombre y el id de su padre). */
-export type OpcionJerarquia = {
-  id: string | number;
-  nombre?: string;
-  padreId?: string | number | null;
-};
+export type OpcionJerarquia = { id: string | number; nombre?: string; padreId?: string | number | null; };
 
 /** Un nodo de la jerarquía: la opción, su profundidad y su camino (raíz → nodo). */
-export type NodoJerarquia<T extends OpcionJerarquia = OpcionJerarquia> = {
-  opcion: T;
-  profundidad: number;
-  camino: T[];
-};
+export type NodoJerarquia<T extends OpcionJerarquia = OpcionJerarquia> = { opcion: T; profundidad: number; camino: T[]; };
 
 /** La jerarquía de las opciones: id → nodo con su profundidad y su camino (raíz → nodo). */
 export function jerarquiaDe<T extends OpcionJerarquia>(opciones: T[]): Map<string, NodoJerarquia<T>> {

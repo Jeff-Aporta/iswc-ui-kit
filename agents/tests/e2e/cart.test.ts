@@ -22,16 +22,7 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** Una linea del carrito que se ve (con su nombre, su cantidad, su nota y su importe). */
-type LineaVista = {
-  id: string;
-  nombre: string;
-  precio: string;
-  cantidad: string;
-  importe: string;
-  nota: string;
-  notaAbierta: boolean;
-  botonMenosDeshabilitado: boolean;
-};
+type LineaVista = { id: string; nombre: string; precio: string; cantidad: string; importe: string; nota: string; notaAbierta: boolean; botonMenosDeshabilitado: boolean; };
 
 /** Las lineas que se ven en un carrito. */
 async function lineas(selector: string): Promise<LineaVista[]> {

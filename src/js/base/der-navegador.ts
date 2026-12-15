@@ -11,19 +11,10 @@
 export type FilaDer = Record<string, unknown>;
 
 /** El motor de DER del navegador (lo que devuelve `crearMotorNavegador`). */
-export type MotorDer = {
-  abrir(): Promise<void>;
-  listar(tabla: string): Promise<FilaDer[]>;
-  obtener(tabla: string, pk: string): Promise<FilaDer | null>;
-  actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<FilaDer | null>;
-  insertar(tabla: string, fila: Record<string, unknown>): Promise<FilaDer>;
-  eliminar(tabla: string, pk: string): Promise<boolean>;
-};
+export type MotorDer = { abrir(): Promise<void>; listar(tabla: string): Promise<FilaDer[]>; obtener(tabla: string, pk: string): Promise<FilaDer | null>; actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<FilaDer | null>; insertar(tabla: string, fila: Record<string, unknown>): Promise<FilaDer>; eliminar(tabla: string, pk: string): Promise<boolean>; };
 
 /** El módulo de DER del navegador (lo que se importa por CDN). */
-type ModuloDer = {
-  crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): MotorDer;
-};
+type ModuloDer = { crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): MotorDer; };
 
 /** Un motor por base de datos y por juego de entidades (se reutiliza entre módulos). */
 const motores = new Map<string, Promise<MotorDer>>();

@@ -54,9 +54,4 @@ const BranchChangeDetailSchema = z.object({
 export type BranchChangeDetail = z.infer<typeof BranchChangeDetailSchema>;
 
 /** Los eventos del componente (HOW-6): `declare static events` en la clase. */
-export type BranchSelectorEventos = {
-  /** Los locales se cargaron: cuántos hay y de dónde salieron. */
-  'iswc-branch-load': { total: number; origen: 'base' | 'propiedad' };
-  /** Se eligió un nodo (un local, una zona o una cadena). */
-  'iswc-branch-change': BranchChangeDetail;
-};
+export type BranchSelectorEventos = { /** Los locales se cargaron: cuántos hay y de dónde salieron. */ 'iswc-branch-load': { total: number; origen: 'base' | 'propiedad' }; /** Se eligió un nodo (un local, una zona o una cadena). */ 'iswc-branch-change': BranchChangeDetail; };

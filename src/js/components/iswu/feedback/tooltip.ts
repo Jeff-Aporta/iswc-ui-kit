@@ -49,16 +49,7 @@ import { type TooltipEventos } from './schemas.ts';
   ];
 
   /** Tipo del subcomponente `<iswc-floating>` que envuelve el tooltip. */
-  type PopupRef = HTMLElement & {
-    placement: string;
-    distance: number;
-    skidding: number;
-    arrow: boolean;
-    hoverBridge: boolean;
-    anchor: HTMLElement | null;
-    active: boolean;
-    reposition(): void;
-  };
+type PopupRef = HTMLElement & { placement: string; distance: number; skidding: number; arrow: boolean; hoverBridge: boolean; anchor: HTMLElement | null; active: boolean; reposition(): void; };
 
   class IswcTooltip extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-tooltip';

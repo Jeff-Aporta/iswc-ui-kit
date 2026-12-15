@@ -123,7 +123,8 @@ import css from 'iswc:css';
           if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) { this.#render(); return; }
           const v = Number(m[1]) * 60 + Number(m[2]);
           const antes = this.value;
-          if (cls === '.c-in-start') this.setAttribute('start', aHora(v)); else this.setAttribute('end', aHora(v));
+          if (cls === '.c-in-start') this.setAttribute('start', aHora(v));
+          else this.setAttribute('end', aHora(v));
           inp.value = aHora(v);
           if (this.value !== antes) emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
         };
@@ -191,8 +192,10 @@ import css from 'iswc:css';
     setCustomValidity(m: string): void { this.#mensajePropio = m ?? ''; this.#sincronizar(); }
     formResetCallback(): void {
       const i = this.#inicial;
-      if (i?.s) this.setAttribute('start', i.s); else this.removeAttribute('start');
-      if (i?.e) this.setAttribute('end', i.e); else this.removeAttribute('end');
+      if (i?.s) this.setAttribute('start', i.s);
+      else this.removeAttribute('start');
+      if (i?.e) this.setAttribute('end', i.e);
+      else this.removeAttribute('end');
     }
     formDisabledCallback(d: boolean): void { this.#fsDisabled = d; this.#render(); }
     formStateRestoreCallback(v: string | File | FormData | null): void { if (typeof v === 'string') this.value = v; }
@@ -231,14 +234,17 @@ import css from 'iswc:css';
         const [x2, y2] = polar(min, hora ? (h % 6 === 0 ? 87 : 89.5) : 91.5);
         const l = document.createElementNS(NS, 'line');
         l.setAttribute('class', clase);
-        l.setAttribute('x1', x1.toFixed(2)); l.setAttribute('y1', y1.toFixed(2));
-        l.setAttribute('x2', x2.toFixed(2)); l.setAttribute('y2', y2.toFixed(2));
+        l.setAttribute('x1', x1.toFixed(2));
+        l.setAttribute('y1', y1.toFixed(2));
+        l.setAttribute('x2', x2.toFixed(2));
+        l.setAttribute('y2', y2.toFixed(2));
         g.appendChild(l);
         if (hora) {
           const [tx, ty] = polar(min, 66);
           const t = document.createElementNS(NS, 'text');
           t.setAttribute('class', 'lab ' + (h % 6 === 0 ? 'lab-6' : h % 3 === 0 ? 'lab-3' : 'lab-1'));
-          t.setAttribute('x', tx.toFixed(2)); t.setAttribute('y', ty.toFixed(2));
+          t.setAttribute('x', tx.toFixed(2));
+          t.setAttribute('y', ty.toFixed(2));
           t.textContent = String(h);
           g.appendChild(t);
         }
@@ -314,7 +320,8 @@ import css from 'iswc:css';
       const s = this.#s();
       const e = this.#e();
       const v = this.#redondear((campo === 'start' ? s : e) + d + DIA);
-      if (campo === 'start') this.#poner(v, e, 'iswc-input'); else this.#poner(s, v, 'iswc-input');
+      if (campo === 'start') this.#poner(v, e, 'iswc-input');
+      else this.#poner(s, v, 'iswc-input');
       emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
     }
     #redondear(m: number): number { const st = this.step; return ((Math.round(m / st) * st) % DIA + DIA) % DIA; }

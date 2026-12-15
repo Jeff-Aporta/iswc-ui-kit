@@ -72,11 +72,7 @@ import css from 'iswc:css';
   const ESPECIFICADOR_DER = '@der/navegador';
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-  type Motor = {
-    abrir(): Promise<void>;
-    listar(plural: string): Promise<Record<string, unknown>[]>;
-    actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>;
-  };
+type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   class IswcTicketItemRow extends IswcReactive {
     static override tag = 'iswc-ticket-item-row';

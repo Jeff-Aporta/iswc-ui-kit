@@ -93,7 +93,9 @@ import type { PdfViewerEventos } from './pdf-viewer.schemas.js';
         const hash = new URL(f.src).hash;
         const m = hash.match(/page=(\d+)/);
         return m ? Number(m[1]) : 1;
-      } catch { return 1; }
+      } catch {
+        return 1;
+      }
     }
 
     async #sync() {

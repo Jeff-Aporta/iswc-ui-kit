@@ -14,22 +14,7 @@ export const ESTADOS_SINCRONIZACION = ['pendiente', 'error'] as const;
 export type EstadoSincronizacion = (typeof ESTADOS_SINCRONIZACION)[number];
 
 /** Un pendiente de sincronizacion (una fila de la cola). */
-export type Pendiente = {
-  /** El identificador del pendiente (la clave primaria). */
-  id: string;
-  /** Que se sincroniza (la etiqueta que se ve). */
-  tipo: string;
-  /** Adonde va (el destino de la sincronizacion). */
-  destino: string;
-  /** El estado: `pendiente` (a la espera) o `error` (fallo, hay que reintentar). */
-  estado: string;
-  /** Los intentos que lleva (0 = todavia no se ha intentado). */
-  intentos: number;
-  /** El mensaje del ultimo fallo (vacio si no fallo). */
-  error: string;
-  /** Cuando se creo (la marca de tiempo que ordena la salida). */
-  creado: string;
-};
+export type Pendiente = { /** El identificador del pendiente (la clave primaria). */ id: string; /** Que se sincroniza (la etiqueta que se ve). */ tipo: string; /** Adonde va (el destino de la sincronizacion). */ destino: string; /** El estado: `pendiente` (a la espera) o `error` (fallo, hay que reintentar). */ estado: string; /** Los intentos que lleva (0 = todavia no se ha intentado). */ intentos: number; /** El mensaje del ultimo fallo (vacio si no fallo). */ error: string; /** Cuando se creo (la marca de tiempo que ordena la salida). */ creado: string; };
 
 /** La entidad de la cola de sincronizacion (la tabla `sincronizacion` del motor de DER del navegador). */
 export const ENTIDAD_SINCRONIZACION = {
