@@ -203,5 +203,5 @@
       "states"
     ]
   },
-  "description": "Barra de progreso lineal, determinada (con porcentaje) o indeterminada."
+  "description": "Alias de iswc-progress-ring: la misma pieza con shape=bar (la barra de progreso, determinada o indeterminada)."
 }

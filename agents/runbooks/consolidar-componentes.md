@@ -365,6 +365,44 @@ y conserva su ficha y su demo (el puente minimo, con fecha: se retira del regist
    conserva solo los suyos (n/p: siguiente y anterior).
 4. **Una prueba WHAT minima** (`agents/tests/media/video-family.test.ts`): una sola entrada publica, el
    nucleo interno con su puente y su fecha, y sin copia de los controles en la lista.
+## El caso de las DOS FORMAS de la misma medida (grupo 13: el progreso)
+
+Lo hizo `consolidar-progress` (12-dic-2026, grupo 13 del plan del ecosistema): `iswc-progress-bar` e
+`iswc-progress-ring` mostraban la misma medida (un porcentaje que avanza) en dos piezas distintas (una
+pista y un arco). Ahora hay **una sola pieza** (`iswc-progress-ring`) con el atributo `shape` (`ring` por
+defecto, `bar`), y `iswc-progress-bar` es su alias (la misma pieza con la forma `bar` ya fijada). El
+anillo ademas acepta `min` y `max`: asi el mismo anillo es un indicador con rango (lo que hacia falta
+para un `gauge`).
+
+### Las reglas que salen de ese caso
+
+1. **El alias vive en el modulo canonico**, no en un modulo propio: `class IswcProgressBar extends
+   IswcProgressRing { static override tag = 'iswc-progress-bar'; protected override defaultShape() { return 'bar'; } }`.
+   El `.ts` del alias se borra (y su `.scss`).
+2. **La forma se fija al conectar, no en el constructor**: el DOM prohibe anadir atributos en el constructor, asi que
+   el modulo canonico tiene un `defaultShape()` que el alias sobrescribe (el `mode` del reloj funciona igual).
+3. **Los dos shadow halves, una sola hoja**: el anillo (`.ring-wrap`, un SVG) y la barra (`.bar-wrap`, un `div`) viven
+   en el mismo shadow; el que no va se marca `hidden` y la hoja lo esconde (`:is(.ring-wrap, .bar-wrap)[hidden] { display: none; }`).
+   Cada mitad tiene sus propias clases (`.ring-label` / `.bar-label`, `.indicator` / `.bar-indicator`): si las dos
+   formas comparten nombre de clase, la hoja de una pisa la de la otra.
+4. **El `part` de cada forma se conserva**: `::part(progress-ring)`, `::part(progress-bar)`, `::part(track)`,
+   `::part(indicator)` y `::part(label)`. Los tokens (`--iswc-progress-ring-*` y `--iswc-progress-bar-*`) tambien
+   se conservan: el que las usaba no se entera del cambio.
+5. **El alias conserva su ficha y su demo** (el `.json` y el comportamiento de la demo siguen siendo del tag viejo).
+6. **Quien consume la pieza crea el elemento con la forma**: `document.createElement('iswc-progress-ring')` +
+   `setAttribute('shape', 'bar')` (nunca el tag viejo). El que consumia la barra (`iswc-ai-tool`) se actualiza.
+
+### El fallo que casi se cuela (la clase que se pierde)
+
+Al fusionar las dos formas, el `part` y el `class` del mismo elemento se escriben juntos por error
+(`part="indicator bar-indicator"` en vez de `part="indicator" class="bar-indicator"`): el navegador **no** da error,
+pero el `querySelector('.bar-indicator')` del modulo devuelve `null` y la barra se queda sin pintar (el error sale
+en consola: «Cannot read properties of null (reading 'style')»).
+
+**Como se caza**: el build no avisa; hay que **mirar la pieza en el navegador**. Sin red, el kit se sirve local
+(el nucleo del pin en `/tmp/kernel-pin`, los `.min.mjs` del kit reescritos a `http://127.0.0.1:<puerto>/kit/`) y
+una pagina minima que importa el modulo construido. Con eso se ve el `shadowRoot.innerHTML` y se comprueba que la
+forma que toca se pinta (el `aria-valuenow`, el ancho del indicador y el texto central).
 
 ## Si no hay red (el VPS sin salida)
 
@@ -408,6 +446,55 @@ se comprueba en la base (sin los cambios) y se reporta; nunca se salta.
    del commit pineado): `_kit.scss`, `kit/_familias.scss`, `kit/_funciones.scss`, `kit/_mixins.scss`,
    `_mixins.scss`, `diagram-kit.scss`, `popover-panel.scss`, `modal-chrome.scss` y `focus-ring.scss` en
    `.cache/iswc-base/scss/`.
+
+### El gate sin red, paso a paso (12-dic-2026, comprobado)
+
+```bash
+# 1. el nucleo en el SHA pineado (el dist/cdn del commit ya esta versionado)
+rm -rf /tmp/kernel-pin && mkdir -p /tmp/kernel-pin
+git -C <repo-nucleo> archive <sha40> | tar -x -C /tmp/kernel-pin
+# 2. los parciales SCSS que baja `deno task vendor:scss`, desde el nucleo local (mismos bytes: la cabecera
+#    `// @vendor` es un comentario silencioso de SCSS, no cambia el CSS compilado)
+mkdir -p .cache/iswc-base/scss/kit
+cp /tmp/kernel-pin/src/styles/_kit.scss .cache/iswc-base/scss/_kit.scss
+cp /tmp/kernel-pin/src/styles/kit/_familias.scss .cache/iswc-base/scss/kit/_familias.scss
+cp /tmp/kernel-pin/src/styles/kit/_funciones.scss .cache/iswc-base/scss/kit/_funciones.scss
+cp /tmp/kernel-pin/src/styles/kit/_mixins.scss .cache/iswc-base/scss/kit/_mixins.scss
+cp /tmp/kernel-pin/src/styles/_mixins.scss .cache/iswc-base/scss/mixins.scss
+cp /tmp/kernel-pin/src/core/diagram-kit.scss .cache/iswc-base/scss/diagram-kit.scss
+cp /tmp/kernel-pin/src/core/popover-panel.scss .cache/iswc-base/scss/popover-panel.scss
+cp /tmp/kernel-pin/src/core/modal-chrome.scss .cache/iswc-base/scss/modal-chrome.scss
+cp /tmp/kernel-pin/src/core/focus-ring.scss .cache/iswc-base/scss/focus-ring.scss
+# 3. las hojas: el CSS se compila antes del build
+deno task build:scss
+# 4. el build: `src/utils/build.ts` importa `construir-app.ts` del CDN, asi que va con la cache de Deno
+deno run -A --cached-only src/utils/build.ts
+# 5. el typecheck de un componente (el CDN no baja): un import map que apunta al nucleo local
+#    (los `.min.mjs` del nucleo en el pin: mismos bytes que el CDN, sin tipos)
+cat > .tmp/iswc-import-map-local.json <<'JSON'
+{
+  "imports": {
+    "@jeff-aporta/iswc-base/": "file:///tmp/kernel-pin/dist/cdn/",
+    "iswc:css": "file:///<repo>/src/utils/iswc-css-vacio.ts",
+    "esbuild": "npm:esbuild@0.28.1",
+    "zod": "npm:zod@4.4.3",
+    "sass": "npm:sass@1.105.1",
+    "@std/http/file-server": "jsr:@std/http@1/file-server",
+    "@iswc/ai-schemas": "file:///tmp/kernel-pin/src/ai/schemas/ai.schemas.ts",
+    "@iswc/component-schemas": "file:///tmp/kernel-pin/src/previews/_kit/schemas/component.schemas.ts",
+    "@iswc/loader-schemas": "file:///tmp/kernel-pin/src/cdn/schemas/loader.schemas.ts",
+    "playwright": "npm:playwright@1.64.1"
+  }
+}
+JSON
+deno check --import-map=.tmp/iswc-import-map-local.json src/js/components/<dominio>/<pieza>.ts
+# 6. las pruebas: `deno task test:health` (no necesitan red salvo el guardian del kit, que se salta)
+deno run -A agents/scripts/gate/test-health.mjs
+```
+**Verifica**: el build dice «[construirApp] ... entradas · chunks · tags» y el `dist/` se regenera entero.
+**Si falla**: si el build pide red, es que falta `--cached-only`; si el typecheck da «static override ... not
+declared in the base class 'S'», es el `.min.mjs` local sin tipos (el CDN no da ese error): se compara con el
+archivo de la base para saber si el error es mio.
 
 ## Informe
 
