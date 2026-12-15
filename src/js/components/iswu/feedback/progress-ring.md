@@ -14,6 +14,10 @@ preview: ./progress-ring.json
 
 <iswc-progress-ring>
 
+El progreso es UNA pieza con dos formas: el anillo (`shape="ring"`, por defecto) y la barra (`shape="bar"`). La medida va de `min` a `max` (0 a 100 por defecto), asi que el mismo anillo sirve de barra y de indicador con rango.
+
+`<iswc-progress-bar>` es su alias: la MISMA pieza con la forma de barra ya fijada.
+
 Este módulo registra `<iswc-progress-ring>`.
 
 ## Cuándo usarlo
@@ -38,6 +42,18 @@ import './progress-ring.js';
 </span>
 ```
 
+La misma pieza, con la forma de barra:
+
+```html
+<iswc-progress-ring shape="bar" value="65" label="Subiendo"></iswc-progress-ring>
+```
+
+Con su rango (un anillo con `min` y `max`):
+
+```html
+<iswc-progress-ring min="0" max="120" value="60" label="60 de 120"></iswc-progress-ring>
+```
+
 ## API
 
 ### Atributos y propiedades
@@ -47,6 +63,9 @@ import './progress-ring.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `value` | string/según contrato | Fuente define default/restricción. |
+| `min` | number | El minimo de la medida (0). |
+| `max` | number | El maximo de la medida (100). |
+| `shape` | `ring` / `bar` | La forma del progreso (`ring` por defecto). |
 | `label` | string/según contrato | Fuente define default/restricción. |
 
 #### Propiedades públicas
@@ -54,6 +73,9 @@ import './progress-ring.js';
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
 | `value` | lectura/escritura | Declarada por clase. |
+| `min` | lectura/escritura | Declarada por clase. |
+| `max` | lectura/escritura | Declarada por clase. |
+| `shape` | lectura/escritura | Declarada por clase. |
 | `label` | lectura/escritura | Declarada por clase. |
 
 ### Slots
@@ -92,6 +114,7 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | Part | Uso |
 | --- | --- |
 | `progress-ring` | Personalizable con `::part(progress-ring)`. |
+| `progress-bar` | Personalizable con `::part(progress-bar)`. |
 | `track` | Personalizable con `::part(track)`. |
 | `indicator` | Personalizable con `::part(indicator)`. |
 | `label` | Personalizable con `::part(label)`. |
@@ -113,6 +136,9 @@ No expone.
 | `--iswc-color-brand-500` | Token leído o definido por componente. |
 | `--iswc-font-family` | Token leído o definido por componente. |
 | `--iswc-text` | Token leído o definido por componente. |
+| `--iswc-progress-bar-track-height` | Token leído o definido por componente. |
+| `--iswc-progress-bar-track-color` | Token leído o definido por componente. |
+| `--iswc-progress-bar-color` | Token leído o definido por componente. |
 
 ### Integración con formularios
 
@@ -120,16 +146,20 @@ No declara integración form-associated propia en este módulo.
 
 ## Comportamiento
 
-Con `indeterminate` un arco gira sin porcentaje; con movimiento reducido gira más lento, nunca se detiene. El anillo mide 1em: se escala con `font-size` (por debajo de ~3em el rótulo central deja de leerse).
+Con `indeterminate` un arco gira sin porcentaje; con movimiento reducido gira más lento, nunca se detiene. El anillo mide 1em: se escala con `font-size` (por debajo de ~3em el rótulo central deja de leerse). La forma `bar` mide el ancho del contenedor y su texto va en el slot.
 
 Documentación de cabecera preservada desde fuente:
 
 > <iswc-progress-ring> — Web Component (vanilla).
-> Anillo de progreso SVG.
+> El progreso es UNA pieza con dos formas: el anillo (shape="ring", por defecto) y la barra
+> (shape="bar"). La medida va de min a max (0 a 100 por defecto).
 > Atributos
->   value   number 0–100
+>   value   number — el valor de la medida
+>   min     number — el minimo de la medida (0)
+>   max     number — el maximo de la medida (100)
+>   shape   ring | bar — la forma del progreso (ring)
 >   label   string — aria-label / texto central
-> CSS Parts: ::part(progress-ring) ::part(track) ::part(indicator) ::part(label)
+> CSS Parts: ::part(progress-ring) ::part(progress-bar) ::part(track) ::part(indicator) ::part(label)
 
 ## Dependencias y componentes relacionados
 

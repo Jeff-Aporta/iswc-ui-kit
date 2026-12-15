@@ -3,16 +3,18 @@ tag: iswc-progress-bar
 tags:
   - iswc-progress-bar
 category: feedback
-status: public
-source: ./progress-bar.ts
-style: ./progress-bar.scss
+status: alias
+source: ./progress-ring.ts
+style: ./progress-ring.scss
 preview: ./progress-bar.json
 ---
 # `<iswc-progress-bar>`
 
 ## Propósito
 
-<iswc-progress-bar>
+> Alias de `<iswc-progress-ring>`: la MISMA pieza con la forma `bar` ya fijada. El tag sigue enrutando (su ficha y su demo se conservan), pero la implementacion es una sola: la de `<iswc-progress-ring>`.
+
+El progreso es UNA pieza con dos formas: el anillo (`shape="ring"`, por defecto) y la barra (`shape="bar"`). La barra de progreso es el anillo con la forma de barra: misma medida (`value`, `min`, `max`), mismo texto y mismo color.
 
 Este módulo registra `<iswc-progress-bar>`.
 
@@ -27,7 +29,7 @@ No saturar interfaz con señales redundantes o alertas sin acción.
 ## Importación
 
 ```js
-import './progress-bar.js';
+import './progress-ring.js';
 ```
 
 ## Ejemplo mínimo
@@ -35,6 +37,12 @@ import './progress-bar.js';
 ```html
 <iswc-progress-bar value="65" label="Carga"></iswc-progress-bar>
 <iswc-progress-bar indeterminate label="Procesando"></iswc-progress-bar>
+```
+
+Quien quiera la barra usa la pieza publica con la forma fijada:
+
+```html
+<iswc-progress-ring shape="bar" value="65" label="Carga"></iswc-progress-ring>
 ```
 
 ## API
@@ -46,6 +54,9 @@ import './progress-bar.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `value` | string/según contrato | Fuente define default/restricción. |
+| `min` | number | El minimo de la medida (0). |
+| `max` | number | El maximo de la medida (100). |
+| `shape` | `ring` / `bar` | La forma del progreso (`bar` ya fijada en este alias). |
 | `label` | string | Nombre accesible (`aria-label`). No se pinta: el texto visible va en el slot. |
 | `indeterminate` | boolean | Sin progreso real: una franja recorre la barra. |
 | `color` | `brand` / `info` / `success` / `warning` / `danger` | Color de la barra (default `brand`). |
@@ -55,6 +66,9 @@ import './progress-bar.js';
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
 | `value` | lectura/escritura | Declarada por clase. |
+| `min` | lectura/escritura | Declarada por clase. |
+| `max` | lectura/escritura | Declarada por clase. |
+| `shape` | lectura/escritura | Declarada por clase. |
 | `label` | lectura/escritura | Declarada por clase. |
 | `indeterminate` | lectura/escritura | Declarada por clase. |
 
@@ -96,6 +110,7 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | Part | Uso |
 | --- | --- |
 | `progress-bar` | Personalizable con `::part(progress-bar)`. |
+| `track` | Personalizable con `::part(track)`. |
 | `indicator` | Personalizable con `::part(indicator)`. |
 | `label` | Personalizable con `::part(label)`. |
 

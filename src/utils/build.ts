@@ -145,6 +145,8 @@ const opts = {
     { archivo: 'view/btn-ref/index.html', kit: [...SHELL_CRITICO], app: ['iswc-btn-ref', MODULO_ARRANQUE] },
     // La pagina de testing del calendario de rango (los meses del rango en un scroll continuo).
     { archivo: 'view/date-range-picker/index.html', kit: [...SHELL_CRITICO], app: ['iswc-date-range-picker', 'iswc-palette-selector', 'iswc-theme-toggle', MODULO_ARRANQUE] },
+    // La pagina de prueba de las piezas consolidadas (la paginacion, el progreso y la identidad con sus alias).
+    { archivo: 'view/consolidaciones/index.html', kit: [...SHELL_CRITICO], app: ['iswc-pagination', 'iswc-pager', 'iswc-progress-ring', 'iswc-progress-bar', 'iswc-avatar', 'iswc-person', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo

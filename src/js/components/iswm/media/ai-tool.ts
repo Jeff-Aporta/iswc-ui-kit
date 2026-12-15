@@ -9,7 +9,7 @@ import { ejecutar } from '@jeff-aporta/iswc-base/lib/ai/motores.min.mjs';
 import type { Caja, Entrada, Herramienta, Opcion, Opciones, Salida } from '@iswc/ai-schemas';
 import { AiToolPropsSchema, type AiCampo, type AiMensaje, type AiSerie, type AiToolErrorDetalle, type AiToolPreguntaDetalle, type AiToolProps, type AiToolResultadoDetalle, type AiToolRespuestaDetalle, type AiZona, type AiToolEventos } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
-import '../../iswu/feedback/progress-bar';
+import '../../iswu/feedback/progress-ring';
 import '../../iswu/forms/dropzone';
 import '../../iswu/forms/input';
 import '../../iswu/forms/option';
@@ -165,7 +165,7 @@ class IswcAiTool extends PropsElement<AiToolProps> {
     if (s.imagen) lista.push(crearNodo('figure', { class: 'lienzo transparente' }, crearNodo('img', { src: this.#url(s.imagen), alt: `Resultado: ${h.nombre}` })), this.#bajar(s.imagen, `${h.id}.png`));
     if (s.audio) lista.push(crearNodo('audio', { controls: true, src: this.#url(s.audio) }), this.#bajar(s.audio, `${h.id}.wav`));
     if (s.barras?.length) {
-      lista.push(crearNodo('ul', { class: 'barras' }, ...s.barras.map((b) => crearNodo('li', {}, crearNodo('span', { title: b.etiqueta }, b.etiqueta), crearNodo('b', {}, porcentaje(b.valor)), crearNodo('iswc-progress-bar', { value: Math.round(Math.max(0, b.valor) * 100), label: b.etiqueta })))));
+      lista.push(crearNodo('ul', { class: 'barras' }, ...s.barras.map((b) => crearNodo('li', {}, crearNodo('span', { title: b.etiqueta }, b.etiqueta), crearNodo('b', {}, porcentaje(b.valor)), crearNodo('iswc-progress-ring', { shape: 'bar', value: Math.round(Math.max(0, b.valor) * 100), label: b.etiqueta })))));
     }
     if (s.texto != null) lista.push(this.#texto(s.texto, true));
     if (s.barras?.length === 0 || (s.cajas && !s.texto && !s.cajas.length)) lista.push(crearNodo('p', { class: 'nada' }, 'No se encontró nada.'));

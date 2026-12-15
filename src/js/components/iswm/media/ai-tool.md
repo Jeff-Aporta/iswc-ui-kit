@@ -162,7 +162,7 @@ Con `panel`:
 
 ## Dependencias y componentes relacionados
 
-Usa `iswc-button`, `iswc-copy-button`, `iswc-progress-bar`, `iswc-tag`, `iswc-dropzone`, `iswc-input`, `iswc-select`, `iswc-textarea`, `iswc-callout`, `iswc-icon`, `iswc-drawer` e `iswc-media-recorder`. Los modelos van en `lib/ai/motores/`, fuera del bundle del tag: pesa lo mismo con una herramienta que con trece.
+Usa `iswc-button`, `iswc-copy-button`, `iswc-progress-ring`, `iswc-tag`, `iswc-dropzone`, `iswc-input`, `iswc-select`, `iswc-textarea`, `iswc-callout`, `iswc-icon`, `iswc-drawer` e `iswc-media-recorder`. Los modelos van en `lib/ai/motores/`, fuera del bundle del tag: pesa lo mismo con una herramienta que con trece.
 
 La conversación la guarda el motor de DER del navegador (`src/js/base/der-navegador.ts`, el mismo que usan el QR y el calendario) y el gráfico lo pinta el motor de gráficas del kit (`core/svg-chart-engine`).
 

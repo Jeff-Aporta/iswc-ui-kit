@@ -81,11 +81,11 @@
   },
   {
     "tag": "iswc-progress-bar",
-    "file": "../../js/components/iswu/feedback/progress-bar.json?v=0adc1e18"
+    "file": "../../js/components/iswu/feedback/progress-bar.json?v=fe7191be"
   },
   {
     "tag": "iswc-progress-ring",
-    "file": "../../js/components/iswu/feedback/progress-ring.json?v=05b9e2b7"
+    "file": "../../js/components/iswu/feedback/progress-ring.json?v=c39173a8"
   },
   {
     "tag": "iswc-skeleton",
@@ -425,11 +425,11 @@
   },
   {
     "tag": "iswc-pager",
-    "file": "../../js/components/iswu/navigation/pager.json?v=78adb630"
+    "file": "../../js/components/iswu/navigation/pager.json?v=6b998471"
   },
   {
     "tag": "iswc-pagination",
-    "file": "../../js/components/iswu/navigation/pagination.json?v=21144896"
+    "file": "../../js/components/iswu/navigation/pagination.json?v=636a491c"
   },
   {
     "tag": "iswc-scroller",
@@ -537,7 +537,7 @@
   },
   {
     "tag": "iswc-avatar",
-    "file": "../../js/components/iswm/media/avatar.json?v=5f950c72"
+    "file": "../../js/components/iswm/media/avatar.json?v=e7d13ee9"
   },
   {
     "tag": "iswc-barcode-scanner",
