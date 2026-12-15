@@ -78,5 +78,6 @@ audio { width: 100%; }
 .linea { fill: none; stroke: var(--iswc-chart-1); stroke-width: 2; stroke-linejoin: round; }
 .punto { fill: var(--iswc-chart-1); }
 .rejilla { stroke: var(--iswc-border-soft); stroke-width: 1; }
+/* Texto dentro del SVG: la medida va en px a proposito (no escala con el font-size del host). */
 .eje, .valor { fill: var(--iswc-text-dim); font-family: var(--iswc-sans); font-size: 9px; }
 .valor { fill: var(--iswc-text); }

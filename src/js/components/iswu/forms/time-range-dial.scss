@@ -33,6 +33,7 @@
 .tk-1 { stroke-width: 1.2; opacity: 0.6; }
 .tk-3 { stroke-width: 1.6; opacity: 0.8; }
 .tk-6 { stroke-width: 2.6; opacity: 1; }
+/* Texto dentro del SVG: la medida va en px a proposito (no escala con el font-size del host). */
 .lab { fill: var(--iswc-text-dim, currentColor); font-size: 12px; font-variant-numeric: tabular-nums; text-anchor: middle; dominant-baseline: central; }
 .lab-6 { font-weight: 700; fill: var(--iswc-text, currentColor); }
 
