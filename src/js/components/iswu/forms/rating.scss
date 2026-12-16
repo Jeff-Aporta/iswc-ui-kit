@@ -1,5 +1,7 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 :host {
+  @include variantes(iswc-rating);
   --iswc-rating-size: 1.4em;
   --iswc-rating-gap: 0.1em;
   --iswc-rating-color: var(--iswc-accent);

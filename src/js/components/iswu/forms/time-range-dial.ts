@@ -1,5 +1,6 @@
 // @contexto INDICE.md · src/components/forms/time-range-dial.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { DEFAULT_INTENT, INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 
 /**
@@ -158,7 +159,14 @@ import css from 'iswc:css';
       if (!this.#inicial) this.#inicial = { s: this.getAttribute('start'), e: this.getAttribute('end') };
       this.#render();
     }
-    override onAttributeChanged(): void { this.#render(); }
+    override onAttributeChanged(name: string): void {
+      // El color es la familia del catalogo del kit (una sola fuente).
+      if (name === 'color') {
+        const v = this.getAttribute('color');
+        if (v && !INTENT.includes(v)) this.setAttribute('color', DEFAULT_INTENT);
+      }
+      this.#render();
+    }
 
     /* ── API ── */
     get start(): string { return aHora(aMin(this.getAttribute('start'), 21 * 60)); }

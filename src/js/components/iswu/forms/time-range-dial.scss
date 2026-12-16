@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 [hidden] { @include oculto; }
 :host([hidden]) { display: none; }
@@ -5,6 +6,7 @@
 /* Mide --iswc-dial-size (3em por defecto): escala con el font-size del contexto. Todo lo interno
  * se adapta con container queries sobre ese tamaño (rótulos, marcas y texto central). */
 :host {
+  @include variantes(iswc-time-range-dial);
   --iswc-dial-size: 3em;
   --iswc-dial-range: var(--iswc-color-brand-strong, var(--iswc-accent));
   display: inline-block;

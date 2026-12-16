@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/dropdown-item.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
@@ -114,11 +114,14 @@ import { type DropdownItemEventos } from './schemas.ts';
     get disabled() { return this.hasAttribute('disabled'); }
     set disabled(v) { this.toggleAttribute('disabled', !!v); }
 
+    /** La familia de color del item (catalogo del kit). Vacio = hereda. */
     get color() {
-      return this.getAttribute('color') === 'danger' ? 'danger' : 'default';
+      const v = this.getAttribute('color') ?? '';
+      return INTENT.includes(v) ? v : '';
     }
     set color(v) {
-      this.setAttribute('color', v === 'danger' ? 'danger' : 'default');
+      if (v == null || v === '') this.removeAttribute('color');
+      else if (INTENT.includes(v)) this.setAttribute('color', v);
     }
 
     get submenuOpen() { return this.hasAttribute('submenu-open'); }

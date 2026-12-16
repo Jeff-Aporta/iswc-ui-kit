@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/layout/divider.md
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
@@ -12,20 +12,21 @@ import css from 'iswc:css';
  * Atributos
  *   orientation  horizontal | vertical (default horizontal)
  *   opacity      0–100 (default 20)
- *   color        text | text-soft | text-dim | border | control | brand | accent |
- *                success | warning | danger (default text)
+ *   color        familia del catalogo del kit: brand (default) | neutral | text | success |
+ *                warning | danger | info | error
+ *   color-role   text-soft | text-dim | border | control | accent (el tono neutro de la linea)
  *
  * role=separator + aria-orientation en el host
  * CSS vars: --color, --opacity, --width, --spacing
  */
 
 (() => {
-  const OBSERVED = ['orientation', 'opacity', 'color'];
+  const OBSERVED = ['orientation', 'opacity', 'color', 'color-role'];
   const VALID_ORIENTATION = ['horizontal', 'vertical'];
-  const VALID_COLOR = [
-    'text', 'text-soft', 'text-dim', 'border', 'control',
-    'brand', 'accent', 'success', 'warning', 'danger',
-  ];
+  // El catalogo de color es el del NUCLEO (una sola fuente): ver `core/attrs.ts`.
+  const VALID_COLOR = INTENT;
+  // Los "roles" (tonos neutros de la linea) viven aparte: `color` es la FAMILIA de color.
+  const VALID_ROLE = ['text-soft', 'text-dim', 'border', 'control', 'accent'];
 
   class IswcDivider extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-divider';
@@ -66,8 +67,17 @@ import css from 'iswc:css';
         this.#syncA11y();
       }
       if (name === 'opacity') this.#syncOpacity();
-      if (name === 'color' && newVal && !VALID_COLOR.includes(newVal)) {
-        this.setAttribute('color', 'text');
+      if (name === 'color' && newVal) {
+        // Antes `color` mezclaba familias y roles: los roles migran a `color-role`.
+        if (VALID_ROLE.includes(newVal)) {
+          this.setAttribute('color-role', newVal);
+          this.setAttribute('color', 'text');
+          return;
+        }
+        if (!VALID_COLOR.includes(newVal)) this.setAttribute('color', 'text');
+      }
+      if (name === 'color-role' && newVal && !VALID_ROLE.includes(newVal)) {
+        this.removeAttribute('color-role');
       }
     }
 
@@ -89,13 +99,27 @@ import css from 'iswc:css';
       else this.setAttribute('opacity', String(v));
     }
 
+    /** La familia de color de la linea (catalogo del kit). */
     get color(): string {
       const v = this.getAttribute('color') ?? '';
       return VALID_COLOR.includes(v) ? v : 'text';
     }
     set color(v: string | null) {
       if (v == null || v === '') this.removeAttribute('color');
-      else if (VALID_COLOR.includes(v)) this.setAttribute('color', v);
+      else if (VALID_ROLE.includes(v)) {
+        this.setAttribute('color-role', v);
+        this.setAttribute('color', 'text');
+      } else if (VALID_COLOR.includes(v)) this.setAttribute('color', v);
+    }
+
+    /** El tono neutro de la linea (text-soft | text-dim | border | control | accent). */
+    get colorRole(): string {
+      const v = this.getAttribute('color-role') ?? '';
+      return VALID_ROLE.includes(v) ? v : '';
+    }
+    set colorRole(v: string | null) {
+      if (v == null || v === '') this.removeAttribute('color-role');
+      else if (VALID_ROLE.includes(v)) this.setAttribute('color-role', v);
     }
 
     #syncA11y(): void {

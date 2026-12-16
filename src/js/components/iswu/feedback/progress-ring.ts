@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/feedback/progress-ring.md
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { DEFAULT_INTENT, INTENT, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
@@ -18,7 +18,8 @@ import css from 'iswc:css';
  *   shape           ring | bar — la forma del progreso (ring)
  *   label           string — aria-label / texto central
  *   indeterminate   boolean — sin progreso real (aria-busy)
- *   color           brand | info | success | warning | danger (brand)
+ *   color           familia del catalogo del kit: brand (default) | neutral | text | success |
+ *                   warning | danger | info | error
  *
  * Slots: default (forma barra) — texto bajo la barra
  *
@@ -83,6 +84,10 @@ import css from 'iswc:css';
     }
 
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null) {
+      // El color es la familia del catalogo del kit (una sola fuente).
+      if (name === 'color' && newVal && !INTENT.includes(newVal)) {
+        this.setAttribute('color', DEFAULT_INTENT);
+      }
       this.#render();
     }
 

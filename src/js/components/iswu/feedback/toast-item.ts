@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { INTENT, normalizeIntent } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, normalizeIntent, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { type ToastItemEventos } from './schemas.ts';
 
@@ -108,7 +108,7 @@ import { type ToastItemEventos } from './schemas.ts';
     override connectedCallback(): void {
       super.connectedCallback();
       this.#mounted = true;
-      if (!this.hasAttribute('color')) this.setAttribute('color', 'brand');
+      if (!this.hasAttribute('color')) this.setAttribute('color', DEFAULT_INTENT);
       if (!this.hasAttribute('duration')) this.setAttribute('duration', String(DEFAULT_DURATION));
       this.#syncAria();
       if (this.hasAttribute('open')) this.show();
@@ -124,7 +124,7 @@ import { type ToastItemEventos } from './schemas.ts';
     override attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void {
       if (!this.#mounted || oldVal === newVal) return;
       if (name === 'color' && newVal && !VALID_COLOR.includes(newVal)) {
-        this.setAttribute('color', normalizeIntent(newVal, 'neutral'));
+        this.setAttribute('color', normalizeIntent(newVal, DEFAULT_INTENT));
         return;
       }
       if (name === 'color') {
@@ -142,11 +142,11 @@ import { type ToastItemEventos } from './schemas.ts';
       }
     }
 
-    get color() { return normalizeIntent(this.getAttribute('color'), 'neutral'); }
+    get color() { return normalizeIntent(this.getAttribute('color'), DEFAULT_INTENT); }
     // El setter acepta cualquier string: el valor vacio quita el atributo.
     set color(v: string | null | undefined) {
       if (v == null || v === '') this.removeAttribute('color');
-      else this.setAttribute('color', normalizeIntent(v, 'neutral'));
+      else this.setAttribute('color', normalizeIntent(v, DEFAULT_INTENT));
     }
 
     get duration(): number {

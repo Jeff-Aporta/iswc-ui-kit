@@ -1,5 +1,6 @@
 // @contexto INDICE.md · src/components/navigation/stepper.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { type StepperEventos } from './schemas.ts';
 
@@ -18,7 +19,10 @@ import { type StepperEventos } from './schemas.ts';
  *   active       number  — paso activo (0-indexed).
  *   orientation  horizontal | vertical    (default horizontal)
  *   without-line boolean  — oculta la línea conectora.
- *   color      default | simple | numbered | glass (default 'default')
+ *   style      default | simple | numbered | glass (default 'default') — el ESTILO del paso.
+ *   color      familia del catalogo del kit (brand | neutral | text | success | warning |
+ *              danger | info | error). El `color` legacy (default|simple|numbered|glass)
+ *              migra a `style`.
  *
  * Atributos <iswc-stepper-step>
  *   label       string
@@ -52,7 +56,7 @@ import { type StepperEventos } from './schemas.ts';
     </div>
   `;
 
-  const TG_OBSERVED = ['active', 'orientation', 'without-line', 'color'];
+  const TG_OBSERVED = ['active', 'orientation', 'without-line', 'style', 'color'];
 
   class IswcStepper extends IswcElement {
     static override tag = 'iswc-stepper';
@@ -74,6 +78,17 @@ import { type StepperEventos } from './schemas.ts';
     }
 
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null) {
+      // Antes `color` era el ESTILO del paso: ese valor legado migra a `style`.
+      if (name === 'color' && newVal && ['default', 'simple', 'numbered', 'glass'].includes(newVal)) {
+        this.setAttribute('style', newVal);
+        this.removeAttribute('color');
+        return;
+      }
+      // El color es la FAMILIA del catalogo del kit: lo que no esta en el catalogo cae en brand.
+      if (name === 'color' && newVal && !INTENT.includes(newVal)) {
+        this.setAttribute('color', DEFAULT_INTENT);
+        return;
+      }
       this.#sync();
     }
 
@@ -111,7 +126,8 @@ import { type StepperEventos } from './schemas.ts';
     #sync() {
       const steps = this.#steps();
       const orientation = this.getAttribute('orientation') || 'horizontal';
-      const variant = this.getAttribute('color') || 'default';
+      const variant = this.getAttribute('style') || 'default';
+      const familia = this.getAttribute('color') || DEFAULT_INTENT;
       const base = this.shadowRoot!.querySelector<HTMLElement>('.stepper');
       if (!base) return;
       base.dataset.orientation = orientation;
@@ -120,7 +136,9 @@ import { type StepperEventos } from './schemas.ts';
         const st = i < active ? 'done' : i === active ? 'active' : 'pending';
         // El shadow del paso no ve el del grupo: el modo se le sella al host.
         s.dataset.orientation = orientation;
-        s.dataset.color = variant;
+        s.dataset.style = variant;
+        // El shadow del paso no ve el del grupo: la familia del color tambien se le sella.
+        if (s.getAttribute('color') !== familia) s.setAttribute('color', familia);
         s.dataset.state = st;
         if (s.hasAttribute('disabled') && i !== active) s.dataset.state = 'disabled';
         if (s.hasAttribute('error')) s.dataset.state = 'error';

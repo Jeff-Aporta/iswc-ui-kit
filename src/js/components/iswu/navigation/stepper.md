@@ -54,7 +54,8 @@ import './stepper.js';
 | `active` | string/según contrato | Fuente define default/restricción. |
 | `orientation` | string/según contrato | Fuente define default/restricción. |
 | `without-line` | boolean | Fuente define default/restricción. |
-| `color` | string/según contrato | Fuente define default/restricción. |
+| `color` | string/según contrato | Familia del color (catálogo del kit). Default `brand`. |
+| `style` | string/según contrato | Estilo del paso: `default` · `simple` · `numbered` · `glass`. |
 | `label` | string/según contrato | Fuente define default/restricción. |
 | `description` | string/según contrato | Fuente define default/restricción. |
 | `icon` | string/según contrato | Fuente define default/restricción. |
@@ -168,7 +169,10 @@ Documentación de cabecera preservada desde fuente:
 >   active       number  — paso activo (0-indexed).
 >   orientation  horizontal | vertical    (default horizontal)
 >   without-line boolean  — oculta la línea conectora.
->   color      default | simple | numbered | glass (default 'default')
+>   style      default | simple | numbered | glass (default 'default') — el ESTILO del paso.
+>   color      familia del catalogo del kit (brand | neutral | text | success | warning |
+>              danger | info | error). El `color` legacy (default|simple|numbered|glass)
+>              migra a `style`.
 > Atributos <iswc-stepper-step>
 >   label       string
 >   description string

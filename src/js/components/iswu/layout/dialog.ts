@@ -1,5 +1,6 @@
 // @contexto INDICE.md · src/components/layout/dialog.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { DEFAULT_INTENT, INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { ModalBase } from './utils/modal-base.js';
 import { bloquearScroll } from './utils/scroll-lock.js';
 import css from 'iswc:css';
@@ -265,11 +266,14 @@ export class IswcDialog extends ModalBase {
     else this.setAttribute('cancel-label', v);
   }
 
-  /** Color del botón de aceptar (modo confirm). */
-  get color(): string { return this.getAttribute('color') ?? ''; }
+  /** Familia de color del boton de aceptar (modo confirm). Catalogo del kit. */
+  get color(): string {
+    const v = this.getAttribute('color') ?? '';
+    return INTENT.includes(v) ? v : '';
+  }
   set color(v: string) {
     if (v == null || v === '') this.removeAttribute('color');
-    else this.setAttribute('color', v);
+    else this.setAttribute('color', INTENT.includes(v) ? v : DEFAULT_INTENT);
   }
 
   /** Texto que hay que escribir para poder aceptar (modo confirm). Vacío → no hay verificación. */
@@ -389,7 +393,7 @@ export class IswcDialog extends ModalBase {
   #syncBotones(): void {
     const aceptar = this.shadowRoot!.querySelector<HTMLElement>('.confirm')!;
     const cancelar = this.shadowRoot!.querySelector<HTMLElement>('.cancel')!;
-    aceptar.setAttribute('color', this.color || 'brand');
+    aceptar.setAttribute('color', this.color || DEFAULT_INTENT);
     aceptar.textContent = this.confirmLabel || this.t('aceptar');
     cancelar.textContent = this.cancelLabel || this.t('cancelar');
   }

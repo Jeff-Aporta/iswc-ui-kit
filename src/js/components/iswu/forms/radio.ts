@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/forms/radio.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setOptionalAttr, INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { type RadioEventos } from './schemas.ts';
@@ -11,7 +11,7 @@ import { type RadioEventos } from './schemas.ts';
  *
  * Atributos
  *   value, checked, disabled
- *   color          brand (default) | neutral | success | warning | danger
+ *   color          brand (default) | neutral | text | success | warning | danger | info | error
  *   label-placement  end (default) | start | top | bottom
  *   Sin color / label-placement propios se hereda el del grupo.
  *
@@ -37,7 +37,8 @@ import { type RadioEventos } from './schemas.ts';
 
   // checked y disabled los declara su `@prop`.
   const OBSERVED: string[] = ['value', 'color', 'label-placement'];
-  const VARIANTS: string[] = ['brand', 'neutral', 'text', 'success', 'warning', 'danger'];
+  // El catálogo de color es el del NÚCLEO (una sola fuente): ver `core/attrs.ts`.
+  const VALID_COLOR = INTENT;
   const PLACEMENTS: string[] = ['end', 'start', 'top', 'bottom'];
 
   class IswcRadio extends IswcReactive {
@@ -91,10 +92,10 @@ import { type RadioEventos } from './schemas.ts';
     /** '' = hereda el del grupo. */
     get color(): string {
       const v = this.getAttribute('color');
-      return VARIANTS.includes(v ?? '') ? v ?? '' : '';
+      return VALID_COLOR.includes(v ?? '') ? v ?? '' : '';
     }
     set color(v: string | null) {
-      if (typeof v === 'string' && VARIANTS.includes(v)) this.setAttribute('color', v);
+      if (typeof v === 'string' && VALID_COLOR.includes(v)) this.setAttribute('color', v);
       else this.removeAttribute('color');
     }
 

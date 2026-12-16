@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/feedback/toast.md
 import './toast-item.js';
-import { normalizeIntent } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { normalizeIntent, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
@@ -125,7 +125,7 @@ type IswcToastItemEl = HTMLElement & { color?: string; duration?: number; log?: 
     async create(message: string, options: ToastCreateOptions = {}): Promise<IswcToastItemEl> {
       await customElements.whenDefined('iswc-toast-item');
       const item = document.createElement('iswc-toast-item') as IswcToastItemEl;
-      const color = normalizeIntent(options.color ?? options.variant, 'neutral');
+      const color = normalizeIntent(options.color ?? options.variant, DEFAULT_INTENT);
       item.color = color;
 
       const duration = options.duration != null ? Number(options.duration) : 5000;
@@ -230,7 +230,7 @@ type IswcToastItemEl = HTMLElement & { color?: string; duration?: number; log?: 
     /** Actualiza un toast vivo: mensaje, color, icono y relanza el timer. */
     #update(item: IswcToastItemEl, message: string, options: ToastCreateOptions = {}): void {
       if (!item?.isConnected) return;
-      item.color = normalizeIntent(options.color ?? options.variant ?? item.color, 'neutral');
+      item.color = normalizeIntent(options.color ?? options.variant ?? item.color, DEFAULT_INTENT);
       this.#writeCopy(item, message, options);
       const iconEl = item.querySelector<HTMLElement>('iswc-icon[slot="icon"]');
       if (iconEl) {

@@ -1,5 +1,7 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 :host {
+  @include variantes(iswc-radio-group);
   @include host-base(block);
 
   .form-control {

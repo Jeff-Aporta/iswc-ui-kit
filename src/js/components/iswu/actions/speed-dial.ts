@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/actions/speed-dial.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { DEFAULT_INTENT, INTENT, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import './check-icon-button.js';
 import { clampTo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
@@ -604,7 +604,8 @@ import { type SpeedDialEventos } from './schemas.ts';
       if (href) link.setAttribute('href', href);
       const label = this.getAttribute('label');
       if (label) link.setAttribute('aria-label', label);
-      const variant = this.getAttribute('color') || 'brand';
+      const bruto = this.getAttribute('color');
+      const variant = bruto && INTENT.includes(bruto) ? bruto : DEFAULT_INTENT;
       link.dataset.color = variant;
       link.tabIndex = this.hasAttribute('disabled') ? -1 : 0;
       // Por defecto se cierra el dial al elegir; si tiene href, no intercepta.
@@ -617,7 +618,7 @@ import { type SpeedDialEventos } from './schemas.ts';
       if (!link) return;
       if (name === 'href') link.setAttribute('href', newVal || '#');
       if (name === 'label') link.setAttribute('aria-label', newVal || '');
-      if (name === 'color') link.dataset.color = newVal || 'brand';
+      if (name === 'color') link.dataset.color = newVal && INTENT.includes(newVal) ? newVal : DEFAULT_INTENT;
       if (name === 'disabled') {
         link.classList.toggle('iswc-disabled', !!newVal);
         link.tabIndex = newVal ? -1 : 0;

@@ -3,7 +3,7 @@ import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-e
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { getNumberAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, getNumberAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationModo, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos, type PagerDirection, type PagerNavigateDetail } from './schemas.ts';
 import '../forms/select';
 import css from 'iswc:css';
@@ -331,7 +331,8 @@ class IswcPagination extends IswcReactive {
     const { page, pages, disabled } = this;
     const t = this.textos;
     const variante = this.getAttribute('variant') || 'filled';
-    const color = this.getAttribute('color') || 'brand';
+    const colorBruto = this.getAttribute('color');
+    const color = colorBruto && INTENT.includes(colorBruto) ? colorBruto : 'brand';
     const numeros = Array.from({ length: pages }, (_, i) => i + 1).map((item) => item === page
       ? this.#boton('pagina', { variant: variante, color, 'aria-current': 'page', 'aria-label': rellenar(t.pagina, item) }, null, String(item))
       : this.#boton('pagina', { variant: 'text', 'aria-label': rellenar(t.irA, item), disabled }, () => this.#ir(item), String(item)));

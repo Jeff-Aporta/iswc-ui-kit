@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/layout/callout.md
-import { INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, TONE, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
@@ -12,7 +12,7 @@ import css from 'iswc:css';
  * Modelo equivalente a wa-callout (Web Awesome) / v-alert.
  *
  * Atributos
- *   color     brand | neutral | text | success | warning | danger
+ *   color     brand | neutral | text | success | warning | danger | info | error
  *               (default 'brand', reflected)
  *   variant  accent | filled | outlined | filled-outlined | plain
  *               (default 'filled-outlined', reflected)
@@ -81,7 +81,7 @@ import css from 'iswc:css';
     }
 
     override onConnected() {
-      if (!this.hasAttribute('color')) this.setAttribute('color', 'brand');
+      if (!this.hasAttribute('color')) this.setAttribute('color', DEFAULT_INTENT);
       if (!this.hasAttribute('variant')) this.setAttribute('variant', 'filled-outlined');
 
       // ¿El usuario puso un <iswc-icon slot="icon"> manualmente?
@@ -103,7 +103,7 @@ import css from 'iswc:css';
 
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null) {
       if (name === 'color' && newVal && !VALID_COLOR.includes(newVal)) {
-        this.setAttribute('color', 'neutral');
+        this.setAttribute('color', DEFAULT_INTENT);
         return;
       }
       if (name === 'variant' && newVal && !VALID_VARIANT.includes(newVal)) {
@@ -117,7 +117,7 @@ import css from 'iswc:css';
 
     get color(): string {
       const v = this.getAttribute('color') ?? '';
-      return VALID_COLOR.includes(v) ? v : 'neutral';
+      return VALID_COLOR.includes(v) ? v : DEFAULT_INTENT;
     }
     set color(v) {
       if (v == null || v === '') this.removeAttribute('color');

@@ -37,7 +37,7 @@ import './divider.js';
 ```html
 <iswc-divider></iswc-divider>
 <iswc-divider opacity="80" color="brand"></iswc-divider>
-<iswc-divider orientation="vertical" color="accent"></iswc-divider>
+<iswc-divider orientation="vertical" color-role="accent"></iswc-divider>
 ```
 
 ## API
@@ -50,7 +50,8 @@ import './divider.js';
 | --- | --- | --- |
 | `orientation` | string/según contrato | Fuente define default/restricción. |
 | `opacity` | string/según contrato | Fuente define default/restricción. |
-| `color` | string/según contrato | Fuente define default/restricción. |
+| `color` | string/según contrato | Familia del color (catálogo del kit). Default `text`. |
+| `color-role` | string/según contrato | Tono neutro de la línea. Default: sin atributo. |
 
 #### Propiedades públicas
 
@@ -59,6 +60,7 @@ import './divider.js';
 | `orientation` | lectura/escritura | Declarada por clase. |
 | `opacity` | lectura/escritura | Declarada por clase. |
 | `color` | lectura/escritura | Declarada por clase. |
+| `colorRole` | lectura/escritura | Declarada por clase. |
 
 ### Slots
 
@@ -133,8 +135,9 @@ Documentación de cabecera preservada desde fuente:
 > Atributos
 >   orientation  horizontal | vertical (default horizontal)
 >   opacity      0–100 (default 20)
->   color        text | text-soft | text-dim | border | control | brand | accent |
->                success | warning | danger (default text)
+>   color        familia del catalogo del kit: brand (default) | neutral | text | success |
+>                warning | danger | info | error
+>   color-role   text-soft | text-dim | border | control | accent (el tono neutro de la linea)
 > role=separator + aria-orientation en el host
 > CSS vars: --color, --opacity, --width, --spacing
 
@@ -153,7 +156,7 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-orient
 ```html
 <iswc-divider></iswc-divider>
 <iswc-divider opacity="80" color="brand"></iswc-divider>
-<iswc-divider orientation="vertical" color="accent"></iswc-divider>
+<iswc-divider orientation="vertical" color-role="accent"></iswc-divider>
 ```
 
 ## Errores comunes

@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-callout> — superficies con borde y fondo suaves.
  *
@@ -6,6 +7,7 @@
  */
 
 :host {
+  @include variantes(iswc-callout);
   --iswc-callout-bg: var(--iswc-bg-elev);
   --iswc-callout-border: var(--iswc-border);
   --iswc-callout-text: var(--iswc-text);

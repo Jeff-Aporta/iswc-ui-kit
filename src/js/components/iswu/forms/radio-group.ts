@@ -4,7 +4,7 @@ import './radio.js';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type IswcRadioElement, type RadioGroupEventos } from './schemas.ts';
-import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setOptionalAttr, INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 /**
@@ -14,7 +14,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
  * Atributos
  *   name, value, label, hint
  *   orientation      vertical (default) | horizontal   ·   row = alias booleano de horizontal
- *   color          brand (default) | neutral | success | warning | danger
+ *   color          brand (default) | neutral | text | success | warning | danger | info | error
  *   label-placement  end (default) | start | top | bottom   (se aplica a los hijos)
  *   error-text       mensaje de error; sustituye al hint y activa el estado de error
  *   disabled, required, readonly, error   (boolean)
@@ -44,7 +44,8 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     'orientation', 'row', 'color', 'label-placement',
   ];
 
-  const VARIANTS = ['brand', 'neutral', 'text', 'success', 'warning', 'danger'];
+  // El catálogo de color es el del NÚCLEO (una sola fuente): ver `core/attrs.ts`.
+  const VALID_COLOR = INTENT;
   const PLACEMENTS = ['end', 'start', 'top', 'bottom'];
   const NEXT_KEYS = ['ArrowDown', 'ArrowRight'];
   const PREV_KEYS = ['ArrowUp', 'ArrowLeft'];
@@ -139,10 +140,10 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
     get color(): string {
       const v = this.getAttribute('color');
-      return VARIANTS.includes(v ?? '') ? (v as string) : 'brand';
+      return VALID_COLOR.includes(v ?? '') ? (v as string) : DEFAULT_INTENT;
     }
     set color(v: string) {
-      if (VARIANTS.includes(v)) this.setAttribute('color', v);
+      if (VALID_COLOR.includes(v)) this.setAttribute('color', v);
       else this.removeAttribute('color');
     }
 

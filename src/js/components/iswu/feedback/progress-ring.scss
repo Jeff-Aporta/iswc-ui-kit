@@ -1,6 +1,8 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 
 :host {
+  @include variantes(iswc-progress-ring);
   /* Los tokens de las dos formas (una sola pieza, dos formas: el anillo y la barra). */
   --iswc-progress-ring-track-width: 2.75;
   --iswc-progress-ring-width: 2.75;

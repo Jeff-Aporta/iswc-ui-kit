@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type SwitchEventos } from './schemas.ts';
-import { DEFAULT_INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { DEFAULT_INTENT, INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
@@ -49,10 +49,8 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
   // Los demás atributos los declara cada `@prop` (y name, disabled, required y readonly, `IswcFormControl`; hint y error, `IswcFormChrome`).
   const OBSERVED = ['color', 'label-placement'];
 
-  // Literal para audit/exhaustivos; alineado a INTENT (+ info/error).
-  const VARIANTS: readonly string[] = [
-    'brand', 'neutral', 'text', 'success', 'warning', 'danger', 'info', 'error',
-  ];
+  // El catálogo de color es el del NÚCLEO (una sola fuente): ver `core/attrs.ts`.
+  const VALID_COLOR = INTENT;
   const PLACEMENTS: string[] = ['end', 'start', 'top', 'bottom'];
 
   /** Sin flatten: el texto de fallback del slot no cuenta como contenido propio. */
@@ -128,11 +126,11 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
     get color(): string {
       const v = this.getAttribute('color') ?? '';
-      return VARIANTS.includes(v) ? v : DEFAULT_INTENT;
+      return VALID_COLOR.includes(v) ? v : DEFAULT_INTENT;
     }
     set color(v: string) {
       if (v == null || v === '') this.setAttribute('color', DEFAULT_INTENT);
-      else this.setAttribute('color', VARIANTS.includes(v) ? v : DEFAULT_INTENT);
+      else this.setAttribute('color', VALID_COLOR.includes(v) ? v : DEFAULT_INTENT);
     }
 
     get labelPlacement(): string {

@@ -2,6 +2,7 @@
 @use 'mixins' as *;
 
 :host {
+  @include variantes(iswc-switch);
   /* Track ~0.85em; host ~1em → legible junto a inputs 2.5em. */
   /* Proporción de los switches nativos (iOS/Material): alto ≈ checkbox, ancho ≈ 1.8×. */
   --iswc-switch-height: 1.2em;

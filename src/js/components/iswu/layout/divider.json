@@ -32,16 +32,14 @@
               "prop": "attr:color",
               "label": "color",
               "options": [
-                "text",
-                "text-soft",
-                "text-dim",
-                "border",
-                "control",
                 "brand",
-                "accent",
+                "neutral",
+                "text",
                 "success",
                 "warning",
-                "danger"
+                "danger",
+                "info",
+                "error"
               ]
             }
           ]
@@ -83,7 +81,7 @@
             "            <iswc-divider color=\"success\" opacity=\"80\"></iswc-divider>",
             "            <iswc-divider color=\"warning\" opacity=\"80\"></iswc-divider>",
             "            <iswc-divider color=\"danger\" opacity=\"80\"></iswc-divider>",
-            "            <iswc-divider color=\"border\" opacity=\"100\"></iswc-divider>",
+            "            <iswc-divider color-role=\"border\" opacity=\"100\"></iswc-divider>",
             "          </div>"
           ]
         }
@@ -142,7 +140,11 @@
           },
           {
             "name": "<code>color</code>",
-            "default": "text · text-soft · text-dim · border · control · brand · accent · success · warning · danger"
+            "default": "brand · neutral · text · success · warning · danger · info · error"
+          },
+          {
+            "name": "<code>color-role</code>",
+            "default": "text-soft · text-dim · border · control · accent"
           },
           {
             "name": "<code>--color</code>",

@@ -2,6 +2,7 @@
 @use 'mixins' as *;
 
 :host {
+  @include variantes(iswc-tag);
   --_bg: var(--iswc-control-bg);
   --_border: var(--iswc-control-border);
   --_text: var(--iswc-control-text);

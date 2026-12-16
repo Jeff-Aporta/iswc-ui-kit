@@ -3,14 +3,14 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, TONE, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { type TagEventos } from './schemas.ts';
 
 /**
  * <iswc-tag> — Web Component (vanilla).
  *
- * Similar a iswc-badge; default variant filled-outlined, color neutral.
+ * Similar a iswc-badge; default variant filled-outlined, color brand.
  * Escala con font-size del contexto (métricas en em).
  *
  * Atributos
@@ -72,7 +72,7 @@ import { type TagEventos } from './schemas.ts';
     }
 
     override onConnected() {
-      if (!this.hasAttribute('color')) this.setAttribute('color', 'brand');
+      if (!this.hasAttribute('color')) this.setAttribute('color', DEFAULT_INTENT);
       if (!this.hasAttribute('variant')) this.setAttribute('variant', 'filled-outlined');
       this.#syncRemove();
       // g07 (Cat 30): observar el slot para reflejar cambios en la
@@ -88,7 +88,7 @@ import { type TagEventos } from './schemas.ts';
 
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null) {
       if (name === 'color' && newVal && !VALID_COLOR.includes(newVal)) {
-        this.setAttribute('color', 'neutral');
+        this.setAttribute('color', DEFAULT_INTENT);
       }
       if (name === 'variant' && newVal && !VALID_VARIANT.includes(newVal)) {
         this.setAttribute('variant', 'filled-outlined');

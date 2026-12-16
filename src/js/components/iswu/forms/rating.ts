@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type RatingEventos } from './schemas.ts';
-import { setStringAttr, setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr, setOptionalAttr, INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { hasSlotted, clampTo, tidyToStep } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
@@ -12,7 +12,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
  * <iswc-rating> — Valoración form-associated (vanilla + Shadow DOM).
  *
  * Atributos
- *   name, label, color (brand|neutral|success|warning|danger)
+ *   name, label, color (brand|neutral|text|success|warning|danger|info|error)
  *   value        0..max (default 0)
  *   max          número de iconos (default 5)
  *   precision    granularidad del valor: 1 (default) | 0.5 | 0.25 | 0.1
@@ -69,7 +69,8 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 
   const EXTRA_UPGRADE_PROPS: string[] = ['labels', 'getLabelText'];
 
-  const VARIANTS = ['brand', 'neutral', 'text', 'success', 'warning', 'danger'];
+  // El catálogo de color es el del NÚCLEO (una sola fuente): ver `core/attrs.ts`.
+  const VALID_COLOR = INTENT;
 
   const ICON_FULL = 'mdi:star';
   const ICON_EMPTY = 'mdi:star-outline';
@@ -196,9 +197,9 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 
     get color(): string {
       const v = this.getAttribute('color');
-      return VARIANTS.includes(v ?? '') ? (v as string) : 'brand';
+      return VALID_COLOR.includes(v ?? '') ? (v as string) : DEFAULT_INTENT;
     }
-    set color(v: string) { this.setAttribute('color', VARIANTS.includes(v) ? v : 'brand'); }
+    set color(v: string) { this.setAttribute('color', VALID_COLOR.includes(v) ? v : DEFAULT_INTENT); }
 
     /** Textos por valor entero: índice 0 = valor 1. */
     get labels(): string[] | null { return this.#labels ? this.#labels.slice() : null; }

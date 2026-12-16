@@ -188,7 +188,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
   TEMPLATE.innerHTML = /* html */ `
     <div class="base" part="base">
       <header class="header" part="header">
-        <iswc-stepper class="stepper" part="stepper" active="0" color="numbered">
+        <iswc-stepper class="stepper" part="stepper" active="0" style="numbered">
           <iswc-stepper-step class="step step-1" part="step" data-step="1"></iswc-stepper-step>
           <iswc-stepper-step class="step step-2" part="step" data-step="2"></iswc-stepper-step>
           <iswc-stepper-step class="step step-3" part="step" data-step="3"></iswc-stepper-step>

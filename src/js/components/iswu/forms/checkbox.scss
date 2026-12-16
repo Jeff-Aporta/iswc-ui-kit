@@ -1,5 +1,7 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 :host {
+  @include variantes(iswc-checkbox);
   /* Caja visual compacta; el host ocupa el alto de control (em). */
   --iswc-checkbox-size: 1.15em;
   --iswc-checkbox-radius: var(--iswc-radius-sm);

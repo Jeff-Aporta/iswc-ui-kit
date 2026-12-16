@@ -1,15 +1,17 @@
+@use 'mixins' as *;
 /* iswc-divider */
-:host { --iswc-divider-color: var(--iswc-text); --opacity: 0.2; --iswc-divider-width: .0625em; --iswc-divider-spacing: 0.75em; display: block; }
+:host {
+  @include variantes(iswc-divider); --iswc-divider-color: var(--iswc-text); --opacity: 0.2; --iswc-divider-width: .0625em; --iswc-divider-spacing: 0.75em; display: block; }
 .divider { display: block; background: var(--iswc-divider-color); opacity: var(--opacity); &[hidden] { display: none; }; }
 .rotulo { flex: 0 1 auto; min-inline-size: 0; color: var(--iswc-text-dim); font-size: .875em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; &[hidden] { display: none; }; }
 
 /* theme colors */
 :host([color="text"])      { --iswc-divider-color: var(--iswc-text); }
-:host([color="text-soft"]) { --iswc-divider-color: var(--iswc-text-soft); }
-:host([color="text-dim"])  { --iswc-divider-color: var(--iswc-text-dim); }
-:host([color="border"])    { --iswc-divider-color: var(--iswc-border); }
-:host([color="control"])   { --iswc-divider-color: var(--iswc-control-border); }
-:host(:is([color="brand"], [color="accent"])) {
+:host([color-role="text-soft"]) { --iswc-divider-color: var(--iswc-text-soft); }
+:host([color-role="text-dim"])  { --iswc-divider-color: var(--iswc-text-dim); }
+:host([color-role="border"])    { --iswc-divider-color: var(--iswc-border); }
+:host([color-role="control"])   { --iswc-divider-color: var(--iswc-control-border); }
+:host(:is([color="brand"], [color-role="accent"])) {
   --iswc-divider-color: var(--iswc-accent, var(--iswc-color-brand));
 }
 :host([color="success"])   { --iswc-divider-color: var(--iswc-color-success); }

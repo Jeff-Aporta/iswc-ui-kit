@@ -1,6 +1,8 @@
+@use 'mixins' as *;
 :host {
+  @include variantes(iswc-stepper);
   display: block;
-  --iswc-stepper-accent: var(--iswc-color-brand);
+  --iswc-stepper-accent: var(--iswc-stepper-color, var(--iswc-color-brand));
   --iswc-stepper-on-accent: var(--iswc-on-brand);
   --iswc-stepper-text: var(--iswc-text);
   --iswc-stepper-muted: color-mix(in srgb, var(--iswc-stepper-text) 65%, transparent);
@@ -91,7 +93,7 @@
 :host([data-state="done"]) .line { background: var(--iswc-stepper-success); }
 
 /* Variants */
-:host([data-color="simple"]) .dot { border-width: .0625em; }
+:host([data-style="simple"]) .dot { border-width: .0625em; }
 
 /* Hide line (atributo, no :state() — ver AGENTS.md §6.6). */
 :host([without-line]) .line { display: none; }

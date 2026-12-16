@@ -1,5 +1,7 @@
 @charset "UTF-8";
+@use 'mixins' as *;
 :host {
+  @include variantes(iswc-fab);
   display: block;
   position: fixed;
   z-index: 100;

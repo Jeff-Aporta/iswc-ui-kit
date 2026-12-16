@@ -160,7 +160,7 @@
         {
           "kind": "demo",
           "html": [
-            "<iswc-stepper color=\"numbered\" active=\"1\">",
+            "<iswc-stepper style=\"numbered\" active=\"1\">",
             "            <iswc-stepper-step label=\"Inicio\"></iswc-stepper-step>",
             "            <iswc-stepper-step label=\"Medio\"></iswc-stepper-step>",
             "            <iswc-stepper-step label=\"Fin\"></iswc-stepper-step>",

@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/feedback/badge.md
-import { withStyleAttrs, INTENT, TONE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { withStyleAttrs, INTENT, TONE, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
@@ -53,7 +53,7 @@ import css from 'iswc:css';
 
     override connectedCallback(): void {
       super.connectedCallback();
-      if (!this.hasAttribute('color')) this.setAttribute('color', 'brand');
+      if (!this.hasAttribute('color')) this.setAttribute('color', DEFAULT_INTENT);
       if (!this.hasAttribute('variant')) this.setAttribute('variant', 'accent');
       if (!this.hasAttribute('attention')) this.setAttribute('attention', 'none');
       // g07 (Cat 29): observar el slot por si la app lo rellena tras mount.
@@ -71,7 +71,7 @@ import css from 'iswc:css';
       super.attributeChangedCallback(name, oldVal, newVal);
       if (oldVal === newVal) return;
       if (name === 'color' && newVal && !VALID_COLOR.includes(newVal)) {
-        this.setAttribute('color', 'brand');
+        this.setAttribute('color', DEFAULT_INTENT);
       }
       if (name === 'variant' && newVal && !VALID_VARIANT.includes(newVal)) {
         this.setAttribute('variant', 'accent');

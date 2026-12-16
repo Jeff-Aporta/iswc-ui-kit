@@ -5,7 +5,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../../src/js/components/iswu/actions/button.json?v=5d25c7b3"
+    "file": "../../src/js/components/iswu/actions/button.json?v=64454bc7"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -349,7 +349,7 @@
   },
   {
     "tag": "iswc-divider",
-    "file": "../../src/js/components/iswu/layout/divider.json?v=222f3011"
+    "file": "../../src/js/components/iswu/layout/divider.json?v=a1c63e41"
   },
   {
     "tag": "iswc-doc-demo",
@@ -437,7 +437,7 @@
   },
   {
     "tag": "iswc-stepper",
-    "file": "../../src/js/components/iswu/navigation/stepper.json?v=cb885871"
+    "file": "../../src/js/components/iswu/navigation/stepper.json?v=2d17b0ad"
   },
   {
     "tag": "iswc-tab-group",
@@ -581,7 +581,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../../src/js/components/iswm/media/theme-img.json?v=02f2d1eb"
+    "file": "../../src/js/components/iswm/media/theme-img.json?v=ea3eb97e"
   },
   {
     "tag": "iswc-video-playlist",

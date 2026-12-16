@@ -1,5 +1,7 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 :host {
+  @include variantes(iswc-radio);
   /* Mismo tamaño que el checkbox: sin token, el control colapsaba a un punto. */
   --_size: var(--iswc-radio-size, var(--iswc-checkbox-size, 1.15em));
   --_bg: var(--iswc-radio-bg, var(--iswc-control-bg));

@@ -6,6 +6,7 @@ import { type SliderEventos } from './schemas.ts';
 import { hasSlotted, clampTo, tidyToStep } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
+import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 /**
  * <iswc-slider> — Control de rango form-associated (vanilla + Shadow DOM).
  *
@@ -107,7 +108,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    static override observed = [...OBSERVED, 'track-size', 'thumb-size', 'length', 'rail-color', 'fill-color', 'thumb-color', 'focus-color'];
+    static override observed = [...OBSERVED, 'track-size', 'thumb-size', 'length', 'rail-color', 'fill-color', 'thumb-color', 'focus-color', 'color'];
 
     #base!: HTMLElement;
     #trackEl!: HTMLElement;
@@ -185,6 +186,10 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
         this.#syncDisabled();
       } else if (name === 'label' || name === 'hint') {
         this.#syncSlots();
+        return;
+      } else if (name === 'color' && newVal && !INTENT.includes(newVal)) {
+        // El color es la FAMILIA del catalogo del kit: lo que no esta en el catalogo no se pinta.
+        this.removeAttribute('color');
         return;
       } else {
         this.#values = this.#normalize(this.#values);

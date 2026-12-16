@@ -264,6 +264,10 @@ export async function enrutarCdn(pagina: { route: (patron: string, manejador: (r
  * como fichero estatico. Sin espejo (esta maquina no tiene el repo del kit) el HTML sale tal cual.
  */
 export function servirParaLasPruebas(espejo: Espejo | null, raiz: string): (req: Request) => Response | Promise<Response> {
+  // La raiz llega como `URL.pathname`: en Windows eso es "/D:/ruta", que no existe tal cual
+  // (la barra inicial convierte la unidad en una carpeta). Sin esta correccion, `serveDir` responde
+  // 500 a todo y la vista se queda en blanco sin que se vea el motivo.
+  const raizReal = decodeURIComponent(raiz).replace(/^\/(?=[A-Za-z]:)/, '');
   return async (req: Request): Promise<Response> => {
     const url = new URL(req.url);
     if (espejo) {
@@ -281,7 +285,7 @@ export function servirParaLasPruebas(espejo: Espejo | null, raiz: string): (req:
       // Todo fichero de texto de la app (el HTML y los modulos construidos) lleva URLs del CDN:
       // se reescriben al espejo local (si no, el navegador sale a internet).
       try {
-        const archivo = join(raiz, decodeURIComponent(url.pathname));
+        const archivo = join(raizReal, decodeURIComponent(url.pathname));
         if (existsSync(archivo) && statSync(archivo).isFile && /\.(html|mjs|js|css|json)$/.test(archivo)) {
           const texto = reescribirCdn(await Deno.readTextFile(archivo));
           const cabeceras = { 'content-type': tipoDe(archivo), 'access-control-allow-origin': '*' };
@@ -291,6 +295,6 @@ export function servirParaLasPruebas(espejo: Espejo | null, raiz: string): (req:
         /* se sirve con serveDir */
       }
     }
-    return serveDir(req, { fsRoot: raiz, quiet: true });
+    return serveDir(req, { fsRoot: raizReal, quiet: true });
   };
 }

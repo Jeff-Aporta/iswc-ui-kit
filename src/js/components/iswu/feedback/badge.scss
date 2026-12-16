@@ -1,6 +1,7 @@
 @use 'mixins' as *;
 
 :host {
+  @include variantes(iswc-badge);
   --iswc-badge-pulse-color: var(--iswc-accent);
   --_bg: var(--iswc-brand-soft, rgb(224 49 49 / 18%));
   --_border: var(--iswc-accent);

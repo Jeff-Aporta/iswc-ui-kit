@@ -1,6 +1,8 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 @use 'popover-panel';
 :host {
+  @include variantes(iswc-dropdown-item);
   /* Perillas del componente: nombre completo `--iswc-dropdown-item-*` para que
      no colisionen por herencia con las de otros componentes. */
   --iswc-dropdown-item-radius: var(--iswc-radius-sm);
