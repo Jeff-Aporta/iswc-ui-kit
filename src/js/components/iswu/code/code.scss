@@ -134,6 +134,22 @@
   position: static;
   min-inline-size: 0;
 }
+/* El chip inline no puede heredar el alto del editor (una línea + 1.6em) ni el
+   padding vertical del <pre>: con eso la caja mide ~2.8em (unos 43px) y rompe
+   el interlineado del párrafo. En línea solo cuenta el alto de la línea.
+   Estas reglas van DESPUÉS de las del editor a propósito: :host(:where(...))
+   no suma especificidad, así que ganan por orden y no por peso. */
+:host(:where([mode=inline], [data-inline])) .editor-host .ic-native {
+  padding-block: 0;
+  padding-inline: 0.35em;
+}
+:host(:where([mode=inline], [data-inline])) .editor-host .ic-edit {
+  min-block-size: calc(var(--iswc-code-line-height) * 1em);
+}
+:host(:where([mode=inline], [data-inline])) .editor-host .ic-edit .ic-input {
+  padding-block: 0;
+  padding-inline: 0.35em;
+}
 
 :host(:where([mode=inline], [data-inline]):focus-within) {
   outline-offset: 2px;
