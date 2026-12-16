@@ -96,6 +96,11 @@
 /* Los saltos de línea del atributo message se respetan: listas cortas sin HTML. */
 .message-text { white-space: pre-line; }
 
+/* `hidden` manda: sin esto, el display de abajo mostraba el campo de verificación y los botones en un diálogo normal. */
+.confirm-message[hidden],
+.confirm-verify[hidden],
+.confirm-actions[hidden] { display: none; }
+
 .confirm-verify {
   display: grid;
   gap: 0.35em;

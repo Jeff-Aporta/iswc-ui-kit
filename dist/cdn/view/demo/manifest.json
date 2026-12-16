@@ -5,7 +5,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../../js/components/iswu/actions/button.json?v=927c5703"
+    "file": "../../js/components/iswu/actions/button.json?v=5d25c7b3"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -581,7 +581,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../../js/components/iswm/media/theme-img.json?v=842ec512"
+    "file": "../../js/components/iswm/media/theme-img.json?v=02f2d1eb"
   },
   {
     "tag": "iswc-video-playlist",

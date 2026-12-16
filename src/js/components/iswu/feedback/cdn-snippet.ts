@@ -45,6 +45,15 @@ const normalizeIswcTag = (tag: string): string => {
   return t;
 };
 
+/** El `.md` en bruto de un enlace de GitHub (`blob`/`raw` → raw.githubusercontent); cualquier otra URL se lee tal cual. */
+const urlCruda = (url: string): string => {
+  const m = /^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/i.exec(url);
+  return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}` : url;
+};
+
+/** Quita el frontmatter YAML (`--- … ---`) del `.md`: no es para leer. */
+const sinFrontmatter = (md: string): string => md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+
 (() => {
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
@@ -73,13 +82,20 @@ const normalizeIswcTag = (tag: string): string => {
         </header>
         <div class="cdn__skill" data-slot="skills" role="list"></div>
       </section>
+      <iswc-dialog class="cdn__md-dialog" light-dismiss label="Documento" data-slot="md-dialog">
+        <iswc-md-render class="cdn__md" readonly data-slot="md" placeholder="Cargando el documento…"></iswc-md-render>
+        <div slot="footer" class="cdn__md-pie">
+          <a class="cdn__md-enlace" data-slot="md-enlace" target="_blank" rel="noopener noreferrer">Abrir en una pestaña nueva</a>
+          <iswc-button variant="soft" color="brand" data-dialog="close">Cerrar</iswc-button>
+        </div>
+      </iswc-dialog>
     </section>
   `;
 
   class IswcCdnSnippet extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-cdn-snippet';
     static override css = css;
-    static override deps = ['iswc-icon', 'iswc-button'];
+    static override deps = ['iswc-icon', 'iswc-button', 'iswc-dialog', 'iswc-md-render'];
     
 
     static override observed = ['tag', 'category', 'base', 'title', 'dependencies', 'config'];
@@ -210,13 +226,15 @@ const normalizeIswcTag = (tag: string): string => {
         a.textContent = doc.label || 'Documentación';
 
         const btn = document.createElement('iswc-button');
+        // Color de marca y relleno suave: el ojo es una acción viva, no un control apagado.
         btn.setAttribute('variant', 'soft');
-        btn.setAttribute('color', 'neutral');
+        btn.setAttribute('color', 'brand');
         btn.setAttribute('size', 'sm');
         btn.setAttribute('data-ver-md', '');
         btn.setAttribute('data-href', doc.url);
-        btn.setAttribute('aria-label', `Ver ${doc.label || 'markdown'}`);
-        btn.setAttribute('title', 'Ver');
+        btn.setAttribute('data-label', doc.label || 'Documento');
+        btn.setAttribute('aria-label', `Leer ${doc.label || 'el markdown'} aquí`);
+        btn.setAttribute('title', 'Leer aquí');
         const ico = document.createElement('iswc-icon');
         ico.setAttribute('icon', 'mdi:eye-outline');
         ico.setAttribute('aria-hidden', 'true');
@@ -350,6 +368,26 @@ const normalizeIswcTag = (tag: string): string => {
       }
     }
 
+    /** Abre el modal con el md formateado (el ojo); el enlace del pie lo abre en una pestaña nueva. */
+    async #leerMd(href: string, etiqueta: string): Promise<void> {
+      const raiz = this.shadowRoot!;
+      const dialogo = raiz.querySelector<HTMLElement & { open: boolean; label: string }>('[data-slot="md-dialog"]');
+      const md = raiz.querySelector<HTMLElement & { value: string }>('[data-slot="md"]');
+      const enlace = raiz.querySelector<HTMLAnchorElement>('[data-slot="md-enlace"]');
+      if (!dialogo || !md) return;
+      dialogo.label = etiqueta;
+      if (enlace) enlace.href = href;
+      md.value = '';
+      dialogo.open = true;
+      try {
+        const res = await fetch(urlCruda(href));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        md.value = sinFrontmatter(await res.text());
+      } catch (err) {
+        md.value = `No se pudo leer el documento (${err instanceof Error ? err.message : String(err)}). Ábrelo en una pestaña nueva.`;
+      }
+    }
+
     #onClick = async (e: Event) => {
       const target = e.target as Element | null;
       const ver = target?.closest('[data-ver-md]') as HTMLElement | null;
@@ -357,7 +395,7 @@ const normalizeIswcTag = (tag: string): string => {
         e.preventDefault();
         e.stopPropagation();
         const href = ver.getAttribute('data-href') || '';
-        if (href) window.open(href, '_blank', 'noopener');
+        if (href) await this.#leerMd(href, ver.getAttribute('data-label') || 'Documento');
         return;
       }
       const btn = target?.closest('.cdn__copy') as HTMLElement | null;

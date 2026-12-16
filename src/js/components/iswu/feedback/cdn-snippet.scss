@@ -118,3 +118,9 @@
 .cdn__skill-sep { color: var(--iswc-cdn-snippet-text-dim, var(--iswc-text-dim)); user-select: none; }
 .cdn__skill-link { color: var(--iswc-accent); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
 .cdn__skill iswc-button[data-ver-md] { flex: none; font-size: 1.1932em; --_height: 2em; min-width: 1.9048em; }
+
+/* Modal del md: el ancho lo da el diálogo (nunca más que la ventana) y el texto se desplaza dentro. */
+.cdn__md-dialog { --width: min(56em, 92vw); }
+.cdn__md { display: block; max-block-size: 68vh; overflow: auto; padding-inline-end: 0.5em; line-height: 1.55; }
+.cdn__md-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75em; inline-size: 100%; }
+.cdn__md-enlace { color: var(--iswc-accent); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
