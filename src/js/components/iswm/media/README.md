@@ -42,6 +42,10 @@ del registro el 12-dic-2027), pero no es un componente publico.
 > El ícono (`iswc-icon`) y su explorador (`iswc-icon-explorer`) NO se mueven: siguen en el núcleo
 > (`iswc-base`), que es quien los publica.
 
+> La identidad de una persona es UNA pieza: `iswc-avatar` (la imagen, las iniciales y el nombre; aquí vive la
+> regla de las iniciales). `iswc-person` se construye ENCIMA de ella: le da el `name` y le añade el texto.
+> (Grupo 28 del plan del ecosistema.)
+
 ## Reglas del dominio
 
 - Los cuatro archivos de cada componente: `<nombre>.ts`, `<nombre>.scss`, `<nombre>.md` y `<nombre>.json`.

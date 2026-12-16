@@ -109,6 +109,96 @@
       ]
     },
     {
+      "id": "formas",
+      "title": "Las dos formas",
+      "lede": "El progreso es UNA pieza: el anillo (por defecto) y la barra (\"shape=bar\").",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": [
+            "<p class=\"lede\">",
+            "          La misma pieza, la misma medida y el mismo texto: solo cambia la forma.",
+            "          Con <code class=\"code\">min</code> y <code class=\"code\">max</code> la medida tiene rango.",
+            "        </p>"
+          ]
+        },
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"ring-inline\">",
+            "            <div class=\"ring-inline__copy\">",
+            "              <strong>Anillo</strong>",
+            "              <span>shape=ring (por defecto)</span>",
+            "            </div>",
+            "            <span style=\"font-size: 3rem\">",
+            "              <iswc-progress-ring id=\"formaAnillo\" value=\"75\" label=\"75%\"></iswc-progress-ring>",
+            "            </span>",
+            "          </div>",
+            "          <div class=\"ring-inline\" style=\"margin-top: 1rem\">",
+            "            <div class=\"ring-inline__copy\">",
+            "              <strong>Barra</strong>",
+            "              <span>shape=bar</span>",
+            "            </div>",
+            "            <div style=\"flex: 1\">",
+            "              <iswc-progress-ring id=\"formaBarra\" shape=\"bar\" value=\"65\" label=\"Subiendo\"></iswc-progress-ring>",
+            "            </div>",
+            "          </div>"
+          ],
+          "target": "#formaAnillo",
+          "controls": [
+            {
+              "control": "range",
+              "prop": "attr:value",
+              "label": "value",
+              "min": 0,
+              "max": 100,
+              "step": 5
+            },
+            {
+              "control": "text",
+              "prop": "attr:label",
+              "label": "label"
+            }
+          ]
+        },
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"ring-inline\">",
+            "            <div class=\"ring-inline__copy\">",
+            "              <strong>Rango</strong>",
+            "              <span>min=0 max=120 value=60</span>",
+            "            </div>",
+            "            <span style=\"font-size: 3rem\">",
+            "              <iswc-progress-ring id=\"formaRango\" min=\"0\" max=\"120\" value=\"60\" label=\"60 de 120\"></iswc-progress-ring>",
+            "            </span>",
+            "          </div>"
+          ],
+          "target": "#formaRango",
+          "controls": [
+            {
+              "control": "range",
+              "prop": "attr:value",
+              "label": "value",
+              "min": 0,
+              "max": 120,
+              "step": 10
+            },
+            {
+              "control": "number",
+              "prop": "attr:min",
+              "label": "min"
+            },
+            {
+              "control": "number",
+              "prop": "attr:max",
+              "label": "max"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "scale",
       "title": "Escala por font-size",
       "lede": "Mismo componente; solo cambia el tamaño tipográfico del contenedor.",
@@ -223,7 +313,15 @@
         "table": [
           {
             "name": "<code>value</code>",
-            "desc": "0–100"
+            "desc": "El valor de la medida (entre <code>min</code> y <code>max</code>)"
+          },
+          {
+            "name": "<code>min</code> / <code>max</code>",
+            "desc": "El rango de la medida (0 y 100 por defecto)"
+          },
+          {
+            "name": "<code>shape</code>",
+            "desc": "<code>ring</code> (por defecto) o <code>bar</code>"
           },
           {
             "name": "<code>label</code>",
@@ -266,5 +364,5 @@
       "states"
     ]
   },
-  "description": "Anillo de progreso circular con el porcentaje en el centro."
+  "description": "El progreso es una pieza con dos formas: el anillo (por defecto) y la barra (shape=bar). La medida va de min a max."
 }

@@ -26,7 +26,7 @@
 :host([position="absolute"]) { position: absolute; }
 :host([position="fixed"]) { position: fixed; }
 
-/* Pastilla: max 100px, abajo del contexto. Global se pega al viewport. */
+/* Pastilla: max 6.25em, abajo del contexto. Global se pega al viewport. */
 :host([data-state="minimized"]) {
   inline-size: max-content;
   max-inline-size: 6.25em;

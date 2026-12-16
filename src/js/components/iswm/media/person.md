@@ -32,7 +32,7 @@ import './person.js';
 ## Ejemplo mínimo
 
 ```html
-<iswc-person nombre="Ana Gestora" detalle="Gestora"></iswc-person>
+<iswc-person name="Ana Gestora" detail="Gestora"></iswc-person>
 ```
 
 ## API
@@ -43,9 +43,11 @@ Los datos van por atributos o por `el.props = { … }` (se mezcla con lo anterio
 
 | Atributo / prop | Tipo | Default | Notas |
 | --- | --- | --- | --- |
-| `usuario` | string | "" | Se muestra si no hay `nombre`. |
-| `nombre` | string \| null | `null` | Nombre visible. |
-| `detalle` | string | "" | Segunda línea. |
+
+Los atributos viejos (`nombre`, `usuario`, `detalle`) se siguen leyendo como alias: el canónico (`name`, `username`, `detail`) gana siempre.
+| `username` | string | "" | Se muestra si no hay `name` (va al `name` del avatar). |
+| `name` | string \| null | `null` | Nombre visible (va al `name` del avatar). |
+| `detail` | string | "" | Segunda línea. |
 | `compacto` | boolean | `false` | Solo el avatar; el nombre pasa al `title`. |
 
 ### Slots
@@ -66,8 +68,8 @@ No emite eventos propios.
 | --- | --- |
 | `persona` | Contenedor. |
 | `avatar` | El `iswc-avatar`. |
-| `nombre` | Nombre. |
-| `detalle` | Detalle. |
+| `name` | Nombre. |
+| `detail` | Detalle. |
 
 ### Custom states
 
@@ -85,18 +87,19 @@ No participa en formularios.
 
 ```html
 <span part="persona">
-  <iswc-avatar part="avatar"></iswc-avatar><span part="nombre">…</span><span part="detalle">…</span>
+  <iswc-avatar part="avatar"></iswc-avatar><span part="name">…</span><span part="detail">…</span>
 </span>
 ```
 
 ## Comportamiento
 
 - Escala con el font-size del contexto.
-- Las iniciales salen del nombre (dos palabras) o de los dos primeros caracteres.
+- Las iniciales las pone `iswc-avatar` (la pieza canonica de la identidad): dos palabras → la inicial de cada una; una palabra → sus dos primeros caracteres.
+- Esta pieza se construye ENCIMA del avatar: le da el `name` y le anade el texto; la regla de las iniciales no vive aqui.
 
 ## Dependencias y componentes relacionados
 
-Usa `iswc-avatar`.
+Usa `iswc-avatar` (la pieza canonica de la identidad, grupo 28 del plan del ecosistema).
 
 ## Accesibilidad
 
@@ -105,12 +108,12 @@ El avatar lleva `label` con el nombre visible.
 ## Ejemplo avanzado
 
 ```html
-<iswc-person nombre="Ana Gestora" detalle="Gestora"></iswc-person>
+<iswc-person name="Ana Gestora" detail="Gestora"></iswc-person>
 ```
 
 ## Errores comunes
 
-- Dar `compacto` sin `nombre` ni `usuario`: queda un `?`.
+- Dar `compacto` sin `name` ni `username`: queda un `?`.
 
 ## Reglas para LLM
 

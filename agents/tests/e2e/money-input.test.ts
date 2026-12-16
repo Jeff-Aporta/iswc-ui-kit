@@ -7,6 +7,7 @@
 //   W-MIE-01  la página pinta el campo con los importes sembrados (con su moneda y sus decimales).
 //   W-MIE-02  escribir letras no cambia el importe (la entrada no numérica está bloqueada).
 //   W-MIE-03  escribir un importe lo normaliza a sus decimales y avisa del valor con su moneda.
+//   W-MIE-04  el código de la moneda va en UN solo adorno (nunca «COP 12500 COP»).
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
 
@@ -82,6 +83,30 @@ export default definirPruebas([
       expect('el evento trae el importe con su moneda', /234[.,]50/.test(datos.evento?.formatted ?? ''), `formatted="${datos.evento?.formatted ?? ''}"`);
       const registro = await pagina!.evaluate(() => document.querySelector('#log')?.textContent ?? '');
       expect('el registro anota el cambio', registro.includes('1234.5'), `registro="${registro}"`);
+    },
+  },
+  {
+    nombre: 'W-MIE-04 el código de la moneda va en un solo adorno (nunca «COP 12500 COP»)',
+    categoria: 'what',
+    async correr({ expect }) {
+      const adornos = await pagina!.evaluate(() => {
+        const campos = Array.from(document.querySelectorAll('#ejemplos iswc-money-input'));
+        return campos.map((campo) => {
+          const interno = (campo as HTMLElement & { shadowRoot: ShadowRoot | null }).shadowRoot?.querySelector('iswc-input');
+          return {
+            moneda: (campo.getAttribute('currency') ?? '').toUpperCase(),
+            prefix: interno?.getAttribute('prefix') ?? '',
+            suffix: interno?.getAttribute('suffix') ?? '',
+          };
+        });
+      });
+      expect('la página tiene los campos con sus adornos', adornos.length === 3, `campos=${adornos.length}`);
+      for (const adorno of adornos) {
+        const apariciones = [adorno.prefix, adorno.suffix].filter((a) => a.includes(adorno.moneda)).length;
+        expect(`el código ${adorno.moneda} va en un solo adorno`, apariciones === 1, `prefix="${adorno.prefix}" suffix="${adorno.suffix}"`);
+        expect(`el adorno de delante no repite el código ${adorno.moneda}`, !adorno.prefix.includes(adorno.moneda), `prefix="${adorno.prefix}"`);
+        expect(`el adorno de detrás trae el código ${adorno.moneda}`, adorno.suffix === adorno.moneda, `suffix="${adorno.suffix}"`);
+      }
     },
   },
 ], {

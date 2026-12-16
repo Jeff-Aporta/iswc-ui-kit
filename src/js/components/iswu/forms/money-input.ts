@@ -6,7 +6,7 @@ import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type MoneyInputEventos } from './schemas.ts';
 import css from 'iswc:css';
 import './input.js';
-import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, simboloMoneda, textoImporte } from './utils/money.js';
+import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, simboloAdorno, simboloMoneda, textoImporte } from './utils/money.js';
 
 /**
  * <iswc-money-input> — Campo de importe (moneda y decimales) form-associated.
@@ -264,7 +264,7 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
 
     /** El campo de dentro: adornos (símbolo y código), ayuda (el importe con su moneda) y el input. */
     #configurar(): void {
-      this.#campo.setAttribute('prefix', this.symbol);
+      this.#campo.setAttribute('prefix', this.#simboloDelAdorno());
       this.#campo.setAttribute('suffix', this.currency);
       this.#campo.setAttribute('hint', this.#ayuda());
       const input = this.#input();
@@ -323,6 +323,16 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
     #ayuda(): string {
       const ayuda = (this.getAttribute('hint') ?? '').trim();
       return ayuda ? ayuda : this.formatted;
+    }
+
+    /**
+     * El símbolo del adorno de delante, pero SOLO si no es el código de la moneda:
+     * para las monedas sin símbolo propio (COP, MXN…) `Intl` devuelve el propio código,
+     * y entonces el campo lo pintaría dos veces («COP 12500 COP»). El código de la
+     * moneda vive en un solo adorno: el de detrás.
+     */
+    #simboloDelAdorno(): string {
+      return simboloAdorno(this.currency, this.locale);
     }
 
     /** Pasa un atributo al campo de dentro. */

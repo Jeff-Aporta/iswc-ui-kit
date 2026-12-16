@@ -4,7 +4,7 @@
   "category": "navigation",
   "title": "&lt;iswc-pager&gt;",
   "titleHtml": false,
-  "description": "Paso a la página anterior / siguiente con el título de cada una.",
+  "description": "Alias de <iswc-pagination> con el modo prev-next ya fijado (puente con fecha: se retira del registro el 12-dic-2027).",
   "storageKey": "docs-iswc-pager",
   "events": [
     {
@@ -17,7 +17,7 @@
     {
       "id": "intro",
       "title": "Uso",
-      "lede": "Pie de una hoja de documentación o de un paso: «← Anterior» y «Siguiente →» con el título de la otra página. Con <code class=\"code\">prev-href</code>/<code class=\"code\">next-href</code> cada lado es un enlace; sin ellos es un botón que emite <code class=\"code\">iswc-pager-navigate</code>.",
+      "lede": "Alias de <code class=\"code\">iswc-pagination</code> con el modo <code class=\"code\">prev-next</code> ya fijado: el pie de una hoja de documentación o de un paso, «← Anterior» y «Siguiente →» con el título de la otra página. Con <code class=\"code\">prev-href</code>/<code class=\"code\">next-href</code> cada lado es un enlace; sin ellos es un botón que emite <code class=\"code\">iswc-pager-navigate</code>.",
       "blocks": [
         {
           "kind": "demo",

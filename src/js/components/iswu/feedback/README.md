@@ -11,7 +11,6 @@ Respuesta: avisos, estados vacios, progreso y confirmaciones.
 | `iswc-badge` | Badge | [badge.md](badge.md) |
 | `iswc-tag` | Tag | [tag.md](tag.md) |
 | `iswc-skeleton` | Skeleton | [skeleton.md](skeleton.md) |
-| `iswc-progress-bar` | Progress Bar | [progress-bar.md](progress-bar.md) |
 | `iswc-progress-ring` | Progress Ring | [progress-ring.md](progress-ring.md) |
 | `iswc-theme-toggle` | Theme Toggle | [theme-toggle.md](theme-toggle.md) |
 | `iswc-prefs-clear` | Prefs Clear | [prefs-clear.md](prefs-clear.md) |
@@ -36,6 +35,14 @@ capa `overlay`). `iswc-loading` es su alias: el tag sigue enrutando y conserva s
 | Tag | Pieza | Documento |
 |---|---|---|
 | `iswc-loading` | alias del spinner (el anillo con la etiqueta) | [loading.md](loading.md) |
+## Piezas internas del progreso
+
+El progreso es UNA pieza con dos formas: `iswc-progress-ring` (el anillo por defecto y la barra con
+`shape="bar"`). El tag viejo sigue enrutando y conserva su ficha y su demo, pero no hay copia del codigo.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-progress-bar` | alias del progreso (`shape="bar"`) | [progress-bar.md](progress-bar.md) |
 
 ## Reglas del dominio
 

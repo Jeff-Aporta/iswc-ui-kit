@@ -96,6 +96,18 @@ export function simboloMoneda(currency: string, locale: string): string {
   return parte?.value ?? codigo;
 }
 
+/**
+ * El símbolo para el adorno de delante del campo: vacío cuando el símbolo ES el
+ * código de la moneda (las monedas sin símbolo propio, como COP o MXN, devuelven
+ * el código desde `Intl`). El código de la moneda vive en un solo adorno: el de
+ * detrás; si no, el campo lo pintaría dos veces («COP 12500 COP»).
+ */
+export function simboloAdorno(currency: string, locale: string): string {
+  const codigo = (currency || 'USD').toUpperCase();
+  const simbolo = simboloMoneda(currency, locale).trim();
+  return simbolo === codigo ? '' : simbolo;
+}
+
 /** El importe con su moneda ('$1.234,50'), con los decimales del campo. */
 export function formatoMoneda(valor: number, currency: string, locale: string, decimales: number): string {
   const limite = limitarDecimales(decimales);

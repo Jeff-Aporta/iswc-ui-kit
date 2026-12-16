@@ -7,6 +7,10 @@
   --iswc-video-playlist-border: var(--iswc-border);
   --iswc-video-playlist-stripe: color-mix(in srgb, var(--iswc-text) 4%, transparent);
   --iswc-video-playlist-accent: var(--iswc-accent);
+  /* El acento como COLOR DE TEXTO: el azul de marca es un color de fondo, no de texto
+     (2.7:1 sobre el panel claro y 3.6:1 sobre el oscuro). Mezclado con el texto del
+     tema da un color legible en los dos temas (>=4.5:1) sobre el fondo teñido. */
+  --iswc-video-playlist-accent-text: color-mix(in srgb, var(--iswc-video-playlist-accent) 55%, var(--iswc-text));
   --iswc-video-playlist-thumb-bg: color-mix(in srgb, var(--iswc-text) 6%, transparent);
 }
 
@@ -136,7 +140,7 @@
 
   &:hover {
     background: color-mix(in srgb, var(--iswc-video-playlist-accent) 14%, transparent);
-    color: var(--iswc-video-playlist-accent);
+    color: var(--iswc-video-playlist-accent-text);
   }
 }
 
@@ -161,7 +165,7 @@
   &.active {
     background: color-mix(in srgb, var(--iswc-video-playlist-accent) 14%, transparent);
 
-    .playlist-item-title { color: var(--iswc-video-playlist-accent); }
+    .playlist-item-title { color: var(--iswc-video-playlist-accent-text); }
 
     .playlist-item-index {
       background: var(--iswc-video-playlist-accent);
@@ -184,4 +188,4 @@
 .playlist-item-content { min-inline-size: 0; }
 .playlist-item-title { font-weight: 600; font-size: .85em; color: var(--iswc-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .playlist-item-channel { font-size: .72em; color: var(--iswc-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.playlist-item-now { font-size: .68em; color: var(--iswc-video-playlist-accent); text-transform: uppercase; letter-spacing: .04em; margin-block-start: .2206em; }
+.playlist-item-now { font-size: .68em; color: var(--iswc-video-playlist-accent-text); text-transform: uppercase; letter-spacing: .04em; margin-block-start: .2206em; }

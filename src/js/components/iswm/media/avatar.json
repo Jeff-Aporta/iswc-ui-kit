@@ -187,6 +187,23 @@
       ]
     },
     {
+      "id": "identity",
+      "title": "Desde el nombre",
+      "lede": "Con <code class=\"code\">name</code> las iniciales salen del nombre: dos palabras → la inicial de cada una; una palabra → sus dos primeras letras. Es la regla de la identidad, y vive aqui (en la pieza canonica).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<div class=\"demo-row\" style=\"align-items:center;gap:1rem;flex-wrap:wrap;font-size:3rem\">",
+            "            <iswc-avatar name=\"Ana Gestora\"></iswc-avatar>",
+            "            <iswc-avatar name=\"ana\"></iswc-avatar>",
+            "            <iswc-avatar name=\"Marcos Reyes\" shape=\"rounded\"></iswc-avatar>",
+            "          </div>"
+          ]
+        }
+      ]
+    },
+    {
       "id": "scale",
       "title": "Escala con font-size",
       "lede": "Como la caja es <code class=\"code\">1em × 1em</code>, basta con subir el <code class=\"code\">font-size</code> del padre.",
@@ -384,6 +401,10 @@
               "Hasta 2 letras si no hay imagen."
             ],
             [
+              "<code>name</code>",
+              "Nombre de la persona: si no hay <code>initials</code>, las iniciales salen de aqui."
+            ],
+            [
               "<code>label</code>",
               "aria-label."
             ],
@@ -416,6 +437,11 @@
             "name": "<code>initials</code>",
             "default": "—",
             "desc": "Hasta 2 letras si no hay imagen."
+          },
+          {
+            "name": "<code>name</code>",
+            "default": "—",
+            "desc": "Nombre de la persona: de aqui salen las iniciales si no hay <code>initials</code>."
           },
           {
             "name": "<code>label</code>",

@@ -1,20 +1,30 @@
 @use 'kit' as *;
+
 :host {
+  /* Los tokens de las dos formas (una sola pieza, dos formas: el anillo y la barra). */
   --iswc-progress-ring-track-width: 2.75;
   --iswc-progress-ring-width: 2.75;
   --iswc-progress-ring-track-color: color-mix(in srgb, var(--iswc-control-border) 55%, transparent);
   --iswc-progress-ring-color: var(--iswc-accent, var(--iswc-color-brand));
+  --iswc-progress-bar-track-height: 0.5em;
+  --iswc-progress-bar-track-color: var(--iswc-control-bg);
+  --iswc-progress-bar-color: var(--iswc-color-brand);
+  font-family: var(--iswc-font-family);
+  font-size: inherit;
+}
+
+/* ── El anillo (la forma por defecto) ── */
+
+:host(:not([shape='bar'])) {
   display: inline-flex;
   vertical-align: middle;
-  font-size: inherit;
   width: 1em;
   height: 1em;
-  /* Con texto central el anillo crece para que el número se lea (sin label sigue siendo un ícono de 1em). */
-  font-family: var(--iswc-font-family);
   color: var(--iswc-text);
 }
 
-:host([label]) { width: 2.75em; height: 2.75em; }
+/* Con texto central el anillo crece para que el numero se lea (sin label sigue siendo un icono de 1em). */
+:host(:not([shape='bar']))[label] { width: 2.75em; height: 2.75em; }
 
 .ring-wrap { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
 .svg { grid-area: 1 / 1; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
@@ -33,7 +43,7 @@
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
 
-  /* Sin progreso real: un arco que gira. Con movimiento reducido va más lento, nunca quieto. */
+  /* Sin progreso real: un arco que gira. Con movimiento reducido va mas lento, nunca quieto. */
   &.iswc-indeterminate {
     transform-box: fill-box;
     transform-origin: center;
@@ -48,8 +58,8 @@
   to { transform: rotate(360deg); }
 }
 
-/* Zona útil ≈ hueco del anillo; el texto no invade el stroke */
-.label {
+/* Zona util ≈ hueco del anillo; el texto no invade el stroke */
+.ring-label {
   grid-area: 1 / 1;
   z-index: 1;
   box-sizing: border-box;
@@ -72,3 +82,58 @@
 
   &[hidden] { @include oculto; }
 }
+
+/* ── La barra (la forma `bar`) ── */
+
+:host([shape='bar']) {
+  display: block;
+  width: 100%;
+}
+
+.bar-track {
+  position: relative;
+  width: 100%;
+  height: var(--iswc-progress-bar-track-height);
+  background: var(--iswc-progress-bar-track-color);
+  border-radius: 999em;
+  overflow: hidden;
+}
+
+.bar-indicator {
+  height: 100%;
+  background: var(--iswc-progress-bar-color);
+  border-radius: inherit;
+  transition: width 200ms ease;
+  min-width: 0;
+
+  &.iswc-indeterminate {
+    width: 40% !important;
+    animation: indeterminate 1.2s ease-in-out infinite;
+
+    /* Moverse informa que sigue en curso: con movimiento reducido va mas lento, nunca quieto. */
+    @media (prefers-reduced-motion: reduce) { animation-duration: 3.6s; }
+  }
+}
+
+.bar-label {
+  display: block;
+  margin-top: 0.35em;
+  color: var(--iswc-text-soft);
+  font-size: 0.85em;
+
+  &[hidden] { display: none; }
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* La forma que no va, no se ve. */
+:is(.ring-wrap, .bar-wrap)[hidden] { display: none; }
+
+/* Los colores de la pieza (las dos formas). */
+:host([color="info"]) { --iswc-progress-ring-color: var(--iswc-color-info); --iswc-progress-bar-color: var(--iswc-color-info); }
+:host([color="success"]) { --iswc-progress-ring-color: var(--iswc-color-success); --iswc-progress-bar-color: var(--iswc-color-success); }
+:host([color="warning"]) { --iswc-progress-ring-color: var(--iswc-color-warning); --iswc-progress-bar-color: var(--iswc-color-warning); }
+:host([color="danger"]) { --iswc-progress-ring-color: var(--iswc-color-danger); --iswc-progress-bar-color: var(--iswc-color-danger); }

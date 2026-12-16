@@ -271,11 +271,12 @@ export type Capa = z.infer<typeof ZCapa>;
  */
 
 export const PersonPropsSchema = z.object({
-  /** Identificador visible cuando no hay `nombre` (usuario, correo…). */
-  usuario: z.string(),
-  nombre: z.string().nullable(),
+  /** Identificador visible cuando no hay `name` (usuario, correo…). */
+  username: z.string(),
+  /** Nombre visible (va al `name` del avatar). */
+  name: z.string().nullable(),
   /** Segunda línea: rol, cargo, hora. */
-  detalle: z.string(),
+  detail: z.string(),
   /** Solo el avatar; el nombre pasa al `title`. */
   compacto: z.boolean(),
 });

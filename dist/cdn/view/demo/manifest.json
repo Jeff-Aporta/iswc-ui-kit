@@ -5,7 +5,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../../js/components/iswu/actions/button.json?v=038bf89c"
+    "file": "../../js/components/iswu/actions/button.json?v=927c5703"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -81,11 +81,11 @@
   },
   {
     "tag": "iswc-progress-bar",
-    "file": "../../js/components/iswu/feedback/progress-bar.json?v=0adc1e18"
+    "file": "../../js/components/iswu/feedback/progress-bar.json?v=fe7191be"
   },
   {
     "tag": "iswc-progress-ring",
-    "file": "../../js/components/iswu/feedback/progress-ring.json?v=05b9e2b7"
+    "file": "../../js/components/iswu/feedback/progress-ring.json?v=c39173a8"
   },
   {
     "tag": "iswc-skeleton",
@@ -425,11 +425,11 @@
   },
   {
     "tag": "iswc-pager",
-    "file": "../../js/components/iswu/navigation/pager.json?v=78adb630"
+    "file": "../../js/components/iswu/navigation/pager.json?v=6b998471"
   },
   {
     "tag": "iswc-pagination",
-    "file": "../../js/components/iswu/navigation/pagination.json?v=21144896"
+    "file": "../../js/components/iswu/navigation/pagination.json?v=636a491c"
   },
   {
     "tag": "iswc-scroller",
@@ -521,7 +521,7 @@
   },
   {
     "tag": "iswc-tab",
-    "file": "../../js/components/iswu/navigation/tab.json?v=e08b9257"
+    "file": "../../js/components/iswu/navigation/tab.json?v=a08b7e46"
   },
   {
     "tag": "iswc-tree-item",
@@ -537,7 +537,7 @@
   },
   {
     "tag": "iswc-avatar",
-    "file": "../../js/components/iswm/media/avatar.json?v=5f950c72"
+    "file": "../../js/components/iswm/media/avatar.json?v=e7d13ee9"
   },
   {
     "tag": "iswc-barcode-scanner",
@@ -569,7 +569,7 @@
   },
   {
     "tag": "iswc-person",
-    "file": "../../js/components/iswm/media/person.json?v=01b90200"
+    "file": "../../js/components/iswm/media/person.json?v=0620ea73"
   },
   {
     "tag": "iswc-qrcode",
@@ -581,7 +581,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../../js/components/iswm/media/theme-img.json?v=c3d8e21d"
+    "file": "../../js/components/iswm/media/theme-img.json?v=842ec512"
   },
   {
     "tag": "iswc-video-playlist",

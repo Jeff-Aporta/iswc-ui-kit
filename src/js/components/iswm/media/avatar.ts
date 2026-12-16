@@ -11,7 +11,8 @@ import { type AvatarEventos, type AvatarShape } from './schemas.ts';
  * Atributos
  *   image     string — URL de imagen
  *   initials  string — iniciales si no hay imagen (máx. 2)
- *   label     string — aria-label del avatar
+ *   name      string — nombre de la persona: si no hay `initials`, las iniciales salen de aquí
+ *   label     string — aria-label del avatar (por defecto, el `name`)
  *   loading   eager | lazy (default eager)
  *   shape     circle | square | rounded (default circle) — MEDIA_SHAPE
  *
@@ -39,7 +40,7 @@ import { type AvatarEventos, type AvatarShape } from './schemas.ts';
     </span>
   `;
 
-  const OBSERVED = ['image', 'initials', 'label', 'loading', 'shape'];
+  const OBSERVED = ['image', 'initials', 'name', 'label', 'loading', 'shape'];
   // Literal para audit-preview-controls; fuente canónica = MEDIA_SHAPE.
   const VALID_SHAPE = ['circle', 'square', 'rounded'] as const;
   void MEDIA_SHAPE;
@@ -54,6 +55,17 @@ import { type AvatarEventos, type AvatarShape } from './schemas.ts';
 
   function normalizeAvatarShape(value: unknown): AvatarShape {
     return isAvatarShape(value) ? value : DEFAULT_MEDIA_SHAPE;
+  }
+
+  /**
+   * Iniciales de un nombre (máximo 2): dos palabras → la inicial de cada una; una palabra → sus dos primeras
+   * letras. Es LA regla de las iniciales de una persona: vive aquí (en la pieza canónica) y nadie la reimplementa.
+   */
+  function initialsFromName(name: string): string {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    const first = parts[0] ?? '';
+    if (parts.length > 1) return `${first[0] ?? ''}${parts[1]?.[0] ?? ''}`.toUpperCase();
+    return first.slice(0, 2).toUpperCase();
   }
 
   class IswcAvatar extends IswcElement {
@@ -96,6 +108,9 @@ import { type AvatarEventos, type AvatarShape } from './schemas.ts';
     get initials() { return this.getAttribute('initials') ?? ''; }
     set initials(v) { setStringAttr(this, 'initials', v); }
 
+    get name() { return this.getAttribute('name') ?? ''; }
+    set name(v) { setStringAttr(this, 'name', v); }
+
     get label() { return this.getAttribute('label') ?? ''; }
     set label(v) { setStringAttr(this, 'label', v); }
 
@@ -131,8 +146,9 @@ import { type AvatarEventos, type AvatarShape } from './schemas.ts';
 
     #syncView() {
       const image = this.image.trim();
-      const initials = this.initials.trim();
-      const label = this.label.trim();
+      const name = this.name.trim();
+      const initials = this.initials.trim() || (name ? initialsFromName(name) : '');
+      const label = this.label.trim() || name;
 
       this.setAttribute('role', 'img');
       this.setAttribute('aria-label', label || initials || 'Avatar');

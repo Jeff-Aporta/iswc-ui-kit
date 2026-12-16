@@ -5,11 +5,12 @@
 //   W-MI-01  el tag es un componente publico de la LIB (APP_TAGS + RUTAS) y esta en el catalogo de la demo.
 //   W-MI-02  el componente tiene los cuatro archivos (ts, scss, md y la ficha iswc-preview/v1).
 //   W-MI-03  la aritmetica normaliza el importe, recorta los decimales de mas y descarta lo que no es numero.
+//   W-MI-04  el simbolo del adorno de delante no repite el codigo de la moneda (el codigo va en un solo adorno).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
-import { analizarImporte, textoImporte } from '../../../src/js/components/iswu/forms/utils/money.ts';
+import { analizarImporte, simboloAdorno, textoImporte } from '../../../src/js/components/iswu/forms/utils/money.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -76,6 +77,18 @@ export default definirPruebas([
       expect('el texto plano lleva los decimales fijos', textoImporte(1234.5, 2, '.') === '1234.50', textoImporte(1234.5, 2, '.'));
       expect('el texto plano admite coma', textoImporte(1234.5, 2, ',') === '1234,50', textoImporte(1234.5, 2, ','));
       expect('sin decimales no hay separador', textoImporte(12500, 0, '.') === '12500', textoImporte(12500, 0, '.'));
+    },
+  },
+  {
+    nombre: 'W-MI-04 el simbolo del adorno de delante no repite el codigo de la moneda',
+    categoria: 'what',
+    correr({ expect }) {
+      const pesos = simboloAdorno('COP', 'es');
+      expect('una moneda sin simbolo propio no repite el codigo delante', pesos === '', `simbolo="${pesos}"`);
+      const dolares = simboloAdorno('USD', 'es');
+      expect('una moneda con simbolo propio lo pone delante', dolares.length > 0 && !dolares.includes('USD'), `simbolo="${dolares}"`);
+      const euros = simboloAdorno('EUR', 'es');
+      expect('el euro trae su simbolo y no su codigo', euros.length > 0 && !euros.includes('EUR'), `simbolo="${euros}"`);
     },
   },
 ]);

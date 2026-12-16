@@ -52,7 +52,7 @@ No lo reimplementes ni lo uses para sustituir al padre. La guía del padre docum
 | `(default)` | Rótulo. |
 | `start` | Antes del rótulo. |
 | `end` | Después del rótulo. |
-| `close-button` | Botón de cerrar propio. |
+| `close-button` | Cerrar propio. Debe ser un elemento **presentacional** (`role="presentation"`, sin `tabindex`): un control enfocable dentro de la pestaña sería un interactivo anidado (`axe nested-interactive`). |
 
 ## CSS parts
 
@@ -81,6 +81,10 @@ El grupo le pone `active`, `id` y `aria-controls`, y decide si la quita al recib
 ## Accesibilidad
 
 El grupo le da `role="tab"`, `aria-selected` y `aria-controls`, y mueve el foco con flechas, `Home` y `End`.
+
+La X de cerrar es un elemento presentacional (no enfocable) para que la pestaña sea el único control
+enfocable de la fila. La vía de teclado para cerrar es la tecla `Delete` sobre la pestaña enfocada:
+emite `iswc-tab-close` igual que el clic.
 
 ## Reglas para LLM
 

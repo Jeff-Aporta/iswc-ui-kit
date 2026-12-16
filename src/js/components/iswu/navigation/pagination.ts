@@ -1,36 +1,46 @@
 // @contexto INDICE.md · src/components/navigation/pagination.md
-import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { getNumberAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos } from './schemas.ts';
+import { getNumberAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationModo, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos, type PagerDirection, type PagerNavigateDetail } from './schemas.ts';
 import '../forms/select';
 import css from 'iswc:css';
 
 /**
- * <iswc-pagination> — paginación numérica: pista de números desplazable (flechas, Shift+rueda, arrastre táctil) y selector
- * de tamaño opcional.
+ * <iswc-pagination> — LA pieza de la paginación, con tres modos (grupo 18 del plan del ecosistema):
+ *
+ *   mode="numbers"   (default) pista de números desplazable (flechas, Shift+rueda, arrastre táctil)
+ *                    y selector de tamaño opcional.
+ *   mode="range"     pie de tabla: «Filas por página», «1–30 de 106» y botones de primera, anterior,
+ *                    siguiente y última (usa `total`).
+ *   mode="prev-next" anterior / siguiente con el título de cada una (el pie de una hoja de
+ *                    documentación, de un artículo o de un paso de un tutorial).
+ *
+ * El tag viejo `<iswc-pager>` es su alias: la MISMA pieza con el modo `prev-next` ya fijado.
  *
  * Attributes
- *   page, pages                      página actual y total (1-based)
- *   page-size                        tamaño actual (si no es una de las opciones, vale la primera)
- *   elements-per-page                opciones de tamaño, separadas por comas o espacios (default 15 30 50)
- *   hide-page-size                   oculta el selector de tamaño
- *   total                            elementos del catálogo; si son menos que la opción menor, no hay selector
- *   disabled, compact                bloquea la navegación · versión baja para columnas estrechas
- *   variant, color                   apariencia del número actual (los de `iswc-button`)
- *   label                            aria-label de la navegación
- *   layout                           numbers (default: pista de números) | range (tabla: «Filas por página»,
- *                                    «1–30 de 106» y botones primera/anterior/siguiente/última; usa `total`)
- *   hide-first-last                  (range) sin los botones de primera y última página
+ *   mode                           numbers (default) | range | prev-next
+ *   layout                         PUENTE (se retira el 12-dic-2027): numbers | range → `mode`
+ *   page, pages                    página actual y total (1-based)
+ *   page-size                      tamaño actual (si no es una de las opciones, vale la primera)
+ *   elements-per-page              opciones de tamaño, separadas por comas o espacios (default 15 30 50)
+ *   hide-page-size                 oculta el selector de tamaño
+ *   total                          elementos del catálogo; si son menos que la opción menor, no hay selector
+ *   disabled, compact              bloquea la navegación · versión baja para columnas estrechas
+ *   variant, color                 apariencia del número actual (los de `iswc-button`)
+ *   label                          aria-label de la navegación
+ *   prev, next                     (modo prev-next) título de la página anterior / siguiente
+ *   prev-href, next-href           (modo prev-next) destino; con href el lado es un enlace
+ *   prev-label, next-label         (modo prev-next) rótulo pequeño (default «← Anterior» / «Siguiente →»)
  *
  * Propiedad `textos`: textos para lectores de pantalla.
- * Eventos: iswc-page-change { page }, iswc-page-size-change { pageSize }.
- * CSS parts: base, resumen, carril, pista, tamano.
+ * Eventos: iswc-page-change { page }, iswc-page-size-change { pageSize }, iswc-pager-navigate { direction, href }.
+ * CSS parts: base, resumen, carril, pista, tamano (y prev, next, label, title en el modo prev-next).
  */
 
-const OBSERVED = ['layout', 'page', 'pages', 'page-size', 'elements-per-page', 'hide-page-size', 'total', 'disabled', 'compact', 'variant', 'color', 'label'] as const;
+const OBSERVED = ['mode', 'layout', 'page', 'pages', 'page-size', 'elements-per-page', 'hide-page-size', 'total', 'disabled', 'compact', 'variant', 'color', 'label', 'prev', 'next', 'prev-href', 'next-href', 'prev-label', 'next-label'] as const;
 const TAMANOS = [15, 30, 50];
 registrarTerminos('es', {
   desplazarPaginasDerecha: 'Desplazar páginas a la derecha',
@@ -76,6 +86,8 @@ class IswcPagination extends IswcReactive {
   }
 
   override onConnected(): void {
+    // El modo por defecto se fija al conectar (nunca en el constructor: el DOM prohibe atributos ahí).
+    if (!this.hasAttribute('mode') && !this.hasAttribute('layout')) this.setAttribute('mode', this.modoPorDefecto());
     this.#pintar();
     this.#caja = new ResizeObserver(() => {
       const pista = this.#root.querySelector<HTMLElement>('.pista');
@@ -98,14 +110,32 @@ class IswcPagination extends IswcReactive {
     if (this.mounted) this.#pintar();
   }
 
+  /** El modo por defecto de la pieza (el alias `iswc-pager` lo fija en `prev-next`). */
+  protected modoPorDefecto(): PaginationModo { return 'numbers'; }
+
+  /**
+   * El modo de la pieza: `numbers` (pista de números), `range` (pie de tabla) o `prev-next`
+   * (anterior / siguiente con título). El atributo `layout` es el puente viejo: manda `mode`.
+   */
+  get modo(): PaginationModo {
+    const attr = this.getAttribute('mode');
+    if (attr === 'numbers' || attr === 'range' || attr === 'prev-next') return attr;
+    const porDefecto = this.modoPorDefecto();
+    if (porDefecto !== 'numbers') return porDefecto;
+    const puente = this.getAttribute('layout');
+    if (puente === 'range' || puente === 'numbers') return puente;
+    return porDefecto;
+  }
+  set modo(v: PaginationModo) { this.setAttribute('mode', v); }
+
   /** Página actual (1-based, mínimo 1). */
   get page(): number { return Math.max(1, getNumberAttr(this, 'page', 1) || 1); }
   set page(v: number) { this.setAttribute('page', String(Math.max(1, Number(v) || 1))); }
 
-  /** Total de páginas (mínimo 1). En `layout="range"` con `total`, se deriva de total / page-size. */
+  /** Total de páginas (mínimo 1). En el modo `range` con `total`, se deriva de total / page-size. */
   get pages(): number {
     const total = this.total;
-    if (this.getAttribute('layout') === 'range' && total != null) return Math.max(1, Math.ceil(total / this.pageSize));
+    if (this.modo === 'range' && total != null) return Math.max(1, Math.ceil(total / this.pageSize));
     return Math.max(1, getNumberAttr(this, 'pages', 1) || 1);
   }
   set pages(v: number) { this.setAttribute('pages', String(Math.max(1, Number(v) || 1))); }
@@ -141,6 +171,22 @@ class IswcPagination extends IswcReactive {
   /** Bloquea navegación y selector de tamaño. */
   get disabled(): boolean { return this.hasAttribute('disabled'); }
   set disabled(v: boolean) { this.setBooleanAttr('disabled', v); }
+
+  /** Título de la página anterior (vacío = sin lado anterior). */
+  get prev(): string { return this.getAttribute('prev') ?? ''; }
+  set prev(v: string) { setStringAttr(this, 'prev', v); }
+
+  /** Título de la página siguiente (vacío = sin lado siguiente). */
+  get next(): string { return this.getAttribute('next') ?? ''; }
+  set next(v: string) { setStringAttr(this, 'next', v); }
+
+  /** Destino de la página anterior (opcional). */
+  get prevHref(): string { return this.getAttribute('prev-href') ?? ''; }
+  set prevHref(v: string) { setStringAttr(this, 'prev-href', v); }
+
+  /** Destino de la página siguiente (opcional). */
+  get nextHref(): string { return this.getAttribute('next-href') ?? ''; }
+  set nextHref(v: string) { setStringAttr(this, 'next-href', v); }
 
   /** Textos para lectores de pantalla; se mezclan con los de por defecto. */
   get textos(): PaginationTextos {
@@ -218,8 +264,66 @@ class IswcPagination extends IswcReactive {
     ));
   }
 
+  /**
+   * Modo «anterior / siguiente con título»: el pie de una hoja de documentación, de un artículo o de
+   * un paso de un tutorial. Cada lado es un enlace si tiene `href` y un botón si no lo tiene.
+   */
+  #pintarPrevNext(): void {
+    const lados: HTMLAnchorElement[] = [];
+    for (const dir of ['prev', 'next'] as const) {
+      const titulo = this.getAttribute(dir) ?? '';
+      const href = this.getAttribute(`${dir}-href`) ?? '';
+      const a = crearNodo(
+        'a',
+        { class: `side ${dir}`, part: dir, 'data-dir': dir, hidden: titulo.trim() === '' },
+        crearNodo('small', { class: 'label', part: 'label' }),
+        crearNodo('span', { class: 'title', part: 'title' }),
+      ) as HTMLAnchorElement;
+      a.querySelector('.label')!.textContent = this.getAttribute(`${dir}-label`) || (dir === 'prev' ? `← ${this.t('anterior')}` : `${this.t('siguiente')} →`);
+      a.querySelector('.title')!.textContent = titulo;
+      if (href) {
+        a.href = href;
+        a.removeAttribute('role');
+        a.removeAttribute('tabindex');
+      } else {
+        a.removeAttribute('href');
+        a.setAttribute('role', 'button');
+        a.tabIndex = 0;
+      }
+      a.addEventListener('click', this.#onClick);
+      a.addEventListener('keydown', this.#onKey);
+      lados.push(a);
+    }
+    this.#root.replaceChildren(crearNodo(
+      'nav',
+      { class: 'base', part: 'base', 'aria-label': this.getAttribute('label') || this.t('paginacion') },
+      ...lados,
+    ));
+  }
+
+  #onClick = (e: MouseEvent): void => {
+    const a = e.currentTarget as HTMLAnchorElement;
+    const direction = a.dataset.dir as PagerDirection;
+    const detail: PagerNavigateDetail = { direction, href: a.getAttribute('href') ?? '' };
+    if (!emitCancelable(this, 'iswc-pager-navigate', detail) || !detail.href) e.preventDefault();
+  };
+
+  /** Sin href el lado es un botón: Enter y Espacio lo activan. */
+  #onKey = (e: KeyboardEvent): void => {
+    const a = e.currentTarget as HTMLAnchorElement;
+    if (a.hasAttribute('href') || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    a.click();
+  };
+
   #pintar(): void {
-    if (this.getAttribute('layout') === 'range') {
+    const modo = this.modo;
+    if (modo === 'prev-next') {
+      this.#abort?.abort();
+      this.#pintarPrevNext();
+      return;
+    }
+    if (modo === 'range') {
       this.#abort?.abort();
       this.#pintarRango();
       return;
@@ -360,3 +464,16 @@ class IswcPagination extends IswcReactive {
 }
 
 define(IswcPagination, 'IswcPagination');
+
+/**
+ * <iswc-pager> — Alias de <iswc-pagination>: la MISMA pieza con el modo `prev-next` ya fijado
+ * (anterior / siguiente con el título de cada una). El tag viejo sigue enrutando.
+ */
+class IswcPager extends IswcPagination {
+  static override tag = 'iswc-pager';
+
+  /** El alias es la misma pieza con el modo prev-next ya fijado. */
+  protected override modoPorDefecto(): PaginationModo { return 'prev-next'; }
+}
+
+define(IswcPager, true);

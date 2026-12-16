@@ -10,9 +10,9 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@424a158a346ffe1fc5057dfad7120b689b06e8f5/dist/cdn/build/construir-app.ts';
-import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@424a158a346ffe1fc5057dfad7120b689b06e8f5/dist/cdn/build/asset-url.ts';
-import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@424a158a346ffe1fc5057dfad7120b689b06e8f5/dist/cdn/build/hash.ts';
+import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@5831b80bf7d90fc42be5813675e6938fbac80f0c/dist/cdn/build/construir-app.ts';
+import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@5831b80bf7d90fc42be5813675e6938fbac80f0c/dist/cdn/build/asset-url.ts';
+import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@5831b80bf7d90fc42be5813675e6938fbac80f0c/dist/cdn/build/hash.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
@@ -145,6 +145,8 @@ const opts = {
     { archivo: 'view/btn-ref/index.html', kit: [...SHELL_CRITICO], app: ['iswc-btn-ref', MODULO_ARRANQUE] },
     // La pagina de testing del calendario de rango (los meses del rango en un scroll continuo).
     { archivo: 'view/date-range-picker/index.html', kit: [...SHELL_CRITICO], app: ['iswc-date-range-picker', 'iswc-palette-selector', 'iswc-theme-toggle', MODULO_ARRANQUE] },
+    // La pagina de prueba de las piezas consolidadas (la paginacion, el progreso y la identidad con sus alias).
+    { archivo: 'view/consolidaciones/index.html', kit: [...SHELL_CRITICO], app: ['iswc-pagination', 'iswc-pager', 'iswc-progress-ring', 'iswc-progress-bar', 'iswc-avatar', 'iswc-person', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo
@@ -430,10 +432,33 @@ function aliasLoaders(): void {
   }
 }
 
+/**
+ * Alias de TAG (`status: alias` en su ficha): el tag sigue enrutando a su modulo de siempre
+ * (`<carpeta>/<tag>.min.mjs`, que es lo que el catalogo del kit publica) pero la implementacion es la de su
+ * `source`. El modulo del alias es un puente de una linea que importa el de la pieza real; asi un tag
+ * consolidado (p. ej. `iswc-progress-bar` -> `iswc-progress-ring`) no da 404 en el CDN.
+ */
+function aliasDeTags(): void {
+  const base = join(raiz, 'src/js/components');
+  const recorrer = (dir: string): string[] => Deno.readDirSync(dir).flatMap((e) => e.isDirectory ? recorrer(join(dir, e.name)) : e.name.endsWith('.md') ? [join(dir, e.name)] : []).toArray();
+  for (const md of recorrer(base)) {
+    const cabecera = Deno.readTextFileSync(md).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    if (!/^status:\s*alias\s*$/m.test(cabecera)) continue;
+    const fuente = cabecera.match(/^source:\s*\.\/([\w-]+)\.ts\s*$/m)?.[1];
+    if (!fuente) continue;
+    const propio = md.replace(/\.md$/, '').split(/[\\/]/).pop()!;
+    if (propio === fuente) continue;
+    const dirDist = join(raiz, 'dist/cdn', md.slice(join(raiz, 'src').length + 1).replace(/\\/g, '/').replace(/\/[^/]+$/, ''));
+    if (!existsSync(join(dirDist, `${fuente}.min.mjs`)) || existsSync(join(dirDist, `${propio}.min.mjs`))) continue;
+    writeFileSync(join(dirDist, `${propio}.min.mjs`), `import "./${fuente}.min.mjs";${'\n'}`);
+  }
+}
+
 sellarManifiesto();
 await construirApp(opciones);
 recursos();
 aliasLoaders();
+aliasDeTags();
 zodPorUrlAbsoluta();
 baseDeIconos();
 pieEnPaginas(opciones.html.map((p) => p.archivo));
@@ -443,6 +468,7 @@ if (Deno.args.includes('--watch')) {
     const r = await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output();
     recursos();
     aliasLoaders();
+    aliasDeTags();
     zodPorUrlAbsoluta();
     baseDeIconos();
     pieEnPaginas(opciones.html.map((p) => p.archivo));

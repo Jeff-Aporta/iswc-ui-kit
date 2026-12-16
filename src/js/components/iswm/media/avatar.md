@@ -48,7 +48,8 @@ import './avatar.js';
 | --- | --- | --- |
 | `image` | string (URL) | Imagen del avatar. |
 | `initials` | string | Iniciales si no hay imagen (máximo 2). |
-| `label` | string | Nombre accesible del avatar. |
+| `name` | string | Nombre de la persona: si no hay `initials`, las iniciales salen de aquí. |
+| `label` | string | Nombre accesible del avatar (por defecto, el `name`). |
 | `loading` | `eager` \| `lazy` | Carga de la imagen. Por defecto `eager`. |
 | `shape` | `circle` \| `square` \| `rounded` | Forma. Por defecto `circle`. |
 
@@ -58,6 +59,7 @@ import './avatar.js';
 | --- | --- | --- |
 | `image` | lectura/escritura | Declarada por clase. |
 | `initials` | lectura/escritura | Declarada por clase. |
+| `name` | lectura/escritura | Declarada por clase. |
 | `label` | lectura/escritura | Declarada por clase. |
 | `loading` | lectura/escritura | Declarada por clase. |
 | `shape` | lectura/escritura | Declarada por clase. |
@@ -146,6 +148,10 @@ Documentación de cabecera preservada desde fuente:
 >   iswc-error  — cuando la imagen falla al cargar (bubbles, composed)
 > CSS Parts: ::part(image) ::part(initials) ::part(icon)
 > Escala con font-size del contexto (caja = 1em × 1em).
+
+- Es la pieza canónica de la identidad (grupo 28 del plan del ecosistema): aquí vive LA regla de las iniciales
+  (dos palabras → la inicial de cada una; una palabra → sus dos primeras letras) y nadie la reimplementa.
+- `iswc-person` se construye encima de esta pieza: le da el `name` y le añade el texto.
 
 ## Dependencias y componentes relacionados
 

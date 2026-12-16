@@ -303,7 +303,7 @@
 .label { color: var(--iswc-select-danger-text); }
 }
 
-/* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5), única medida en px a propósito; el escritorio no cambia. */
+/* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5) = 2.75em; el escritorio no cambia. */
 @media (pointer: coarse) {
-  .trigger { min-block-size: 44px; }
+  .trigger { min-block-size: 2.75em; }
 }

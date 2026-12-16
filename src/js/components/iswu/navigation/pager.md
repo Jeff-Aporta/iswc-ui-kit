@@ -3,12 +3,16 @@ tag: iswc-pager
 tags:
   - iswc-pager
 category: navigation
-status: public
-source: ./pager.ts
-style: ./pager.scss
+status: alias
+source: ./pagination.ts
+style: ./pagination.scss
 preview: ./pager.json
 ---
 # `<iswc-pager>`
+
+> Alias de `<iswc-pagination>`: la MISMA pieza con el modo `prev-next` ya fijado. El tag sigue
+> enrutando (su ficha y su demo se conservan) como puente mínimo, con fecha: se retira del registro
+> el 12-dic-2027. La paginación es UNA pieza: `<iswc-pagination>` con `mode="prev-next"`.
 
 ## Propósito
 
@@ -23,13 +27,13 @@ artículo o de un paso de tutorial, en lugar de armar el par de botones a mano.
 
 ## Cuándo no usarlo
 
-- Listas paginadas por número de página: eso es una paginación numérica.
+- Listas paginadas por número de página: eso es `iswc-pagination` con `mode="numbers"`.
 - Asistentes con validación por paso: usa `iswc-stepper`.
 
 ## Importación
 
 ```js
-import './pager.js';
+import './pagination.js';
 ```
 
 ## Ejemplo mínimo
@@ -91,8 +95,8 @@ No expone custom states.
 
 | Propiedad | Default | Uso |
 | --- | --- | --- |
-| `--iswc-pager-gap` | `14px` | Separación entre lados. |
-| `--iswc-pager-radius` | `12px` | Radio de cada lado. |
+| `--iswc-pagination-gap` | `0.875em` | Separación entre lados (puente: `--iswc-pager-gap`). |
+| `--iswc-pagination-radius` | `0.75em` | Radio de cada lado (puente: `--iswc-pager-radius`). |
 
 ### Integración con formularios
 
@@ -110,12 +114,12 @@ No participa en formularios.
 ## Comportamiento
 
 - El lado siguiente siempre ocupa la columna derecha, aunque no haya anterior.
-- A 760 px o menos los lados se apilan en una columna.
+- A 47.5em o menos los lados se apilan en una columna.
 - Sin `href`, el lado lleva `role="button"` y `tabindex="0"`; Enter y Espacio lo activan.
 
 ## Dependencias y componentes relacionados
 
-Sin dependencias. Relacionados: `iswc-stepper`, `iswc-breadcrumb`.
+Sin dependencias. Relacionados: `iswc-pagination`, `iswc-stepper`, `iswc-breadcrumb`.
 
 ## Accesibilidad
 
@@ -136,9 +140,10 @@ pager.addEventListener('iswc-pager-navigate', (e) => irA(e.detail.direction === 
 
 ## Reglas para LLM
 
-- Usa `<iswc-pager>` para «anterior / siguiente» con título; no armes los botones a mano.
+- Usa `<iswc-pagination mode="prev-next">` para «anterior / siguiente» con título; no armes los botones a mano.
+- `<iswc-pager>` es el alias viejo de ese mismo modo: sigue funcionando, pero se retira el 12-dic-2027.
 - Para navegar en una SPA escucha `iswc-pager-navigate`; con `href`, llama `preventDefault()`.
 
 ## Fuentes
 
-- [pager.ts](./pager.ts) · [pager.scss](./pager.scss) · [pager.json](./pager.json)
+- [pagination.ts](./pagination.ts) · [pagination.scss](./pagination.scss) · [pager.json](./pager.json)

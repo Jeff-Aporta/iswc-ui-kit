@@ -10,7 +10,7 @@
  *   W-VD-06  cada tag registrado tiene su módulo y su ficha donde vive (src/js/components/…)
  */
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 
@@ -105,6 +105,26 @@ export default definirPruebas([
       for (const vista of Object.keys(VIEW_TAGS)) {
         expect(`${PLAYGROUND}/${vista}/index.html`, existsSync(join(RAIZ, PLAYGROUND, vista, 'index.html')), 'la vista no tiene su página en el playground');
         expect(`la vista ${vista} en el playground`, playground.includes(`${vista}/index.html`), 'el playground no la presenta');
+      }
+    },
+  },
+  {
+    nombre: 'W-VD-07 las URLs locales del playground existen (el registrador se importa con la ruta de la página)',
+    categoria: 'what',
+    correr({ expect }) {
+      const pagina = join(RAIZ, PLAYGROUND, 'index.html');
+      expect(`${PLAYGROUND}/index.html`, existsSync(pagina), 'no existe');
+      if (!existsSync(pagina)) return;
+      const html = Deno.readTextFileSync(pagina);
+      const carpeta = dirname(pagina);
+      // Las URLs relativas al documento (las que sirven el `dist/` de la LIB) tienen que existir.
+      const locales = [...html.matchAll(/(?:src|href)=["']([^"']+)["']|import\(["']([^"']+)["']\)/g)]
+        .map((m) => m[1] ?? m[2] ?? '')
+        .filter((u) => u.startsWith('.') && u.includes('dist/cdn/'));
+      expect('URLs locales en el playground', locales.length > 0, 'el playground no carga nada local');
+      for (const url of locales) {
+        const sinSello = url.split('?')[0] ?? url;
+        expect(`${url}`, existsSync(resolve(carpeta, sinSello)), `no existe el fichero local: ${url}`);
       }
     },
   },

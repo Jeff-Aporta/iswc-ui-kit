@@ -59,9 +59,7 @@
           "kind": "demo",
           "html": [
             "<iswc-slots-pg tag=\"iswc-tab\">",
-            "  <div role=\"tablist\">",
-            "    <iswc-tab active>General</iswc-tab>",
-            "  </div>",
+            "  General",
             "  <iswc-icon slot=\"start\" icon=\"mdi:cog-outline\"></iswc-icon>",
             "  <iswc-icon slot=\"end\" icon=\"mdi:check\"></iswc-icon>",
             "</iswc-slots-pg>"

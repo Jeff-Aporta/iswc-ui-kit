@@ -9,31 +9,32 @@ import css from 'iswc:css';
  * <iswc-person> — una persona en línea: avatar con iniciales, nombre (o usuario) y un detalle. Escala con el
  * font-size del contexto.
  *
- * CSS parts: persona, avatar, nombre, detalle.
+ * Se construye ENCIMA de `<iswc-avatar>`: la pieza de la identidad (y la regla de las iniciales) es del avatar;
+ * aquí solo va el texto.
+ *
+ * Atributos: name, username, detail, compacto. Los viejos (nombre, usuario, detalle) se siguen LEYENDO
+ * como alias: el canónico (name, username, detail) gana siempre.
+ *
+ * CSS parts: persona, avatar, name, detail.
  */
 
-const INICIAL: PersonProps = { usuario: '', nombre: null, detalle: '', compacto: false };
+const INICIAL: PersonProps = { username: '', name: null, detail: '', compacto: false };
+
+/** Los atributos viejos y su equivalente canónico: el canónico gana siempre. */
+const ALIAS: Record<string, string> = { nombre: 'name', usuario: 'username', detalle: 'detail' };
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
   <span class="persona" part="persona">
     <iswc-avatar class="avatar" part="avatar"></iswc-avatar>
-    <span class="texto"><span class="nombre" part="nombre"></span><span class="detalle" part="detalle" hidden></span></span>
+    <span class="texto"><span class="name" part="name"></span><span class="detail" part="detail" hidden></span></span>
   </span>
 `;
-
-/** Iniciales de un nombre (máximo 2) o del usuario. */
-function iniciales(nombre: string | null, usuario: string): string {
-  const base = (nombre || usuario || '?').trim();
-  const partes = base.split(/\s+/).filter(Boolean);
-  const dos = partes.length > 1 ? `${partes[0]![0]}${partes[1]![0]}` : base.slice(0, 2);
-  return dos.toUpperCase();
-}
 
 class IswcPerson extends PropsElement<PersonProps> {
   static override tag = 'iswc-person';
   static override css = css;
-  static override observed = atributosDe(INICIAL);
+  static override observed = [...atributosDe(INICIAL), ...Object.keys(ALIAS)];
 
   #persona: HTMLElement;
   #avatar: HTMLElement;
@@ -48,20 +49,54 @@ class IswcPerson extends PropsElement<PersonProps> {
     this.#persona = shadow.querySelector<HTMLElement>('.persona')!;
     this.#avatar = shadow.querySelector<HTMLElement>('.avatar')!;
     this.#texto = shadow.querySelector<HTMLElement>('.texto')!;
-    this.#nombre = shadow.querySelector<HTMLElement>('.nombre')!;
-    this.#detalle = shadow.querySelector<HTMLElement>('.detalle')!;
+    this.#nombre = shadow.querySelector<HTMLElement>('.name')!;
+    this.#detalle = shadow.querySelector<HTMLElement>('.detail')!;
+  }
+
+  /**
+   * Los atributos viejos que ya estaban al conectar: se traducen al canónico ANTES de que el molde lea
+   * las props (el canónico gana: si están los dos, el viejo se ignora).
+   */
+  override onConnected(): void {
+    this.#traducirAlias();
+    super.onConnected();
+  }
+
+  /** Un atributo viejo que cambia en vivo: se traduce al canónico (si el canónico no está puesto). */
+  override onAttributeChanged(nombre: string): void {
+    const canonico = ALIAS[nombre];
+    if (canonico) {
+      if (!this.hasAttribute(canonico)) {
+        const valor = this.getAttribute(nombre);
+        if (valor != null) this.setAttribute(canonico, valor);
+      }
+      return;
+    }
+    super.onAttributeChanged(nombre);
+  }
+
+  /** Pasa el valor de los atributos viejos al canónico (el canónico gana). */
+  #traducirAlias(): void {
+    for (const [viejo, canonico] of Object.entries(ALIAS)) {
+      if (!this.hasAttribute(viejo)) continue;
+      if (this.hasAttribute(canonico)) continue;
+      const valor = this.getAttribute(viejo);
+      if (valor == null) continue;
+      this.setAttribute(canonico, valor);
+    }
   }
 
   protected override pintar(): void {
-    const { usuario, nombre, detalle, compacto } = this.props;
-    const visible = nombre || usuario;
+    const { username, name, detail, compacto } = this.props;
+    const visible = name || username;
     this.#persona.title = compacto ? visible : '';
-    this.#avatar.setAttribute('initials', iniciales(nombre, usuario));
+    // Las iniciales son cosa del avatar (la pieza canonica de la identidad): aqui solo se le da el nombre.
+    this.#avatar.setAttribute('name', visible || '?');
     this.#avatar.setAttribute('label', visible);
     this.#texto.hidden = compacto;
     this.#nombre.textContent = visible;
-    this.#detalle.textContent = detalle;
-    this.#detalle.hidden = !detalle;
+    this.#detalle.textContent = detail;
+    this.#detalle.hidden = !detail;
   }
 }
 

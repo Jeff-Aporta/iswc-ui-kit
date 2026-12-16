@@ -8,7 +8,6 @@ Navegacion: menus, migas, pestañas, paginacion y arboles.
 | Tag | Título | Documento |
 |---|---|---|
 | `iswc-breadcrumb` | Breadcrumb | [breadcrumb.md](breadcrumb.md) |
-| `iswc-pager` | Pager | [pager.md](pager.md) |
 | `iswc-breadcrumb-item` | Breadcrumb Item | [breadcrumb-item.md](breadcrumb-item.md) |
 | `iswc-app-nav` | App Nav | [app-nav.md](app-nav.md) |
 | `iswc-tab-group` | Tab Group | [tab-group.md](tab-group.md) |
@@ -24,6 +23,20 @@ Navegacion: menus, migas, pestañas, paginacion y arboles.
 | `iswc-pagination` | Pagination | [pagination.md](pagination.md) |
 | `iswc-mega-menu` | Mega Menu | [mega-menu.md](mega-menu.md) |
 <!-- /generado:componentes -->
+
+## La paginacion (grupo 18)
+
+La paginacion tiene UNA pieza: `iswc-pagination`, con tres modos (`numbers` para la pista de numeros,
+`range` para el pie de tabla y `prev-next` para el pie de una hoja con el titulo de la otra pagina).
+El tag viejo `iswc-pager` es su alias (la misma pieza con el modo `prev-next` ya fijado): sigue
+enrutando y conserva su ficha y su demo, pero no hay copia del codigo. Se retira del registro el
+12-dic-2027.
+
+| Tag | Pieza | Documento |
+|---|---|---|
+| `iswc-pager` | alias de la paginacion (`mode="prev-next"`) | [pager.md](pager.md) |
+
+`iswc-scroller` y `iswc-carousel` NO son lo mismo: se quedan como componentes publicos.
 
 ## Reglas del dominio
 
