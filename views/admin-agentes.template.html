@@ -95,20 +95,19 @@
     </main>
   </div>
 
-  <script type="module">
-    const raiz = document.getElementById('vista');
+  <script type="module">    const raiz = document.getElementById('vista');
     const APP = raiz.dataset.appId ?? '';
     const NOMBRE = raiz.dataset.appNombre ?? APP;
     const API = (raiz.dataset.apiBase ?? '').replace(/\/+$/, '');
     const REFRESCO_MS = 10000;
     const $ = (id) => document.getElementById(id);
-
     // El kit por CDN: el loader resuelve cada tag a su plugin (ui, datos) por el registro del kit pineado.
     const L = globalThis.iswcLoader;
-    await L.loadPageStyles(['iswc-palettes-default']);   // is-base.min.css lo pone el propio loader
+    await L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos();   // is-base.min.css lo pone el propio loader
     // Cada grupo por separado: si el grid no carga, el resto de la vista sigue viva (y los errores caen a una tabla HTML).
     await L.load('iswc-split-panel', 'iswc-progress-bar', 'iswc-empty-state', 'iswc-callout', 'iswc-tag', 'iswc-stream-bubble', 'iswc-theme-toggle')
       .catch((e) => console.warn('[admin-agentes] componentes base', e));
+      await L.observar();
     // El grid carga aparte y sin bloquear los datos: mientras llega, los errores esperan; si falla, tabla HTML de respaldo.
     let gridListo = 'pendiente';
     let erroresUltimos = [];
@@ -120,7 +119,6 @@
       huella.err = '';
       pintarErrores(erroresUltimos);
     });
-
     /* ─────────── sesión: JWT desde sessionStorage/localStorage (patrón del kit `iswc:<nombre>`) o cookie ─────────── */
     function textoAToken(crudo) {
       if (!crudo) return null;
@@ -150,7 +148,6 @@
       }
       return null;
     }
-
     /* ─────────── utilidades de texto ─────────── */
     const hora = (t) => (t ? new Date(t).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '—');
     const fechaHora = (t) => (t ? new Date(t).toLocaleString('es', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
@@ -165,14 +162,12 @@
     const lista = (v) => (Array.isArray(v) ? v.filter(esObj) : []);
     const num = (v, def = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : def);
     const txt = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
-
     /* ─────────── banner de error ─────────── */
     function banner(mensaje) {
       const b = $('banner');
       b.textContent = mensaje ?? '';
       b.hidden = !mensaje;
     }
-
     /* ─────────── chats (solo se repintan si cambian; no roban el scroll si el usuario subió) ─────────── */
     const huella = { admin: '', vig: '', err: '' };
     function pintarChat(caja, vacio, claveHuella, filas, crear) {
@@ -212,7 +207,6 @@
     function filaVigilante(p) {
       return burbuja('Vigilante · ' + fechaHora(num(p.t)) + (p.nodo ? ' · ' + txt(p.nodo) : ''), 'V', txt(p.texto), p.ok === false ? 'error' : 'end');
     }
-
     /* ─────────── estado + cuenta atrás ─────────── */
     let vig = null;
     function pintarCuenta() {
@@ -259,7 +253,6 @@
       $('vacio-estado').hidden = true;
       pintarCuenta();
     }
-
     /* ─────────── errores sin atender ─────────── */
     function pintarErrores(errs) {
       $('errores-n').textContent = String(errs.length);
@@ -306,7 +299,6 @@
         return tr;
       }));
     }
-
     /* ─────────── ciclo de datos ─────────── */
     const IDS_VACIOS = ['vacio-admin', 'vacio-vig', 'vacio-errores'];
     const porDefecto = Object.fromEntries(IDS_VACIOS.map((id) => [id, { titulo: $(id).getAttribute('titulo') ?? '', texto: $(id).getAttribute('texto') ?? '' }]));
@@ -364,7 +356,6 @@
         enCurso = false;
       }
     }
-
     document.documentElement.setAttribute('data-app-ready', '');
     await cargar();
     setInterval(() => { if (!document.hidden) void cargar(); }, REFRESCO_MS);
