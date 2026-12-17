@@ -478,7 +478,9 @@ class IswcCode extends IswcReactive {
       }
 
       // Snippets de demos suelen omitir lang → HTML se pintaba como JS.
-      if (!this.hasAttribute('lang') && this.#pendingValue != null) {
+      // `lang` ya migró a `data-language` en onConnected: mirar solo `lang` hacía inferir SIEMPRE
+      // y pisar el lenguaje declarado (un ```ts con «<base>» en el texto salía como html).
+      if (!this.hasAttribute('lang') && !this.getAttribute('data-language') && this.#pendingValue != null) {
         this.setAttribute('lang', inferLanguage(this.#pendingValue));
       }
 
