@@ -24,5 +24,14 @@ await descargarIconos({
     'mdi:heart-pulse', 'mdi:api', 'mdi:download-outline', 'mdi:file-cog-outline', 'mdi:send-outline',
     // El de la salida de la sesion.
     'mdi:logout',
+    // Los que pintan los plugins que se apoyan en el set del kit (no tienen set propio).
+    // data-kit: la herramienta de columnas del data-grid.
+    'mdi:format-line-spacing',
+    // der: los iconos de sus diagramas y de las pantallas de sus labs.
+    'mdi:broadcast', 'mdi:check-decagram-outline', 'mdi:database', 'mdi:database-cog',
+    'mdi:database-outline', 'mdi:database-remove-outline', 'mdi:delete-outline',
+    'mdi:filter-check-outline', 'mdi:format-list-checks', 'mdi:key-chain-variant',
+    'mdi:lock-open-variant-outline', 'mdi:monitor-cellphone', 'mdi:reply-outline',
+    'mdi:server', 'mdi:shield-account-outline', 'mdi:shield-check-outline',
   ],
 });
