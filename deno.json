@@ -19,7 +19,7 @@
   ],
   "imports": {
     "@jeff-aporta/iswc-base/previews/_kit/schemas.ts": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/7ff6601e3368d25865d4d5e8173731fba60ecf0c/src/previews/_kit/schemas.ts",
-    "@jeff-aporta/iswc-base/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7cf2dd0cde45ec6bcce871f9163768ec20a2374a/dist/cdn/",
+    "@jeff-aporta/iswc-base/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a5819970d89bffeec2694e47ac760e5cfeec591c/dist/cdn/",
     "@der/navegador": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js",
     "iswc:css": "./src/utils/iswc-css-vacio.ts",
     "esbuild": "npm:esbuild@0.28.1",
