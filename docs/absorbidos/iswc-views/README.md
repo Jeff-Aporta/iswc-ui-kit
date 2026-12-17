@@ -5,7 +5,7 @@ Cada vista es `views/<nombre>.template.html`: un HTML completo con variables `{{
 componentes) que el soporte de DER sustituye (escapando HTML) y sirve en `GET /views/<nombre>`.
 Contrato general: `VISTAS-TEMPLATE-ROLES-JWT.md` (repo DER, `agents/specs/`).
 
-Kit: `Jeff-Aporta/is-webcomponents@cdada0caa90addd486967538e29685e0fb2ac17f` (pin en el `<script>` del template).
+Kit: `Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b` (pin en el `<script>` del template).
 Prefijo reservado de la LIB: `iswv-` (hoy no registra tags: las vistas usan solo `iswc-*`).
 
 ## Vista `admin-agentes`
