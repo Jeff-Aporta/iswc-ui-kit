@@ -176,7 +176,7 @@ class IswcSessionMenu extends IswcReactive {
   override onAttributeChanged(name: string): void {
     if (name === 'open') {
       if (this.hasAttribute('open')) this.#dropdownActivo()?.show();
-      else this.#dropdownActivo()?.hide();
+      else this.#cerrarDesplegables();
     }
     if (name === 'remember') this.#login.toggleAttribute('remember', this.hasAttribute('remember'));
     this.#render();
@@ -209,6 +209,7 @@ class IswcSessionMenu extends IswcReactive {
   set logged(v: boolean) {
     this.toggleAttribute('logged', !!v);
     this.removeAttribute('mode');
+    if (v) this.#cerrarDesplegables();
   }
 
   show(): void { this.open = true; }
@@ -237,6 +238,12 @@ class IswcSessionMenu extends IswcReactive {
     const attr = this.getAttribute('mode');
     if (attr === 'login' || attr === 'session') return attr;
     return this.hasAttribute('logged') ? 'session' : 'login';
+  }
+
+  /** Cierra los dos desplegables: tras cambiar de modo, el que quedo abierto puede ser el otro. */
+  #cerrarDesplegables(): void {
+    this.#acc?.hide();
+    this.#ses?.hide();
   }
 
   /** El desplegable del modo activo (el acceso o el menu de sesion). */
