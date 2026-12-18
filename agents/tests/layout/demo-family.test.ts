@@ -11,7 +11,7 @@
 //   W-DEMO-15  la pareja de galeria del plugin no se fusiona con la del nucleo
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

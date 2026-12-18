@@ -7,7 +7,7 @@
 //   W-TI-03  la aritmetica calcula la propina sobre el consumo y el porcentaje sobre el importe.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   analizarPorcentaje,

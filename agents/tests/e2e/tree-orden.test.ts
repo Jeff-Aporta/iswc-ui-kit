@@ -6,7 +6,7 @@
 //   W-TREE-01  la página pinta las categorías sembradas y el árbol es reordenable (y guarda el orden).
 //   W-TREE-02  el orden se rearrange (teclado: Alt + flechas), el árbol avisa, el orden queda guardado
 //               en la base de datos del navegador y tras recargar vuelve igual.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
 

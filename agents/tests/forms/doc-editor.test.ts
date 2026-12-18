@@ -13,7 +13,7 @@
 //   W-DOC-07  iswc-rte e iswc-code se quedan (tienen comportamiento propio)
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

@@ -8,7 +8,7 @@
 //   W-TPE-03  el boton de imprimir pide la impresion y avisa.
 //   W-TPE-04  la comanda de la entrega trae solo sus items.
 //   W-TPE-05  el ticket vacio avisa y el que no es imprimible no trae el boton.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

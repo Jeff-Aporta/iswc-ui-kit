@@ -9,7 +9,7 @@
 //   W-IAC-05  el componente tiene su pagina de prueba (con datos sembrados) y su e2e.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

@@ -9,7 +9,7 @@
 // contra el dist de la LIB. Sin red no se puede comprobar: la prueba se SALTA (no se da por buena en falso).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const RAIZ = Deno.cwd();
 

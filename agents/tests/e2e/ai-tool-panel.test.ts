@@ -6,7 +6,7 @@
 //   W-AI-01  el botón de IA abre el panel y la respuesta sembrada trae su gráfico.
 //   W-AI-02  la pregunta llega, la respuesta se pinta con su gráfico y la conversación queda guardada.
 //   W-AI-03  tras recargar, la conversación sigue ahí (con su gráfico).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
 

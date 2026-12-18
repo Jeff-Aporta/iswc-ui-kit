@@ -9,7 +9,7 @@
 // romper las reglas, esta prueba sale en ROJO sola.
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { analizarRepo } from '../../scripts/formato/check-formato.mjs';
 
 const RAIZ = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');

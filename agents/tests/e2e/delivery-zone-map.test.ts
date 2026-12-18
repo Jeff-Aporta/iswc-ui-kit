@@ -6,7 +6,7 @@
 //   W-DZME-01  la pagina pinta los poligonos de las zonas con su tarifa.
 //   W-DZME-02  elegir una zona la dibuja (y avisa con su tarifa).
 //   W-DZME-03  el mapa sin zonas avisa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -9,7 +9,7 @@
  * El servidor de las pruebas sirve el kit desde el espejo local cuando esta maquina no tiene red
  * (el mismo SHA pineado): el contenido es el mismo, solo cambia de donde sale.
  */
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

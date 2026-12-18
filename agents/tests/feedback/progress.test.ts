@@ -11,7 +11,7 @@
 //   W-PROG-05  la pieza es una sola con su forma (shape) y su rango (min|max); el alias fija la barra
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

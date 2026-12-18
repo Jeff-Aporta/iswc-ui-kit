@@ -8,7 +8,7 @@
 //   W-PIE-04  los tags del pie están en el registro de la LIB (`APP_TAGS`), así que hacen upgrade
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const RAIZ = Deno.cwd();
 

@@ -13,7 +13,7 @@
 //   W-OPT-05  una sola implementación: la LIB no tiene copia local de los helpers del kit.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { resumenContrato, verificarContratoRendimiento } from '@jeff-aporta/iswc-base/build/contrato-rendimiento.ts';
 import { APP_TAGS } from '../../../src/js/kit-tags.ts';
 

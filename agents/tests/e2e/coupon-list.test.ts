@@ -8,7 +8,7 @@
 //   W-CPNE-02  el filtro por estado y el buscador dejan solo los cupones que se piden.
 //   W-CPNE-03  picar un codigo avisa del cupon.
 //   W-CPNE-04  el historial de canje sale del cupon y la lista vacia avisa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -8,7 +8,7 @@
 //   W-FP-03  arrastrar una mesa la mueve (y el evento avisa del movimiento).
 //   W-FP-04  un clic en la mesa pasa su estado al siguiente (y el evento avisa).
 //   W-FP-05  la base de datos del navegador recuerda la posición de la mesa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

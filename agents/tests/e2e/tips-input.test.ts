@@ -8,7 +8,7 @@
 //   W-TIE-02  elegir un porcentaje sugerido calcula la propina sobre el consumo y avisa del valor.
 //   W-TIE-03  en modo monto, el importe escrito manda y el porcentaje sale del consumo.
 //   W-TIE-04  cambiar el consumo recalcula la propina.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

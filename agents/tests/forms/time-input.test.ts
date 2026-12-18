@@ -12,7 +12,7 @@
 //   W-TIME-05  el reloj es una sola pieza con mode (analog|digital) y el alias fija el modo digital
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

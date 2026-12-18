@@ -7,7 +7,7 @@
 //   W-QR-02  la mesa caducada no pinta QR (avisa «QR caducado») y la revocada tampoco («QR revocado»).
 //   W-QR-03  revocar la mesa deja de pintar su QR, queda en la base de datos del navegador y tras
 //            recargar sigue revocada; restaurarla la devuelve a la vida.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
 

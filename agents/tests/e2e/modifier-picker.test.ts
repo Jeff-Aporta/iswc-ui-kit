@@ -9,7 +9,7 @@
 //   W-MP-E4  el máximo manda: no se pueden elegir más extras de los que permite.
 //   W-MP-E5  el mínimo manda: sin llegar a él no se puede confirmar.
 //   W-MP-E6  la base de datos del navegador recuerda lo elegido y su nota.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -10,7 +10,7 @@
 //   W-DB-05  la bandeja avanza de estado en estado (y el estado siguiente es el que toca).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   DELIVERY_STATES,

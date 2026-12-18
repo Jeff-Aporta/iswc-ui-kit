@@ -8,7 +8,7 @@
 //   W-SP-E3  el panel cierra la mesa (avisa con el total y la mesa queda libre en la base de datos).
 //   W-SP-E4  el panel abre la mesa (avisa y la mesa queda ocupada en la base de datos).
 //   W-SP-E5  el teclado también abre la mesa (Intro con el foco en el botón).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

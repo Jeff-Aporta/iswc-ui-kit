@@ -13,7 +13,7 @@
  *
  * El CDN se resuelve con el espejo local del gate (`scripts/gate/e2e/espejo-cdn.ts`).
  */
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { type Browser, type Page } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
 import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/espejo-cdn.ts';

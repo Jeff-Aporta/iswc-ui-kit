@@ -14,9 +14,9 @@
 // `migrar-a-plugin` al mover un dominio del núcleo— el catálogo tiene que estar lleno y cubrirlo: el
 // catálogo vacío deja de ser admisible y el guardián vuelve a ser estricto.
 //
-// La misma comprobación, en línea de comandos: `deno run -A src/vendor/iswc-base/tools/demo-compartida.ts`.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { verificarDemoCompartida } from '../../../src/vendor/iswc-base/tools/demo-compartida.ts';
+// La misma comprobación, en línea de comandos: `deno run -A https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/vendor-distributions/shared/tools/demo-compartida.ts`.
+import { definirPruebas } from '@iswc/pruebas';
+import { verificarDemoCompartida } from '@iswc/demo-compartida';
 import { APP_TAGS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

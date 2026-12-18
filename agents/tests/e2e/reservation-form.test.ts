@@ -9,7 +9,7 @@
 //   W-RSFE-04  el formulario de edicion carga la reserva de la base de datos.
 //   W-RSFE-05  con listas, la mesa, el turno y el cliente se eligen de una lista.
 //   W-RSFE-06  la reserva enviada se guarda en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

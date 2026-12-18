@@ -8,7 +8,7 @@
 //   W-TIRE-03  la linea muestra el estado de preparacion (los tres estados se ven).
 //   W-TIRE-04  el boton cambia el estado y lo guarda en la base de datos.
 //   W-TIRE-05  la linea sin plato avisa (no hay fila).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

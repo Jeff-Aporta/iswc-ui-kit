@@ -9,7 +9,7 @@
 //   W-MEDIOS-03  el tag está en la galería (`view/demo/manifest.json`);
 //   W-MEDIOS-04  el manifiesto publicado del plugin lo declara en `registra`: es lo que el loader del kit usa para
 //               enrutar un tag que no lleva el prefijo de la app (los tags NO se renombran).
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS as TODOS, RUTAS } from '../../src/js/kit-tags.ts';
 
 // Solo los tags que vinieron de iswc-medios (dominio iswm); el resto del kit lo cubren los guardianes comunes.

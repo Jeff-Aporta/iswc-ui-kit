@@ -6,7 +6,7 @@
 //   W-SPE-01  la pagina lista las reglas con su ambito y su valor.
 //   W-SPE-02  las reglas que se solapan se avisan (la lista y el registro).
 //   W-SPE-03  aplicar una regla calcula el total que queda.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

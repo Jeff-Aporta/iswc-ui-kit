@@ -11,7 +11,7 @@
 //   W-FDL-06  el historial va del mas reciente al mas viejo y el pie suma lo que se ve.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   diaDe,

@@ -20,7 +20,7 @@ deno task serve              # http://127.0.0.1:4300/
 deno task check              # typecheck
 deno task test:all           # build → check → pin → test:health → test:e2e
 deno task pin                # inventario de pines (un SHA, sin refs mutables)
-deno task vendor:ISWC        # re-vendorizar las tools del kit (al pin)
+deno task sync:kit-skill     # refrescar la copia de la skill del kit (al pin)
 deno task sync:entregable    # solo si existe el par _entregable: gate en verde → copia
 ```
 
@@ -40,8 +40,7 @@ iswc-ui-kit/
 │   │   ├── consts/schemas/     ← *.schemas.ts (Zod; los tipos salen de aquí)
 │   │   └── components/{iswu,iswm}/ ← componentes del plugin (por dominio)
 │   ├── styles/                 ← _tokens.scss, _mixins.scss, app.scss
-│   ├── utils/build.ts          ← build (construirApp con `plugin`)
-│   └── vendor/iswc-base/       ← tools del kit (no editar)
+│   └── utils/build.ts          ← build (construirApp con `plugin`)
 ├── views/                      ← vistas por template (ex iswc-views)
 ├── view/demo/                  ← el playground de TODO: index.html, manifest.json y <v>/index.html
 ├── view/estudio/               ← la vista: solo index.html + README.md (sin componentes)
@@ -71,8 +70,8 @@ Las paginas de prueba de los componentes (una por componente): se abren solas, c
 4. Cada componente: `.ts` + `.scss` + `.md` + `.json`, registrado UNA vez en `src/js/kit-tags.ts` (`APP_TAGS` +
    `RUTAS`) y en `view/demo/manifest.json`.
 5. Tipos con Zod en `src/js/consts/schemas/*.schemas.ts`; datos externos se parsean, nunca `as`.
-6. Pines fijos: un SHA de 40 hex del kit en toda la LIB; tools vendorizadas al mismo SHA. Nunca `@main`.
-7. `src/vendor/` no se edita: se cambia en el kit y se re-vendoriza (`deno task vendor:ISWC`).
+6. Pines fijos: un SHA de 40 hex del kit en toda la LIB; las tools del kit se consumen por CDN a ese SHA. Nunca `@main`.
+7. Cero carpetas `vendor/`: el kit se consume por CDN con pin (alias `@iswc/*` de `deno.json`); nada se copia.
 8. Specs WHAT primero; pruebas de caja negra en `agents/tests/` con el formato común del kit.
 9. Hecho = `deno task test:all` en verde.
 

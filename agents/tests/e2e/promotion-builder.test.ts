@@ -8,7 +8,7 @@
 //   W-PBX-03  el tipo de beneficio cambia el campo que se ve.
 //   W-PBX-04  guardar escribe la promoción en la base de datos del navegador.
 //   W-PBX-05  sin beneficio no se puede guardar (la pieza lo avisa).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

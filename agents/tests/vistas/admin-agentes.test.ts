@@ -2,7 +2,7 @@
 // documentadas, (3) el mock respeta el contrato Zod, (4) renderiza sin errores en Playwright (capturas a 1400 y 480).
 import { chromium } from 'playwright';
 import { lanzarNavegador } from '../e2e/navegador.ts';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import {
   AdminJsonSchema,
   EscenarioDemoSchema,

@@ -8,7 +8,7 @@
 //   W-CGE-02  el agotado se marca y su botón no se puede usar.
 //   W-CGE-03  escribir un texto filtra la grilla y avisa del filtro.
 //   W-CGE-04  elegir un producto avisa con su identificador y su nombre.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

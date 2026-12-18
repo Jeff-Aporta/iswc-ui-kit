@@ -8,7 +8,7 @@
 //   W-FDLE-03  el filtro de tipo y el de estado dejan solo los documentos que se piden.
 //   W-FDLE-04  picar un folio avisa del documento.
 //   W-FDLE-05  el historial vacio avisa y el pie suma lo que se ve.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

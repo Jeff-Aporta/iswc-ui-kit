@@ -7,7 +7,7 @@
 //   W-AC-03  la cola enmascarada y la regla de guardado.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { colaMascarada, puedeGuardar } from '../../../src/js/components/iswu/forms/utils/credentials.ts';
 

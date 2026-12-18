@@ -8,7 +8,7 @@
 //   W-MI-04  el simbolo del adorno de delante no repite el codigo de la moneda (el codigo va en un solo adorno).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { analizarImporte, simboloAdorno, textoImporte } from '../../../src/js/components/iswu/forms/utils/money.ts';
 

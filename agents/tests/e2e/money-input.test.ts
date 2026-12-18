@@ -8,7 +8,7 @@
 //   W-MIE-02  escribir letras no cambia el importe (la entrada no numérica está bloqueada).
 //   W-MIE-03  escribir un importe lo normaliza a sus decimales y avisa del valor con su moneda.
 //   W-MIE-04  el código de la moneda va en UN solo adorno (nunca «COP 12500 COP»).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

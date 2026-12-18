@@ -7,7 +7,7 @@
 //   W-BS-02  al elegir un local se avisa (con su camino y su alcance) y el aviso del alcance lo dice.
 //   W-BS-03  la búsqueda deja solo los locales que coinciden (con sus antecesores).
 //   W-BS-04  la elección se guarda en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

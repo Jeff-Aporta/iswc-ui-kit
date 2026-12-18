@@ -8,7 +8,7 @@
 //   W-MA-03  asignar una imagen la guarda en la base de datos del navegador y el evento avisa.
 //   W-MA-04  en modo jerarquía los objetivos son las secciones y la imagen la heredan sus descendientes.
 //   W-MA-05  las variantes sin imágenes y sin objetivos avisan.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { lanzarNavegador } from './navegador.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

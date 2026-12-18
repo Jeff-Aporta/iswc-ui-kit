@@ -9,7 +9,7 @@
 //   W-OV-04  la anulacion se guarda en la base de datos del navegador.
 //   W-OV-05  una orden abierta no se puede anular.
 //   W-OV-06  la orden ya anulada (de la base de datos) se ve anulada al cargar.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

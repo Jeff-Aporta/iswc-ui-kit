@@ -6,7 +6,7 @@
 //   W-IAC-E1  el panel pinta la conversación leída: la pregunta y la respuesta con su gráfico.
 //   W-IAC-E2  la pregunta en lenguaje natural se responde con el dato y el gráfico que lo respalda.
 //   W-IAC-E3  el panel es de solo lectura: preguntar no escribe en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
 

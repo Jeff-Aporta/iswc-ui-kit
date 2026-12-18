@@ -7,7 +7,7 @@
 //   W-CAL-02  al pinchar la reserva se abre su ficha (cliente, fecha, hora, mesa y estado).
 //   W-CAL-03  la mesa reservada queda marcada con la «R» (la lista de mesas del día) y al cancelar la
 //             reserva la mesa deja de estar reservada (y el estado queda en la base de datos).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
 

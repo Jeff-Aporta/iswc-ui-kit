@@ -11,7 +11,7 @@
 //   W-IDENT-06  la persona toma sus datos en ingles (name, username, detail) y lee los viejos como alias
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

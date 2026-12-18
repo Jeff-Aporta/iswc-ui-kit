@@ -6,7 +6,7 @@
 //   W-AC-E1  la página pinta una credencial por integración y cada campo carga la suya (enmascarada).
 //   W-AC-E2  guardar escribe la credencial en la base de datos del navegador y avisa del guardado.
 //   W-AC-E3  si la copia falla, el componente avisa (aviso a la vista y el evento con ok: false).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

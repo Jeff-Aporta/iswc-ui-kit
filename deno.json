@@ -29,6 +29,11 @@
     "@iswc/ai-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/src/ai/schemas.ts",
     "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/src/previews/_kit/schemas.ts",
     "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/src/cdn/schemas.ts",
+    "@iswc/pruebas": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/vendor-distributions/shared/testing/pruebas.ts",
+    "@iswc/test-cooldown": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts",
+    "@iswc/demo-compartida": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/vendor-distributions/shared/tools/demo-compartida.ts",
+    "@iswc/sync-entregable": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/vendor-distributions/shared/tools/sync-entregable.ts",
+    "@iswc/pin-update": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/vendor-distributions/shared/tools/pin-update.mjs",
     "playwright": "npm:playwright@1.64.1"
   },
   "tasks": {
@@ -40,8 +45,8 @@
     "serve": "deno run -A jsr:@std/http@1/file-server -p 4300 --host 127.0.0.1",
     "formato": "node agents/scripts/formato/check-formato.mjs --repo .",
     "check": "deno check src/js/kit-tags.ts src/js/base/ src/js/boot.ts src/js/consts/ src/js/components/iswm/estudio/",
-    "pin": "deno run -A src/vendor/iswc-base/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,view/demo,src/assets/dl.js,src,view,deno.json",
-    "vendor:ISWC": "deno run -A agents/scripts/vendor/vendor-iswc-tools.mjs",
+    "pin": "deno run -A https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/vendor-distributions/shared/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,view/demo,src/assets/dl.js,src,view,deno.json",
+    "sync:kit-skill": "deno run -A agents/scripts/vendor/sync-kit-skill.mjs",
     "test": "deno task build && deno run -A agents/scripts/gate/test-health.mjs",
     "test:health": "deno run -A agents/scripts/gate/test-health.mjs",
     "test:e2e": "deno run -A agents/scripts/gate/e2e/run.ts",

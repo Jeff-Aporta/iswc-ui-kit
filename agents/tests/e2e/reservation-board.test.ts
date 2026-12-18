@@ -7,7 +7,7 @@
 //   W-RSB-02  el filtro por estado deja solo las reservas de ese estado.
 //   W-RSB-03  al elegir una reserva se abre su ficha (cliente, fecha, hora, mesa, turno y estado).
 //   W-RSB-04  desde la ficha se cancela la reserva: cambia el estado, se avisa y queda en la base de datos.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

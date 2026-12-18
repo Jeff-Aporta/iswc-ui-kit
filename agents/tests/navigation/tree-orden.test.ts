@@ -9,7 +9,7 @@
 //   W-TREE-A4  el componente tiene su página de prueba (con datos sembrados) y su e2e.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const RAIZ = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);

@@ -9,7 +9,7 @@
 //   W-CCE-04  con la justificación, el conteo se cierra, avisa y se guarda en la base de datos.
 //   W-CCE-05  el conteo que cuadra se cierra sin justificación.
 //   W-CCE-06  el conteo ya cerrado sale cerrado.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

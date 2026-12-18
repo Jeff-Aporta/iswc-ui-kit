@@ -13,7 +13,7 @@
 //   W-CPN-08  la pieza REUSA el motor de DER, las entidades compartidas y su pagina de prueba existe.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   canjeCuenta,

@@ -9,7 +9,7 @@
 //   W-SB-04  el reparto por monto dice lo asignado y lo que falta, y completar reparte lo que falta.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   ajustarMontos,

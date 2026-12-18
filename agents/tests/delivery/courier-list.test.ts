@@ -8,7 +8,7 @@
 //   W-CL-04  la lista filtra por estado y se ordena (los libres primero, el que mas carga va antes).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   COURIER_FILTERS,

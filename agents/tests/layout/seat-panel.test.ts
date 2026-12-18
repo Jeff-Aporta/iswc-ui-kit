@@ -9,7 +9,7 @@
 //   W-SP-F5  los datos van por el motor de DER del navegador (por CDN con el alias del import map).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();

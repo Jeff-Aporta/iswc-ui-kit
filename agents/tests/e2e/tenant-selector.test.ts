@@ -6,7 +6,7 @@
 //   W-TS-01  la página pinta el selector con el camino del cliente activo y con su alcance de datos.
 //   W-TS-02  cada opción del desplegable dice qué datos cambian y va sangrada según su nivel.
 //   W-TS-03  cambiar de cliente actualiza la jerarquía y el alcance, y el evento avisa del camino y del alcance.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

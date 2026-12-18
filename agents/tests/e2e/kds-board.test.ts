@@ -9,7 +9,7 @@
 //   W-KBE-03  el boton de listo saca la comanda de la columna y la guarda en la base de datos.
 //   W-KBE-04  un pedido nuevo suena el timbre.
 //   W-KBE-05  el tablero sin comandas avisa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

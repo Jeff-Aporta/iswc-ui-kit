@@ -7,7 +7,7 @@
 //   W-COLOR-04  las colisiones de semántica están resueltas: el escalón usa `style`, el divisor `color-role`
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const RAIZ = Deno.cwd();
 const leer = (rel: string) => readFileSync(join(RAIZ, rel), 'utf8');

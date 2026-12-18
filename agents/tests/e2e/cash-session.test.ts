@@ -10,7 +10,7 @@
 //   W-CSE-04  el cierre Z cierra el turno con la lectura de las cajas (iswc-cash-close-z).
 //   W-CSE-05  un turno que no se puede abrir ni cerrar avisa (iswc-cash-blocked) y no cambia de estado.
 //   W-CSE-06  la apertura del turno se guarda en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -8,7 +8,7 @@
 //   W-DC-E3  aplicar un descuento por monto fijo calcula lo que descuenta.
 //   W-DC-E4  quitar el descuento deja el total como estaba.
 //   W-DC-E5  la base de datos del navegador recuerda el descuento aplicado.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

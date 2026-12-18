@@ -8,7 +8,7 @@
 //   W-CSE-04  el turno se abre con el efectivo inicial y un turno cerrado no se vuelve a abrir ni a cerrar.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   estaAbierto,

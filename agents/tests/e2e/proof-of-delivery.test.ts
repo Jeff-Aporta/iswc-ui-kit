@@ -8,7 +8,7 @@
 //   W-POD-03  el codigo que coincide cierra la entrega, avisa y la guarda en la base de datos.
 //   W-POD-04  la foto de la evidencia se admite (la vista previa sale y avisa).
 //   W-POD-05  con require-photo, el codigo solo no cierra la entrega: hace falta la foto.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

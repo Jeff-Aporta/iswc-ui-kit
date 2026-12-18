@@ -9,7 +9,7 @@
 //   W-CLE-03  la lista filtrada por estado solo muestra ese estado.
 //   W-CLE-04  la lista sin repartidores avisa.
 //   W-CLE-05  elegir un repartidor avisa (iswc-courier-select).
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

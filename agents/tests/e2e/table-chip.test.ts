@@ -8,7 +8,7 @@
 //   W-TC-E3  un clic en la pastilla avisa de la mesa elegida.
 //   W-TC-E4  el teclado también elige la mesa (Intro con el foco en ella).
 //   W-TC-E5  las variantes: los comensales sentados, la pastilla sin capacidad y la pastilla sin número.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -8,7 +8,7 @@
 //   W-SBE-02  en modo monto, lo que escribe cada persona manda y el componente dice lo que falta.
 //   W-SBE-03  el botón de completar reparte lo que falta y el total queda repartido entero.
 //   W-SBE-04  el estado del reparto se guarda en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

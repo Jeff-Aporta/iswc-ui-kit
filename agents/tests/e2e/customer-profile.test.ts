@@ -9,7 +9,7 @@
 //   W-CPE-04  elegir una compra avisa (el evento del componente).
 //   W-CPE-05  la ficha sin base de datos se pinta con las propiedades.
 //   W-CPE-06  un cliente que no existe dice que no hay cliente que mostrar.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -40,4 +40,4 @@ view/demo/estudio/index.html           ← la vista en el playground (la página
 - **No** definas componentes dentro de `view/`: en `view/` solo hay vistas (páginas).
 - **No** metas aquí lógica que use más de una vista: eso sube a `src/js/components/iswm/`.
 - **No** cambies el pin a mano: lo fija `deno task pin`.
-- **No** edites `src/vendor/`: es el kit, vendorizado al pin.
+- **No** copies el kit a una carpeta `vendor/`: se consume por CDN con pin (alias `@iswc/*` de `deno.json`).

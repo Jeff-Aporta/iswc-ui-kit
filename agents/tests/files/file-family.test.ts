@@ -14,7 +14,7 @@
 //   W-FF-06  la ficha de cada hoja interna dice que lo es
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 import { resolveDispatch } from '../../../src/js/components/iswm/files/utils/mime-map.ts';
 

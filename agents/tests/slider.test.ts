@@ -10,7 +10,7 @@
 //   W-SLIDER-04  `independent`: dos mangos que son indicadores propios (p. ej. low y cota): pueden cruzarse,
 //                no se reordenan ni se limitan entre sí; la flecha tiene el mismo alto y borde que el círculo.
 //   W-SLIDER-03  la ficha (.md) y la ficha de la galería (.json) documentan el API nuevo.
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const raiz = new URL('../../', import.meta.url);
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(new URL(ruta, raiz)).catch(() => null);

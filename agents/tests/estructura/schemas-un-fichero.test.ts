@@ -8,7 +8,7 @@
 //   W-SCHEMA-04  los tipos del repo se declaran con `type` (nunca `interface`)
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const RAIZ = Deno.cwd();
 

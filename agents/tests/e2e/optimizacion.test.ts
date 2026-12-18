@@ -8,7 +8,7 @@
  *
  * Las paginas se abren en Chromium headless contra el servidor de las pruebas (repo local + espejo local del CDN).
  */
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

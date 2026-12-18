@@ -6,7 +6,7 @@
 //   W-PCE-01  la página pinta la receta leída de la base, con el plato y sus puntos, y los hechos marcados.
 //   W-PCE-02  marcar un punto lo marca en pantalla, avisa del cambio y lo anota el registro.
 //   W-PCE-03  el marcado de un punto se guarda en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

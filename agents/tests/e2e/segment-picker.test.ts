@@ -8,7 +8,7 @@
 //   W-SPE-03  con el criterio de segmento se ven los segmentos y SU criterio.
 //   W-SPE-04  el criterio «no inclusivo» no incluye a nadie.
 //   W-SPE-05  la pieza sin base de datos se pinta con las propiedades.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

@@ -7,7 +7,7 @@
 //   W-CS-03  los métodos de pago se limpian y el descuento, la propina y el total se calculan bien.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   calcularResumen,

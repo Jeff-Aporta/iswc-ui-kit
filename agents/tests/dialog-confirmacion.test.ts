@@ -8,7 +8,7 @@
 //                y no traen una segunda implementación (ni molde, ni hoja, ni lógica propias).
 //   W-CONF-03  la decisión se cuenta con los eventos del diálogo (`iswc-dialog-confirm` /
 //                `iswc-dialog-cancel`) y el alias traduce los nombres viejos.
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const raiz = new URL('../../', import.meta.url);
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(new URL(ruta, raiz)).catch(() => null);

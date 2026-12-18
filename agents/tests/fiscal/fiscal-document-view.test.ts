@@ -10,7 +10,7 @@
 //   W-FDV-05  los totales salen de las lineas, el anulado se avisa y el QR tiene texto.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   camposFiscalesDeFila,

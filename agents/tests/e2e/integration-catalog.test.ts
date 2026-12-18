@@ -11,7 +11,7 @@
 //   W-INC-05  los filtros son acumulativos (pais y estado a la vez).
 //   W-INC-06  elegir una ficha avisa de la integracion elegida.
 //   W-INC-07  sin integraciones avisa, y con un filtro que no deja nada avisa que ninguna lo pasa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

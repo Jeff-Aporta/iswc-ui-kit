@@ -9,7 +9,7 @@
 //   W-FDVE-03  el QR se pinta con el texto del documento.
 //   W-FDVE-04  el boton de imprimir avisa (y el documento se puede reimprimir).
 //   W-FDVE-05  el documento anulado lo dice y el vacio avisa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

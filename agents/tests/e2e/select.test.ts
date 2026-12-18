@@ -7,7 +7,7 @@
 //   W-SEL-E02  el panel no es más angosto que el disparador ni más ancho que el tope (15.625em).
 //   W-SEL-E03  la opción larga se lee entera: se envuelve y no se corta con puntos suspensivos.
 //   W-SEL-E04  la opción puede llevar un icono en medio del texto.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

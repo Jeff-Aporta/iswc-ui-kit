@@ -8,7 +8,7 @@
 //   W-SQE-02  el que fallo sale con su error y con el boton de reintentar.
 //   W-SQE-03  reintentar devuelve el pendiente al final de la cola, suma un intento y avisa.
 //   W-SQE-04  sin nada pendiente la cola avisa que todo esta sincronizado.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

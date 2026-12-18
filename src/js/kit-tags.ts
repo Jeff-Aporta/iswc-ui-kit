@@ -24,7 +24,7 @@ export const KIT_TAGS = [
 
 /**
  * Shell crítico: tags del kit que se ven en el primer pintado. El build lee su cierre de módulos en
- * `src/vendor/iswc-base/deps.json` (`tags[tag]`) y emite un `<link rel="modulepreload">` por ruta en cada HTML.
+ * el grafo del kit (`deps.json`) del CDN del pin (`tags[tag]`) y emite un `<link rel="modulepreload">` por ruta en cada HTML.
  */
 export const SHELL_CRITICO = ['iswc-icon'] as const satisfies readonly (typeof KIT_TAGS)[number][];
 

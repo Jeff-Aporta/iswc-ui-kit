@@ -10,7 +10,7 @@
 //   W-DC-05  la lista es un grupo de radio con estado y el resumen se anuncia (a11y).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { discountAmount, evaluateDiscounts, normalizeDiscounts, totalWithDiscount } from '../../../src/js/components/iswu/forms/utils/discount.ts';
 

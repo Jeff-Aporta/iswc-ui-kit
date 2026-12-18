@@ -5,7 +5,7 @@
 //
 //   W-PV-01  el panel pegado a cada borde de la ventana queda entero dentro de ella (390 y 1280 px).
 //   W-PV-02  un panel más alto que la ventana se recorta y hace scroll interno.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { lanzarNavegador } from './navegador.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

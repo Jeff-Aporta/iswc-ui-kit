@@ -11,7 +11,7 @@
 //   W-OFI-06  la pagina de prueba esta en el indice de prueba y sembrada con el motor de DER.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   ESTADOS_CONEXION,

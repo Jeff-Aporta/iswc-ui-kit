@@ -10,7 +10,7 @@
 //   W-OFI-05  el boton de modo avion pone y quita el modo avion (y avisa).
 //   W-OFI-06  el aviso propio (el slot) sustituye al texto del componente.
 //   W-OFI-07  el estado que pone la app se recuerda en la base de datos del navegador.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

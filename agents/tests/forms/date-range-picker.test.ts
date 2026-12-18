@@ -8,7 +8,7 @@
 //   W-DRP-04  la ficha y la .md documentan la orientacion, los limites y el separador de año.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { limiteInferior, limiteSuperior, mesAncla, mesesDelRango } from '../../../src/js/components/iswu/forms/utils/rango-meses.ts';
 
 const RAIZ = Deno.cwd();

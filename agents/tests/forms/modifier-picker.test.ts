@@ -10,7 +10,7 @@
 //   W-MP-05  cada extra es una casilla con etiqueta, la nota tiene su nombre y el resumen se anuncia (a11y).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { extraTotal, limits, normalizeExtras, summarize, toggleExtra } from '../../../src/js/components/iswu/forms/utils/modifier.ts';
 

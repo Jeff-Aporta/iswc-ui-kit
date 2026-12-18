@@ -7,7 +7,7 @@
 //   W-CS-05  elegir la forma de pago cambia el estado y se guarda en la base de datos del navegador.
 //   W-CS-06  el descuento baja el total y la propina lo sube.
 //   W-CS-07  cobrar avisa con iswc-checkout-pay; en solo lectura no se cobra y sin consumo el boton esta deshabilitado.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

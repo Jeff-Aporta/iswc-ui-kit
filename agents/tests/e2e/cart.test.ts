@@ -9,7 +9,7 @@
 //   W-CT-07  los totales son el subtotal, el descuento y el total.
 //   W-CT-08  quitar una linea saca la linea y baja los totales.
 //   W-CT-09  el carrito de solo lectura no deja cambiar nada y el vacio avisa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

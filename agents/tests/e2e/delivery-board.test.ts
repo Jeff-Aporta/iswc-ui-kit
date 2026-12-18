@@ -9,7 +9,7 @@
 //   W-DBE-03  un pedido que llega se acepta solo (aceptación automática).
 //   W-DBE-04  la bandeja filtrada por canal solo muestra ese canal.
 //   W-DBE-05  la bandeja sin pedidos avisa.
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { chromium } from 'playwright';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';

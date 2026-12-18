@@ -13,7 +13,7 @@
 //   W-LOAD-06  skeleton y empty-state siguen siendo componentes (no son estados de carga)
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();
