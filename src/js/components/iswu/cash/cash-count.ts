@@ -20,49 +20,52 @@ import {
 } from './utils/cash-count.js';
 
 /**
- * `<iswc-cash-count>` — the cash count of a cash register: it counts the cash by denomination, shows the difference
- * with what was expected and closes the count ONLY when the difference is justified.
+ * `<iswc-cash-count>` — el conteo de efectivo de una caja: cuenta el efectivo por denominación, muestra la
+ * diferencia con lo esperado y cierra el conteo SOLO cuando la diferencia está justificada.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`): states,
- * focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The denominations come in JSON (the value, the expected quantity and the label); the counted quantity is written
- * in the table. The closed count is saved in the browser database (DER engine, by CDN with the pinned SHA).
+ * Las denominaciones llegan en JSON (el valor, la cantidad esperada y la etiqueta); la cantidad contada se
+ * escribe en la tabla. El conteo cerrado se guarda en la base de datos del navegador (motor de DER, por CDN
+ * con el SHA pinado).
  *
  *   <iswc-cash-count count="T-1" denominations='[{"value":50000,"expected":2}]' base="iswc-demo-cash"></iswc-cash-count>
  *
- * Attributes
- *   denominations  the denominations of the count, in JSON: `[{"value":50000,"expected":2,"label":"billete"}]`.
- *   expected       the expected total (the amount the shift should have) when the denominations have no expected quantity.
- *   count          the count (the id of the shift or of the cash register that is being counted).
- *   base           the browser database where the closed count is saved (empty = nothing is saved).
- *   currency       the currency of the amounts (by default 'USD').
- *   decimals       the decimals of the amounts (by default 2).
- *   justification  the justification of the difference (the text that closes a count that does not square).
+ * Atributos
+ *   denominations  las denominaciones del conteo, en JSON: `[{"value":50000,"expected":2,"label":"billete"}]`.
+ *   expected       el total esperado (la cantidad que debería tener el turno) cuando las denominaciones no traen
+ *                  cantidad esperada.
+ *   count          el conteo (el identificador del turno o de la caja que se está contando).
+ *   base           la base de datos del navegador donde se guarda el conteo cerrado (vacío = no se guarda nada).
+ *   currency       la moneda de los importes (por defecto 'USD').
+ *   decimals       los decimales de los importes (por defecto 2).
+ *   justification  la justificación de la diferencia (el texto que cierra un conteo que no cuadra).
  *
- * Properties
- *   denominations  the denominations, clean.
- *   expected       the expected total (as a whole).
- *   count          the count.
- *   base           the browser database.
- *   currency       the currency of the amounts.
- *   decimals       the decimals of the amounts.
- *   justification  the justification of the difference.
- *   closed         the count is closed.
- *   status         how the count stands: `counting`, `blocked` or `closed`.
- *   lines          the lines of the count (one per denomination).
- *   totalCounted   what was counted.
- *   totalExpected  what was expected.
- *   difference     the difference (positive: there is more cash than expected).
+ * Propiedades
+ *   denominations  las denominaciones, limpias.
+ *   expected       el total esperado (tal cual).
+ *   count          el conteo.
+ *   base           la base de datos del navegador.
+ *   currency       la moneda de los importes.
+ *   decimals       los decimales de los importes.
+ *   justification  la justificación de la diferencia.
+ *   closed         el conteo está cerrado.
+ *   status         cómo está el conteo: `counting`, `blocked` o `closed`.
+ *   lines          las líneas del conteo (una por denominación).
+ *   totalCounted   lo que se contó.
+ *   totalExpected  lo que se esperaba.
+ *   difference     la diferencia (positiva: hay más efectivo del esperado).
  *
- * Events
- *   iswc-cash-count    detail: { denomination, counted, total } — a denomination was counted.
- *   iswc-cash-closed   detail: { count, totalCounted, totalExpected, difference, justification } — the count was closed.
- *   iswc-cash-blocked  detail: { count, difference, reason } — the count could not be closed (the difference is not justified).
+ * Eventos
+ *   iswc-cash-count    detail: { denomination, counted, total } — se contó una denominación.
+ *   iswc-cash-closed   detail: { count, totalCounted, totalExpected, difference, justification } — se cerró el conteo.
+ *   iswc-cash-blocked  detail: { count, difference, reason } — el conteo no se pudo cerrar (la diferencia no está
+ *                       justificada).
  *
  * CSS parts: base, table, row, denomination, expected, counted, subtotal, difference, totals, close, justification, notice
- * Custom states: balanced (the count squares), difference (there is a difference), closed (the count is closed),
- *                saving (it is saving)
+ * Custom states: balanced (el conteo cuadra), difference (hay una diferencia), closed (el conteo está cerrado),
+ *                saving (está guardando)
  */
 (() => {
   registrarTerminos('es', {
@@ -84,10 +87,10 @@ import {
     withoutExpected: 'No hay nada esperado contra lo que comparar',
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const SPECIFIER_DER = '@der/navegador';
 
-  /** The closed counts (the same entity the testing page declares). */
+  /** Los conteos cerrados (la misma entidad que declara la página de prueba). */
   const ENTITY_COUNT = {
     plural: 'conteo_caja',
     singular: 'conteo_caja',
@@ -106,10 +109,10 @@ import {
     },
   };
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como un objeto simple). */
   type Row = Record<string, unknown>;
 
   class IswcCashCount extends IswcReactive {
@@ -119,40 +122,40 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override deps = ['iswc-input'];
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    /** The denominations of the count (in JSON). */
+    /** Las denominaciones del conteo (en JSON). */
     @prop({ type: 'json', reflect: false }) accessor denominations: unknown[] = [];
 
-    /** The expected total (the amount the shift should have). */
+    /** El total esperado (la cantidad que debería tener el turno). */
     @prop({ type: 'num' }) accessor expected = 0;
 
-    /** The count (the id of the shift or of the cash register). */
+    /** El conteo (el identificador del turno o de la caja). */
     @prop({ vacio: true }) accessor count = '';
 
-    /** The browser database where the closed count is saved (empty = nothing is saved). */
+    /** La base de datos del navegador donde se guarda el conteo cerrado (vacío = no se guarda nada). */
     @prop({ vacio: true }) accessor base = 'iswc-cash-count';
 
-    /** The currency of the amounts. */
+    /** La moneda de los importes. */
     @prop() accessor currency = 'USD';
 
-    /** The decimals of the amounts. */
+    /** Los decimales de los importes. */
     @prop({ type: 'num' }) accessor decimals = 2;
 
-    /** The justification of the difference (the text that closes a count that does not square). */
+    /** La justificación de la diferencia (el texto que cierra un conteo que no cuadra). */
     @prop({ reflect: false }) accessor justification = '';
 
-    /** The counted quantity of each denomination (the key is the value of the denomination). */
+    /** La cantidad contada de cada denominación (la clave es el valor de la denominación). */
     @state() accessor counts: Record<string, number> = {};
 
-    /** The count is closed. */
+    /** El conteo está cerrado. */
     @state() accessor closed = false;
 
-    /** How the count stands. */
+    /** Cómo está el conteo. */
     @state() accessor status: CashCountStatus = 'counting';
 
-    /** It is saving the closed count. */
+    /** Está guardando el conteo cerrado. */
     @state() accessor saving = false;
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
     override onConnected(): void {
@@ -172,39 +175,39 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.estado('saving', this.saving);
     }
 
-    // ---- public API ---------------------------------------------------------
+    // ---- API pública ---------------------------------------------------------
 
-    /** The denominations of the count, clean. */
+    /** Las denominaciones del conteo, limpias. */
     get lista(): Denomination[] {
       return normalizeDenominations(this.denominations);
     }
 
-    /** The lines of the count (one per denomination). */
+    /** Las líneas del conteo (una por denominación). */
     get lines(): CashCountLine[] {
       return buildLines(this.lista, this.counts);
     }
 
-    /** What was counted. */
+    /** Lo que se contó. */
     get totalCounted(): number {
       return totalCounted(this.lines);
     }
 
-    /** What was expected. */
+    /** Lo que se esperaba. */
     get totalExpected(): number {
       return totalExpected(this.lines, this.expected);
     }
 
-    /** The difference (positive: there is more cash than expected). */
+    /** La diferencia (positiva: hay más efectivo del esperado). */
     get difference(): number {
       return differenceOf(this.totalCounted, this.totalExpected);
     }
 
-    /** `true` when the count can be closed (the difference is justified). */
+    /** `true` cuando el conteo se puede cerrar (la diferencia está justificada). */
     get canClose(): boolean {
       return closeBlockReason(this.difference, this.justification) === '';
     }
 
-    /** Counts a denomination (the quantity that was written). */
+    /** Cuenta una denominación (la cantidad que se escribió). */
     setCount(value: number, quantity: unknown): void {
       if (this.closed) return;
       const denominacion = Number(value);
@@ -215,7 +218,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-cash-count', { denomination: denominacion, counted: this.counts[clave] ?? 0, total: this.totalCounted });
     }
 
-    /** Closes the count: it only closes when the difference is justified (or when there is no difference). */
+    /** Cierra el conteo: solo se cierra cuando la diferencia está justificada (o cuando no hay diferencia). */
     close(): void {
       if (this.closed) return;
       const motivo = closeBlockReason(this.difference, this.justification);
@@ -237,7 +240,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    /** Empties the count (the counted quantities and the justification). */
+    /** Vacía el conteo (las cantidades contadas y la justificación). */
     reset(): void {
       if (this.closed) return;
       this.counts = {};
@@ -245,7 +248,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.status = 'counting';
     }
 
-    // ---- the view ------------------------------------------------------------
+    // ---- la vista ------------------------------------------------------------
 
     override render(): Resultado | null {
       const lineas = this.lines;
@@ -297,7 +300,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    /** The row of a denomination (its value, what was expected, what was counted and the difference). */
+    /** La fila de una denominación (su valor, lo esperado, lo contado y la diferencia). */
     #templateLine(linea: CashCountLine): Resultado {
       const valor = this.#importe(linea.value);
       return html`
@@ -327,7 +330,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </tr>`;
     }
 
-    /** The message that is shown (why the count stands where it stands). */
+    /** El mensaje que se muestra (por qué está el conteo como está). */
     #aviso(diferencia: number): string {
       if (this.closed) return this.t('closed');
       if (this.status === 'blocked') return this.t('blocked');
@@ -338,21 +341,21 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return this.t('withDifference', this.#amountDifference(diferencia));
     }
 
-    /** An amount with its currency. */
+    /** Un importe con su moneda. */
     #importe(valor: number): string {
       return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
-    /** A difference with its sign (the positive ones carry a `+`). */
+    /** Una diferencia con su signo (las positivas llevan un `+`). */
     #amountDifference(diferencia: number): string {
       if (diferencia === 0) return this.#importe(0);
       const signo = diferencia > 0 ? '+' : '-';
       return signo + this.#importe(Math.abs(diferencia));
     }
 
-    // ---- the fields ----------------------------------------------------------
+    // ---- los campos ----------------------------------------------------------
 
-    /** Listens to the counted fields and to the justification. */
+    /** Escucha los campos contados y la justificación. */
     #escuchar(): void {
       const root = this.shadowRoot;
       if (!root) return;
@@ -372,9 +375,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    // ---- the data -------------------------------------------------------------
+    // ---- los datos -------------------------------------------------------------
 
-    /** Reads the closed count (the one that is already saved). */
+    /** Lee el conteo cerrado (el que ya está guardado). */
     async #readClose(): Promise<void> {
       const motor = await this.#abrirMotor();
       if (!motor) return;
@@ -392,11 +395,11 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         this.closed = true;
         this.solicitarRender();
       } catch {
-        /* the database could not be read: the piece keeps what it has */
+        /* no se pudo leer la base de datos: la pieza se queda con lo que tiene */
       }
     }
 
-    /** The counted quantities of a saved count (the detail is the JSON of the lines). */
+    /** Las cantidades contadas de un conteo guardado (el detalle es el JSON de las líneas). */
     #countsFromDetail(fila: Row): Record<string, number> {
       const detalle = String(fila['detalle'] ?? '');
       if (!detalle) return {};
@@ -415,7 +418,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** Saves the closed count in the browser database. */
+    /** Guarda el conteo cerrado en la base de datos del navegador. */
     async #guardar(): Promise<void> {
       const motor = await this.#abrirMotor();
       if (!motor) return;
@@ -439,19 +442,19 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         if (existe) await motor.actualizar?.(ENTITY_COUNT.plural, id, datos);
         else await motor.insertar?.(ENTITY_COUNT.plural, datos);
       } catch {
-        /* the count could not be saved: the event still says that the count closed */
+        /* no se pudo guardar el conteo: el evento sigue diciendo que el conteo se cerró */
       } finally {
         this.saving = false;
         this.solicitarRender();
       }
     }
 
-    /** The id of the count (the one of the shift or of the cash register). */
+    /** El identificador del conteo (el del turno o el de la caja). */
     #id(): string {
       return this.count || 'conteo';
     }
 
-    /** Opens the DER engine (if the page does not bring it, the piece keeps working without the database). */
+    /** Abre el motor de DER (si la página no lo trae, la pieza sigue funcionando sin la base de datos). */
     async #abrirMotor(): Promise<Engine | null> {
       if (this.#motor) return this.#motor;
       if (!this.base) return null;

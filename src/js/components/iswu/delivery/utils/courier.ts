@@ -1,33 +1,33 @@
 // @contexto INDICE.md · src/components/delivery/README.md
 /**
- * courier.ts — the rules of the list of couriers (NO DOM): clean the couriers that arrive dirty, know the state
- * of one (it can say it in Spanish), filter them by state and order them for the list.
+ * courier.ts — las reglas de la lista de repartidores (NO DOM): limpiar los repartidores que llegan sucios, saber el
+ * estado de uno (lo puede decir en español), filtrarlos por estado y ordenarlos para la lista.
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas puedan comprobarlas sin navegador.
  */
 import { sentAt } from '../../_shared/time.js';
 import { type Courier, type CourierFilter, type CourierState } from '../schemas.ts';
 
-/** The states of a courier (the order of the list: the free ones first). */
+/** Los estados de un repartidor (el orden de la lista: primero los libres). */
 export const COURIER_STATES: readonly CourierState[] = ['available', 'busy', 'resting', 'offline'];
 
-/** The filters of the list (every courier, or only one state). */
+/** Los filtros de la lista (todos los repartidores, o solo un estado). */
 export const COURIER_FILTERS: readonly CourierFilter[] = ['all', ...COURIER_STATES];
 
-/** A finite number (or zero). */
+/** Un número finito (o cero). */
 function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de sobra). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
 /**
- * The state of a courier (it can say it in Spanish: «libre», «ocupado», «en descanso», «fuera de línea»).
- * What is not known is «libre».
+ * El estado de un repartidor (lo puede decir en español: «libre», «ocupado», «en descanso», «fuera de línea»).
+ * Lo que no se conoce es «libre».
  */
 export function stateOf(value: unknown): CourierState {
   const estado = str(value).toLowerCase();
@@ -37,7 +37,7 @@ export function stateOf(value: unknown): CourierState {
   return 'available';
 }
 
-/** The state that a courier says in the database of the browser (the name of the column). */
+/** El estado que dice un repartidor en la base de datos del navegador (el nombre de la columna). */
 export function stateName(state: CourierState): string {
   if (state === 'busy') return 'ocupado';
   if (state === 'resting') return 'descanso';
@@ -45,7 +45,7 @@ export function stateName(state: CourierState): string {
   return 'libre';
 }
 
-/** The couriers that arrive dirty, clean: with an id, a name and a state. */
+/** Los repartidores que llegan sucios, limpios: con un id, un nombre y un estado. */
 export function normalizeCouriers(couriers: readonly Partial<Courier>[] | null | undefined): Courier[] {
   const lista = Array.isArray(couriers) ? couriers : [];
   const salida: Courier[] = [];
@@ -71,7 +71,7 @@ export function normalizeCouriers(couriers: readonly Partial<Courier>[] | null |
   return salida;
 }
 
-/** The couriers of one state (the filter of the list; `all` leaves everyone). */
+/** Los repartidores de un estado (el filtro de la lista; `all` deja a todos). */
 export function filterCouriers(couriers: readonly Courier[] | null | undefined, filter: CourierFilter = 'all'): Courier[] {
   const lista = Array.isArray(couriers) ? couriers : [];
   if (!filter || filter === 'all') return [...lista];
@@ -79,8 +79,8 @@ export function filterCouriers(couriers: readonly Courier[] | null | undefined, 
 }
 
 /**
- * The order of the list: the free couriers first, then the busy ones, the resting ones and the offline ones;
- * inside the same state, the one with more assigned load goes first, and then the name.
+ * El orden de la lista: primero los repartidores libres, luego los ocupados, los que descansan y los que están
+ * fuera de línea; dentro del mismo estado, va primero el que tiene más carga asignada y después el nombre.
  */
 export function sortCouriers(couriers: readonly Courier[] | null | undefined): Courier[] {
   const lista = Array.isArray(couriers) ? couriers : [];
@@ -94,7 +94,7 @@ export function sortCouriers(couriers: readonly Courier[] | null | undefined): C
   });
 }
 
-/** The minutes that have passed since the last point (never less than zero). */
+/** Los minutos que han pasado desde el último punto (nunca menos de cero). */
 export function minutesSince(value: unknown, now: number): number {
   const sent = sentAt(value);
   if (!sent) return 0;

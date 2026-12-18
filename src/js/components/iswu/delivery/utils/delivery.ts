@@ -1,31 +1,31 @@
 // @contexto INDICE.md · src/components/delivery/README.md
 /**
- * delivery.ts — the rules of the delivery tray (NO DOM): clean the orders and their items, know the state
- * of an order (it can say it in Spanish) and group the orders by state (the columns of the tray).
+ * delivery.ts — las reglas de la bandeja de entregas (NO DOM): limpiar los pedidos y sus líneas, saber el estado
+ * de un pedido (lo puede decir en español) y agrupar los pedidos por estado (las columnas de la bandeja).
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas puedan comprobarlas sin navegador.
  */
 import { sentAt } from '../../_shared/time.js';
 import { type AcceptMode, type DeliveryItem, type DeliveryOrder, type DeliveryState } from '../schemas.ts';
 
-/** The states of a delivery order, in the order of the columns. */
+/** Los estados de un pedido de entrega, en el orden de las columnas. */
 export const DELIVERY_STATES: readonly DeliveryState[] = ['received', 'preparing', 'onway', 'delivered'];
 
-/** The default way of accepting the orders (automatically when they arrive). */
+/** La forma por defecto de aceptar los pedidos (automáticamente cuando llegan). */
 export const DEFAULT_ACCEPT_MODE: AcceptMode = 'auto';
 
-/** A finite number (or zero). */
+/** Un número finito (o cero). */
 function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de sobra). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
-/** The state of an order (it can say it in Spanish: «recibido», «en preparación», «en camino», «entregado»). */
+/** El estado de un pedido (lo puede decir en español: «recibido», «en preparación», «en camino», «entregado»). */
 export function stateOf(value: unknown): DeliveryState {
   const estado = str(value).toLowerCase();
   if (estado === 'preparing' || estado === 'preparacion' || estado === 'en preparación' || estado === 'preparandose') return 'preparing';
@@ -34,7 +34,7 @@ export function stateOf(value: unknown): DeliveryState {
   return 'received';
 }
 
-/** The orders that arrive dirty, clean: with an id, a state and a channel. */
+/** Los pedidos que llegan sucios, limpios: con un id, un estado y un canal. */
 export function normalizeOrders(orders: readonly Partial<DeliveryOrder>[] | null | undefined): DeliveryOrder[] {
   const lista = Array.isArray(orders) ? orders : [];
   const salida: DeliveryOrder[] = [];
@@ -63,7 +63,7 @@ export function normalizeOrders(orders: readonly Partial<DeliveryOrder>[] | null
   return salida;
 }
 
-/** The items that arrive dirty, clean: with a name, an order and a quantity. */
+/** Las líneas que llegan sucias, limpias: con un nombre, un pedido y una cantidad. */
 export function normalizeItems(items: readonly Partial<DeliveryItem>[] | null | undefined): DeliveryItem[] {
   const lista = Array.isArray(items) ? items : [];
   const salida: DeliveryItem[] = [];
@@ -85,15 +85,15 @@ export function normalizeItems(items: readonly Partial<DeliveryItem>[] | null | 
   return salida;
 }
 
-/** The items of one order (in the order they arrived). */
+/** Las líneas de un pedido (en el orden en que llegaron). */
 export function itemsOfOrder(items: readonly DeliveryItem[] | null | undefined, orderId: string): DeliveryItem[] {
   const lista = Array.isArray(items) ? items : [];
   return lista.filter((item) => item.orderId === orderId);
 }
 
 /**
- * The orders of each state (the columns of the tray). The channel filters: with a channel, only the
- * orders of that channel are in the columns.
+ * Los pedidos de cada estado (las columnas de la bandeja). El filtro por canal: con un canal, en las columnas solo
+ * están los pedidos de ese canal.
  */
 export function ordersByState(
   orders: readonly DeliveryOrder[] | null | undefined,
@@ -119,14 +119,14 @@ export function ordersByState(
   return salida;
 }
 
-/** The next state of an order (the tray moves it forward: recibido → preparación → camino → entregado). */
+/** El estado siguiente de un pedido (la bandeja lo mueve adelante: recibido → preparación → camino → entregado). */
 export function nextState(state: DeliveryState): DeliveryState | null {
   const index = DELIVERY_STATES.indexOf(state);
   if (index < 0 || index >= DELIVERY_STATES.length - 1) return null;
   return DELIVERY_STATES[index + 1] ?? null;
 }
 
-/** The state that an order says in the database of the browser (the name of the column). */
+/** El estado que dice un pedido en la base de datos del navegador (el nombre de la columna). */
 export function stateName(state: DeliveryState): string {
   if (state === 'preparing') return 'preparacion';
   if (state === 'onway') return 'en camino';

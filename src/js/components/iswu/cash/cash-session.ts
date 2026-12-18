@@ -19,52 +19,52 @@ import {
 import css from 'iswc:css';
 
 /**
- * `<iswc-cash-session>` — the shift and the cash register: it opens the shift (with the opening cash),
- * shows the movements of the turn and closes it with the close X and the close Z.
+ * `<iswc-cash-session>` — el turno y la caja: abre el turno (con el efectivo inicial),
+ * muestra los movimientos del turno y lo cierra con el cierre X y el cierre Z.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`):
- * states, focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The session lives in the browser database (DER engine, by CDN with the pinned SHA): the session row
- * (`sesion_caja`) and the movements of the turn (`movimiento_caja`). Without a database, the movements
- * come from the property `movements`.
+ * La sesión vive en la base de datos del navegador (motor de DER, por CDN con el SHA pinado): la fila de la
+ * sesión (`sesion_caja`) y los movimientos del turno (`movimiento_caja`). Sin base de datos, los movimientos
+ * vienen de la propiedad `movements`.
  *
  *   <iswc-cash-session base="iswc-demo-cash" shift="T-1" register="C-1"></iswc-cash-session>
  *
- * Attributes
- *   base       the browser database where the session is read and saved (empty = only memory).
- *   shift      the id of the shift (the turn).
- *   register   the id of the cash register that is being closed.
- *   opening    the opening cash (the amount the shift starts with).
- *   counted    the counted cash (the amount of the cash count).
- *   movements  the movements of the turn, in JSON (the seed when the database is empty).
- *   currency   the currency of the amounts (by default 'USD').
- *   decimals   the decimals of the amounts (by default 2).
- *   read-only  only reading: the shift can not be opened nor closed.
+ * Atributos
+ *   base       la base de datos del navegador donde se lee y se guarda la sesión (vacío = solo memoria).
+ *   shift      el identificador del turno (el turno).
+ *   register   el identificador de la caja que se está cerrando.
+ *   opening    el efectivo inicial (la cantidad con la que arranca el turno).
+ *   counted    el efectivo contado (la cantidad del conteo de efectivo).
+ *   movements  los movimientos del turno, en JSON (la semilla cuando la base de datos está vacía).
+ *   currency   la moneda de los importes (por defecto 'USD').
+ *   decimals   los decimales de los importes (por defecto 2).
+ *   read-only  solo lectura: el turno no se puede abrir ni cerrar.
  *
- * Properties
- *   shift       string — the id of the shift.
- *   register    string — the id of the cash register.
- *   opening     number — the opening cash.
- *   counted     number — the counted cash.
- *   movements   CashMovement[] — the movements of the turn.
- *   status      CashSessionStatus — how the shift stands: `closed`, `open`, `counting`, `closedX` or `closedZ`.
- *   summary     CashSessionSummary — the totals of the turn (the opening, the sales, the expected cash…).
- *   isOpen      boolean — if the shift is open.
- *   isClosed    boolean — if the shift is already closed.
+ * Propiedades
+ *   shift       string — el identificador del turno.
+ *   register    string — el identificador de la caja.
+ *   opening     number — el efectivo inicial.
+ *   counted     number — el efectivo contado.
+ *   movements   CashMovement[] — los movimientos del turno.
+ *   status      CashSessionStatus — cómo está el turno: `closed`, `open`, `counting`, `closedX` o `closedZ`.
+ *   summary     CashSessionSummary — los totales del turno (la apertura, las ventas, el efectivo esperado…).
+ *   isOpen      boolean — si el turno está abierto.
+ *   isClosed    boolean — si el turno ya está cerrado.
  *
- * Events
- *   iswc-cash-open            detail: { shift, register, opening, currency } — the shift was opened.
- *   iswc-cash-opening-change  detail: { shift, register, opening, currency } — the opening cash changed.
- *   iswc-cash-close-x         detail: { shift, register, summary, currency } — the shift was closed (X).
- *   iswc-cash-close-z         detail: { shift, summary, registers, currency } — the shift was closed (Z).
- *   iswc-cash-blocked         detail: { shift, register, reason } — the shift could not be opened nor closed.
+ * Eventos
+ *   iswc-cash-open            detail: { shift, register, opening, currency } — el turno se abrió.
+ *   iswc-cash-opening-change  detail: { shift, register, opening, currency } — el efectivo inicial cambió.
+ *   iswc-cash-close-x         detail: { shift, register, summary, currency } — el turno se cerró (X).
+ *   iswc-cash-close-z         detail: { shift, summary, registers, currency } — el turno se cerró (Z).
+ *   iswc-cash-blocked         detail: { shift, register, reason } — el turno no se pudo abrir ni cerrar.
  *
  * CSS parts: base, header, header-title, status, actions, action, opening, opening-field, movements, movement,
  *            movement-type, movement-amount, totals, total, total-label, total-value, count, count-field,
  *            difference, notice, empty, footer
- * Custom states: loading (it is reading the database), open (the shift is open), closed (the shift is closed),
- *                balanced (the count squares), difference (there is a difference), readonly
+ * Custom states: loading (está leyendo la base de datos), open (el turno está abierto), closed (el turno está cerrado),
+ *                balanced (el conteo cuadra), difference (hay una diferencia), readonly
  */
 (() => {
   registrarTerminos('es', {
@@ -106,10 +106,10 @@ import css from 'iswc:css';
     movementOut: 'Egreso de caja',
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const SPECIFIER_DER = '@der/navegador';
 
-  /** The session of the shift (the row that says how the shift stands). */
+  /** La sesión del turno (la fila que dice cómo está el turno). */
   const ENTITY_SESSIONS = {
     plural: 'sesion_caja',
     singular: 'sesion_caja',
@@ -127,7 +127,7 @@ import css from 'iswc:css';
     },
   };
 
-  /** The movements of the turn (what enters and leaves the cash register). */
+  /** Los movimientos del turno (lo que entra y sale de la caja). */
   const ENTITY_MOVEMENTS = {
     plural: 'movimiento_caja',
     singular: 'movimiento_caja',
@@ -142,10 +142,10 @@ import css from 'iswc:css';
     },
   };
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
-  /** The detail of the amount field (`<iswc-money-input>`). */
+  /** El detalle del campo de importe (`<iswc-money-input>`). */
   type DetailAmount = { value: number };
 
   class IswcCashSession extends IswcReactive {
@@ -153,48 +153,48 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     declare static events: CashSessionEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
-    /** The fields of the catalog it uses (it asks the loader for them when it connects). */
+    /** Los campos del catálogo que usa (le pide al cargador que los traiga cuando se conecta). */
     static override deps = ['iswc-money-input'];
 
-    /** The browser database where the session is read and saved (empty = only memory). */
+    /** La base de datos del navegador donde se lee y se guarda la sesión (vacío = solo memoria). */
     @prop({ vacio: true }) accessor base = 'iswc-cash-session';
 
-    /** The id of the shift (the turn). */
+    /** El identificador del turno (el turno). */
     @prop() accessor shift = '';
 
-    /** The id of the cash register that is being closed. */
+    /** El identificador de la caja que se está cerrando. */
     @prop() accessor register = '';
 
-    /** The opening cash (the amount the shift starts with). */
+    /** El efectivo inicial (la cantidad con la que arranca el turno). */
     @prop({ type: 'num' }) accessor opening = 0;
 
-    /** The counted cash (the amount of the cash count). */
+    /** El efectivo contado (la cantidad del conteo de efectivo). */
     @prop({ type: 'num' }) accessor counted = 0;
 
-    /** The movements of the turn (the seed when the database is empty). */
+    /** Los movimientos del turno (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor movements: CashMovement[] = [];
 
-    /** The currency of the amounts. */
+    /** La moneda de los importes. */
     @prop() accessor currency = 'USD';
 
-    /** The decimals of the amounts. */
+    /** Los decimales de los importes. */
     @prop({ type: 'num' }) accessor decimals = 2;
 
-    /** Only reading: the shift can not be opened nor closed. */
+    /** Solo lectura: el turno no se puede abrir ni cerrar. */
     @prop({ type: 'bool' }) accessor readOnly = false;
 
-    /** How the shift stands. */
+    /** Cómo está el turno. */
     @prop({ reflect: false }) accessor status: CashSessionStatus = 'closed';
 
-    /** It is reading the browser database. */
+    /** Está leyendo la base de datos del navegador. */
     #cargando = false;
 
     #motor: Engine | null = null;
 
-    /** The last change came from the opening amount field (it is not written back to it). */
+    /** El último cambio vino del campo de importe de apertura (no se le devuelve). */
     #ecoOpening = false;
 
-    /** The last change came from the counted amount field (it is not written back to it). */
+    /** El último cambio vino del campo de importe contado (no se le devuelve). */
     #ecoCount = false;
 
     override onConnected(): void {
@@ -215,19 +215,19 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#sincronizarCampos();
     }
 
-    // ---- public API -------------------------------------------------------
+    // ---- API pública ------------------------------------------------------
 
-    /** If the shift is open. */
+    /** Si el turno está abierto. */
     get isOpen(): boolean {
       return thisOpen(this.status);
     }
 
-    /** If the shift is already closed. */
+    /** Si el turno ya está cerrado. */
     get isClosed(): boolean {
       return thisClosed(this.status);
     }
 
-    /** The totals of the turn. */
+    /** Los totales del turno. */
     get summary(): CashSessionSummary {
       return summaryShift({
         opening: this.opening,
@@ -236,12 +236,12 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    /** The movements of the turn (clean). */
+    /** Los movimientos del turno (limpios). */
     get turnMovements(): CashMovement[] {
       return normalizeMovements(this.movements);
     }
 
-    /** Sets the opening cash (before opening the shift). */
+    /** Fija el efectivo inicial (antes de abrir el turno). */
     setOpening(valor: number): void {
       if (this.readOnly) return;
       const nuevo = Math.max(0, numero(valor));
@@ -256,7 +256,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    /** Sets the counted cash (the cash count). */
+    /** Fija el efectivo contado (el conteo de efectivo). */
     setCounted(valor: number): void {
       if (this.readOnly) return;
       const nuevo = Math.max(0, numero(valor));
@@ -265,7 +265,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       void this.#guardar();
     }
 
-    /** Opens the shift (with the opening cash). */
+    /** Abre el turno (con el efectivo inicial). */
     abrir(): boolean {
       if (this.readOnly) {
         this.#bloquear('El turno es de solo lectura');
@@ -299,7 +299,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return true;
     }
 
-    /** Closes the shift of this cash register (the close X). */
+    /** Cierra el turno de esta caja (el cierre X). */
     cerrarX(): boolean {
       if (this.readOnly) {
         this.#bloquear('El turno es de solo lectura');
@@ -328,7 +328,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return true;
     }
 
-    /** Closes the shift with the reading of every cash register (the close Z). */
+    /** Cierra el turno con la lectura de todas las cajas (el cierre Z). */
     cerrarZ(registries: { register: string; counted: number }[] = []): boolean {
       if (this.readOnly) {
         this.#bloquear('El turno es de solo lectura');
@@ -365,7 +365,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return true;
     }
 
-    // ---- view -------------------------------------------------------------
+    // ---- vista ------------------------------------------------------------
 
     override render(): Resultado | null {
       const resumen = this.summary;
@@ -464,9 +464,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    // ---- private ----------------------------------------------------------
+    // ---- privados ---------------------------------------------------------
 
-    /** A line of the totals. */
+    /** Una línea de los totales. */
     #fila(clave: string, valor: number): Resultado {
       return html`
         <div class="total" part="total" data-clave=${clave}>
@@ -475,12 +475,12 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    /** The amount with its currency. */
+    /** El importe con su moneda. */
     #importe(valor: number): string {
       return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
-    /** The state of the shift, in words. */
+    /** El estado del turno, en palabras. */
     #textState(estado: CashSessionStatus): string {
       if (estado === 'open') return this.t('statusOpen');
       if (estado === 'counting') return this.t('statusCounting');
@@ -489,7 +489,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return this.t('statusClosed');
     }
 
-    /** The kind of a movement, in words. */
+    /** El tipo de movimiento, en palabras. */
     #textMovement(tipo: string): string {
       if (tipo === 'sale') return this.t('movementSale');
       if (tipo === 'payment') return this.t('movementPayment');
@@ -497,14 +497,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return this.t('movementIn');
     }
 
-    /** The difference between the count and what was expected, in words. */
+    /** La diferencia entre el conteo y lo esperado, en palabras. */
     #textDifference(diferencia: number): string {
       if (diferencia === 0) return this.t('differenceNone');
       const importe = this.#importe(Math.abs(diferencia));
       return diferencia < 0 ? `${this.t('differenceShort')} ${importe}` : `${this.t('differenceLong')} ${importe}`;
     }
 
-    /** Says that the shift can not be opened nor closed. */
+    /** Avisa de que el turno no se puede abrir ni cerrar. */
     #bloquear(motivo: string): void {
       this.emit('iswc-cash-blocked', {
         shift: this.shift,
@@ -514,8 +514,8 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /**
-     * Writes in the fields of the catalog what the state says (when the change did not come from them).
-     * If the change came from the field, the value is not written back (to not fight with who writes).
+     * Escribe en los campos del catálogo lo que dice el estado (cuando el cambio no vino de ellos).
+     * Si el cambio vino del campo, el valor no se devuelve (para no pelear con quien escribe).
      */
     #sincronizarCampos(): void {
       const campos = this.shadowRoot?.querySelectorAll('iswc-money-input') ?? [];
@@ -527,38 +527,38 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       else if (conteo && typeof conteo.value === 'number' && conteo.value !== this.counted) conteo.value = this.counted;
     }
 
-    /** The opening amount changed in its field. */
+    /** El importe de apertura cambió en su campo. */
     #onChangeOpening = (e: Event): void => {
       const detalle = (e as CustomEvent<DetailAmount>).detail;
       this.#ecoOpening = true;
       this.setOpening(detalle?.value ?? 0);
     };
 
-    /** The counted amount changed in its field. */
+    /** El importe contado cambió en su campo. */
     #onChangeCount = (e: Event): void => {
       const detalle = (e as CustomEvent<DetailAmount>).detail;
       this.#ecoCount = true;
       this.setCounted(detalle?.value ?? 0);
     };
 
-    /** Opens the shift (the button). */
+    /** Abre el turno (el botón). */
     #abrir = (): void => {
       this.abrir();
     };
 
-    /** Closes the shift (the close X button). */
+    /** Cierra el turno (el botón del cierre X). */
     #cerrarX = (): void => {
       this.cerrarX();
     };
 
-    /** Closes the shift (the close Z button). */
+    /** Cierra el turno (el botón del cierre Z). */
     #cerrarZ = (): void => {
       this.cerrarZ();
     };
 
-    // ---- the data ---------------------------------------------------------
+    // ---- los datos --------------------------------------------------------
 
-    /** Starts: it reads the session and the movements from the browser database. */
+    /** Arranca: lee la sesión y los movimientos de la base de datos del navegador. */
     async #arrancar(): Promise<void> {
       this.#cargando = true;
       this.estado('loading', true);
@@ -581,7 +581,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.solicitarRender();
     }
 
-    /** Puts what the database says (the row of the session). */
+    /** Pone lo que dice la base de datos (la fila de la sesión). */
     #aplicarFila(fila: Record<string, unknown>): void {
       const estado = normalizeState(String(fila['estado'] ?? ''));
       if (estado !== 'closed') this.status = estado;
@@ -590,8 +590,8 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /**
-     * A movement from the browser database (its columns are `tipo` and `importe`: the movement of the
-     * database is the same movement of the turn, with the column names of the entity).
+     * Un movimiento de la base de datos del navegador (sus columnas son `tipo` e `importe`: el movimiento de la
+     * base de datos es el mismo movimiento del turno, con los nombres de columna de la entidad).
      */
     #movementFromRow(fila: Record<string, unknown>): CashMovement {
       return {
@@ -602,7 +602,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       };
     }
 
-    /** Opens the DER engine (if the page does not bring it, the shift stays in memory). */
+    /** Abre el motor de DER (si la página no lo trae, el turno se queda en memoria). */
     async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
@@ -616,7 +616,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** Saves the session in the browser database. */
+    /** Guarda la sesión en la base de datos del navegador. */
     async #guardar(): Promise<void> {
       const motor = this.#motor;
       if (!motor || !this.shift) return;
@@ -634,7 +634,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         const guardado = await motor.actualizar(ENTITY_SESSIONS.plural, this.shift, fila);
         if (!guardado) await motor.insertar(ENTITY_SESSIONS.plural, fila);
       } catch {
-        /* the engine may be closed: the shift stays in memory */
+        /* el motor puede estar cerrado: el turno se queda en memoria */
       }
     }
   }

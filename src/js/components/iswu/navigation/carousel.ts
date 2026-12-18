@@ -9,7 +9,7 @@ import { type CarouselEvents } from './schemas.ts';
  * <iswc-carousel> + <iswc-carousel-item> — Web Components (vanilla, zero dependencies).
  *
  * Carrusel tipo slides con paginación, autoplay, loop, navegación prev/next,
- * indicadores y soporte para swipe en touch.
+ * indicadores y soporte para el deslizamiento táctil.
  *
  *   <iswc-carousel autoplay loop>
  *     <iswc-carousel-item>…</iswc-carousel-item>
@@ -22,7 +22,7 @@ import { type CarouselEvents } from './schemas.ts';
  *   loop               boolean                  (default false)
  *   autoplay           number (ms)              (default 0 — desactivado)
  *   without-controls   boolean                  (oculta prev/next)
- *   without-indicators boolean                  (oculta indicators)
+ *   without-indicators boolean                  (oculta los indicadores)
  *   vertical           boolean                  (slides verticales)
  *   slides-per-page    number                   (default 1)
  *   aspect-ratio       string                   (CSS, e.g. "16/9")
@@ -114,7 +114,7 @@ import { type CarouselEvents } from './schemas.ts';
         else if (e.key === 'ArrowUp' && this.vertical) { e.preventDefault(); this.prev(); }
         else if (e.key === 'ArrowDown' && this.vertical) { e.preventDefault(); this.next(); }
       });
-      // Touch swipe
+      // Deslizamiento táctil
       this.#scroller.addEventListener('touchstart', (e) => {
         this.#touchStartX = e.touches[0].clientX;
         this.#touchStartY = e.touches[0].clientY;
@@ -137,7 +137,7 @@ import { type CarouselEvents } from './schemas.ts';
         }
         emit(this, 'iswc-carousel-slide-end');
       });
-      // Pause autoplay on hover
+      // Pausa el autoplay al pasar el ratón por encima
       this.addEventListener('mouseenter', () => this.#pause('user'));
       this.addEventListener('mouseleave', () => this.#play());
       this.addEventListener('focusin', () => this.#pause('user'));
@@ -176,7 +176,7 @@ import { type CarouselEvents } from './schemas.ts';
       if (name === 'without-controls' || name === 'without-indicators' || name === 'vertical' || name === 'slides-per-page' || name === 'aspect-ratio') this.#sync();
     }
 
-    // ---- public properties ----
+    // ---- propiedades públicas ----
     get active(): number {
       const v = parseInt(this.getAttribute('active') || '0', 10);
       return Number.isFinite(v) ? v : 0;
@@ -233,7 +233,7 @@ import { type CarouselEvents } from './schemas.ts';
     pause() { this.#pause('user'); }
     play() { this.#play(); }
 
-    // ---- private ----
+    // ---- privado ----
 
     #items() {
       return [...this.querySelectorAll<HTMLElement>(':scope > iswc-carousel-item')];
@@ -261,9 +261,9 @@ import { type CarouselEvents } from './schemas.ts';
       this.#indicators.hidden = this.hasAttribute('without-indicators');
       this.#btnPrev.hidden = this.hasAttribute('without-controls');
       this.#btnNext.hidden = this.hasAttribute('without-controls');
-      // Track direction
+      // Dirección de la pista
       this.#track.dataset.orientation = vertical ? 'vertical' : 'horizontal';
-      // Layout items
+      // Distribución de los elementos
       items.forEach((item: HTMLElement, i: number) => {
         item.style.flex = `0 0 ${100 / per}%`;
       });
@@ -288,7 +288,7 @@ import { type CarouselEvents } from './schemas.ts';
       // (sin slot asignado) se siguen viendo.
       const byDefault = document.createElement('slot');
       this.#track.replaceChildren(...slots, byDefault);
-      // Build indicators
+      // Construye los indicadores
       this.#indicators.innerHTML = '';
       this.#indicators.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
       const total = this.#totalSlides();
@@ -311,7 +311,7 @@ import { type CarouselEvents } from './schemas.ts';
     }
 
     #onScroll() {
-      // Sincronizar active con scroll position (rueda táctil, etc.)
+      // Sincronizar active con la posición del scroll (rueda táctil, etc.)
       const items = this.#items();
       if (items.length === 0) return;
       const sl = this.#scroller[this.vertical ? 'scrollTop' : 'scrollLeft'];

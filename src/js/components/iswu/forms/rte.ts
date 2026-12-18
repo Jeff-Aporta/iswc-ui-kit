@@ -9,7 +9,7 @@ import css from 'iswc:css';
  * Atributos
  *   value       HTML inicial y actual
  *   placeholder texto cuando está vacío
- *   toolbar     lista separada por comas de botones activos. Default:
+ *   toolbar     lista separada por comas de botones activos. Por defecto:
  *               "bold,italic,underline,strike,h1,h2,h3,ul,ol,link,blockquote,code,undo,redo,clear"
  *               Admite además comandos registrados con registerRteCommand().
  *   autofocus   boolean — foco al cargar

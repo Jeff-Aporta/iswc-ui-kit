@@ -7,62 +7,62 @@
 
 
 /**
- * courier-list.schemas.ts — the types of `<iswc-courier-list>`.
+ * courier-list.schemas.ts — los tipos de `<iswc-courier-list>`.
  */
 
-/** The state of a courier (free, busy, resting or offline). */
+/** El estado de un repartidor (libre, ocupado, en descanso o fuera de línea). */
 export type CourierState = 'available' | 'busy' | 'resting' | 'offline';
 
-/** The filter of the list (every courier, or only one state). */
+/** El filtro de la lista (todos los repartidores, o solo un estado). */
 export type CourierFilter = 'all' | CourierState;
 
-/** A courier (the person who takes the parcels). */
-export type Courier = { /** The identifier of the courier. */ id: string; /** The name of the courier. */ name: string; /** The state of the courier (free by default). */ state?: CourierState; /** The phone of the courier (optional). */ phone?: string; /** The zone the courier works (optional). */ zone?: string; /** How many deliveries are assigned to the courier (the assigned load). */ load?: number; /** The last point the courier reached (optional). */ lastPoint?: string; /** The instant of the last point (ISO string or milliseconds). */ lastPointAt?: string | number; /** How many deliveries are already done (optional). */ deliveries?: number; /** The note of the courier (optional). */ note?: string; };
+/** Un repartidor (la persona que lleva los paquetes). */
+export type Courier = { /** El identificador del repartidor. */ id: string; /** El nombre del repartidor. */ name: string; /** El estado del repartidor (libre por defecto). */ state?: CourierState; /** El teléfono del repartidor (opcional). */ phone?: string; /** La zona en la que trabaja el repartidor (opcional). */ zone?: string; /** Cuántas entregas tiene asignadas el repartidor (la carga asignada). */ load?: number; /** El último punto al que llegó el repartidor (opcional). */ lastPoint?: string; /** El instante del último punto (cadena ISO o milisegundos). */ lastPointAt?: string | number; /** Cuántas entregas ya están hechas (opcional). */ deliveries?: number; /** La nota del repartidor (opcional). */ note?: string; };
 
-/** The events of the component: `declare static events` in the class. */
-export type CourierListEvents = { /** The list was loaded (from the browser database or from the properties). */ 'iswc-courier-load': { couriers: number }; /** A courier was picked (the row of the list). */ 'iswc-courier-select': { courier: string; state: CourierState }; };
+/** Los eventos del componente: `declare static events` en la clase. */
+export type CourierListEvents = { /** La lista se cargó (de la base de datos del navegador o de las propiedades). */ 'iswc-courier-load': { couriers: number }; /** Se eligió un repartidor (la fila de la lista). */ 'iswc-courier-select': { courier: string; state: CourierState }; };
 
 /**
- * delivery-board.schemas.ts — the types of `<iswc-delivery-board>`.
+ * delivery-board.schemas.ts — los tipos de `<iswc-delivery-board>`.
  */
 
-/** The states of a delivery order (the columns of the tray). */
+/** Los estados de un pedido de entrega (las columnas de la bandeja). */
 export type DeliveryState = 'received' | 'preparing' | 'onway' | 'delivered';
 
-/** How the tray accepts the orders (automatically when they arrive, or by hand). */
+/** Cómo acepta la bandeja los pedidos (automáticamente cuando llegan, o a mano). */
 export type AcceptMode = 'auto' | 'manual';
 
-/** A delivery order (the parcel that leaves the kitchen). */
-export type DeliveryOrder = { /** The identifier of the order. */ id: string; /** The channel the order came from (web, app, own, phone…; optional). */ channel?: string; /** The client (optional). */ client?: string; /** The address of the delivery (optional). */ address?: string; /** The zone of the delivery (optional). */ zone?: string; /** The courier that takes it (optional). */ courier?: string; /** The state of the order (received by default). */ state?: DeliveryState; /** The note of the order (optional). */ note?: string; /** The total of the order (optional). */ total?: number; /** The code the client gives to confirm the delivery (optional). */ deliveryCode?: string; /** The instant the order was placed (ISO string or milliseconds). */ orderedAt?: string | number; /** The instant the order was accepted (ISO string or milliseconds). */ acceptedAt?: string | number; /** The instant the order left for the client (ISO string or milliseconds). */ dispatchedAt?: string | number; /** The instant the order was delivered (ISO string or milliseconds). */ deliveredAt?: string | number; };
+/** Un pedido de entrega (el paquete que sale de la cocina). */
+export type DeliveryOrder = { /** El identificador del pedido. */ id: string; /** El canal por el que llegó el pedido (web, app, propio, teléfono…; opcional). */ channel?: string; /** El cliente (opcional). */ client?: string; /** La dirección de la entrega (opcional). */ address?: string; /** La zona de la entrega (opcional). */ zone?: string; /** El repartidor que lo lleva (opcional). */ courier?: string; /** El estado del pedido (recibido por defecto). */ state?: DeliveryState; /** La nota del pedido (opcional). */ note?: string; /** El total del pedido (opcional). */ total?: number; /** El código que da el cliente para confirmar la entrega (opcional). */ deliveryCode?: string; /** El instante en que se hizo el pedido (cadena ISO o milisegundos). */ orderedAt?: string | number; /** El instante en que se aceptó el pedido (cadena ISO o milisegundos). */ acceptedAt?: string | number; /** El instante en que el pedido salió para el cliente (cadena ISO o milisegundos). */ dispatchedAt?: string | number; /** El instante en que se entregó el pedido (cadena ISO o milisegundos). */ deliveredAt?: string | number; };
 
-/** An item of a delivery order (a dish that leaves in the parcel). */
-export type DeliveryItem = { /** The identifier of the item. */ id: string; /** The order the item belongs to. */ orderId: string; /** The name of the dish. */ name: string; /** How many units (one by default). */ quantity?: number; /** The note of the item (without onion, hot…; optional). */ note?: string; };
+/** Una línea de un pedido de entrega (un plato que sale en el paquete). */
+export type DeliveryItem = { /** El identificador de la línea. */ id: string; /** El pedido al que pertenece la línea. */ orderId: string; /** El nombre del plato. */ name: string; /** Cuántas unidades (una por defecto). */ quantity?: number; /** La nota de la línea (sin cebolla, picante…; opcional). */ note?: string; };
 
-/** The events of the component: `declare static events` in the class. */
-export type DeliveryBoardEvents = { /** The tray was loaded (from the browser database or from the properties). */ 'iswc-delivery-load': { orders: number }; /** An order was accepted (by hand or automatically). */ 'iswc-delivery-accepted': { order: string; channel: string; auto: boolean }; /** An order changed of state. */ 'iswc-delivery-moved': { order: string; from: DeliveryState; to: DeliveryState }; /** An order was delivered. */ 'iswc-delivery-delivered': { order: string; code: string }; };
-
-/**
- * delivery-zone-map.schemas.ts — the types of `<iswc-delivery-zone-map>`.
- */
-
-/** A point of a zone polygon (the map is drawn in its own coordinates). */
-export type ZonePoint = { /** The horizontal coordinate. */ x: number; /** The vertical coordinate. */ y: number; };
-
-/** A dispatch zone (the polygon of the map and its delivery tariff). */
-export type DeliveryZone = { /** The identifier of the zone. */ id: string; /** The name of the zone (the identifier when it has no name). */ name: string; /** The delivery tariff of the zone. */ tariff: number; /** The points of the polygon (in the coordinates of the map). */ points: ZonePoint[]; };
-
-/** The events of the component: `declare static events` in the class. */
-export type DeliveryZoneMapEvents = { /** The map was loaded (from the browser database or from the properties). */ 'iswc-zone-load': { zones: number }; /** A zone was chosen (and drawn on the map). */ 'iswc-zone-select': { zone: string; name: string; tariff: number }; };
+/** Los eventos del componente: `declare static events` en la clase. */
+export type DeliveryBoardEvents = { /** La bandeja se cargó (de la base de datos del navegador o de las propiedades). */ 'iswc-delivery-load': { orders: number }; /** Se aceptó un pedido (a mano o automáticamente). */ 'iswc-delivery-accepted': { order: string; channel: string; auto: boolean }; /** Un pedido cambió de estado. */ 'iswc-delivery-moved': { order: string; from: DeliveryState; to: DeliveryState }; /** Se entregó un pedido. */ 'iswc-delivery-delivered': { order: string; code: string }; };
 
 /**
- * proof-of-delivery.schemas.ts — the types of `<iswc-proof-of-delivery>`.
+ * delivery-zone-map.schemas.ts — los tipos de `<iswc-delivery-zone-map>`.
  */
 
-/** How the proof of a delivery stands (waiting, rejected, waiting for the photo or closed). */
+/** Un punto de un polígono de zona (el mapa se dibuja en sus propias coordenadas). */
+export type ZonePoint = { /** La coordenada horizontal. */ x: number; /** La coordenada vertical. */ y: number; };
+
+/** Una zona de reparto (el polígono del mapa y su tarifa de entrega). */
+export type DeliveryZone = { /** El identificador de la zona. */ id: string; /** El nombre de la zona (el identificador cuando no tiene nombre). */ name: string; /** La tarifa de entrega de la zona. */ tariff: number; /** Los puntos del polígono (en las coordenadas del mapa). */ points: ZonePoint[]; };
+
+/** Los eventos del componente: `declare static events` en la clase. */
+export type DeliveryZoneMapEvents = { /** El mapa se cargó (de la base de datos del navegador o de las propiedades). */ 'iswc-zone-load': { zones: number }; /** Se eligió una zona (y se dibujó en el mapa). */ 'iswc-zone-select': { zone: string; name: string; tariff: number }; };
+
+/**
+ * proof-of-delivery.schemas.ts — los tipos de `<iswc-proof-of-delivery>`.
+ */
+
+/** Cómo está la prueba de una entrega (esperando, rechazada, esperando la foto o cerrada). */
 export type ProofStatus = 'pending' | 'rejected' | 'waiting-photo' | 'verified';
 
-/** The photo that proves the delivery (the file the courier took). */
-export type ProofEvidence = { /** The name of the file (or «evidencia» when the photo comes from outside). */ name: string; /** The type of the file (the MIME type; empty when it is not known). */ type: string; /** The size of the file in bytes (zero when it is not known). */ size: number; /** The photo itself (a URL or a data URL). */ url: string; };
+/** La foto que prueba la entrega (el archivo que hizo el repartidor). */
+export type ProofEvidence = { /** El nombre del archivo (o «evidencia» cuando la foto viene de fuera). */ name: string; /** El tipo del archivo (el tipo MIME; vacío cuando no se conoce). */ type: string; /** El tamaño del archivo en bytes (cero cuando no se conoce). */ size: number; /** La foto en sí (una URL o una data URL). */ url: string; };
 
-/** The events of the component: `declare static events` in the class. */
-export type ProofOfDeliveryEvents = { /** The delivery was closed: the code matched the expected one. */ 'iswc-proof-verified': { order: string; code: string; photo: string }; /** The code did not match: the delivery stays open. */ 'iswc-proof-rejected': { order: string; code: string }; /** A photo of evidence was attached. */ 'iswc-proof-photo': { photo: string; name: string }; };
+/** Los eventos del componente: `declare static events` en la clase. */
+export type ProofOfDeliveryEvents = { /** La entrega se cerró: el código coincidió con el esperado. */ 'iswc-proof-verified': { order: string; code: string; photo: string }; /** El código no coincidió: la entrega sigue abierta. */ 'iswc-proof-rejected': { order: string; code: string }; /** Se adjuntó una foto de evidencia. */ 'iswc-proof-photo': { photo: string; name: string }; };

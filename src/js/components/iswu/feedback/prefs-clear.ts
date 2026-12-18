@@ -18,7 +18,7 @@ import css from 'iswc:css';
  * cachés en memoria del kit (SVG de íconos resueltos). Un clic y los íconos se vuelven a
  * pedir: así lo usa el e2e para verificar la carga inicial limpia.
  *
- * Attributes
+ * Atributos
  *   confirm   boolean — pregunta con iswc-confirm-modal antes (default true)
  *   reload    boolean — recarga la página tras limpiar (default true)
  *   scope     prefs (default) — todo lo `iswc:` (local y session) + cachés en memoria del kit.
@@ -28,7 +28,7 @@ import css from 'iswc:css';
  *   variant / color / shape — se reenvían al iswc-button interno
  *   Sin hijos en el slot → solo icono (aria-label / title dan el nombre).
  *
- * Events
+ * Eventos
  *   iswc-prefs-clear  detail: { tags: string[], keys: string[], appCfg: string[], reloaded: boolean, scope, caches: string[], bases: string[] }
  */
 
@@ -120,7 +120,7 @@ import css from 'iswc:css';
       return this.#run();
     }
 
-    /** API: peeks sin borrar. */
+    /** API: mira sin borrar. */
     peek() {
       return peekComponentPrefsRoot();
     }

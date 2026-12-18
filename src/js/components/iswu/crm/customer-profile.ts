@@ -24,39 +24,39 @@ import {
 import css from 'iswc:css';
 
 /**
- * `<iswc-customer-profile>` — the customer profile: its data, the history of its purchases, its redemptions and
- * the accumulated value.
+ * `<iswc-customer-profile>` — la ficha del cliente: sus datos, el historial de sus compras, sus canjes y
+ * el valor acumulado.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`): states,
- * focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The data lives in the browser database (DER engine, by CDN with the pinned SHA); it is also read from the
- * properties `customerData`, `orders` and `redemptions`. The database wins when it has the data.
+ * Los datos viven en la base de datos del navegador (motor de DER, por CDN con el SHA fijado); también se leen
+ * de las propiedades `customerData`, `orders` y `redemptions`. La base de datos manda cuando tiene los datos.
  *
  *   <iswc-customer-profile customer="C-1" base="iswc-demo-crm"></iswc-customer-profile>
  *
- * Attributes
- *   base        the browser database the profile reads (empty = only the properties).
- *   customer    the id of the customer that is shown (the first one of the database when it is empty).
- *   currency    the currency of the amounts (by default 'USD').
- *   decimals    the decimals of the amounts (by default 2).
+ * Atributos
+ *   base        la base de datos del navegador que lee la ficha (vacío = solo las propiedades).
+ *   customer    el id del cliente que se muestra (el primero de la base de datos cuando está vacío).
+ *   currency    la moneda de los importes (por defecto 'USD').
+ *   decimals    los decimales de los importes (por defecto 2).
  *
- * Properties
- *   customerData  CustomerData | null — the customer that is shown.
- *   orders        CustomerOrder[] — the purchases of the history.
- *   redemptions   CustomerRedemption[] — the redemptions.
- *   totalValue    number — the accumulated value (the orders that do not count do not add up).
- *   orderCount    number — the purchases of the history.
- *   redemptionCount number — the redemptions.
+ * Propiedades
+ *   customerData  CustomerData | null — el cliente que se muestra.
+ *   orders        CustomerOrder[] — las compras del historial.
+ *   redemptions   CustomerRedemption[] — los canjes.
+ *   totalValue    number — el valor acumulado (las órdenes que no cuentan no suman).
+ *   orderCount    number — las compras del historial.
+ *   redemptionCount number — los canjes.
  *
- * Events
- *   iswc-customer-load   detail: { customer, orders, redemptions, totalValue } — the data was loaded.
- *   iswc-customer-order  detail: { id, date, total, currency } — a purchase of the history was picked.
+ * Eventos
+ *   iswc-customer-load   detail: { customer, orders, redemptions, totalValue } — los datos se han cargado.
+ *   iswc-customer-order  detail: { id, date, total, currency } — se ha elegido una compra del historial.
  *
  * CSS parts: base, header, name, document, contact, facts, fact, fact-label, fact-value, totals, total, total-label,
  *            total-value, history, history-title, purchase, purchase-date, purchase-total, purchase-state,
  *            redemptions, redemption-title, redemption, redemption-coupon, redemption-value, empty
- * Custom states: loading (it is reading the database), empty (there is no customer to show)
+ * Custom states: loading (está leyendo la base de datos), empty (no hay cliente que mostrar)
  */
 (() => {
   registrarTerminos('es', {
@@ -83,10 +83,10 @@ import css from 'iswc:css';
     redemptionCancelled: 'Anulado',
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const DER_SPECIFIER = '@der/navegador';
 
-  /** The customers (the same entity the testing page seeds). */
+  /** Los clientes (la misma entidad que la página de prueba siembra). */
   const ENTITY_CLIENTS = {
     plural: 'cliente',
     singular: 'cliente',
@@ -103,7 +103,7 @@ import css from 'iswc:css';
     },
   };
 
-  /** The purchases of the customers (the same entity the testing page seeds). */
+  /** Las compras de los clientes (la misma entidad que la página de prueba siembra). */
   const ENTITY_ORDERS = {
     plural: 'orden',
     singular: 'orden',
@@ -118,13 +118,13 @@ import css from 'iswc:css';
     },
   };
 
-  /** The entities the piece reads (the same ones the testing page declares). */
+  /** Las entidades que lee la pieza (las mismas que declara la página de prueba). */
   const Entities = [ENTITY_CLIENTS, ENTITY_ORDERS, ENTIDAD_CANJES];
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** El mínimo del motor de DER que usa esta pieza (el motor del navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como un objeto plano). */
   type Row = Record<string, unknown>;
 
   class IswcCustomerProfile extends IswcReactive {
@@ -133,43 +133,43 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    /** The browser database the profile reads (empty = only the properties). */
+    /** La base de datos del navegador que lee la ficha (vacío = solo las propiedades). */
     @prop({ vacio: true }) accessor base = 'iswc-customer-profile';
 
-    /** The id of the customer that is shown (the first one of the database when it is empty). */
+    /** El id del cliente que se muestra (el primero de la base de datos cuando está vacío). */
     @prop() accessor customer = '';
 
-    /** The currency of the amounts. */
+    /** La moneda de los importes. */
     @prop() accessor currency = 'USD';
 
-    /** The decimals of the amounts. */
+    /** Los decimales de los importes. */
     @prop({ type: 'num' }) accessor decimals = 2;
 
-    /** The customer that is shown (the seed when the database is empty). */
+    /** El cliente que se muestra (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor customerData: CustomerData | null = null;
 
-    /** The purchases of the history (the seed when the database is empty). */
+    /** Las compras del historial (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor orders: Partial<CustomerOrder>[] = [];
 
-    /** The redemptions (the seed when the database is empty). */
+    /** Los canjes (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor redemptions: Partial<CustomerRedemption>[] = [];
 
-    /** The customer that is shown (the model). */
+    /** El cliente que se muestra (el modelo). */
     #customer: CustomerData | null = null;
 
-    /** The purchases of the history (the model). */
+    /** Las compras del historial (el modelo). */
     #orders: CustomerOrder[] = [];
 
-    /** The redemptions (the model). */
+    /** Los canjes (el modelo). */
     #redemptions: CustomerRedemption[] = [];
 
-    /** If the data comes from the database (then the properties do not change it). */
+    /** Si los datos vienen de la base de datos (entonces las propiedades no los cambian). */
     #fromDatabase = false;
 
-    /** If the piece is reading the database. */
+    /** Si la pieza está leyendo la base de datos. */
     #loading = false;
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
     override onConnected(): void {
@@ -186,72 +186,72 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.estado('empty', !this.#customer);
     }
 
-    /** The customer that arrives in the property: the database wins when it has the data. */
+    /** El cliente que llega por la propiedad: la base de datos manda cuando tiene los datos. */
     @watch('customerData')
     onCustomerDataChanged(): void {
       if (this.#fromDatabase) return;
       this.#applyProperties();
     }
 
-    /** The purchases that arrive in the property: the database wins when it has the data. */
+    /** Las compras que llegan por la propiedad: la base de datos manda cuando tiene los datos. */
     @watch('orders')
     onOrdersChanged(): void {
       if (this.#fromDatabase) return;
       this.#applyProperties();
     }
 
-    /** The redemptions that arrive in the property: the database wins when it has the data. */
+    /** Los canjes que llegan por la propiedad: la base de datos manda cuando tiene los datos. */
     @watch('redemptions')
     onRedemptionsChanged(): void {
       if (this.#fromDatabase) return;
       this.#applyProperties();
     }
 
-    /** The customer that is shown changes: the history is picked again. */
+    /** Cambia el cliente que se muestra: el historial se vuelve a elegir. */
     @watch('customer')
     onCustomerChanged(): void {
       if (this.#fromDatabase) return;
       this.#applyProperties();
     }
 
-    // ---- public API --------------------------------------------------------
+    // ---- API pública -------------------------------------------------------
 
-    /** The customer that is shown (a copy: the one who reads it does not touch the model). */
+    /** El cliente que se muestra (una copia: quien lo lee no toca el modelo). */
     get profile(): CustomerData | null {
       return this.#customer ? { ...this.#customer } : null;
     }
 
-    /** The purchases of the history (a copy, from the newest to the oldest). */
+    /** Las compras del historial (una copia, de la más nueva a la más antigua). */
     get history(): CustomerOrder[] {
       return this.#history().map((orden) => ({ ...orden }));
     }
 
-    /** The redemptions (a copy, from the newest to the oldest). */
+    /** Los canjes (una copia, del más nuevo al más antiguo). */
     get redemptionsList(): CustomerRedemption[] {
       return sortByDateDesc(this.#redemptions).map((canje) => ({ ...canje }));
     }
 
-    /** The accumulated value (the orders that do not count do not add up). */
+    /** El valor acumulado (las órdenes que no cuentan no suman). */
     get totalValue(): number {
       return accumulatedValue(this.#history());
     }
 
-    /** The value of the redemptions that count. */
+    /** El valor de los canjes que cuentan. */
     get redeemedTotal(): number {
       return redeemedValue(this.#redemptions);
     }
 
-    /** How many purchases the history has. */
+    /** Cuántas compras tiene el historial. */
     get orderCount(): number {
       return this.#history().length;
     }
 
-    /** How many redemptions there are. */
+    /** Cuántos canjes hay. */
     get redemptionCount(): number {
       return this.#redemptions.length;
     }
 
-    /** Picks a purchase of the history (the button of the row does it). */
+    /** Elige una compra del historial (lo hace el botón de la fila). */
     pickOrder(id: string): void {
       const orden = this.#history().find((candidate) => candidate.id === id);
       if (!orden) return;
@@ -263,7 +263,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    // ---- view ---------------------------------------------------------------
+    // ---- vista --------------------------------------------------------------
 
     override render(): Resultado | null {
       const cliente = this.#customer;
@@ -324,9 +324,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    // ---- private ------------------------------------------------------------
+    // ---- privado ------------------------------------------------------------
 
-    /** A purchase of the history (its date, its total and its state). */
+    /** Una compra del historial (su fecha, su total y su estado). */
     #orderTemplate(orden: CustomerOrder): Resultado {
       const fecha = formatDate(orden.date, this.locale);
       const total = this.#money(orden.total);
@@ -346,7 +346,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    /** A redemption (its coupon, its date and its value). */
+    /** Un canje (su cupón, su fecha y su valor). */
     #redemptionTemplate(canje: CustomerRedemption): Resultado {
       const anulado = canje.state.toLowerCase().startsWith('anulad') || canje.state.toLowerCase().startsWith('cancel');
       return html`
@@ -358,20 +358,20 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    /** The amount with its currency. */
+    /** El importe con su moneda. */
     #money(value: number): string {
       return formatCurrency(value, this.currency, this.locale, this.decimals);
     }
 
-    /** The purchases of the history of the customer that is shown (from the newest to the oldest). */
+    /** Las compras del historial del cliente que se muestra (de la más nueva a la más antigua). */
     #history(): CustomerOrder[] {
       if (!this.#customer) return [];
       return sortByDateDesc(ordersOf(this.#orders, this.#customer.id));
     }
 
-    // ---- the data ------------------------------------------------------------
+    // ---- los datos -----------------------------------------------------------
 
-    /** Starts: reads the database and, if there is nothing there, keeps the properties. */
+    /** Arranca: lee la base de datos y, si no hay nada allí, se queda con las propiedades. */
     async #start(): Promise<void> {
       const motor = await this.#openMotor();
       this.#motor = motor;
@@ -382,7 +382,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       await this.#read();
     }
 
-    /** Reads the database: the customer, its purchases and its redemptions. */
+    /** Lee la base de datos: el cliente, sus compras y sus canjes. */
     async #read(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
@@ -404,14 +404,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
           this.#fromDatabase = true;
         }
       } catch {
-        /* the database could not be read: the piece keeps the properties */
+        /* no se pudo leer la base de datos: la pieza se queda con las propiedades */
       }
       this.#loading = false;
       this.solicitarRender();
       this.#announce();
     }
 
-    /** Keeps the data of the properties (the seed). */
+    /** Conserva los datos de las propiedades (la semilla). */
     #applyProperties(): void {
       const cliente = normalizeCustomer(this.customerData);
       this.#customer = cliente;
@@ -422,7 +422,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#announce();
     }
 
-    /** The customer of the database: the one that is asked for, or the first one. */
+    /** El cliente de la base de datos: el que se pide, o el primero. */
     #pickCustomer(clientes: Row[]): CustomerData | null {
       const candidatos = clientes.map((fila) => customerOfRow(fila));
       if (!candidatos.length) return null;
@@ -431,7 +431,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return candidatos.find((candidato) => candidato.id === pedido) ?? null;
     }
 
-    /** Announces the loaded data. */
+    /** Anuncia los datos cargados. */
     #announce(): void {
       this.emit('iswc-customer-load', {
         customer: this.#customer?.id ?? '',
@@ -441,7 +441,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    /** Opens the DER engine (if the page does not bring it, the piece keeps the properties). */
+    /** Abre el motor de DER (si la página no lo trae, la pieza se queda con las propiedades). */
     async #openMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {

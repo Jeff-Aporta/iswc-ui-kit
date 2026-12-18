@@ -22,40 +22,40 @@ import {
 import css from 'iswc:css';
 
 /**
- * `<iswc-segment-picker>` — the audience picker: a customer group, a segment (with its criterion at hand) or
- * nobody.
+ * `<iswc-segment-picker>` — el selector de audiencia: un grupo de clientes, un segmento (con su criterio a
+ * mano) o nadie.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcFormControl`): states,
- * focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcFormControl`):
+ * estados, foco y eventos tipados.
  *
- * The data lives in the browser database (DER engine, by CDN with the pinned SHA); it is also read from the
- * properties `groups` and `segments`. The database wins when it has the data.
+ * Los datos viven en la base de datos del navegador (motor de DER, por CDN con el SHA fijado); también se leen
+ * de las propiedades `groups` y `segments`. La base de datos manda cuando tiene los datos.
  *
  *   <iswc-segment-picker criterion="segmento" base="iswc-demo-segmentos"></iswc-segment-picker>
  *
- * Attributes
- *   base        the browser database the picker reads (empty = only the properties).
- *   criterion   the kind of audience: `grupo`, `segmento` or `no-inclusivo`.
- *   value       the id of the chosen group or segment.
- *   search      the text that filters the list.
- *   groups      the groups (the seed when the database is empty).
- *   segments    the segments (the seed when the database is empty).
+ * Atributos
+ *   base        la base de datos del navegador que lee el selector (vacío = solo las propiedades).
+ *   criterion   el tipo de audiencia: `grupo`, `segmento` o `no-inclusivo`.
+ *   value       el id del grupo o del segmento elegido.
+ *   search      el texto que filtra la lista.
+ *   groups      los grupos (la semilla cuando la base de datos está vacía).
+ *   segments    los segmentos (la semilla cuando la base de datos está vacía).
  *
- * Properties
- *   selection   SegmentSelection | null — the audience that is chosen.
- *   criterionLabel string — the criterion that is at hand, in words.
- *   groupCount  number — how many groups there are.
- *   segmentCount number — how many segments there are.
+ * Propiedades
+ *   selection   SegmentSelection | null — la audiencia que está elegida.
+ *   criterionLabel string — el criterio que está a mano, en palabras.
+ *   groupCount  number — cuántos grupos hay.
+ *   segmentCount number — cuántos segmentos hay.
  *
- * Events
- *   iswc-segment-load   detail: { groups, segments, criterion } — the data was loaded.
- *   iswc-segment-change detail: { type, id, name, criterion } — the audience changed.
+ * Eventos
+ *   iswc-segment-load   detail: { groups, segments, criterion } — los datos se han cargado.
+ *   iswc-segment-change detail: { type, id, name, criterion } — cambió la audiencia.
  *
  * CSS parts: base, criteria, criterion-option, criterion-input, criterion-name, criterion, selection, options,
  *            search, search-label, list, option, option-input, option-name, option-detail, option-criterion, empty,
  *            note
- * Custom states: loading (it is reading the database), empty (there are no groups and no segments),
- *                selected (there is an audience chosen), no-inclusivo (nobody is included)
+ * Custom states: loading (está leyendo la base de datos), empty (no hay grupos ni segmentos),
+ *                selected (hay una audiencia elegida), no-inclusivo (no incluye a nadie)
  */
 (() => {
   registrarTerminos('es', {
@@ -73,10 +73,10 @@ import css from 'iswc:css';
     clientsOf: (count: number) => `${count} ${count === 1 ? 'cliente' : 'clientes'}`,
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const DER_SPECIFIER = '@der/navegador';
 
-  /** The customer groups (the same entity the testing page seeds). */
+  /** Los grupos de clientes (la misma entidad que la página de prueba siembra). */
   const ENTITY_GROUPS = {
     plural: 'grupo_cliente',
     singular: 'grupo_cliente',
@@ -90,7 +90,7 @@ import css from 'iswc:css';
     },
   };
 
-  /** The segments (the same entity the testing page seeds). */
+  /** Los segmentos (la misma entidad que la página de prueba siembra). */
   const ENTITY_SEGMENTS = {
     plural: 'segmento',
     singular: 'segmento',
@@ -103,13 +103,13 @@ import css from 'iswc:css';
     },
   };
 
-  /** The entities the piece reads (the same ones the testing page declares). */
+  /** Las entidades que lee la pieza (las mismas que declara la página de prueba). */
   const Entities = [ENTITY_GROUPS, ENTITY_SEGMENTS];
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** El mínimo del motor de DER que usa esta pieza (el motor del navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como un objeto plano). */
   type Row = Record<string, unknown>;
 
   class IswcSegmentPicker extends IswcFormControl {
@@ -118,48 +118,48 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    /** The browser database the picker reads (empty = only the properties). */
+    /** La base de datos del navegador que lee el selector (vacío = solo las propiedades). */
     @prop({ vacio: true }) accessor base = 'iswc-segment-picker';
 
-    /** The kind of audience that is at hand: a group, a segment or nobody. */
+    /** El tipo de audiencia que está a mano: un grupo, un segmento o nadie. */
     @prop({ enum: CRITERIOS }) accessor criterion: SegmentCriterion = 'grupo';
 
-    /** The id of the chosen group or segment (the form value). */
+    /** El id del grupo o del segmento elegido (el valor del formulario). */
     @prop({ attr: 'value', reflect: false, vacio: true }) accessor value = '';
 
-    /** The text that filters the list. */
+    /** El texto que filtra la lista. */
     @prop({ reflect: false }) accessor search = '';
 
-    /** The groups (the seed when the database is empty). */
+    /** Los grupos (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor groups: Partial<SegmentGroup>[] = [];
 
-    /** The segments (the seed when the database is empty). */
+    /** Los segmentos (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor segments: Partial<SegmentSegment>[] = [];
 
-    /** The groups (the model). */
+    /** Los grupos (el modelo). */
     #grupos: SegmentGroup[] = [];
 
-    /** The segments (the model). */
+    /** Los segmentos (el modelo). */
     #segmentos: SegmentSegment[] = [];
 
-    /** If the data comes from the database (then the properties do not change it). */
+    /** Si los datos vienen de la base de datos (entonces las propiedades no los cambian). */
     #fromDatabase = false;
 
-    /** If the piece is reading the database. */
+    /** Si la pieza está leyendo la base de datos. */
     #loading = false;
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
-    /** The value, the criterion and the search of the first paint (what `restablecer` restores). */
+    /** El valor, el criterio y la búsqueda del primer pintado (lo que restaura `restablecer`). */
     #initialValue = '';
     #initialCriterion: SegmentCriterion = 'grupo';
     #initialSearch = '';
 
-    /** The focus that is restored after the paint (the piece repaints the whole shadow). */
+    /** El foco que se restaura después del pintado (la pieza repinta todo el shadow). */
     #foco: { name: string; value: string } | null = null;
 
-    /** If the first paint already happened (the initial values are read once). */
+    /** Si el primer pintado ya ocurrió (los valores iniciales se leen una vez). */
     #init = false;
 
     override onConnected(): void {
@@ -186,23 +186,23 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#restoreFocus();
     }
 
-    /** The groups that arrive in the property: the database wins when it has the data. */
+    /** Los grupos que llegan por la propiedad: la base de datos manda cuando tiene los datos. */
     @watch('groups')
     onGroupsChanged(): void {
       if (this.#fromDatabase) return;
       this.#applyProperties();
     }
 
-    /** The segments that arrive in the property: the database wins when it has the data. */
+    /** Los segmentos que llegan por la propiedad: la base de datos manda cuando tiene los datos. */
     @watch('segments')
     onSegmentsChanged(): void {
       if (this.#fromDatabase) return;
       this.#applyProperties();
     }
 
-    // ---- public API --------------------------------------------------------
+    // ---- API pública -------------------------------------------------------
 
-    /** The audience that is chosen (a copy: the one who reads it does not touch the model). */
+    /** La audiencia que está elegida (una copia: quien lo lee no toca el modelo). */
     get selection(): SegmentSelection | null {
       if (isNoInclusivo(this.criterion)) {
         return { type: NO_INCLUSIVO, id: '', name: this.t('criterionNone'), criterion: this.t('noneNote') };
@@ -211,32 +211,32 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return elegida ? { ...elegida } : null;
     }
 
-    /** The criterion that is at hand, in words. */
+    /** El criterio que está a mano, en palabras. */
     get criterionLabel(): string {
       return this.#criterionLabel(criterionOf(this.criterion));
     }
 
-    /** How many groups there are. */
+    /** Cuántos grupos hay. */
     get groupCount(): number {
       return this.#grupos.length;
     }
 
-    /** How many segments there are. */
+    /** Cuántos segmentos hay. */
     get segmentCount(): number {
       return this.#segmentos.length;
     }
 
-    /** The groups that the search leaves (the ones that are shown). */
+    /** Los grupos que deja la búsqueda (los que se ven). */
     get visibleGroups(): SegmentGroup[] {
       return filterGroups(this.#grupos, this.search);
     }
 
-    /** The segments that the search leaves (the ones that are shown). */
+    /** Los segmentos que deja la búsqueda (los que se ven). */
     get visibleSegments(): SegmentSegment[] {
       return filterSegments(this.#segmentos, this.search);
     }
 
-    /** Chooses an audience (the group or the segment with that id) and avisa. */
+    /** Elige una audiencia (el grupo o el segmento con ese id) y avisa. */
     select(id: string): void {
       const elegido = id.trim();
       if (!elegido || elegido === this.value) return;
@@ -245,7 +245,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#announceChange();
     }
 
-    // ---- view ---------------------------------------------------------------
+    // ---- vista --------------------------------------------------------------
 
     override render(): Resultado | null {
       const criterio = criterionOf(this.criterion);
@@ -293,15 +293,15 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    // ---- the form -----------------------------------------------------------
+    // ---- el formulario ------------------------------------------------------
 
-    /** What the piece delivers to the form: the id of the audience (or «no inclusivo»). */
+    /** Lo que la pieza entrega al formulario: el id de la audiencia (o «no inclusivo»). */
     override valorFormulario(): string | null {
       if (isNoInclusivo(this.criterion)) return NO_INCLUSIVO;
       return this.value ? this.value : null;
     }
 
-    /** The form reset restores the audience of the first paint. */
+    /** El reinicio del formulario restaura la audiencia del primer pintado. */
     override restablecer(): void {
       this.criterion = this.#initialCriterion;
       this.value = this.#initialValue;
@@ -309,9 +309,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#announceChange();
     }
 
-    // ---- private ------------------------------------------------------------
+    // ---- privado ------------------------------------------------------------
 
-    /** One criterion of the picker (a radio of the group). */
+    /** Un criterio del selector (un radio del grupo). */
     #criterionTemplate(tipo: SegmentCriterion): Resultado {
       return html`
         <label class="criterion-option" part="criterion-option" data-criterion=${tipo}>
@@ -329,7 +329,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </label>`;
     }
 
-    /** One group of the list (with its detail and its criterion). */
+    /** Un grupo de la lista (con su detalle y su criterio). */
     #groupTemplate(grupo: SegmentGroup): Resultado {
       return html`
         <li class="option" part="option" data-id=${grupo.id}>
@@ -351,7 +351,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    /** One segment of the list (with its criterion at hand). */
+    /** Un segmento de la lista (con su criterio a mano). */
     #segmentTemplate(segmento: SegmentSegment): Resultado {
       return html`
         <li class="option" part="option" data-id=${segmento.id}>
@@ -372,14 +372,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    /** The criterion of a kind of audience, in words. */
+    /** El criterio de un tipo de audiencia, en palabras. */
     #criterionLabel(tipo: SegmentCriterion): string {
       if (tipo === 'segmento') return this.t('criterionSegment');
       if (tipo === NO_INCLUSIVO) return this.t('criterionNone');
       return this.t('criterionGroup');
     }
 
-    /** The criterion changed: the audience is chosen again (and the search is cleared). */
+    /** Cambia el criterio: la audiencia se vuelve a elegir (y la búsqueda se limpia). */
     #onCriterion = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       const criterio = criterionOf(input.value);
@@ -392,7 +392,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#announceChange();
     };
 
-    /** An audience of the list was chosen. */
+    /** Se eligió una audiencia de la lista. */
     #onSelect = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       const id = input.value;
@@ -403,14 +403,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#announceChange();
     };
 
-    /** The text of the search changed (the list is filtered). */
+    /** Cambia el texto de la búsqueda (se filtra la lista). */
     #onSearch = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       this.#recordFocus();
       this.search = input.value;
     };
 
-    /** Remembers the focus that the paint is going to lose. */
+    /** Recuerda el foco que el pintado va a perder. */
     #recordFocus(): void {
       const activo = this.shadowRoot?.activeElement as HTMLInputElement | null;
       if (!activo) {
@@ -420,7 +420,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#foco = { name: activo.name ?? '', value: activo.value ?? '' };
     }
 
-    /** Gives the focus back to the control that had it (the piece repaints the whole shadow). */
+    /** Devuelve el foco al control que lo tenía (la pieza repinta todo el shadow). */
     #restoreFocus(): void {
       const foco = this.#foco;
       this.#foco = null;
@@ -433,7 +433,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       destino?.focus();
     }
 
-    /** Avisa that the audience changed. */
+    /** Avisa de que la audiencia cambió. */
     #announceChange(): void {
       const seleccion = this.selection;
       this.emit('iswc-segment-change', {
@@ -444,9 +444,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    // ---- the data ------------------------------------------------------------
+    // ---- los datos -----------------------------------------------------------
 
-    /** Starts: reads the database and, if there is nothing there, keeps the properties. */
+    /** Arranca: lee la base de datos y, si no hay nada allí, se queda con las propiedades. */
     async #start(): Promise<void> {
       const motor = await this.#openMotor();
       this.#motor = motor;
@@ -457,7 +457,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       await this.#read();
     }
 
-    /** Reads the database: the groups and the segments. */
+    /** Lee la base de datos: los grupos y los segmentos. */
     async #read(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
@@ -477,14 +477,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
           this.#fromDatabase = true;
         }
       } catch {
-        /* the database could not be read: the piece keeps the properties */
+        /* no se pudo leer la base de datos: la pieza se queda con las propiedades */
       }
       this.#loading = false;
       this.solicitarRender();
       this.#announceLoad();
     }
 
-    /** Keeps the data of the properties (the seed). */
+    /** Conserva los datos de las propiedades (la semilla). */
     #applyProperties(): void {
       this.#grupos = normalizeGroups(this.groups);
       this.#segmentos = normalizeSegments(this.segments);
@@ -493,7 +493,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#announceLoad();
     }
 
-    /** Avisa that the data is loaded. */
+    /** Avisa de que los datos están cargados. */
     #announceLoad(): void {
       this.emit('iswc-segment-load', {
         groups: this.#grupos.length,
@@ -502,7 +502,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    /** Opens the DER engine (if the page does not bring it, the piece keeps the properties). */
+    /** Abre el motor de DER (si la página no lo trae, la pieza se queda con las propiedades). */
     async #openMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {

@@ -31,7 +31,7 @@ import css from 'iswc:css';
  * Slots
  *   start     contenido del panel inicial
  *   end       contenido del panel final
- *   divider   override del divisor (icono, handle custom)
+ *   divider   override del divisor (icono, handle personalizado)
  *
  * CSS Parts
  *   start, end, panel, divider
@@ -158,7 +158,7 @@ import css from 'iswc:css';
       this._syncDividerAria();
     }
 
-    // ---- public properties ----
+    // ---- propiedades públicas ----
 
     get position(): number {
       const v = parseFloat(this.getAttribute('position') ?? '');
@@ -271,7 +271,7 @@ import css from 'iswc:css';
       this.setAttribute('snap-threshold', String(n));
     }
 
-    // ---- private ----
+    // ---- privado ----
 
     /** aplica px → cache + attr + position% (sin pisar cache en attributeChanged) */
     _syncPositionFromPixels(px: number): void {
@@ -403,7 +403,7 @@ import css from 'iswc:css';
       d.tabIndex = this.disabled ? -1 : 0;
     }
 
-    // ---- drag ----
+    // ---- arrastre ----
 
     _handlePointerDown(event: PointerEvent): void {
       if (this.disabled || this.collapse) return;
@@ -450,7 +450,7 @@ import css from 'iswc:css';
       this._persistPrefs();
     }
 
-    // ---- keyboard ----
+    // ---- teclado ----
 
     _handleKeyDown(event: KeyboardEvent): void {
       if (this.disabled || this.collapse) return;

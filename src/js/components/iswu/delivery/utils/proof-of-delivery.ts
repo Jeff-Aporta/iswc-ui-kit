@@ -1,39 +1,39 @@
 // @contexto INDICE.md · src/components/delivery/README.md
 /**
- * proof-of-delivery.ts — the rules of the proof of a delivery (NO DOM): clean the code that is written, know if it
- * matches the expected one, and prepare the evidence (the photo) that is saved with the closed delivery.
+ * proof-of-delivery.ts — las reglas de la prueba de una entrega (NO DOM): limpiar el código que está escrito, saber
+ * si coincide con el esperado y preparar la evidencia (la foto) que se guarda con la entrega cerrada.
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas puedan comprobarlas sin navegador.
  */
 import { type ProofEvidence } from '../schemas.ts';
 
-/** How many digits the delivery code has. */
+/** Cuántos dígitos tiene el código de la entrega. */
 export const CODE_LENGTH = 4;
 
-/** The longest evidence that is saved in the browser database (the name is saved when the photo is longer). */
+/** La evidencia más larga que se guarda en la base de datos del navegador (si la foto es más larga se guarda el nombre). */
 export const MAX_EVIDENCE = 20000;
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de sobra). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
 /**
- * The code that is written, clean: only digits and never more than four.
- * ('1 2 3 4' and 1234 are the same code).
+ * El código que está escrito, limpio: solo dígitos y nunca más de cuatro.
+ * ('1 2 3 4' y 1234 son el mismo código).
  */
 export function normalizeCode(value: unknown): string {
   return str(value).replace(/\D/g, '').slice(0, CODE_LENGTH);
 }
 
-/** `true` when the code has the four digits it needs. */
+/** `true` cuando el código tiene los cuatro dígitos que necesita. */
 export function codeIsComplete(value: unknown): boolean {
   return normalizeCode(value).length === CODE_LENGTH;
 }
 
 /**
- * `true` when the code that is written is the expected one.
- * An expected code that is not a four-digit code never matches: without the expected code the delivery stays open.
+ * `true` cuando el código que está escrito es el esperado.
+ * Un código esperado que no sea de cuatro dígitos nunca coincide: sin el código esperado la entrega sigue abierta.
  */
 export function codeMatches(entered: unknown, expected: unknown): boolean {
   const esperado = normalizeCode(expected);
@@ -42,8 +42,8 @@ export function codeMatches(entered: unknown, expected: unknown): boolean {
 }
 
 /**
- * The photo of the evidence, clean: with its name, its type, its size and its URL (a URL or a data URL).
- * A photo that is not known (nothing) is `null`.
+ * La foto de la evidencia, limpia: con su nombre, su tipo, su tamaño y su URL (una URL o una data URL).
+ * Una foto que no se conoce (nada) es `null`.
  */
 export function normalizeEvidence(value: unknown): ProofEvidence | null {
   if (value == null) return null;
@@ -65,7 +65,7 @@ export function normalizeEvidence(value: unknown): ProofEvidence | null {
   };
 }
 
-/** The name of a photo that comes from a URL (the last piece of the path; a data URL has no name). */
+/** El nombre de una foto que viene de una URL (la última pieza de la ruta; una data URL no tiene nombre). */
 function nameOf(url: string): string {
   if (url.startsWith('data:')) return 'evidencia';
   const limpio = url.split('?')[0] ?? '';
@@ -75,7 +75,7 @@ function nameOf(url: string): string {
 }
 
 /**
- * What is saved in the browser database with the closed delivery: the photo (while it fits) and its name.
+ * Lo que se guarda en la base de datos del navegador con la entrega cerrada: la foto (mientras quepa) y su nombre.
  */
 export function evidenceForDb(evidence: ProofEvidence | null): { evidencia: string; evidenciaNombre: string } {
   if (!evidence) return { evidencia: '', evidenciaNombre: '' };

@@ -145,7 +145,7 @@ import { type ScrollerEvents } from './schemas.ts';
     }
     getViewport(): HTMLElement { return this.#viewport; }
 
-    // ---- private ----
+    // ---- privado ----
 
     #syncOrientation() {
       const o = this.orientation;

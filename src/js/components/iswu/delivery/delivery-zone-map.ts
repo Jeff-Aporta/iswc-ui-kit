@@ -19,37 +19,37 @@ import {
 import css from 'iswc:css';
 
 /**
- * `<iswc-delivery-zone-map>` — the map of the dispatch zones: the polygons of the zones, the tariff of each
- * one and the zone that is drawn (the chosen one).
+ * `<iswc-delivery-zone-map>` — el mapa de las zonas de despacho: los polígonos de las zonas, la tarifa de
+ * cada una y la zona que se dibuja (la elegida).
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`):
- * states, focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The zones live in the browser database (DER engine, by CDN with the pinned SHA); they are also read
- * from the property `zones`. The database wins when it has the data.
+ * Las zonas viven en la base de datos del navegador (motor de DER, por CDN con el SHA pinado); también se
+ * leen de la propiedad `zones`. La base de datos manda cuando tiene los datos.
  *
  *   <iswc-delivery-zone-map base="iswc-demo-zonas"></iswc-delivery-zone-map>
  *
- * Attributes
- *   base      the browser database the map reads (empty = only the property).
- *   zones     the zones, in JSON (the seed when the database is empty).
- *   selected  the identifier of the zone that is drawn (empty = none).
+ * Atributos
+ *   base      la base de datos del navegador que lee el mapa (vacío = solo la propiedad).
+ *   zones     las zonas, en JSON (la semilla cuando la base de datos está vacía).
+ *   selected  el identificador de la zona que se dibuja (vacío = ninguna).
  *
- * Properties
- *   zones     DeliveryZone[] — the zones of the map.
- *   base      string — the browser database.
- *   selected  string — the identifier of the zone that is drawn.
+ * Propiedades
+ *   zones     DeliveryZone[] — las zonas del mapa.
+ *   base      string — la base de datos del navegador.
+ *   selected  string — el identificador de la zona que se dibuja.
  *
  * Slots
- *   empty     what is painted when there are no zones.
+ *   empty     lo que se pinta cuando no hay zonas.
  *
- * Events
- *   iswc-zone-load    detail: { zones } — the map was loaded.
- *   iswc-zone-select  detail: { zone, name, tariff } — a zone was chosen and drawn.
+ * Eventos
+ *   iswc-zone-load    detail: { zones } — se cargó el mapa.
+ *   iswc-zone-select  detail: { zone, name, tariff } — se eligió una zona y se dibujó.
  *
  * CSS parts: base, mapa, lienzo, zonas, zona, poligono, etiqueta, panel, aviso, lista, fila, boton,
  *            nombre, tarifa, vacio
- * Custom states: loading (it is reading the database), empty (there are no zones), selected (a zone is drawn)
+ * Custom states: loading (está leyendo la base de datos), empty (no hay zonas), selected (se dibuja una zona)
  */
 (() => {
   registrarTerminos('es', {
@@ -64,10 +64,10 @@ import css from 'iswc:css';
     mapOfZones: (count: number) => `Mapa con ${count} zonas de despacho`,
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const SPECIFIER_DER = '@der/navegador';
 
-  /** The dispatch zones (the same ones the testing page seeds). */
+  /** Las zonas de despacho (las mismas que siembra la página de pruebas). */
   const ENTITY_ZONES = {
     plural: 'zona_despacho',
     singular: 'zona_despacho',
@@ -81,10 +81,10 @@ import css from 'iswc:css';
     },
   };
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como un objeto plano). */
   type Row = Record<string, unknown>;
 
   class IswcDeliveryZoneMap extends IswcReactive {
@@ -93,28 +93,28 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    /** The zones of the map (the seed when the database is empty). */
+    /** Las zonas del mapa (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor zones: Partial<DeliveryZone>[] = [];
 
-    /** The browser database the map reads (empty = only the property). */
+    /** La base de datos del navegador que lee el mapa (vacío = solo la propiedad). */
     @prop({ vacio: true }) accessor base = DEFAULT_BASE;
 
-    /** The identifier of the zone that is drawn (empty = none). */
+    /** El identificador de la zona que se dibuja (vacío = ninguna). */
     @prop() accessor selected = '';
 
-    /** The zones that are shown. */
+    /** Las zonas que se muestran. */
     #zones: DeliveryZone[] = [];
 
-    /** If the piece is reading the database. */
+    /** Si la pieza está leyendo la base de datos. */
     #loading = false;
 
-    /** If the data comes from the database (then the property does not change it). */
+    /** Si los datos vienen de la base de datos (entonces la propiedad no los cambia). */
     #fromDatabase = false;
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
-    /** What the live region announces (the zone that was chosen). */
+    /** Lo que anuncia la región en vivo (la zona que se eligió). */
     #noticeText = '';
 
     override onConnected(): void {
@@ -132,7 +132,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.estado('selected', !!this.selectedZone);
     }
 
-    /** The zones that arrive in the property (the database wins when it has the data). */
+    /** Las zonas que llegan en la propiedad (manda la base de datos cuando tiene los datos). */
     @watch('zones')
     onZonesChanged(): void {
       if (this.#fromDatabase) return;
@@ -140,27 +140,27 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.solicitarRender();
     }
 
-    /** The zone that is drawn (it changes the map). */
+    /** La zona que se dibuja (cambia el mapa). */
     @watch('selected')
     onSelectedChanged(): void {
       this.solicitarRender();
     }
 
-    // ---- public API ---------------------------------------------------------
+    // ---- API pública ---------------------------------------------------------
 
-    /** The zones that are shown (a copy: the one who reads it does not touch the model). */
+    /** Las zonas que se muestran (una copia: quien lo lee no toca el modelo). */
     get zonesOfMap(): DeliveryZone[] {
       return this.#zones.map((zona) => ({ ...zona, points: zona.points.map((punto) => ({ ...punto })) }));
     }
 
-    /** The zone that is drawn (or `null`). */
+    /** La zona que se dibuja (o `null`). */
     get selectedZone(): DeliveryZone | null {
       const zona = zoneById(this.#zones, this.selected);
       if (!zona) return null;
       return { ...zona, points: zona.points.map((punto) => ({ ...punto })) };
     }
 
-    /** Chooses a zone and draws it (the click on the map and the buttons of the list do it). */
+    /** Elige una zona y la dibuja (lo hacen el clic en el mapa y los botones de la lista). */
     selectZone(zoneId: string): void {
       const zona = zoneById(this.#zones, zoneId);
       if (!zona) return;
@@ -170,12 +170,12 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-zone-select', { zone: zona.id, name: zona.name, tariff: zona.tariff });
     }
 
-    /** `true` when there are no zones. */
+    /** `true` cuando no hay zonas. */
     get empty(): boolean {
       return this.#zones.length === 0;
     }
 
-    // ---- view ---------------------------------------------------------------
+    // ---- vista ---------------------------------------------------------------
 
     override render(): Resultado | null {
       const zonas = this.#zones;
@@ -200,9 +200,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    // ---- private -------------------------------------------------------------
+    // ---- privados -------------------------------------------------------------
 
-    /** The polygons of the map (the chosen one goes the last, so it is drawn on top). */
+    /** Los polígonos del mapa (la elegida va la última, así se dibuja encima). */
     #mapTemplate(): Resultado {
       const zonas = drawableZones(this.#zones, this.selected);
       return svg`
@@ -211,7 +211,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </g>`;
     }
 
-    /** A zone of the map (its polygon, its name and its tariff). */
+    /** Una zona del mapa (su polígono, su nombre y su tarifa). */
     #polygonTemplate(zona: DeliveryZone): Resultado {
       const centro = centroid(zona.points);
       const puntos = pointsAttribute(zona.points);
@@ -223,7 +223,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </g>`;
     }
 
-    /** A zone of the list (its name, its tariff and the button that draws it). */
+    /** Una zona de la lista (su nombre, su tarifa y el botón que la dibuja). */
     #rowTemplate(zona: DeliveryZone, elegida: string): Resultado {
       const isChosen = zona.id === elegida;
       return html`
@@ -235,9 +235,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    // ---- the data ------------------------------------------------------------
+    // ---- los datos ------------------------------------------------------------
 
-    /** Starts: reads the database and, if there is nothing there, keeps the property. */
+    /** Arranca: lee la base de datos y, si no hay nada allí, conserva la propiedad. */
     async #start(): Promise<void> {
       const motor = await this.#openEngine();
       this.#motor = motor;
@@ -248,7 +248,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       await this.#read();
     }
 
-    /** Reads the zones of the database. */
+    /** Lee las zonas de la base de datos. */
     async #read(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
@@ -262,14 +262,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         this.#zones = normalizeZones(filas.map((fila) => this.#zoneOfRow(fila)));
         this.#fromDatabase = this.#zones.length > 0;
       } catch {
-        /* the database could not be read: the map keeps the property */
+        /* no se pudo leer la base de datos: el mapa conserva la propiedad */
       }
       this.#loading = false;
       this.solicitarRender();
       this.emit('iswc-zone-load', { zones: this.#zones.length });
     }
 
-    /** Keeps the data of the property (the seed). */
+    /** Conserva los datos de la propiedad (la semilla). */
     #applyProperty(): void {
       this.#zones = normalizeZones(this.zones);
       this.#loading = false;
@@ -277,7 +277,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-zone-load', { zones: this.#zones.length });
     }
 
-    /** Opens the DER engine (if the page does not bring it, the map keeps the property). */
+    /** Abre el motor de DER (si la página no lo trae, el mapa conserva la propiedad). */
     async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
@@ -291,7 +291,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** A zone of a row of the database. */
+    /** Una zona de una fila de la base de datos. */
     #zoneOfRow(fila: Row): Partial<DeliveryZone> {
       return {
         id: String(fila['id'] ?? ''),
@@ -301,7 +301,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       };
     }
 
-    /** The polygon of a row (it comes as text with the points). */
+    /** El polígono de una fila (llega como texto con los puntos). */
     #pointsOfText(texto: string): unknown {
       if (!texto) return [];
       try {

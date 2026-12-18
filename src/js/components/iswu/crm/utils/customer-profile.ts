@@ -1,30 +1,30 @@
 // @contexto INDICE.md · src/js/components/iswu/crm/README.md
 /**
- * customer-profile.ts — the rules of the customer profile (NO DOM): clean the customer, its purchases and its
- * redemptions, keep only what belongs to the customer, sort the history from the newest and add up the
- * accumulated value (the orders that do not count do not add up).
+ * customer-profile.ts — las reglas de la ficha del cliente (SIN DOM): limpiar el cliente, sus compras y sus
+ * canjes, quedarse solo con lo que es del cliente, ordenar el historial del más nuevo al más antiguo y sumar el
+ * valor acumulado (las órdenes que no cuentan no suman).
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas las comprueben sin navegador.
  */
 import { type CustomerData, type CustomerOrder, type CustomerRedemption } from '../schemas.ts';
 
-/** The states of an order that DO NOT count for the accumulated value. */
+/** Los estados de una orden que NO cuentan para el valor acumulado. */
 export const ORDERS_VOIDED = ['anulada', 'anulado', 'cancelada', 'cancelado', 'reembolsada', 'reembolsado'] as const;
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de más). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
-/** A number (zero when it is not a number). */
+/** Un número (cero cuando no es un número). */
 function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
 /**
- * The customer, clean: it comes as an object or as the JSON text of an object.
- * A customer without a name and without an id does not exist.
+ * El cliente, limpio: llega como un objeto o como el texto JSON de un objeto.
+ * Un cliente sin nombre y sin id no existe.
  */
 export function normalizeCustomer(raw: unknown): CustomerData | null {
   let fuente = raw;
@@ -53,7 +53,7 @@ export function normalizeCustomer(raw: unknown): CustomerData | null {
   };
 }
 
-/** The customer of a row of the database. */
+/** El cliente de una fila de la base de datos. */
 export function customerOfRow(fila: Record<string, unknown>): CustomerData {
   return {
     id: str(fila['id']),
@@ -66,7 +66,7 @@ export function customerOfRow(fila: Record<string, unknown>): CustomerData {
   };
 }
 
-/** The order of a row of the database. */
+/** La orden de una fila de la base de datos. */
 export function orderOfRow(fila: Record<string, unknown>): CustomerOrder {
   return {
     id: str(fila['id']),
@@ -77,7 +77,7 @@ export function orderOfRow(fila: Record<string, unknown>): CustomerOrder {
   };
 }
 
-/** The redemption of a row of the database. */
+/** El canje de una fila de la base de datos. */
 export function redemptionOfRow(fila: Record<string, unknown>): CustomerRedemption {
   return {
     id: str(fila['id']),
@@ -90,8 +90,8 @@ export function redemptionOfRow(fila: Record<string, unknown>): CustomerRedempti
 }
 
 /**
- * The orders, clean: they come as an array or as the JSON text of an array.
- * An order without an id does not exist and the order that is repeated keeps only the first one.
+ * Las órdenes, limpias: llegan como un arreglo o como el texto JSON de un arreglo.
+ * Una orden sin id no existe y la orden repetida se queda solo con la primera.
  */
 export function normalizeOrders(raw: unknown): CustomerOrder[] {
   let lista = raw;
@@ -125,8 +125,8 @@ export function normalizeOrders(raw: unknown): CustomerOrder[] {
 }
 
 /**
- * The redemptions, clean: they come as an array or as the JSON text of an array.
- * A redemption without an id does not exist and the one that is repeated keeps only the first one.
+ * Los canjes, limpios: llegan como un arreglo o como el texto JSON de un arreglo.
+ * Un canje sin id no existe y el repetido se queda solo con el primero.
  */
 export function normalizeRedemptions(raw: unknown): CustomerRedemption[] {
   let lista = raw;
@@ -160,26 +160,26 @@ export function normalizeRedemptions(raw: unknown): CustomerRedemption[] {
   return out;
 }
 
-/** `true` when the order does NOT count for the accumulated value (it was annulled or cancelled). */
+/** `true` cuando la orden NO cuenta para el valor acumulado (fue anulada o cancelada). */
 export function orderCounts(state: unknown): boolean {
   return !ORDERS_VOIDED.includes(str(state).toLowerCase() as (typeof ORDERS_VOIDED)[number]);
 }
 
-/** The orders of a customer (the ones of other customers do not come). */
+/** Las órdenes de un cliente (las de otros clientes no vienen). */
 export function ordersOf(orders: readonly CustomerOrder[], customerId: string): CustomerOrder[] {
   const id = str(customerId);
   if (!id) return [];
   return orders.filter((orden) => orden.customerId === id);
 }
 
-/** The redemptions of a customer (the ones of other customers do not come). */
+/** Los canjes de un cliente (los de otros clientes no vienen). */
 export function redemptionsOf(redemptions: readonly CustomerRedemption[], customerId: string): CustomerRedemption[] {
   const id = str(customerId);
   if (!id) return [];
   return redemptions.filter((canje) => canje.customerId === id);
 }
 
-/** The history from the newest to the oldest (the ones without date go last). */
+/** El historial del más nuevo al más antiguo (los que no tienen fecha van al final). */
 export function sortByDateDesc<T extends { date: string }>(lista: readonly T[]): T[] {
   return [...lista].sort((a, b) => {
     if (!a.date && !b.date) return 0;
@@ -190,20 +190,19 @@ export function sortByDateDesc<T extends { date: string }>(lista: readonly T[]):
 }
 
 /**
- * The accumulated value: the sum of the totals of the orders that count (the annulled or cancelled ones do not
- * count).
+ * El valor acumulado: la suma de los totales de las órdenes que cuentan (las anuladas o canceladas no cuentan).
  */
 export function accumulatedValue(orders: readonly CustomerOrder[]): number {
   return orders.filter((orden) => orderCounts(orden.state)).reduce((total, orden) => total + orden.total, 0);
 }
 
-/** The value of the redemptions that count (the annulled ones do not count). */
+/** El valor de los canjes que cuentan (los anulados no cuentan). */
 export function redeemedValue(redemptions: readonly CustomerRedemption[]): number {
   return redemptions.filter((canje) => !ORDERS_VOIDED.includes(canje.state.toLowerCase() as (typeof ORDERS_VOIDED)[number]))
     .reduce((total, canje) => total + canje.value, 0);
 }
 
-/** The date of a day, as the day and the month (the year too when it is not the current one). */
+/** La fecha de un día, con el día y el mes (y el año cuando no es el actual). */
 export function formatDate(value: unknown, locale: string, now = new Date()): string {
   const texto = str(value);
   if (!texto) return '';

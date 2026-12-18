@@ -22,7 +22,7 @@ import { type PinInputEvents } from './schemas.ts';
  *   autocomplete one-time-code | numeric
  *
  * Slots
- *   (default)  — hijos ignorados (este componente es self-contained).
+ *   (default)  — hijos ignorados (este componente es autocontenido).
  *
  * Eventos
  *   iswc-pin-change  detail: { value, index }
@@ -80,7 +80,7 @@ import { type PinInputEvents } from './schemas.ts';
       if (!this.hasAttribute('type')) this.setAttribute('type', 'number');
       this.#render();
       this.#hiddenInput.addEventListener('input', this.#onHiddenInput = (): void => {
-        // write-only sync
+        // sincronización de solo escritura
         this.#hiddenInput.value = '';
       });
       this.#cells.addEventListener('click', this.#onSlotClick = (e: PointerEvent): void => {
@@ -143,7 +143,7 @@ import { type PinInputEvents } from './schemas.ts';
       this.#focusIndex(0);
     }
 
-    // ---- private ----
+    // ---- privado ----
 
     #listenOtp(): void {
       this.#otpAbort?.abort();
@@ -173,7 +173,7 @@ import { type PinInputEvents } from './schemas.ts';
       const t = this.#type();
       const placeholder = this.getAttribute('placeholder') || '';
       const mask = this.hasAttribute('mask');
-      // Ensure values array length.
+      // Asegura el largo del arreglo de valores.
       while (this.#values.length < len) this.#values.push('');
       if (this.#values.length > len) this.#values = this.#values.slice(0, len);
       this.#cells.innerHTML = '';

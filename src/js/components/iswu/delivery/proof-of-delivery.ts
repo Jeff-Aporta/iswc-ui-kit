@@ -14,42 +14,43 @@ import {
 } from './utils/proof-of-delivery.js';
 
 /**
- * `<iswc-proof-of-delivery>` — the proof of a delivery: it asks for the four-digit code the client gives, admits a
- * photo as evidence and closes the delivery ONLY when the code matches the expected one.
+ * `<iswc-proof-of-delivery>` — la prueba de una entrega: pide el código de cuatro dígitos que da el cliente,
+ * admite una foto como evidencia y cierra la entrega SOLO cuando el código coincide con el esperado.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`): states,
- * focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The code is written in `<iswc-pin-input>` and the photo in `<iswc-file-input>` (the two are re-used, not
- * re-implemented). The closed delivery is saved in the browser database (DER engine, by CDN with the pinned SHA).
+ * El código se escribe en `<iswc-pin-input>` y la foto en `<iswc-file-input>` (los dos se reutilizan, no se
+ * reimplementan). La entrega cerrada se guarda en la base de datos del navegador (motor DER, por CDN con el
+ * SHA fijado).
  *
  *   <iswc-proof-of-delivery order="P-1" code="4821" base="iswc-demo-proof"></iswc-proof-of-delivery>
  *
- * Attributes
- *   order        the delivery (the id of the order that is being delivered).
- *   code         the expected code (four digits): the one the client gives.
- *   base         the browser database where the closed delivery is saved (empty = nothing is saved).
- *   photo        the photo of the evidence (a URL or a data URL): it can also come from the file input.
- *   require-photo  the photo is needed to close the delivery.
+ * Atributos
+ *   order        la entrega (el id del pedido que se está entregando).
+ *   code         el código esperado (cuatro dígitos): el que da el cliente.
+ *   base         la base de datos del navegador donde se guarda la entrega cerrada (vacío = no se guarda nada).
+ *   photo        la foto de la evidencia (una URL o una data URL): también puede venir del campo de archivo.
+ *   require-photo  la foto hace falta para cerrar la entrega.
  *
- * Properties
- *   order        string — the delivery.
- *   code         string — the expected code.
- *   base         string — the browser database.
- *   photo        string — the photo of the evidence.
- *   requirePhoto boolean — the photo is needed to close the delivery.
- *   verified     boolean — the delivery is closed.
- *   evidence     ProofEvidence | null — the photo that proves the delivery.
- *   status       ProofStatus — how the proof stands.
+ * Propiedades
+ *   order        string — la entrega.
+ *   code         string — el código esperado.
+ *   base         string — la base de datos del navegador.
+ *   photo        string — la foto de la evidencia.
+ *   requirePhoto boolean — la foto hace falta para cerrar la entrega.
+ *   verified     boolean — la entrega está cerrada.
+ *   evidence     ProofEvidence | null — la foto que prueba la entrega.
+ *   status       ProofStatus — cómo está la prueba.
  *
- * Events
- *   iswc-proof-verified  detail: { order, code, photo } — the code matched and the delivery closed.
- *   iswc-proof-rejected  detail: { order, code } — the code did not match (the delivery stays open).
- *   iswc-proof-photo     detail: { photo, name } — a photo of evidence was attached.
+ * Eventos
+ *   iswc-proof-verified  detail: { order, code, photo } — el código coincidió y la entrega se cerró.
+ *   iswc-proof-rejected  detail: { order, code } — el código no coincidió (la entrega sigue abierta).
+ *   iswc-proof-photo     detail: { photo, name } — se adjuntó una foto de evidencia.
  *
  * CSS parts: base, code, photo, preview, status
- * Custom states: verified (the delivery is closed), rejected (the code did not match),
- *                waiting-photo (the code matched but the photo is missing), saving (it is saving)
+ * Custom states: verified (la entrega está cerrada), rejected (el código no coincidió),
+ *                waiting-photo (el código coincidió pero falta la foto), saving (está guardando)
  */
 (() => {
   registrarTerminos('es', {
@@ -65,10 +66,10 @@ import {
     evidenceOf: (name: string) => `Evidencia: ${name}`,
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** Al motor de DER se le pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const SPECIFIER_DER = '@der/navegador';
 
-  /** The closed deliveries (the same entity the testing page declares). */
+  /** Las entregas cerradas (la misma entidad que declara la página de prueba). */
   const ENTITY_DELIVERIES = {
     plural: 'entrega',
     singular: 'entrega',
@@ -85,10 +86,10 @@ import {
     },
   };
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** El mínimo del motor de DER que usa esta pieza (el motor del navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como objeto plano). */
   type Row = Record<string, unknown>;
 
   const TEMPLATE = document.createElement('template');
@@ -109,52 +110,52 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override template = TEMPLATE;
 
-    /** The delivery (the id of the order that is being delivered). */
+    /** La entrega (el id del pedido que se está entregando). */
     @prop({ vacio: true }) accessor order = '';
 
-    /** The expected code (the four digits the client gives). */
+    /** El código esperado (los cuatro dígitos que da el cliente). */
     @prop({ vacio: true }) accessor code = '';
 
-    /** The browser database where the closed delivery is saved (empty = nothing is saved). */
+    /** La base de datos del navegador donde se guarda la entrega cerrada (vacío = no se guarda nada). */
     @prop({ vacio: true }) accessor base = 'iswc-proof-of-delivery';
 
-    /** The photo of the evidence (a URL or a data URL). */
+    /** La foto de la evidencia (una URL o una data URL). */
     @prop({ vacio: true, reflect: false }) accessor photo = '';
 
-    /** The photo is needed to close the delivery. */
+    /** La foto hace falta para cerrar la entrega. */
     @prop({ type: 'bool', attr: 'require-photo', reflect: false }) accessor requirePhoto = false;
 
-    /** How the proof stands. */
+    /** Cómo está la prueba. */
     @state() accessor status: ProofStatus = 'pending';
 
-    /** The code that is written. */
+    /** El código que está escrito. */
     #codigo = '';
 
-    /** The photo that proves the delivery. */
+    /** La foto que prueba la entrega. */
     #evidence: ProofEvidence | null = null;
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
-    /** If the piece is saving the closed delivery. */
+    /** Si la pieza está guardando la entrega cerrada. */
     #saving = false;
 
-    /** The pin of the code. */
+    /** El pin del código. */
     get #pin(): HTMLElement | null {
       return this.shadowRoot?.querySelector('iswc-pin-input') ?? null;
     }
 
-    /** The field of the photo. */
+    /** El campo de la foto. */
     get #file(): HTMLElement | null {
       return this.shadowRoot?.querySelector('iswc-file-input') ?? null;
     }
 
-    /** The line of the status. */
+    /** La línea del estado. */
     get #status(): HTMLElement | null {
       return this.shadowRoot?.querySelector('.status') ?? null;
     }
 
-    /** The preview of the photo. */
+    /** La vista previa de la foto. */
     get #preview(): HTMLImageElement | null {
       return this.shadowRoot?.querySelector('.preview') ?? null;
     }
@@ -174,29 +175,29 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.#syncPreview();
     }
 
-    // ---- public API ---------------------------------------------------------
+    // ---- API pública -------------------------------------------------------
 
-    /** `true` when the delivery is closed (the code matched). */
+    /** `true` cuando la entrega está cerrada (el código coincidió). */
     get verified(): boolean {
       return this.status === 'verified';
     }
 
-    /** The photo that proves the delivery (a copy). */
+    /** La foto que prueba la entrega (una copia). */
     get evidence(): ProofEvidence | null {
       return this.#evidence ? { ...this.#evidence } : null;
     }
 
-    /** The code that is written (a copy of the four digits). */
+    /** El código que está escrito (una copia de los cuatro dígitos). */
     get writtenCode(): string {
       return this.#codigo;
     }
 
-    /** Writes the code (the same as typing it in the pin) and checks it. */
+    /** Escribe el código (lo mismo que teclearlo en el pin) y lo comprueba. */
     async writeCode(value: string): Promise<void> {
       await this.#evaluar(value);
     }
 
-    /** Attaches the photo of the evidence (the same as choosing it in the file input). */
+    /** Adjunta la foto de la evidencia (lo mismo que elegirla en el campo de archivo). */
     async attachPhoto(value: unknown): Promise<void> {
       const evidencia = normalizeEvidence(value);
       this.#evidence = evidencia;
@@ -206,9 +207,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       if (evidencia) await this.#evaluar(this.#codigo);
     }
 
-    // ---- the fields ---------------------------------------------------------
+    // ---- los campos ---------------------------------------------------------
 
-    /** Puts the labels and the limits in the fields (the code of four digits, the photo). */
+    /** Pone las etiquetas y los límites en los campos (el código de cuatro dígitos, la foto). */
     #syncFields(): void {
       const pin = this.#pin;
       if (pin) {
@@ -223,7 +224,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** Listens to the two fields (the code and the photo). */
+    /** Escucha los dos campos (el código y la foto). */
     #listen(): void {
       const root = this.shadowRoot;
       if (!root) return;
@@ -245,13 +246,13 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    /** Reads a chosen file (the photo of the evidence). */
+    /** Lee un archivo elegido (la foto de la evidencia). */
     async #leerArchivo(archivo: File): Promise<void> {
       const url = await this.#leerComoUrl(archivo);
       await this.attachPhoto({ name: archivo.name, type: archivo.type, size: archivo.size, url });
     }
 
-    /** The file as a data URL (so the evidence can be saved and shown). */
+    /** El archivo como data URL (para que la evidencia se pueda guardar y mostrar). */
     #leerComoUrl(archivo: File): Promise<string> {
       return new Promise((resolve) => {
         try {
@@ -265,9 +266,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       });
     }
 
-    // ---- the check ----------------------------------------------------------
+    // ---- la comprobación ------------------------------------------------------
 
-    /** Checks the code that is written: the delivery closes only when it matches the expected one. */
+    /** Comprueba el código que está escrito: la entrega se cierra solo cuando coincide con el esperado. */
     async #evaluar(valor: string): Promise<void> {
       const escrito = normalizeCode(valor);
       this.#codigo = escrito;
@@ -299,7 +300,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-proof-verified', { order: this.order, code: escrito, photo: this.#evidence?.url ?? '' });
     }
 
-    /** The message that is shown (the status of the proof). */
+    /** El mensaje que se muestra (el estado de la prueba). */
     #mensaje(): string {
       if (this.status === 'verified') return this.t('verified');
       if (this.status === 'rejected') return this.t('mismatch');
@@ -308,7 +309,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return this.t('waiting');
     }
 
-    /** Puts the message in the status line. */
+    /** Pone el mensaje en la línea del estado. */
     #syncStatus(): void {
       const status = this.#status;
       if (!status) return;
@@ -316,7 +317,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       status.dataset['status'] = this.status;
     }
 
-    /** Shows the preview of the photo (and says which file it is). */
+    /** Muestra la vista previa de la foto (y dice qué archivo es). */
     #syncPreview(): void {
       const preview = this.#preview;
       if (!preview) return;
@@ -331,9 +332,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       preview.alt = this.t('evidenceOf', evidencia.name);
     }
 
-    // ---- the data ------------------------------------------------------------
+    // ---- los datos ------------------------------------------------------------
 
-    /** Reads the closed delivery (the one that is already saved). */
+    /** Lee la entrega cerrada (la que ya está guardada). */
     async #readClose(): Promise<void> {
       const motor = await this.#abrirMotor();
       if (!motor) return;
@@ -347,11 +348,11 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         this.status = 'verified';
         this.solicitarRender();
       } catch {
-        /* the database could not be read: the piece keeps what it has */
+        /* la base de datos no se pudo leer: la pieza se queda con lo que hay */
       }
     }
 
-    /** Saves the closed delivery in the browser database. */
+    /** Guarda la entrega cerrada en la base de datos del navegador. */
     async #guardar(): Promise<void> {
       const motor = await this.#abrirMotor();
       if (!motor) return;
@@ -374,19 +375,19 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         if (existe) await motor.actualizar?.(ENTITY_DELIVERIES.plural, id, datos);
         else await motor.insertar?.(ENTITY_DELIVERIES.plural, datos);
       } catch {
-        /* the delivery could not be saved: the event still says that the code matched */
+        /* la entrega no se pudo guardar: el evento sigue diciendo que el código coincidió */
       } finally {
         this.#saving = false;
         this.solicitarRender();
       }
     }
 
-    /** The id of the closed delivery (the one of the order). */
+    /** El id de la entrega cerrada (el del pedido). */
     #id(): string {
       return this.order || 'entrega';
     }
 
-    /** Opens the DER engine (if the page does not bring it, the piece keeps working without the database). */
+    /** Abre el motor de DER (si la página no lo trae, la pieza sigue funcionando sin la base de datos). */
     async #abrirMotor(): Promise<Engine | null> {
       if (this.#motor) return this.#motor;
       if (!this.base) return null;

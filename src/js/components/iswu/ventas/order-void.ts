@@ -22,7 +22,7 @@ import { saveVoid, readVoid } from './utils/order-void-der.js';
 
 /**
  * `<iswc-order-void>` — anula una orden cerrada y reinicia sus pagos: pide un motivo OBLIGATORIO, avisa de
- * lo que va a pasar y deja la orden anulada con sus pagos en pending (para volver a cobrarlos).
+ * lo que va a pasar y deja la orden anulada con sus pagos en pendiente (para volver a cobrarlos).
  *
  * Es un Web Component vanilla con Shadow DOM, sobre el molde reactivo del kit (`IswcReactive`): estados,
  * foco y eventos tipados.
@@ -149,7 +149,7 @@ import { saveVoid, readVoid } from './utils/order-void-der.js';
       this.estado('guardando', this.guardando);
     }
 
-    // ---- public API ---------------------------------------------------------
+    // ---- API pública --------------------------------------------------------
 
     /** La orden que se ve ahora (la que pone la app). */
     get orderCurrent(): { id: string; estado: string; total: number } {
@@ -216,7 +216,7 @@ import { saveVoid, readVoid } from './utils/order-void-der.js';
       });
     }
 
-    // ---- the view ------------------------------------------------------------
+    // ---- la vista ------------------------------------------------------------
 
     override render(): Resultado | null {
       const orden = this.orderCurrent;
@@ -259,7 +259,7 @@ import { saveVoid, readVoid } from './utils/order-void-der.js';
         </div>`;
     }
 
-    // ---- the parts of the view -----------------------------------------------
+    // ---- las partes de la vista ----------------------------------------------
 
     /** La fila de un pago (la forma, el importe y el estado). */
     #templatePayment(pago: Pago): Resultado {
@@ -313,7 +313,7 @@ import { saveVoid, readVoid } from './utils/order-void-der.js';
       return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
-    // ---- the fields ----------------------------------------------------------
+    // ---- los campos ----------------------------------------------------------
 
     /** Escucha el motivo que se escribe. */
     #escuchar(): void {
@@ -336,7 +336,7 @@ import { saveVoid, readVoid } from './utils/order-void-der.js';
       campo?.focus?.();
     }
 
-    // ---- the data -------------------------------------------------------------
+    // ---- los datos ------------------------------------------------------------
 
     /** Los pagos que pone la app (a la lista que se ve). */
     @watch('pagos')

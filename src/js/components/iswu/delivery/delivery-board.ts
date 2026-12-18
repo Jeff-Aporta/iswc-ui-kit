@@ -19,45 +19,46 @@ import {
 import css from 'iswc:css';
 
 /**
- * `<iswc-delivery-board>` — the delivery tray: one column per state (received, preparing, on the way,
- * delivered), with the channel of every order and the automatic acceptance of the ones that arrive.
+ * `<iswc-delivery-board>` — la bandeja del reparto: una columna por estado (received, preparing, on the way,
+ * delivered), con el canal de cada pedido y la aceptación automática de los que llegan.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`):
- * states, focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The orders and their items live in the browser database (DER engine, by CDN with the pinned SHA); they
- * are also read from the properties `orders` and `items`. The database wins when it has the data.
+ * Los pedidos y sus ítems viven en la base de datos del navegador (motor de DER, por CDN con el SHA
+ * pinado); también se leen de las propiedades `orders` e `items`. La base de datos manda cuando tiene los
+ * datos.
  *
  *   <iswc-delivery-board base="iswc-demo-delivery" accept-mode="auto"></iswc-delivery-board>
  *
- * Attributes
- *   base        the browser database the tray reads (empty = only the properties).
- *   orders      the orders, in JSON (the seed when the database is empty).
- *   items       the items of the orders, in JSON (the seed when the database is empty).
- *   accept-mode how the orders are accepted: `auto` (when they arrive) or `manual` (by hand).
- *   channel     the channel to show (empty = every channel).
+ * Atributos
+ *   base        la base de datos del navegador que lee la bandeja (vacío = solo las propiedades).
+ *   orders      los pedidos, en JSON (la semilla cuando la base de datos está vacía).
+ *   items       los ítems de los pedidos, en JSON (la semilla cuando la base de datos está vacía).
+ *   accept-mode cómo se aceptan los pedidos: `auto` (cuando llegan) o `manual` (a mano).
+ *   channel     el canal que se muestra (vacío = todos los canales).
  *
- * Properties
- *   orders      DeliveryOrder[] — the orders of the tray.
- *   items       DeliveryItem[] — the items of the orders.
- *   base        string — the browser database.
- *   acceptMode  AcceptMode — how the orders are accepted.
- *   channel     string — the channel that is shown.
+ * Propiedades
+ *   orders      DeliveryOrder[] — los pedidos de la bandeja.
+ *   items       DeliveryItem[] — los ítems de los pedidos.
+ *   base        string — la base de datos del navegador.
+ *   acceptMode  AcceptMode — cómo se aceptan los pedidos.
+ *   channel     string — el canal que se muestra.
  *
  * Slots
- *   empty      what is painted when there are no orders.
- *   column     what is painted under the header of each column.
+ *   empty      lo que se pinta cuando no hay pedidos.
+ *   column     lo que se pinta bajo la cabecera de cada columna.
  *
- * Events
- *   iswc-delivery-load      detail: { orders } — the tray was loaded.
- *   iswc-delivery-accepted  detail: { order, channel, auto } — an order was accepted.
- *   iswc-delivery-moved     detail: { order, from, to } — an order changed of state.
- *   iswc-delivery-delivered detail: { order, code } — an order was delivered.
+ * Eventos
+ *   iswc-delivery-load      detail: { orders } — se cargó la bandeja.
+ *   iswc-delivery-accepted  detail: { order, channel, auto } — se aceptó un pedido.
+ *   iswc-delivery-moved     detail: { order, from, to } — un pedido cambió de estado.
+ *   iswc-delivery-delivered detail: { order, code } — un pedido se entregó.
  *
  * CSS parts: base, aviso, columns, column, column-head, column-title, count, cards, card, card-head,
  *            channel, client, timer, address, meta, note, items, item, item-quantity, item-name, item-note,
  *            actions, accept, dispatch, deliver, code, empty
- * Custom states: loading (it is reading the database), empty (there are no orders), auto (it accepts by itself)
+ * Custom states: loading (está leyendo la base de datos), empty (no hay pedidos), auto (acepta por sí mismo)
  */
 (() => {
   registrarTerminos('es', {
@@ -84,13 +85,13 @@ import css from 'iswc:css';
     deliveredOf: (id: string) => `Pedido ${id} entregado`,
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const SPECIFIER_DER = '@der/navegador';
 
-  /** The ways of accepting the orders (the property `acceptMode`). */
+  /** Las formas de aceptar los pedidos (la propiedad `acceptMode`). */
   const ACCEPT_MODES = ['auto', 'manual'] as const;
 
-  /** The orders of the delivery (the same ones the testing page seeds). */
+  /** Los pedidos del reparto (los mismos que siembra la página de pruebas). */
   const ENTITY_REQUESTS = {
     plural: 'pedido_delivery',
     singular: 'pedido_delivery',
@@ -114,7 +115,7 @@ import css from 'iswc:css';
     },
   };
 
-  /** The items of the orders (the same ones the testing page seeds). */
+  /** Los ítems de los pedidos (los mismos que siembra la página de pruebas). */
   const ENTITY_ITEMS = {
     plural: 'pedido_delivery_item',
     singular: 'pedido_delivery_item',
@@ -129,13 +130,13 @@ import css from 'iswc:css';
     },
   };
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como un objeto plano). */
   type Row = Record<string, unknown>;
 
-  /** How many seconds between two readings of the database. */
+  /** Cuántos segundos entre dos lecturas de la base de datos. */
   const SECONDS_OF_READ = 5;
 
   class IswcDeliveryBoard extends IswcReactive {
@@ -144,46 +145,46 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    /** The orders of the tray (the seed when the database is empty). */
+    /** Los pedidos de la bandeja (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor orders: Partial<DeliveryOrder>[] = [];
 
-    /** The items of the orders (the seed when the database is empty). */
+    /** Los ítems de los pedidos (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor items: Partial<DeliveryItem>[] = [];
 
-    /** The browser database the tray reads (empty = only the properties). */
+    /** La base de datos del navegador que lee la bandeja (vacío = solo las propiedades). */
     @prop({ vacio: true }) accessor base = 'iswc-delivery-board';
 
-    /** How the orders are accepted: automatically when they arrive, or by hand. */
+    /** Cómo se aceptan los pedidos: automáticamente cuando llegan, o a mano. */
     @prop({ enum: ACCEPT_MODES }) accessor acceptMode: AcceptMode = DEFAULT_ACCEPT_MODE;
 
-    /** The channel that is shown (empty = every channel). */
+    /** El canal que se muestra (vacío = todos los canales). */
     @prop() accessor channel = '';
 
-    /** The orders that are shown. */
+    /** Los pedidos que se muestran. */
     #orders: DeliveryOrder[] = [];
 
-    /** The items that are shown. */
+    /** Los ítems que se muestran. */
     #items: DeliveryItem[] = [];
 
-    /** The instant of the last paint (the timers count from here). */
+    /** El instante del último pintado (los temporizadores cuentan desde aquí). */
     #now = Date.now();
 
-    /** If the piece is reading the database. */
+    /** Si la pieza está leyendo la base de datos. */
     #loading = false;
 
-    /** If the data comes from the database (then the properties do not change it). */
+    /** Si los datos vienen de la base de datos (entonces las propiedades no los cambian). */
     #fromDatabase = false;
 
-    /** The orders already seen (the ones that arrive later are the new ones). */
+    /** Los pedidos ya vistos (los que llegan después son los nuevos). */
     #seen = new Set<string>();
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
-    /** The timer of the tray (it reads the database and repaints the timers). */
+    /** El temporizador de la bandeja (lee la base de datos y repinta los temporizadores). */
     #timer: number | null = null;
 
-    /** What the live region announces (the acceptance of an order). */
+    /** Lo que anuncia la región en vivo (la aceptación de un pedido). */
     #noticeText = '';
 
     override onConnected(): void {
@@ -203,7 +204,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.estado('auto', this.acceptMode === 'auto');
     }
 
-    /** The orders that arrive in the property (the database wins when it has the data). */
+    /** Los pedidos que llegan en la propiedad (manda la base de datos cuando tiene los datos). */
     @watch('orders')
     onOrdersChanged(): void {
       if (this.#fromDatabase) return;
@@ -211,7 +212,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.solicitarRender();
     }
 
-    /** The items that arrive in the property (the database wins when it has the data). */
+    /** Los ítems que llegan en la propiedad (manda la base de datos cuando tiene los datos). */
     @watch('items')
     onItemsChanged(): void {
       if (this.#fromDatabase) return;
@@ -219,40 +220,40 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.solicitarRender();
     }
 
-    /** The channel that is shown (it filters the columns). */
+    /** El canal que se muestra (filtra las columnas). */
     @watch('channel')
     onChannelChanged(): void {
       this.solicitarRender();
     }
 
-    // ---- public API ---------------------------------------------------------
+    // ---- API pública ---------------------------------------------------------
 
-    /** The orders that are shown (a copy: the one who reads it does not touch the model). */
+    /** Los pedidos que se muestran (una copia: quien lo lee no toca el modelo). */
     get ordersOfBoard(): DeliveryOrder[] {
       return this.#orders.map((order) => ({ ...order }));
     }
 
-    /** The items of the orders (a copy). */
+    /** Los ítems de los pedidos (una copia). */
     get itemsOfBoard(): DeliveryItem[] {
       return this.#items.map((item) => ({ ...item }));
     }
 
-    /** The orders of one state (the column). */
+    /** Los pedidos de un estado (la columna). */
     ordersOfState(state: DeliveryState): DeliveryOrder[] {
       return this.#columns()[state].map((order) => ({ ...order }));
     }
 
-    /** The items of one order. */
+    /** Los ítems de un pedido. */
     itemsOf(orderId: string): DeliveryItem[] {
       return itemsOfOrder(this.#items, orderId).map((item) => ({ ...item }));
     }
 
-    /** `true` when there are no orders. */
+    /** `true` cuando no hay pedidos. */
     get empty(): boolean {
       return this.#orders.length === 0;
     }
 
-    /** Accepts an order (the button of the column does it). */
+    /** Acepta un pedido (lo hace el botón de la columna). */
     async acceptOrder(orderId: string, auto = false): Promise<void> {
       const order = this.#orders.find((candidate) => candidate.id === orderId);
       if (!order) return;
@@ -267,7 +268,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-delivery-moved', { order: order.id, from, to: 'preparing' });
     }
 
-    /** Sends an order on its way (the button of the column does it). */
+    /** Envía un pedido a su camino (lo hace el botón de la columna). */
     async dispatchOrder(orderId: string): Promise<void> {
       const order = this.#orders.find((candidate) => candidate.id === orderId);
       if (!order) return;
@@ -280,7 +281,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-delivery-moved', { order: order.id, from, to: 'onway' });
     }
 
-    /** Closes an order as delivered (the button of the column does it). */
+    /** Cierra un pedido como entregado (lo hace el botón de la columna). */
     async deliverOrder(orderId: string): Promise<void> {
       const order = this.#orders.find((candidate) => candidate.id === orderId);
       if (!order) return;
@@ -294,7 +295,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-delivery-delivered', { order: order.id, code: order.deliveryCode ?? '' });
     }
 
-    /** Moves an order to the next state (the state that follows in the tray). */
+    /** Mueve un pedido al estado siguiente (el estado que sigue en la bandeja). */
     async moveOrder(orderId: string): Promise<void> {
       const order = this.#orders.find((candidate) => candidate.id === orderId);
       if (!order) return;
@@ -305,7 +306,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       else await this.deliverOrder(orderId);
     }
 
-    // ---- view ---------------------------------------------------------------
+    // ---- vista ---------------------------------------------------------------
 
     override render(): Resultado | null {
       const columnas = this.#columns();
@@ -322,14 +323,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    // ---- private -------------------------------------------------------------
+    // ---- privados -------------------------------------------------------------
 
-    /** The orders of each column (the channel filters). */
+    /** Los pedidos de cada columna (el canal filtra). */
     #columns(): Record<DeliveryState, DeliveryOrder[]> {
       return ordersByState(this.#orders, this.channel);
     }
 
-    /** The column of a state (its header, its count and its cards). */
+    /** La columna de un estado (su cabecera, su contador y sus tarjetas). */
     #columnTemplate(estado: DeliveryState, orders: DeliveryOrder[]): Resultado {
       return html`
         <section class=${`column ${estado}`} part="column" data-state=${estado} aria-label=${this.t(estado)}>
@@ -344,7 +345,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </section>`;
     }
 
-    /** The card of an order (its head, its data, its items and its action). */
+    /** La tarjeta de un pedido (su cabecera, sus datos, sus ítems y su acción). */
     #cardTemplate(order: DeliveryOrder): Resultado {
       const items = itemsOfOrder(this.#items, order.id);
       const estado = order.state ?? 'received';
@@ -368,7 +369,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    /** The data line of the card (the zone and the courier). */
+    /** La línea de datos de la tarjeta (la zona y el repartidor). */
     #metaTemplate(order: DeliveryOrder): Resultado | string {
       const partes: string[] = [];
       if (order.zone) partes.push(`${this.t('zone')}: ${order.zone}`);
@@ -377,7 +378,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return html`<p class="meta" part="meta">${partes.join(' · ')}</p>`;
     }
 
-    /** The button of the card (the one of its state). */
+    /** El botón de la tarjeta (el de su estado). */
     #actionTemplate(order: DeliveryOrder): Resultado | string {
       const estado = order.state ?? 'received';
       if (estado === 'received') {
@@ -392,7 +393,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       return '';
     }
 
-    /** An item of the order (the dish, how many and the note). */
+    /** Un ítem del pedido (el plato, la cantidad y la nota). */
     #itemTemplate(item: DeliveryItem): Resultado {
       return html`
         <li class="item" part="item">
@@ -402,21 +403,21 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    /** The timer of the card (the minutes and seconds since the order was placed). */
+    /** El temporizador de la tarjeta (los minutos y segundos desde que se hizo el pedido). */
     #cronometro(order: DeliveryOrder): string {
       const sent = sentAt(order.orderedAt);
       if (!sent) return '';
       return formatStopwatch(elapsedSeconds(sent, this.#now));
     }
 
-    /** The notice of the tray (what it announces: la aceptación de un pedido). */
+    /** El aviso de la bandeja (lo que anuncia: la aceptación de un pedido). */
     #aviso(): string {
       return this.#noticeText;
     }
 
-    // ---- the data ------------------------------------------------------------
+    // ---- los datos ------------------------------------------------------------
 
-    /** Starts: reads the database and, if there is nothing there, keeps the properties. */
+    /** Arranca: lee la base de datos y, si no hay nada allí, conserva las propiedades. */
     async #start(): Promise<void> {
       const motor = await this.#openEngine();
       this.#motor = motor;
@@ -427,7 +428,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       await this.#read();
     }
 
-    /** Reads the orders and the items of the database. */
+    /** Lee los pedidos y los ítems de la base de datos. */
     async #read(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
@@ -447,7 +448,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-delivery-load', { orders: this.#orders.length });
     }
 
-    /** Looks for the orders that arrived after the last reading (and accepts them, if it does it by itself). */
+    /** Busca los pedidos que llegaron después de la última lectura (y los acepta, si lo hace por sí mismo). */
     async #poll(): Promise<void> {
       const motor = this.#motor;
       if (!motor) return;
@@ -459,11 +460,11 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         this.solicitarRender();
         await this.#acceptNew();
       } catch {
-        /* the database could not be read: the tray keeps what it has */
+        /* no se pudo leer la base de datos: la bandeja conserva lo que tiene */
       }
     }
 
-    /** Accepts the orders that just arrived (when the tray accepts them by itself). */
+    /** Acepta los pedidos que acaban de llegar (cuando la bandeja los acepta por sí misma). */
     async #acceptNew(): Promise<void> {
       if (this.acceptMode !== 'auto') return;
       const nuevas = this.#orders.filter((order) => !this.#seen.has(order.id));
@@ -474,7 +475,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** Keeps the data of the properties (the seed). */
+    /** Conserva los datos de las propiedades (la semilla). */
     #applyProperties(): void {
       this.#orders = normalizeOrders(this.orders);
       this.#items = normalizeItems(this.items);
@@ -484,7 +485,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-delivery-load', { orders: this.#orders.length });
     }
 
-    /** Opens the DER engine (if the page does not bring it, the tray keeps the properties). */
+    /** Abre el motor de DER (si la página no lo trae, la bandeja conserva las propiedades). */
     async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
@@ -498,7 +499,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** An order of a row of the database. */
+    /** Un pedido de una fila de la base de datos. */
     #orderOfRow(row: Row): Partial<DeliveryOrder> {
       return {
         id: String(row['id'] ?? ''),
@@ -518,7 +519,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       };
     }
 
-    /** An item of a row of the database. */
+    /** Un ítem de una fila de la base de datos. */
     #itemOfRow(row: Row): Partial<DeliveryItem> {
       return {
         id: String(row['id'] ?? ''),
@@ -529,20 +530,20 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       };
     }
 
-    /** Saves the state of an order in the database (if there is a database). */
+    /** Guarda el estado de un pedido en la base de datos (si hay base de datos). */
     async #saveOrder(order: DeliveryOrder, cambios: Record<string, unknown>): Promise<void> {
       const motor = this.#motor;
       if (!motor?.actualizar) return;
       try {
         await motor.actualizar(ENTITY_REQUESTS.plural, order.id, cambios);
       } catch {
-        /* the state stays in the component: the app can save it too */
+        /* el estado se queda en el componente: la app también puede guardarlo */
       }
     }
 
-    // ---- the timer ------------------------------------------------------------
+    // ---- el temporizador ------------------------------------------------------------
 
-    /** Starts the timer of the tray (it repaints the timers and reads the database every few seconds). */
+    /** Arranca el temporizador de la bandeja (repinta los temporizadores y lee la base de datos cada pocos segundos). */
     #startTimer(): void {
       if (this.#timer !== null) return;
       let ticks = 0;
@@ -554,7 +555,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }, 1000);
     }
 
-    /** Stops the timer of the tray. */
+    /** Para el temporizador de la bandeja. */
     #stopTimer(): void {
       if (this.#timer === null) return;
       window.clearInterval(this.#timer);

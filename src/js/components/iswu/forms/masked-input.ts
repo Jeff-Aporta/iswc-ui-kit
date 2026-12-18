@@ -20,7 +20,7 @@ import css from 'iswc:css';
  *   pattern         Cadena con tokens y literales.
  *                    0 = dígito requerido      (9999 9999 9999 9999, etc.)
  *                    9 = dígito opcional
- *                    A = letra A-Z mayúscula   se aplica case fold a mayúsculas
+ *                    A = letra A-Z mayúscula   se convierte a mayúsculas
  *                    a = letra a-z minúscula
  *                    * = alfanumérico
  *                    cualquier otro char = literal (se imprime tal cual)
@@ -31,7 +31,7 @@ import css from 'iswc:css';
  *   clearable, full-width
  *   variant         outlined (default) | filled | underlined
  *   label-placement top (default) | start | float
- *   invalid         se setea automáticamente al perder focus si required+empty
+ *   invalid         se setea automáticamente al perder el foco si es required y está vacío
  *
  * Slots
  *   start, end      adornos

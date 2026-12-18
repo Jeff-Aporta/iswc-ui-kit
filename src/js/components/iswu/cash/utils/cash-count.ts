@@ -1,28 +1,29 @@
 // @contexto INDICE.md · src/js/components/iswu/cash/README.md
 /**
- * cash-count.ts — the rules of the cash count (NO DOM): clean the denominations, build the lines of the count,
- * know the difference with the expected and know whether the count can be closed with the difference justified.
+ * cash-count.ts — las reglas del conteo de efectivo (SIN DOM): limpiar las denominaciones, construir las líneas
+ * del conteo, conocer la diferencia con lo esperado y saber si el conteo se puede cerrar con la diferencia
+ * justificada.
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas las comprueben sin navegador.
  */
 import { type CashCountLine, type Denomination } from '../schemas.ts';
 
-/** The longest justification that is kept (the one that closes a count with a difference). */
+/** La justificación más larga que se guarda (la que cierra un conteo con diferencia). */
 export const MAX_JUSTIFICATION = 500;
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de más). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
-/** A number (zero when it is not a number). */
+/** Un número (cero cuando no es un número). */
 function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
 /**
- * A counted quantity: a whole number that is not negative ('3' and 3.7 are 3; '-2' and 'x' are 0).
+ * Una cantidad contada: un número entero que no es negativo ('3' y 3.7 son 3; '-2' y 'x' son 0).
  */
 export function normalizeQuantity(value: unknown): number {
   const n = num(value);
@@ -31,8 +32,8 @@ export function normalizeQuantity(value: unknown): number {
 }
 
 /**
- * One denomination, clean: the value (a positive number), the expected quantity (or `null`) and the label.
- * A denomination without a positive value does not exist.
+ * Una denominación, limpia: el valor (un número positivo), la cantidad esperada (o `null`) y la etiqueta.
+ * Una denominación sin valor positivo no existe.
  */
 export function normalizeDenomination(raw: unknown): Denomination | null {
   if (raw == null) return null;
@@ -51,8 +52,8 @@ export function normalizeDenomination(raw: unknown): Denomination | null {
 }
 
 /**
- * The denominations of the count, clean: they come as an array or as the JSON text of an array.
- * A denomination repeated keeps only the first one and the order is the one that was written.
+ * Las denominaciones del conteo, limpias: llegan como un array o como el texto JSON de un array.
+ * Una denominación repetida se queda solo con la primera y el orden es el que se escribió.
  */
 export function normalizeDenominations(raw: unknown): Denomination[] {
   let lista: unknown = raw;
@@ -79,8 +80,8 @@ export function normalizeDenominations(raw: unknown): Denomination[] {
 }
 
 /**
- * The counted quantities, clean: one per denomination (the ones that are not counted are zero).
- * The key is the value of the denomination.
+ * Las cantidades contadas, limpias: una por denominación (las que no están contadas son cero).
+ * La clave es el valor de la denominación.
  */
 export function normalizeCounts(dens: readonly Denomination[], raw: unknown): Record<string, number> {
   const mapa = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
@@ -90,15 +91,15 @@ export function normalizeCounts(dens: readonly Denomination[], raw: unknown): Re
 }
 
 /**
- * The counted quantities with one more denomination counted (the map keeps the quantities of the denominations
- * that are not declared yet: the count is not lost if the denominations arrive later).
+ * Las cantidades contadas con una denominación más contada (el mapa guarda las cantidades de las denominaciones
+ * que todavía no se declaran: el conteo no se pierde si las denominaciones llegan después).
  */
 export function mergeCount(counts: Record<string, number>, value: number, quantity: unknown): Record<string, number> {
   const clave = String(value);
   return { ...counts, [clave]: normalizeQuantity(quantity) };
 }
 
-/** The lines of the count (one per denomination, with its expected, its counted and its difference). */
+/** Las líneas del conteo (una por denominación, con lo esperado, lo contado y su diferencia). */
 export function buildLines(dens: readonly Denomination[], counts: Record<string, number>): CashCountLine[] {
   return dens.map((den) => {
     const counted = normalizeQuantity(counts[String(den.value)]);
@@ -116,14 +117,14 @@ export function buildLines(dens: readonly Denomination[], counts: Record<string,
   });
 }
 
-/** The counted total (the sum of the counted subtotals). */
+/** El total contado (la suma de los subtotales contados). */
 export function totalCounted(lines: readonly CashCountLine[]): number {
   return lines.reduce((total, linea) => total + linea.subtotal, 0);
 }
 
 /**
- * The expected total: the sum of the expected subtotals when some denomination brings an expected quantity;
- * otherwise the expected total that comes as a whole (the amount the shift should have).
+ * El total esperado: la suma de los subtotales esperados cuando alguna denominación trae cantidad esperada;
+ * si no, el total esperado que llega tal cual (la cantidad que debería tener el turno).
  */
 export function totalExpected(lines: readonly CashCountLine[], esperado: unknown): number {
   const withExpected = lines.filter((linea) => linea.expectedSubtotal != null);
@@ -131,19 +132,19 @@ export function totalExpected(lines: readonly CashCountLine[], esperado: unknown
   return withExpected.reduce((total, linea) => total + (linea.expectedSubtotal ?? 0), 0);
 }
 
-/** The difference between what was counted and what was expected (positive: there is more cash than expected). */
+/** La diferencia entre lo contado y lo esperado (positiva: hay más efectivo del esperado). */
 export function differenceOf(counted: number, expected: number): number {
   return num(counted) - num(expected);
 }
 
-/** The justification, clean (without the extra spaces and never longer than the maximum). */
+/** La justificación, limpia (sin los espacios de más y nunca más larga que el máximo). */
 export function cleanJustification(value: unknown): string {
   return str(value).slice(0, MAX_JUSTIFICATION);
 }
 
 /**
- * Why the count cannot be closed (empty when it can): a difference without justification stops the close.
- * A count that squares (no difference) closes without a justification.
+ * Por qué no se puede cerrar el conteo (vacío cuando sí se puede): una diferencia sin justificación detiene el
+ * cierre. Un conteo que cuadra (sin diferencia) se cierra sin justificación.
  */
 export function closeBlockReason(difference: number, justification: unknown): '' | 'justification' {
   if (num(difference) === 0) return '';

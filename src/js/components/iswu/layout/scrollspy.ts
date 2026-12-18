@@ -42,7 +42,7 @@ import { type ScrollspyEvents } from './schemas.ts';
  *                 (en el centro del viewport, igual que el IO inline de los previews).
  *   threshold     number 0..1. Default 0.
  *   storage-key   opcional (Phase W10) — clave bajo `iswc-scrollspy` para
- *                 persistir el anchor activo. Si no se da, se intenta heredar
+ *                 persistir el ancla activa. Si no se da, se intenta heredar
  *                 del `storage-key` del target (típicamente `<iswc-main>`).
  *
  * Slots
@@ -61,7 +61,7 @@ import { type ScrollspyEvents } from './schemas.ts';
  *   iswc-activated  detail: { id, link }  — cada vez que un enlace se marca
  *   iswc-deactivated detail: { id, link } — al perder la marca
  *
- * Phase W10 — Persistencia del anchor activo
+ * Phase W10 — Persistencia del ancla activa
  * ------------------------------------------
  * El scroll-spy de los previews persiste el id de la sección actualmente
  * activa (marcada con `aria-current="location"`) en `localStorage` con TTL
@@ -91,7 +91,7 @@ import { type ScrollspyEvents } from './schemas.ts';
     threshold: 0,
   };
 
-  // Phase W10: persistencia del anchor activo.
+  // Phase W10: persistencia del ancla activa.
   const ACTIVE_ANCHOR_TTL_MS = 3_600_000;       // 1h (alineado con scroll-memory)
   const ACTIVE_SAVE_DEBOUNCE_MS = 200;          // evita escribir 60×/s con el IO
   const TOP_CLEAR_THRESHOLD_PX = 4;             // tolerancia para "scrollTop=0"
@@ -129,7 +129,7 @@ type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
     #activeId: string | null = null;
     #mounted = false;
     #mutation: MutationObserver | null = null;
-    // Phase W10: persistencia del anchor activo (localStorage con TTL 1h).
+    // Phase W10: persistencia del ancla activa (localStorage con TTL 1h).
     #activeIdSaveTimer: number = 0;
     #bootRestored = false;
     #onTargetScroll: ((e: Event) => void) | null = null;
@@ -185,7 +185,7 @@ type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
       this.#setActive(id);
     }
 
-    /** Phase W10: clave bajo la que se persiste el anchor activo. Null si no aplica. */
+    /** Phase W10: clave bajo la que se persiste el ancla activa. Null si no aplica. */
     get activeStorageKey(): string | null {
       return this.#resolveStorageKey();
     }
@@ -415,7 +415,7 @@ type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
       this.#target.scrollTo({ top, behavior: 'smooth' });
     };
 
-    // ---- Phase W10: persistencia del anchor activo ------------------------
+    // ---- Phase W10: persistencia del ancla activa -------------------------
 
     /**
      * Sólo los previews de componente tienen target = `<iswc-main>` con
@@ -487,7 +487,7 @@ type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
     }
 
     /**
-     * Fase 1: si hay anchor guardado, hacer scroll al id dentro del target.
+     * Fase 1: si hay ancla guardada, hacer scroll al id dentro del target.
      * Fase 2: si no hay guard, scrollTop=0 (no-op si ya está arriba).
      *
      * Esperar 2 rAFs para que el layout del target esté estable: las demos
@@ -546,7 +546,7 @@ type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
         if (this.#target.scrollTop > TOP_CLEAR_THRESHOLD_PX) return;
         // Boot-grace: durante los primeros 500 ms tras conectar todavía no
         // se ha llamado al primer `pickActive`; no limpiar para no perder
-        // el anchor que el propio boot acaba de restaurar.
+        // la ancla que el propio boot acaba de restaurar.
         if (Date.now() - this.#connectedAt < BOOT_GRACE_MS) return;
         // Cancela el save pendiente: si llega después del clear, no rescribe.
         if (this.#activeIdSaveTimer) {

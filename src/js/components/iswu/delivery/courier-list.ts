@@ -15,37 +15,37 @@ import {
 import css from 'iswc:css';
 
 /**
- * `<iswc-courier-list>` — the list of couriers: every one with its state (free, busy, resting or offline), the
- * load assigned to it and the last point it reached.
+ * `<iswc-courier-list>` — la lista de repartidores: cada uno con su estado (libre, ocupado, en descanso o fuera de
+ * línea), la carga que tiene asignada y el último punto al que llegó.
  *
- * It is a Web Component vanilla with Shadow DOM, built on the reactive mould of the kit (`IswcReactive`):
- * states, focus and typed events.
+ * Es un Web Component vanilla con Shadow DOM, construido sobre el molde reactivo del kit (`IswcReactive`):
+ * estados, foco y eventos tipados.
  *
- * The couriers live in the browser database (DER engine, by CDN with the pinned SHA); they are also read from the
- * property `couriers`. The database wins when it has the data.
+ * Los repartidores viven en la base de datos del navegador (motor DER, por CDN con el SHA fijado); también se leen
+ * de la propiedad `couriers`. Gana la base de datos cuando tiene los datos.
  *
  *   <iswc-courier-list base="iswc-demo-courier"></iswc-courier-list>
  *
- * Attributes
- *   base     the browser database the list reads (empty = only the property).
- *   couriers the couriers, in JSON (the seed when the database is empty).
- *   filter   the state that is shown (`all` = every state).
+ * Atributos
+ *   base     la base de datos del navegador que lee la lista (vacío = solo la propiedad).
+ *   couriers los repartidores, en JSON (la semilla cuando la base de datos está vacía).
+ *   filter   el estado que se muestra (`all` = todos los estados).
  *
- * Properties
- *   couriers Courier[] — the couriers of the list.
- *   base     string — the browser database.
- *   filter   CourierFilter — the state that is shown.
+ * Propiedades
+ *   couriers Courier[] — los repartidores de la lista.
+ *   base     string — la base de datos del navegador.
+ *   filter   CourierFilter — el estado que se muestra.
  *
  * Slots
- *   empty    what is painted when there are no couriers.
+ *   empty    lo que se pinta cuando no hay repartidores.
  *
- * Events
- *   iswc-courier-load   detail: { couriers } — the list was loaded.
- *   iswc-courier-select detail: { courier, state } — a courier was picked.
+ * Eventos
+ *   iswc-courier-load   detail: { couriers } — la lista se cargó.
+ *   iswc-courier-select detail: { courier, state } — se eligió un repartidor.
  *
  * CSS parts: base, summary, summary-label, count, free, list, courier, head, name, badge, phone, zone, data,
  *            load, load-value, last-point, last-point-value, ago, deliveries, pick, empty
- * Custom states: loading (it is reading the database), empty (there are no couriers)
+ * Custom states: loading (está leyendo la base de datos), empty (no hay repartidores)
  */
 (() => {
   registrarTerminos('es', {
@@ -69,10 +69,10 @@ import css from 'iswc:css';
     noCouriersInState: 'No hay repartidores en este estado',
   });
 
-  /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
+  /** Al motor de DER se le pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
   const SPECIFIER_DER = '@der/navegador';
 
-  /** The couriers of the delivery (the same ones the testing page seeds). */
+  /** Los repartidores de la entrega (los mismos que siembra la página de prueba). */
   const ENTITY_COURIERS = {
     plural: 'repartidor',
     singular: 'repartidor',
@@ -92,16 +92,16 @@ import css from 'iswc:css';
     },
   };
 
-  /** The minimum of the DER engine that this piece uses (the browser engine). */
+  /** El mínimo del motor de DER que usa esta pieza (el motor del navegador). */
 type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
-  /** A row of the browser database (a row comes as a plain object). */
+  /** Una fila de la base de datos del navegador (una fila llega como objeto plano). */
   type Row = Record<string, unknown>;
 
-  /** How many ticks between two readings of the database (three ticks are thirty seconds). */
+  /** Cuántos ticks pasan entre dos lecturas de la base de datos (tres ticks son treinta segundos). */
   const TICKS_BETWEEN_READS = 3;
 
-  /** How many milliseconds between two paintings (the minutes of the last point change). */
+  /** Cuántos milisegundos pasan entre dos pintados (los minutos del último punto cambian). */
   const MS_BETWEEN_PAINTED = 10000;
 
   class IswcCourierList extends IswcReactive {
@@ -110,31 +110,31 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
-    /** The couriers of the list (the seed when the database is empty). */
+    /** Los repartidores de la lista (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor couriers: Partial<Courier>[] = [];
 
-    /** The browser database the list reads (empty = only the property). */
+    /** La base de datos del navegador que lee la lista (vacío = solo la propiedad). */
     @prop({ vacio: true }) accessor base = 'iswc-courier-list';
 
-    /** The state that is shown (`all` = every state). */
+    /** El estado que se muestra (`all` = todos los estados). */
     @prop({ enum: COURIER_FILTERS }) accessor filter: CourierFilter = 'all';
 
-    /** The couriers that are shown (the model). */
+    /** Los repartidores que se muestran (el modelo). */
     #couriers: Courier[] = [];
 
-    /** The instant of the last paint (the minutes of the last point count from here). */
+    /** El instante del último pintado (los minutos del último punto cuentan desde aquí). */
     #now = Date.now();
 
-    /** If the piece is reading the database. */
+    /** Si la pieza está leyendo la base de datos. */
     #loading = false;
 
-    /** If the data comes from the database (then the property does not change it). */
+    /** Si los datos vienen de la base de datos (entonces la propiedad no los cambia). */
     #fromDatabase = false;
 
-    /** The engine of the browser database. */
+    /** El motor de la base de datos del navegador. */
     #motor: Engine | null = null;
 
-    /** The timer of the list (it reads the database and repaints the minutes). */
+    /** El temporizador de la lista (lee la base de datos y repinta los minutos). */
     #timer: number | null = null;
 
     override onConnected(): void {
@@ -153,7 +153,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.estado('empty', this.#visible().length === 0);
     }
 
-    /** The couriers that arrive in the property (the database wins when it has the data). */
+    /** Los repartidores que llegan por la propiedad (la base de datos gana cuando tiene los datos). */
     @watch('couriers')
     onCouriersChanged(): void {
       if (this.#fromDatabase) return;
@@ -161,42 +161,42 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.solicitarRender();
     }
 
-    /** The state that is shown (it filters the list). */
+    /** El estado que se muestra (filtra la lista). */
     @watch('filter')
     onFilterChanged(): void {
       this.solicitarRender();
     }
 
-    // ---- public API ---------------------------------------------------------
+    // ---- API pública -------------------------------------------------------
 
-    /** The couriers that are shown (a copy: the one who reads it does not touch the model). */
+    /** Los repartidores que se muestran (una copia: quien la lee no toca el modelo). */
     get couriersOfList(): Courier[] {
       return this.#visible().map((courier) => ({ ...courier }));
     }
 
-    /** The couriers of the list before the filter (a copy). */
+    /** Los repartidores de la lista antes del filtro (una copia). */
     get allCouriers(): Courier[] {
       return this.#couriers.map((courier) => ({ ...courier }));
     }
 
-    /** How many couriers are free. */
+    /** Cuántos repartidores están libres. */
     get freeCount(): number {
       return this.#couriers.filter((courier) => (courier.state ?? 'available') === 'available').length;
     }
 
-    /** `true` when there is no courier to see. */
+    /** `true` cuando no hay ningún repartidor que ver. */
     get empty(): boolean {
       return this.#visible().length === 0;
     }
 
-    /** Picks a courier (the button of the row does it). */
+    /** Elige un repartidor (lo hace el botón de la fila). */
     selectCourier(courierId: string): void {
       const courier = this.#couriers.find((candidate) => candidate.id === courierId);
       if (!courier) return;
       this.emit('iswc-courier-select', { courier: courier.id, state: courier.state ?? 'available' });
     }
 
-    // ---- view ---------------------------------------------------------------
+    // ---- vista ---------------------------------------------------------------
 
     override render(): Resultado | null {
       const visibles = this.#visible();
@@ -217,14 +217,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </div>`;
     }
 
-    // ---- private -------------------------------------------------------------
+    // ---- privados -------------------------------------------------------------
 
-    /** The couriers that are shown (the filter and the order of the list). */
+    /** Los repartidores que se muestran (el filtro y el orden de la lista). */
     #visible(): Courier[] {
       return sortCouriers(filterCouriers(this.#couriers, this.filter));
     }
 
-    /** The row of a courier (its name, its state, its load and its last point). */
+    /** La fila de un repartidor (su nombre, su estado, su carga y su último punto). */
     #courierTemplate(courier: Courier): Resultado {
       const estado = courier.state ?? 'available';
       const minutos = minutesSince(courier.lastPointAt, this.#now);
@@ -261,9 +261,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         </li>`;
     }
 
-    // ---- the data ------------------------------------------------------------
+    // ---- los datos ------------------------------------------------------------
 
-    /** Starts: reads the database and, if there is nothing there, keeps the property. */
+    /** Arranca: lee la base de datos y, si no hay nada allí, se queda con la propiedad. */
     async #start(): Promise<void> {
       const motor = await this.#openEngine();
       this.#motor = motor;
@@ -274,7 +274,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       await this.#read();
     }
 
-    /** Reads the couriers of the database. */
+    /** Lee los repartidores de la base de datos. */
     async #read(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
@@ -291,7 +291,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-courier-load', { couriers: this.#couriers.length });
     }
 
-    /** Looks again at the database (the last point of the couriers moves). */
+    /** Mira otra vez la base de datos (el último punto de los repartidores se mueve). */
     async #poll(): Promise<void> {
       const motor = this.#motor;
       if (!motor) return;
@@ -300,11 +300,11 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
         this.#couriers = normalizeCouriers(filas.map((row) => this.#courierOfRow(row)));
         this.solicitarRender();
       } catch {
-        /* the database could not be read: the list keeps what it has */
+        /* la base de datos no se pudo leer: la lista se queda con lo que hay */
       }
     }
 
-    /** Keeps the data of the property (the seed). */
+    /** Se queda con los datos de la propiedad (la semilla). */
     #applyProperties(): void {
       this.#couriers = normalizeCouriers(this.couriers);
       this.#loading = false;
@@ -312,7 +312,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       this.emit('iswc-courier-load', { couriers: this.#couriers.length });
     }
 
-    /** Opens the DER engine (if the page does not bring it, the list keeps the property). */
+    /** Abre el motor de DER (si la página no lo trae, la lista se queda con la propiedad). */
     async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
@@ -326,7 +326,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }
     }
 
-    /** A courier of a row of the database. */
+    /** Un repartidor de una fila de la base de datos. */
     #courierOfRow(row: Row): Partial<Courier> {
       return {
         id: String(row['id'] ?? ''),
@@ -342,9 +342,9 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       };
     }
 
-    // ---- the timer ------------------------------------------------------------
+    // ---- el temporizador --------------------------------------------------------
 
-    /** Starts the timer of the list (it repaints the minutes and reads the database every few seconds). */
+    /** Arranca el temporizador de la lista (repinta los minutos y lee la base de datos cada pocos segundos). */
     #startTimer(): void {
       if (this.#timer !== null) return;
       let ticks = 0;
@@ -356,7 +356,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       }, MS_BETWEEN_PAINTED);
     }
 
-    /** Stops the timer of the list. */
+    /** Para el temporizador de la lista. */
     #stopTimer(): void {
       if (this.#timer === null) return;
       window.clearInterval(this.#timer);

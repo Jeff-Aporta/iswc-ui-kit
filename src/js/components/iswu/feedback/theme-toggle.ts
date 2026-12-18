@@ -19,7 +19,7 @@ import css from 'iswc:css';
  *      (`iswc:app-cfg`, ver core/app-init.ts): sobrevive al F5 y la lee `initApp`.
  *   5. Emite `iswc-theme-change` { detail: { theme, dark, container } }
  *
- * Attributes
+ * Atributos
  *   dark   boolean (reflected) — tema actual (dark=true → icono de sol / próximo click a light)
  *   scope  root | closest. root escribe <html>. closest (default) usa el
  *          primer contenedor de tema. Si no hay, <html>.

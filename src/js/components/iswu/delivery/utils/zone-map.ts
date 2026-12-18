@@ -1,33 +1,33 @@
 // @contexto INDICE.md · src/components/delivery/README.md
 /**
- * zone-map.ts — the rules of the dispatch zone map (NO DOM): clean the zones and their polygons, draw the
- * points of a polygon, find its center and the frame of the map, and write the tariff.
+ * zone-map.ts — las reglas del mapa de zonas de reparto (NO DOM): limpiar las zonas y sus polígonos, dibujar los
+ * puntos de un polígono, encontrar su centro y el marco del mapa, y escribir la tarifa.
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas puedan comprobarlas sin navegador.
  */
 import { type DeliveryZone, type ZonePoint } from '../schemas.ts';
 
-/** The default browser database the map reads. */
+/** La base de datos del navegador por defecto que lee el mapa. */
 export const DEFAULT_BASE = 'iswc-delivery-zone-map';
 
-/** The margin of the map (in map units) around the polygons. */
+/** El margen del mapa (en unidades del mapa) alrededor de los polígonos. */
 export const MAP_PADDING = 2;
 
-/** The frame of the map when there is nothing to draw. */
+/** El marco del mapa cuando no hay nada que dibujar. */
 export const EMPTY_VIEWBOX = '0 0 100 100';
 
-/** A finite number (or zero). */
+/** Un número finito (o cero). */
 function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de sobra). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
-/** The points of a polygon that arrive dirty, clean: only the ones that are really points. */
+/** Los puntos de un polígono que llegan sucios, limpios: solo los que son puntos de verdad. */
 export function normalizePoints(value: unknown): ZonePoint[] {
   if (!Array.isArray(value)) return [];
   const salida: ZonePoint[] = [];
@@ -49,7 +49,7 @@ export function normalizePoints(value: unknown): ZonePoint[] {
   return salida;
 }
 
-/** The zones that arrive dirty, clean: with an id, a name, a tariff and their points. */
+/** Las zonas que llegan sucias, limpias: con un id, un nombre, una tarifa y sus puntos. */
 export function normalizeZones(zones: readonly Partial<DeliveryZone>[] | null | undefined): DeliveryZone[] {
   const lista = Array.isArray(zones) ? zones : [];
   const salida: DeliveryZone[] = [];
@@ -67,13 +67,13 @@ export function normalizeZones(zones: readonly Partial<DeliveryZone>[] | null | 
   return salida;
 }
 
-/** The points of a polygon as the attribute of SVG (`x,y x,y …`). */
+/** Los puntos de un polígono como atributo de SVG (`x,y x,y …`). */
 export function pointsAttribute(points: readonly ZonePoint[] | null | undefined): string {
   const lista = Array.isArray(points) ? points : [];
   return lista.map((punto) => `${punto.x},${punto.y}`).join(' ');
 }
 
-/** The center of a polygon (the average of its points); `null` when it has no points. */
+/** El centro de un polígono (la media de sus puntos); `null` cuando no tiene puntos. */
 export function centroid(points: readonly ZonePoint[] | null | undefined): ZonePoint | null {
   const lista = Array.isArray(points) ? points : [];
   if (!lista.length) return null;
@@ -86,7 +86,7 @@ export function centroid(points: readonly ZonePoint[] | null | undefined): ZoneP
   return { x: x / lista.length, y: y / lista.length };
 }
 
-/** The frame that holds every polygon of the map (with its margin); `null` when there is no polygon. */
+/** El marco que contiene todos los polígonos del mapa (con su margen); `null` cuando no hay ningún polígono. */
 export function frameOf(zones: readonly DeliveryZone[] | null | undefined): { minX: number; minY: number; width: number; height: number } | null {
   const lista = Array.isArray(zones) ? zones : [];
   let minX = Number.POSITIVE_INFINITY;
@@ -107,7 +107,7 @@ export function frameOf(zones: readonly DeliveryZone[] | null | undefined): { mi
   return { minX, minY, width: Math.max(maxX - minX, 1), height: Math.max(maxY - minY, 1) };
 }
 
-/** The `viewBox` of the map (the frame of the polygons with its margin). */
+/** El `viewBox` del mapa (el marco de los polígonos con su margen). */
 export function viewBoxOf(zones: readonly DeliveryZone[] | null | undefined, padding = MAP_PADDING): string {
   const marco = frameOf(zones);
   if (!marco) return EMPTY_VIEWBOX;
@@ -116,13 +116,13 @@ export function viewBoxOf(zones: readonly DeliveryZone[] | null | undefined, pad
   return `${minX} ${minY} ${marco.width + padding * 2} ${marco.height + padding * 2}`;
 }
 
-/** The tariff of a zone, written for la gente (the thousands separated). */
+/** La tarifa de una zona, escrita para la gente (los miles separados). */
 export function formatTariff(value: unknown): string {
   const n = num(value);
   return new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 }).format(n);
 }
 
-/** The zone with that identifier (or `null`). */
+/** La zona con ese identificador (o `null`). */
 export function zoneById(zones: readonly DeliveryZone[] | null | undefined, id: string): DeliveryZone | null {
   const lista = Array.isArray(zones) ? zones : [];
   const limpio = str(id);
@@ -130,7 +130,7 @@ export function zoneById(zones: readonly DeliveryZone[] | null | undefined, id: 
   return lista.find((zona) => zona.id === limpio) ?? null;
 }
 
-/** The zones that can be drawn (the ones with polygon); the chosen one goes the last (so it is on top). */
+/** Las zonas que se pueden dibujar (las que tienen polígono); la elegida va la última (para que quede encima). */
 export function drawableZones(zones: readonly DeliveryZone[] | null | undefined, selected = ''): DeliveryZone[] {
   const lista = Array.isArray(zones) ? zones : [];
   const withPolygon = lista.filter((zona) => zona.points.length >= 3);

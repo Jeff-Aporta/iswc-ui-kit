@@ -1,40 +1,40 @@
 // @contexto INDICE.md · src/components/kds/README.md
 /**
- * kds.ts — the rules of the kitchen display (NO DOM): clean the stations, the orders and the items, group
- * them by station and measure the elapsed time and the delay.
+ * kds.ts — las reglas de la pantalla de la cocina (SIN DOM): limpiar las estaciones, las comandas y los
+ * ítems, agruparlos por estación y medir el tiempo transcurrido y el retraso.
  *
- * These rules live here (and not in the component) so the tests can check them without a browser.
+ * Estas reglas viven aquí (y no en el componente) para que las pruebas puedan comprobarlas sin navegador.
  */
 import { elapsedMinutes, elapsedSeconds, formatStopwatch, sentAt } from '../../_shared/time.js';
 import { type Order, type OrderItem, type Station, type Ticket } from '../schemas.ts';
 
-/** The minutes after which an order is late (when the station does not say otherwise). */
+/** Los minutos a partir de los cuales una comanda está tarde (cuando la estación no dice otra cosa). */
 export const DEFAULT_WARNING_MINUTES = 10;
 
-/** A finite number (or zero). */
+/** Un número finito (o cero). */
 function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
-/** A clean text (without the extra spaces). */
+/** Un texto limpio (sin los espacios de más). */
 function str(value: unknown): string {
   return String(value ?? '').trim();
 }
 
-/** `true` when the state says the order (or the item) is ready (it can say it in Spanish). */
+/** `true` cuando el estado dice que la comanda (o el ítem) está lista (lo puede decir en español). */
 function isReady(value: unknown): boolean {
   const estado = str(value).toLowerCase();
   return estado === 'ready' || estado === 'listo';
 }
 
-/** `true` when the priority is high (it can say it in Spanish). */
+/** `true` cuando la prioridad es alta (lo puede decir en español). */
 function isHigh(value: unknown): boolean {
   const prioridad = str(value).toLowerCase();
   return prioridad === 'high' || prioridad === 'alta';
 }
 
-/** The stations that arrive dirty, clean: with a name, sorted by order and with the delay threshold. */
+/** Las estaciones que llegan sucias, limpias: con un nombre, ordenadas por orden y con el umbral de retraso. */
 export function normalizeStations(stations: readonly Partial<Station>[] | null | undefined): Station[] {
   const list = Array.isArray(stations) ? stations : [];
   const salida: Station[] = [];
@@ -53,7 +53,7 @@ export function normalizeStations(stations: readonly Partial<Station>[] | null |
   return salida.sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id));
 }
 
-/** The orders that arrive dirty, clean: with an id, a state and a priority. */
+/** Las comandas que llegan sucias, limpias: con un id, un estado y una prioridad. */
 export function normalizeOrders(orders: readonly Partial<Order>[] | null | undefined): Order[] {
   const list = Array.isArray(orders) ? orders : [];
   const salida: Order[] = [];
@@ -75,7 +75,7 @@ export function normalizeOrders(orders: readonly Partial<Order>[] | null | undef
   return salida;
 }
 
-/** The items that arrive dirty, clean: with a name, a station and a state. */
+/** Los ítems que llegan sucios, limpios: con un nombre, una estación y un estado. */
 export function normalizeItems(items: readonly Partial<OrderItem>[] | null | undefined): OrderItem[] {
   const list = Array.isArray(items) ? items : [];
   const salida: OrderItem[] = [];
@@ -99,21 +99,21 @@ export function normalizeItems(items: readonly Partial<OrderItem>[] | null | und
   return salida;
 }
 
-/** The instant an order was sent (milliseconds since the epoch; 0 when it cannot be read). */
+/** El instante en que se envió una comanda (milésegundos desde la época; 0 cuando no se puede leer). */
 export { sentAt };
 
-/** The seconds that have passed since the order was sent (never less than zero). */
+/** Los segundos que han pasado desde que se envió la comanda (nunca menos de cero). */
 export { elapsedSeconds };
 
-/** The minutes that have passed since the order was sent (never less than zero). */
+/** Los minutos que han pasado desde que se envió la comanda (nunca menos de cero). */
 export { elapsedMinutes };
 
-/** The stopwatch as it is shown (mm:ss; more than an hour keeps the hours out). */
+/** El cronómetro tal como se muestra (mm:ss; más de una hora deja fuera las horas). */
 export { formatStopwatch };
 
 /**
- * The tickets of the board: for each station, the pending orders that have items of that station, with
- * the elapsed time and the delay.
+ * Los tickets del tablero: para cada estación, las comandas pendientes que tienen ítems de esa estación,
+ * con el tiempo transcurrido y el retraso.
  */
 export function ticketsByStation(
   orders: readonly Order[] | null | undefined,
@@ -149,7 +149,7 @@ export function ticketsByStation(
   return salida;
 }
 
-/** The tickets of one station (the column). */
+/** Los tickets de una estación (la columna). */
 export function ticketsOfStation(tickets: readonly Ticket[] | null | undefined, stationId: string): Ticket[] {
   const lista = Array.isArray(tickets) ? tickets : [];
   return lista.filter((ticket) => ticket.station.id === stationId);

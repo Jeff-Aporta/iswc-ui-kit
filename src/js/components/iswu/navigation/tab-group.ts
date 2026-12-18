@@ -27,7 +27,7 @@ import { type TabGroupEvents, type TabEvents } from './schemas.ts';
  *   without-scroll-controls  boolean (default false)
  *   size          sm = pestañas compactas (sin el atributo, escalan con el font-size)
  *   url-key       string   — opt-in: persiste el tab activo en `?s=` como
- *                            `{ [url-key]: panel }` (b64url JSON). Vacío = off.
+ *                            `{ [url-key]: panel }` (b64url JSON). Vacío = desactivado.
  *                            Nunca crea query params sueltos.
  *   state         boolean  — recuerda la pestaña activa en `?s=` como `{ tabs: { [id]: índice } }`
  *                            (requiere `id`): al recargar (F5) vuelve a esa pestaña.
@@ -178,7 +178,7 @@ import { type TabGroupEvents, type TabEvents } from './schemas.ts';
       }
     }
 
-    // ---- public properties ----
+    // ---- propiedades públicas ----
     get active() { return this.getAttribute('active') || ''; }
     set active(v) {
       if (v == null || v === '') this.removeAttribute('active');
@@ -203,7 +203,7 @@ import { type TabGroupEvents, type TabEvents } from './schemas.ts';
       else if ((VALID_ACTIVATION as readonly string[]).includes(v)) this.setAttribute('activation', v);
     }
 
-    /** Key del query param. Vacío = sin memoria URL. */
+    /** Clave del query param. Vacío = sin memoria URL. */
     get urlKey(): string { return (this.getAttribute('url-key') || '').trim(); }
     set urlKey(v: string | null | undefined) {
       if (v == null || v === '') this.removeAttribute('url-key');
@@ -212,7 +212,7 @@ import { type TabGroupEvents, type TabEvents } from './schemas.ts';
 
     show(name: string): void { this.active = name; }
 
-    // ---- private ----
+    // ---- privado ----
 
     #upgradeProperties() {
       const self = this as unknown as Record<string, unknown>;

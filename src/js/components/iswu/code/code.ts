@@ -11,7 +11,7 @@
  *   format            JSON opciones tipo Prettier
  *   theme-config      JSON colores del editor
  *   line-numbers      boolean (default true)
- *   wrap              boolean text wrapping
+ *   wrap              boolean (ajuste de línea del texto)
  *   readonly, disabled, autofocus, tab-size
  *   compact           snippet de docs: altura al contenido, sin chrome de IDE
  *   mode              block (default) | inline — inserción en página (flujo de texto vs bloque)
@@ -225,7 +225,7 @@ class IswcCode extends IswcReactive {
     }
   }
 
-  // —— public API ——
+  // —— API pública ——
 
   get ready(): boolean { return this.#ready; }
   /** Legacy (escape hatch de la era CodeMirror): siempre null — motor nativo. */
@@ -311,7 +311,7 @@ class IswcCode extends IswcReactive {
   get document(): CodeDocument { return this.getDocument(); }
   set document(doc: unknown) { this.setDocument(doc); }
 
-  /** Lista idiomas registrados (built-in + plugins). */
+  /** Lista idiomas registrados (integrados + plugins). */
   static listLanguages(): Array<{ id: string; aliases: string[]; heavy: boolean }> {
     return listLanguages() as Array<{ id: string; aliases: string[]; heavy: boolean }>;
   }
@@ -395,7 +395,7 @@ class IswcCode extends IswcReactive {
     if (this.#editing) this.#onEditScroll();
   }
 
-  // —— private ——
+  // —— privado ——
 
   #pageTheme(): 'light' | 'dark' {
     const html = document.documentElement;

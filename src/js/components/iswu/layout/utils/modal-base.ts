@@ -40,8 +40,8 @@
  *     static observed = [...super.observed, ...EXTRA];
  *     get modalClass() { return '.dialog'; }
  *     get closeAttr()  { return 'data-dialog'; }
- *     #animateOpen()  { /* dialog-specific keyframes *\/ }
- *     #animateClose() { /* dialog-specific keyframes *\/ }
+ *     #animateOpen()  { /* keyframes específicos del diálogo *\/ }
+ *     #animateClose() { /* keyframes específicos del diálogo *\/ }
  *   }
  *
  * El mixin está implementado como una *clase abstracta* que el subclass
@@ -69,7 +69,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
   declare static events: ModalBaseEvents;
   static override observed = [...BASE_OBSERVED];
 
-  // ── Subclass hooks ──────────────────────────────────────────────────
+  // ── Hooks de la subclase ────────────────────────────────────────────
   /** Selector del contenedor modal dentro del shadow (p.ej. '.dialog'). */
   get modalClass(): string { return '.modal'; }
   /** Atributo data-* para close declarativo en hijos (p.ej. 'data-dialog'). */
@@ -197,7 +197,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
     return v.trim().toLowerCase() !== 'false';
   }
 
-  // ── Public API ──────────────────────────────────────────────────────
+  // ── API pública ─────────────────────────────────────────────────────
   get open(): boolean { return this.hasAttribute('open'); }
   set open(v: boolean) {
     const desired = !!v;
