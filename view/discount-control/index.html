@@ -6,7 +6,7 @@
 <title>Los descuentos y las promociones: lista, aplica y calcula · iswc-discount-control</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba del control de descuentos: los descuentos se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,22 +39,22 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-EHE2V5QS.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-V23C5G4S.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/discount-control.min.mjs?v=j54zch">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/discount-control.min.mjs?v=eh1zf7">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <style>
   body {
@@ -118,7 +118,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador del control (los descuentos y las promociones).
     const BASE = 'iswc-demo-descuentos';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       name: { type: 'string', length: 80 },
       type: { type: 'string', length: 20 },
@@ -127,8 +127,8 @@
       active: { type: 'int' },
       applied: { type: 'int' },
     };
-    const ENTIDADES = [{ plural: 'discounts', singular: 'discount', schema: { columns: { ...COLUMNAS } } }];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const Entities = [{ plural: 'discounts', singular: 'discount', schema: { columns: { ...Columns } } }];
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // Los descuentos y las promociones: uno por porcentaje, uno por monto, uno con importe mínimo y uno cerrado.
     const DESCUENTOS = [
@@ -154,7 +154,7 @@
     }
     // La misma siembra en la variante sin importe (para que también tenga descuentos que ver).
     const BASE_SIN_IMPORTE = 'iswc-demo-descuentos-sin-importe';
-    const motorSin = crearMotorNavegador({ base: BASE_SIN_IMPORTE, entidades: ENTIDADES });
+    const motorSin = crearMotorNavegador({ base: BASE_SIN_IMPORTE, entidades: Entities });
     await motorSin.abrir();
     const sembradosSin = await motorSin.listar('discounts');
     if (!sembradosSin.length) {

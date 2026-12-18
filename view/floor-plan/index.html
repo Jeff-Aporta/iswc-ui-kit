@@ -6,7 +6,7 @@
 <title>El plano del salón: mesas arrastrables, estados y filtro por sector · iswc-floor-plan</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba del plano del salón: las mesas se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,21 +39,21 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/layout/floor-plan.min.mjs?v=cqbfpm">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/layout/floor-plan.min.mjs?v=oxwd1p">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <style>
   body {
@@ -117,7 +117,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador del plano (las mesas del salón).
     const BASE = 'iswc-demo-floor-plan';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       numero: { type: 'string', length: 20 },
       sector: { type: 'string', length: 40 },
@@ -125,8 +125,8 @@
       x: { type: 'int' },
       y: { type: 'int' },
     };
-    const ENTIDADES = [{ plural: 'mesas', singular: 'mesa', schema: { columns: { ...COLUMNAS } } }];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const Entities = [{ plural: 'mesas', singular: 'mesa', schema: { columns: { ...Columns } } }];
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // Las mesas del salón: dos sectores y los tres estados.
     const MESAS = [
@@ -160,7 +160,7 @@
     await L.observar();
     const plano = document.querySelector('#plano');
     plano.mesas = MESAS;
-    plano.sectores = SECTORES;
+    plano.sectors = SECTORES;
     plano.addEventListener('iswc-floor-plan-move', (e) => {
       anotar(`movida: ${e.detail.id} · x=${e.detail.x} · y=${e.detail.y} · sector=${e.detail.sector}`);
     });
@@ -173,9 +173,9 @@
     // Las variantes: filtrado por un sector y el plano vacío.
     const filtrado = document.querySelector('#filtrado');
     filtrado.mesas = MESAS;
-    filtrado.sectores = SECTORES;
+    filtrado.sectors = SECTORES;
     const vacio = document.querySelector('#vacio');
-    vacio.sectores = SECTORES;
+    vacio.sectors = SECTORES;
     // Lo que leen la e2e y quien usa la página.
     globalThis.baseFloorPlan = BASE;
     globalThis.planoFloorPlan = plano;

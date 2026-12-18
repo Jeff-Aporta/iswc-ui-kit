@@ -6,7 +6,7 @@
 <title>El carrito con sus líneas, sus notas y sus totales · iswc-cart</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba del carrito: las líneas de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,23 +39,23 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-6UHJCK6Z.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-EHE2V5QS.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/cart/cart.min.mjs?v=7zyqu7">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-V23C5G4S.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-X5WY36QR.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/cart/cart.min.mjs?v=j4mxif">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La página de prueba del carrito: siembra las líneas de ejemplo en la base de datos del navegador (motor de DER por
   // CDN, con el SHA pinado) y pinta el carrito con todos sus estados y variantes.
@@ -66,7 +66,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de la página (las líneas del carrito).
     const BASE = 'iswc-demo-cart';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       productoId: { type: 'string', length: 40 },
       nombre: { type: 'string', length: 80 },
@@ -75,12 +75,12 @@
       nota: { type: 'string', length: 160 },
       descuento: { type: 'float' },
     };
-    const ENTIDADES = [
-      { plural: 'lineas', singular: 'linea', schema: { columns: { ...COLUMNAS } } },
+    const Entities = [
+      { plural: 'lineas', singular: 'linea', schema: { columns: { ...Columns } } },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
-    const LINEAS = [
+    const Lines = [
       { id: 'l1', productoId: 'p1', nombre: 'Bandeja de mariscos', precio: 32000, cantidad: 1, nota: '', descuento: 0 },
       { id: 'l2', productoId: 'p2', nombre: 'Lomo a la parrilla', precio: 28000, cantidad: 2, nota: 'sin cebolla', descuento: 5000 },
       { id: 'l3', productoId: 'p6', nombre: 'Limonada de la casa', precio: 8000, cantidad: 3, nota: '', descuento: 0 },
@@ -88,7 +88,7 @@
     // Siembra (una sola vez): si la tabla está vacía, se siembran las líneas.
     const sembradas = await motor.listar('lineas');
     if (!sembradas.length) {
-      for (const fila of LINEAS) {
+      for (const fila of Lines) {
         await motor.insertar('lineas', { ...fila });
       }
     }
@@ -103,17 +103,17 @@
     const esperarLineas = async (carrito, cantidad, ms) => {
       const limite = Date.now() + ms;
       while (Date.now() < limite) {
-        if (carrito.lineasDelCarrito.length >= cantidad) return true;
+        if (carrito.cartLines.length >= cantidad) return true;
         await new Promise((r) => setTimeout(r, 50));
       }
       return false;
     };
-    await esperarLineas(principal, LINEAS.length, 8000);
+    await esperarLineas(principal, Lines.length, 8000);
     await principal.actualizacionCompleta;
     // El carrito vacío: sin líneas y sin base (no se guarda nada).
     // El carrito de solo lectura: las mismas líneas, pero los controles deshabilitados.
     const lectura = document.querySelector('#lectura');
-    lectura.lineas = LINEAS.map((f) => ({
+    lectura.lineas = Lines.map((f) => ({
       id: f.id,
       productoId: f.productoId,
       nombre: f.nombre,
@@ -136,12 +136,12 @@
     }
     // Lo que leen la e2e y quien usa la página.
     globalThis.baseCarrito = BASE;
-    globalThis.lineasCarrito = LINEAS;
+    globalThis.lineasCarrito = Lines;
     globalThis.leerLineasCarrito = async () => await motor.listar('lineas');
     globalThis.reiniciarCarrito = async () => {
       const carrito = document.querySelector('#principal');
       await carrito.limpiar();
-      for (const fila of LINEAS) {
+      for (const fila of Lines) {
         carrito.anadir({
           id: fila.id,
           productoId: fila.productoId,

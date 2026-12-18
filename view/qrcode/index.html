@@ -6,7 +6,7 @@
 <title>QR por mesa o por caja, con su caducidad · iswc-qrcode</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba del QR: las mesas y las cajas se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -34,20 +34,20 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La página de prueba del QR: siembra las mesas y las cajas en la base de datos del navegador
   // (motor de DER por CDN, con el SHA pinado) y pinta un QR por mesa (activo, caducado y revocado),
@@ -62,22 +62,22 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador del QR (las filas: id, etiqueta, url, caduca y revocado).
     const BASE = 'iswc-demo-qrcode';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       etiqueta: { type: 'string', length: 60 },
       url: { type: 'string', length: 200 },
       caduca: { type: 'int' },
       revocado: { type: 'int' },
     };
-    const ENTIDADES = [
-      { plural: 'mesas', singular: 'mesa', schema: { columns: { ...COLUMNAS } } },
-      { plural: 'cajas', singular: 'caja', schema: { columns: { ...COLUMNAS } } },
+    const Entities = [
+      { plural: 'mesas', singular: 'mesa', schema: { columns: { ...Columns } } },
+      { plural: 'cajas', singular: 'caja', schema: { columns: { ...Columns } } },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     const HORA = 3600 * 1000;
     const AHORA = Date.now();
-    const FILAS = [
+    const Rows = [
       { tabla: 'mesas', id: 'mesa-1', etiqueta: 'Mesa 1', url: 'https://carta.example/mesa-1', caduca: AHORA + 2 * HORA, revocado: 0 },
       { tabla: 'mesas', id: 'mesa-2', etiqueta: 'Mesa 2', url: 'https://carta.example/mesa-2', caduca: AHORA - 1 * HORA, revocado: 0 },
       { tabla: 'mesas', id: 'mesa-3', etiqueta: 'Mesa 3', url: 'https://carta.example/mesa-3', caduca: AHORA + 5 * HORA, revocado: 1 },
@@ -86,7 +86,7 @@
     // Siembra (una sola vez): si la tabla está vacía, se siembran las mesas y las cajas.
     const sembradas = await motor.listar('mesas');
     if (!sembradas.length) {
-      for (const fila of FILAS) {
+      for (const fila of Rows) {
         await motor.insertar(fila.tabla, { id: fila.id, etiqueta: fila.etiqueta, url: fila.url, caduca: fila.caduca, revocado: fila.revocado });
       }
     }

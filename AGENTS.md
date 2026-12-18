@@ -6,7 +6,7 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc.
 
 > Una LIB no tiene shell propio: se consume desde otra app (`iswcLoader.loadPlugin` o importando su registrador
-> `dist/cdn/<prefijo>Loader.min.mjs`). Sus componentes se declaran en `src/js/kit-tags.ts` (`APP_TAGS` + `RUTAS`).
+> `dist/cdn/<prefijo>Loader.min.mjs`). Sus componentes se declaran en `src/js/kit-tags.ts` (`APP_TAGS` + `ROUTES`).
 
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
 ## Especificaciones

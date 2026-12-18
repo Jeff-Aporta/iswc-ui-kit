@@ -6,7 +6,7 @@
 <title>La anulación de la orden · iswc-order-void</title>
 <meta name="robots" content="noindex">
 <!-- Pagina de prueba de la anulacion de orden: el estado se siembra en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,23 +39,23 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-EHE2V5QS.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JOZ5W2VR.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-V23C5G4S.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-VMUO3GQR.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/ventas/order-void.min.mjs?v=pzz092">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/ventas/order-void.min.mjs?v=0z9cvn">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La pagina de prueba de la anulacion de orden: siembra el estado de ejemplo en la base de datos del navegador
   // (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
@@ -66,15 +66,15 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de la pagina: la MISMA entidad que usa el componente.
     const BASE = 'iswc-demo-orden';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       orden: { type: 'string', length: 40 },
       motivo: { type: 'string', length: 600 },
       pagos: { type: 'string', length: 20000 },
       anuladaEn: { type: 'string', length: 40 },
     };
-    const ENTIDADES = [{ plural: 'anulacion_orden', singular: 'anulacion_orden', schema: { columns: { ...COLUMNAS } } }];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const Entities = [{ plural: 'anulacion_orden', singular: 'anulacion_orden', schema: { columns: { ...Columns } } }];
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // El registro: lo que ve la persona (lo que avisa el componente).
     const log = document.querySelector('#log');

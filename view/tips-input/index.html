@@ -6,7 +6,7 @@
 <title>La propina por porcentaje o por monto · iswc-tips-input</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba de la propina: los consumos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -40,23 +40,23 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-EHE2V5QS.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WD4GIVF4.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-SCENMNJ5.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-V23C5G4S.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/tips-input.min.mjs?v=zuxrc6">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/tips-input.min.mjs?v=6fyt70">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La página de prueba de la propina: siembra los consumos de ejemplo en la base de datos del navegador
   // (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
@@ -71,7 +71,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de la página (los consumos de ejemplo y las preferencias de la casa).
     const BASE = 'iswc-demo-tips-input';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       etiqueta: { type: 'string', length: 60 },
       consumo: { type: 'number', length: 20 },
@@ -79,11 +79,11 @@
       decimales: { type: 'number', length: 4 },
       sugerencias: { type: 'string', length: 60 },
     };
-    const ENTIDADES = [
-      { plural: 'preferencias', singular: 'preferencia', schema: { columns: { ...COLUMNAS } } },
-      { plural: 'consumos', singular: 'consumo', schema: { columns: { ...COLUMNAS } } },
+    const Entities = [
+      { plural: 'preferencias', singular: 'preferencia', schema: { columns: { ...Columns } } },
+      { plural: 'consumos', singular: 'consumo', schema: { columns: { ...Columns } } },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     const PREFERENCIAS = [
       { id: 'p1', etiqueta: 'Moneda y decimales de la casa', consumo: 85000, moneda: 'COP', decimales: 0, sugerencias: '10,15,20' },
@@ -100,7 +100,7 @@
       for (const fila of CONSUMOS) await motor.insertar('consumos', { ...fila });
     }
     const preferencias = await motor.listar('preferencias');
-    const consumos = await motor.listar('consumos');
+    const consumptions = await motor.listar('consumos');
     const casa = preferencias[0] ?? PREFERENCIAS[0];
     // El componente principal: el de la casa (con la moneda y los decimales de las preferencias).
     const principal = document.querySelector('#principal');
@@ -111,7 +111,7 @@
     principal.setAttribute('label', 'Propina');
     // Los ejemplos: uno por consumo sembrado (con su moneda, sus decimales y sus sugerencias).
     const ejemplos = document.querySelector('#ejemplos');
-    for (const fila of consumos) {
+    for (const fila of consumptions) {
       const caja = document.createElement('div');
       const etiqueta = document.createElement('p');
       etiqueta.textContent = `${fila.etiqueta} · ${fila.consumo}`;
@@ -140,7 +140,7 @@
     }
     // Lo que leen la e2e y quien usa la página.
     globalThis.baseTips = BASE;
-    globalThis.consumosTips = consumos;
+    globalThis.consumosTips = consumptions;
     globalThis.leerConsumosTips = async () => await motor.listar('consumos');
     document.documentElement.dataset.tipsInputReady = '1';
     listo();

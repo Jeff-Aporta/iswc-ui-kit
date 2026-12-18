@@ -6,7 +6,7 @@
 <title>La lista de cupones · iswc-coupon-list</title>
 <meta name="robots" content="noindex">
 <!-- Pagina de prueba de la lista de cupones: los cupones y los canjes de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,23 +39,23 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-EHE2V5QS.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-SL3LHMNF.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/crm/coupon-list.min.mjs?v=1mq89w">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-V23C5G4S.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/crm/coupon-list.min.mjs?v=f2dbog">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La pagina de prueba de la lista de cupones: siembra los cupones y los canjes de ejemplo en la base de datos del
   // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
@@ -66,7 +66,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de la pagina (los cupones y los canjes).
     const BASE = 'iswc-demo-crm';
-    const ENTIDADES = [
+    const Entities = [
       {
         plural: 'cupon',
         singular: 'cupon',
@@ -101,10 +101,10 @@
         },
       },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // Los cupones de ejemplo: uno activo, uno agotado, uno vencido, uno programado y uno pausado.
-    const CUPONES = [
+    const Coupons = [
       {
         id: 'CUP-1',
         codigo: 'BIENVENIDA20',
@@ -167,7 +167,7 @@
       },
     ];
     // Los canjes de ejemplo: dos del cupon activo y uno anulado del agotado.
-    const CANJES = [
+    const Redemptions = [
       { id: 'CA-1', clienteId: 'CLI-1', cupon: 'BIENVENIDA20', fecha: '2026-12-10 10:00', valor: 2000, estado: 'canjeado' },
       { id: 'CA-2', clienteId: 'CLI-2', cupon: 'BIENVENIDA20', fecha: '2026-12-12 18:40', valor: 3500, estado: 'canjeado' },
       { id: 'CA-3', clienteId: 'CLI-3', cupon: 'NAVIDAD50', fecha: '2026-12-05 12:00', valor: 5000, estado: 'anulado' },
@@ -175,8 +175,8 @@
     // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la pagina es de prueba).
     await motor.limpiar('cupon');
     await motor.limpiar('canje');
-    for (const fila of CUPONES) await motor.insertar('cupon', { ...fila });
-    for (const fila of CANJES) await motor.insertar('canje', { ...fila });
+    for (const fila of Coupons) await motor.insertar('cupon', { ...fila });
+    for (const fila of Redemptions) await motor.insertar('canje', { ...fila });
     // El registro: lo que ve la persona (la carga, los filtros y la seleccion).
     // Los escuchas se ponen ANTES de cargar el componente: si no, la carga se pierde.
     const log = document.querySelector('#log');

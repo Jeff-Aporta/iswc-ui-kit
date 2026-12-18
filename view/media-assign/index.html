@@ -6,7 +6,7 @@
 <title>La imagen de cada producto y de cada sección · iswc-media-assign</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba del asignador de imágenes: los productos, las secciones y las imágenes se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -34,20 +34,20 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La página de prueba del asignador de imágenes: siembra los productos, las secciones y las imágenes en la base de
   // datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el asignador con sus variantes.
@@ -61,7 +61,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador del asignador (las imágenes, los productos, las secciones y las asignaciones).
     const BASE = 'iswc-demo-media-assign';
-    const ENTIDADES = [
+    const Entities = [
       {
         plural: 'imagenes',
         singular: 'imagen',
@@ -108,7 +108,7 @@
         },
       },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // Las imágenes: dibujadas en línea (un SVG en un dataURL), para que la página no dependa de la red.
     const svg = (color, figura) => {
@@ -123,7 +123,7 @@
       { id: 'i2', url: svg('#7c3aed', VASO), titulo: 'Bebida' },
       { id: 'i3', url: svg('#b45309', TARTA), titulo: 'Tarta' },
     ];
-    const PRODUCTOS = [
+    const Products = [
       { id: 'p1', nombre: 'Emplatado del día', categoria: 'c2' },
       { id: 'p2', nombre: 'Bebida de la casa', categoria: 'c1' },
       { id: 'p3', nombre: 'Tarta de queso', categoria: 'c3' },
@@ -143,7 +143,7 @@
     const sembradas = await motor.listar('imagenes');
     if (!sembradas.length) {
       for (const imagen of IMAGENES) await motor.insertar('imagenes', { id: imagen.id, url: imagen.url, titulo: imagen.titulo });
-      for (const producto of PRODUCTOS) await motor.insertar('productos', { id: producto.id, nombre: producto.nombre, categoria: producto.categoria });
+      for (const producto of Products) await motor.insertar('productos', { id: producto.id, nombre: producto.nombre, categoria: producto.categoria });
       for (const seccion of SECCIONES) await motor.insertar('secciones', { id: seccion.id, nombre: seccion.nombre, padre_id: seccion.padre });
       const guardadas = await motor.listar('asignaciones');
       if (!guardadas.length) {
@@ -158,7 +158,7 @@
       }
     }
     // El catálogo: lo que hay en la base de datos del navegador.
-    const imagenes = (await motor.listar('imagenes')).map((f) => ({ id: String(f.id), url: String(f.url), titulo: String(f.titulo ?? '') }));
+    const images = (await motor.listar('imagenes')).map((f) => ({ id: String(f.id), url: String(f.url), titulo: String(f.titulo ?? '') }));
     const productos = (await motor.listar('productos')).map((f) => ({ id: String(f.id), nombre: String(f.nombre), categoria: String(f.categoria ?? '') }));
     const jerarquia = (await motor.listar('secciones')).map((f) => ({ id: String(f.id), nombre: String(f.nombre), padreId: String(f.padre_id ?? '') }));
     // El log (lo que ve el usuario: cada cambio de imagen).
@@ -171,7 +171,7 @@
     // El asignador principal: por producto (el de la app).
     const principal = document.querySelector('#asignar');
     principal.base = BASE;
-    principal.imagenes = imagenes;
+    principal.images = images;
     principal.productos = productos;
     principal.jerarquia = jerarquia;
     principal.seleccion = 'p1';
@@ -182,18 +182,18 @@
     const jerarquiaEl = document.querySelector('#jerarquia');
     jerarquiaEl.base = BASE;
     jerarquiaEl.modo = 'jerarquia';
-    jerarquiaEl.imagenes = imagenes;
+    jerarquiaEl.images = images;
     jerarquiaEl.productos = productos;
     jerarquiaEl.jerarquia = jerarquia;
     jerarquiaEl.seleccion = 'c1';
     const sinImagenes = document.querySelector('#sin-imagenes');
     sinImagenes.base = BASE;
-    sinImagenes.imagenes = [];
+    sinImagenes.images = [];
     sinImagenes.productos = productos;
     sinImagenes.jerarquia = jerarquia;
     const sinObjetivos = document.querySelector('#sin-objetivos');
     sinObjetivos.base = BASE;
-    sinObjetivos.imagenes = imagenes;
+    sinObjetivos.images = images;
     sinObjetivos.productos = [];
     sinObjetivos.jerarquia = [];
     // Las asignaciones se releen DESPUÉS de sembrar (el componente ya estaba conectado cuando se sembró).

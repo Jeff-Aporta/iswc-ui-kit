@@ -6,7 +6,7 @@
 <title>La línea de comanda: plato, cantidad, nota y estado · iswc-ticket-item-row</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba de la línea de comanda: las líneas de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,22 +39,22 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-5ENWFZSD.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-HMJCUZHV.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/kds/ticket-item-row.min.mjs?v=45yjja">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/kds/ticket-item-row.min.mjs?v=bnxqjw">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La página de prueba de la línea de comanda: siembra las líneas de ejemplo en la base de datos del navegador
   // (motor de DER por CDN, con el SHA pinado) y pinta la línea con todos sus estados y variantes.
@@ -65,7 +65,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de la página (las líneas de la comanda).
     const BASE = 'iswc-demo-kds';
-    const ENTIDADES = [
+    const Entities = [
       {
         plural: 'comanda_items',
         singular: 'comanda_item',
@@ -82,7 +82,7 @@
         },
       },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     const ITEMS = [
       { id: 'i1', comandaId: 'K-1042', nombre: 'Lomo a la parrilla', cantidad: 2, nota: 'Término medio, sin cebolla', estacionId: 'parrilla', estado: 'pendiente' },
@@ -100,15 +100,15 @@
     await customElements.whenDefined('iswc-ticket-item-row');
     // La línea de la casa (lee la línea sembrada). La lectura es asíncrona: se espera.
     const principal = document.querySelector('#principal');
-    const esperarLinea = async (linea, ms) => {
+    const waitLine = async (linea, ms) => {
       const limite = Date.now() + ms;
       while (Date.now() < limite) {
-        if (linea.lineaActual) return true;
+        if (linea.lineCurrent) return true;
         await new Promise((r) => setTimeout(r, 50));
       }
       return false;
     };
-    await esperarLinea(principal, 8000);
+    await waitLine(principal, 8000);
     await principal.actualizacionCompleta;
     // La línea que no deja cambiar el estado (la que solo se lee).
     document.querySelector('#sin-acciones').editable = false;

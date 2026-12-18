@@ -6,7 +6,7 @@
 <title>La cola de sincronizacion · iswc-sync-queue</title>
 <meta name="robots" content="noindex">
 <!-- Pagina de prueba de la cola de sincronizacion: los pendientes de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -40,26 +40,26 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-4GBB7YFS.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-4Y57AOJ7.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GTGFGC7A.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JOZ5W2VR.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-QNVBFRZI.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-R77CR7CB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RKYUWWYO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-SBU7ZV7L.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-VMUO3GQR.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/sincronizacion/sync-queue.min.mjs?v=rsomzf">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/sincronizacion/sync-queue.min.mjs?v=thvbro">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La pagina de prueba de la cola de sincronizacion: siembra los pendientes de ejemplo en la base de datos del
   // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
@@ -70,7 +70,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de la pagina (los pendientes de la cola).
     const BASE = 'iswc-demo-sync';
-    const ENTIDADES = [
+    const Entities = [
       {
         plural: 'sincronizacion',
         singular: 'sincronizacion',
@@ -87,10 +87,10 @@
         },
       },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // Los pendientes de ejemplo: dos a la espera (el mas viejo sale primero) y uno que fallo.
-    const PENDIENTES = [
+    const Pending = [
       {
         id: 'S-1',
         tipo: 'Pedido #12',
@@ -121,7 +121,7 @@
     ];
     // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la pagina es de prueba).
     await motor.limpiar('sincronizacion');
-    for (const fila of PENDIENTES) await motor.insertar('sincronizacion', { ...fila });
+    for (const fila of Pending) await motor.insertar('sincronizacion', { ...fila });
     // El registro: lo que ve la persona (la carga y el reintento).
     // Los escuchas se ponen ANTES de cargar el componente: si no, la carga se pierde.
     const log = document.querySelector('#log');
@@ -132,7 +132,7 @@
     };
     for (const el of document.querySelectorAll('iswc-sync-queue')) {
       el.addEventListener('iswc-sync-load', (e) => {
-        anotar(`carga: ${e.detail.total} pendientes · ${e.detail.reintentables} con error`);
+        anotar(`carga: ${e.detail.total} pendientes · ${e.detail.retriable} con error`);
       });
       el.addEventListener('iswc-sync-retry', (e) => {
         anotar(`reintento: ${e.detail.pendiente.id} · ${e.detail.pendiente.intentos} intentos · quedan ${e.detail.total}`);
@@ -165,7 +165,7 @@
     // Vuelve a sembrar la cola (la e2e lo usa para dejar el estado como estaba antes de cada caso).
     globalThis.sembrarSync = async () => {
       await motor.limpiar('sincronizacion');
-      for (const fila of PENDIENTES) await motor.insertar('sincronizacion', { ...fila });
+      for (const fila of Pending) await motor.insertar('sincronizacion', { ...fila });
     };
     document.documentElement.dataset.syncQueueReady = '1';
     listo();

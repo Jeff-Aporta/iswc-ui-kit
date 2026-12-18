@@ -6,7 +6,7 @@
 <title>El selector de local · iswc-branch-selector</title>
 <meta name="robots" content="noindex">
 <!-- Página de prueba del selector de local: los locales se siembran en la base de datos del navegador (motor de DER). -->
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=124245"></script>
 <!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
 <!-- iswc:precarga:inicio -->
   <link rel="modulepreload" href="../../dist/cdn/js/base/footer.min.mjs?v=lvuva8">
@@ -39,23 +39,23 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-build.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/styles/palette-registry.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AVIK7LKL.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FBRQWHTM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FJJOXZEO.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JGANPN3N.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JOZ5W2VR.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-Q6YYZE43.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-P5NEIO7C.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-RSPL36KU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=s9pcqa">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-VMUO3GQR.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=euzq50">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=jquj91">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/locales/branch-selector.min.mjs?v=ju3avj">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=axdw6e">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/locales/branch-selector.min.mjs?v=xw0atj">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=srzg6l">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=74e2wx"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=yhc6n3"></script>
 <!-- iswc:precarga:fin -->
 <script type="module">  // La página de prueba del selector de local: siembra la cadena, sus zonas y sus locales en la base de datos del
   // navegador (motor de DER por CDN, con el SHA pinado) y pinta el selector con su jerarquía, su búsqueda y su aviso.
@@ -69,7 +69,7 @@
     const { crearMotorNavegador } = await import('@der/navegador');
     // La base de datos del navegador de los locales (las filas: id, nombre, tipo, padre_id, codigo, estado...).
     const BASE = 'iswc-demo-locales';
-    const COLUMNAS = {
+    const Columns = {
       id: { type: 'string', pk: true, length: 40 },
       nombre: { type: 'string', length: 80 },
       tipo: { type: 'string', length: 20 },
@@ -79,8 +79,8 @@
       alcance: { type: 'string', length: 120 },
       datos: { type: 'string', length: 160 },
     };
-    const ENTIDADES = [
-      { plural: 'locales', singular: 'local', schema: { columns: { ...COLUMNAS } } },
+    const Entities = [
+      { plural: 'locales', singular: 'local', schema: { columns: { ...Columns } } },
       {
         plural: 'selecciones_local',
         singular: 'seleccion_local',
@@ -93,12 +93,12 @@
         },
       },
     ];
-    const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
+    const motor = crearMotorNavegador({ base: BASE, entidades: Entities });
     await motor.abrir();
     // Siembra (siempre): la e2e elige un local, así que la página deja la base como estaba.
     await motor.limpiar('locales');
     await motor.limpiar('selecciones_local');
-    const FILAS = [
+    const Rows = [
       { id: 'c-1', nombre: 'Cadena Norte', tipo: 'cadena', padre_id: '', alcance: 'toda la cadena', datos: '12 locales' },
       { id: 'z-1', nombre: 'Zona Centro', tipo: 'zona', padre_id: 'c-1', alcance: 'los locales de la zona', datos: '4 locales' },
       { id: 'z-2', nombre: 'Zona Norte', tipo: 'zona', padre_id: 'c-1', alcance: 'los locales de la zona', datos: '8 locales' },
@@ -106,7 +106,7 @@
       { id: 'l-2', nombre: 'Local Plaza', tipo: 'local', padre_id: 'z-1', codigo: 'SUC-04', estado: 'activo', alcance: 'solo este local', datos: 'ventas y mesas' },
       { id: 'l-3', nombre: 'Local Estación', tipo: 'local', padre_id: 'z-2', codigo: 'SUC-07', estado: 'inactivo', alcance: 'solo este local', datos: 'ventas y delivery' },
     ];
-    for (const fila of FILAS) await motor.insertar('locales', { ...fila });
+    for (const fila of Rows) await motor.insertar('locales', { ...fila });
     // El selector con la base de datos (la cadena, sus zonas y sus locales).
     const selector = document.createElement('iswc-branch-selector');
     selector.setAttribute('id', 'selector');
