@@ -10,24 +10,24 @@
 //   W-MEDIOS-04  el manifiesto publicado del plugin lo declara en `registra`: es lo que el loader del kit usa para
 //               enrutar un tag que no lleva el prefijo de la app (los tags NO se renombran).
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS as TODOS, RUTAS } from '../../src/js/kit-tags.ts';
+import { APP_TAGS as ALL, RUTAS } from '../../src/js/kit-tags.ts';
 
 // Solo los tags que vinieron de iswc-medios (dominio iswm); el resto del kit lo cubren los guardianes comunes.
-const APP_TAGS = TODOS.filter((t) => RUTAS[t]?.includes('/iswm/'));
+const APP_TAGS = ALL.filter((t) => RUTAS[t]?.includes('/iswm/'));
 
 const raiz = new URL('../../', import.meta.url);
 const leer = (url: URL): Promise<string | null> => Deno.readTextFile(url).catch(() => null);
 
 /** Base en el árbol fuente de un componente transversal: su ruta publicada (`js/…`) es `src/…` sin la extensión. */
-const baseDe = (tag: string): URL | null => {
+const baseOf = (tag: string): URL | null => {
   const ruta = RUTAS[tag];
   if (!ruta) return null;
   return new URL(`src/${ruta.replace(/\.js$/, '')}`, raiz);
 };
 
 /** Carpeta (en el árbol fuente) donde vive el componente. */
-const carpetaDe = (tag: string): URL | null => {
-  const base = baseDe(tag);
+const folderOf = (tag: string): URL | null => {
+  const base = baseOf(tag);
   return base ? new URL('./', base) : null;
 };
 
@@ -37,7 +37,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       for (const tag of APP_TAGS) {
-        const base = baseDe(tag);
+        const base = baseOf(tag);
         expect(`${tag} ruta`, base !== null, 'sin ruta publicada');
         if (!base) continue;
         for (const ext of ['ts', 'scss']) {
@@ -51,7 +51,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       for (const tag of APP_TAGS) {
-        const carpeta = carpetaDe(tag);
+        const carpeta = folderOf(tag);
         if (!carpeta) continue;
         const fichas: string[] = [];
         for (const f of Deno.readDirSync(carpeta)) if (f.isFile && f.name.endsWith('.json')) fichas.push(f.name);
@@ -73,8 +73,8 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       const manifest = JSON.parse((await leer(new URL('view/demo/manifest.json', raiz))) ?? '[]') as { tag: string }[];
-      const enGaleria = new Set(manifest.map((m) => m.tag));
-      for (const tag of APP_TAGS) expect(`${tag} galeria`, enGaleria.has(tag), 'falta en view/demo/manifest.json');
+      const inGallery = new Set(manifest.map((m) => m.tag));
+      for (const tag of APP_TAGS) expect(`${tag} galeria`, inGallery.has(tag), 'falta en view/demo/manifest.json');
     },
   },
   {

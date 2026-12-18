@@ -4,20 +4,20 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type TipsInputEventos } from './schemas.ts';
+import { type TipsInputEvents } from './schemas.ts';
 import css from 'iswc:css';
-import { analizarImporte, formatoMoneda, separadorDecimal, simboloMoneda, textoImporte } from './utils/money.js';
+import { analyzeAmount, formatCurrency, separatorDecimal, symbolCurrency, textAmount } from './utils/money.js';
 import {
-  MODO_IMPORTE,
-  MODO_PORCENTAJE,
-  PORCENTAJE_DEFECTO,
-  analizarPorcentaje,
-  limitarPorcentaje,
-  parsearSugerencias,
-  porcentajeDesdeImporte,
-  propinaDesdePorcentaje,
+  MODE_AMOUNT,
+  MODE_PERCENTAGE,
+  PERCENTAGE_DEFAULT,
+  analyzePercentage,
+  limitPercentage,
+  parseSuggestions,
+  percentageFromAmount,
+  tipFromPercentage,
   redondear,
-  textoPorcentaje,
+  textPercentage,
 } from './utils/tips.js';
 
 /**
@@ -86,11 +86,11 @@ import {
   `;
 
   /** El modo de la propina: por porcentaje sobre el consumo o por importe escrito. */
-  type Modo = typeof MODO_PORCENTAJE | typeof MODO_IMPORTE;
+  type Modo = typeof MODE_PERCENTAGE | typeof MODE_AMOUNT;
 
   class IswcTipsInput extends IswcFormChrome {
     static override tag = 'iswc-tips-input';
-    declare static events: TipsInputEventos;
+    declare static events: TipsInputEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -98,10 +98,10 @@ import {
     @prop({ type: 'num' }) accessor base: number = 0;
 
     /** El modo: por porcentaje o por importe. */
-    @prop({ enum: [MODO_PORCENTAJE, MODO_IMPORTE] }) accessor mode: Modo = MODO_PORCENTAJE;
+    @prop({ enum: [MODE_PERCENTAGE, MODE_AMOUNT] }) accessor mode: Modo = MODE_PERCENTAGE;
 
     /** El porcentaje aplicado (0-100). */
-    @prop({ type: 'num', reflect: false }) accessor percent: number = PORCENTAJE_DEFECTO;
+    @prop({ type: 'num', reflect: false }) accessor percent: number = PERCENTAGE_DEFAULT;
 
     /** El importe de la propina. */
     @prop({ type: 'num', reflect: false }) accessor amount: number = 0;
@@ -124,7 +124,7 @@ import {
     #hintSlot!: HTMLSlotElement;
     #errorSlot!: HTMLSlotElement;
     /** El porcentaje vigente (el que se escribe o el que se deriva). */
-    #porcentaje = PORCENTAJE_DEFECTO;
+    #porcentaje = PERCENTAGE_DEFAULT;
     /** El importe vigente de la propina. */
     #importe = 0;
     /** Las props que ha escrito el propio componente (para no volver a derivarlas). */
@@ -146,16 +146,16 @@ import {
       this.#labelSlot = shadow.querySelector<HTMLSlotElement>('slot[name="label"]')!;
       this.#hintSlot = shadow.querySelector<HTMLSlotElement>('slot[name="hint"]')!;
       this.#errorSlot = shadow.querySelector<HTMLSlotElement>('slot[name="error-text"]')!;
-      this.#input.addEventListener('input', this.#alEscribir);
+      this.#input.addEventListener('input', this.#onWrite);
       this.#input.addEventListener('change', this.#alConfirmar);
-      this.#sugerencias.addEventListener('click', this.#alElegirSugerencia);
-      this.#modos.addEventListener('click', this.#alElegirModo);
-      this.#modos.addEventListener('keydown', this.#alTeclado);
+      this.#sugerencias.addEventListener('click', this.#onChooseSuggestion);
+      this.#modos.addEventListener('click', this.#onChooseMode);
+      this.#modos.addEventListener('keydown', this.#onKeyboard);
     }
 
     override onConnected(): void {
       this.#inicializar();
-      this.#pintarSugerencias();
+      this.#paintSuggestions();
       this.#listo = true;
       this.#pintar();
       this.sincronizarFormulario();
@@ -164,7 +164,7 @@ import {
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null): void {
       if (oldVal === newVal) return;
       if (name === 'suggestions') {
-        this.#pintarSugerencias();
+        this.#paintSuggestions();
         this.solicitarRender();
       }
       if (name === 'label' || name === 'hint' || name === 'error-text') this.solicitarRender();
@@ -179,7 +179,7 @@ import {
 
     /** El importe de la propina con su moneda ('$1.234,50'). */
     get formatted(): string {
-      return formatoMoneda(this.#importe, this.currency, this.locale, this.decimals);
+      return formatCurrency(this.#importe, this.currency, this.locale, this.decimals);
     }
 
     override focus(options?: FocusOptions): void {
@@ -193,7 +193,7 @@ import {
     /** Lo que el campo entrega al `<form>`: el importe de la propina con punto decimal. */
     override valorFormulario(): string | null {
       if (this.#importe <= 0) return null;
-      return textoImporte(this.#importe, this.decimals, '.');
+      return textAmount(this.#importe, this.decimals, '.');
     }
 
     /** Sin propina (con `required`) el campo no es valido. */
@@ -215,109 +215,109 @@ import {
 
     /** El porcentaje escrito manda (en modo porcentaje) o se traduce a importe. */
     @watch('percent')
-    alCambiarPercent(): void {
+    onChangePercent(): void {
       if (!this.#listo) return;
       if (this.#espejos.delete('percent')) return;
-      const pct = limitarPorcentaje(this.percent);
-      if (this.mode === MODO_PORCENTAJE) {
+      const pct = limitPercentage(this.percent);
+      if (this.mode === MODE_PERCENTAGE) {
         this.#porcentaje = pct;
-        this.#importe = propinaDesdePorcentaje(this.base, pct, this.decimals);
-        this.#espejoImporte();
+        this.#importe = tipFromPercentage(this.base, pct, this.decimals);
+        this.#mirrorAmount();
       } else {
-        this.#importe = propinaDesdePorcentaje(this.base, pct, this.decimals);
-        this.#porcentaje = porcentajeDesdeImporte(this.base, this.#importe);
-        this.#espejoPorcentaje();
+        this.#importe = tipFromPercentage(this.base, pct, this.decimals);
+        this.#porcentaje = percentageFromAmount(this.base, this.#importe);
+        this.#mirrorPercentage();
       }
-      this.#cerrarCiclo();
+      this.#closeCycle();
     }
 
     /** El importe escrito manda (en modo importe) o se traduce a porcentaje. */
     @watch('amount')
-    alCambiarAmount(): void {
+    onChangeAmount(): void {
       if (!this.#listo) return;
       if (this.#espejos.delete('amount')) return;
-      if (this.mode === MODO_IMPORTE) {
+      if (this.mode === MODE_AMOUNT) {
         this.#importe = Number(this.amount);
-        this.#porcentaje = porcentajeDesdeImporte(this.base, this.#importe);
-        this.#espejoPorcentaje();
+        this.#porcentaje = percentageFromAmount(this.base, this.#importe);
+        this.#mirrorPercentage();
       } else {
-        this.#porcentaje = porcentajeDesdeImporte(this.base, Number(this.amount));
-        this.#importe = propinaDesdePorcentaje(this.base, this.#porcentaje, this.decimals);
-        this.#espejoPorcentaje();
+        this.#porcentaje = percentageFromAmount(this.base, Number(this.amount));
+        this.#importe = tipFromPercentage(this.base, this.#porcentaje, this.decimals);
+        this.#mirrorPercentage();
       }
-      this.#cerrarCiclo();
+      this.#closeCycle();
     }
 
     /** El consumo cambia: los dos valores se recalculan. */
     @watch('base')
-    alCambiarBase(): void {
+    onChangeBase(): void {
       if (!this.#listo) return;
-      this.#recalcular();
-      this.#cerrarCiclo();
+      this.#recalculate();
+      this.#closeCycle();
     }
 
     /** El modo cambia: manda el otro valor. */
     @watch('mode')
-    alCambiarModo(): void {
+    onChangeMode(): void {
       if (!this.#listo) return;
-      this.#recalcular();
-      this.#cerrarCiclo();
+      this.#recalculate();
+      this.#closeCycle();
     }
 
     // ---- privados ---------------------------------------------------------
 
     /** El estado inicial: lo que traen los atributos. */
     #inicializar(): void {
-      this.#porcentaje = limitarPorcentaje(this.percent);
-      this.#importe = this.mode === MODO_IMPORTE ? this.value : propinaDesdePorcentaje(this.base, this.#porcentaje, this.decimals);
-      if (this.mode === MODO_IMPORTE) this.#porcentaje = porcentajeDesdeImporte(this.base, this.#importe);
-      this.#espejoPorcentaje();
-      this.#espejoImporte();
+      this.#porcentaje = limitPercentage(this.percent);
+      this.#importe = this.mode === MODE_AMOUNT ? this.value : tipFromPercentage(this.base, this.#porcentaje, this.decimals);
+      if (this.mode === MODE_AMOUNT) this.#porcentaje = percentageFromAmount(this.base, this.#importe);
+      this.#mirrorPercentage();
+      this.#mirrorAmount();
     }
 
     /** Recalcula los dos valores: en cada modo manda el suyo. */
-    #recalcular(): void {
-      if (this.mode === MODO_PORCENTAJE) {
-        this.#importe = propinaDesdePorcentaje(this.base, this.#porcentaje, this.decimals);
-        this.#espejoImporte();
+    #recalculate(): void {
+      if (this.mode === MODE_PERCENTAGE) {
+        this.#importe = tipFromPercentage(this.base, this.#porcentaje, this.decimals);
+        this.#mirrorAmount();
         return;
       }
-      this.#porcentaje = porcentajeDesdeImporte(this.base, this.#importe);
-      this.#espejoPorcentaje();
+      this.#porcentaje = percentageFromAmount(this.base, this.#importe);
+      this.#mirrorPercentage();
     }
 
     /** Escribe el porcentaje en la prop (sin disparar su propia derivacion). */
-    #espejoPorcentaje(): void {
+    #mirrorPercentage(): void {
       if (this.percent === this.#porcentaje) return;
       this.#espejos.add('percent');
       this.percent = this.#porcentaje;
     }
 
     /** Escribe el importe en la prop (sin disparar su propia derivacion). */
-    #espejoImporte(): void {
+    #mirrorAmount(): void {
       if (this.value === this.#importe) return;
       this.#espejos.add('amount');
       this.amount = this.#importe;
     }
 
     /** Repinta, entrega el valor al formulario y avisa. */
-    #cerrarCiclo(): void {
+    #closeCycle(): void {
       this.#pintar();
       this.sincronizarFormulario();
       this.#emitir();
     }
 
     /** El texto que se ve en el campo (el valor del modo activo). */
-    #textoActivo(): string {
-      if (this.mode === MODO_PORCENTAJE) return this.#porcentaje > 0 ? textoPorcentaje(this.#porcentaje) : '';
+    #textActive(): string {
+      if (this.mode === MODE_PERCENTAGE) return this.#porcentaje > 0 ? textPercentage(this.#porcentaje) : '';
       if (this.#importe <= 0) return '';
-      return textoImporte(this.#importe, this.decimals, separadorDecimal(this.locale));
+      return textAmount(this.#importe, this.decimals, separatorDecimal(this.locale));
     }
 
     /** Pinta el estado: los modos, el campo, el resumen y los estados CSS. */
     #pintar(): void {
       const c = this.estadoChrome();
-      this.#sincronizarEtiquetas();
+      this.#syncTags();
       const inactivo = this.inhabilitado || this.readonly;
       for (const boton of this.#modos.querySelectorAll<HTMLButtonElement>('.modo')) {
         const activo = boton.dataset.modo === this.mode;
@@ -325,45 +325,45 @@ import {
         boton.setAttribute('tabindex', activo ? '0' : '-1');
         boton.disabled = inactivo;
         const texto = boton.querySelector('.texto-modo');
-        if (texto) texto.textContent = boton.dataset.modo === MODO_PORCENTAJE ? this.t('modoPorcentaje') : this.t('modoImporte');
+        if (texto) texto.textContent = boton.dataset.modo === MODE_PERCENTAGE ? this.t('modoPorcentaje') : this.t('modoImporte');
       }
-      const texto = this.#textoActivo();
+      const texto = this.#textActive();
       if (document.activeElement !== this.#input && this.#input.value !== texto) this.#input.value = texto;
       this.#input.disabled = this.inhabilitado;
       this.#input.readOnly = this.readonly;
       this.#input.setAttribute('aria-invalid', String(c.invalido));
-      this.#sufijo.textContent = simboloMoneda(this.currency, this.locale);
-      this.#sufijo.hidden = this.mode === MODO_PORCENTAJE;
-      this.#sugerencias.hidden = this.mode !== MODO_PORCENTAJE || inactivo;
+      this.#sufijo.textContent = symbolCurrency(this.currency, this.locale);
+      this.#sufijo.hidden = this.mode === MODE_PERCENTAGE;
+      this.#sugerencias.hidden = this.mode !== MODE_PERCENTAGE || inactivo;
       for (const boton of this.#sugerencias.querySelectorAll<HTMLButtonElement>('.sugerencia')) {
         const elegido = Number(boton.dataset.percent) === this.#porcentaje;
         boton.setAttribute('aria-pressed', String(elegido));
         boton.disabled = inactivo;
       }
-      this.#resumen.textContent = this.#resumenTexto();
+      this.#resumen.textContent = this.#summaryText();
       this.estado('blank', this.#importe <= 0);
-      this.estado('percent', this.mode === MODO_PORCENTAJE);
-      this.estado('amount', this.mode === MODO_IMPORTE);
+      this.estado('percent', this.mode === MODE_PERCENTAGE);
+      this.estado('amount', this.mode === MODE_AMOUNT);
     }
 
     /** El resumen: la propina y el total con la moneda. */
-    #resumenTexto(): string {
+    #summaryText(): string {
       if (this.#importe <= 0) return this.t('sinPropina');
       const propina = `${this.t('propinaDe')}: ${this.formatted}`;
-      const total = `${this.t('totalConPropina')}: ${formatoMoneda(this.total, this.currency, this.locale, this.decimals)}`;
+      const total = `${this.t('totalConPropina')}: ${formatCurrency(this.total, this.currency, this.locale, this.decimals)}`;
       return `${propina} · ${total}`;
     }
 
     /** Los textos de la etiqueta, la ayuda y el error (del slot o del atributo). */
-    #sincronizarEtiquetas(): void {
+    #syncTags(): void {
       const c = this.estadoChrome();
       this.#aplicarMeta(this.#labelSlot, c.etiqueta);
-      this.#aplicarMeta(this.#hintSlot, c.ayuda);
+      this.#aplicarMeta(this.#hintSlot, c.help);
       this.#aplicarMeta(this.#errorSlot, c.error);
       const shadow = this.shadowRoot!;
       const hint = shadow.getElementById('hint')!;
       const error = shadow.getElementById('error-text')!;
-      hint.hidden = !c.ayuda;
+      hint.hidden = !c.help;
       error.hidden = !c.error;
       const descritos = [hint.hidden ? '' : 'hint', error.hidden ? '' : 'error-text'].filter(Boolean).join(' ');
       if (descritos) this.#input.setAttribute('aria-describedby', descritos);
@@ -379,8 +379,8 @@ import {
     }
 
     /** Los botones de los porcentajes sugeridos. */
-    #pintarSugerencias(): void {
-      const lista = parsearSugerencias(this.suggestions);
+    #paintSuggestions(): void {
+      const lista = parseSuggestions(this.suggestions);
       if (lista.length === this.#pintadas.length && lista.every((p, i) => p === this.#pintadas[i])) return;
       this.#pintadas = lista;
       this.#sugerencias.replaceChildren();
@@ -391,58 +391,58 @@ import {
         boton.setAttribute('part', 'sugerencia');
         boton.dataset.percent = String(pct);
         boton.setAttribute('aria-pressed', 'false');
-        boton.textContent = `${textoPorcentaje(pct)} %`;
+        boton.textContent = `${textPercentage(pct)} %`;
         this.#sugerencias.appendChild(boton);
       }
     }
 
     /** Lo que escribe la persona: se normaliza y se avisa. */
-    #alEscribir = (): void => {
+    #onWrite = (): void => {
       const escrito = this.#input.value;
-      if (this.mode === MODO_PORCENTAJE) {
-        const analisis = analizarPorcentaje(escrito);
-        if (analisis.texto !== escrito) this.#input.value = analisis.texto;
-        this.#porcentaje = analisis.valor;
-        this.#importe = propinaDesdePorcentaje(this.base, this.#porcentaje, this.decimals);
+      if (this.mode === MODE_PERCENTAGE) {
+        const analysis = analyzePercentage(escrito);
+        if (analysis.texto !== escrito) this.#input.value = analysis.texto;
+        this.#porcentaje = analysis.valor;
+        this.#importe = tipFromPercentage(this.base, this.#porcentaje, this.decimals);
       } else {
-        const analisis = analizarImporte(escrito, this.decimals);
-        if (analisis.texto !== escrito) this.#input.value = analisis.texto;
-        this.#importe = analisis.valor;
-        this.#porcentaje = porcentajeDesdeImporte(this.base, this.#importe);
+        const analysis = analyzeAmount(escrito, this.decimals);
+        if (analysis.texto !== escrito) this.#input.value = analysis.texto;
+        this.#importe = analysis.valor;
+        this.#porcentaje = percentageFromAmount(this.base, this.#importe);
       }
-      this.#espejoPorcentaje();
-      this.#espejoImporte();
-      this.#cerrarCiclo();
+      this.#mirrorPercentage();
+      this.#mirrorAmount();
+      this.#closeCycle();
     };
 
     /** Al confirmar (blur): el valor queda con sus decimales fijos. */
     #alConfirmar = (): void => {
       this.interactuado = true;
-      const texto = this.#textoActivo();
+      const texto = this.#textActive();
       if (this.#input.value !== texto) this.#input.value = texto;
       this.#pintar();
       this.sincronizarFormulario();
     };
 
     /** Un porcentaje sugerido: se elige y la propina se calcula sobre el consumo. */
-    #alElegirSugerencia = (event: Event): void => {
+    #onChooseSuggestion = (event: Event): void => {
       const boton = (event.target as HTMLElement | null)?.closest<HTMLElement>('.sugerencia');
       if (!boton) return;
       const pct = Number(boton.dataset.percent ?? '0');
       if (!Number.isFinite(pct)) return;
-      this.#porcentaje = limitarPorcentaje(pct);
-      this.#importe = propinaDesdePorcentaje(this.base, this.#porcentaje, this.decimals);
-      this.#espejoPorcentaje();
-      this.#espejoImporte();
-      this.#cerrarCiclo();
+      this.#porcentaje = limitPercentage(pct);
+      this.#importe = tipFromPercentage(this.base, this.#porcentaje, this.decimals);
+      this.#mirrorPercentage();
+      this.#mirrorAmount();
+      this.#closeCycle();
     };
 
     /** El modo: por porcentaje o por importe. */
-    #alElegirModo = (event: Event): void => {
+    #onChooseMode = (event: Event): void => {
       const boton = (event.target as HTMLElement | null)?.closest<HTMLElement>('.modo');
       if (!boton) return;
       const modo = boton.dataset.modo;
-      if (modo !== MODO_PORCENTAJE && modo !== MODO_IMPORTE) return;
+      if (modo !== MODE_PERCENTAGE && modo !== MODE_AMOUNT) return;
       if (modo === this.mode) return;
       this.mode = modo;
       this.#pintar();
@@ -450,10 +450,10 @@ import {
     };
 
     /** Las flechas mueven el modo (como un grupo de radios). */
-    #alTeclado = (event: KeyboardEvent): void => {
+    #onKeyboard = (event: KeyboardEvent): void => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
       event.preventDefault();
-      this.mode = this.mode === MODO_PORCENTAJE ? MODO_IMPORTE : MODO_PORCENTAJE;
+      this.mode = this.mode === MODE_PERCENTAGE ? MODE_AMOUNT : MODE_PERCENTAGE;
       this.#pintar();
       this.#input.focus();
     };

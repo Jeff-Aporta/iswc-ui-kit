@@ -4,7 +4,7 @@ import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { PALETTES, PALETTE_FAMILIES, paletteSeeds } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
 import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
-import { type Palette, type PaletteCruda, type PaletteSelectorEventos } from './schemas.ts';
+import { type Palette, type PaletteCruda, type PaletteSelectorEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -137,7 +137,7 @@ import css from 'iswc:css';
 
   class IswcPaletteSelector extends IswcElement {
     static override tag = 'iswc-palette-selector';
-    declare static events: PaletteSelectorEventos;
+    declare static events: PaletteSelectorEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
     static override observed = OBSERVED;
@@ -156,7 +156,7 @@ import css from 'iswc:css';
     #applying = false;
     #fromOutside = false;
     #hold = false;
-    #sinPlugins: (() => void) | null = null;
+    #withoutPlugins: (() => void) | null = null;
 
     #dismiss = createPopupDismiss(this, {
       onEscape: () => { this.#setOpen(false); this.#trigger.focus(); },
@@ -187,14 +187,14 @@ import css from 'iswc:css';
 
     override onDisconnected(): void {
       this.#dismiss.detach();
-      this.#sinPlugins?.();
-      this.#sinPlugins = null;
+      this.#withoutPlugins?.();
+      this.#withoutPlugins = null;
       this.#scopeObs?.disconnect();
       this.#scopeObs = null;
     }
 
     override onConnected(): void {
-      this.#sinPlugins ??= escucharPaletas(this.#onPluginPalettes);
+      this.#withoutPlugins ??= escucharPaletas(this.#onPluginPalettes);
       this.#parsePalettes();
       this.#watchScope();
       this.#loadInitial();
@@ -556,7 +556,7 @@ import css from 'iswc:css';
         addEventListener('resize', this.#ubicar);
         addEventListener('scroll', this.#ubicar, true);
         this.#dismiss.attach();
-        this.#desplazarActiva();
+        this.#scrollToActive();
         const sel = this.#menu.querySelector<HTMLElement>('[aria-selected="true"]');
         (this.#search.hidden ? sel : this.#search)?.focus?.({ preventScroll: true });
       } else {
@@ -567,7 +567,7 @@ import css from 'iswc:css';
     }
 
     /** Desplaza la opción activa DENTRO del menú (nunca la página: abrir el desplegable no mueve el scroll). */
-    #desplazarActiva(): void {
+    #scrollToActive(): void {
       const sel = this.#menu.querySelector<HTMLElement>('[aria-selected="true"]');
       if (!sel) return;
       const menu = this.#menu.getBoundingClientRect();

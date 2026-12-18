@@ -19,15 +19,15 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** El estado de un campo: su valor, si el campo va enmascarado y el ultimo evento. */
-function estado(selector: string): Promise<{ valor: string; enmascarada: boolean; aviso: string; evento: { tipo?: string; ok?: boolean; integration?: string } | null }> {
+function estado(selector: string): Promise<{ valor: string; masked: boolean; aviso: string; evento: { tipo?: string; ok?: boolean; integration?: string } | null }> {
   return pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as (HTMLElement & { value: string; shadowRoot: ShadowRoot | null }) | null;
     const input = el?.shadowRoot?.querySelector('iswc-input')?.shadowRoot?.getElementById('input') as HTMLInputElement | null;
     const aviso = el?.shadowRoot?.querySelector('[part="warning"]') as HTMLElement | null;
-    const evento = (window as unknown as { ultimoEvento?: { tipo?: string; ok?: boolean; integration?: string } }).ultimoEvento;
+    const evento = (window as unknown as { lastEvent?: { tipo?: string; ok?: boolean; integration?: string } }).lastEvent;
     return {
       valor: el?.value ?? '',
-      enmascarada: input?.getAttribute('type') === 'password',
+      masked: input?.getAttribute('type') === 'password',
       aviso: aviso?.textContent ?? '',
       evento: evento ?? null,
     };
@@ -57,7 +57,7 @@ export default definirPruebas([
       }, null, { timeout: 10_000 });
       const stripe = await estado('#ejemplo-stripe');
       expect('el campo carga la credencial guardada', stripe.valor === 'sk_live_51ABCDEF234567890xyz', `valor="${stripe.valor}"`);
-      expect('la credencial va enmascarada', stripe.enmascarada, 'el campo no es de tipo password');
+      expect('la credencial va enmascarada', stripe.masked, 'el campo no es de tipo password');
       const vacia = await estado('#vacia');
       expect('una integracion sin guardar llega vacia', vacia.valor === '', `valor="${vacia.valor}"`);
     },
@@ -77,7 +77,7 @@ export default definirPruebas([
         return el?.value === 'sk-proj-nueva-1234567890';
       }, null, { timeout: 10_000 });
       await pagina!.locator('#ejemplo-openai iswc-button#guardar').first().click();
-      await pagina!.waitForFunction(() => (window as unknown as { ultimoEvento?: { tipo?: string } }).ultimoEvento?.tipo === 'save', null, { timeout: 10_000 });
+      await pagina!.waitForFunction(() => (window as unknown as { lastEvent?: { tipo?: string } }).lastEvent?.tipo === 'save', null, { timeout: 10_000 });
       const filas = await pagina!.evaluate(async () => {
         const leer = (window as unknown as { leerCredenciales?: () => Promise<{ integracion: string; valor: string }[]> }).leerCredenciales;
         return leer ? await leer() : [];
@@ -99,14 +99,14 @@ export default definirPruebas([
           value: { writeText: () => Promise.reject(new Error('sin permiso')) },
         });
         (document as unknown as { execCommand: () => boolean }).execCommand = () => false;
-        (window as unknown as { ultimoEvento: unknown }).ultimoEvento = null;
+        (window as unknown as { lastEvent: unknown }).lastEvent = null;
       });
       await pagina!.waitForFunction(() => {
         const el = document.querySelector('#ejemplo-stripe') as (HTMLElement & { value: string }) | null;
         return !!el?.value;
       }, null, { timeout: 10_000 });
       await pagina!.locator('#ejemplo-stripe iswc-copy-button button').first().click();
-      await pagina!.waitForFunction(() => (window as unknown as { ultimoEvento?: { tipo?: string } }).ultimoEvento?.tipo === 'copy', null, { timeout: 10_000 });
+      await pagina!.waitForFunction(() => (window as unknown as { lastEvent?: { tipo?: string } }).lastEvent?.tipo === 'copy', null, { timeout: 10_000 });
       const datos = await estado('#ejemplo-stripe');
       expect('el aviso dice que la copia fallo', datos.aviso.includes('No se pudo copiar'), `aviso="${datos.aviso}"`);
       expect('el evento avisa del fallo', datos.evento?.ok === false, `evento=${JSON.stringify(datos.evento)}`);
@@ -120,7 +120,7 @@ export default definirPruebas([
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-api-credentials-ready'), null, { timeout: 20_000 });
     await pagina.evaluate(() => {
-      (window as unknown as { ultimoEvento: unknown }).ultimoEvento = null;
+      (window as unknown as { lastEvent: unknown }).lastEvent = null;
     });
   },
   despues: async () => {

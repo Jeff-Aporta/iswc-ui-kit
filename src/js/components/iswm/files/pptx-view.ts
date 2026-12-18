@@ -3,8 +3,8 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { loadArrayBuffer, resolveFileSource, JSZIP_CDN, loadCdnScript, PPTX_PREVIEW_CDN } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
-import { type ZipLike, type PptxViewEventos } from './schemas.ts';
+import { paintState, syncHeight } from './utils/file-state.js';
+import { type ZipLike, type PptxViewEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 (() => {
@@ -31,7 +31,7 @@ import css from 'iswc:css';
 
   class IswcPptxView extends IswcElement {
     static override tag = 'iswc-pptx-view';
-    declare static events: PptxViewEventos;
+    declare static events: PptxViewEvents;
     static override css = css;
     static override observed = OBSERVED;
     #stage!: HTMLElement;
@@ -44,8 +44,8 @@ import css from 'iswc:css';
       this.#stage = shadow.querySelector('.stage')!;
     }
 
-    override onConnected() { sincronizarAlto(this); this.#reload(); }
-    override onAttributeChanged() { sincronizarAlto(this); this.#reload(); }
+    override onConnected() { syncHeight(this); this.#reload(); }
+    override onAttributeChanged() { syncHeight(this); this.#reload(); }
 
     get src() { return this.getAttribute('src'); }
     set src(v) { setOptionalAttr(this, 'src', v); }
@@ -56,7 +56,7 @@ import css from 'iswc:css';
       const gen = ++this.#gen;
       const source = resolveFileSource(this.getAttribute('src'), this.getAttribute('content'));
       if (source.kind === 'empty') {
-        pintarEstado(this.#stage, 'Sin presentación');
+        paintState(this.#stage, 'Sin presentación');
         return;
       }
       try {
@@ -68,7 +68,7 @@ import css from 'iswc:css';
         const slides = await extractSlides(buf);
         if (gen !== this.#gen) return;
         if (!slides.length) {
-          pintarEstado(this.#stage, 'Sin diapositivas legibles');
+          paintState(this.#stage, 'Sin diapositivas legibles');
         } else {
           this.#stage.innerHTML = slides
             .map(
@@ -80,7 +80,7 @@ import css from 'iswc:css';
         emit(this, 'iswc-load', { slides: slides.length });
       } catch (e) {
         if (gen !== this.#gen) return;
-        pintarEstado(this.#stage, 'No se pudo previsualizar el PPTX', 'error');
+        paintState(this.#stage, 'No se pudo previsualizar el PPTX', 'error');
         emit(this, 'iswc-error', { reason: (e as { reason?: string })?.reason || 'fetch' });
       }
     }

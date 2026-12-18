@@ -8,10 +8,10 @@
 import { type ProofEvidence } from '../schemas.ts';
 
 /** How many digits the delivery code has. */
-export const CODIGO_LONGITUD = 4;
+export const CODE_LENGTH = 4;
 
 /** The longest evidence that is saved in the browser database (the name is saved when the photo is longer). */
-export const EVIDENCIA_MAXIMO = 20000;
+export const MAX_EVIDENCE = 20000;
 
 /** A clean text (without the extra spaces). */
 function str(value: unknown): string {
@@ -23,12 +23,12 @@ function str(value: unknown): string {
  * ('1 2 3 4' and 1234 are the same code).
  */
 export function normalizeCode(value: unknown): string {
-  return str(value).replace(/\D/g, '').slice(0, CODIGO_LONGITUD);
+  return str(value).replace(/\D/g, '').slice(0, CODE_LENGTH);
 }
 
 /** `true` when the code has the four digits it needs. */
 export function codeIsComplete(value: unknown): boolean {
-  return normalizeCode(value).length === CODIGO_LONGITUD;
+  return normalizeCode(value).length === CODE_LENGTH;
 }
 
 /**
@@ -37,7 +37,7 @@ export function codeIsComplete(value: unknown): boolean {
  */
 export function codeMatches(entered: unknown, expected: unknown): boolean {
   const esperado = normalizeCode(expected);
-  if (esperado.length !== CODIGO_LONGITUD) return false;
+  if (esperado.length !== CODE_LENGTH) return false;
   return normalizeCode(entered) === esperado;
 }
 
@@ -50,7 +50,7 @@ export function normalizeEvidence(value: unknown): ProofEvidence | null {
   if (typeof value === 'string') {
     const url = value.trim();
     if (!url) return null;
-    return { name: nombreDe(url), type: '', size: 0, url };
+    return { name: nameOf(url), type: '', size: 0, url };
   }
   if (typeof value !== 'object') return null;
   const fila = value as Record<string, unknown>;
@@ -58,7 +58,7 @@ export function normalizeEvidence(value: unknown): ProofEvidence | null {
   if (!url) return null;
   const size = Number(fila['size'] ?? fila['tamano'] ?? 0);
   return {
-    name: str(fila['name'] ?? fila['nombre']) || nombreDe(url),
+    name: str(fila['name'] ?? fila['nombre']) || nameOf(url),
     type: str(fila['type'] ?? fila['tipo']),
     size: Number.isFinite(size) && size > 0 ? Math.trunc(size) : 0,
     url,
@@ -66,7 +66,7 @@ export function normalizeEvidence(value: unknown): ProofEvidence | null {
 }
 
 /** The name of a photo that comes from a URL (the last piece of the path; a data URL has no name). */
-function nombreDe(url: string): string {
+function nameOf(url: string): string {
   if (url.startsWith('data:')) return 'evidencia';
   const limpio = url.split('?')[0] ?? '';
   const partes = limpio.split('/');
@@ -79,6 +79,6 @@ function nombreDe(url: string): string {
  */
 export function evidenceForDb(evidence: ProofEvidence | null): { evidencia: string; evidenciaNombre: string } {
   if (!evidence) return { evidencia: '', evidenciaNombre: '' };
-  const evidencia = evidence.url.length <= EVIDENCIA_MAXIMO ? evidence.url : '';
+  const evidencia = evidence.url.length <= MAX_EVIDENCE ? evidence.url : '';
   return { evidencia, evidenciaNombre: evidence.name };
 }

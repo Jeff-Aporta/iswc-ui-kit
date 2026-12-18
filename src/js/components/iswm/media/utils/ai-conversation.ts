@@ -15,11 +15,11 @@
  *
  * El motor se carga LAZILY (import dinámico): una herramienta que no abre el panel no pide el DER.
  */
-import { motorDer, type MotorDer } from '../../../../base/der-browser.js';
-import { type AiMensaje, type AiSerie } from '../schemas.ts';
+import { engineDer, type EngineDer } from '../../../../base/der-browser.js';
+import { type AiMessage, type AiSeries } from '../schemas.ts';
 
 /** Las columnas de la fila (un mensaje de la conversación). */
-const COLUMNAS = {
+const Columns = {
   id: { type: 'string', pk: true, length: 40 },
   clave: { type: 'string', length: 40 },
   rol: { type: 'string', length: 20 },
@@ -29,22 +29,22 @@ const COLUMNAS = {
 };
 
 /** La entidad DER de los mensajes de la conversación. */
-export const ENTIDADES = [
-  { plural: 'mensajes', singular: 'mensaje', schema: { columns: { ...COLUMNAS } } },
+export const Entities = [
+  { plural: 'mensajes', singular: 'mensaje', schema: { columns: { ...Columns } } },
 ];
 
 /** El motor de DER de una base de datos (lo abre la primera vez; el motor es el compartido del plugin). */
-export function motor(base: string): Promise<MotorDer> {
-  return motorDer(base || 'iswc-ia', ENTIDADES);
+export function motor(base: string): Promise<EngineDer> {
+  return engineDer(base || 'iswc-ia', Entities);
 }
 
 /** Lee la serie guardada (JSON); si no hay o está rota, la serie vacía. */
-function serieDe(texto: unknown): AiSerie[] {
+function seriesOf(texto: unknown): AiSeries[] {
   if (typeof texto !== 'string' || !texto) return [];
   try {
     const lista = JSON.parse(texto);
     if (!Array.isArray(lista)) return [];
-    return lista.filter((p): p is AiSerie => !!p && typeof p.etiqueta === 'string' && Number.isFinite(Number(p.valor)))
+    return lista.filter((p): p is AiSeries => !!p && typeof p.etiqueta === 'string' && Number.isFinite(Number(p.valor)))
       .map((p) => ({ etiqueta: p.etiqueta, valor: Number(p.valor) }));
   } catch {
     return [];
@@ -52,7 +52,7 @@ function serieDe(texto: unknown): AiSerie[] {
 }
 
 /** Los mensajes de una conversación, del más antiguo al más reciente. */
-export async function listarMensajes(base: string, clave: string): Promise<AiMensaje[]> {
+export async function listMessages(base: string, clave: string): Promise<AiMessage[]> {
   const m = await motor(base);
   const filas = await m.listar('mensajes');
   return filas
@@ -61,14 +61,14 @@ export async function listarMensajes(base: string, clave: string): Promise<AiMen
       id: String(f['id'] ?? ''),
       rol: f['rol'] === 'persona' ? ('persona' as const) : ('asistente' as const),
       texto: String(f['texto'] ?? ''),
-      series: serieDe(f['series']),
+      series: seriesOf(f['series']),
       fecha: Number(f['fecha'] ?? 0),
     }))
     .sort((a, b) => a.fecha - b.fecha);
 }
 
 /** Guarda un mensaje de la conversación y devuelve el mensaje guardado. */
-export async function guardarMensaje(base: string, clave: string, mensaje: Omit<AiMensaje, 'id'> & { id?: string }): Promise<AiMensaje> {
+export async function saveMessage(base: string, clave: string, mensaje: Omit<AiMessage, 'id'> & { id?: string }): Promise<AiMessage> {
   const m = await motor(base);
   const id = mensaje.id ?? `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const fila = {

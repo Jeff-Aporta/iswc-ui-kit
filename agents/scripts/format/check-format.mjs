@@ -29,7 +29,7 @@ import { readdirSync, readFileSync, existsSync, statSync, writeFileSync } from '
 import { join, relative, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ES_MODULO = !process.argv[1] || fileURLToPath(import.meta.url) !== process.argv[1];
+const IS_MODULE = !process.argv[1] || fileURLToPath(import.meta.url) !== process.argv[1];
 
 /** Carpetas que no se barren: código ajeno (vendor, node_modules, artefactos). */
 const SALTAR = new Set([
@@ -47,8 +47,8 @@ const EXTENSIONES = new Set(['.ts', '.tsx', '.mts', '.js', '.mjs', '.cjs']);
  * @param {string} linea
  * @returns {string} La línea con los comentarios y las cadenas enmascarados (misma longitud).
  */
-const REGEX_PERMITIDA_ANTES = new Set(['(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '+', '-', '*', '%', '^', '~', '>', '<', '`']);
-const PALABRAS_ANTES_DE_REGEX = new Set(['return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'instanceof', 'else', 'do', 'await', 'yield', 'throw']);
+const REGEX_ALLOWED_BEFORE = new Set(['(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '+', '-', '*', '%', '^', '~', '>', '<', '`']);
+const WORDS_BEFORE_OF_REGEX = new Set(['return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'instanceof', 'else', 'do', 'await', 'yield', 'throw']);
 
 /**
  * ¿Hay una `/` que CIERRE un regex en el resto de la línea? Sin ella, el `/` de una
@@ -92,17 +92,17 @@ export function cierraRegex(linea, desde) {
  * @param {{pila: Marco[]}} estado - El estado que viene de la línea anterior.
  * @returns {string} La línea enmascarada (MISMA longitud que la original).
  */
-export function enmascararLinea(linea, estado) {
+export function maskLine(linea, estado) {
   let out = '';
   let i = 0;
   /** @type {string} */
-  let ultimoChar = '';
+  let lastChar = '';
   /** @type {string} */
-  let ultimaPalabra = '';
+  let lastWord = '';
   const apoda = (/** @type {string} */ c) => {
-    if (/[A-Za-z0-9_$]/.test(c)) ultimaPalabra += c;
-    else ultimaPalabra = '';
-    if (c !== ' ' && c !== '\t') ultimoChar = c;
+    if (/[A-Za-z0-9_$]/.test(c)) lastWord += c;
+    else lastWord = '';
+    if (c !== ' ' && c !== '\t') lastChar = c;
   };
   const pila = estado.pila;
   while (i < linea.length) {
@@ -142,7 +142,7 @@ export function enmascararLinea(linea, estado) {
       if (c === '`') { out += ' '; i++; pila.push({ tipo: 'plantilla' }); continue; }
       if (c === '/' && s === '/') { out += ' '.repeat(linea.length - i); break; }
       if (c === '/' && s === '*') { out += '  '; i += 2; pila.push({ tipo: 'bloque' }); continue; }
-      if (c === '/' && (ultimoChar === '' || REGEX_PERMITIDA_ANTES.has(ultimoChar) || PALABRAS_ANTES_DE_REGEX.has(ultimaPalabra)) ) {
+      if (c === '/' && (lastChar === '' || REGEX_ALLOWED_BEFORE.has(lastChar) || WORDS_BEFORE_OF_REGEX.has(lastWord)) ) {
         out += ' ';
         i++;
         let cerrado = false;
@@ -185,7 +185,7 @@ export function enmascararLinea(linea, estado) {
     // 6) Comentario de bloque.
     if (c === '/' && s === '*') { out += '  '; i += 2; pila.push({ tipo: 'bloque' }); continue; }
     // 7) Expresión regular: hasta la `/` que la cierra (salvo escapes).
-    if (c === '/' && (ultimoChar === '' || REGEX_PERMITIDA_ANTES.has(ultimoChar) || PALABRAS_ANTES_DE_REGEX.has(ultimaPalabra)) ) {
+    if (c === '/' && (lastChar === '' || REGEX_ALLOWED_BEFORE.has(lastChar) || WORDS_BEFORE_OF_REGEX.has(lastWord)) ) {
       out += ' ';
       i++;
       let cerrado = false;
@@ -227,10 +227,10 @@ export function enmascararLinea(linea, estado) {
  * @param {string[]} lineas
  * @returns {string[]} Las líneas enmascaradas (misma longitud, una a una).
  */
-export function enmascararLineas(lineas) {
+export function maskLines(lineas) {
   /** @type {{pila: Marco[]}} */
   const estado = { pila: [] };
-  return lineas.map((l) => enmascararLinea(l, estado));
+  return lineas.map((l) => maskLine(l, estado));
 }
 /**
  * Una declaración de tipo: `type X = …` o `interface X …` (con `export`/`declare` opcionales).
@@ -239,7 +239,7 @@ export function enmascararLineas(lineas) {
  * NO es una declaración (por eso el `{` no vale como contexto previo).
  * @param {string} codigo
  */
-const RE_DECL_TIPO = /(?:^|[;}])[ \t]*(?:export[ \t]+)?(?:declare[ \t]+)?(type|interface)[ \t]+([A-Za-z_$][\w$]*)/g;
+const RE_DECL_TYPE = /(?:^|[;}])[ \t]*(?:export[ \t]+)?(?:declare[ \t]+)?(type|interface)[ \t]+([A-Za-z_$][\w$]*)/g;
 
 /**
  * Analiza UN fichero y devuelve sus violaciones de formato.
@@ -248,7 +248,7 @@ const RE_DECL_TIPO = /(?:^|[;}])[ \t]*(?:export[ \t]+)?(?:declare[ \t]+)?(type|i
  * @param {string} [raiz] - Raíz para las rutas relativas del informe.
  * @returns {{regla: string, archivo: string, linea: number, detalle: string}[]}
  */
-export function analizarArchivo(ruta, raiz = process.cwd()) {
+export function analyzeFile(ruta, raiz = process.cwd()) {
   /** @type {{regla: string, archivo: string, linea: number, detalle: string}[]} */
   const out = [];
   let texto;
@@ -259,14 +259,14 @@ export function analizarArchivo(ruta, raiz = process.cwd()) {
   // El enmascarado mantiene el estado entre líneas (un comentario de bloque o una plantilla
   // de texto empieza en una línea y sigue en la siguiente).
   /** @type {string[]} */
-  const codigoLineas = enmascararLineas(lineas);
+  const codeLines = maskLines(lineas);
 
   // ---- Regla 1: una sentencia por línea -----------------------------------------------
   let profundidad = 0;
   /** @type {number[]} */
   const pila = [];
   for (let n = 0; n < lineas.length; n++) {
-    const codigo = codigoLineas[n];
+    const codigo = codeLines[n];
         // DEFENSA: si el enmascarado no ha conservado la longitud de la línea, no se analiza (nunca partir a ciegas).
         if (codigo.length !== lineas[n].length) continue;
         // cuenta `;` y `}` de cierre a nivel de bloque (fuera de paréntesis y llaves de objeto)
@@ -301,12 +301,12 @@ export function analizarArchivo(ruta, raiz = process.cwd()) {
   /** @type {{linea: number, tipos: number}[]} */
   const lineasTipo = [];
   for (let n = 0; n < lineas.length; n++) {
-    const codigo = codigoLineas[n];
+    const codigo = codeLines[n];
     if (codigo.length !== lineas[n].length) continue;
     let tiposEnLinea = 0;
-    RE_DECL_TIPO.lastIndex = 0;
+    RE_DECL_TYPE.lastIndex = 0;
     let m;
-    while ((m = RE_DECL_TIPO.exec(codigo)) !== null) {
+    while ((m = RE_DECL_TYPE.exec(codigo)) !== null) {
       tiposEnLinea++;
       const palabra = m[1];
       const nombre = m[2];
@@ -330,7 +330,7 @@ export function analizarArchivo(ruta, raiz = process.cwd()) {
     // ¿el tipo se abre en esta línea y sigue en la siguiente?
     if (tiposEnLinea === 1 && /(^|[;}])\s*(export\s+)?(declare\s+)?type\s+[A-Za-z_$][\w$]*[^\n]*[={]\s*$/.test(codigo)) {
       // se abre: hay que ver si la línea siguiente sigue siendo del tipo
-      const sig = n + 1 < codigoLineas.length ? codigoLineas[n + 1] : '';
+      const sig = n + 1 < codeLines.length ? codeLines[n + 1] : '';
       if (sig.trim() && !sig.trim().startsWith('}') && !/^\s*(export\s+)?(type|interface)\b/.test(sig)) {
         out.push({
           regla: 'un-type-por-linea',
@@ -340,7 +340,7 @@ export function analizarArchivo(ruta, raiz = process.cwd()) {
         });
       }
     }
-    lineasTipo.push({ linea: n + 1, tipos: tiposEnLinea });
+    lineasTipo.push({ linea: n + 1, types: tiposEnLinea });
   }
 
   return out;
@@ -352,7 +352,7 @@ export function analizarArchivo(ruta, raiz = process.cwd()) {
  * @param {string[]} [acc]
  * @returns {string[]}
  */
-export function ficherosCodigo(dir, acc = []) {
+export function filesCode(dir, acc = []) {
   let es;
   try { es = readdirSync(dir, { withFileTypes: true }); } catch { return acc; }
   for (const e of es) {
@@ -360,7 +360,7 @@ export function ficherosCodigo(dir, acc = []) {
     if (e.isDirectory()) {
       if (SALTAR.has(e.name) || e.name.startsWith('.')) continue;
       if (existsSync(join(p, '.git'))) continue;
-      ficherosCodigo(p, acc);
+      filesCode(p, acc);
     } else if (EXTENSIONES.has(e.name.slice(e.name.lastIndexOf('.'))) && !e.name.endsWith('.d.ts')) {
       acc.push(p);
     }
@@ -374,13 +374,13 @@ export function ficherosCodigo(dir, acc = []) {
  * @param {string} repo - Carpeta del repo.
  * @returns {{repo: string, ficheros: number, violaciones: {regla: string, archivo: string, linea: number, detalle: string}[]}}
  */
-export function analizarRepo(repo) {
-  const ficheros = ficherosCodigo(repo);
+export function analyzeRepo(repo) {
+  const ficheros = filesCode(repo);
   /** @type {{regla: string, archivo: string, linea: number, detalle: string}[]} */
   const violaciones = [];
   for (const f of ficheros) {
     try { if (statSync(f).size > 4e6) continue; } catch { continue; }
-    violaciones.push(...analizarArchivo(f, repo));
+    violaciones.push(...analyzeFile(f, repo));
   }
   return { repo: repo.split(sep).join('/'), ficheros: ficheros.length, violaciones };
 }
@@ -408,10 +408,10 @@ export function repos(dir, prof = 4, acc = []) {
 // ---------------------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------------------
-if (!ES_MODULO) {
+if (!IS_MODULE) {
   const args = process.argv.slice(2);
   const opt = (/** @type {string} */ n, /** @type {string} */ d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
-  const RAIZ = opt('--raiz', process.platform === 'win32' ? 'D:/VPS' : '/root/work');
+  const Root = opt('--raiz', process.platform === 'win32' ? 'D:/VPS' : '/root/work');
   const JSON_OUT = args.includes('--json');
   const SALIDA = opt('--salida', '');
   const UN_REPO = opt('--repo', '');
@@ -419,19 +419,19 @@ if (!ES_MODULO) {
   /** @type {{repo: string, ficheros: number, violaciones: any[]}[]} */
   const informe = [];
   if (UN_REPO) {
-    informe.push(analizarRepo(UN_REPO));
+    informe.push(analyzeRepo(UN_REPO));
   } else {
     for (const base of ['projs', 'transversales']) {
-      const d = join(RAIZ, base);
+      const d = join(Root, base);
       if (!existsSync(d)) continue;
-      for (const repo of repos(d)) informe.push(analizarRepo(repo));
+      for (const repo of repos(d)) informe.push(analyzeRepo(repo));
     }
   }
 
   const total = informe.reduce((n, r) => n + r.violaciones.length, 0);
 
   if (JSON_OUT) {
-    console.log(JSON.stringify({ raiz: RAIZ, repos: informe, total }, null, 2));
+    console.log(JSON.stringify({ raiz: Root, repos: informe, total }, null, 2));
   } else {
     for (const r of informe) {
       if (!r.violaciones.length) continue;
@@ -445,7 +445,7 @@ if (!ES_MODULO) {
     const md = [];
     md.push(`# Auditoría de formato (reglas 1-3 del autor, 11-dic-2026)`);
     md.push('');
-    md.push(`Generado por \`herramientas/check-format.mjs\` (raíz \`${RAIZ}\`).`);
+    md.push(`Generado por \`herramientas/check-format.mjs\` (raíz \`${Root}\`).`);
     md.push('');
     md.push('| repo | ficheros | R1 una sentencia por línea | R2 un type por línea | R3 type en vez de interface | total |');
     md.push('|---|---|---|---|---|---|');

@@ -122,14 +122,14 @@ export function ticketsByStation(
   now: number,
   warningMinutes: number = DEFAULT_WARNING_MINUTES,
 ): Ticket[] {
-  const listaOrdenes = Array.isArray(orders) ? orders : [];
-  const listaItems = Array.isArray(items) ? items : [];
-  const listaEstaciones = Array.isArray(stations) ? stations : [];
+  const listOrders = Array.isArray(orders) ? orders : [];
+  const listItems = Array.isArray(items) ? items : [];
+  const listStations = Array.isArray(stations) ? stations : [];
   const salida: Ticket[] = [];
-  for (const station of listaEstaciones) {
-    for (const order of listaOrdenes) {
+  for (const station of listStations) {
+    for (const order of listOrders) {
       if (order.state === 'ready') continue;
-      const propios = listaItems.filter((item) => item.orderId === order.id && item.stationId === station.id && item.state !== 'ready');
+      const propios = listItems.filter((item) => item.orderId === order.id && item.stationId === station.id && item.state !== 'ready');
       if (!propios.length) continue;
       const sent = sentAt(order.sentAt);
       const minutes = elapsedMinutes(sent, now);

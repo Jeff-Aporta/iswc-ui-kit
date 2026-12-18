@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './input.ts';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type WindowWithEyeDropper, type ColorPickerEventos } from './schemas.ts';
+import { type WindowWithEyeDropper, type ColorPickerEvents } from './schemas.ts';
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
@@ -72,7 +72,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
 
   class IswcColorPicker extends IswcFormChrome {
     static override tag = 'iswc-color-picker';
-    declare static events: ColorPickerEventos;
+    declare static events: ColorPickerEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override deps = ['iswc-icon', 'iswc-button'];

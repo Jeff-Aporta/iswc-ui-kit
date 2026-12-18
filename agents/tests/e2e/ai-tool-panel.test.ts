@@ -8,7 +8,7 @@
 //   W-AI-03  tras recargar, la conversación sigue ahí (con su gráfico).
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
-import { lanzarNavegador } from './browser.ts';
+import { launchBrowser } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/ai-tool/index.html', BASE).href;
@@ -152,7 +152,7 @@ export default definirPruebas([
   },
 ], {
   antes: async () => {
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });

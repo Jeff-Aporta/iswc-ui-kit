@@ -38,12 +38,12 @@ export const CaracteristicaSchema = z.object({ icono: z.string(), titulo: z.stri
 export type Caracteristica = z.infer<typeof CaracteristicaSchema>;
 
 /** Comando para empezar, con su propósito. */
-export const PasoInicioSchema = z.object({ comando: z.string().min(1), para: z.string().min(1) });
-export type PasoInicio = z.infer<typeof PasoInicioSchema>;
+export const StartStepSchema = z.object({ comando: z.string().min(1), para: z.string().min(1) });
+export type StartStep = z.infer<typeof StartStepSchema>;
 
-/** Base (`componente.ts`): atributos e hijos del helper `el()`. */
+/** Base (`component.ts`): atributos e hijos del helper `el()`. */
 export type Atributos = Record<string, unknown>;
-export type Hijos = Array<Node | string | null | undefined> | Node | string | null | undefined;
+export type Children = Array<Node | string | null | undefined> | Node | string | null | undefined;
 
 /**
  * demo.schemas.ts — playground `iswc-preview/v1` de cada componente (`<tag>.json`) y el índice de la
@@ -62,14 +62,14 @@ export const ControlDemoSchema = z.object({
 }).passthrough();
 export type ControlDemo = z.infer<typeof ControlDemoSchema>;
 
-export const BloqueDemoSchema = z.object({
+export const BlockDemoSchema = z.object({
   kind: z.enum(['demo', 'html', 'callout', 'code', 'table', 'lede']).optional(),
   html: z.union([z.string(), z.array(z.string())]).optional(),
   target: z.string().optional(),
   props: z.record(z.string(), z.unknown()).optional(),
   controls: z.array(ControlDemoSchema).optional(),
 }).passthrough();
-export type BloqueDemo = z.infer<typeof BloqueDemoSchema>;
+export type BlockDemo = z.infer<typeof BlockDemoSchema>;
 
 /**
  * Marcador de candidato a iswc-base: componente general de la app (sin dominio) que se evalúa
@@ -91,7 +91,7 @@ export const DefinicionDemoSchema = z.object({
   navTitle: z.string(),
   title: z.string(),
   storageKey: z.string(),
-  sections: z.array(z.object({ id: z.string(), title: z.string().optional(), blocks: z.array(BloqueDemoSchema) }).passthrough()).min(1),
+  sections: z.array(z.object({ id: z.string(), title: z.string().optional(), blocks: z.array(BlockDemoSchema) }).passthrough()).min(1),
   reuso: ReusoDemoSchema.optional(),
 }).passthrough();
 export type DefinicionDemo = z.infer<typeof DefinicionDemoSchema>;
@@ -104,8 +104,8 @@ export const ManifestDemoSchema = z.array(z.object({ tag: z.string(), file: z.st
 export type ManifestDemo = z.infer<typeof ManifestDemoSchema>;
 
 /** Lo que la galería usa del loader del kit. */
-export type LoaderGaleria = { load: (...t: string[]) => Promise<unknown>; selfBase: string };
-export type ConProps = HTMLElement & { props?: Record<string, unknown> };
+export type LoaderGallery = { load: (...t: string[]) => Promise<unknown>; selfBase: string };
+export type WithProps = HTMLElement & { props?: Record<string, unknown> };
 
 /**
  * loader.schemas.ts — lo que la app usa del loader del kit (`globalThis.iswcLoader`).

@@ -21,7 +21,7 @@ import '../actions/dropdown.ts';
 import './month-calendar.js';
 import './year-calendar.js';
 import css from 'iswc:css';
-import { type DatePickerEventos } from './schemas.ts';
+import { type DatePickerEvents } from './schemas.ts';
 /**
  * <iswc-date-picker> — Calendario inline (equivalente a DateCalendar de MUI X).
  *
@@ -87,7 +87,7 @@ import { type DatePickerEventos } from './schemas.ts';
 
   class IswcDatePicker extends IswcElement {
     static override tag = 'iswc-date-picker';
-    declare static events: DatePickerEventos;
+    declare static events: DatePickerEvents;
     static override css = css;
     static override deps = ['iswc-button'];
 
@@ -562,7 +562,7 @@ import { type DatePickerEventos } from './schemas.ts';
         // Una fila con celdas visibles: las celdas de relleno estan ocultas
         // (visibility:hidden) y una fila sin celdas visibles viola
         // aria-required-children (como en el data-grid del data-kit).
-        let celdasVisibles = this.showWeekNumbers;
+        let cellsVisible = this.showWeekNumbers;
 
         if (this.showWeekNumbers) {
           const firstOfRow = new Date(year, month, 1 - lead + r * 7);
@@ -587,7 +587,7 @@ import { type DatePickerEventos } from './schemas.ts';
             continue;
           }
 
-          celdasVisibles = true;
+          cellsVisible = true;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'day';
@@ -608,7 +608,7 @@ import { type DatePickerEventos } from './schemas.ts';
           btn.tabIndex = iso === focusTarget ? 0 : -1;
           row.appendChild(btn);
         }
-        if (celdasVisibles) row.setAttribute('role', 'row');
+        if (cellsVisible) row.setAttribute('role', 'row');
         else row.removeAttribute('role');
         weeks.push(row);
       }
@@ -639,7 +639,7 @@ import { type DatePickerEventos } from './schemas.ts';
      * `data-band-end`. Así el CSS redondea solo donde la banda empieza, acaba o
      * corta de semana, y el resto de días queda recto (banda continua).
      */
-    #pintarBandas(): void {
+    #paintBands(): void {
       for (const row of this.#grid.querySelectorAll<HTMLElement>('.week')) {
         const celdas = [...row.querySelectorAll<HTMLElement>('.day')].filter((c) => c.hasAttribute('data-in-range') || c.hasAttribute('data-in-preview'));
         for (const celda of celdas) {
@@ -690,7 +690,7 @@ import { type DatePickerEventos } from './schemas.ts';
           cell.removeAttribute('data-preview-edge');
         }
       }
-      this.#pintarBandas();
+      this.#paintBands();
     }
 
     #setHover(iso: string | null): void {

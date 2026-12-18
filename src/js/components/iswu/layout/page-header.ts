@@ -13,7 +13,7 @@ import css from 'iswc:css';
  * CSS custom properties: --iswc-page-header-title-font, --iswc-page-header-ilustracion-size.
  */
 
-const INICIAL: PageHeaderProps = { titulo: '', subtitulo: '', icono: '' };
+const Initial: PageHeaderProps = { titulo: '', subtitulo: '', icono: '' };
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
@@ -31,7 +31,7 @@ class IswcPageHeader extends PropsElement<PageHeaderProps> {
   static override tag = 'iswc-page-header';
   static override css = css;
   static override deps = ['iswc-icon'];
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #icono: HTMLElement;
   #rotulo: HTMLElement;
@@ -39,7 +39,7 @@ class IswcPageHeader extends PropsElement<PageHeaderProps> {
   #ilustracion: HTMLElement;
 
   constructor() {
-    super(INICIAL, PageHeaderPropsSchema.partial());
+    super(Initial, PageHeaderPropsSchema.partial());
     const shadow = this.shadowRoot!;
     shadow.appendChild(TEMPLATE.content.cloneNode(true));
     this.#icono = shadow.querySelector<HTMLElement>('iswc-icon')!;
@@ -47,11 +47,11 @@ class IswcPageHeader extends PropsElement<PageHeaderProps> {
     this.#subtitulo = shadow.querySelector<HTMLElement>('.subtitulo')!;
     this.#ilustracion = shadow.querySelector<HTMLElement>('.ilustracion')!;
     const ranura = shadow.querySelector<HTMLSlotElement>('slot[name="ilustracion"]')!;
-    ranura.addEventListener('slotchange', () => this.#verIlustracion(ranura));
+    ranura.addEventListener('slotchange', () => this.#seeIllustration(ranura));
   }
 
   /** La caja de la ilustración solo ocupa espacio si algo se proyecta en ella. */
-  #verIlustracion(ranura: HTMLSlotElement): void {
+  #seeIllustration(ranura: HTMLSlotElement): void {
     this.#ilustracion.hidden = ranura.assignedElements().length === 0;
   }
 

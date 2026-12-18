@@ -10,9 +10,9 @@ import {
   computePosition,
   createPopupDismiss,
 } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import { bloquearScroll } from '../layout/utils/scroll-lock.ts';
+import { blockScroll } from '../layout/utils/scroll-lock.ts';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type ModoOpciones, type OpcionOpciones, type OpcionesConfirmar, type OpcionesEventos } from './schemas.ts';
+import { type ModeOptions, type OptionOptions, type ConfirmOptions, type OptionsEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 registrarTerminos('es', { opciones: 'Opciones', confirmar: 'Confirmar' });
@@ -79,7 +79,7 @@ registrarTerminos('es', { opciones: 'Opciones', confirmar: 'Confirmar' });
 const MODOS = ['auto', 'dropdown', 'modal', 'drawer'] as const;
 
 /** `< 48rem`: por debajo de este ancho el panel es una hoja inferior. */
-const MEDIO_ANGOSTO = '(max-width: 47.99rem)';
+const MEDIUM_NARROW = '(max-width: 47.99rem)';
 
 /** Tonos admitidos: los del kit en español y sus alias en inglés. */
 const TONOS = new Set([
@@ -88,7 +88,7 @@ const TONOS = new Set([
 ]);
 
 /** El tono canónico (el que entiende `iswc-button` y los tokens del kit). */
-const TONO_CANONICO: Record<string, string> = {
+const CANONICAL_TONE: Record<string, string> = {
   neutro: 'neutral',
   marca: 'brand',
   exito: 'success',
@@ -108,7 +108,7 @@ const TONO_CANONICO: Record<string, string> = {
  * En el desplegable los items no son paradas de Tab (menú de ARIA: se recorren con las flechas);
  * en el modal y la hoja inferior sí lo son, porque el Tab tiene que poder recorrerlos.
  */
-const plantillaOpcion = (o: OpcionOpciones, tabindex: string) => html`<button
+const templateOption = (o: OptionOptions, tabindex: string) => html`<button
   part="option"
   class="opcion"
   role="menuitem"
@@ -127,12 +127,12 @@ const plantillaOpcion = (o: OpcionOpciones, tabindex: string) => html`<button
 
 class IswcOpciones extends IswcReactive {
   static override tag = 'iswc-opciones';
-  declare static events: OpcionesEventos;
+  declare static events: OptionsEvents;
   static override css = css;
   static override deps = ['iswc-icon', 'iswc-button'];
 
   @prop({ type: 'bool' }) accessor open = false;
-  @prop({ enum: MODOS }) accessor modo: ModoOpciones = 'auto';
+  @prop({ enum: MODOS }) accessor modo: ModeOptions = 'auto';
   @prop({ attr: 'for' }) accessor trigger = '';
   @prop() accessor label = '';
   @prop() accessor titulo = '';
@@ -143,10 +143,10 @@ class IswcOpciones extends IswcReactive {
   @prop() accessor value = '';
   @prop({ enum: PLACEMENTS_AUTO }) accessor placement: Placement | 'auto' = 'bottom-start';
   @prop({ type: 'bool' }) accessor noBackdrop = false;
-  @prop({ type: 'json', attr: false }) accessor opciones: OpcionOpciones[] = [];
+  @prop({ type: 'json', attr: false }) accessor opciones: OptionOptions[] = [];
 
   /** La superficie que se está usando ahora mismo (la decide el modo y el ancho). */
-  @state() accessor modoEfectivo: ModoOpciones = 'dropdown';
+  @state() accessor modeEffective: ModeOptions = 'dropdown';
 
   #medio: MediaQueryList;
   #abierto = false;
@@ -164,7 +164,7 @@ class IswcOpciones extends IswcReactive {
     // La media query se toma en el constructor: si el ancho cambia con el panel abierto, se
     // recalcula la superficie (el desplegable pasa a hoja inferior y al revés).
     this.#medio = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia(MEDIO_ANGOSTO)
+      ? window.matchMedia(MEDIUM_NARROW)
       : { matches: false, addEventListener() {}, removeEventListener() {} } as unknown as MediaQueryList;
   }
 
@@ -174,12 +174,12 @@ class IswcOpciones extends IswcReactive {
     // Los escuchas viven en el host (no en el shadow): el clic y el teclado llegan de los dos lados.
     this.addEventListener('click', this.#alClic);
     this.addEventListener('keydown', this.#alTecla);
-    this.#medio.addEventListener('change', this.#alCambiarAncho);
+    this.#medio.addEventListener('change', this.#onChangeWidth);
     // Las opciones declarativas son live: si cambian sus atributos o su texto, se repinta.
     if (typeof MutationObserver !== 'undefined') {
-      this.#observador = new MutationObserver((registros) => {
+      this.#observador = new MutationObserver((registries) => {
         // Solo interesan las opciones: los atributos del propio host (value, data-modo…) no repintan.
-        const cambia = registros.some((r) => {
+        const cambia = registries.some((r) => {
           if (r.type === 'childList') return true;
           const nodo = r.target as Element;
           return nodo !== this && nodo.localName === 'iswc-opcion';
@@ -193,17 +193,17 @@ class IswcOpciones extends IswcReactive {
         attributeFilter: ['value', 'icon', 'tono', 'disabled', 'selected'],
       });
     }
-    this.#vincularDisparador();
+    this.#linkTrigger();
     if (this.open) this.#abrir();
   }
 
   override onDisconnected(): void {
-    this.#medio.removeEventListener('change', this.#alCambiarAncho);
+    this.#medio.removeEventListener('change', this.#onChangeWidth);
     this.#observador?.disconnect();
     this.#observador = null;
-    this.#desvincularDisparador();
-    this.#soltarCapa();
-    this.#bloquearScroll(false);
+    this.#unlinkTrigger();
+    this.#releaseLayer();
+    this.#blockScroll(false);
   }
 
   override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null): void {
@@ -214,8 +214,8 @@ class IswcOpciones extends IswcReactive {
       return;
     }
     if (name === 'for') {
-      this.#desvincularDisparador();
-      this.#vincularDisparador();
+      this.#unlinkTrigger();
+      this.#linkTrigger();
       return;
     }
     if (name === 'placement') {
@@ -240,9 +240,9 @@ class IswcOpciones extends IswcReactive {
     this.#lista = raiz.querySelector<HTMLElement>('.lista');
     this.#acciones = raiz.querySelector<HTMLElement>('.acciones');
     this.#backdrop = raiz.querySelector<HTMLElement>('.backdrop');
-    this.dataset.modo = this.modoEfectivo;
+    this.dataset.modo = this.modeEffective;
     this.estado('open', this.#abierto);
-    this.#syncAriaDisparador();
+    this.#syncAriaTrigger();
   }
 
   /* API */
@@ -260,30 +260,30 @@ class IswcOpciones extends IswcReactive {
   }
 
   /** Confirmación adaptable: devuelve `true` si se acepta y `false` si se cancela o se descarta. */
-  static confirmar(opciones: OpcionesConfirmar = {}): Promise<boolean> {
+  static confirmar(opciones: ConfirmOptions = {}): Promise<boolean> {
     return confirmar(opciones);
   }
 
   /* Vista */
 
   override render() {
-    const modo = this.modoEfectivo;
-    const esModal = modo === 'modal' || modo === 'drawer';
-    const opciones = this.#opcionesNormalizadas();
-    const esConfirmacion = opciones.length === 0;
-    const nombre = this.#nombreAccesible(esConfirmacion);
-    const lista = esConfirmacion
+    const modo = this.modeEffective;
+    const isModal = modo === 'modal' || modo === 'drawer';
+    const opciones = this.#normalizedOptions();
+    const isConfirmation = opciones.length === 0;
+    const nombre = this.#nameAccessible(isConfirmation);
+    const lista = isConfirmation
       ? null
-      : repetir(opciones, (o) => o.value, (o) => plantillaOpcion(o, esModal ? '0' : '-1'));
+      : repetir(opciones, (o) => o.value, (o) => templateOption(o, isModal ? '0' : '-1'));
     return html`
-      <span class="trigger-wrap" part="trigger-wrap" ?hidden=${esModal}><slot name="trigger"></slot></span>
-      <div class="backdrop" part="backdrop" aria-hidden="true" ?hidden=${!esModal || this.noBackdrop}></div>
+      <span class="trigger-wrap" part="trigger-wrap" ?hidden=${isModal}><slot name="trigger"></slot></span>
+      <div class="backdrop" part="backdrop" aria-hidden="true" ?hidden=${!isModal || this.noBackdrop}></div>
       <div
         class=${`panel ${modo}`}
         part="panel"
-        role=${esModal ? (esConfirmacion ? 'alertdialog' : 'dialog') : null}
-        aria-modal=${esModal ? 'true' : null}
-        aria-label=${esModal ? nombre : null}
+        role=${isModal ? (isConfirmation ? 'alertdialog' : 'dialog') : null}
+        aria-modal=${isModal ? 'true' : null}
+        aria-label=${isModal ? nombre : null}
         tabindex="-1"
       >
         <div class="handle" part="handle" aria-hidden="true" ?hidden=${modo !== 'drawer'}></div>
@@ -291,10 +291,10 @@ class IswcOpciones extends IswcReactive {
           <h2 class="titulo" part="title">${this.titulo}</h2>
           <p class="mensaje" part="message">${this.mensaje}</p>
         </div>
-        <div class="lista" part="list" role="menu" aria-label=${nombre} ?hidden=${esConfirmacion}>${lista}</div>
-        <div class="acciones" part="actions" ?hidden=${!esConfirmacion}>
+        <div class="lista" part="list" role="menu" aria-label=${nombre} ?hidden=${isConfirmation}>${lista}</div>
+        <div class="acciones" part="actions" ?hidden=${!isConfirmation}>
           <iswc-button class="cancelar" part="cancel" variant="text" color="text" @click=${this.#cancelar}>${this.cancelar || this.t('cancelar')}</iswc-button>
-          <iswc-button class="aceptar" part="accept" variant="filled" color=${this.#tonoBoton()} @click=${this.#aceptar}>${this.aceptar || this.t('aceptar')}</iswc-button>
+          <iswc-button class="aceptar" part="accept" variant="filled" color=${this.#toneButton()} @click=${this.#aceptar}>${this.aceptar || this.t('aceptar')}</iswc-button>
         </div>
       </div>
     `;
@@ -303,10 +303,10 @@ class IswcOpciones extends IswcReactive {
   /* Opciones */
 
   /** Las opciones por propiedad mandan sobre las declarativas (son la intención más reciente). */
-  #opcionesNormalizadas(): OpcionOpciones[] {
-    const porPropiedad = Array.isArray(this.opciones) ? this.opciones : [];
-    if (porPropiedad.length > 0) {
-      return porPropiedad.map((o) => ({
+  #normalizedOptions(): OptionOptions[] {
+    const byProperty = Array.isArray(this.opciones) ? this.opciones : [];
+    if (byProperty.length > 0) {
+      return byProperty.map((o) => ({
         value: String(o?.value ?? ''),
         label: o?.label ? String(o.label) : undefined,
         icon: o?.icon ? String(o.icon) : undefined,
@@ -315,7 +315,7 @@ class IswcOpciones extends IswcReactive {
         selected: !!o?.selected,
       }));
     }
-    const salida: OpcionOpciones[] = [];
+    const salida: OptionOptions[] = [];
     for (const nodo of this.querySelectorAll(':scope > iswc-opcion')) {
       const el = nodo as IswcOpcion;
       salida.push({
@@ -333,22 +333,22 @@ class IswcOpciones extends IswcReactive {
   /* Superficie */
 
   /** La superficie que toca: la pide el atributo `modo` y la acota el ancho de la pantalla. */
-  #calcularModo(): ModoOpciones {
-    const esConfirmacion = this.#opcionesNormalizadas().length === 0;
-    let modo: ModoOpciones = this.modo;
+  #calculateMode(): ModeOptions {
+    const isConfirmation = this.#normalizedOptions().length === 0;
+    let modo: ModeOptions = this.modo;
     if (modo === 'auto') {
       if (this.#medio.matches) modo = 'drawer';
       else modo = this.#triggerEl ? 'dropdown' : 'modal';
     }
     // Una confirmación necesita un diálogo: nunca se presenta como desplegable.
-    if (modo === 'dropdown' && esConfirmacion) modo = 'modal';
+    if (modo === 'dropdown' && isConfirmation) modo = 'modal';
     return modo;
   }
 
-  #alCambiarAncho = (): void => {
+  #onChangeWidth = (): void => {
     if (!this.#abierto) return;
-    const antes = this.modoEfectivo;
-    const ahora = this.#calcularModo();
+    const antes = this.modeEffective;
+    const ahora = this.#calculateMode();
     if (antes === ahora) return;
     this.#cerrar(false);
     this.#abrir();
@@ -358,15 +358,15 @@ class IswcOpciones extends IswcReactive {
 
   #abrir(): void {
     if (this.#abierto || !this.isConnected) return;
-    this.modoEfectivo = this.#calcularModo();
+    this.modeEffective = this.#calculateMode();
     this.#abierto = true;
     if (!this.hasAttribute('open')) this.setAttribute('open', '');
     this.dataset.state = 'opening';
     // El pintado es asíncrono (microtarea): se fuerza para poder medir y colocar el panel.
     this.actualizarAhora();
     this.dataset.state = 'open';
-    this.#prepararSuperficie();
-    this.emit('iswc-abrir', { modo: this.modoEfectivo });
+    this.#prepareSurface();
+    this.emit('iswc-abrir', { modo: this.modeEffective });
   }
 
   #cerrar(avisar = true): void {
@@ -374,72 +374,72 @@ class IswcOpciones extends IswcReactive {
     this.#abierto = false;
     this.dataset.state = 'closing';
     if (this.hasAttribute('open')) this.removeAttribute('open');
-    this.#soltarCapa();
+    this.#releaseLayer();
     this.actualizarAhora();
     delete this.dataset.state;
-    if (avisar) this.emit('iswc-cerrar', { modo: this.modoEfectivo });
+    if (avisar) this.emit('iswc-cerrar', { modo: this.modeEffective });
   }
 
   /** Deja la superficie lista: velo, foco, capa modal y scroll bloqueado. */
-  #prepararSuperficie(): void {
-    const modo = this.modoEfectivo;
+  #prepareSurface(): void {
+    const modo = this.modeEffective;
     if (modo === 'dropdown') {
       this.#dismiss.attach();
-      document.addEventListener('pointerdown', this.#alPulsarFuera, true);
+      document.addEventListener('pointerdown', this.#onPressOutside, true);
       this.#reposicionar();
       requestAnimationFrame(() => this.#reposicionar());
       this.#enfocarPrimera();
       return;
     }
-    this.#bloquearScroll(true);
+    this.#blockScroll(true);
     abrirCapaModal(this, {
       cerrar: () => this.#cerrar(),
-      inicial: this.#focoInicial(),
+      inicial: this.#focusInitial(),
       contenedor: this.#panel,
     });
   }
 
   /** Cierra lo que abrió la superficie: la capa modal, el velo, el scroll y el foco. */
-  #soltarCapa(): void {
+  #releaseLayer(): void {
     this.#dismiss.detach();
-    document.removeEventListener('pointerdown', this.#alPulsarFuera, true);
-    if (this.modoEfectivo !== 'dropdown') {
+    document.removeEventListener('pointerdown', this.#onPressOutside, true);
+    if (this.modeEffective !== 'dropdown') {
       cerrarCapaModal(this);
-      this.#bloquearScroll(false);
+      this.#blockScroll(false);
     } else {
       this.#triggerEl?.focus({ preventScroll: true });
     }
   }
 
-  #bloquearScroll(bloquear: boolean): void {
+  #blockScroll(bloquear: boolean): void {
     if (this.#bloqueaScroll === bloquear) return;
     this.#bloqueaScroll = bloquear;
-    bloquearScroll(bloquear);
+    blockScroll(bloquear);
   }
 
   /* Disparador */
 
-  #vincularDisparador(): void {
-    this.#desvincularDisparador();
-    const el = this.#disparadorDelSlot() ?? this.#disparadorPorId();
+  #linkTrigger(): void {
+    this.#unlinkTrigger();
+    const el = this.#SlotTrigger() ?? this.#triggerById();
     if (!el) return;
     this.#triggerEl = el;
-    el.addEventListener('click', this.#alClicDisparador);
-    this.#syncAriaDisparador();
+    el.addEventListener('click', this.#onClickTrigger);
+    this.#syncAriaTrigger();
   }
 
-  #desvincularDisparador(): void {
-    this.#triggerEl?.removeEventListener('click', this.#alClicDisparador);
+  #unlinkTrigger(): void {
+    this.#triggerEl?.removeEventListener('click', this.#onClickTrigger);
     this.#triggerEl = null;
   }
 
-  #disparadorDelSlot(): HTMLElement | null {
+  #SlotTrigger(): HTMLElement | null {
     const slot = this.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="trigger"]');
     const els = slot?.assignedElements({ flatten: true }) ?? [];
     return (els[0] as HTMLElement | undefined) ?? null;
   }
 
-  #disparadorPorId(): HTMLElement | null {
+  #triggerById(): HTMLElement | null {
     const id = this.trigger;
     if (!id) return null;
     const root = this.getRootNode() as Document | ShadowRoot;
@@ -447,14 +447,14 @@ class IswcOpciones extends IswcReactive {
     return encontrado instanceof HTMLElement ? encontrado : null;
   }
 
-  #alClicDisparador = (): void => {
+  #onClickTrigger = (): void => {
     this.toggle();
   };
 
-  #syncAriaDisparador(): void {
+  #syncAriaTrigger(): void {
     const el = this.#triggerEl;
     if (!el) return;
-    el.setAttribute('aria-haspopup', this.modoEfectivo === 'dropdown' ? 'menu' : 'dialog');
+    el.setAttribute('aria-haspopup', this.modeEffective === 'dropdown' ? 'menu' : 'dialog');
     el.setAttribute('aria-expanded', String(this.#abierto));
     const id = this.#panel?.id;
     if (id) el.setAttribute('aria-controls', id);
@@ -479,7 +479,7 @@ class IswcOpciones extends IswcReactive {
     }
   };
 
-  #alPulsarFuera = (e: PointerEvent): void => {
+  #onPressOutside = (e: PointerEvent): void => {
     const ruta = e.composedPath();
     if (ruta.includes(this)) return;
     if (this.#triggerEl && ruta.includes(this.#triggerEl)) return;
@@ -490,7 +490,7 @@ class IswcOpciones extends IswcReactive {
     if (!this.#abierto) return;
     const panel = this.#panel;
     if (!panel || !e.composedPath().includes(panel)) return;
-    const opciones = this.#opcionesActivas();
+    const opciones = this.#activeOptions();
     if (opciones.length === 0) return;
     const actual = opciones.findIndex((b) => b === this.#enfocado());
     const destino = ({
@@ -511,20 +511,20 @@ class IswcOpciones extends IswcReactive {
     return a;
   }
 
-  #opcionesActivas(): HTMLElement[] {
+  #activeOptions(): HTMLElement[] {
     const lista = this.#lista;
     if (!lista) return [];
     return [...lista.querySelectorAll<HTMLButtonElement>('button[data-opcion]')].filter((b) => !b.disabled);
   }
 
-  #focoInicial(): HTMLElement | null {
-    if (this.#opcionesActivas().length > 0) return this.#opcionesActivas()[0] ?? null;
+  #focusInitial(): HTMLElement | null {
+    if (this.#activeOptions().length > 0) return this.#activeOptions()[0] ?? null;
     // En una confirmación el foco va a la opción menos destructiva (WAI-APG, alertdialog).
     return this.#acciones?.querySelector<HTMLElement>('.cancelar') ?? this.#panel;
   }
 
   #enfocarPrimera(): void {
-    const primera = this.#opcionesActivas()[0];
+    const primera = this.#activeOptions()[0];
     if (primera) primera.focus({ preventScroll: true });
     else this.#acciones?.querySelector<HTMLElement>('.cancelar')?.focus({ preventScroll: true });
   }
@@ -548,7 +548,7 @@ class IswcOpciones extends IswcReactive {
   /* Colocación (solo el desplegable) */
 
   #reposicionar(): void {
-    if (this.modoEfectivo !== 'dropdown') return;
+    if (this.modeEffective !== 'dropdown') return;
     const ancla = this.#triggerEl;
     const panel = this.#panel;
     if (!ancla || !panel) return;
@@ -573,16 +573,16 @@ class IswcOpciones extends IswcReactive {
   /* Nombres */
 
   /** El nombre accesible del panel: el `label`, el título o el nombre por defecto del tipo. */
-  #nombreAccesible(esConfirmacion: boolean): string {
+  #nameAccessible(isConfirmation: boolean): string {
     if (this.label) return this.label;
     if (this.titulo) return this.titulo;
-    return esConfirmacion ? this.t('confirmar') : this.t('opciones');
+    return isConfirmation ? this.t('confirmar') : this.t('opciones');
   }
 
-  #tonoBoton(): string {
-    const bruto = (this.tono || '').trim().toLowerCase();
-    if (!bruto || !TONOS.has(bruto)) return 'neutral';
-    return TONO_CANONICO[bruto] ?? 'neutral';
+  #toneButton(): string {
+    const gross = (this.tono || '').trim().toLowerCase();
+    if (!gross || !TONOS.has(gross)) return 'neutral';
+    return CANONICAL_TONE[gross] ?? 'neutral';
   }
 
   #idBase(): string {
@@ -672,7 +672,7 @@ class IswcOpcion extends IswcElement {
  *
  *   if (await confirmar({ titulo: '¿Borrar?', mensaje: 'No se puede deshacer.', tono: 'peligro' })) { … }
  */
-export function confirmar(opciones: OpcionesConfirmar = {}): Promise<boolean> {
+export function confirmar(opciones: ConfirmOptions = {}): Promise<boolean> {
   return new Promise<boolean>((resolve) => {
     if (typeof document === 'undefined') {
       resolve(false);

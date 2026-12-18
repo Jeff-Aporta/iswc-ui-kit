@@ -4,22 +4,22 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type IntegrationCatalogEventos } from './schemas.ts';
+import { type IntegrationCatalogEvents } from './schemas.ts';
 import '../layout/card.js';
 import {
-  categoriasPresentes,
-  etiquetaDeCategoria,
-  etiquetaDeEstado,
-  etiquetaDePais,
-  estadosPresentes,
-  filtroVacio,
-  filtrarIntegraciones,
-  normalizarIntegraciones,
-  paisesPresentes,
-  sinFiltro,
+  categoriesPresent,
+  CategoryLabel,
+  StateLabel,
+  CountryLabel,
+  statesPresent,
+  filterEmpty,
+  filterIntegrations,
+  normalizeIntegrations,
+  presentCountries,
+  withoutFilter,
 } from './utils/integration-catalog.js';
-import type { FiltroIntegraciones, Integracion } from './utils/integration-catalog.js';
-import { leerIntegraciones } from './utils/integraciones-der.js';
+import type { FilterIntegrations, Integration } from './utils/integration-catalog.js';
+import { readIntegrations } from './utils/integraciones-der.js';
 import css from 'iswc:css';
 
 /**
@@ -82,7 +82,7 @@ import css from 'iswc:css';
 
   class IswcIntegrationCatalog extends IswcReactive {
     static override tag = 'iswc-integration-catalog';
-    declare static events: IntegrationCatalogEventos;
+    declare static events: IntegrationCatalogEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -90,7 +90,7 @@ import css from 'iswc:css';
     @prop({ vacio: true }) accessor base = 'iswc-integraciones';
 
     /** Las integraciones (la semilla cuando la base de datos está vacía). */
-    @prop({ type: 'json', reflect: false }) accessor integraciones: Partial<Integracion>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor integraciones: Partial<Integration>[] = [];
 
     /** El filtro por país (vacío = todos). */
     @prop() accessor pais = '';
@@ -102,7 +102,7 @@ import css from 'iswc:css';
     @prop({ attr: 'estado' }) accessor estadoIntegracion = '';
 
     /** Las integraciones que hay (el modelo). */
-    #lista: Integracion[] = [];
+    #lista: Integration[] = [];
 
     /** El id de la ficha elegida. */
     #seleccion = '';
@@ -121,43 +121,43 @@ import css from 'iswc:css';
 
     override actualizado(): void {
       this.estado('loading', this.#cargando);
-      this.estado('empty', this.integracionesVisibles.length === 0);
-      this.estado('filtered', !sinFiltro(this.filtros));
+      this.estado('empty', this.integrationsVisible.length === 0);
+      this.estado('filtered', !withoutFilter(this.filtros));
     }
 
     /** Las integraciones de la semilla cambian: se repinta el catálogo. */
     @watch('integraciones')
-    onIntegracionesChanged(): void {
+    onIntegrationsChanged(): void {
       if (this.#desdeBase) return;
-      this.#aplicarSemilla();
+      this.#applySeed();
     }
 
     /** El filtro por país cambia: se repinta el catálogo. */
     @watch('pais')
-    onPaisChanged(): void {
+    onCountryChanged(): void {
       this.solicitarRender();
-      this.#avisaFiltro();
+      this.#notifiesFilter();
     }
 
     /** El filtro por categoría cambia: se repinta el catálogo. */
     @watch('categoria')
-    onCategoriaChanged(): void {
+    onCategoryChanged(): void {
       this.solicitarRender();
-      this.#avisaFiltro();
+      this.#notifiesFilter();
     }
 
     /** El filtro por estado cambia: se repinta el catálogo. */
     @watch('estadoIntegracion')
-    onEstadoChanged(): void {
+    onStateChanged(): void {
       this.solicitarRender();
-      this.#avisaFiltro();
+      this.#notifiesFilter();
     }
 
     // ---- API publica --------------------------------------------------------
 
     /** Las integraciones que pasan el filtro (país, categoría y estado). */
-    get integracionesVisibles(): Integracion[] {
-      return filtrarIntegraciones(this.#lista, this.filtros);
+    get integrationsVisible(): Integration[] {
+      return filterIntegrations(this.#lista, this.filtros);
     }
 
     /** Cuántas integraciones hay (antes del filtro). */
@@ -166,12 +166,12 @@ import css from 'iswc:css';
     }
 
     /** Los filtros que hay puestos. */
-    get filtros(): FiltroIntegraciones {
+    get filtros(): FilterIntegrations {
       return { pais: this.pais.trim(), categoria: this.categoria.trim(), estado: this.estadoIntegracion.trim() };
     }
 
     /** La ficha elegida (la integración seleccionada). */
-    get seleccion(): Integracion | null {
+    get seleccion(): Integration | null {
       if (!this.#seleccion) return null;
       return this.#lista.find((integracion) => integracion.id === this.#seleccion) ?? null;
     }
@@ -182,7 +182,7 @@ import css from 'iswc:css';
       this.categoria = '';
       this.estadoIntegracion = '';
       this.solicitarRender();
-      this.#avisaFiltro();
+      this.#notifiesFilter();
     }
 
     /** Elige una integración (su ficha) y avisa. */
@@ -197,8 +197,8 @@ import css from 'iswc:css';
     // ---- vista --------------------------------------------------------------
 
     override render(): Resultado | null {
-      const visibles = this.integracionesVisibles;
-      const hayFiltro = !sinFiltro(this.filtros);
+      const visibles = this.integrationsVisible;
+      const hasFilter = !withoutFilter(this.filtros);
       return html`
         <div class="base" part="base">
           <header class="cabecera" part="cabecera">
@@ -207,22 +207,22 @@ import css from 'iswc:css';
             <slot name="cabecera"></slot>
           </header>
           <div class="filtros" part="filtros">
-            ${this.#filtro('pais', this.t('pais'), paisesPresentes(this.#lista), etiquetaDePais)}
-            ${this.#filtro('categoria', this.t('categoria'), categoriasPresentes(this.#lista), etiquetaDeCategoria)}
-            ${this.#filtro('estado', this.t('estado'), estadosPresentes(this.#lista), etiquetaDeEstado)}
+            ${this.#filtro('pais', this.t('pais'), presentCountries(this.#lista), CountryLabel)}
+            ${this.#filtro('categoria', this.t('categoria'), categoriesPresent(this.#lista), CategoryLabel)}
+            ${this.#filtro('estado', this.t('estado'), statesPresent(this.#lista), StateLabel)}
             <button
               class="limpiar"
               part="limpiar"
               type="button"
-              ?disabled=${!hayFiltro}
+              ?disabled=${!hasFilter}
               @click=${(): void => this.limpiarFiltros()}
             >${this.t('limpiarFiltros')}</button>
           </div>
           <ul class="lista" part="lista">
-            ${repetir(visibles, (integracion: Integracion, indice: number) => integracion.id || `i${indice}`, (integracion: Integracion) => this.#ficha(integracion))}
+            ${repetir(visibles, (integracion: Integration, indice: number) => integracion.id || `i${indice}`, (integracion: Integration) => this.#ficha(integracion))}
           </ul>
           <p class="vacio" part="vacio" ?hidden=${visibles.length > 0}>
-            ${hayFiltro ? this.t('sinResultado') : this.t('sinIntegraciones')}
+            ${hasFilter ? this.t('sinResultado') : this.t('sinIntegraciones')}
             <slot name="vacio"></slot>
           </p>
         </div>`;
@@ -241,7 +241,7 @@ import css from 'iswc:css';
             part="filtro-control"
             id=${`filtro-${campo}`}
             .value=${elegido}
-            @change=${(evento: Event): void => this.#cambiaFiltro(campo, (evento.target as HTMLSelectElement).value)}
+            @change=${(evento: Event): void => this.#changesFilter(campo, (evento.target as HTMLSelectElement).value)}
           >
             <option value="">${this.t('todos')}</option>
             ${repetir(valores, (valor: string) => valor, (valor: string) => html`<option value=${valor}>${rotulo(valor)}</option>`)}
@@ -250,21 +250,21 @@ import css from 'iswc:css';
     }
 
     /** Un filtro cambia (lo pone y avisa). */
-    #cambiaFiltro(campo: 'pais' | 'categoria' | 'estado', valor: string): void {
+    #changesFilter(campo: 'pais' | 'categoria' | 'estado', valor: string): void {
       if (campo === 'pais') this.pais = valor;
       else if (campo === 'categoria') this.categoria = valor;
       else this.estadoIntegracion = valor;
       this.solicitarRender();
-      this.#avisaFiltro();
+      this.#notifiesFilter();
     }
 
     /** Avisa de los filtros que hay puestos. */
-    #avisaFiltro(): void {
+    #notifiesFilter(): void {
       this.emit('iswc-integration-filter', { ...this.filtros });
     }
 
     /** La ficha de una integración (la tarjeta del proveedor). */
-    #ficha(integracion: Integracion): Resultado {
+    #ficha(integracion: Integration): Resultado {
       const estado = integracion.estado;
       const pais = integracion.pais;
       const elegida = this.#seleccion === integracion.id;
@@ -277,16 +277,16 @@ import css from 'iswc:css';
             role="button"
             tabindex="0"
             aria-pressed=${elegida ? 'true' : 'false'}
-            aria-label=${this.t('abrirIntegracion', integracion.proveedor || integracion.id, etiquetaDePais(pais) || this.t('sinPais'))}
+            aria-label=${this.t('abrirIntegracion', integracion.proveedor || integracion.id, CountryLabel(pais) || this.t('sinPais'))}
             @click=${(): void => this.seleccionar(integracion.id)}
             @keydown=${(evento: Event): void => this.#tecla(evento, integracion.id)}
           >
             <span slot="header" class="proveedor" part="proveedor">${integracion.proveedor || integracion.id}</span>
-            <span slot="header-actions" class="estado" part="estado" data-estado=${estado}>${etiquetaDeEstado(estado)}</span>
+            <span slot="header-actions" class="estado" part="estado" data-estado=${estado}>${StateLabel(estado)}</span>
             <p class="descripcion" part="descripcion">${integracion.descripcion}</p>
             <dl class="datos" part="datos">
-              ${this.#dato(this.t('pais'), etiquetaDePais(pais) || this.t('sinPais'))}
-              ${this.#dato(this.t('categoria'), etiquetaDeCategoria(integracion.categoria) || this.t('sinCategoria'))}
+              ${this.#dato(this.t('pais'), CountryLabel(pais) || this.t('sinPais'))}
+              ${this.#dato(this.t('categoria'), CategoryLabel(integracion.categoria) || this.t('sinCategoria'))}
               ${this.#dato(this.t('version'), integracion.version || this.t('sinVersion'))}
               ${integracion.documentacion ? this.#dato(this.t('documentacion'), integracion.documentacion) : ''}
             </dl>
@@ -305,9 +305,9 @@ import css from 'iswc:css';
 
     /** Enter y espacio eligen la ficha (el teclado). */
     #tecla(evento: Event, id: string): void {
-      const teclado = evento as KeyboardEvent;
-      if (teclado.key !== 'Enter' && teclado.key !== ' ') return;
-      teclado.preventDefault();
+      const keyboard = evento as KeyboardEvent;
+      if (keyboard.key !== 'Enter' && keyboard.key !== ' ') return;
+      keyboard.preventDefault();
       this.seleccionar(id);
     }
 
@@ -315,12 +315,12 @@ import css from 'iswc:css';
 
     /** Lee la base de datos del navegador (si no hay, se queda con la semilla). */
     async #leer(): Promise<void> {
-      const filas = this.base ? await leerIntegraciones(this.base) : [];
+      const filas = this.base ? await readIntegrations(this.base) : [];
       if (filas.length) {
         this.#lista = filas;
         this.#desdeBase = true;
       } else {
-        this.#aplicarSemilla();
+        this.#applySeed();
       }
       this.#cargando = false;
       this.solicitarRender();
@@ -328,8 +328,8 @@ import css from 'iswc:css';
     }
 
     /** Se queda con las integraciones de la propiedad (la semilla). */
-    #aplicarSemilla(): void {
-      this.#lista = normalizarIntegraciones(this.integraciones);
+    #applySeed(): void {
+      this.#lista = normalizeIntegrations(this.integraciones);
       this.solicitarRender();
     }
   }

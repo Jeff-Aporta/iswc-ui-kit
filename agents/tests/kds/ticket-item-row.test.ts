@@ -11,22 +11,22 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
-  ENTIDAD_COMANDA_ITEMS,
-  ESTADOS_LINEA,
-  estadoDeLinea,
-  lineaDeFila,
-  normalizarLinea,
+  ENTITY_ORDER_ITEMS,
+  STATES_LINE,
+  lineState,
+  RowLine,
+  normalizeLine,
 } from '../../../src/js/components/iswu/kds/utils/order.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'kds');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'kds');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -49,9 +49,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['ticket-item-row.ts', 'ticket-item-row.scss', 'ticket-item-row.md', 'ticket-item-row.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'ticket-item-row.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'ticket-item-row.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-ticket-item-row', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha es de la categoria kds', ficha.category === 'kds', `categoria="${ficha.category ?? ''}"`);
@@ -63,50 +63,50 @@ export default definirPruebas([
     nombre: 'W-TIR-03 la linea sucia se limpia (el plato, la cantidad, la nota y el estado)',
     categoria: 'what',
     correr({ expect }) {
-      const linea = normalizarLinea({ id: ' i1 ', nombre: ' Lomo a la parrilla ', cantidad: 2, nota: ' Término medio ' });
+      const linea = normalizeLine({ id: ' i1 ', nombre: ' Lomo a la parrilla ', cantidad: 2, nota: ' Término medio ' });
       expect('el identificador se limpia', linea?.id === 'i1', `id="${linea?.id ?? ''}"`);
       expect('el nombre se limpia', linea?.nombre === 'Lomo a la parrilla', `nombre="${linea?.nombre ?? ''}"`);
       expect('la cantidad se queda', linea?.cantidad === 2, `cantidad=${linea?.cantidad ?? 0}`);
       expect('la nota se limpia', linea?.nota === 'Término medio', `nota="${linea?.nota ?? ''}"`);
       expect('el estado por defecto es pendiente', linea?.estado === 'pendiente', `estado="${linea?.estado ?? ''}"`);
 
-      const sinPlato = normalizarLinea({ id: 'i2', nombre: '   ', cantidad: 3 });
-      expect('la linea sin plato no vale', sinPlato === null, `linea="${JSON.stringify(sinPlato)}"`);
-      const vacia = normalizarLinea(null);
+      const withoutDish = normalizeLine({ id: 'i2', nombre: '   ', cantidad: 3 });
+      expect('la linea sin plato no vale', withoutDish === null, `linea="${JSON.stringify(withoutDish)}"`);
+      const vacia = normalizeLine(null);
       expect('la linea vacia no vale', vacia === null, `linea="${JSON.stringify(vacia)}"`);
 
-      const conCero = normalizarLinea({ id: 'i3', nombre: 'Papas', cantidad: 0 });
-      expect('la cantidad es de una o mas', conCero?.cantidad === 1, `cantidad=${conCero?.cantidad ?? 0}`);
-      const conNotaVacia = normalizarLinea({ id: 'i4', nombre: 'Papas', nota: '  ' });
-      expect('la nota vacia no es nota', conNotaVacia?.nota === undefined, `nota="${conNotaVacia?.nota ?? ''}"`);
+      const withZero = normalizeLine({ id: 'i3', nombre: 'Papas', cantidad: 0 });
+      expect('la cantidad es de una o mas', withZero?.cantidad === 1, `cantidad=${withZero?.cantidad ?? 0}`);
+      const withNoteEmpty = normalizeLine({ id: 'i4', nombre: 'Papas', nota: '  ' });
+      expect('la nota vacia no es nota', withNoteEmpty?.nota === undefined, `nota="${withNoteEmpty?.nota ?? ''}"`);
 
-      const delTablero = normalizarLinea({ id: 'i5', name: 'Hamburguesa', orderId: 'K-1', stationId: 'parrilla', quantity: 2, note: 'Sin queso', state: 'ready' });
-      expect('la linea del tablero se entiende', delTablero?.nombre === 'Hamburguesa', `nombre="${delTablero?.nombre ?? ''}"`);
-      expect('la comanda del tablero se entiende', delTablero?.comandaId === 'K-1', `comanda="${delTablero?.comandaId ?? ''}"`);
-      expect('la estacion del tablero se entiende', delTablero?.estacionId === 'parrilla', `estacion="${delTablero?.estacionId ?? ''}"`);
-      expect('el estado listo del tablero es listo', delTablero?.estado === 'listo', `estado="${delTablero?.estado ?? ''}"`);
+      const ofBoard = normalizeLine({ id: 'i5', name: 'Hamburguesa', orderId: 'K-1', stationId: 'parrilla', quantity: 2, note: 'Sin queso', state: 'ready' });
+      expect('la linea del tablero se entiende', ofBoard?.nombre === 'Hamburguesa', `nombre="${ofBoard?.nombre ?? ''}"`);
+      expect('la comanda del tablero se entiende', ofBoard?.comandaId === 'K-1', `comanda="${ofBoard?.comandaId ?? ''}"`);
+      expect('la estacion del tablero se entiende', ofBoard?.estacionId === 'parrilla', `estacion="${ofBoard?.estacionId ?? ''}"`);
+      expect('el estado listo del tablero es listo', ofBoard?.estado === 'listo', `estado="${ofBoard?.estado ?? ''}"`);
     },
   },
   {
     nombre: 'W-TIR-04 el estado de preparacion tiene tres pasos y la linea se guarda en la tabla de la comanda',
     categoria: 'what',
     correr({ expect }) {
-      expect('hay tres estados', ESTADOS_LINEA.length === 3, `estados=${ESTADOS_LINEA.length}`);
-      expect('el primero es pendiente', ESTADOS_LINEA[0] === 'pendiente', `estado="${ESTADOS_LINEA[0] ?? ''}"`);
-      expect('el segundo es preparando', ESTADOS_LINEA[1] === 'preparando', `estado="${ESTADOS_LINEA[1] ?? ''}"`);
-      expect('el tercero es listo', ESTADOS_LINEA[2] === 'listo', `estado="${ESTADOS_LINEA[2] ?? ''}"`);
-      expect('lo desconocido es pendiente', estadoDeLinea('inventado') === 'pendiente', `estado="${estadoDeLinea('inventado')}"`);
-      expect('preparando se respeta', estadoDeLinea('PREPARANDO') === 'preparando', `estado="${estadoDeLinea('PREPARANDO')}"`);
-      expect('listo se respeta', estadoDeLinea('listo') === 'listo', `estado="${estadoDeLinea('listo')}"`);
+      expect('hay tres estados', STATES_LINE.length === 3, `estados=${STATES_LINE.length}`);
+      expect('el primero es pendiente', STATES_LINE[0] === 'pendiente', `estado="${STATES_LINE[0] ?? ''}"`);
+      expect('el segundo es preparando', STATES_LINE[1] === 'preparando', `estado="${STATES_LINE[1] ?? ''}"`);
+      expect('el tercero es listo', STATES_LINE[2] === 'listo', `estado="${STATES_LINE[2] ?? ''}"`);
+      expect('lo desconocido es pendiente', lineState('inventado') === 'pendiente', `estado="${lineState('inventado')}"`);
+      expect('preparando se respeta', lineState('PREPARANDO') === 'preparando', `estado="${lineState('PREPARANDO')}"`);
+      expect('listo se respeta', lineState('listo') === 'listo', `estado="${lineState('listo')}"`);
 
-      const fila = lineaDeFila({ id: 'i1', comandaId: 'K-1042', nombre: 'Lomo', cantidad: 2, nota: 'Término medio', estacionId: 'parrilla', estado: 'preparando' });
+      const fila = RowLine({ id: 'i1', comandaId: 'K-1042', nombre: 'Lomo', cantidad: 2, nota: 'Término medio', estacionId: 'parrilla', estado: 'preparando' });
       expect('la fila trae el plato', fila.nombre === 'Lomo', `nombre="${fila.nombre ?? ''}"`);
       expect('la fila trae la cantidad', fila.cantidad === 2, `cantidad=${fila.cantidad ?? 0}`);
       expect('la fila trae la nota', fila.nota === 'Término medio', `nota="${fila.nota ?? ''}"`);
       expect('la fila trae el estado', fila.estado === 'preparando', `estado="${fila.estado ?? ''}"`);
 
-      expect('la linea se guarda en la tabla de la comanda', ENTIDAD_COMANDA_ITEMS.plural === 'comanda_items', `tabla="${ENTIDAD_COMANDA_ITEMS.plural}"`);
-      const columnas = Object.keys(ENTIDAD_COMANDA_ITEMS.schema.columns);
+      expect('la linea se guarda en la tabla de la comanda', ENTITY_ORDER_ITEMS.plural === 'comanda_items', `tabla="${ENTITY_ORDER_ITEMS.plural}"`);
+      const columnas = Object.keys(ENTITY_ORDER_ITEMS.schema.columns);
       for (const columna of ['id', 'comandaId', 'nombre', 'cantidad', 'nota', 'estado']) {
         expect(`la tabla tiene la columna ${columna}`, columnas.includes(columna), 'falta');
       }

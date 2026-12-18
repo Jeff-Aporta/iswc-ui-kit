@@ -8,7 +8,7 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { copyText } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type CopyButtonEventos } from './schemas.ts';
+import { type CopyButtonEvents } from './schemas.ts';
 
 /**
  * <iswc-copy-button> — Web Component (vanilla).
@@ -88,7 +88,7 @@ import { type CopyButtonEventos } from './schemas.ts';
 
   class IswcCopyButton extends withStyleAttrs(IswcReactive) {
     static override tag = 'iswc-copy-button';
-    declare static events: CopyButtonEventos;
+    declare static events: CopyButtonEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
 

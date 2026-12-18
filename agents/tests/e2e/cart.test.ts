@@ -22,7 +22,7 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** Una linea del carrito que se ve (con su nombre, su cantidad, su nota y su importe). */
-type LineaVista = { id: string; nombre: string; precio: string; cantidad: string; importe: string; nota: string; notaAbierta: boolean; botonMenosDeshabilitado: boolean; };
+type LineaVista = { id: string; nombre: string; precio: string; cantidad: string; importe: string; nota: string; noteOpen: boolean; botonMenosDeshabilitado: boolean; };
 
 /** Las lineas que se ven en un carrito. */
 async function lineas(selector: string): Promise<LineaVista[]> {
@@ -40,7 +40,7 @@ async function lineas(selector: string): Promise<LineaVista[]> {
         cantidad: (item.querySelector('.cantidad-campo') as HTMLInputElement | null)?.value ?? '',
         importe: item.querySelector('.linea-importe')?.textContent?.trim() ?? '',
         nota: (item.querySelector('.nota-campo') as HTMLInputElement | null)?.value ?? '',
-        notaAbierta: nota != null && !nota.hidden,
+        noteOpen: nota != null && !nota.hidden,
         botonMenosDeshabilitado: (item.querySelector('.boton-menos') as HTMLButtonElement | null)?.disabled ?? false,
       };
     });
@@ -58,24 +58,24 @@ async function totales(selector: string): Promise<{ subtotal: string; descuento:
 }
 
 /** Espera a que el carrito termine de pintarse. */
-async function esperarPintado(): Promise<void> {
+async function waitPainted(): Promise<void> {
   await pagina!.evaluate(() => (document.querySelector('#principal') as unknown as { actualizacionCompleta: Promise<boolean> }).actualizacionCompleta);
 }
 
 /** Vuelve a dejar el carrito con las lineas sembradas (el principio de cada prueba). */
 async function reiniciar(): Promise<void> {
   await pagina!.evaluate(() => (globalThis as unknown as { reiniciarCarrito: () => Promise<void> }).reiniciarCarrito());
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Un boton del carrito (por su clase y la linea a la que pertenece). */
-async function pulsar(clase: string, id: string): Promise<void> {
+async function press(clase: string, id: string): Promise<void> {
   await pagina!.evaluate((args) => {
     const carrito = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     const boton = carrito?.shadowRoot?.querySelector(`.linea[data-id="${args.id}"] .${args.clase}`) as HTMLButtonElement | null;
     boton?.click();
   }, { clase, id });
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Escribe en el campo de la nota de una linea y avisa del cambio. */
@@ -87,12 +87,12 @@ async function escribirNota(id: string, texto: string): Promise<void> {
     campo.value = args.texto;
     campo.dispatchEvent(new Event('change', { bubbles: true }));
   }, { id, texto });
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** El último cambio que avisó el carrito. */
-async function ultimoCambio(): Promise<{ accion: string; totales: { total: number; lineas: number } } | null> {
-  return pagina!.evaluate(() => (window as unknown as { ultimoCambio?: { accion: string; totales: { total: number; lineas: number } } }).ultimoCambio ?? null);
+async function lastChange(): Promise<{ accion: string; totales: { total: number; lineas: number } } | null> {
+  return pagina!.evaluate(() => (window as unknown as { lastChange?: { accion: string; totales: { total: number; lineas: number } } }).lastChange ?? null);
 }
 
 /** `true` cuando el importe trae el numero (con o sin separador de miles). */
@@ -123,7 +123,7 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       const antes = await totales('#principal');
-      await pulsar('boton-mas', 'l1');
+      await press('boton-mas', 'l1');
       const items = await lineas('#principal');
       const bandeja = items.find((i) => i.id === 'l1');
       expect('la cantidad sube de uno a dos', bandeja?.cantidad === '2', `cantidad="${bandeja?.cantidad ?? ''}"`);
@@ -131,7 +131,7 @@ export default definirPruebas([
       const despues = await totales('#principal');
       expect('el total sube en el importe de la linea', traeNumero(despues.total, 139000), `total="${despues.total}"`);
       expect('el total de antes era el de la semilla', traeNumero(antes.total, 107000), `total="${antes.total}"`);
-      const cambio = await ultimoCambio();
+      const cambio = await lastChange();
       expect('el carrito avisa del cambio', cambio?.accion === 'cantidad', `cambio=${JSON.stringify(cambio)}`);
       expect('el aviso trae el total', cambio?.totales.total === 139000, `cambio=${JSON.stringify(cambio)}`);
     },
@@ -141,15 +141,15 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await reiniciar();
-      await pulsar('boton-nota', 'l3');
+      await press('boton-nota', 'l3');
       const abierta = await lineas('#principal');
       const limonada = abierta.find((i) => i.id === 'l3');
-      expect('el boton de la nota abre el campo', limonada?.notaAbierta === true, `abierta=${limonada?.notaAbierta}`);
+      expect('el boton de la nota abre el campo', limonada?.noteOpen === true, `abierta=${limonada?.noteOpen}`);
       await escribirNota('l3', 'sin hielo');
       const despues = await lineas('#principal');
       const conNota = despues.find((i) => i.id === 'l3');
       expect('la nota se queda escrita', conNota?.nota === 'sin hielo', `nota="${conNota?.nota ?? ''}"`);
-      const cambio = await ultimoCambio();
+      const cambio = await lastChange();
       expect('el carrito avisa de la nota', cambio?.accion === 'nota', `cambio=${JSON.stringify(cambio)}`);
     },
   },
@@ -169,13 +169,13 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await reiniciar();
-      await pulsar('boton-quitar', 'l3');
+      await press('boton-quitar', 'l3');
       const items = await lineas('#principal');
       expect('el carrito se queda con dos lineas', items.length === 2, `lineas=${items.length}`);
       expect('la linea quitada no esta', !items.some((i) => i.id === 'l3'), `ids=${items.map((i) => i.id).join(',')}`);
       const suma = await totales('#principal');
       expect('el total baja en el importe de la linea', traeNumero(suma.total, 83000), `total="${suma.total}"`);
-      const cambio = await ultimoCambio();
+      const cambio = await lastChange();
       expect('el carrito avisa de la linea quitada', cambio?.accion === 'eliminada', `cambio=${JSON.stringify(cambio)}`);
     },
   },
@@ -206,11 +206,11 @@ export default definirPruebas([
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-cart-ready'), null, { timeout: 20_000 });
     // Los últimos eventos: los guarda la pagina para que la e2e los lea.
     await pagina.evaluate(() => {
-      const ventana = window as unknown as { ultimoCambio?: unknown };
-      ventana.ultimoCambio = null;
+      const ventana = window as unknown as { lastChange?: unknown };
+      ventana.lastChange = null;
       for (const carrito of document.querySelectorAll('iswc-cart')) {
         carrito.addEventListener('iswc-cart-change', (e) => {
-          ventana.ultimoCambio = (e as CustomEvent).detail;
+          ventana.lastChange = (e as CustomEvent).detail;
         });
       }
     });

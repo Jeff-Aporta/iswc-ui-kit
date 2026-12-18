@@ -13,8 +13,8 @@ import css from 'iswc:css';
  * CSS parts: caja, icono, titulo, texto.
  */
 
-const INICIAL: EmptyStateProps = { icono: 'mdi:inbox-outline', titulo: 'Nada por aquí', texto: '', estado: 'vacio', variante: 'caja', textoCargando: 'Cargando…' };
-const ICONO_ERROR = 'mdi:alert-circle-outline';
+const Initial: EmptyStateProps = { icono: 'mdi:inbox-outline', titulo: 'Nada por aquí', texto: '', estado: 'vacio', variante: 'caja', textLoading: 'Cargando…' };
+const ICON_ERROR = 'mdi:alert-circle-outline';
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
@@ -31,7 +31,7 @@ class IswcEmptyState extends PropsElement<EmptyStateProps> {
   static override tag = 'iswc-empty-state';
   static override css = css;
   static override deps = ['iswc-icon'];
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #caja: HTMLElement;
   #spinner: HTMLElement;
@@ -40,7 +40,7 @@ class IswcEmptyState extends PropsElement<EmptyStateProps> {
   #texto: HTMLElement;
 
   constructor() {
-    super(INICIAL, EmptyStatePropsSchema.partial());
+    super(Initial, EmptyStatePropsSchema.partial());
     const shadow = this.shadowRoot!;
     shadow.appendChild(TEMPLATE.content.cloneNode(true));
     ocultarSlotsVacios(shadow, '.accion > slot');
@@ -52,15 +52,15 @@ class IswcEmptyState extends PropsElement<EmptyStateProps> {
   }
 
   protected override pintar(): void {
-    const { icono, titulo, texto, estado, variante, textoCargando } = this.props;
+    const { icono, titulo, texto, estado, variante, textLoading } = this.props;
     const cargando = estado === 'cargando';
     this.#caja.dataset.estado = estado;
     this.#caja.dataset.variante = variante;
     this.#caja.setAttribute('role', estado === 'error' ? 'alert' : 'status');
     this.#spinner.hidden = !cargando;
     this.#icono.hidden = cargando;
-    this.#icono.setAttribute('icon', estado === 'error' ? ICONO_ERROR : icono);
-    this.#titulo.textContent = cargando ? textoCargando : titulo;
+    this.#icono.setAttribute('icon', estado === 'error' ? ICON_ERROR : icono);
+    this.#titulo.textContent = cargando ? textLoading : titulo;
     this.#texto.textContent = texto;
     this.#texto.hidden = !texto;
   }

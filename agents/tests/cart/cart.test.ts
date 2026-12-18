@@ -11,30 +11,30 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
-  calcularTotales,
-  descuentoDeLinea,
-  importeDeLinea,
-  normalizarLineas,
-  unirLinea,
+  calculateTotals,
+  LineDiscount,
+  LineAmount,
+  normalizeLines,
+  joinLine,
 } from '../../../src/js/components/iswu/cart/utils/cart.ts';
-import { type LineaCarrito } from '../../../src/js/components/iswu/cart/schemas.ts';
+import { type CartLine } from '../../../src/js/components/iswu/cart/schemas.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'cart');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'cart');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
 };
 
 /** Las lineas de la prueba (las mismas que siembra la pagina de prueba). */
-const LINEAS: LineaCarrito[] = [
+const Lines: CartLine[] = [
   { id: 'l1', productoId: 'p1', nombre: 'Bandeja de mariscos', precio: 32000, cantidad: 1 },
   { id: 'l2', productoId: 'p2', nombre: 'Lomo a la parrilla', precio: 28000, cantidad: 2, nota: 'sin cebolla', descuento: 5000 },
   { id: 'l3', productoId: 'p6', nombre: 'Limonada de la casa', precio: 8000, cantidad: 3 },
@@ -57,13 +57,13 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['cart.ts', 'cart.scss', 'cart.md', 'cart.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'cart.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'cart.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-cart', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del cambio', ficha.events?.some((e) => e.name === 'iswc-cart-change') ?? false, 'falta iswc-cart-change');
-      const doc = Deno.readTextFileSync(join(CARPETA, 'cart.md'), 'utf8');
+      const doc = Deno.readTextFileSync(join(Folder, 'cart.md'), 'utf8');
       expect('la ficha del componente tiene el frontmatter', doc.startsWith('---\n'), 'no empieza por el frontmatter');
       expect('la ficha del componente declara el tag', doc.includes('tag: iswc-cart'), 'falta tag: iswc-cart');
     },
@@ -72,19 +72,19 @@ export default definirPruebas([
     nombre: 'W-CT-03 los totales se calculan bien: el subtotal, el descuento y el total',
     categoria: 'what',
     correr({ expect }) {
-      const totales = calcularTotales(LINEAS);
+      const totales = calculateTotals(Lines);
       expect('el subtotal es la suma de las lineas antes de los descuentos', totales.subtotal === 112000, `subtotal=${totales.subtotal}`);
       expect('el descuento es la suma de los descuentos de las lineas', totales.descuento === 5000, `descuento=${totales.descuento}`);
       expect('el total es el subtotal menos el descuento', totales.total === 107000, `total=${totales.total}`);
       expect('los articulos son las unidades', totales.articulos === 6, `articulos=${totales.articulos}`);
       expect('las lineas son las que hay', totales.lineas === 3, `lineas=${totales.lineas}`);
-      const lomo = LINEAS[1]!;
-      expect('el importe de la linea descuenta su descuento', importeDeLinea(lomo) === 51000, `importe=${importeDeLinea(lomo)}`);
-      const sinDescuento = LINEAS[0]!;
-      expect('una linea sin descuento vale su bruto', importeDeLinea(sinDescuento) === 32000, `importe=${importeDeLinea(sinDescuento)}`);
-      const enorme = { ...sinDescuento, descuento: 999999 };
-      expect('el descuento nunca pasa del importe de la linea', descuentoDeLinea(enorme) === 32000, `descuento=${descuentoDeLinea(enorme)}`);
-      const vacio = calcularTotales([]);
+      const lomo = Lines[1]!;
+      expect('el importe de la linea descuenta su descuento', LineAmount(lomo) === 51000, `importe=${LineAmount(lomo)}`);
+      const withoutDiscount = Lines[0]!;
+      expect('una linea sin descuento vale su bruto', LineAmount(withoutDiscount) === 32000, `importe=${LineAmount(withoutDiscount)}`);
+      const enorme = { ...withoutDiscount, descuento: 999999 };
+      expect('el descuento nunca pasa del importe de la linea', LineDiscount(enorme) === 32000, `descuento=${LineDiscount(enorme)}`);
+      const vacio = calculateTotals([]);
       expect('un carrito vacio vale cero', vacio.subtotal === 0 && vacio.total === 0 && vacio.lineas === 0, JSON.stringify(vacio));
     },
   },
@@ -92,19 +92,19 @@ export default definirPruebas([
     nombre: 'W-CT-04 las lineas sucias se limpian y las del mismo producto se unen',
     categoria: 'what',
     correr({ expect }) {
-      const sucias = normalizarLineas([
+      const dirty = normalizeLines([
         { nombre: '  Lomo a la parrilla  ', precio: '28000', cantidad: '2' },
         { nombre: '', precio: 100 },
-        null as unknown as Partial<LineaCarrito>,
+        null as unknown as Partial<CartLine>,
       ]);
-      expect('la linea sin nombre se descarta', sucias.length === 1, `lineas=${sucias.length}`);
-      expect('el precio se vuelve numero', sucias[0]?.precio === 28000, `precio=${sucias[0]?.precio}`);
-      expect('la cantidad es un entero de una o mas', sucias[0]?.cantidad === 2, `cantidad=${sucias[0]?.cantidad}`);
-      expect('la linea sin identificador recibe uno', !!sucias[0]?.id, `id="${sucias[0]?.id ?? ''}"`);
-      const unida = unirLinea(LINEAS, { id: 'l4', productoId: 'p1', nombre: 'Bandeja de mariscos', precio: 32000, cantidad: 2 });
+      expect('la linea sin nombre se descarta', dirty.length === 1, `lineas=${dirty.length}`);
+      expect('el precio se vuelve numero', dirty[0]?.precio === 28000, `precio=${dirty[0]?.precio}`);
+      expect('la cantidad es un entero de una o mas', dirty[0]?.cantidad === 2, `cantidad=${dirty[0]?.cantidad}`);
+      expect('la linea sin identificador recibe uno', !!dirty[0]?.id, `id="${dirty[0]?.id ?? ''}"`);
+      const unida = joinLine(Lines, { id: 'l4', productoId: 'p1', nombre: 'Bandeja de mariscos', precio: 32000, cantidad: 2 });
       expect('el producto que ya esta suma la cantidad', unida[0]?.cantidad === 3, `cantidad=${unida[0]?.cantidad}`);
       expect('el producto que ya esta no duplica la linea', unida.length === 3, `lineas=${unida.length}`);
-      const nueva = unirLinea(LINEAS, { id: 'l4', productoId: 'p9', nombre: 'Limonada de la casa', precio: 8000, cantidad: 1 });
+      const nueva = joinLine(Lines, { id: 'l4', productoId: 'p9', nombre: 'Limonada de la casa', precio: 8000, cantidad: 1 });
       expect('un producto que no estaba entra al final', nueva.length === 4 && nueva[3]?.productoId === 'p9', `lineas=${nueva.length}`);
     },
   },

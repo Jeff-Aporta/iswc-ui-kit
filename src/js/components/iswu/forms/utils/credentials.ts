@@ -15,6 +15,6 @@ export function colaMascarada(valor: string, visible: boolean): string {
 }
 
 /** Se puede guardar cuando hay credencial y hay integracion donde guardarla. */
-export function puedeGuardar(valor: string, integracion: string): boolean {
+export function canSave(valor: string, integracion: string): boolean {
   return Boolean(String(valor ?? '').trim()) && Boolean(String(integracion ?? '').trim());
 }

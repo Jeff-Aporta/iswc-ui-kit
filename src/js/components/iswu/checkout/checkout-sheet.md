@@ -94,11 +94,11 @@ Un método es `{ id, nombre, nota? }`: el `id` es estable (es lo que se guarda),
 
 | Método | Qué hace |
 | --- | --- |
-| `setMetodo(id)` | Elige la forma de pago (la que no está en la lista no cambia nada). |
-| `aplicarDescuento(monto)` | Aplica un descuento (un importe; nunca mayor que el consumo). |
+| `setMethod(id)` | Elige la forma de pago (la que no está en la lista no cambia nada). |
+| `applyDiscount(monto)` | Aplica un descuento (un importe; nunca mayor que el consumo). |
 | `quitarDescuento()` | Quita el descuento. |
-| `setPropina(monto)` | Pone la propina por importe (la porcentaje se quita). |
-| `setPropinaPorcentaje(porcentaje)` | Pone la propina por porcentaje (cero deja la propina por importe). |
+| `setTip(monto)` | Pone la propina por importe (la porcentaje se quita). |
+| `setTipPercentage(porcentaje)` | Pone la propina por porcentaje (cero deja la propina por importe). |
 | `pagar()` | Cobra: avisa con `iswc-checkout-pay` (devuelve `false` si no hay consumo o si es de solo lectura). |
 
 #### CSS parts

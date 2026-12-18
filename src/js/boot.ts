@@ -40,12 +40,12 @@
       return {};
     }
   };
-  const esTema = (v: unknown): v is 'light' | 'dark' => v === 'light' || v === 'dark';
+  const isTheme = (v: unknown): v is 'light' | 'dark' => v === 'light' || v === 'dark';
   const texto = (v: unknown): string => (typeof v === 'string' ? v : '');
   const q = url();
   const cfg = json(leer('iswc:app-cfg') || leer('iswc-app-cfg'));
   const viejo = leer('iswc-theme');
-  const tema = esTema(q.theme) ? q.theme : esTema(cfg.theme) ? cfg.theme : esTema(viejo) ? viejo : raiz.dataset.theme === 'dark' ? 'dark' : 'light';
+  const tema = isTheme(q.theme) ? q.theme : isTheme(cfg.theme) ? cfg.theme : isTheme(viejo) ? viejo : raiz.dataset.theme === 'dark' ? 'dark' : 'light';
   raiz.dataset.theme = tema;
   raiz.classList.toggle('theme-dark', tema === 'dark');
   raiz.classList.toggle('theme-light', tema === 'light');

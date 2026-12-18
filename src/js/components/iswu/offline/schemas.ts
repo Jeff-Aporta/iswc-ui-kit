@@ -11,8 +11,8 @@
  */
 
 /** El detalle del evento de cambio de estado. */
-import type { EstadoConexion } from './utils/offline-indicator.js';
-export type OfflineChangeDetail = { /** El estado de conexion que se ve ahora. */ estado: EstadoConexion; /** Los cambios que aun no se han sincronizado. */ pendientes: number; /** `true` cuando hay riesgo de perder informacion. */ riesgo: boolean; };
+import type { ConnectionState } from './utils/offline-indicator.js';
+export type OfflineChangeDetail = { /** El estado de conexion que se ve ahora. */ estado: ConnectionState; /** Los cambios que aun no se han sincronizado. */ pendientes: number; /** `true` cuando hay riesgo de perder informacion. */ riesgo: boolean; };
 
 /** Los eventos del componente: `declare static events` en la clase. */
-export type OfflineIndicatorEventos = { /** El estado de conexion cambio (o se forzo el modo avion). */ 'iswc-offline-change': OfflineChangeDetail; /** Secargo el estado de conexion (de la base de datos o de las propiedades). */ 'iswc-offline-load': OfflineChangeDetail; };
+export type OfflineIndicatorEvents = { /** El estado de conexion cambio (o se forzo el modo avion). */ 'iswc-offline-change': OfflineChangeDetail; /** Secargo el estado de conexion (de la base de datos o de las propiedades). */ 'iswc-offline-load': OfflineChangeDetail; };

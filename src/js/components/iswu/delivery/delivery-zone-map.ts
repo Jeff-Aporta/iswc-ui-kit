@@ -4,7 +4,7 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir, svg } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type DeliveryZone, type DeliveryZoneMapEventos } from './schemas.ts';
+import { type DeliveryZone, type DeliveryZoneMapEvents } from './schemas.ts';
 import {
   DEFAULT_BASE,
   centroid,
@@ -65,10 +65,10 @@ import css from 'iswc:css';
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The dispatch zones (the same ones the testing page seeds). */
-  const ENTIDAD_ZONAS = {
+  const ENTITY_ZONES = {
     plural: 'zona_despacho',
     singular: 'zona_despacho',
     schema: {
@@ -82,14 +82,14 @@ import css from 'iswc:css';
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcDeliveryZoneMap extends IswcReactive {
     static override tag = 'iswc-delivery-zone-map';
-    declare static events: DeliveryZoneMapEventos;
+    declare static events: DeliveryZoneMapEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -112,10 +112,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #fromDatabase = false;
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** What the live region announces (the zone that was chosen). */
-    #avisoTexto = '';
+    #noticeText = '';
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -165,7 +165,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const zona = zoneById(this.#zones, zoneId);
       if (!zona) return;
       this.selected = zona.id;
-      this.#avisoTexto = this.t('zoneWithTariff', zona.name, formatTariff(zona.tariff));
+      this.#noticeText = this.t('zoneWithTariff', zona.name, formatTariff(zona.tariff));
       this.solicitarRender();
       this.emit('iswc-zone-select', { zone: zona.id, name: zona.name, tariff: zona.tariff });
     }
@@ -184,14 +184,14 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         <div class="base" part="base">
           <div class="mapa" part="mapa">
             <svg class="lienzo" part="lienzo" viewBox=${viewBoxOf(zonas)} role="img" aria-label=${this.t('mapOfZones', zonas.length)} preserveAspectRatio="xMidYMid meet">
-              ${this.#mapaTemplate()}
+              ${this.#mapTemplate()}
             </svg>
           </div>
           <div class="panel" part="panel">
-            <p class="aviso" part="aviso" role="status" aria-live="polite">${this.#avisoTexto}</p>
+            <p class="aviso" part="aviso" role="status" aria-live="polite">${this.#noticeText}</p>
             <h3 class="titulo" part="titulo">${this.t('zonesTitle')}</h3>
             <ul class="lista" part="lista">
-              ${repetir(zonas, (zona: DeliveryZone) => zona.id, (zona: DeliveryZone) => this.#filaTemplate(zona, elegida?.id ?? ''))}
+              ${repetir(zonas, (zona: DeliveryZone) => zona.id, (zona: DeliveryZone) => this.#rowTemplate(zona, elegida?.id ?? ''))}
             </ul>
             <p class="vacio" part="vacio" ?hidden=${zonas.length > 0}>
               <slot name="empty">${this.t('noZones')}</slot>
@@ -203,32 +203,32 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- private -------------------------------------------------------------
 
     /** The polygons of the map (the chosen one goes the last, so it is drawn on top). */
-    #mapaTemplate(): Resultado {
+    #mapTemplate(): Resultado {
       const zonas = drawableZones(this.#zones, this.selected);
       return svg`
         <g class="zonas" part="zonas">
-          ${repetir(zonas, (zona: DeliveryZone) => zona.id, (zona: DeliveryZone) => this.#poligonoTemplate(zona))}
+          ${repetir(zonas, (zona: DeliveryZone) => zona.id, (zona: DeliveryZone) => this.#polygonTemplate(zona))}
         </g>`;
     }
 
     /** A zone of the map (its polygon, its name and its tariff). */
-    #poligonoTemplate(zona: DeliveryZone): Resultado {
+    #polygonTemplate(zona: DeliveryZone): Resultado {
       const centro = centroid(zona.points);
       const puntos = pointsAttribute(zona.points);
-      const esElegida = zona.id === this.selected;
+      const isChosen = zona.id === this.selected;
       return svg`
-        <g class=${`zona ${esElegida ? 'elegida' : ''}`} part="zona" data-zone=${zona.id} @click=${(): void => this.selectZone(zona.id)}>
+        <g class=${`zona ${isChosen ? 'elegida' : ''}`} part="zona" data-zone=${zona.id} @click=${(): void => this.selectZone(zona.id)}>
           <polygon class="poligono" part="poligono" points=${puntos}></polygon>
           ${centro ? svg`<text class="etiqueta" part="etiqueta" x=${centro.x} y=${centro.y} text-anchor="middle">${zona.name} · ${formatTariff(zona.tariff)}</text>` : ''}
         </g>`;
     }
 
     /** A zone of the list (its name, its tariff and the button that draws it). */
-    #filaTemplate(zona: DeliveryZone, elegida: string): Resultado {
-      const esElegida = zona.id === elegida;
+    #rowTemplate(zona: DeliveryZone, elegida: string): Resultado {
+      const isChosen = zona.id === elegida;
       return html`
         <li class="fila" part="fila" data-zone=${zona.id}>
-          <button class="boton" part="boton" type="button" aria-pressed=${esElegida ? 'true' : 'false'} @click=${(): void => this.selectZone(zona.id)}>
+          <button class="boton" part="boton" type="button" aria-pressed=${isChosen ? 'true' : 'false'} @click=${(): void => this.selectZone(zona.id)}>
             <span class="nombre" part="nombre">${zona.name}</span>
             <span class="tarifa" part="tarifa" aria-label=${this.t('tariff')}>${this.t('tariff')}: ${formatTariff(zona.tariff)}</span>
           </button>
@@ -258,7 +258,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.#loading = true;
       this.solicitarRender();
       try {
-        const filas = await motor.listar(ENTIDAD_ZONAS.plural);
+        const filas = await motor.listar(ENTITY_ZONES.plural);
         this.#zones = normalizeZones(filas.map((fila) => this.#zoneOfRow(fila)));
         this.#fromDatabase = this.#zones.length > 0;
       } catch {
@@ -278,12 +278,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the map keeps the property). */
-    async #openEngine(): Promise<Motor | null> {
+    async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_ZONAS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_ZONES] });
         await motor.abrir();
         return motor;
       } catch {
@@ -292,7 +292,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** A zone of a row of the database. */
-    #zoneOfRow(fila: Fila): Partial<DeliveryZone> {
+    #zoneOfRow(fila: Row): Partial<DeliveryZone> {
       return {
         id: String(fila['id'] ?? ''),
         name: String(fila['nombre'] ?? ''),

@@ -2,15 +2,15 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { loadArrayBuffer, resolveFileSource, loadCdnScript, MAMMOTH_CDN } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
-import { type MammothApi, type DocxViewEventos } from './schemas.ts';
+import { paintState, syncHeight } from './utils/file-state.js';
+import { type MammothApi, type DocxViewEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];
   class IswcDocxView extends IswcElement {
     static override tag = 'iswc-docx-view';
-    declare static events: DocxViewEventos;
+    declare static events: DocxViewEvents;
     static override css = css;
     static override observed = OBSERVED;
     #body!: HTMLElement;
@@ -26,8 +26,8 @@ import css from 'iswc:css';
       this.#body = shadow.querySelector('.body')!;
     }
 
-    override onConnected() { sincronizarAlto(this); this.#reload(); }
-    override onAttributeChanged() { sincronizarAlto(this); this.#reload(); }
+    override onConnected() { syncHeight(this); this.#reload(); }
+    override onAttributeChanged() { syncHeight(this); this.#reload(); }
 
     get src() { return this.getAttribute('src'); }
     set src(v) { setOptionalAttr(this, 'src', v); }
@@ -38,7 +38,7 @@ import css from 'iswc:css';
       const gen = ++this.#gen;
       const source = resolveFileSource(this.getAttribute('src'), this.getAttribute('content'));
       if (source.kind === 'empty') {
-        pintarEstado(this.#body, 'Sin documento');
+        paintState(this.#body, 'Sin documento');
         return;
       }
       try {
@@ -50,11 +50,11 @@ import css from 'iswc:css';
         const { value } = await mammoth.convertToHtml({ arrayBuffer: buf });
         if (gen !== this.#gen) return;
         if (value) this.#body.innerHTML = value;
-        else pintarEstado(this.#body, 'Documento vacío');
+        else paintState(this.#body, 'Documento vacío');
         emit(this, 'iswc-load');
       } catch (e) {
         if (gen !== this.#gen) return;
-        pintarEstado(this.#body, 'No se pudo previsualizar el DOCX', 'error');
+        paintState(this.#body, 'No se pudo previsualizar el DOCX', 'error');
         emit(this, 'iswc-error', { reason: (e as { reason?: string })?.reason || 'fetch' });
       }
     }

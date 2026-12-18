@@ -6,10 +6,10 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban
  * sin necesidad de un navegador.
  */
-import { type ProductoCatalogo } from '../schemas.ts';
+import { type ProductCatalog } from '../schemas.ts';
 
 /** El texto en minúsculas y sin tildes (para que la búsqueda no dependa de cómo se escribió). */
-export function normalizarTexto(texto: string): string {
+export function normalizeText(texto: string): string {
   return String(texto ?? '')
     .toLowerCase()
     .normalize('NFD')
@@ -18,7 +18,7 @@ export function normalizarTexto(texto: string): string {
 }
 
 /** Las categorías de los productos, en el orden en que aparecen y sin repetir. */
-export function categoriasDe(productos: readonly ProductoCatalogo[]): string[] {
+export function categoriesOf(productos: readonly ProductCatalog[]): string[] {
   const vistas: string[] = [];
   for (const producto of productos) {
     const categoria = String(producto?.categoria ?? '').trim();
@@ -33,18 +33,18 @@ export function categoriasDe(productos: readonly ProductoCatalogo[]): string[] {
  * Los productos que se ven: los de la categoría elegida (si la hay) y los que coinciden con el
  * texto buscado (en el nombre, en la descripción y en la categoría).
  */
-export function filtrarProductos(
-  productos: readonly ProductoCatalogo[],
+export function filterProducts(
+  productos: readonly ProductCatalog[],
   busqueda: string,
   categoria: string,
-): ProductoCatalogo[] {
-  const texto = normalizarTexto(busqueda);
+): ProductCatalog[] {
+  const texto = normalizeText(busqueda);
   const cat = String(categoria ?? '').trim();
   return (productos ?? []).filter((producto) => {
     if (!producto) return false;
     if (cat && String(producto.categoria ?? '').trim() !== cat) return false;
     if (!texto) return true;
-    const heno = normalizarTexto(`${producto.nombre ?? ''} ${producto.descripcion ?? ''} ${producto.categoria ?? ''}`);
+    const heno = normalizeText(`${producto.nombre ?? ''} ${producto.descripcion ?? ''} ${producto.categoria ?? ''}`);
     return heno.includes(texto);
   });
 }

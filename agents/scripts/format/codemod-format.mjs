@@ -18,11 +18,11 @@
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { enmascararLineas } from './check-format.mjs';
+import { maskLines } from './check-format.mjs';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ES_MODULO = !process.argv[1] || fileURLToPath(import.meta.url) !== process.argv[1];
+const IS_MODULE = !process.argv[1] || fileURLToPath(import.meta.url) !== process.argv[1];
 
 /**
  * Enmascara comentarios y cadenas (misma longitud que la entrada) para que los detectores no
@@ -40,7 +40,7 @@ const ES_MODULO = !process.argv[1] || fileURLToPath(import.meta.url) !== process
  * @param {string} codigo - La línea enmascarada (misma longitud).
  * @returns {string[]} Las líneas resultantes.
  */
-export function partirLinea(linea, codigo) {
+export function splitLine(linea, codigo) {
   let dentroParen = 0;
   let dentroLlave = 0;
   /** @type {number[]} */
@@ -65,10 +65,10 @@ export function partirLinea(linea, codigo) {
   /** @type {string[]} */
   const out = [];
   let desde = 0;
-  for (const corte of cortes) {
-    const trozo = linea.slice(desde, corte).trimEnd();
+  for (const cut of cortes) {
+    const trozo = linea.slice(desde, cut).trimEnd();
     out.push(out.length === 0 ? trozo : (trozo === '' ? '' : ind + trozo.trim()));
-    desde = corte;
+    desde = cut;
   }
   const ultimo = linea.slice(desde).trimEnd();
   out.push(out.length === 0 ? ultimo : (ultimo === '' ? '' : ind + ultimo.trim()));
@@ -84,7 +84,7 @@ export function partirLinea(linea, codigo) {
 export function aplicar(texto) {
   const eol = texto.includes('\r\n') ? '\r\n' : '\n';
   const lineas = texto.split(/\r?\n/);
-  const codigos = enmascararLineas(lineas);
+  const codigos = maskLines(lineas);
   /** @type {string[]} */
   const out = [];
   let cambios = 0;
@@ -93,38 +93,38 @@ export function aplicar(texto) {
     const codigo = codigos[n];
     // DEFENSA: si el enmascarado no ha conservado la longitud de la línea, no se parte (nunca partir a ciegas).
     if (codigo.length !== linea.length) { out.push(linea); continue; }
-    const partes = partirLinea(linea, codigo);
+    const partes = splitLine(linea, codigo);
     if (partes.length > 1) cambios += partes.length - 1;
     out.push(...partes);
   }
   return { texto: out.join(eol), cambios };
 }
 
-if (!ES_MODULO) {
+if (!IS_MODULE) {
   const args = process.argv.slice(2);
   const opt = (/** @type {string} */ n, /** @type {string} */ d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
   const FICHERO = opt('--fichero', '');
   const REPO = opt('--repo', '');
-  const APLICAR = args.includes('--aplicar');
+  const Apply = args.includes('--aplicar');
   if (REPO) {
-    const { ficherosCodigo } = await import('./check-format.mjs');
+    const { filesCode } = await import('./check-format.mjs');
     let ficheros = 0;
     let cambios = 0;
-    for (const f of ficherosCodigo(REPO)) {
+    for (const f of filesCode(REPO)) {
       const t = readFileSync(f, 'utf8');
       const r = aplicar(t);
       if (!r.cambios) continue;
       ficheros++;
       cambios += r.cambios;
-      if (APLICAR) writeFileSync(f, r.texto, 'utf8');
+      if (Apply) writeFileSync(f, r.texto, 'utf8');
       console.log(`${relative(REPO, f).split(sep).join('/')}: ${r.cambios}`);
     }
-    console.log(`\n${ficheros} ficheros, ${cambios} líneas partidas${APLICAR ? ' (escrito)' : ' (dry-run)'}`);
+    console.log(`\n${ficheros} ficheros, ${cambios} líneas partidas${Apply ? ' (escrito)' : ' (dry-run)'}`);
   } else if (FICHERO) {
     const t = readFileSync(FICHERO, 'utf8');
     const r = aplicar(t);
-    if (APLICAR && r.cambios) writeFileSync(FICHERO, r.texto, 'utf8');
-    console.log(`${FICHERO}: ${r.cambios} líneas partidas${APLICAR ? ' (escrito)' : ''}`);
+    if (Apply && r.cambios) writeFileSync(FICHERO, r.texto, 'utf8');
+    console.log(`${FICHERO}: ${r.cambios} líneas partidas${Apply ? ' (escrito)' : ''}`);
   } else {
     console.log('uso: node herramientas/codemod-format.mjs --fichero <f> [--aplicar]');
   }

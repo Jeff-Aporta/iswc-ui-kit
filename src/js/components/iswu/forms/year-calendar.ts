@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/year-calendar.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { type YearCalendarEventos } from './schemas.ts';
+import { type YearCalendarEvents } from './schemas.ts';
 
 /**
  * <iswc-year-calendar> — Rejilla de años desplazable (MUI YearCalendar).
@@ -26,7 +26,7 @@ import { type YearCalendarEventos } from './schemas.ts';
 
   class IswcYearCalendar extends IswcElement {
     static override tag = 'iswc-year-calendar';
-    declare static events: YearCalendarEventos;
+    declare static events: YearCalendarEvents;
     static override css = css;
     static override observed = OBSERVED;
 

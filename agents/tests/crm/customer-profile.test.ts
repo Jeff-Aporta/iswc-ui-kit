@@ -25,18 +25,18 @@ import {
   sortByDateDesc,
 } from '../../../src/js/components/iswu/crm/utils/customer-profile.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'crm');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'crm');
 
 /** El codigo del componente (para leer como se construye). */
-const codigo = (): string => readFileSync(join(CARPETA, 'customer-profile.ts'), 'utf8');
+const codigo = (): string => readFileSync(join(Folder, 'customer-profile.ts'), 'utf8');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -59,15 +59,15 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['customer-profile.ts', 'customer-profile.scss', 'customer-profile.md', 'customer-profile.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'customer-profile.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'customer-profile.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-customer-profile', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha es de la categoria crm', ficha.category === 'crm', `categoria="${ficha.category ?? ''}"`);
       expect('la ficha declara la carga', ficha.events?.some((e) => e.name === 'iswc-customer-load') ?? false, 'falta iswc-customer-load');
       expect('la ficha declara la compra', ficha.events?.some((e) => e.name === 'iswc-customer-order') ?? false, 'falta iswc-customer-order');
-      const md = Deno.readTextFileSync(join(CARPETA, 'customer-profile.md'), 'utf8');
+      const md = Deno.readTextFileSync(join(Folder, 'customer-profile.md'), 'utf8');
       expect('la ficha .md tiene el frontmatter del tag', md.includes('tag: iswc-customer-profile'), 'falta el frontmatter');
       expect('la ficha .md documenta los estados', md.includes('### Custom states'), 'falta la tabla de estados');
       expect('la ficha .md documenta los events', md.includes('iswc-customer-load'), 'falta la tabla de eventos');
@@ -77,14 +77,14 @@ export default definirPruebas([
     nombre: 'W-CP-03 el cliente, las compras y los canjes se limpian (JSON, array, repetidos y los que no valen)',
     categoria: 'what',
     correr({ expect }) {
-      const delJson = normalizeCustomer('{"id":"C-1","name":"Ana","document":"CC 1","phone":"300","email":"a@b.co","group":"Frecuente","since":"2026-02-11"}');
-      expect('el JSON del cliente se lee', delJson?.name === 'Ana', `cliente=${JSON.stringify(delJson ?? null)}`);
-      expect('el cliente guarda el documento', delJson?.document === 'CC 1', `documento="${delJson?.document ?? ''}"`);
-      expect('el cliente guarda el grupo', delJson?.group === 'Frecuente', `grupo="${delJson?.group ?? ''}"`);
+      const ofJson = normalizeCustomer('{"id":"C-1","name":"Ana","document":"CC 1","phone":"300","email":"a@b.co","group":"Frecuente","since":"2026-02-11"}');
+      expect('el JSON del cliente se lee', ofJson?.name === 'Ana', `cliente=${JSON.stringify(ofJson ?? null)}`);
+      expect('el cliente guarda el documento', ofJson?.document === 'CC 1', `documento="${ofJson?.document ?? ''}"`);
+      expect('el cliente guarda el grupo', ofJson?.group === 'Frecuente', `grupo="${ofJson?.group ?? ''}"`);
       expect('un cliente sin nombre ni id no existe', normalizeCustomer('{"telefono":"300"}') === null, 'existe');
       expect('un JSON roto deja el cliente vacio', normalizeCustomer('{no es json') === null, 'existe');
-      const enEspanol = normalizeCustomer({ id: 'C-2', nombre: 'Luis', documento: 'CC 2', telefono: '310', correo: 'l@b.co', grupo: 'Nuevo', desde: '2026-11-20' });
-      expect('las claves en español tambien valen', enEspanol?.name === 'Luis' && enEspanol?.phone === '310', `cliente=${JSON.stringify(enEspanol ?? null)}`);
+      const inSpanish = normalizeCustomer({ id: 'C-2', nombre: 'Luis', documento: 'CC 2', telefono: '310', correo: 'l@b.co', grupo: 'Nuevo', desde: '2026-11-20' });
+      expect('las claves en español tambien valen', inSpanish?.name === 'Luis' && inSpanish?.phone === '310', `cliente=${JSON.stringify(inSpanish ?? null)}`);
       const ordenes = normalizeOrders('[{"id":"O-1","customerId":"C-1","date":"2026-09-20","total":95000,"state":"pagada"}]');
       expect('el JSON de las compras se lee', ordenes.length === 1, `compras=${ordenes.length}`);
       expect('la compra guarda el total', ordenes[0]?.total === 95000, `total=${ordenes[0]?.total ?? 0}`);
@@ -105,14 +105,14 @@ export default definirPruebas([
         { id: 'O-1', customerId: 'C-1', date: '2026-07-02', total: 40000, state: 'anulada' },
         { id: 'O-4', customerId: 'C-2', date: '2026-11-22', total: 32000, state: 'pagada' },
       ]);
-      const deAna = ordersOf(compras, 'C-1');
-      expect('la ficha se queda con lo del cliente', deAna.length === 3, `compras=${deAna.length}`);
-      expect('las compras de otro cliente no vienen', !deAna.some((orden) => orden.id === 'O-4'), 'viene');
-      const deLuis = ordersOf(compras, 'C-2');
-      expect('cada cliente ve lo suyo', deLuis.length === 1 && deLuis[0]?.id === 'O-4', `compras=${JSON.stringify(deLuis)}`);
+      const ofAna = ordersOf(compras, 'C-1');
+      expect('la ficha se queda con lo del cliente', ofAna.length === 3, `compras=${ofAna.length}`);
+      expect('las compras de otro cliente no vienen', !ofAna.some((orden) => orden.id === 'O-4'), 'viene');
+      const ofLuis = ordersOf(compras, 'C-2');
+      expect('cada cliente ve lo suyo', ofLuis.length === 1 && ofLuis[0]?.id === 'O-4', `compras=${JSON.stringify(ofLuis)}`);
       expect('sin cliente no hay compras', ordersOf(compras, '').length === 0, 'hay compras');
-      expect('el historial va del mas nuevo al mas antiguo', deAna[0]?.id === 'O-3', `primera=${deAna[0]?.id ?? ''}`);
-      expect('el valor acumulado suma las compras que cuentan', accumulatedValue(deAna) === 275000, `valor=${accumulatedValue(deAna)}`);
+      expect('el historial va del mas nuevo al mas antiguo', ofAna[0]?.id === 'O-3', `primera=${ofAna[0]?.id ?? ''}`);
+      expect('el valor acumulado suma las compras que cuentan', accumulatedValue(ofAna) === 275000, `valor=${accumulatedValue(ofAna)}`);
       expect('una compra anulada no suma', accumulatedValue([{ id: 'O-1', customerId: 'C-1', date: '', total: 40000, state: 'anulada' }]) === 0, 'suma');
       expect('una compra cancelada no suma', !orderCounts('cancelada'), 'cuenta');
       expect('una compra pagada cuenta', orderCounts('pagada'), 'no cuenta');
@@ -121,10 +121,10 @@ export default definirPruebas([
         { id: 'R-1', customerId: 'C-1', coupon: 'INVIERNO', date: '2026-08-15', value: 15000, state: 'anulado' },
         { id: 'R-3', customerId: 'C-2', coupon: 'OTRO', date: '2026-10-02', value: 5000, state: 'canjeado' },
       ]);
-      const canjesDeAna = redemptionsOf(canjes, 'C-1');
-      expect('los canjes son del cliente', canjesDeAna.length === 2, `canjes=${canjesDeAna.length}`);
-      expect('el valor de los canjes que cuentan', redeemedValue(canjesDeAna) === 25000, `valor=${redeemedValue(canjesDeAna)}`);
-      expect('el orden por fecha es del mas nuevo al mas antiguo', sortByDateDesc(canjesDeAna)[0]?.id === 'R-2', `primero=${sortByDateDesc(canjesDeAna)[0]?.id ?? ''}`);
+      const AnaRedemptions = redemptionsOf(canjes, 'C-1');
+      expect('los canjes son del cliente', AnaRedemptions.length === 2, `canjes=${AnaRedemptions.length}`);
+      expect('el valor de los canjes que cuentan', redeemedValue(AnaRedemptions) === 25000, `valor=${redeemedValue(AnaRedemptions)}`);
+      expect('el orden por fecha es del mas nuevo al mas antiguo', sortByDateDesc(AnaRedemptions)[0]?.id === 'R-2', `primero=${sortByDateDesc(AnaRedemptions)[0]?.id ?? ''}`);
       expect('una fecha rota se deja como esta', formatDate('no es fecha', 'es') === 'no es fecha', 'se formatea');
     },
   },
@@ -136,10 +136,10 @@ export default definirPruebas([
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la pieza declara sus entidades', fuente.includes("plural: 'cliente'") && fuente.includes("plural: 'orden'"), 'no declara las entidades');
       expect('los canjes se reusan (una sola entidad, la compartida con la lista de cupones)', fuente.includes('ENTIDAD_CANJES') && fuente.includes("from './utils/coupons.js'"), 'no reusa la entidad de los canjes');
-      expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'customer-profile', 'index.html')), 'falta view/customer-profile/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      expect('la pagina de prueba existe', existsSync(join(Root, 'view', 'customer-profile', 'index.html')), 'falta view/customer-profile/index.html');
+      const indice = readFileSync(join(Root, 'view', 'index.html'), 'utf8');
       expect('la pagina de prueba esta en el indice', indice.includes('customer-profile/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'customer-profile', 'index.html'), 'utf8');
+      const pagina = readFileSync(join(Root, 'view', 'customer-profile', 'index.html'), 'utf8');
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'cliente'") && pagina.includes("plural: 'orden'") && pagina.includes("plural: 'canje'"), 'no declara las entidades');
     },

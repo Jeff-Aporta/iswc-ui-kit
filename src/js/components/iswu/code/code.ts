@@ -36,7 +36,7 @@ import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { listLanguages, registerLanguage, resolveLanguage, inferLanguage, softFormat, softFormatMode } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import { formatCode, normalizeFormatConfig, DEFAULT_FORMAT } from './utils/code-format.js';
 import { applyThemeConfig, brandMonoTheme, parseThemeConfig } from './utils/code-theme.js';
-import { type CodeThemeConfig, type CodeMark, type CodeDocument, type CodeDocOpts, type CodeFormatConfig, type CodeLangDef, type IswcTooltipEl, type HighlightLine, type HighlightResult, type CodeEventos } from './schemas.ts';
+import { type CodeThemeConfig, type CodeMark, type CodeDocument, type CodeDocOpts, type CodeFormatConfig, type CodeLangDef, type IswcTooltipEl, type HighlightLine, type HighlightResult, type CodeEvents } from './schemas.ts';
 import {
   code2json, json2code, parseCodeDocument, normalizeMark, rebaseMarks,
 } from './utils/code-model.js';
@@ -96,7 +96,7 @@ function editRange(oldText: string, newText: string): [number, number, number] {
 // `IswcFormControl` (que añadiría atributos label/hint/error y el evento `iswc-invalid`).
 class IswcCode extends IswcReactive {
   static override tag = 'iswc-code';
-  declare static events: CodeEventos;
+  declare static events: CodeEvents;
   static override css = css;
   static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -495,7 +495,7 @@ class IswcCode extends IswcReactive {
         this.setAttribute('value', this.#pendingValue);
       }
 
-      // Motor PROPIO (code-highlight) en todos los modos: CodeMirror ya no se
+      // Engine PROPIO (code-highlight) en todos los modos: CodeMirror ya no se
       // carga ni se monta. readonly/disabled → vista estática; si no, editor
       // nativo con textarea + resaltado sincronizado.
       this.#bindMarkEvents();

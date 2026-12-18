@@ -2,7 +2,7 @@
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import { type PromotionBuilderEventos, type PromotionDraft, type PromotionStep, type PromotionSummary } from './schemas.ts';
+import { type PromotionBuilderEvents, type PromotionDraft, type PromotionStep, type PromotionSummary } from './schemas.ts';
 import {
   AUDIENCE_TYPES,
   DISCOUNT_TYPES,
@@ -122,7 +122,7 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** Los grupos de clientes (la misma entidad que la página de prueba siembra). */
-  const ENTIDAD_GRUPOS = {
+  const ENTITY_GROUPS = {
     plural: 'grupo_cliente',
     singular: 'grupo_cliente',
     schema: {
@@ -136,7 +136,7 @@ import css from 'iswc:css';
   };
 
   /** Los segmentos (la misma entidad que la página de prueba siembra). */
-  const ENTIDAD_SEGMENTOS = {
+  const ENTITY_SEGMENTS = {
     plural: 'segmento',
     singular: 'segmento',
     schema: {
@@ -149,7 +149,7 @@ import css from 'iswc:css';
   };
 
   /** La promoción (la tabla donde se guarda). */
-  const ENTIDAD_PROMOCION = {
+  const ENTITY_PROMOTION = {
     plural: 'promocion',
     singular: 'promocion',
     schema: {
@@ -170,19 +170,19 @@ import css from 'iswc:css';
   };
 
   /** Las entidades que la pieza lee (las MISMAS que declara la página de prueba). */
-  const ENTIDADES = [ENTIDAD_GRUPOS, ENTIDAD_SEGMENTOS, ENTIDAD_PROMOCION];
+  const Entities = [ENTITY_GROUPS, ENTITY_SEGMENTS, ENTITY_PROMOTION];
 
   /** El mínimo del motor de DER que esta pieza usa (el motor del navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** Una fila de la base de datos (una fila llega como un objeto plano). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   /** El detalle del campo de importe (`<iswc-money-input>`). */
-  type DetalleImporte = { value: number };
+  type DetailAmount = { value: number };
 
   /** El detalle del selector de audiencia (`<iswc-segment-picker>`). */
-  type DetalleAudiencia = { type: string; id: string; name: string };
+  type DetailAudience = { type: string; id: string; name: string };
 
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
@@ -289,7 +289,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
   class IswcPromotionBuilder extends IswcReactive {
     static override tag = 'iswc-promotion-builder';
-    declare static events: PromotionBuilderEventos;
+    declare static events: PromotionBuilderEvents;
     static override css = css;
     static override template = TEMPLATE;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
@@ -357,11 +357,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #saving = false;
 
     /** El motor de la base de datos del navegador. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** El valor del beneficio de cada tipo (el porcentaje y el monto se guardan aparte). */
-    #valorPorcentaje = 0;
-    #valorMonto = 0;
+    #valuePercentage = 0;
+    #valueAmount = 0;
 
     /** El nombre de la audiencia elegida. */
     #audienceName = '';
@@ -471,8 +471,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#saving = true;
         this.solicitarRender();
         try {
-          const guardada = await motor.actualizar(ENTIDAD_PROMOCION.plural, id, fila);
-          if (!guardada) await motor.insertar(ENTIDAD_PROMOCION.plural, fila);
+          const guardada = await motor.actualizar(ENTITY_PROMOTION.plural, id, fila);
+          if (!guardada) await motor.insertar(ENTITY_PROMOTION.plural, fila);
         } catch {
           /* la base no respondió: la promoción queda solo en memoria */
         }
@@ -529,29 +529,29 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     /** Escucha lo que la persona escribe y lo que eligen los campos del catálogo. */
     #escuchar(): void {
       const nombre = this.#nodo<HTMLInputElement>('input.nombre');
-      nombre?.addEventListener('input', this.#alNombre);
+      nombre?.addEventListener('input', this.#onName);
       const porcentaje = this.#nodo<HTMLInputElement>('input.porcentaje');
-      porcentaje?.addEventListener('input', this.#alPorcentaje);
+      porcentaje?.addEventListener('input', this.#onPercentage);
       for (const radio of Array.from(this.shadowRoot?.querySelectorAll('input.tipo') ?? [])) {
-        radio.addEventListener('change', this.#alTipo);
+        radio.addEventListener('change', this.#onType);
       }
       const importe = this.#nodo<HTMLElement>('iswc-money-input.importe');
-      importe?.addEventListener('iswc-money-change', this.#alImporte);
+      importe?.addEventListener('iswc-money-change', this.#onAmount);
       const minimo = this.#nodo<HTMLElement>('iswc-money-input.minimo');
-      minimo?.addEventListener('iswc-money-change', this.#alMinimo);
+      minimo?.addEventListener('iswc-money-change', this.#onMinimum);
       const audiencia = this.#nodo<HTMLElement>('iswc-segment-picker.audiencia');
-      audiencia?.addEventListener('iswc-segment-change', this.#alAudiencia);
+      audiencia?.addEventListener('iswc-segment-change', this.#onAudience);
       const desde = this.#nodo<HTMLInputElement>('input.desde');
-      desde?.addEventListener('input', this.#alDesde);
+      desde?.addEventListener('input', this.#onFrom);
       const hasta = this.#nodo<HTMLInputElement>('input.hasta');
-      hasta?.addEventListener('input', this.#alHasta);
+      hasta?.addEventListener('input', this.#onUntil);
       const usos = this.#nodo<HTMLInputElement>('input.usos');
-      usos?.addEventListener('input', this.#alUsos);
+      usos?.addEventListener('input', this.#onUses);
       const casilla = this.#nodo<HTMLInputElement>('input.casilla');
-      casilla?.addEventListener('change', this.#alCasilla);
-      this.#nodo<HTMLButtonElement>('.boton-anterior')?.addEventListener('click', this.#alAnterior);
-      this.#nodo<HTMLButtonElement>('.boton-siguiente')?.addEventListener('click', this.#alSiguiente);
-      this.#nodo<HTMLButtonElement>('.boton-guardar')?.addEventListener('click', this.#alGuardar);
+      casilla?.addEventListener('change', this.#onCheckbox);
+      this.#nodo<HTMLButtonElement>('.boton-anterior')?.addEventListener('click', this.#onPrevious);
+      this.#nodo<HTMLButtonElement>('.boton-siguiente')?.addEventListener('click', this.#onNext);
+      this.#nodo<HTMLButtonElement>('.boton-guardar')?.addEventListener('click', this.#onSave);
     }
 
     /** El paso que está a la vista (los paneles se muestran y se esconden). */
@@ -603,11 +603,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       const porcentaje = this.#nodo<HTMLInputElement>('input.porcentaje');
       if (porcentaje && porcentaje !== activo) {
-        const texto = String(this.#valorPorcentaje);
+        const texto = String(this.#valuePercentage);
         if (porcentaje.value !== texto) porcentaje.value = texto;
       }
       const importe = this.#nodo<HTMLElement & { value?: number }>('iswc-money-input.importe');
-      if (importe && typeof importe.value === 'number' && importe.value !== this.#valorMonto) importe.value = this.#valorMonto;
+      if (importe && typeof importe.value === 'number' && importe.value !== this.#valueAmount) importe.value = this.#valueAmount;
       const minimo = this.#nodo<HTMLElement & { value?: number }>('iswc-money-input.minimo');
       if (minimo && typeof minimo.value === 'number' && minimo.value !== this.minAmount) minimo.value = this.minAmount;
       const desde = this.#nodo<HTMLInputElement>('input.desde');
@@ -621,10 +621,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       const casilla = this.#nodo<HTMLInputElement>('input.casilla');
       if (casilla && casilla.checked !== this.onePerCustomer) casilla.checked = this.onePerCustomer;
-      const campoPorcentaje = this.#nodo('.campo-porcentaje');
-      if (campoPorcentaje) campoPorcentaje.hidden = tipo !== 'porcentaje';
-      const campoMonto = this.#nodo('.campo-monto');
-      if (campoMonto) campoMonto.hidden = tipo !== 'monto';
+      const fieldPercentage = this.#nodo('.campo-porcentaje');
+      if (fieldPercentage) fieldPercentage.hidden = tipo !== 'porcentaje';
+      const fieldAmount = this.#nodo('.campo-monto');
+      if (fieldAmount) fieldAmount.hidden = tipo !== 'monto';
       const audiencia = this.#nodo<HTMLElement & { groups?: unknown; segments?: unknown; criterion?: string; value?: string }>('iswc-segment-picker.audiencia');
       if (audiencia) {
         if (!this.#sameList(audiencia.groups, this.#grupos)) audiencia.groups = this.#grupos;
@@ -659,7 +659,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const audiencia = this.#nodo('[data-valor="audiencia"]');
       if (audiencia) {
         const nombre = resumen.audience.name || (resumen.audience.type === 'no-inclusivo' ? this.t('audienceNone') : this.t('notChosen'));
-        audiencia.textContent = `${this.#textoTipo(resumen.audience.type)}: ${nombre}`;
+        audiencia.textContent = `${this.#textType(resumen.audience.type)}: ${nombre}`;
       }
       const vigencia = this.#nodo('[data-valor="vigencia"]');
       if (vigencia) {
@@ -682,7 +682,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** El tipo de audiencia en palabras. */
-    #textoTipo(tipo: string): string {
+    #textType(tipo: string): string {
       if (tipo === 'segmento') return this.t('audienceSegment');
       if (tipo === 'no-inclusivo') return this.t('audienceNone');
       return this.t('audienceGroup');
@@ -696,13 +696,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El valor del beneficio del tipo que está a la vista. */
     #valor(tipo: string): number {
-      return tipo === 'monto' ? this.#valorMonto : this.#valorPorcentaje;
+      return tipo === 'monto' ? this.#valueAmount : this.#valuePercentage;
     }
 
     /** Guarda el valor del beneficio del tipo que está a la vista. */
     #setValor(tipo: string, valor: number): void {
-      if (tipo === 'monto') this.#valorMonto = valor;
-      else this.#valorPorcentaje = valor;
+      if (tipo === 'monto') this.#valueAmount = valor;
+      else this.#valuePercentage = valor;
     }
 
     /** Avisa que un dato de la promoción cambió. */
@@ -715,14 +715,14 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- the handlers --------------------------------------------------------
 
     /** El nombre de la promoción cambió. */
-    #alNombre = (event: Event): void => {
+    #onName = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       this.name = input.value;
       this.#announceChange('name');
     };
 
     /** El tipo de beneficio cambió. */
-    #alTipo = (event: Event): void => {
+    #onType = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       const tipo = discountTypeOf(input.value);
       if (tipo === this.discountType) return;
@@ -732,34 +732,34 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     };
 
     /** El porcentaje del beneficio cambió. */
-    #alPorcentaje = (event: Event): void => {
+    #onPercentage = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       const valor = Number(input.value);
-      this.#valorPorcentaje = Number.isFinite(valor) ? valor : 0;
-      if (this.discountType === 'porcentaje') this.discountValue = this.#valorPorcentaje;
+      this.#valuePercentage = Number.isFinite(valor) ? valor : 0;
+      if (this.discountType === 'porcentaje') this.discountValue = this.#valuePercentage;
       this.#announceChange('discountValue');
     };
 
     /** El monto del beneficio cambió (viene del campo del catálogo). */
-    #alImporte = (event: Event): void => {
-      const detalle = (event as CustomEvent<DetalleImporte>).detail;
+    #onAmount = (event: Event): void => {
+      const detalle = (event as CustomEvent<DetailAmount>).detail;
       const valor = Number(detalle?.value ?? 0);
-      this.#valorMonto = Number.isFinite(valor) ? valor : 0;
-      if (this.discountType === 'monto') this.discountValue = this.#valorMonto;
+      this.#valueAmount = Number.isFinite(valor) ? valor : 0;
+      if (this.discountType === 'monto') this.discountValue = this.#valueAmount;
       this.#announceChange('discountValue');
     };
 
     /** El consumo mínimo cambió (viene del campo del catálogo). */
-    #alMinimo = (event: Event): void => {
-      const detalle = (event as CustomEvent<DetalleImporte>).detail;
+    #onMinimum = (event: Event): void => {
+      const detalle = (event as CustomEvent<DetailAmount>).detail;
       const valor = Number(detalle?.value ?? 0);
       this.minAmount = Number.isFinite(valor) ? valor : 0;
       this.#announceChange('minAmount');
     };
 
     /** La audiencia cambió (viene del selector del catálogo). */
-    #alAudiencia = (event: Event): void => {
-      const detalle = (event as CustomEvent<DetalleAudiencia>).detail;
+    #onAudience = (event: Event): void => {
+      const detalle = (event as CustomEvent<DetailAudience>).detail;
       const tipo = detalle?.type ?? this.audienceType;
       this.audienceType = tipo === 'segmento' || tipo === 'no-inclusivo' ? tipo : 'grupo';
       this.audienceId = detalle?.id ?? '';
@@ -768,21 +768,21 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     };
 
     /** La fecha desde la que vale cambió. */
-    #alDesde = (event: Event): void => {
+    #onFrom = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       this.validFrom = input.value;
       this.#announceChange('validFrom');
     };
 
     /** La fecha hasta la que vale cambió. */
-    #alHasta = (event: Event): void => {
+    #onUntil = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       this.validTo = input.value;
       this.#announceChange('validTo');
     };
 
     /** Los usos máximos cambiaron. */
-    #alUsos = (event: Event): void => {
+    #onUses = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       const valor = Number(input.value);
       this.maxUses = Number.isFinite(valor) ? valor : 0;
@@ -790,24 +790,24 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     };
 
     /** La casilla de un uso por cliente cambió. */
-    #alCasilla = (event: Event): void => {
+    #onCheckbox = (event: Event): void => {
       const input = event.target as HTMLInputElement;
       this.onePerCustomer = input.checked;
       this.#announceChange('onePerCustomer');
     };
 
     /** El botón de atrás. */
-    #alAnterior = (): void => {
+    #onPrevious = (): void => {
       this.previousStep();
     };
 
     /** El botón de adelante. */
-    #alSiguiente = (): void => {
+    #onNext = (): void => {
       this.nextStep();
     };
 
     /** El botón de guardar. */
-    #alGuardar = (): void => {
+    #onSave = (): void => {
       void this.save();
     };
 
@@ -836,18 +836,18 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       let promociones = 0;
       try {
         const [grupos, segmentos, promocionesGuardadas] = await Promise.all([
-          motor.listar(ENTIDAD_GRUPOS.plural),
-          motor.listar(ENTIDAD_SEGMENTOS.plural),
-          motor.listar(ENTIDAD_PROMOCION.plural),
+          motor.listar(ENTITY_GROUPS.plural),
+          motor.listar(ENTITY_SEGMENTS.plural),
+          motor.listar(ENTITY_PROMOTION.plural),
         ]);
         promociones = promocionesGuardadas.length;
         if (grupos.length || segmentos.length) {
-          this.#grupos = grupos.map((fila: Fila) => ({ id: String(fila['id'] ?? ''), name: String(fila['nombre'] ?? '') }));
-          this.#segmentos = segmentos.map((fila: Fila) => ({ id: String(fila['id'] ?? ''), name: String(fila['nombre'] ?? '') }));
+          this.#grupos = grupos.map((fila: Row) => ({ id: String(fila['id'] ?? ''), name: String(fila['nombre'] ?? '') }));
+          this.#segmentos = segmentos.map((fila: Row) => ({ id: String(fila['id'] ?? ''), name: String(fila['nombre'] ?? '') }));
           this.#fromDatabase = true;
         }
         const guardada = this.promotion
-          ? promocionesGuardadas.find((fila: Fila) => String(fila['id'] ?? '') === this.promotion)
+          ? promocionesGuardadas.find((fila: Row) => String(fila['id'] ?? '') === this.promotion)
           : undefined;
         if (guardada) this.#applyRow(draftOfRow(guardada));
       } catch {
@@ -885,12 +885,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Abre el motor de DER (si la página no lo trae, la pieza se queda en memoria). */
-    async #openMotor(): Promise<Motor | null> {
+    async #openMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: ENTIDADES });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: Entities });
         await motor.abrir();
         return motor;
       } catch {

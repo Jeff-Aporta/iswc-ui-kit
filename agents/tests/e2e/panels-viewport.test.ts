@@ -6,7 +6,7 @@
 //   W-PV-01  el panel pegado a cada borde de la ventana queda entero dentro de ella (390 y 1280 px).
 //   W-PV-02  un panel más alto que la ventana se recorta y hace scroll interno.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { lanzarNavegador } from './browser.ts';
+import { launchBrowser } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/panels-viewport/index.html', BASE).href;
@@ -18,7 +18,7 @@ const VENTANAS = [
 /** Los cuatro bordes: el disparador va pegado a cada esquina. */
 const ESQUINAS = ['sup-izq', 'sup-der', 'inf-izq', 'inf-der'];
 
-type Navegador = Awaited<ReturnType<typeof lanzarNavegador>>;
+type Navegador = Awaited<ReturnType<typeof launchBrowser>>;
 type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
 let navegador: Navegador | null = null;
@@ -164,7 +164,7 @@ export default definirPruebas([
   },
 ], {
   antes: async () => {
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });

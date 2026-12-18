@@ -13,33 +13,33 @@ import { z } from 'zod';
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ApiCredentialsEventos = { 'iswc-credential-save': { integration: string; actualizado: string }; 'iswc-credential-copy': { ok: boolean }; 'iswc-credential-error': { message: string }; 'iswc-credential-input': { length: number }; 'iswc-credential-change': { length: number }; };
+export type ApiCredentialsEvents = { 'iswc-credential-save': { integration: string; actualizado: string }; 'iswc-credential-copy': { ok: boolean }; 'iswc-credential-error': { message: string }; 'iswc-credential-input': { length: number }; 'iswc-credential-change': { length: number }; };
 
 /**
  * btn-ref.schemas.ts — tipos de `<iswc-btn-ref>`.
  */
 
 /** Una fila de la entidad (el dato crudo del motor DER). */
-export type BtnRefRegistro = Record<string, unknown>;
+export type BtnRefRegistry = Record<string, unknown>;
 
 /** La definicion de la entidad DER que el componente recibe (`esquema`). */
-export type BtnRefEsquema = { plural: string; singular?: string; schema?: { columns?: Record<string, { type?: string; pk?: boolean; listar?: boolean }> }; };
+export type BtnRefSchema = { plural: string; singular?: string; schema?: { columns?: Record<string, { type?: string; pk?: boolean; listar?: boolean }> }; };
 
 /**
  * El motor DER de navegador (lo que el componente usa para leer y dar de alta).
  * Es el contrato minimo del motor (`crearMotorNavegador`): consultar, obtener e insertar.
  */
-export type BtnRefMotor = { abrir(): Promise<void>; consultar(plural: string, spec?: { where?: unknown; page?: number; pageSize?: number }): Promise<BtnRefRegistro[]>; obtener(plural: string, pk: unknown): Promise<BtnRefRegistro | null>; insertar(plural: string, fila: BtnRefRegistro): Promise<BtnRefRegistro>; };
+export type BtnRefEngine = { abrir(): Promise<void>; consultar(plural: string, spec?: { where?: unknown; page?: number; pageSize?: number }): Promise<BtnRefRegistry[]>; obtener(plural: string, pk: unknown): Promise<BtnRefRegistry | null>; insertar(plural: string, fila: BtnRefRegistry): Promise<BtnRefRegistry>; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type BtnRefEventos = IswcFormControlEventos & { 'iswc-btn-ref-pick': { value: string; label: string; record: BtnRefRegistro }; 'iswc-btn-ref-create': { value: string; label: string; record: BtnRefRegistro }; 'iswc-selected-record': { record: BtnRefRegistro; records: BtnRefRegistro[]; value: string; label: string }; 'iswc-change': { value: string }; 'iswc-input': { value: string }; 'iswc-typing-end': { value: string }; };
+export type BtnRefEvents = IswcFormControlEventos & { 'iswc-btn-ref-pick': { value: string; label: string; record: BtnRefRegistry }; 'iswc-btn-ref-create': { value: string; label: string; record: BtnRefRegistry }; 'iswc-selected-record': { record: BtnRefRegistry; records: BtnRefRegistry[]; value: string; label: string }; 'iswc-change': { value: string }; 'iswc-input': { value: string }; 'iswc-typing-end': { value: string }; };
 
 /**
  * checkbox.schemas.ts — tipos de `<iswc-checkbox>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CheckboxEventos = IswcFormControlEventos & { 'iswc-change': { checked: boolean; value: string } };
+export type CheckboxEvents = IswcFormControlEventos & { 'iswc-change': { checked: boolean; value: string } };
 
 /**
  * color-picker.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -58,14 +58,14 @@ const WindowWithEyeDropperSchema = z.object({
 export type WindowWithEyeDropper = z.infer<typeof WindowWithEyeDropperSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ColorPickerEventos = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string } };
+export type ColorPickerEvents = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string } };
 
 /**
  * combobox.schemas.ts — tipos de `<iswc-combobox>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ComboboxEventos = IswcFormControlEventos & { 'iswc-show': Record<string, never>; 'iswc-hide': Record<string, never>; 'iswc-input': { value: string }; 'iswc-change': { value: string } };
+export type ComboboxEvents = IswcFormControlEventos & { 'iswc-show': Record<string, never>; 'iswc-hide': Record<string, never>; 'iswc-input': { value: string }; 'iswc-change': { value: string } };
 
 /**
  * date-field-core.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -126,21 +126,21 @@ const DefineDateFieldOptsSchema = z.object({
 export type DefineDateFieldOpts = z.infer<typeof DefineDateFieldOptsSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DateFieldEventos = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string } };
+export type DateFieldEvents = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string } };
 
 /**
  * date-picker.schemas.ts — tipos de `<iswc-date-picker>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DatePickerEventos = { 'iswc-view-change': { view: string }; 'iswc-month-change': { month: string }; 'iswc-day-hover': { iso: string }; 'iswc-day-focus': { iso: string }; 'iswc-change': { value: string } | { start: string | null; end: string | null } };
+export type DatePickerEvents = { 'iswc-view-change': { view: string }; 'iswc-month-change': { month: string }; 'iswc-day-hover': { iso: string }; 'iswc-day-focus': { iso: string }; 'iswc-change': { value: string } | { start: string | null; end: string | null } };
 
 /**
  * date-range-picker.schemas.ts — tipos de `<iswc-date-range-picker>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DateRangePickerEventos = { 'iswc-change': { start: string | null; end: string | null; source?: string }; 'iswc-month-change': { month: string } };
+export type DateRangePickerEvents = { 'iswc-change': { start: string | null; end: string | null; source?: string }; 'iswc-month-change': { month: string } };
 
 /**
  * date-utils.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -204,7 +204,7 @@ export type DiscountControlEvents = { 'iswc-discount-apply': { id: string; name:
 export type Bloque = { id: string; type: string; text: string; checked: boolean };
 
 /** El modo del editor: `bloques` (por defecto) o `markdown`. */
-export type ModoEditor = 'bloques' | 'markdown';
+export type ModeEditor = 'bloques' | 'markdown';
 
 /**
  * Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts.
@@ -212,28 +212,28 @@ export type ModoEditor = 'bloques' | 'markdown';
  * `iswc-change` lleva siempre los tres campos: en modo `bloques`, `blocks` es el array de bloques y
  * `value` su JSON; en modo `markdown`, `blocks` va vacío y `value` es el texto markdown.
  */
-export type DocEditorEventos = { 'iswc-focus': { id: string }; 'iswc-change': { mode: ModoEditor; blocks: Bloque[]; value: string }; };
+export type DocEditorEvents = { 'iswc-focus': { id: string }; 'iswc-change': { mode: ModeEditor; blocks: Bloque[]; value: string }; };
 
 /**
  * dropzone.schemas.ts — tipos de `<iswc-dropzone>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DropzoneEventos = { 'iswc-error': { id?: string | null; file?: File; reason: 'max-files' | 'max-size' | 'accept'; limit?: number }; 'iswc-upload-start': { id: string; file: File }; 'iswc-upload-progress': { id: string; file: File; progress: number }; 'iswc-upload-end': { id: string; file: File; ok: boolean }; 'iswc-files-change': { files: { id: string; file: File; name: string; size: number; type: string; status: string; progress: number; url: string }[] } };
+export type DropzoneEvents = { 'iswc-error': { id?: string | null; file?: File; reason: 'max-files' | 'max-size' | 'accept'; limit?: number }; 'iswc-upload-start': { id: string; file: File }; 'iswc-upload-progress': { id: string; file: File; progress: number }; 'iswc-upload-end': { id: string; file: File; ok: boolean }; 'iswc-files-change': { files: { id: string; file: File; name: string; size: number; type: string; status: string; progress: number; url: string }[] } };
 
 /**
  * duration-picker.schemas.ts — tipos de `<iswc-duration-picker>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DurationPickerEventos = { 'iswc-change': { value: number; text: string }; 'iswc-input': undefined };
+export type DurationPickerEvents = { 'iswc-change': { value: number; text: string }; 'iswc-input': undefined };
 
 /**
  * file-input.schemas.ts — tipos de `<iswc-file-input>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FileInputEventos = { 'iswc-change': { files: File[] } };
+export type FileInputEvents = { 'iswc-change': { files: File[] } };
 
 /**
  * full-calendar.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -260,7 +260,7 @@ const CalEventSchema = z.object({
 export type CalEvent = z.infer<typeof CalEventSchema>;
 
 /** Una reserva del calendario: la fila de la base de datos del navegador (o la de un evento). */
-export const ReservaSchema = z.object({
+export const ReservationSchema = z.object({
   id: z.string(),
   fecha: z.string(),
   hora: z.string().optional(),
@@ -271,13 +271,13 @@ export const ReservaSchema = z.object({
   personas: z.number().optional(),
   notas: z.string().optional(),
 });
-export type Reserva = z.infer<typeof ReservaSchema>;
+export type Reservation = z.infer<typeof ReservationSchema>;
 
 const ViewSchema = z.union([z.literal('month'), z.literal('week'), z.literal('day')]);
 export type View = z.infer<typeof ViewSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FullCalendarEventos = { 'iswc-view-change': { view: View; date: string }; 'iswc-day-click': { date: string }; 'iswc-event-click': { event: CalEvent | undefined; date: string }; 'iswc-reserva-click': { reserva: Reserva; fecha: string }; 'iswc-reserva-cambio': { reserva: Reserva; estado: string }; 'iswc-mesas-reservadas': { fecha: string; mesas: string[] }; };
+export type FullCalendarEvents = { 'iswc-view-change': { view: View; date: string }; 'iswc-day-click': { date: string }; 'iswc-event-click': { event: CalEvent | undefined; date: string }; 'iswc-reserva-click': { reserva: Reservation; fecha: string }; 'iswc-reserva-cambio': { reserva: Reservation; estado: string }; 'iswc-mesas-reservadas': { fecha: string; mesas: string[] }; };
 
 /**
  * text-editor.schemas.ts — tipos del EDITOR DE TEXTO (la pieza que `iswc-inline-edit` e
@@ -288,14 +288,14 @@ export type FullCalendarEventos = { 'iswc-view-change': { view: View; date: stri
 export type TextEditorOpts = { tag: string; css: string; context: 'inline' | 'file' };
 
 /** Los eventos del editor de texto: los del contexto en linea y los del contexto de fichero. */
-export type TextEditorEventos = { 'iswc-edit': Record<string, never>; 'iswc-save': { value: string; previous: string | null }; 'iswc-cancel': { value: string; previous: string | null }; 'iswc-change': { value: string }; 'iswc-load': { bytes: number }; 'iswc-error': { reason: string } };
+export type TextEditorEvents = { 'iswc-edit': Record<string, never>; 'iswc-save': { value: string; previous: string | null }; 'iswc-cancel': { value: string; previous: string | null }; 'iswc-change': { value: string }; 'iswc-load': { bytes: number }; 'iswc-error': { reason: string } };
 
 /**
  * inline-edit.schemas.ts — tipos de `<iswc-inline-edit>` (el editor de texto en su contexto en linea).
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type InlineEditEventos = TextEditorEventos;
+export type InlineEditEvents = TextEditorEvents;
 
 /**
  * masks-tokens.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -333,21 +333,21 @@ export type Slot = z.infer<typeof SlotSchema>;
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type InputEventos = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string }; 'iswc-typing-end': { value: string }; 'iswc-enter': { value: string }; 'iswc-otp': { code: string } };
+export type InputEvents = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string }; 'iswc-typing-end': { value: string }; 'iswc-enter': { value: string }; 'iswc-otp': { code: string } };
 
 /**
  * masked-input.schemas.ts — tipos de `<iswc-masked-input>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MaskedInputEventos = IswcFormControlEventos & { 'iswc-change': { value: string }; 'iswc-input': undefined; 'iswc-complete': undefined };
+export type MaskedInputEvents = IswcFormControlEventos & { 'iswc-change': { value: string }; 'iswc-input': undefined; 'iswc-complete': undefined };
 
 /**
  * mention.schemas.ts — tipos de `<iswc-mention>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MentionEventos = IswcFormControlEventos & { 'iswc-change': { value: string }; 'iswc-input': undefined; 'iswc-select': { trigger: string; item: string; range: [number, number] } };
+export type MentionEvents = IswcFormControlEventos & { 'iswc-change': { value: string }; 'iswc-input': undefined; 'iswc-select': { trigger: string; item: string; range: [number, number] } };
 
 /**
  * modifier-picker.schemas.ts — tipos de `<iswc-modifier-picker>`.
@@ -370,14 +370,14 @@ export type ModifierPickerEvents = { 'iswc-modifier-change': ModifierSummary; 'i
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MoneyInputEventos = { 'iswc-money-change': { value: number; currency: string; decimals: number; formatted: string }; };
+export type MoneyInputEvents = { 'iswc-money-change': { value: number; currency: string; decimals: number; formatted: string }; };
 
 /**
  * month-calendar.schemas.ts — tipos de `<iswc-month-calendar>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MonthCalendarEventos = { 'iswc-change': { value: string; year: number; month: number } };
+export type MonthCalendarEvents = { 'iswc-change': { value: string; year: number; month: number } };
 
 /**
  * picker-element.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -434,14 +434,14 @@ const DefinePickerInputOptsSchema = z.object({
 export type DefinePickerInputOpts = z.infer<typeof DefinePickerInputOptsSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PickerInputEventos = { 'iswc-show': Record<string, never>; 'iswc-hide': Record<string, never>; 'iswc-change': { value: string; source: string } };
+export type PickerInputEvents = { 'iswc-show': Record<string, never>; 'iswc-hide': Record<string, never>; 'iswc-change': { value: string; source: string } };
 
 /**
  * pin-input.schemas.ts — tipos de `<iswc-pin-input>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PinInputEventos = { 'iswc-pin-change': { value: string; index: number }; 'iswc-otp': { code: string }; 'iswc-pin-complete': { value: string } };
+export type PinInputEvents = { 'iswc-pin-change': { value: string; index: number }; 'iswc-otp': { code: string }; 'iswc-pin-complete': { value: string } };
 
 /**
  * radio-group.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -450,30 +450,30 @@ export type PinInputEventos = { 'iswc-pin-change': { value: string; index: numbe
  * entradas marcadas con TODO cuando se quiera validación runtime.
  */
 
-const IswcRadioElementSchema = z.object({
+const IswcRadiusElementSchema = z.object({
   value: z.string(),
   checked: z.boolean(),
   disabled: z.boolean(),
   syncFromGroup: z.function({ input: [], output: z.void() }).optional(),
 });
-export type IswcRadioElement = z.infer<typeof IswcRadioElementSchema>;
+export type IswcRadiusElement = z.infer<typeof IswcRadiusElementSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type RadioGroupEventos = IswcFormControlEventos & { 'iswc-change': { value: string } };
+export type RadiusGroupEvents = IswcFormControlEventos & { 'iswc-change': { value: string } };
 
 /**
  * radio.schemas.ts — tipos de `<iswc-radio>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type RadioEventos = { 'iswc-radio-select': { value: string } };
+export type RadiusEvents = { 'iswc-radio-select': { value: string } };
 
 /**
  * rating.schemas.ts — tipos de `<iswc-rating>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type RatingEventos = IswcFormControlEventos & { 'iswc-change': { value: number; label: string }; 'iswc-hover': { value: number; phantomValue: number | null; label: string } };
+export type RatingEvents = IswcFormControlEventos & { 'iswc-change': { value: number; label: string }; 'iswc-hover': { value: number; phantomValue: number | null; label: string } };
 
 /**
  * rte.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -490,35 +490,35 @@ const RteCommandDefSchema = z.object({
 export type RteCommandDef = z.infer<typeof RteCommandDefSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type RteEventos = { 'iswc-blur': undefined; 'iswc-source-change': { source: boolean }; 'iswc-input': undefined; 'iswc-change': { value: string; text: string } };
+export type RteEvents = { 'iswc-blur': undefined; 'iswc-source-change': { source: boolean }; 'iswc-input': undefined; 'iswc-change': { value: string; text: string } };
 
 /**
  * select.schemas.ts — tipos de `<iswc-select>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SelectEventos = IswcFormControlEventos & { 'iswc-change': { value: string; values: string[] }; 'iswc-show': Record<string, never>; 'iswc-hide': Record<string, never> };
+export type SelectEvents = IswcFormControlEventos & { 'iswc-change': { value: string; values: string[] }; 'iswc-show': Record<string, never>; 'iswc-hide': Record<string, never> };
 
 /**
  * signature.schemas.ts — tipos de `<iswc-signature>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SignatureEventos = { 'iswc-change': { strokes: { x: number; y: number }[][] }; 'iswc-stroke-end': { dataURL: string } };
+export type SignatureEvents = { 'iswc-change': { strokes: { x: number; y: number }[][] }; 'iswc-stroke-end': { dataURL: string } };
 
 /**
  * slider.schemas.ts — tipos de `<iswc-slider>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SliderEventos = IswcFormControlEventos & { 'iswc-input': { value: number | number[]; values: number[] }; 'iswc-change': { value: number | number[]; values: number[] } };
+export type SliderEvents = IswcFormControlEventos & { 'iswc-input': { value: number | number[]; values: number[] }; 'iswc-change': { value: number | number[]; values: number[] } };
 
 /**
  * switch.schemas.ts — tipos de `<iswc-switch>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SwitchEventos = IswcFormControlEventos & { 'iswc-change': { checked: boolean; value: string } };
+export type SwitchEvents = IswcFormControlEventos & { 'iswc-change': { checked: boolean; value: string } };
 
 /**
  * tenant-selector.schemas.ts — props de `<iswc-tenant-selector>`.
@@ -528,7 +528,7 @@ export type SwitchEventos = IswcFormControlEventos & { 'iswc-change': { checked:
  * Un cliente (empresa, organización, espacio) al que pertenece el usuario.
  * Con `padreId` las opciones forman una jerarquía (cadena → zona → local).
  */
-const TenantOpcionSchema = z.object({
+const TenantOptionSchema = z.object({
   id: z.union([z.string(), z.number()]),
   nombre: z.string(),
   /** Id del padre en la jerarquía (cadena → zona → local). */
@@ -538,25 +538,25 @@ const TenantOpcionSchema = z.object({
   /** Detalle del alcance (nº de locales, registros…). */
   datos: z.string().optional(),
 });
-export type TenantOpcion = z.infer<typeof TenantOpcionSchema>;
+export type TenantOption = z.infer<typeof TenantOptionSchema>;
 
 export const TenantSelectorPropsSchema = z.object({
-  opciones: z.array(TenantOpcionSchema),
+  opciones: z.array(TenantOptionSchema),
   /** Id activo; sin él se muestra la primera opción. */
   activa: z.union([z.string(), z.number()]).nullable(),
   icono: z.string(),
   /** `aria-label` del selector. */
   etiqueta: z.string(),
   /** Texto de la etiqueta cuando no hay opciones. */
-  sinOpciones: z.string(),
+  withoutOptions: z.string(),
   /** `auto` muestra la jerarquía solo si las opciones la tienen; `visible` la fuerza; `oculta` la esconde. */
   jerarquia: z.enum(["auto", "visible", "oculta"]),
   /** `auto` muestra el alcance solo si la opción activa lo declara; `visible` lo fuerza; `oculta` lo esconde. */
   alcance: z.enum(["auto", "visible", "oculta"]),
   /** Título de la jerarquía (vacío: el texto del idioma). */
-  tituloJerarquia: z.string(),
+  titleHierarchy: z.string(),
   /** Título del alcance (vacío: el texto del idioma). */
-  tituloAlcance: z.string(),
+  titleScope: z.string(),
 });
 export type TenantSelectorProps = z.infer<typeof TenantSelectorPropsSchema>;
 
@@ -574,14 +574,14 @@ export type TenantChangeDetail = z.infer<typeof TenantChangeDetailSchema>;
 export type TenantSelectEl = HTMLElement & { value: string };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TenantSelectorEventos = { 'iswc-tenant-change': TenantChangeDetail };
+export type TenantSelectorEvents = { 'iswc-tenant-change': TenantChangeDetail };
 
 /**
  * textarea.schemas.ts — tipos de `<iswc-textarea>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TextareaEventos = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string } };
+export type TextareaEvents = IswcFormControlEventos & { 'iswc-input': { value: string }; 'iswc-change': { value: string } };
 
 /**
  * time-clock.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -628,18 +628,18 @@ const OptionInputSchema = z.object({
 export type OptionInput = z.infer<typeof OptionInputSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TimeClockEventos = { 'iswc-view-change': { view: TimeClockView }; 'iswc-change': { value: string } };
+export type TimeClockEvents = { 'iswc-view-change': { view: TimeClockView }; 'iswc-change': { value: string } };
 
 /**
  * tips-input.schemas.ts — tipos de `<iswc-tips-input>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type TipsInputEventos = { 'iswc-tips-change': { mode: 'percent' | 'amount'; percent: number; amount: number; base: number; total: number; currency: string; decimals: number; formatted: string; }; };
+export type TipsInputEvents = { 'iswc-tips-change': { mode: 'percent' | 'amount'; percent: number; amount: number; base: number; total: number; currency: string; decimals: number; formatted: string; }; };
 
 /**
  * year-calendar.schemas.ts — tipos de `<iswc-year-calendar>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type YearCalendarEventos = { 'iswc-change': { value: string; year: number } };
+export type YearCalendarEvents = { 'iswc-change': { value: string; year: number } };

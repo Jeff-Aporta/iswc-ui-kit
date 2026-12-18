@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type SwitchEventos } from './schemas.ts';
+import { type SwitchEvents } from './schemas.ts';
 import { DEFAULT_INTENT, INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
@@ -57,7 +57,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
   class IswcSwitch extends IswcFormChrome {
     static override tag = 'iswc-switch';
-    declare static events: SwitchEventos;
+    declare static events: SwitchEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
 

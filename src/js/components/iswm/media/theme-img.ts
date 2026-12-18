@@ -7,7 +7,7 @@ import {
   watchThemeContainer,
 } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { type MediaShape } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type ThemeImgEventos } from './schemas.ts';
+import { type ThemeImgEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -63,7 +63,7 @@ import css from 'iswc:css';
 
   class IswcThemeImg extends IswcElement {
     static override tag = 'iswc-theme-img';
-    declare static events: ThemeImgEventos;
+    declare static events: ThemeImgEvents;
     static override css = css;
 
     static override observed = [...OBSERVED];

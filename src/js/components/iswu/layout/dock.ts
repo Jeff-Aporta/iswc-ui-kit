@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type DockEventos } from './schemas.ts';
+import { type DockEvents } from './schemas.ts';
 
 
 /**
@@ -33,7 +33,7 @@ import { type DockEventos } from './schemas.ts';
 
   class IswcDock extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-dock';
-    declare static events: DockEventos;
+    declare static events: DockEvents;
     static override css = css;
 
     static override observed = [...OBSERVED, 'scale-unit'];

@@ -4,8 +4,8 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type EstadoItem, type LineaComanda, type TicketItemRowEventos } from './schemas.ts';
-import { ESTADOS_LINEA, ENTIDAD_COMANDA_ITEMS, estadoDeLinea, lineaDeFila, normalizarLinea } from './utils/order.js';
+import { type ItemState, type LineOrder, type TicketItemRowEvents } from './schemas.ts';
+import { STATES_LINE, ENTITY_ORDER_ITEMS, lineState, RowLine, normalizeLine } from './utils/order.js';
 import css from 'iswc:css';
 
 /**
@@ -65,22 +65,22 @@ import css from 'iswc:css';
     marcarListo: 'Marcar como listo',
     volverPendiente: 'Volver a pendiente',
     lineaVacia: 'La línea no tiene plato',
-    estadoDeLinea: (estado: string) => `Estado: ${estado}`,
+    lineState: (estado: string) => `Estado: ${estado}`,
   });
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   class IswcTicketItemRow extends IswcReactive {
     static override tag = 'iswc-ticket-item-row';
-    declare static events: TicketItemRowEventos;
+    declare static events: TicketItemRowEvents;
     static override css = css;
 
     /** La línea que se ve (la de la base de datos si la hay; si no, la de los atributos). */
-    @prop({ type: 'json', reflect: false }) accessor item: Partial<LineaComanda> = {};
+    @prop({ type: 'json', reflect: false }) accessor item: Partial<LineOrder> = {};
 
     /** La base de datos del navegador de la que se lee la línea (vacío = solo los atributos). */
     @prop({ vacio: true }) accessor base = 'iswc-ticket-item-row';
@@ -98,13 +98,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ vacio: true }) accessor nota = '';
 
     /** El estado de preparación (el atributo, cuando no hay línea en la base). */
-    @prop({ attr: 'estado', enum: [...ESTADOS_LINEA] }) accessor estadoItem: EstadoItem = 'pendiente';
+    @prop({ attr: 'estado', enum: [...STATES_LINE] }) accessor itemState: ItemState = 'pendiente';
 
     /** Si el estado se puede cambiar desde la línea (por defecto, sí). */
     @prop({ type: 'bool', reflect: false }) accessor editable = true;
 
     /** La línea tal como se ve (la de la base de datos si la hay). */
-    #linea: LineaComanda | null = null;
+    #linea: LineOrder | null = null;
 
     /** Si la línea viene de la base de datos (entonces manda sobre los atributos). */
     #desdeBase = false;
@@ -112,7 +112,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     /** Si se está leyendo la base de datos. */
     #loading = false;
 
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       void this.#arrancar();
@@ -132,7 +132,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La línea que se ve (la de la base de datos si la hay). */
-    get lineaActual(): LineaComanda | null {
+    get lineCurrent(): LineOrder | null {
       return this.#linea ? { ...this.#linea } : null;
     }
 
@@ -146,7 +146,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
           <span class="cantidad" part="cantidad" aria-label=${this.t('unidades', linea.cantidad)}>${linea.cantidad}</span>
           <span class="plato" part="plato">${linea.nombre}</span>
           <span class="nota" part="nota" ?hidden=${!linea.nota}>${linea.nota}</span>
-          <span class="estado" part="estado" role="status" aria-label=${this.t('estadoDeLinea', this.t(linea.estado))}>${this.t(linea.estado)}</span>
+          <span class="estado" part="estado" role="status" aria-label=${this.t('lineState', this.t(linea.estado))}>${this.t(linea.estado)}</span>
           <span class="acciones" part="acciones" ?hidden=${!this.editable}>
             <button
               class="boton"
@@ -155,7 +155,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               data-estado="preparando"
               aria-label=${this.t('marcarPreparando')}
               ?disabled=${linea.estado === 'preparando'}
-              @click=${() => void this.#cambiarEstado('preparando')}
+              @click=${() => void this.#changeState('preparando')}
             >${this.t('preparando')}</button>
             <button
               class="boton boton-listo"
@@ -164,7 +164,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               data-estado="listo"
               aria-label=${this.t('marcarListo')}
               ?disabled=${linea.estado === 'listo'}
-              @click=${() => void this.#cambiarEstado('listo')}
+              @click=${() => void this.#changeState('listo')}
             >${this.t('listo')}</button>
             <button
               class="boton boton-volver"
@@ -173,7 +173,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               data-estado="pendiente"
               aria-label=${this.t('volverPendiente')}
               ?disabled=${linea.estado === 'pendiente'}
-              @click=${() => void this.#cambiarEstado('pendiente')}
+              @click=${() => void this.#changeState('pendiente')}
             >${this.t('pendiente')}</button>
           </span>
         </div>
@@ -184,7 +184,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Arranca: si se le dijo qué línea es, la lee de la base de datos del navegador. */
     async #arrancar(): Promise<void> {
-      this.#linea = this.#lineaDeAtributos();
+      this.#linea = this.#AttributesLine();
       if (!this.itemId) {
         this.solicitarRender();
         this.emit('iswc-ticket-item-load', { id: this.#linea?.id ?? '', estado: this.#linea?.estado ?? 'pendiente' });
@@ -194,10 +194,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.solicitarRender();
       const motor = await this.#abrirMotor();
       this.#motor = motor;
-      const filas = motor ? await motor.listar(ENTIDAD_COMANDA_ITEMS.plural) : [];
+      const filas = motor ? await motor.listar(ENTITY_ORDER_ITEMS.plural) : [];
       const fila = filas.find((f) => String(f['id'] ?? '') === this.itemId);
       if (fila) {
-        const linea = normalizarLinea(lineaDeFila(fila));
+        const linea = normalizeLine(RowLine(fila));
         if (linea) {
           this.#linea = linea;
           this.#desdeBase = true;
@@ -209,11 +209,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Abre el motor de DER del navegador (si la página no lo trae, la línea se queda con los atributos). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_COMANDA_ITEMS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_ORDER_ITEMS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -222,34 +222,34 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La línea que piden los atributos. */
-    #lineaDeAtributos(): LineaComanda | null {
-      const desdeProp = normalizarLinea(this.item);
-      if (desdeProp) return desdeProp;
-      return normalizarLinea({
+    #AttributesLine(): LineOrder | null {
+      const fromProp = normalizeLine(this.item);
+      if (fromProp) return fromProp;
+      return normalizeLine({
         id: this.itemId || `linea-${this.plato}`,
         nombre: this.plato,
         cantidad: this.cantidad,
         nota: this.nota,
-        estado: this.estadoItem,
+        estado: this.itemState,
       });
     }
 
     /** Cambia el estado de preparación (y lo guarda en la base de datos si la hay). */
-    async #cambiarEstado(estado: EstadoItem): Promise<void> {
+    async #changeState(estado: ItemState): Promise<void> {
       const linea = this.#linea;
       if (!linea || linea.estado === estado) return;
       this.#linea = { ...linea, estado };
       this.solicitarRender();
       this.emit('iswc-ticket-item-state', { id: linea.id, estado });
-      await this.#guardarEstado(linea.id, estado);
+      await this.#saveState(linea.id, estado);
     }
 
     /** Guarda el estado de la línea en la base de datos del navegador (si la hay). */
-    async #guardarEstado(id: string, estado: EstadoItem): Promise<void> {
+    async #saveState(id: string, estado: ItemState): Promise<void> {
       const motor = this.#motor;
       if (!motor?.actualizar || !this.#desdeBase) return;
       try {
-        await motor.actualizar(ENTIDAD_COMANDA_ITEMS.plural, id, { estado });
+        await motor.actualizar(ENTITY_ORDER_ITEMS.plural, id, { estado });
       } catch {
         /* el estado se queda en el componente: la app también puede guardarlo */
       }

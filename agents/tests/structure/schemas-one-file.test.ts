@@ -10,13 +10,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Las carpetas que no se miran (el build, las dependencias y el historial). */
 const IGNORADAS = new Set(['node_modules', 'dist', 'vendor', '.git', '.tmp', '.tmp-scss']);
 
 /** Los grupos de modulos que tienen un `schemas.ts` (uno por carpeta que tenia `schemas/`). */
-const GRUPOS = [
+const Groups = [
   'src/js/components/iswm/files',
   'src/js/components/iswm/media',
   'src/js/components/iswu/actions',
@@ -30,7 +30,7 @@ const GRUPOS = [
 ];
 
 /** Recorre el repo y devuelve las carpetas que se llaman `schemas`. */
-const carpetasSchemas = (base: string): string[] => {
+const foldersSchemas = (base: string): string[] => {
   const encontradas: string[] = [];
   const visitar = (dir: string) => {
     let entradas: string[] = [];
@@ -42,13 +42,13 @@ const carpetasSchemas = (base: string): string[] => {
     for (const nombre of entradas) {
       if (IGNORADAS.has(nombre)) continue;
       const ruta = join(dir, nombre);
-      let esDir = false;
+      let isDir = false;
       try {
-        esDir = Deno.statSync(ruta).isDirectory;
+        isDir = Deno.statSync(ruta).isDirectory;
       } catch {
         continue;
       }
-      if (!esDir) continue;
+      if (!isDir) continue;
       if (nombre === 'schemas') encontradas.push(ruta);
       else visitar(ruta);
     }
@@ -58,7 +58,7 @@ const carpetasSchemas = (base: string): string[] => {
 };
 
 /** Los ficheros del repo que se pueden leer como texto (para buscar imports). */
-const ficherosTexto = (base: string): string[] => {
+const filesText = (base: string): string[] => {
   const encontrados: string[] = [];
   const visitar = (dir: string) => {
     let entradas: Deno.DirEntry[] = [];
@@ -83,8 +83,8 @@ export default definirPruebas([
     nombre: 'W-SCHEMA-01 no queda ninguna carpeta schemas/ en el repo',
     categoria: 'what',
     correr({ expect }) {
-      const carpetas = carpetasSchemas(RAIZ);
-      expect('ninguna carpeta schemas/', carpetas.length === 0, `siguen estas carpetas: ${carpetas.join(', ')}`);
+      const folders = foldersSchemas(Root);
+      expect('ninguna carpeta schemas/', folders.length === 0, `siguen estas carpetas: ${folders.join(', ')}`);
     },
   },
   {
@@ -93,9 +93,9 @@ export default definirPruebas([
     correr({ expect }) {
       const patron = /["'](\.[^"']*)\/schemas\/[\w.-]+\.schemas\.(ts|js|mjs)["']/;
       const culpables: string[] = [];
-      for (const fichero of ficherosTexto(RAIZ)) {
+      for (const fichero of filesText(Root)) {
         const texto = readFileSync(fichero, 'utf8');
-        if (patron.test(texto)) culpables.push(fichero.slice(RAIZ.length + 1));
+        if (patron.test(texto)) culpables.push(fichero.slice(Root.length + 1));
       }
       expect('ninguna importacion por la ruta vieja', culpables.length === 0, `piden la ruta vieja: ${culpables.join(', ')}`);
     },
@@ -104,8 +104,8 @@ export default definirPruebas([
     nombre: 'W-SCHEMA-03 cada grupo de modulos tiene su schemas.ts',
     categoria: 'what',
     correr({ expect }) {
-      for (const grupo of GRUPOS) {
-        const destino = join(RAIZ, grupo, 'schemas.ts');
+      for (const grupo of Groups) {
+        const destino = join(Root, grupo, 'schemas.ts');
         expect(`el grupo ${grupo} tiene su schemas.ts`, existsSync(destino), `falta ${grupo}/schemas.ts`);
       }
     },
@@ -115,8 +115,8 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const culpables: string[] = [];
-      for (const grupo of GRUPOS) {
-        const destino = join(RAIZ, grupo, 'schemas.ts');
+      for (const grupo of Groups) {
+        const destino = join(Root, grupo, 'schemas.ts');
         if (!existsSync(destino)) continue;
         const texto = readFileSync(destino, 'utf8');
         if (/^\s*(export\s+)?interface\s+[A-Za-z_$]/m.test(texto)) culpables.push(`${grupo}/schemas.ts`);

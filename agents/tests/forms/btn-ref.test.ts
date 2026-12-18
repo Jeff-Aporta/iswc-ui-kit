@@ -13,11 +13,11 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
-const BASE = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
+const Root = Deno.cwd();
+const BASE = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
 const leer = (rel: string): string => {
   try {
-    return readFileSync(join(RAIZ, rel), 'utf8');
+    return readFileSync(join(Root, rel), 'utf8');
   } catch {
     return '';
   }
@@ -43,9 +43,9 @@ export default definirPruebas([
     nombre: 'W-BTN-02 el picker avisa con iswc-btn-ref-pick (y el alta rapida con iswc-btn-ref-create)',
     categoria: 'what',
     correr({ expect }) {
-      const tipos = leer('src/js/components/iswu/forms/schemas.ts');
-      expect('el tipo declara iswc-btn-ref-pick', tipos.includes("'iswc-btn-ref-pick'"), 'no esta en el tipo de eventos');
-      expect('el tipo declara iswc-btn-ref-create', tipos.includes("'iswc-btn-ref-create'"), 'no esta en el tipo de eventos');
+      const types = leer('src/js/components/iswu/forms/schemas.ts');
+      expect('el tipo declara iswc-btn-ref-pick', types.includes("'iswc-btn-ref-pick'"), 'no esta en el tipo de eventos');
+      expect('el tipo declara iswc-btn-ref-create', types.includes("'iswc-btn-ref-create'"), 'no esta en el tipo de eventos');
       const fuente = leer('src/js/components/iswu/forms/btn-ref.ts');
       expect('el componente emite iswc-btn-ref-pick', fuente.includes("emit(this, 'iswc-btn-ref-pick'"), 'no lo emite');
       expect('el componente emite iswc-btn-ref-create', fuente.includes("emit(this, 'iswc-btn-ref-create'"), 'no lo emite');
@@ -82,7 +82,7 @@ export default definirPruebas([
     nombre: 'W-BTN-05 el componente tiene su pagina de testing (con los estados sembrados por DER)',
     categoria: 'what',
     correr({ expect }) {
-      expect('la pagina existe', existsSync(join(RAIZ, 'view', 'btn-ref', 'index.html')), 'falta view/btn-ref/index.html');
+      expect('la pagina existe', existsSync(join(Root, 'view', 'btn-ref', 'index.html')), 'falta view/btn-ref/index.html');
       const pagina = leer('view/btn-ref/index.html');
       expect('la pagina trae el componente', pagina.includes('<iswc-btn-ref'), 'no lo usa');
       expect('la pagina siembra datos', pagina.includes('motor.insertar'), 'no siembra datos');

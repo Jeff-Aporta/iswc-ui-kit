@@ -9,25 +9,25 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
-import { categoriasDe, filtrarProductos, normalizarTexto } from '../../../src/js/components/iswu/catalog/utils/catalog.ts';
-import { type ProductoCatalogo } from '../../../src/js/components/iswu/catalog/schemas.ts';
+import { categoriesOf, filterProducts, normalizeText } from '../../../src/js/components/iswu/catalog/utils/catalog.ts';
+import { type ProductCatalog } from '../../../src/js/components/iswu/catalog/schemas.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'catalog');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'catalog');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
 };
 
 /** Los productos de la prueba. */
-const PRODUCTOS: ProductoCatalogo[] = [
+const Products: ProductCatalog[] = [
   { id: 'p1', nombre: 'Bandeja de mariscos', categoria: 'Entradas', precio: 32000, disponible: true },
   { id: 'p2', nombre: 'Sopa de lentejas', categoria: 'Entradas', precio: 18000, disponible: false },
   { id: 'p3', nombre: 'Lomo a la parrilla', categoria: 'Platos', precio: 28000, disponible: true },
@@ -51,9 +51,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['catalog-grid.ts', 'catalog-grid.scss', 'catalog-grid.md', 'catalog-grid.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'catalog-grid.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'catalog-grid.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-catalog-grid', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del filtro', ficha.events?.some((e) => e.name === 'iswc-catalog-filter') ?? false, 'falta iswc-catalog-filter');
@@ -64,23 +64,23 @@ export default definirPruebas([
     nombre: 'W-CG-03 el filtro por texto y por categoria dejan solo lo que debe, sin tildes ni mayusculas',
     categoria: 'what',
     correr({ expect }) {
-      expect('el texto se normaliza sin tildes', normalizarTexto('Sopa de Lentejas') === 'sopa de lentejas', normalizarTexto('Sopa de Lentejas'));
-      expect('el texto normalizado no lleva tilde', normalizarTexto('Bandeja de MÁRISCOS') === 'bandeja de mariscos', normalizarTexto('Bandeja de MÁRISCOS'));
+      expect('el texto se normaliza sin tildes', normalizeText('Sopa de Lentejas') === 'sopa de lentejas', normalizeText('Sopa de Lentejas'));
+      expect('el texto normalizado no lleva tilde', normalizeText('Bandeja de MÁRISCOS') === 'bandeja de mariscos', normalizeText('Bandeja de MÁRISCOS'));
 
-      const categorias = categoriasDe(PRODUCTOS);
+      const categorias = categoriesOf(Products);
       expect('las categorias salen en el orden en que aparecen', categorias.join('|') === 'Entradas|Platos|Bebidas', categorias.join('|'));
-      expect('las categorias no se repiten', categoriasDe([...PRODUCTOS, PRODUCTOS[0]!]).length === 3, `${categoriasDe([...PRODUCTOS, PRODUCTOS[0]!]).length}`);
+      expect('las categorias no se repiten', categoriesOf([...Products, Products[0]!]).length === 3, `${categoriesOf([...Products, Products[0]!]).length}`);
 
-      const porTexto = filtrarProductos(PRODUCTOS, 'mariscos', '');
-      expect('el filtro por texto deja el producto que coincide', porTexto.length === 1 && porTexto[0]?.id === 'p1', `${porTexto.length}`);
+      const byText = filterProducts(Products, 'mariscos', '');
+      expect('el filtro por texto deja el producto que coincide', byText.length === 1 && byText[0]?.id === 'p1', `${byText.length}`);
 
-      const porCategoria = filtrarProductos(PRODUCTOS, '', 'Entradas');
-      expect('el filtro por categoria deja los de la categoria', porCategoria.length === 2, `${porCategoria.length}`);
+      const byCategory = filterProducts(Products, '', 'Entradas');
+      expect('el filtro por categoria deja los de la categoria', byCategory.length === 2, `${byCategory.length}`);
 
-      const juntos = filtrarProductos(PRODUCTOS, 'sopa', 'Entradas');
+      const juntos = filterProducts(Products, 'sopa', 'Entradas');
       expect('los dos filtros se combinan', juntos.length === 1 && juntos[0]?.id === 'p2', `${juntos.length}`);
 
-      const ninguno = filtrarProductos(PRODUCTOS, 'mariscos', 'Bebidas');
+      const ninguno = filterProducts(Products, 'mariscos', 'Bebidas');
       expect('un filtro que no coincide deja la lista vacia', ninguno.length === 0, `${ninguno.length}`);
     },
   },

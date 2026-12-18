@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type ScrollerEventos } from './schemas.ts';
+import { type ScrollerEvents } from './schemas.ts';
 
 /**
  * <iswc-scroller> — Web Component (vanilla, zero dependencies).
@@ -56,7 +56,7 @@ import { type ScrollerEventos } from './schemas.ts';
 
   class IswcScroller extends IswcReactive {
     static override tag = 'iswc-scroller';
-    declare static events: ScrollerEventos;
+    declare static events: ScrollerEvents;
     static override css = css;
 
 

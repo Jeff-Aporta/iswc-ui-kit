@@ -87,7 +87,7 @@ El componente no tiene slots.
 
 | Método | Notas |
 | --- | --- |
-| `setMonto(indice, monto)` | Pone el importe de una persona (solo en modo monto). |
+| `setAmount(indice, monto)` | Pone el importe de una persona (solo en modo monto). |
 | `completar()` | Reparte lo que falta en partes iguales entre los que no han puesto nada. |
 
 ### CSS parts

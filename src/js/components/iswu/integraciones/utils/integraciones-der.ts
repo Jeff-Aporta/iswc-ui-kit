@@ -13,12 +13,12 @@
  *   documentacion  el enlace a la documentación.
  *   secret_ref     la REFERENCIA de la credencial (nunca el secreto).
  */
-import { motorDer } from '../../../../base/der-browser.js';
-import type { Integracion } from './integration-catalog.js';
-import { normalizarIntegracion } from './integration-catalog.js';
+import { engineDer } from '../../../../base/der-browser.js';
+import type { Integration } from './integration-catalog.js';
+import { normalizeIntegration } from './integration-catalog.js';
 
 /** Las columnas de la fila de una integración. */
-const COLUMNAS = {
+const Columns = {
   id: { type: 'string', pk: true, length: 40 },
   proveedor: { type: 'string', length: 60 },
   pais: { type: 'string', length: 8 },
@@ -31,18 +31,18 @@ const COLUMNAS = {
 };
 
 /** La entidad DER de las integraciones. */
-export const ENTIDADES_INTEGRACIONES = [
-  { plural: 'integraciones', singular: 'integracion', schema: { columns: { ...COLUMNAS } } },
+export const ENTITIES_INTEGRATIONS = [
+  { plural: 'integraciones', singular: 'integracion', schema: { columns: { ...Columns } } },
 ];
 
 /** Lee las integraciones de la base de datos del navegador (vacío si no hay base o si el motor falla). */
-export async function leerIntegraciones(base: string): Promise<Integracion[]> {
+export async function readIntegrations(base: string): Promise<Integration[]> {
   if (!base) return [];
   try {
-    const motor = await motorDer(base, ENTIDADES_INTEGRACIONES);
+    const motor = await engineDer(base, ENTITIES_INTEGRATIONS);
     const filas = await motor.listar('integraciones');
     return filas.map((fila) =>
-      normalizarIntegracion({
+      normalizeIntegration({
         id: String(fila['id'] ?? ''),
         proveedor: String(fila['proveedor'] ?? ''),
         pais: String(fila['pais'] ?? ''),

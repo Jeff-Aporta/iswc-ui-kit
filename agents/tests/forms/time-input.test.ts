@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La entrada publica para elegir hora. */
 const PUBLICAS = ['iswc-time-input'];
@@ -25,7 +25,7 @@ const ALIAS = ['iswc-time-clock', 'iswc-digital-clock', 'iswc-time-field'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -59,11 +59,11 @@ export default definirPruebas([
     nombre: 'W-TIME-03 cada alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
       for (const tag of ALIAS) {
         expect(`${tag} es un alias (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
         expect(`${tag} no es un componente publico`, !APP_TAGS.includes(tag), 'esta todavia en APP_TAGS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
       }
     },
   },
@@ -71,7 +71,7 @@ export default definirPruebas([
     nombre: 'W-TIME-04 ningun alias tiene modulo propio (no hay copia del .ts ni del .scss)',
     categoria: 'what',
     correr({ expect }) {
-      const carpeta = join(RAIZ, 'src/js/components/iswu/forms');
+      const carpeta = join(Root, 'src/js/components/iswu/forms');
       for (const ext of ['ts', 'scss']) {
         const copia = join(carpeta, `digital-clock.${ext}`);
         expect(`no queda el modulo digital-clock.${ext}`, !existsSync(copia), `sigue el modulo duplicado: ${copia}`);
@@ -82,12 +82,12 @@ export default definirPruebas([
     nombre: 'W-TIME-05 el reloj es una sola pieza con mode y el alias fija el modo digital',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/time-clock.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/time-clock.ts'));
       expect('el reloj declara el atributo mode', ts.includes("'mode'"), 'el reloj no tiene el atributo mode');
       expect('el reloj declara los dos modos', ts.includes("'analog'") && ts.includes("'digital'"), 'faltan los modos analog|digital');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-digital-clock'"), 'el modulo del reloj no registra el alias');
-      expect('el alias fija el modo digital', ts.includes("modoPorDefecto(): 'analog' | 'digital' { return 'digital'; }"), 'el alias no fija el modo digital');
-      const md = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/time-clock.md'));
+      expect('el alias fija el modo digital', ts.includes("modeByDefault(): 'analog' | 'digital' { return 'digital'; }"), 'el alias no fija el modo digital');
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/time-clock.md'));
       expect('el modo esta documentado', md.includes('mode="analog"') && md.includes('mode="digital"'), 'la ficha no documenta los modos');
     },
   },

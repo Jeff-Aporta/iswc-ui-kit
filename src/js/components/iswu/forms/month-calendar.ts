@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { daysInMonth, isoOf, monthLabels, pad } from './utils/date-utils.js';
 import css from 'iswc:css';
-import { type MonthCalendarEventos } from './schemas.ts';
+import { type MonthCalendarEvents } from './schemas.ts';
 
 /**
  * <iswc-month-calendar> — Rejilla de los 12 meses de un año (MUI MonthCalendar).
@@ -22,7 +22,7 @@ import { type MonthCalendarEventos } from './schemas.ts';
 
   class IswcMonthCalendar extends IswcElement {
     static override tag = 'iswc-month-calendar';
-    declare static events: MonthCalendarEventos;
+    declare static events: MonthCalendarEvents;
     static override css = css;
     static override observed = OBSERVED;
 

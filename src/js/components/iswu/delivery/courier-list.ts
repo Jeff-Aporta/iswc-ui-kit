@@ -4,7 +4,7 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type Courier, type CourierFilter, type CourierListEventos, type CourierState } from './schemas.ts';
+import { type Courier, type CourierFilter, type CourierListEvents, type CourierState } from './schemas.ts';
 import {
   COURIER_FILTERS,
   filterCouriers,
@@ -70,10 +70,10 @@ import css from 'iswc:css';
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The couriers of the delivery (the same ones the testing page seeds). */
-  const ENTIDAD_REPARTIDORES = {
+  const ENTITY_COURIERS = {
     plural: 'repartidor',
     singular: 'repartidor',
     schema: {
@@ -93,20 +93,20 @@ import css from 'iswc:css';
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   /** How many ticks between two readings of the database (three ticks are thirty seconds). */
-  const TICKS_ENTRE_LECTURAS = 3;
+  const TICKS_BETWEEN_READS = 3;
 
   /** How many milliseconds between two paintings (the minutes of the last point change). */
-  const MS_ENTRE_PINTADOS = 10000;
+  const MS_BETWEEN_PAINTED = 10000;
 
   class IswcCourierList extends IswcReactive {
     static override tag = 'iswc-courier-list';
-    declare static events: CourierListEventos;
+    declare static events: CourierListEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -132,7 +132,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #fromDatabase = false;
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** The timer of the list (it reads the database and repaints the minutes). */
     #timer: number | null = null;
@@ -283,7 +283,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       this.#loading = true;
       this.solicitarRender();
-      const filas = await motor.listar(ENTIDAD_REPARTIDORES.plural);
+      const filas = await motor.listar(ENTITY_COURIERS.plural);
       this.#couriers = normalizeCouriers(filas.map((row) => this.#courierOfRow(row)));
       this.#fromDatabase = this.#couriers.length > 0;
       this.#loading = false;
@@ -296,7 +296,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = this.#motor;
       if (!motor) return;
       try {
-        const filas = await motor.listar(ENTIDAD_REPARTIDORES.plural);
+        const filas = await motor.listar(ENTITY_COURIERS.plural);
         this.#couriers = normalizeCouriers(filas.map((row) => this.#courierOfRow(row)));
         this.solicitarRender();
       } catch {
@@ -313,12 +313,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the list keeps the property). */
-    async #openEngine(): Promise<Motor | null> {
+    async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_REPARTIDORES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_COURIERS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -327,7 +327,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** A courier of a row of the database. */
-    #courierOfRow(row: Fila): Partial<Courier> {
+    #courierOfRow(row: Row): Partial<Courier> {
       return {
         id: String(row['id'] ?? ''),
         name: String(row['nombre'] ?? ''),
@@ -352,8 +352,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#now = Date.now();
         this.solicitarRender();
         ticks += 1;
-        if (ticks % TICKS_ENTRE_LECTURAS === 0) void this.#poll();
-      }, MS_ENTRE_PINTADOS);
+        if (ticks % TICKS_BETWEEN_READS === 0) void this.#poll();
+      }, MS_BETWEEN_PAINTED);
     }
 
     /** Stops the timer of the list. */

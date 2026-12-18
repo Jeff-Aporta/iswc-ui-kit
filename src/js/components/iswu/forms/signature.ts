@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/signature.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { type SignatureEventos } from './schemas.ts';
+import { type SignatureEvents } from './schemas.ts';
 
 /**
  * <iswc-signature> — Pad de firma manuscrita (touch + mouse). Exporta a PNG/SVG.
@@ -33,7 +33,7 @@ type Point = { x: number; y: number; }
 
   class IswcSignature extends IswcElement {
     static override tag = 'iswc-signature';
-    declare static events: SignatureEventos;
+    declare static events: SignatureEvents;
     static override css = css;
     static override observed = OBSERVED;
 

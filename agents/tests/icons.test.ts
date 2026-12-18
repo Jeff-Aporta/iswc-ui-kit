@@ -10,8 +10,8 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 import { PREFIJO } from '../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (rel: string) => readFileSync(join(RAIZ, rel), 'utf8');
+const Root = Deno.cwd();
+const leer = (rel: string) => readFileSync(join(Root, rel), 'utf8');
 const host = (): string | null => {
   const deno: { iswc?: { host?: unknown } } = JSON.parse(leer('deno.json'));
   const h = deno.iswc?.host;
@@ -26,7 +26,7 @@ async function idsUsados(): Promise<string[]> {
   if (!url) throw new Error('src/assets/dl.js no importa download-iconify');
   const { extraerIconos, sinComentarios } = await import(url);
   const fuentes = ['index.html', 'src/js', 'view'].flatMap(function listar(rel: string): string[] {
-    const p = join(RAIZ, rel);
+    const p = join(Root, rel);
     if (!existsSync(p)) return [];
     if (Deno.statSync(p).isFile) return /\.(ts|js|html|json)$/.test(rel) ? [rel] : [];
     return [...Deno.readDirSync(p)].flatMap((e) => listar(`${rel}/${e.name}`));
@@ -35,7 +35,7 @@ async function idsUsados(): Promise<string[]> {
   for (const f of fuentes) for (const id of extraerIconos(sinComentarios(leer(f)))) ids.add(id);
   // Sin red no hay lista de colecciones de Iconify: cuentan los sets comunes y los que ya están en disco
   // (así `node:fs` o `http:x` no pasan por íconos, y un set común que no bajó sí falla).
-  const enDisco = existsSync(join(RAIZ, 'src', 'assets', 'iconify')) ? [...Deno.readDirSync(join(RAIZ, 'src', 'assets', 'iconify'))].map((e) => e.name) : [];
+  const enDisco = existsSync(join(Root, 'src', 'assets', 'iconify')) ? [...Deno.readDirSync(join(Root, 'src', 'assets', 'iconify'))].map((e) => e.name) : [];
   const sets = new Set([...COMUNES, ...enDisco]);
   return [...ids].filter((id) => sets.has(id.split(':')[0]!)).sort();
 }
@@ -48,9 +48,9 @@ export default definirPruebas([
       const usados = await idsUsados();
       for (const id of usados) {
         const [set, n] = id.split(':') as [string, string];
-        expect(`${id} archivo`, existsSync(join(RAIZ, 'src', 'assets', 'iconify', set, `${n}.svg`)));
+        expect(`${id} archivo`, existsSync(join(Root, 'src', 'assets', 'iconify', set, `${n}.svg`)));
       }
-      expect('sin src/assets/iconify.json (el mapa ya no existe)', !existsSync(join(RAIZ, 'assets', 'iconify.json')));
+      expect('sin src/assets/iconify.json (el mapa ya no existe)', !existsSync(join(Root, 'assets', 'iconify.json')));
     },
   },
   {

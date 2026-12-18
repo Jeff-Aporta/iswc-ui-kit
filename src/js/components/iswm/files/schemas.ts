@@ -6,21 +6,21 @@
  */
 
 import { z } from 'zod';
-import type { TextEditorEventos } from '../../iswu/forms/schemas.ts';
+import type { TextEditorEvents } from '../../iswu/forms/schemas.ts';
 
 /**
  * csv-edit.schemas.ts — tipos de `<iswc-csv-edit>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CsvEditEventos = { 'iswc-change': { value: string; rows: number }; 'iswc-load': { rows: number }; 'iswc-error': { reason: string } };
+export type CsvEditEvents = { 'iswc-change': { value: string; rows: number }; 'iswc-load': { rows: number }; 'iswc-error': { reason: string } };
 
 /**
  * csv-view.schemas.ts — tipos de `<iswc-csv-view>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CsvViewEventos = { 'iswc-load': { rows: number }; 'iswc-error': { reason: string } };
+export type CsvViewEvents = { 'iswc-load': { rows: number }; 'iswc-error': { reason: string } };
 
 /**
  * docx-view.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -39,14 +39,14 @@ const MammothApiSchema = z.object({
 export type MammothApi = z.infer<typeof MammothApiSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DocxViewEventos = { 'iswc-load': undefined; 'iswc-error': { reason: string } };
+export type DocxViewEvents = { 'iswc-load': undefined; 'iswc-error': { reason: string } };
 
 /**
  * file-edit.schemas.ts — tipos de `<iswc-file-edit>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FileEditEventos = { 'iswc-error': { reason: string; kind: string }; 'iswc-load': unknown; 'iswc-change': unknown; 'iswc-dispatch': { tag: string; kind: string; mode: string } };
+export type FileEditEvents = { 'iswc-error': { reason: string; kind: string }; 'iswc-load': unknown; 'iswc-change': unknown; 'iswc-dispatch': { tag: string; kind: string; mode: string } };
 
 /**
  * file-source.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -71,7 +71,7 @@ export type FileSource = z.infer<typeof FileSourceSchema>;
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FileViewEventos = { 'iswc-error': { reason: string; kind: string }; 'iswc-load': unknown; 'iswc-dispatch': { tag: string; kind: string; mode: string } };
+export type FileViewEvents = { 'iswc-error': { reason: string; kind: string }; 'iswc-load': unknown; 'iswc-dispatch': { tag: string; kind: string; mode: string } };
 
 /**
  * mime-map.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -110,18 +110,18 @@ const ZipLikeSchema = z.object({
 export type ZipLike = z.infer<typeof ZipLikeSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PptxViewEventos = { 'iswc-load': { slides: number }; 'iswc-error': { reason: string } };
+export type PptxViewEvents = { 'iswc-load': { slides: number }; 'iswc-error': { reason: string } };
 
 /**
  * txt-edit.schemas.ts — tipos de `<iswc-txt-edit>` (el editor de texto en su contexto de fichero).
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TxtEditEventos = TextEditorEventos;
+export type TxtEditEvents = TextEditorEvents;
 
 /**
  * txt-view.schemas.ts — tipos de `<iswc-txt-view>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TxtViewEventos = { 'iswc-load': { bytes: number }; 'iswc-error': { reason: string } };
+export type TxtViewEvents = { 'iswc-load': { bytes: number }; 'iswc-error': { reason: string } };

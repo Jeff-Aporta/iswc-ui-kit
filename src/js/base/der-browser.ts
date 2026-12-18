@@ -8,26 +8,26 @@
  */
 
 /** Una fila de una tabla del motor de DER del navegador. */
-export type FilaDer = Record<string, unknown>;
+export type RowDer = Record<string, unknown>;
 
 /** El motor de DER del navegador (lo que devuelve `crearMotorNavegador`). */
-export type MotorDer = { abrir(): Promise<void>; listar(tabla: string): Promise<FilaDer[]>; obtener(tabla: string, pk: string): Promise<FilaDer | null>; actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<FilaDer | null>; insertar(tabla: string, fila: Record<string, unknown>): Promise<FilaDer>; eliminar(tabla: string, pk: string): Promise<boolean>; };
+export type EngineDer = { abrir(): Promise<void>; listar(tabla: string): Promise<RowDer[]>; obtener(tabla: string, pk: string): Promise<RowDer | null>; actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<RowDer | null>; insertar(tabla: string, fila: Record<string, unknown>): Promise<RowDer>; eliminar(tabla: string, pk: string): Promise<boolean>; };
 
 /** El módulo de DER del navegador (lo que se importa por CDN). */
-type ModuloDer = { crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): MotorDer; };
+type ModuleDer = { crearMotorNavegador(cfg: { base: string; entities: unknown[] }): EngineDer; };
 
 /** Un motor por base de datos y por juego de entidades (se reutiliza entre módulos). */
-const motores = new Map<string, Promise<MotorDer>>();
+const motores = new Map<string, Promise<EngineDer>>();
 
 /** El motor de DER de una base de datos (lo abre la primera vez; después se comparte). */
-export function motorDer(base: string, entidades: unknown[]): Promise<MotorDer> {
+export function engineDer(base: string, entities: unknown[]): Promise<EngineDer> {
   const nombre = base || 'iswc';
-  const clave = `${nombre}|${entidades.map((e) => (e as { plural?: string }).plural ?? '').join(',')}`;
+  const clave = `${nombre}|${entities.map((e) => (e as { plural?: string }).plural ?? '').join(',')}`;
   let p = motores.get(clave);
   if (!p) {
-    p = (async (): Promise<MotorDer> => {
-      const mod = (await import('@der/navegador')) as ModuloDer;
-      const m = mod.crearMotorNavegador({ base: nombre, entidades });
+    p = (async (): Promise<EngineDer> => {
+      const mod = (await import('@der/navegador')) as ModuleDer;
+      const m = mod.crearMotorNavegador({ base: nombre, entities });
       await m.abrir();
       return m;
     })();

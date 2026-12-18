@@ -22,7 +22,7 @@ import css from 'iswc:css';
  * Parts: base, face, track, range, handle, handle-start, handle-end, center, tooltip
  */
 (() => {
-  const DIA = 1440;
+  const Day = 1440;
   const C = 100;
   const R = 79;
   const NS = 'http://www.w3.org/2000/svg';
@@ -30,10 +30,10 @@ import css from 'iswc:css';
   const aMin = (s: string | null, def: number): number => {
     const m = /^(\d{1,2}):(\d{2})$/.exec(String(s ?? '').trim());
     if (!m) return def;
-    return ((Number(m[1]) * 60 + Number(m[2])) % DIA + DIA) % DIA;
+    return ((Number(m[1]) * 60 + Number(m[2])) % Day + Day) % Day;
   };
   const aHora = (n: number): string => {
-    const v = ((Math.round(n) % DIA) + DIA) % DIA;
+    const v = ((Math.round(n) % Day) + Day) % Day;
     return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
   };
   const durTxt = (n: number): string => {
@@ -42,10 +42,10 @@ import css from 'iswc:css';
     return m ? (h ? `${h} h ${m} min` : `${m} min`) : `${h} h`;
   };
   const polar = (min: number, r: number): [number, number] => {
-    const a = (min / DIA) * 2 * Math.PI;
-    return [C + r * Math.sin(a), C - r * Math.cos(a)];
+    const a = (min / Day) * 2 * Math.PI;
+    return [C + r * Math.without(a), C - r * Math.cos(a)];
   };
-  const tramo = (a: number, b: number): number => ((b - a) % DIA + DIA) % DIA;
+  const tramo = (a: number, b: number): number => ((b - a) % Day + Day) % Day;
 
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
@@ -182,7 +182,7 @@ import css from 'iswc:css';
     get step(): number { const n = Number(this.getAttribute('step')); return Number.isFinite(n) && n > 0 ? Math.min(240, n) : 15; }
     set step(v: number) { this.setAttribute('step', String(v)); }
     /** Duración de la franja en minutos (inicio = fin se toma como 24 h). */
-    get minutes(): number { return tramo(this.#s(), this.#e()) || DIA; }
+    get minutes(): number { return tramo(this.#s(), this.#e()) || Day; }
     get valueAsObject(): { start: string; end: string; minutes: number } | null {
       return this.#vacio() ? null : { start: this.start, end: this.end, minutes: this.minutes };
     }
@@ -263,10 +263,10 @@ import css from 'iswc:css';
       if (!this.#range) return;
       const s = this.#s();
       const e = this.#e();
-      const span = tramo(s, e) || DIA;
+      const span = tramo(s, e) || Day;
       const [x1, y1] = polar(s, R);
-      const [x2, y2] = polar(s + span - (span === DIA ? 0.01 : 0), R);
-      const d = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 ${span > DIA / 2 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+      const [x2, y2] = polar(s + span - (span === Day ? 0.01 : 0), R);
+      const d = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 ${span > Day / 2 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
       this.#range.setAttribute('d', d);
       this.#hit.setAttribute('d', d);
       for (const [g, m, nombre] of [[this.#hs, s, 'Inicio'], [this.#he, e, 'Fin']] as const) {
@@ -274,7 +274,7 @@ import css from 'iswc:css';
         g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
         g.setAttribute('aria-label', `${nombre} de la franja`);
         g.setAttribute('aria-valuemin', '0');
-        g.setAttribute('aria-valuemax', String(DIA - 1));
+        g.setAttribute('aria-valuemax', String(Day - 1));
         g.setAttribute('aria-valuenow', String(m));
         g.setAttribute('aria-valuetext', aHora(m));
         g.setAttribute('tabindex', this.#inhabilitado() ? '-1' : '0');
@@ -321,18 +321,18 @@ import css from 'iswc:css';
       const dx = ev.clientX - (r.left + r.width / 2);
       const dy = ev.clientY - (r.top + r.height / 2);
       const a = (Math.atan2(dx, -dy) + 2 * Math.PI) % (2 * Math.PI);
-      return (a / (2 * Math.PI)) * DIA;
+      return (a / (2 * Math.PI)) * Day;
     }
     /** Suma `d` minutos a un extremo (redondeado al paso) y avisa como un input nativo (input + change). */
     #mover(campo: 'start' | 'end', d: number): void {
       const s = this.#s();
       const e = this.#e();
-      const v = this.#redondear((campo === 'start' ? s : e) + d + DIA);
+      const v = this.#redondear((campo === 'start' ? s : e) + d + Day);
       if (campo === 'start') this.#poner(v, e, 'iswc-input');
       else this.#poner(s, v, 'iswc-input');
       emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
     }
-    #redondear(m: number): number { const st = this.step; return ((Math.round(m / st) * st) % DIA + DIA) % DIA; }
+    #redondear(m: number): number { const st = this.step; return ((Math.round(m / st) * st) % Day + Day) % Day; }
 
     #poner(s: number, e: number, evento: 'iswc-input' | 'iswc-change'): void {
       const ns = aHora(s);
@@ -361,9 +361,9 @@ import css from 'iswc:css';
       const m = this.#minutoEn(ev);
       if (a.h === 'arco') {
         let delta = m - a.off;
-        if (delta > DIA / 2) delta -= DIA;
-        if (delta < -DIA / 2) delta += DIA;
-        const d = this.#redondear(delta + DIA) % DIA;
+        if (delta > Day / 2) delta -= Day;
+        if (delta < -Day / 2) delta += Day;
+        const d = this.#redondear(delta + Day) % Day;
         this.#poner(a.s0 + d, a.e0 + d, 'iswc-input');
       } else {
         const v = this.#redondear(m);
@@ -388,7 +388,7 @@ import css from 'iswc:css';
       const st = this.step;
       const mapa: Record<string, number> = {
         ArrowUp: actual + st, ArrowRight: actual + st, ArrowDown: actual - st, ArrowLeft: actual - st,
-        PageUp: actual + 60, PageDown: actual - 60, Home: 0, End: DIA - st,
+        PageUp: actual + 60, PageDown: actual - 60, Home: 0, End: Day - st,
       };
       if (!(ev.key in mapa)) return;
       ev.preventDefault();

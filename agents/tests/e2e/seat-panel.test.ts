@@ -77,7 +77,7 @@ function logCon(texto: string): Promise<boolean> {
 }
 
 /** Espera a que la página esté lista y el panel pintado. */
-async function esperarPanel(): Promise<void> {
+async function waitPanel(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-seat-panel-ready'), null, { timeout: ESPERA });
   await pagina!.waitForFunction(() => {
     const raiz = document.querySelector('#panel')?.shadowRoot;
@@ -195,7 +195,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarPanel();
+    await waitPanel();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

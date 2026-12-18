@@ -138,16 +138,16 @@ export default definirPruebas([
     nombre: 'W-SPE-03 con el criterio de segmento se ven los segmentos y SU criterio',
     categoria: 'what',
     async correr({ expect }) {
-      expect('se elige el criterio de segmento', await elegirCriterio('#porSegmento', 'segmento'), 'no sale el criterio de segmento');
-      const lista = await opciones('#porSegmento');
+      expect('se elige el criterio de segmento', await elegirCriterio('#bySegment', 'segmento'), 'no sale el criterio de segmento');
+      const lista = await opciones('#bySegment');
       expect('la lista muestra los segmentos', lista.length === 3, `opciones=${lista.length}`);
-      expect('se elige el segmento de compra alta', await elegirOpcion('#porSegmento', 'S-1'), 'no sale el boton del segmento');
-      const ficha = await estado('#porSegmento');
+      expect('se elige el segmento de compra alta', await elegirOpcion('#bySegment', 'S-1'), 'no sale el boton del segmento');
+      const ficha = await estado('#bySegment');
       expect('la pieza guarda el id del segmento', ficha.value === 'S-1', `value="${ficha.value}"`);
       expect('la audiencia es el segmento', ficha.seleccion?.type === 'segmento', `tipo="${ficha.seleccion?.type ?? ''}"`);
-      const linea = await texto('#porSegmento', '.criterion');
+      const linea = await texto('#bySegment', '.criterion');
       expect('el criterio del segmento queda a la vista', linea.includes('3 o más visitas'), `linea="${linea}"`);
-      const criterioDeLaOpcion = await texto('#porSegmento', '.option-criterion');
+      const criterioDeLaOpcion = await texto('#bySegment', '.option-criterion');
       expect('cada segmento enseña su criterio', criterioDeLaOpcion.includes('visitas'), `criterio="${criterioDeLaOpcion}"`);
     },
   },

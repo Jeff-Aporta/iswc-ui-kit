@@ -11,10 +11,10 @@
  */
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser, type Page } from 'playwright';
-import { lanzarNavegador } from './browser.ts';
-import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/cdn-mirror.ts';
+import { launchBrowser } from './browser.ts';
+import { enrutarCdn, prepareMirror, serveForTheTests } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
-const RAIZ = new URL('../../../', import.meta.url);
+const Root = new URL('../../../', import.meta.url);
 const PAGINA = 'view/btn-ref/index.html';
 
 let navegador: Browser | null = null;
@@ -22,12 +22,12 @@ let servidor: { base: string; apagar: () => Promise<void> } | null = null;
 let pagina: Page | null = null;
 
 /** Espera a que el campo tenga resultados (la busqueda es asincrona). */
-async function esperarResultados(pag: Page, id: string): Promise<void> {
+async function waitResults(pag: Page, id: string): Promise<void> {
   await pag.locator(`#${id} .option, #${id} .create`).first().waitFor({ state: 'attached', timeout: 15000 });
 }
 
 /** El texto del log de eventos de la pagina. */
-const logDe = async (pag: Page): Promise<string> => (await pag.locator('#log').textContent()) ?? '';
+const logOf = async (pag: Page): Promise<string> => (await pag.locator('#log').textContent()) ?? '';
 
 export default definirPruebas([
   {
@@ -37,13 +37,13 @@ export default definirPruebas([
     async correr({ expect }) {
       const pag = pagina!;
       await pag.locator('#br input').fill('Ram');
-      await esperarResultados(pag, 'br');
+      await waitResults(pag, 'br');
       const opciones = await pag.locator('#br .option').allTextContents();
       expect('hay resultados', opciones.length > 0, 'la lista no mostro resultados');
       expect('el resultado buscado', opciones.some((t) => t.includes('Ana Ramírez')), `opciones: ${opciones.join(' | ')}`);
       await pag.locator('#br .option', { hasText: 'Ana Ramírez' }).first().click();
       await pag.waitForTimeout(300);
-      const log = await logDe(pag);
+      const log = await logOf(pag);
       expect('emite iswc-btn-ref-pick', log.includes('iswc-btn-ref-pick'), log);
       expect('el valor es la clave', log.includes('"value":"c1"'), log);
       const valor = await pag.locator('#br').getAttribute('value');
@@ -59,12 +59,12 @@ export default definirPruebas([
     async correr({ expect }) {
       const pag = pagina!;
       await pag.locator('#br input').fill('Cliente Nuevo');
-      await esperarResultados(pag, 'br');
-      const hayAlta = await pag.locator('#br .create').count();
-      expect('ofrece el alta rapida', hayAlta > 0, 'no aparecio la fila de alta rapida');
+      await waitResults(pag, 'br');
+      const hasNew = await pag.locator('#br .create').count();
+      expect('ofrece el alta rapida', hasNew > 0, 'no aparecio la fila de alta rapida');
       await pag.locator('#br .create').first().click();
       await pag.waitForTimeout(500);
-      const log = await logDe(pag);
+      const log = await logOf(pag);
       expect('emite iswc-btn-ref-create', log.includes('iswc-btn-ref-create'), log);
       expect('emite iswc-btn-ref-pick', log.includes('iswc-btn-ref-pick'), log);
       expect('la etiqueta es la nueva', log.includes('Cliente Nuevo'), log);
@@ -87,20 +87,20 @@ export default definirPruebas([
 ], {
   antes: async () => {
     // Servidor PROPIO (puerto libre): el del gate puede ser el de otro agente en la misma maquina.
-    const espejo = await prepararEspejo();
+    const espejo = await prepareMirror();
     const ac = new AbortController();
-    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, servirParaLasPruebas(espejo, RAIZ.pathname));
+    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, serveForTheTests(espejo, Root.pathname));
     const base = `http://127.0.0.1:${srv.addr.port}/`;
     servidor = { base, apagar: async () => { ac.abort(); await srv.finished.catch(() => {}); } };
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     pagina = await navegador.newPage();
     // Sin red, el CDN se sirve con el espejo local del kit (el mismo SHA pineado).
     if (espejo) await enrutarCdn(pagina, espejo, base);
-    const fallos: string[] = [];
-    pagina.on('pageerror', (e) => fallos.push(`pageerror: ${e.message}`));
+    const failures: string[] = [];
+    pagina.on('pageerror', (e) => failures.push(`pageerror: ${e.message}`));
     await pagina.goto(new URL(PAGINA, base).href, { waitUntil: 'load' });
     await pagina.waitForSelector('html[data-btn-ref-listo]', { timeout: 30000 });
-    if (fallos.length) throw new Error(fallos.join(' | '));
+    if (failures.length) throw new Error(failures.join(' | '));
   },
   despues: async () => {
     await navegador?.close();

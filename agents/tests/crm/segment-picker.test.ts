@@ -25,18 +25,18 @@ import {
   selectionOf,
 } from '../../../src/js/components/iswu/crm/utils/segment-picker.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'crm');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'crm');
 
 /** El codigo del componente (para leer como se construye). */
-const codigo = (): string => readFileSync(join(CARPETA, 'segment-picker.ts'), 'utf8');
+const codigo = (): string => readFileSync(join(Folder, 'segment-picker.ts'), 'utf8');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -59,15 +59,15 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['segment-picker.ts', 'segment-picker.scss', 'segment-picker.md', 'segment-picker.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'segment-picker.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'segment-picker.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-segment-picker', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha es de la categoria crm', ficha.category === 'crm', `categoria="${ficha.category ?? ''}"`);
       expect('la ficha declara la carga', ficha.events?.some((e) => e.name === 'iswc-segment-load') ?? false, 'falta iswc-segment-load');
       expect('la ficha declara el cambio', ficha.events?.some((e) => e.name === 'iswc-segment-change') ?? false, 'falta iswc-segment-change');
-      const md = Deno.readTextFileSync(join(CARPETA, 'segment-picker.md'), 'utf8');
+      const md = Deno.readTextFileSync(join(Folder, 'segment-picker.md'), 'utf8');
       expect('la ficha .md tiene el frontmatter del tag', md.includes('tag: iswc-segment-picker'), 'falta el frontmatter');
       expect('la ficha .md documenta los estados', md.includes('### Custom states'), 'falta la tabla de estados');
       expect('la ficha .md documenta los eventos', md.includes('iswc-segment-change'), 'falta la tabla de eventos');
@@ -77,12 +77,12 @@ export default definirPruebas([
     nombre: 'W-SEG-03 los grupos y los segmentos se limpian (JSON, array, repetidos y los que no valen)',
     categoria: 'what',
     correr({ expect }) {
-      const delJson = normalizeGroups('[{"id":"G-1","name":"Frecuentes","description":"Compraron hace poco","clients":120}]');
-      expect('el JSON de los grupos se lee', delJson.length === 1, `grupos=${delJson.length}`);
-      expect('el grupo guarda la descripcion', delJson[0]?.description === 'Compraron hace poco', `descripcion="${delJson[0]?.description ?? ''}"`);
-      expect('el grupo guarda los clientes', delJson[0]?.clients === 120, `clientes=${delJson[0]?.clients ?? 0}`);
-      const enEspanol = normalizeGroups({ id: 'G-2', nombre: 'VIP', descripcion: 'Gastan mucho', clientes: 18 });
-      expect('un objeto que no es un array no es una lista', enEspanol.length === 0, `grupos=${enEspanol.length}`);
+      const ofJson = normalizeGroups('[{"id":"G-1","name":"Frecuentes","description":"Compraron hace poco","clients":120}]');
+      expect('el JSON de los grupos se lee', ofJson.length === 1, `grupos=${ofJson.length}`);
+      expect('el grupo guarda la descripcion', ofJson[0]?.description === 'Compraron hace poco', `descripcion="${ofJson[0]?.description ?? ''}"`);
+      expect('el grupo guarda los clientes', ofJson[0]?.clients === 120, `clientes=${ofJson[0]?.clients ?? 0}`);
+      const inSpanish = normalizeGroups({ id: 'G-2', nombre: 'VIP', descripcion: 'Gastan mucho', clientes: 18 });
+      expect('un objeto que no es un array no es una lista', inSpanish.length === 0, `grupos=${inSpanish.length}`);
       const grupos = normalizeGroups([{ id: 'G-2', nombre: 'VIP', descripcion: 'Gastan mucho', clientes: 18 }]);
       expect('las claves en español tambien valen', grupos[0]?.name === 'VIP' && grupos[0]?.clients === 18, `grupo=${JSON.stringify(grupos[0] ?? null)}`);
       expect('un grupo sin nombre ni id no existe', normalizeGroups([{ clients: 3 }]).length === 0, 'existe');
@@ -103,11 +103,11 @@ export default definirPruebas([
       expect('el criterio que no incluye a nadie se reconoce', isNoInclusivo('no-inclusivo'), 'no se reconoce');
       const grupos = normalizeGroups([{ id: 'G-1', name: 'Frecuentes', description: 'Compraron hace poco', clients: 120 }]);
       const segmentos = normalizeSegments([{ id: 'S-1', name: 'Compra alta', criterion: '3 o más visitas en 30 días' }]);
-      const porGrupo = selectionOf('grupo', 'G-1', grupos, segmentos);
-      expect('el grupo elegido trae su nombre', porGrupo?.name === 'Frecuentes', `nombre="${porGrupo?.name ?? ''}"`);
-      expect('el grupo elegido trae su criterio', porGrupo?.criterion === 'Compraron hace poco', `criterio="${porGrupo?.criterion ?? ''}"`);
-      const porSegmento = selectionOf('segmento', 'S-1', grupos, segmentos);
-      expect('el segmento elegido trae su criterio', porSegmento?.criterion === '3 o más visitas en 30 días', `criterio="${porSegmento?.criterion ?? ''}"`);
+      const byGroup = selectionOf('grupo', 'G-1', grupos, segmentos);
+      expect('el grupo elegido trae su nombre', byGroup?.name === 'Frecuentes', `nombre="${byGroup?.name ?? ''}"`);
+      expect('el grupo elegido trae su criterio', byGroup?.criterion === 'Compraron hace poco', `criterio="${byGroup?.criterion ?? ''}"`);
+      const bySegment = selectionOf('segmento', 'S-1', grupos, segmentos);
+      expect('el segmento elegido trae su criterio', bySegment?.criterion === '3 o más visitas en 30 días', `criterio="${bySegment?.criterion ?? ''}"`);
       expect('sin id no hay audiencia', selectionOf('grupo', '', grupos, segmentos) === null, 'hay audiencia');
       expect('un id que no existe no hay audiencia', selectionOf('grupo', 'G-9', grupos, segmentos) === null, 'hay audiencia');
       const ninguno = selectionOf('no-inclusivo', '', grupos, segmentos);
@@ -127,10 +127,10 @@ export default definirPruebas([
       const fuente = codigo();
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la pieza declara sus entidades', fuente.includes("plural: 'grupo_cliente'") && fuente.includes("plural: 'segmento'"), 'no declara las entidades');
-      expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'segment-picker', 'index.html')), 'falta view/segment-picker/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      expect('la pagina de prueba existe', existsSync(join(Root, 'view', 'segment-picker', 'index.html')), 'falta view/segment-picker/index.html');
+      const indice = readFileSync(join(Root, 'view', 'index.html'), 'utf8');
       expect('la pagina de prueba esta en el indice', indice.includes('segment-picker/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'segment-picker', 'index.html'), 'utf8');
+      const pagina = readFileSync(join(Root, 'view', 'segment-picker', 'index.html'), 'utf8');
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'grupo_cliente'") && pagina.includes("plural: 'segmento'"), 'no declara las entidades');
     },

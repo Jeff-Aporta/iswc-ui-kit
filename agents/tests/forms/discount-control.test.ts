@@ -14,15 +14,15 @@ import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { discountAmount, evaluateDiscounts, normalizeDiscounts, totalWithDiscount } from '../../../src/js/components/iswu/forms/utils/discount.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -45,14 +45,14 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['discount-control.ts', 'discount-control.scss', 'discount-control.md', 'discount-control.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'discount-control.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'discount-control.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-discount-control', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento de aplicar', ficha.events?.some((e) => e.name === 'iswc-discount-apply') ?? false, 'falta iswc-discount-apply');
       expect('la ficha declara el evento de quitar', ficha.events?.some((e) => e.name === 'iswc-discount-remove') ?? false, 'falta iswc-discount-remove');
-      const md = Deno.readTextFileSync(join(CARPETA, 'discount-control.md'), 'utf8');
+      const md = Deno.readTextFileSync(join(Folder, 'discount-control.md'), 'utf8');
       for (const token of ['amount', 'currency', 'applied', 'iswc-discount-apply', 'iswc-discount-remove']) {
         expect(`la ficha documenta ${token}`, md.includes(token), 'no lo documenta');
       }
@@ -87,9 +87,9 @@ export default definirPruebas([
       expect('el descuento no vigente no es aplicable', d4?.applicable === false, 'es aplicable');
       expect('el descuento no vigente dice por que', d4?.reason === 'inactive', `motivo="${d4?.reason}"`);
 
-      const conMinimo = evaluateDiscounts(lista, 250000).find((e) => e.discount.id === 'd3');
-      expect('con el minimo alcanzado el descuento aplica', conMinimo?.applicable ?? false, 'no es aplicable');
-      expect('el descuento por porcentaje con minimo descuenta la quinta parte', conMinimo?.amount === 50000, `importe=${conMinimo?.amount}`);
+      const withMinimum = evaluateDiscounts(lista, 250000).find((e) => e.discount.id === 'd3');
+      expect('con el minimo alcanzado el descuento aplica', withMinimum?.applicable ?? false, 'no es aplicable');
+      expect('el descuento por porcentaje con minimo descuenta la quinta parte', withMinimum?.amount === 50000, `importe=${withMinimum?.amount}`);
 
       expect('el total es el importe menos el descuento', totalWithDiscount(125000, 12500) === 112500, 'el total no cuadra');
       expect('el descuento nunca deja el total por debajo de cero', totalWithDiscount(100, 500) === 0, 'el total baja de cero');
@@ -101,7 +101,7 @@ export default definirPruebas([
     nombre: 'W-DC-04 los datos van por el motor de DER del navegador (por CDN con el alias del import map)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = await Deno.readTextFile(join(CARPETA, 'discount-control.ts'));
+      const ts = await Deno.readTextFile(join(Folder, 'discount-control.ts'));
       expect('el motor se pide por el alias del import map', ts.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la entidad son los descuentos', ts.includes("plural: 'discounts'"), 'no declara la entidad de los descuentos');
       expect('guarda el descuento aplicado', ts.includes('actualizar(ENTITY_DISCOUNTS.plural'), 'no guarda el descuento aplicado');
@@ -112,7 +112,7 @@ export default definirPruebas([
     nombre: 'W-DC-05 la lista es un grupo de radio con estado y el resumen se anuncia (a11y)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = await Deno.readTextFile(join(CARPETA, 'discount-control.ts'));
+      const ts = await Deno.readTextFile(join(Folder, 'discount-control.ts'));
       expect('la lista es un radiogroup', ts.includes('role="radiogroup"'), 'la lista no es un radiogroup');
       expect('cada descuento es un radio', ts.includes('role="radio"'), 'los descuentos no son radios');
       expect('el descuento puesto se marca', ts.includes('aria-checked='), 'no marca el descuento puesto');

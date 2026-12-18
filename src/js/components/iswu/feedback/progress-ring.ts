@@ -152,17 +152,17 @@ import css from 'iswc:css';
     get indeterminate() { return this.hasAttribute('indeterminate'); }
     set indeterminate(v) { this.toggleAttribute('indeterminate', !!v); }
 
-    #number(attr: string, porDefecto: number): number {
+    #number(attr: string, byDefault: number): number {
       const raw = this.getAttribute(attr);
       const n = raw == null || raw === '' ? NaN : parseFloat(raw);
-      return Number.isFinite(n) ? n : porDefecto;
+      return Number.isFinite(n) ? n : byDefault;
     }
 
     #render() {
-      const esBarra = this.shape === 'bar';
-      this.#ring.hidden = esBarra;
-      this.#bar.hidden = !esBarra;
-      if (esBarra) this.#renderBar();
+      const isBar = this.shape === 'bar';
+      this.#ring.hidden = isBar;
+      this.#bar.hidden = !isBar;
+      if (isBar) this.#renderBar();
       else this.#renderRing();
     }
 

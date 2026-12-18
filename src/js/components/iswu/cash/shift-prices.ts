@@ -4,8 +4,8 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type ShiftPriceOverlap, type ShiftPriceRule, type ShiftPricesEventos } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { type ShiftPriceOverlap, type ShiftPriceRule, type ShiftPricesEvents } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
 import { applyRule, DEFAULT_BASE, normalizeRules, overlappedIds, overlapsOf, ruleMatches } from './utils/shift-prices.js';
 import css from 'iswc:css';
 
@@ -81,7 +81,7 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** La entidad de las reglas de precio (la misma que siembra la pagina de prueba). */
-  const ENTIDAD_REGLAS = {
+  const ENTITY_RULES = {
     plural: 'precio_turno',
     singular: 'precio_turno',
     schema: {
@@ -100,14 +100,14 @@ import css from 'iswc:css';
   };
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Una fila de la base de datos del navegador (una fila viene como un objeto plano). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcShiftPrices extends IswcReactive {
     static override tag = 'iswc-shift-prices';
-    declare static events: ShiftPricesEventos;
+    declare static events: ShiftPricesEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -142,7 +142,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #fromBase = false;
 
     /** El motor de la base de datos del navegador. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** Si la pieza esta leyendo la base de datos. */
     #loading = false;
@@ -151,7 +151,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #appliedId = '';
 
     /** Lo que anuncia la region `aria-live`. */
-    #avisoTexto = '';
+    #noticeText = '';
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -249,7 +249,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       if (regla.active === false) return;
       this.#appliedId = regla.id;
       this.applied = regla.id;
-      this.#avisoTexto = this.t('ruleApplied', regla.name);
+      this.#noticeText = this.t('ruleApplied', regla.name);
       this.solicitarRender();
       this.emit('iswc-shift-price-apply', {
         id: regla.id,
@@ -266,7 +266,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     removeRule(): void {
       this.#appliedId = '';
       this.applied = '';
-      this.#avisoTexto = this.t('noRuleApplied');
+      this.#noticeText = this.t('noRuleApplied');
       this.solicitarRender();
       this.emit('iswc-shift-price-remove', { base: this.amount, total: this.amount, currency: this.currency });
     }
@@ -282,11 +282,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         <div class="base" part="base">
           <div class="cabecera">
             <h3 class="titulo" part="titulo">${this.t('rulesTitle')}</h3>
-            <p class="aviso" part="aviso" role="status" aria-live="polite">${this.#avisoTexto || this.t('noOverlaps')}</p>
+            <p class="aviso" part="aviso" role="status" aria-live="polite">${this.#noticeText || this.t('noOverlaps')}</p>
           </div>
           <ul class="lista" part="lista">
             ${repetir(this.#model, (regla: ShiftPriceRule) => regla.id, (regla: ShiftPriceRule) =>
-              this.#filaTemplate(regla, idsSolapados.has(regla.id), aplicadas.some((otra) => otra.id === regla.id)))}
+              this.#rowTemplate(regla, idsSolapados.has(regla.id), aplicadas.some((other) => other.id === regla.id)))}
           </ul>
           <p class="vacio" part="vacio" ?hidden=${this.#model.length > 0}>
             <slot name="empty">${this.t('noRules')}</slot>
@@ -314,7 +314,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privado ------------------------------------------------------------
 
     /** Una regla de la lista (su nombre, su ambito, su valor y el aviso de solape). */
-    #filaTemplate(regla: ShiftPriceRule, solapada: boolean, aplica: boolean): Resultado {
+    #rowTemplate(regla: ShiftPriceRule, solapada: boolean, aplica: boolean): Resultado {
       const aplicada = this.#appliedId === regla.id;
       const valor = this.#valorDe(regla);
       return html`
@@ -328,7 +328,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             @click=${(): void => this.apply(regla.id)}
           >
             <span class="nombre" part="nombre">${regla.name}</span>
-            <span class="ambito" part="ambito">${this.#ambitoDe(regla)}</span>
+            <span class="ambito" part="ambito">${this.#scopeOf(regla)}</span>
             <span class="valor" part="valor">${valor}</span>
             ${regla.active === false ? html`<span class="estado" part="estado">${this.t('notActive')}</span>` : ''}
             ${aplica ? html`<span class="estado" part="estado">${this.t('appliesNow')}</span>` : ''}
@@ -345,7 +345,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La ambito de la regla (el turno o la franja). */
-    #ambitoDe(regla: ShiftPriceRule): string {
+    #scopeOf(regla: ShiftPriceRule): string {
       if (regla.scope === 'band') return this.t('bandOf', regla.start, regla.end);
       if (!regla.shift) return this.t('shiftScope');
       return this.t('shiftOf', regla.shift);
@@ -359,7 +359,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El importe con su moneda. */
     #money(value: number): string {
-      return formatoMoneda(value, this.currency, this.locale, this.decimals);
+      return formatCurrency(value, this.currency, this.locale, this.decimals);
     }
 
     // ---- los datos ----------------------------------------------------------
@@ -385,9 +385,9 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.#loading = true;
       this.solicitarRender();
       try {
-        const filas = await motor.listar(ENTIDAD_REGLAS.plural);
+        const filas = await motor.listar(ENTITY_RULES.plural);
         if (filas.length) {
-          this.#model = normalizeRules(filas.map((fila) => this.#reglaDe(fila)));
+          this.#model = normalizeRules(filas.map((fila) => this.#ruleOf(fila)));
           this.#fromBase = true;
         }
       } catch {
@@ -395,7 +395,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       this.#loading = false;
       this.solicitarRender();
-      this.#avisoSolapes();
+      this.#noticeOverlaps();
     }
 
     /** Se queda con las reglas de la propiedad (la semilla). */
@@ -403,25 +403,25 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.#model = normalizeRules(this.rules);
       this.#loading = false;
       this.solicitarRender();
-      this.#avisoSolapes();
+      this.#noticeOverlaps();
     }
 
     /** Avisa de los solapes (una vez, cuando las reglas ya estan). */
-    #avisoSolapes(): void {
+    #noticeOverlaps(): void {
       const solapes = this.overlaps;
       this.emit('iswc-shift-price-load', { rules: this.#model.length, overlaps: solapes.length });
       if (!solapes.length) return;
-      this.#avisoTexto = this.t('overlapsWarning', overlappedIds(solapes).size);
+      this.#noticeText = this.t('overlapsWarning', overlappedIds(solapes).size);
       this.emit('iswc-shift-price-overlap', { overlaps: solapes.length });
     }
 
     /** Abre el motor de DER (si la pagina no lo trae, se queda con la propiedad). */
-    async #openMotor(): Promise<Motor | null> {
+    async #openMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_REGLAS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_RULES] });
         await motor.abrir();
         return motor;
       } catch {
@@ -430,7 +430,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Una regla de una fila de la base de datos. */
-    #reglaDe(fila: Fila): Partial<ShiftPriceRule> {
+    #ruleOf(fila: Row): Partial<ShiftPriceRule> {
       const ambito = String(fila['ambito'] ?? '').trim().toLowerCase();
       const modo = String(fila['modo'] ?? '').trim().toLowerCase();
       return {

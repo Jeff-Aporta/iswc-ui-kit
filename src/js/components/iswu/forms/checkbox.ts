@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type CheckboxEventos } from './schemas.ts';
+import { type CheckboxEvents } from './schemas.ts';
 import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
@@ -52,7 +52,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
   class IswcCheckbox extends IswcFormChrome {
     static override tag = 'iswc-checkbox';
-    declare static events: CheckboxEventos;
+    declare static events: CheckboxEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
 

@@ -2,7 +2,7 @@
 import { define, emit } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcDialog } from '../layout/dialog.js';
 import css from 'iswc:css';
-import { type ConfirmModalEventos } from './schemas.ts';
+import { type ConfirmModalEvents } from './schemas.ts';
 
 /**
  * <iswc-confirm-modal> — ALIAS de `<iswc-dialog>` en modo confirmación.
@@ -43,10 +43,10 @@ import { type ConfirmModalEventos } from './schemas.ts';
  */
 export class IswcConfirmModal extends IswcDialog {
   static override tag = 'iswc-confirm-modal';
-  declare static events: ConfirmModalEventos;
+  declare static events: ConfirmModalEvents;
   static override css = css;
   /** El alias ES la confirmación: no hace falta poner `mode`. */
-  static override modoPorDefecto = 'confirm';
+  static override modeByDefault = 'confirm';
 
   static override observed = [...IswcDialog.observed, 'heading'];
 

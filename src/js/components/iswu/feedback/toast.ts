@@ -83,7 +83,7 @@ type IswcToastItemEl = HTMLElement & { color?: string; duration?: number; log?: 
     static override css = css;
 
     /** Reabre el popover para quedar encima del último modal abierto en el top layer. */
-    #alFrente(): void {
+    #onAgainst(): void {
       if (!this.isConnected || !('showPopover' in HTMLElement.prototype)) return;
       if (!this.hasAttribute('popover')) this.setAttribute('popover', 'manual');
       if (this.matches(':popover-open')) this.hidePopover();
@@ -147,7 +147,7 @@ type IswcToastItemEl = HTMLElement & { color?: string; duration?: number; log?: 
       }
 
       this.appendChild(item);
-      this.#alFrente();
+      this.#onAgainst();
       // Wait a frame so CSS/layout settle before show
       await new Promise<void>((r) => requestAnimationFrame(() => r()));
       item.show();

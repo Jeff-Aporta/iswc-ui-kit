@@ -7,16 +7,16 @@
  */
 
 /** La ficha de una integración (la fila de la tabla `integraciones`). */
-export type Integracion = { id: string; proveedor: string; pais: string; categoria: string; estado: string; descripcion: string; version: string; documentacion: string; secretRef: string; };
+export type Integration = { id: string; proveedor: string; pais: string; categoria: string; estado: string; descripcion: string; version: string; documentacion: string; secretRef: string; };
 
 /** Los tres filtros del catálogo. */
-export type FiltroIntegraciones = { pais: string; categoria: string; estado: string; };
+export type FilterIntegrations = { pais: string; categoria: string; estado: string; };
 
 /** Los estados que puede tener una integración. */
-export const ESTADOS_INTEGRACION = ['activa', 'pendiente', 'error'] as const;
+export const STATES_INTEGRATION = ['activa', 'pendiente', 'error'] as const;
 
 /** La integración vacía (la que se usa cuando no hay dato). */
-export const INTEGRACION_VACIA: Integracion = {
+export const INTEGRATION_EMPTY: Integration = {
   id: '',
   proveedor: '',
   pais: '',
@@ -39,11 +39,11 @@ export const PAISES: Record<string, string> = {
   EC: 'Ecuador',
   UY: 'Uruguay',
   BR: 'Brasil',
-  ES: 'España',
+  Is: 'España',
 };
 
 /** Los nombres de las categorías de integración. */
-export const CATEGORIAS: Record<string, string> = {
+export const Categories: Record<string, string> = {
   delivery: 'Delivery',
   pagos: 'Pagos',
   facturacion: 'Facturación',
@@ -53,7 +53,7 @@ export const CATEGORIAS: Record<string, string> = {
 };
 
 /** Los nombres de los estados de la integración. */
-export const ESTADOS: Record<string, string> = {
+export const States: Record<string, string> = {
   activa: 'Activa',
   pendiente: 'Pendiente',
   error: 'Con error',
@@ -65,27 +65,27 @@ function limpio(valor: unknown): string {
 }
 
 /** Normaliza la ficha de una integración (lo que llega de la base de datos o de la propiedad). */
-export function normalizarIntegracion(bruta: Partial<Integracion> | null | undefined): Integracion {
-  if (!bruta) return { ...INTEGRACION_VACIA };
+export function normalizeIntegration(grossTotal: Partial<Integration> | null | undefined): Integration {
+  if (!grossTotal) return { ...INTEGRATION_EMPTY };
   return {
-    id: limpio(bruta.id),
-    proveedor: limpio(bruta.proveedor),
-    pais: limpio(bruta.pais).toUpperCase(),
-    categoria: limpio(bruta.categoria).toLowerCase(),
-    estado: limpio(bruta.estado).toLowerCase() || INTEGRACION_VACIA.estado,
-    descripcion: limpio(bruta.descripcion),
-    version: limpio(bruta.version),
-    documentacion: limpio(bruta.documentacion),
-    secretRef: limpio(bruta.secretRef),
+    id: limpio(grossTotal.id),
+    proveedor: limpio(grossTotal.proveedor),
+    pais: limpio(grossTotal.pais).toUpperCase(),
+    categoria: limpio(grossTotal.categoria).toLowerCase(),
+    estado: limpio(grossTotal.estado).toLowerCase() || INTEGRATION_EMPTY.estado,
+    descripcion: limpio(grossTotal.descripcion),
+    version: limpio(grossTotal.version),
+    documentacion: limpio(grossTotal.documentacion),
+    secretRef: limpio(grossTotal.secretRef),
   };
 }
 
 /** Normaliza una lista de integraciones (descarta las que no tienen id). */
-export function normalizarIntegraciones(lista: Partial<Integracion>[] | null | undefined): Integracion[] {
+export function normalizeIntegrations(lista: Partial<Integration>[] | null | undefined): Integration[] {
   if (!Array.isArray(lista)) return [];
-  const salida: Integracion[] = [];
-  for (const bruta of lista) {
-    const integracion = normalizarIntegracion(bruta);
+  const salida: Integration[] = [];
+  for (const grossTotal of lista) {
+    const integracion = normalizeIntegration(grossTotal);
     if (!integracion.id) continue;
     salida.push(integracion);
   }
@@ -93,7 +93,7 @@ export function normalizarIntegraciones(lista: Partial<Integracion>[] | null | u
 }
 
 /** Los países que hay en la lista (sin repetir, en el orden en que aparecen). */
-export function paisesPresentes(lista: Integracion[]): string[] {
+export function presentCountries(lista: Integration[]): string[] {
   const salida: string[] = [];
   for (const integracion of lista) {
     if (!integracion.pais) continue;
@@ -104,7 +104,7 @@ export function paisesPresentes(lista: Integracion[]): string[] {
 }
 
 /** Las categorías que hay en la lista (sin repetir, en el orden en que aparecen). */
-export function categoriasPresentes(lista: Integracion[]): string[] {
+export function categoriesPresent(lista: Integration[]): string[] {
   const salida: string[] = [];
   for (const integracion of lista) {
     if (!integracion.categoria) continue;
@@ -115,7 +115,7 @@ export function categoriasPresentes(lista: Integracion[]): string[] {
 }
 
 /** Los estados que hay en la lista (sin repetir, en el orden en que aparecen). */
-export function estadosPresentes(lista: Integracion[]): string[] {
+export function statesPresent(lista: Integration[]): string[] {
   const salida: string[] = [];
   for (const integracion of lista) {
     if (!integracion.estado) continue;
@@ -126,17 +126,17 @@ export function estadosPresentes(lista: Integracion[]): string[] {
 }
 
 /** El filtro vacío (el que deja ver todo). */
-export function filtroVacio(): FiltroIntegraciones {
+export function filterEmpty(): FilterIntegrations {
   return { pais: '', categoria: '', estado: '' };
 }
 
 /** `true` cuando el filtro deja ver todo (no hay nada filtrado). */
-export function sinFiltro(filtro: FiltroIntegraciones): boolean {
+export function withoutFilter(filtro: FilterIntegrations): boolean {
   return !filtro.pais && !filtro.categoria && !filtro.estado;
 }
 
 /** Las integraciones que pasan el filtro (país, categoría y estado). */
-export function filtrarIntegraciones(lista: Integracion[], filtro: FiltroIntegraciones): Integracion[] {
+export function filterIntegrations(lista: Integration[], filtro: FilterIntegrations): Integration[] {
   const pais = limpio(filtro?.pais);
   const categoria = limpio(filtro?.categoria);
   const estado = limpio(filtro?.estado);
@@ -149,27 +149,27 @@ export function filtrarIntegraciones(lista: Integracion[], filtro: FiltroIntegra
 }
 
 /** La integración que hay en la lista por su id (`null` si no está). */
-export function integracionPorId(lista: Integracion[], id: string): Integracion | null {
+export function integrationById(lista: Integration[], id: string): Integration | null {
   return lista.find((integracion) => integracion.id === id) ?? null;
 }
 
 /** El nombre del país (el código si no se conoce). */
-export function etiquetaDePais(pais: string): string {
+export function CountryLabel(pais: string): string {
   const codigo = limpio(pais).toUpperCase();
   if (!codigo) return '';
   return PAISES[codigo] ?? codigo;
 }
 
 /** El nombre de la categoría (la categoría si no se conoce). */
-export function etiquetaDeCategoria(categoria: string): string {
+export function CategoryLabel(categoria: string): string {
   const clave = limpio(categoria).toLowerCase();
   if (!clave) return '';
-  return CATEGORIAS[clave] ?? clave.charAt(0).toUpperCase() + clave.slice(1);
+  return Categories[clave] ?? clave.charAt(0).toUpperCase() + clave.slice(1);
 }
 
 /** El nombre del estado (el estado si no se conoce). */
-export function etiquetaDeEstado(estado: string): string {
+export function StateLabel(estado: string): string {
   const clave = limpio(estado).toLowerCase();
   if (!clave) return '';
-  return ESTADOS[clave] ?? clave.charAt(0).toUpperCase() + clave.slice(1);
+  return States[clave] ?? clave.charAt(0).toUpperCase() + clave.slice(1);
 }

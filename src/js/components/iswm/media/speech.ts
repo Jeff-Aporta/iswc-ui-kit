@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/media/speech.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { type SpeechRecognitionEvent, type SpeechRecognitionErrorEvent, type SpeechRecognitionInstance, type SpeechRecognitionCtor, type SpeechEventos } from './schemas.ts';
+import { type SpeechRecognitionEvent, type SpeechRecognitionErrorEvent, type SpeechRecognitionInstance, type SpeechRecognitionCtor, type SpeechEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -22,7 +22,7 @@ import css from 'iswc:css';
 
 // Tipos de la Web Speech API: no están en lib.dom.d.ts (Chromium/webkit las
 // expone bajo `webkitSpeechRecognition` y en Firefox detrás de flag). Declaramos
-// sólo el subset que el componente usa para que `rec.lang = 'es-ES'` typecheckee.
+// sólo el subset que el componente usa para que `rec.lang = 'es-Is'` typecheckee.
 
 declare global {
   // Los constructores cuelgan de la ventana: se declaran como variables globales
@@ -52,7 +52,7 @@ declare global {
 
   class IswcSpeech extends IswcElement {
     static override tag = 'iswc-speech';
-    declare static events: SpeechEventos;
+    declare static events: SpeechEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
     static override observed = ['lang', 'text'];

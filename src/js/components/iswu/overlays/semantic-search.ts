@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/overlays/semantic-search.md
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
-import { SemanticSearchPropsSchema, type SemanticComando, type SemanticPaletaEl, type SemanticSearchProps } from './schemas.ts';
+import { SemanticSearchPropsSchema, type SemanticComando, type SemanticPalette, type SemanticSearchProps } from './schemas.ts';
 import './command-palette.js';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
@@ -16,7 +16,7 @@ import css from 'iswc:css';
  * CSS parts: abrir, texto, atajo.
  */
 
-const INICIAL: SemanticSearchProps = {
+const Initial: SemanticSearchProps = {
   comandos: [],
   ranker: null,
   buscar: null,
@@ -26,7 +26,7 @@ const INICIAL: SemanticSearchProps = {
   hotkey: 'mod+k',
   placeholder: 'Busca lo que necesitas…',
   vacio: 'Nada coincide. Prueba con otras palabras.',
-  maxResultados: 10,
+  maxResults: 10,
 };
 
 /** Coincidencia léxica: el respaldo cuando hay `buscar` pero no `ranker`. */
@@ -36,14 +36,14 @@ class IswcSemanticSearch extends PropsElement<SemanticSearchProps> {
   static override tag = 'iswc-semantic-search';
   static override css = css;
   static override deps = ['iswc-button', 'iswc-icon'];
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #root: ShadowRoot;
   #abrir: HTMLElement | null = null;
-  #paleta: SemanticPaletaEl | null = null;
+  #paleta: SemanticPalette | null = null;
 
   constructor() {
-    super(INICIAL, SemanticSearchPropsSchema.partial());
+    super(Initial, SemanticSearchPropsSchema.partial());
     this.#root = this.shadowRoot!;
   }
 
@@ -52,20 +52,20 @@ class IswcSemanticSearch extends PropsElement<SemanticSearchProps> {
 
   #ordenar = async (q: string, comandos: SemanticComando[]): Promise<SemanticComando[]> => {
     const { ranker, buscar } = this.props;
-    const [ordenados, extra] = await Promise.all([
+    const [ordered, extra] = await Promise.all([
       ranker ? Promise.resolve(ranker(q, comandos)).catch(() => []) : comandos.filter((c) => coincide(c, q)),
       buscar ? buscar(q).catch(() => []) : [],
     ]);
-    return [...ordenados, ...extra];
+    return [...ordered, ...extra];
   };
 
   /** La paleta lee sus comandos al conectarse, de un `<script type="application/json">` (texto plano: sin escapar como HTML). */
-  #crearPaleta(): SemanticPaletaEl {
-    const { comandos, hotkey, placeholder, vacio, maxResultados } = this.props;
+  #createPalette(): SemanticPalette {
+    const { comandos, hotkey, placeholder, vacio, maxResults } = this.props;
     const datos = document.createElement('script');
     datos.type = 'application/json';
     datos.textContent = JSON.stringify(comandos);
-    const paleta = crearNodo('iswc-command-palette', { hotkey, placeholder, 'max-results': maxResultados, 'empty-text': vacio }, datos) as SemanticPaletaEl;
+    const paleta = crearNodo('iswc-command-palette', { hotkey, placeholder, 'max-results': maxResults, 'empty-text': vacio }, datos) as SemanticPalette;
     paleta.ranker = this.#ordenar;
     return paleta;
   }
@@ -85,7 +85,7 @@ class IswcSemanticSearch extends PropsElement<SemanticSearchProps> {
     this.#abrir?.remove();
     this.#paleta?.remove();
     this.#abrir = abrir;
-    this.#paleta = this.#crearPaleta();
+    this.#paleta = this.#createPalette();
     this.#root.append(abrir, this.#paleta);
   }
 }

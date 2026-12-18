@@ -12,8 +12,8 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, rel)).catch(() => null);
+const Root = Deno.cwd();
+const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(Root, rel)).catch(() => null);
 
 export default definirPruebas([
   {
@@ -23,7 +23,7 @@ export default definirPruebas([
       expect('el tag está en APP_TAGS', APP_TAGS.includes('iswc-floor-plan'), 'no está en APP_TAGS');
       expect('el tag tiene ruta publicada', RUTAS['iswc-floor-plan'] === 'js/components/iswu/layout/floor-plan', `ruta=${RUTAS['iswc-floor-plan']}`);
       for (const ext of ['ts', 'scss', 'md', 'json']) {
-        expect(`floor-plan.${ext}`, existsSync(join(RAIZ, 'src/js/components/iswu/layout', `floor-plan.${ext}`)), 'no existe');
+        expect(`floor-plan.${ext}`, existsSync(join(Root, 'src/js/components/iswu/layout', `floor-plan.${ext}`)), 'no existe');
       }
       const catalogo = await leer('view/demo/manifest.json');
       expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-floor-plan'), 'falta en view/demo/manifest.json');
@@ -49,7 +49,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       const ts = (await leer('src/js/components/iswu/layout/floor-plan.ts')) ?? '';
-      expect('el filtro filtra por sector', ts.includes('m.sector === this.filtroSector'), 'el filtro no filtra por sector');
+      expect('el filtro filtra por sector', ts.includes('m.sector === this.filterSector'), 'el filtro no filtra por sector');
       expect('el filtro avisa', ts.includes("'iswc-floor-plan-filter'"), 'no avisa del filtro');
       expect('el resumen lo dice (aria-live)', ts.includes('aria-live="polite"'), 'el resumen no lo dice');
     },
@@ -61,7 +61,7 @@ export default definirPruebas([
       const ts = (await leer('src/js/components/iswu/layout/floor-plan.ts')) ?? '';
       expect('el motor se pide por el alias del import map', ts.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la entidad son las mesas', ts.includes("plural: 'mesas'"), 'no declara la entidad de las mesas');
-      expect('guarda la posición y el estado', ts.includes('actualizar(ENTIDAD_MESAS.plural'), 'no guarda la posición');
+      expect('guarda la posición y el estado', ts.includes('actualizar(ENTITY_TABLES.plural'), 'no guarda la posición');
       expect('no hay mocks sueltos', !ts.includes('localStorage.setItem') && !ts.includes('Math.random()'), 'hay datos sueltos que no son del motor');
     },
   },

@@ -30,8 +30,8 @@ function estado(): Promise<Record<string, { padre: string | null; estado: string
     const info: Record<string, { padre: string | null; estado: string | null; chip: string | null }> = {};
     for (const item of items) {
       const id = item.getAttribute('id') ?? '';
-      const padreEl = item.parentElement;
-      const padre = padreEl && padreEl.tagName.toLowerCase() === 'iswc-tree-item' ? padreEl.getAttribute('id') : null;
+      const parentNode = item.parentElement;
+      const padre = parentNode && parentNode.tagName.toLowerCase() === 'iswc-tree-item' ? parentNode.getAttribute('id') : null;
       const chip = item.querySelector('iswc-tag');
       info[id] = { padre, estado: item.getAttribute('data-estado'), chip: chip?.textContent?.trim() ?? null };
     }
@@ -40,7 +40,7 @@ function estado(): Promise<Record<string, { padre: string | null; estado: string
 }
 
 /** Espera a que el arbol este pintado. */
-async function esperarArbol(): Promise<void> {
+async function waitTree(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-app-ready'), null, { timeout: 20_000 });
   await pagina!.waitForFunction(() => {
     const vista = document.querySelector('iswc-tree-view');
@@ -75,7 +75,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await pagina!.reload({ waitUntil: 'load' });
-      await esperarArbol();
+      await waitTree();
       const estadoTras = await estado();
       expect('la mesa 1 sigue en la barra tras recargar', estadoTras['m1']?.padre === 'barra', `padre: ${estadoTras['m1']?.padre}`);
       expect('la mesa 1 sigue ocupada tras recargar', estadoTras['m1']?.estado === 'ocupada', `estado: ${estadoTras['m1']?.estado}`);
@@ -87,7 +87,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarArbol();
+    await waitTree();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

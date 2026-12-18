@@ -5,7 +5,7 @@ import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type SegmentCriterion, type SegmentGroup, type SegmentPickerEventos, type SegmentSegment, type SegmentSelection } from './schemas.ts';
+import { type SegmentCriterion, type SegmentGroup, type SegmentPickerEvents, type SegmentSegment, type SegmentSelection } from './schemas.ts';
 import {
   CRITERIOS,
   criterionOf,
@@ -77,7 +77,7 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** The customer groups (the same entity the testing page seeds). */
-  const ENTIDAD_GRUPOS = {
+  const ENTITY_GROUPS = {
     plural: 'grupo_cliente',
     singular: 'grupo_cliente',
     schema: {
@@ -91,7 +91,7 @@ import css from 'iswc:css';
   };
 
   /** The segments (the same entity the testing page seeds). */
-  const ENTIDAD_SEGMENTOS = {
+  const ENTITY_SEGMENTS = {
     plural: 'segmento',
     singular: 'segmento',
     schema: {
@@ -104,17 +104,17 @@ import css from 'iswc:css';
   };
 
   /** The entities the piece reads (the same ones the testing page declares). */
-  const ENTIDADES = [ENTIDAD_GRUPOS, ENTIDAD_SEGMENTOS];
+  const Entities = [ENTITY_GROUPS, ENTITY_SEGMENTS];
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcSegmentPicker extends IswcFormControl {
     static override tag = 'iswc-segment-picker';
-    declare static events: SegmentPickerEventos;
+    declare static events: SegmentPickerEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -149,7 +149,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #loading = false;
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** The value, the criterion and the search of the first paint (what `restablecer` restores). */
     #initialValue = '';
@@ -253,7 +253,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const segmentos = filterSegments(this.#segmentos, this.search);
       const seleccion = this.selection;
       const detalle = seleccion?.criterion ?? '';
-      const criterioTexto = detalle
+      const criterionText = detalle
         ? `${this.t('criterionOf')} ${this.#criterionLabel(criterio)} · ${detalle}`
         : `${this.t('criterionOf')} ${this.#criterionLabel(criterio)}`;
       return html`
@@ -264,7 +264,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             ${this.#criterionTemplate('segmento')}
             ${this.#criterionTemplate(NO_INCLUSIVO)}
           </fieldset>
-          <p class="criterion" part="criterion" role="status" aria-live="polite">${criterioTexto}</p>
+          <p class="criterion" part="criterion" role="status" aria-live="polite">${criterionText}</p>
           <p class="selection" part="selection">${this.t('audienceOf')} ${seleccion?.name || this.t('noSelection')}</p>
           ${criterio === NO_INCLUSIVO
             ? html`<p class="note" part="note">${this.t('noneNote')}</p>`
@@ -468,12 +468,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.solicitarRender();
       try {
         const [grupos, segmentos] = await Promise.all([
-          motor.listar(ENTIDAD_GRUPOS.plural),
-          motor.listar(ENTIDAD_SEGMENTOS.plural),
+          motor.listar(ENTITY_GROUPS.plural),
+          motor.listar(ENTITY_SEGMENTS.plural),
         ]);
         if (grupos.length || segmentos.length) {
-          this.#grupos = grupos.map((fila: Fila) => groupOfRow(fila));
-          this.#segmentos = segmentos.map((fila: Fila) => segmentOfRow(fila));
+          this.#grupos = grupos.map((fila: Row) => groupOfRow(fila));
+          this.#segmentos = segmentos.map((fila: Row) => segmentOfRow(fila));
           this.#fromDatabase = true;
         }
       } catch {
@@ -503,12 +503,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the piece keeps the properties). */
-    async #openMotor(): Promise<Motor | null> {
+    async #openMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: ENTIDADES });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: Entities });
         await motor.abrir();
         return motor;
       } catch {

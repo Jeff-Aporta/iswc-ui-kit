@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { type TextEditorEventos, type TextEditorOpts } from '../schemas.ts';
+import { type TextEditorEvents, type TextEditorOpts } from '../schemas.ts';
 
 /**
  * Fábrica del EDITOR DE TEXTO (grupo 16 del plan del ecosistema).
@@ -28,14 +28,14 @@ export const OBSERVED_TEXT_EDITOR: readonly string[] = [
 export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof HTMLElement {
   const OBSERVED: readonly string[] = OBSERVED_TEXT_EDITOR;
 
-  type Contexto = 'inline' | 'file';
+  type Context = 'inline' | 'file';
   type Estado = 'idle' | 'editing' | 'saved' | 'cancelled';
 
-  const ESTADOS: string[] = ['idle', 'editing', 'saved', 'cancelled'];
+  const States: string[] = ['idle', 'editing', 'saved', 'cancelled'];
 
   class IswcTextEditor extends IswcReactive {
     static override tag = tag;
-    declare static events: TextEditorEventos;
+    declare static events: TextEditorEvents;
     static override css = css;
     static override observed = OBSERVED;
 
@@ -56,7 +56,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
       this.#mounted = true;
       this.#render();
       if (this.#fichero) {
-        this.#sincronizarAlto();
+        this.#syncHeight();
         this.#cargar();
       }
       this.#sync();
@@ -69,20 +69,20 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
 
     override attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void {
       if (!this.#mounted || oldVal === newVal) return;
-      if (name === 'value') { this.#pintarValor(); this.#sync(); return; }
+      if (name === 'value') { this.#paintValue(); this.#sync(); return; }
       if (name === 'mode' || name === 'rows' || name === 'max-rows' || name === 'maxlength' || name === 'placeholder') {
         this.#render();
         this.#sync();
       }
       if (name === 'disabled' || name === 'readonly') this.#syncDisabled();
       if (name === 'src' || name === 'content') { if (this.#fichero) this.#cargar(); }
-      if (name === 'height') this.#sincronizarAlto();
+      if (name === 'height') this.#syncHeight();
     }
 
     /* ── API ──────────────────────────────────────────────────────────── */
 
     /** El contexto del editor: `inline` (por defecto) o `file`. Lo fija la fabrica. */
-    get context(): Contexto { return context; }
+    get context(): Context { return context; }
 
     /** La URL del texto (contexto `file`). */
     get src(): string | null { return this.getAttribute('src'); }
@@ -200,7 +200,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
     }
 
     /** El texto inicial del contexto de fichero: `content` gana sobre `value`. */
-    #textoInicial(): string {
+    #textInitial(): string {
       const content = this.getAttribute('content');
       if (content != null && content !== '') return content;
       return this.getAttribute('value') ?? '';
@@ -208,7 +208,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
 
     /** Pinta el editor del contexto que toca. */
     #render(): void {
-      if (this.#fichero) { this.#renderFichero(); return; }
+      if (this.#fichero) { this.#renderFile(); return; }
       this.#renderInline();
     }
 
@@ -267,7 +267,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
     }
 
     /** Contexto de fichero: el `textarea` de alto completo, siempre editable. */
-    #renderFichero(): void {
+    #renderFile(): void {
       const placeholder = this.getAttribute('placeholder') || '';
       const disabled = this.hasAttribute('disabled');
       const readonly = this.hasAttribute('readonly');
@@ -295,7 +295,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
 
       const ta = this.shadowRoot!.querySelector<HTMLTextAreaElement>('textarea');
       if (!ta) return;
-      ta.value = this.#textoInicial();
+      ta.value = this.#textInitial();
       ta.addEventListener('input', () => {
         emit(this, 'iswc-change', { value: ta.value });
       });
@@ -303,15 +303,15 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
     }
 
     /** Pinta el texto en el editor (el contexto en línea lo muestra en el `display`). */
-    #pintarValor(): void {
+    #paintValue(): void {
       const input = this.shadowRoot!.querySelector<HTMLInputElement | HTMLTextAreaElement>('input,textarea');
       if (!input) return;
-      const texto = this.#fichero ? this.#textoInicial() : this.value;
+      const texto = this.#fichero ? this.#textInitial() : this.value;
       if (input.value !== texto) input.value = texto;
     }
 
     /** El alto del editor de fichero: el atributo `height` llega al token que usa la hoja. */
-    #sincronizarAlto(): void {
+    #syncHeight(): void {
       const alto = this.getAttribute('height');
       if (alto) this.style.setProperty('--iswc-file-height', alto);
       else this.style.removeProperty('--iswc-file-height');
@@ -322,7 +322,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
       const gen = ++this.#gen;
       const src = this.getAttribute('src');
       if (!src) return;
-      if (this.#textoInicial() !== '') return;
+      if (this.#textInitial() !== '') return;
       try {
         const r = await fetch(src);
         if (!r.ok) {
@@ -333,7 +333,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
         const texto = await r.text();
         if (gen !== this.#gen) return;
         this.setAttribute('content', texto);
-        this.#pintarValor();
+        this.#paintValue();
         emit(this, 'iswc-load', { bytes: texto.length });
       } catch (e) {
         if (gen !== this.#gen) return;
@@ -346,7 +346,7 @@ export function defineTextEditor({ tag, css, context }: TextEditorOpts): typeof 
       // Los estados son excluyentes: limpiar todos antes de marcar el activo,
       // si no `editing` sobrevive a `save()` y el selector :state(editing)
       // queda pegado.
-      for (const candidate of ESTADOS) {
+      for (const candidate of States) {
         this.estado(candidate, candidate === name);
       }
       this.#syncStateClass();

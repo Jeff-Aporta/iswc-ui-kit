@@ -4,20 +4,20 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type Reserva } from '../forms/schemas.ts';
-import { type ReservationBoardEventos } from './schemas.ts';
-import { guardarEstadoReserva, leerReservas } from '../forms/utils/full-calendar-reservations.js';
+import { type Reservation } from '../forms/schemas.ts';
+import { type ReservationBoardEvents } from './schemas.ts';
+import { saveStateReservation, readReservations } from '../forms/utils/full-calendar-reservations.js';
 import {
-  conEstado,
-  estadosPresentes,
-  etiquetaDeEstado,
-  fechaDeHoy,
-  filtrarPorEstado,
-  filtrarPorTurno,
-  formateaFecha,
-  ordenarPorHora,
-  reservasDeFecha,
-  turnosPresentes,
+  withState,
+  statesPresent,
+  StateLabel,
+  TodayDate,
+  filterByState,
+  filterByShift,
+  formatsDate,
+  sortByTime,
+  DateReservations,
+  shiftsPresent,
 } from './utils/reservation-board.js';
 import css from 'iswc:css';
 
@@ -72,7 +72,7 @@ import css from 'iswc:css';
     personas: (cuantas: number) => `${cuantas} ${cuantas === 1 ? 'persona' : 'personas'}`,
     resumen: (visibles: number, total: number) => `${visibles} de ${total} reservas`,
     abrirReserva: (cliente: string, hora: string) => `Abrir la ficha de ${cliente} (${hora})`,
-    fichaTitulo: 'Ficha de la reserva',
+    cardTitle: 'Ficha de la reserva',
     cliente: 'Cliente',
     fecha: 'Fecha',
     hora: 'Hora',
@@ -81,13 +81,13 @@ import css from 'iswc:css';
     cerrarFicha: 'Cerrar la ficha',
     confirmar: 'Confirmar',
     cancelar: 'Cancelar la reserva',
-    reservaConfirmada: 'Reserva confirmada',
-    reservaCancelada: 'Reserva cancelada',
+    reservationConfirmed: 'Reserva confirmada',
+    reservationCancelled: 'Reserva cancelada',
   });
 
   class IswcReservationBoard extends IswcReactive {
     static override tag = 'iswc-reservation-board';
-    declare static events: ReservationBoardEventos;
+    declare static events: ReservationBoardEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -104,10 +104,10 @@ import css from 'iswc:css';
     @prop() accessor filtroTurno = '';
 
     /** Las reservas (la semilla cuando la base de datos está vacía). */
-    @prop({ type: 'json', reflect: false }) accessor reservas: Partial<Reserva>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor reservas: Partial<Reservation>[] = [];
 
     /** Las reservas que se guardan (el modelo). */
-    #reservas: Reserva[] = [];
+    #reservas: Reservation[] = [];
 
     /** El id de la reserva abierta (la ficha). */
     #seleccion = '';
@@ -131,58 +131,58 @@ import css from 'iswc:css';
 
     override actualizado(): void {
       this.estado('loading', this.#cargando);
-      this.estado('empty', this.reservasVisibles.length === 0);
+      this.estado('empty', this.reservationsVisible.length === 0);
       this.estado('selected', !!this.#seleccion);
     }
 
     /** Las reservas de la semilla cambian: se repinta la agenda. */
     @watch('reservas')
-    onReservasChanged(): void {
+    onReservationsChanged(): void {
       if (this.#desdeBase) return;
-      this.#aplicarSemilla();
+      this.#applySeed();
     }
 
     /** El día cambia: se repinta la agenda (y se cierra la ficha de otro día). */
     @watch('fecha')
-    onFechaChanged(): void {
-      this.#cerrarSilencioso();
+    onDateChanged(): void {
+      this.#closeSilent();
       this.solicitarRender();
     }
 
     /** El filtro por estado cambia: se repinta la agenda. */
     @watch('filtroEstado')
-    onFiltroEstadoChanged(): void {
+    onFilterStateChanged(): void {
       this.solicitarRender();
     }
 
     /** El filtro por turno cambia: se repinta la agenda. */
     @watch('filtroTurno')
-    onFiltroTurnoChanged(): void {
+    onFilterShiftChanged(): void {
       this.solicitarRender();
     }
 
     // ---- public API --------------------------------------------------------
 
     /** Las reservas del día (antes del filtro). */
-    get reservasDelDia(): Reserva[] {
-      return ordenarPorHora(reservasDeFecha(this.#reservas, this.#dia()));
+    get DayReservations(): Reservation[] {
+      return sortByTime(DateReservations(this.#reservas, this.#dia()));
     }
 
     /** Las reservas del día que pasan el filtro. */
-    get reservasVisibles(): Reserva[] {
-      const porEstado = filtrarPorEstado(this.reservasDelDia, this.filtroEstado);
-      return filtrarPorTurno(porEstado, this.filtroTurno);
+    get reservationsVisible(): Reservation[] {
+      const byState = filterByState(this.DayReservations, this.filtroEstado);
+      return filterByShift(byState, this.filtroTurno);
     }
 
     /** La reserva abierta (la ficha). */
-    get ficha(): Reserva | null {
+    get ficha(): Reservation | null {
       if (!this.#seleccion) return null;
       return this.#reservas.find((reserva) => reserva.id === this.#seleccion) ?? null;
     }
 
     /** Cuántas reservas hay en el día. */
     get total(): number {
-      return this.reservasDelDia.length;
+      return this.DayReservations.length;
     }
 
     /** El día que se ve (el de `fecha` o, si está vacío, hoy). */
@@ -206,24 +206,32 @@ import css from 'iswc:css';
     cerrarFicha(): void {
       const id = this.#seleccion;
       if (!id) return;
-      this.#cerrarSilencioso();
+      this.#closeSilent();
       this.emit('iswc-reservation-close', { id });
     }
 
     /** Cambia el estado de una reserva (y lo guarda en la base de datos del navegador). */
-    cambiarEstado(id: string, estado: string): void {
+    /**
+     * @deprecated Renombrado a `changeState` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get cambiarEstado(): typeof this.changeState {
+      return this.changeState.bind(this);
+    }
+
+    changeState(id: string, estado: string): void {
       if (!id || !estado) return;
-      this.#reservas = conEstado(this.#reservas, id, estado);
+      this.#reservas = withState(this.#reservas, id, estado);
       this.solicitarRender();
       this.emit('iswc-reservation-change', { id, estado });
       if (!this.base) return;
-      void guardarEstadoReserva(this.base, id, estado);
+      void saveStateReservation(this.base, id, estado);
     }
 
     // ---- view ---------------------------------------------------------------
 
     override render(): Resultado | null {
-      const visibles = this.reservasVisibles;
+      const visibles = this.reservationsVisible;
       const ficha = this.ficha;
       const dia = this.#dia();
       return html`
@@ -242,7 +250,7 @@ import css from 'iswc:css';
                 @change=${(evento: Event): void => { this.filtroEstado = (evento.target as HTMLSelectElement).value; }}
               >
                 <option value="">${this.t('todos')}</option>
-                ${repetir(estadosPresentes(this.reservasDelDia), (estado: string) => estado, (estado: string) => html`<option value=${estado}>${etiquetaDeEstado(estado)}</option>`)}
+                ${repetir(statesPresent(this.DayReservations), (estado: string) => estado, (estado: string) => html`<option value=${estado}>${StateLabel(estado)}</option>`)}
               </select>
             </label>
             <label class="filtro" part="filtro">
@@ -254,13 +262,13 @@ import css from 'iswc:css';
                 @change=${(evento: Event): void => { this.filtroTurno = (evento.target as HTMLSelectElement).value; }}
               >
                 <option value="">${this.t('todos')}</option>
-                ${repetir(turnosPresentes(this.reservasDelDia), (turno: string) => turno, (turno: string) => html`<option value=${turno}>${turno}</option>`)}
+                ${repetir(shiftsPresent(this.DayReservations), (turno: string) => turno, (turno: string) => html`<option value=${turno}>${turno}</option>`)}
               </select>
             </label>
-            <p class="fecha" part="fecha">${formateaFecha(dia, this.locale)}</p>
+            <p class="fecha" part="fecha">${formatsDate(dia, this.locale)}</p>
           </div>
           <ul class="lista" part="lista">
-            ${repetir(visibles, (reserva: Reserva) => reserva.id, (reserva: Reserva) => this.#fila(reserva))}
+            ${repetir(visibles, (reserva: Reservation) => reserva.id, (reserva: Reservation) => this.#fila(reserva))}
           </ul>
           <p class="vacio" part="vacio" ?hidden=${visibles.length > 0}>${this.t('sinReservas')}</p>
           ${ficha ? this.#ficha(ficha) : ''}
@@ -270,7 +278,7 @@ import css from 'iswc:css';
     // ---- private ------------------------------------------------------------
 
     /** Una reserva de la lista (la fila). */
-    #fila(reserva: Reserva): Resultado {
+    #fila(reserva: Reservation): Resultado {
       const estado = (reserva.estado ?? '').trim();
       const cliente = (reserva.cliente ?? '').trim() || this.t('sinCliente');
       const hora = (reserva.hora ?? '').trim();
@@ -289,13 +297,13 @@ import css from 'iswc:css';
             <span class="fila-cliente" part="fila-cliente">${cliente}</span>
             <span class="fila-mesa" part="fila-mesa">${mesa}</span>
             <span class="fila-personas" part="fila-personas">${personas ? this.t('personas', personas) : ''}</span>
-            <span class="fila-estado" part="fila-estado" data-estado=${estado}>${etiquetaDeEstado(estado)}</span>
+            <span class="fila-estado" part="fila-estado" data-estado=${estado}>${StateLabel(estado)}</span>
           </button>
         </li>`;
     }
 
     /** La ficha de la reserva abierta. */
-    #ficha(reserva: Reserva): Resultado {
+    #ficha(reserva: Reservation): Resultado {
       const estado = (reserva.estado ?? '').trim();
       const cliente = (reserva.cliente ?? '').trim() || this.t('sinCliente');
       const confirmada = estado.toLowerCase() === 'confirmada';
@@ -313,11 +321,11 @@ import css from 'iswc:css';
           </header>
           <dl class="ficha-datos" part="ficha-datos">
             ${this.#dato(this.t('cliente'), cliente)}
-            ${this.#dato(this.t('fecha'), formateaFecha(reserva.fecha ?? '', this.locale) || this.t('sinDato'))}
+            ${this.#dato(this.t('fecha'), formatsDate(reserva.fecha ?? '', this.locale) || this.t('sinDato'))}
             ${this.#dato(this.t('hora'), (reserva.hora ?? '').trim() || this.t('sinDato'))}
             ${this.#dato(this.t('mesa'), (reserva.mesa ?? '').trim() || this.t('sinDato'))}
             ${this.#dato(this.t('turno'), (reserva.turno ?? '').trim() || this.t('sinDato'))}
-            ${this.#dato(this.t('estado'), etiquetaDeEstado(estado) || this.t('sinDato'))}
+            ${this.#dato(this.t('estado'), StateLabel(estado) || this.t('sinDato'))}
             ${this.#dato(this.t('personasEtiqueta'), reserva.personas ? this.t('personas', reserva.personas) : this.t('sinDato'))}
           </dl>
           ${reserva.notas ? html`<p class="ficha-notas" part="ficha-notas">${reserva.notas}</p>` : ''}
@@ -327,13 +335,13 @@ import css from 'iswc:css';
               part="ficha-accion"
               type="button"
               ?disabled=${confirmada}
-              @click=${(): void => this.cambiarEstado(reserva.id, 'confirmada')}
+              @click=${(): void => this.changeState(reserva.id, 'confirmada')}
             >${this.t('confirmar')}</button>
             <button
               class="ficha-accion"
               part="ficha-accion"
               type="button"
-              @click=${(): void => this.cambiarEstado(reserva.id, 'cancelada')}
+              @click=${(): void => this.changeState(reserva.id, 'cancelada')}
             >${this.t('cancelar')}</button>
           </div>
         </section>`;
@@ -350,11 +358,11 @@ import css from 'iswc:css';
 
     /** El día que se ve (el de `fecha` o, si está vacío, hoy). */
     #dia(): string {
-      return this.fecha.trim() || fechaDeHoy();
+      return this.fecha.trim() || TodayDate();
     }
 
     /** Cierra la ficha sin avisar (para cuando cambia el día). */
-    #cerrarSilencioso(): void {
+    #closeSilent(): void {
       this.#seleccion = '';
       this.solicitarRender();
     }
@@ -363,12 +371,12 @@ import css from 'iswc:css';
 
     /** Lee la base de datos del navegador (si no hay, se queda con la semilla). */
     async #leer(): Promise<void> {
-      const filas = this.base ? await leerReservas(this.base) : [];
+      const filas = this.base ? await readReservations(this.base) : [];
       if (filas.length) {
         this.#reservas = filas;
         this.#desdeBase = true;
       } else {
-        this.#aplicarSemilla();
+        this.#applySeed();
       }
       this.#cargando = false;
       this.solicitarRender();
@@ -376,7 +384,7 @@ import css from 'iswc:css';
     }
 
     /** Se queda con las reservas de la propiedad (la semilla). */
-    #aplicarSemilla(): void {
+    #applySeed(): void {
       this.#reservas = this.reservas.map((reserva) => ({
         id: String(reserva.id ?? ''),
         fecha: String(reserva.fecha ?? ''),

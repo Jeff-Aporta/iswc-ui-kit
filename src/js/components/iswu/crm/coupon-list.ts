@@ -4,22 +4,22 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type CanjeFila, type CouponFila, type CouponFiltros, type CouponListEventos } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { type RedemptionRow, type CouponRow, type CouponFilter, type CouponListEvents } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
 import { ENTIDAD_CANJES, ENTIDAD_CUPONES } from './utils/coupons.js';
 import {
-  canjesDe,
-  estadoDe,
-  estadosDe,
-  filtrarCupones,
-  filtrosActivos,
-  hoyDe,
-  normalizarCanjes,
-  normalizarCupones,
-  normalizarFiltros,
-  ordenarPorCodigo,
-  usosDe,
-  vigenciaDe,
+  redemptionsOf,
+  ofState,
+  statesOf,
+  filterCoupons,
+  filterActive,
+  todayOf,
+  normalizeRedemptions,
+  normalizeCoupons,
+  normalizeFilter,
+  sortByCode,
+  usesOf,
+  validityOf,
 } from './utils/coupon-list.js';
 import css from 'iswc:css';
 
@@ -93,14 +93,14 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Una fila de la base de datos del navegador (una fila viene como un objeto plano). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcCouponList extends IswcReactive {
     static override tag = 'iswc-coupon-list';
-    declare static events: CouponListEventos;
+    declare static events: CouponListEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -108,10 +108,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ vacio: true }) accessor base = 'iswc-coupon-list';
 
     /** Los cupones (la semilla cuando la base esta vacia). */
-    @prop({ type: 'json', reflect: false }) accessor coupons: Partial<CouponFila>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor coupons: Partial<CouponRow>[] = [];
 
     /** Los canjes (la semilla cuando la base esta vacia). */
-    @prop({ type: 'json', reflect: false }) accessor redemptions: Partial<CanjeFila>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor redemptions: Partial<RedemptionRow>[] = [];
 
     /** El estado que se ve (vacio = todos). */
     @prop({ attr: 'estado' }) accessor filtroEstado = '';
@@ -138,13 +138,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop() accessor hoy = '';
 
     /** Todos los cupones (sin filtros). */
-    #filas: CouponFila[] = [];
+    #filas: CouponRow[] = [];
 
     /** Los cupones que se ven (con los filtros aplicados). */
-    #visibles: CouponFila[] = [];
+    #visibles: CouponRow[] = [];
 
     /** Los canjes (el historial de canje de los cupones). */
-    #canjes: CanjeFila[] = [];
+    #canjes: RedemptionRow[] = [];
 
     /** Si los datos vienen de la base de datos (entonces las propiedades no los cambian). */
     #fromDatabase = false;
@@ -153,10 +153,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #leyendo = false;
 
     /** El motor de la base de datos del navegador. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** El id del nodo que tenia el foco antes de pintar (para devolverlo). */
-    #focoId = '';
+    #focusId = '';
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -170,36 +170,36 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     override actualizado(): void {
       this.estado('loading', this.#leyendo);
       this.estado('empty', this.vacio);
-      this.estado('filtered', filtrosActivos(this.#filtrosActuales()));
-      this.#devolverFoco();
+      this.estado('filtered', filterActive(this.#filterCurrent()));
+      this.#returnFocus();
     }
 
     /** Los cupones de la propiedad cambian: se ven (si la base no los tiene). */
     @watch('coupons')
     onCouponsChanged(): void {
       if (this.#fromDatabase) return;
-      this.#filas = ordenarPorCodigo(normalizarCupones(this.coupons as unknown as Fila[]));
-      this.#recalcular(false);
+      this.#filas = sortByCode(normalizeCoupons(this.coupons as unknown as Row[]));
+      this.#recalculate(false);
     }
 
     /** Los canjes de la propiedad cambian: se ven (si la base no los tiene). */
     @watch('redemptions')
     onRedemptionsChanged(): void {
       if (this.#fromDatabase) return;
-      this.#canjes = normalizarCanjes(this.redemptions as unknown as Fila[]);
-      this.#recalcular(false);
+      this.#canjes = normalizeRedemptions(this.redemptions as unknown as Row[]);
+      this.#recalculate(false);
     }
 
     /** El filtro por estado cambia: se vuelve a pintar la lista. */
     @watch('filtroEstado')
-    onFiltroEstadoChanged(): void {
-      this.#recalcular(true);
+    onFilterStateChanged(): void {
+      this.#recalculate(true);
     }
 
     /** La busqueda cambia: se vuelve a pintar la lista. */
     @watch('busqueda')
-    onBusquedaChanged(): void {
-      this.#recalcular(true);
+    onSearchChanged(): void {
+      this.#recalculate(true);
     }
 
     /** La moneda o los decimales cambian: los importes se vuelven a pintar. */
@@ -215,30 +215,30 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El dia de referencia cambia: los estados se vuelven a calcular. */
     @watch('hoy')
-    onHoyChanged(): void {
-      this.#recalcular(false);
+    onTodayChanged(): void {
+      this.#recalculate(false);
     }
 
     // ---- API publica --------------------------------------------------------
 
     /** Los cupones que se ven (una copia: quien la lee no toca el modelo). */
-    get cupones(): CouponFila[] {
+    get cupones(): CouponRow[] {
       return this.#visibles.map((cupon) => ({ ...cupon }));
     }
 
     /** Todos los cupones (sin filtros; una copia). */
-    get todos(): CouponFila[] {
+    get todos(): CouponRow[] {
       return this.#filas.map((cupon) => ({ ...cupon }));
     }
 
     /** Los filtros que hay puestos. */
-    get filtros(): CouponFiltros {
-      return normalizarFiltros(this.#filtrosActuales());
+    get filtros(): CouponFilter {
+      return normalizeFilter(this.#filterCurrent());
     }
 
     /** Los estados que hay en la lista (los del filtro). */
     get estados(): string[] {
-      return estadosDe(this.#filas, this.#canjes, this.#diaDeReferencia());
+      return statesOf(this.#filas, this.#canjes, this.#ReferenceDay());
     }
 
     /** `true` cuando no hay ningun cupon que ver. */
@@ -247,20 +247,20 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Los canjes de los cupones que se ven. */
-    get totalCanjes(): number {
-      return this.#visibles.reduce((total, cupon) => total + canjesDe(cupon, this.#canjes).length, 0);
+    get totalRedemptions(): number {
+      return this.#visibles.reduce((total, cupon) => total + redemptionsOf(cupon, this.#canjes).length, 0);
     }
 
     /** Vuelve a leer los cupones de la base de datos. */
     async reload(): Promise<void> {
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     /** Quita los filtros (el estado y la busqueda). */
     limpiar(): void {
       this.filtroEstado = '';
       this.busqueda = '';
-      this.#recalcular(true);
+      this.#recalculate(true);
     }
 
     /** Pica un cupon de la lista (avisa con `iswc-coupon-select`). */
@@ -270,8 +270,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.emit('iswc-coupon-select', {
         id: cupon.id,
         codigo: cupon.codigo,
-        estado: estadoDe(cupon, this.#canjes, this.#diaDeReferencia()),
-        usos: usosDe(cupon, this.#canjes),
+        estado: ofState(cupon, this.#canjes, this.#ReferenceDay()),
+        usos: usesOf(cupon, this.#canjes),
         maxUsos: cupon.maxUsos,
       });
     }
@@ -279,11 +279,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- vista --------------------------------------------------------------
 
     override render(): Resultado | null {
-      this.#capturarFoco();
+      this.#captureFocus();
       const visibles = this.#visibles;
-      const filtros = this.#filtrosActuales();
+      const filtros = this.#filterCurrent();
       const estados = this.estados;
-      const activo = filtrosActivos(filtros);
+      const activo = filterActive(filtros);
       return html`
         <article class="base" part="base">
           <header class="cabecera" part="cabecera">
@@ -295,7 +295,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             <div class="filtros" part="filtros">
               <label class="filtro" part="filtro" for="estado">
                 <span class="filtro-etiqueta" part="filtro-etiqueta">${this.t('couponListState')}</span>
-                <select class="filtro-control" part="filtro-control" id="estado" @change=${(e: Event): void => this.#cambiarEstado(e)}>
+                <select class="filtro-control" part="filtro-control" id="estado" @change=${(e: Event): void => this.#changeState(e)}>
                   <option value="">${this.t('couponListAll')}</option>
                   ${repetir(estados, (estado: string) => estado, (estado: string) => html`<option value=${estado}>${estado}</option>`)}
                 </select>
@@ -303,14 +303,14 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               <label class="filtro" part="filtro" for="busqueda">
                 <span class="filtro-etiqueta" part="filtro-etiqueta">${this.t('couponListSearch')}</span>
                 <input class="filtro-control" part="filtro-control" id="busqueda" type="search" .value=${filtros.busqueda}
-                  @input=${(e: Event): void => this.#cambiarBusqueda(e)} />
+                  @input=${(e: Event): void => this.#changeSearch(e)} />
               </label>
               <button class="limpiar" part="limpiar" type="button" ?disabled=${!activo} @click=${(): void => this.limpiar()}>${this.t('couponListClear')}</button>
               <slot name="filters"></slot>
             </div>` : ''}
 
           <ul class="lista" part="lista" aria-busy=${this.#leyendo ? 'true' : 'false'}>
-            ${repetir(visibles, (cupon: CouponFila) => cupon.id || cupon.codigo, (cupon: CouponFila) => this.#cuponTemplate(cupon))}
+            ${repetir(visibles, (cupon: CouponRow) => cupon.id || cupon.codigo, (cupon: CouponRow) => this.#couponTemplate(cupon))}
           </ul>
 
           <p class="vacio" part="vacio" role="status" ?hidden=${!this.vacio}>
@@ -322,12 +322,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privado ------------------------------------------------------------
 
     /** Un cupon de la lista (el codigo, el estado, la vigencia, los usos y el historial de canje). */
-    #cuponTemplate(cupon: CouponFila): Resultado {
-      const hoy = this.#diaDeReferencia();
-      const estado = estadoDe(cupon, this.#canjes, hoy);
-      const usos = usosDe(cupon, this.#canjes);
-      const canjes = canjesDe(cupon, this.#canjes);
-      const vigencia = vigenciaDe(cupon);
+    #couponTemplate(cupon: CouponRow): Resultado {
+      const hoy = this.#ReferenceDay();
+      const estado = ofState(cupon, this.#canjes, hoy);
+      const usos = usesOf(cupon, this.#canjes);
+      const canjes = redemptionsOf(cupon, this.#canjes);
+      const vigencia = validityOf(cupon);
       return html`
         <li class="cupon" part="cupon" data-id=${cupon.id} data-codigo=${cupon.codigo} data-estado=${estado}>
           <div class="cupon-cabecera" part="cupon-cabecera">
@@ -341,7 +341,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
           <dl class="datos" part="datos">
             <div class="dato" part="dato">
               <dt class="dato-etiqueta" part="dato-etiqueta">${this.t('couponListValidity')}</dt>
-              <dd class="dato-valor vigencia" part="vigencia">${this.#vigenciaTexto(vigencia)}</dd>
+              <dd class="dato-valor vigencia" part="vigencia">${this.#validityText(vigencia)}</dd>
             </div>
             <div class="dato" part="dato">
               <dt class="dato-etiqueta" part="dato-etiqueta">${this.t('couponListUses')}</dt>
@@ -357,7 +357,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               <summary class="canjes-titulo" part="canjes-titulo">${this.t('couponListHistory')} · ${this.t('couponListRedemptionsOf', canjes.length)}</summary>
               ${canjes.length ? html`
                 <ul class="canje-lista" part="canje-lista">
-                  ${repetir(canjes, (canje: CanjeFila) => canje.id, (canje: CanjeFila) => html`
+                  ${repetir(canjes, (canje: RedemptionRow) => canje.id, (canje: RedemptionRow) => html`
                     <li class="canje" part="canje" data-id=${canje.id} data-estado=${canje.estado}>
                       <span class="canje-fecha" part="canje-fecha">${canje.fecha || '—'}</span>
                       <span class="canje-cliente" part="canje-cliente">${canje.clienteId || '—'}</span>
@@ -370,12 +370,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** El dia de referencia del estado (el que dice la propiedad; si no, hoy). */
-    #diaDeReferencia(): string {
-      return hoyDe(this.hoy);
+    #ReferenceDay(): string {
+      return todayOf(this.hoy);
     }
 
     /** La vigencia de un cupon (los dos dias, o el aviso de que no tiene). */
-    #vigenciaTexto(vigencia: { desde: string; hasta: string }): string {
+    #validityText(vigencia: { desde: string; hasta: string }): string {
       if (!vigencia.desde && !vigencia.hasta) return this.t('couponListNoValidity');
       if (vigencia.desde && vigencia.hasta) return `${vigencia.desde} → ${vigencia.hasta}`;
       if (vigencia.desde) return `${vigencia.desde} →`;
@@ -383,7 +383,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** El beneficio del cupon (el porcentaje o el importe). */
-    #beneficio(cupon: CouponFila): string {
+    #beneficio(cupon: CouponRow): string {
       if (cupon.tipoDescuento.toLowerCase().startsWith('porc')) return this.t('couponListPercent', cupon.valor);
       if (cupon.tipoDescuento) return this.#importe(cupon.valor);
       return '—';
@@ -391,28 +391,28 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El importe con su moneda. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     /** Los filtros que hay puestos (los de las propiedades). */
-    #filtrosActuales(): CouponFiltros {
+    #filterCurrent(): CouponFilter {
       return { estado: this.filtroEstado, busqueda: this.busqueda };
     }
 
     /** El estado que se ve. */
-    #cambiarEstado(evento: Event): void {
+    #changeState(evento: Event): void {
       this.filtroEstado = (evento.target as HTMLSelectElement).value;
     }
 
     /** Lo que se busca. */
-    #cambiarBusqueda(evento: Event): void {
+    #changeSearch(evento: Event): void {
       this.busqueda = (evento.target as HTMLInputElement).value;
     }
 
     /** Vuelve a pintar la lista con los filtros puestos. */
-    #recalcular(avisar: boolean): void {
-      const filtros = this.#filtrosActuales();
-      this.#visibles = filtrarCupones(this.#filas, this.#canjes, filtros, this.#diaDeReferencia());
+    #recalculate(avisar: boolean): void {
+      const filtros = this.#filterCurrent();
+      this.#visibles = filterCoupons(this.#filas, this.#canjes, filtros, this.#ReferenceDay());
       this.solicitarRender();
       if (!avisar) return;
       this.emit('iswc-coupon-list-filter', {
@@ -423,15 +423,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** El nodo que tenia el foco antes de pintar (para devolverlo despues). */
-    #capturarFoco(): void {
+    #captureFocus(): void {
       const activo = this.shadowRoot?.activeElement as HTMLElement | null;
-      this.#focoId = activo?.id ?? '';
+      this.#focusId = activo?.id ?? '';
     }
 
     /** Devuelve el foco al nodo que lo tenia (el buscador se repinta en cada pulsacion). */
-    #devolverFoco(): void {
-      if (!this.#focoId) return;
-      const nodo = this.shadowRoot?.getElementById(this.#focoId) as HTMLInputElement | null;
+    #returnFocus(): void {
+      if (!this.#focusId) return;
+      const nodo = this.shadowRoot?.getElementById(this.#focusId) as HTMLInputElement | null;
       if (!nodo) return;
       if (this.shadowRoot?.activeElement === nodo) return;
       nodo.focus();
@@ -447,17 +447,17 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = await this.#abrirMotor();
       this.#motor = motor;
       if (!motor) {
-        this.#usarPropiedad();
+        this.#useProperty();
         return;
       }
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     /** Los cupones de la base de datos del navegador (y sus canjes). */
-    async #leerDeBase(): Promise<void> {
+    async #BaseRead(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
-        this.#usarPropiedad();
+        this.#useProperty();
         return;
       }
       this.#leyendo = true;
@@ -468,15 +468,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
           motor.listar(ENTIDAD_CANJES.plural),
         ]);
         if (cupones.length) {
-          this.#filas = ordenarPorCodigo(normalizarCupones(cupones));
-          this.#canjes = normalizarCanjes(canjes);
+          this.#filas = sortByCode(normalizeCoupons(cupones));
+          this.#canjes = normalizeRedemptions(canjes);
           this.#fromDatabase = true;
         }
       } catch {
         /* la base no se pudo leer: se queda con las propiedades */
       }
       this.#leyendo = false;
-      this.#recalcular(false);
+      this.#recalculate(false);
       this.emit('iswc-coupon-list-load', {
         total: this.#filas.length,
         visibles: this.#visibles.length,
@@ -485,11 +485,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Se queda con lo que llega en las propiedades (la semilla). */
-    #usarPropiedad(): void {
-      this.#filas = ordenarPorCodigo(normalizarCupones(this.coupons as unknown as Fila[]));
-      this.#canjes = normalizarCanjes(this.redemptions as unknown as Fila[]);
+    #useProperty(): void {
+      this.#filas = sortByCode(normalizeCoupons(this.coupons as unknown as Row[]));
+      this.#canjes = normalizeRedemptions(this.redemptions as unknown as Row[]);
       this.#leyendo = false;
-      this.#recalcular(false);
+      this.#recalculate(false);
       this.emit('iswc-coupon-list-load', {
         total: this.#filas.length,
         visibles: this.#visibles.length,
@@ -498,12 +498,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Abre el motor de DER (si la pagina no lo trae, se queda con las propiedades). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_CUPONES, ENTIDAD_CANJES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTIDAD_CUPONES, ENTIDAD_CANJES] });
         await motor.abrir();
         return motor;
       } catch {

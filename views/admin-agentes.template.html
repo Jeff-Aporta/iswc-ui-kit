@@ -121,7 +121,7 @@
       new Promise((ok) => setTimeout(() => ok(false), 20000)),
     ]).catch((e) => { console.warn('[admin-agentes] iswc-data-grid', e); return false; }).then((ok) => {
       gridListo = ok ? 'si' : 'no';
-      huella.err = '';
+      fingerprint.err = '';
       pintarErrores(erroresUltimos);
     });
     /* ─────────── sesión: JWT desde sessionStorage/localStorage (patrón del kit `iswc:<nombre>`) o cookie ─────────── */
@@ -174,13 +174,13 @@
       b.hidden = !mensaje;
     }
     /* ─────────── chats (solo se repintan si cambian; no roban el scroll si el usuario subió) ─────────── */
-    const huella = { admin: '', vig: '', err: '' };
+    const fingerprint = { admin: '', vig: '', err: '' };
     function pintarChat(caja, vacio, claveHuella, filas, crear) {
       const h = filas.length + ':' + (filas.at(-1)?.t ?? 0) + ':' + txt(filas.at(-1)?.x ?? filas.at(-1)?.texto).length;
       vacio.hidden = filas.length > 0;
       caja.hidden = filas.length === 0;
-      if (huella[claveHuella] === h) return;
-      huella[claveHuella] = h;
+      if (fingerprint[claveHuella] === h) return;
+      fingerprint[claveHuella] = h;
       const alFinal = caja.scrollHeight - caja.scrollTop - caja.clientHeight < 40;
       caja.replaceChildren(...filas.map(crear));
       if (alFinal) caja.scrollTop = caja.scrollHeight;
@@ -225,7 +225,7 @@
       }
       const ahora = Date.now();
       const falta = vig.proxima - ahora;
-      const ventana = num(vig.ventanaMs) || Math.max(1, vig.proxima - num(vig.ultimo));
+      const ventana = num(vig.windowMs) || Math.max(1, vig.proxima - num(vig.ultimo));
       const pct = Math.max(0, Math.min(100, Math.round(((ahora - num(vig.ultimo)) / ventana) * 100)));
       barra.setAttribute('value', String(pct));
       if (falta < 0) {
@@ -240,10 +240,10 @@
         cuenta.textContent = 'Próxima pasada a las ' + hora(vig.proxima) + ' · faltan ' + duracion(falta);
       }
     }
-    function pintarEstado(d) {
+    function paintState(d) {
       const adm = esObj(d.admin) ? d.admin : {};
       const at = $('adm-tag');
-      const dormido = adm.enReposo !== false;
+      const dormido = adm.inRest !== false;
       at.textContent = d.activo === false ? 'desactivado' : dormido ? 'en reposo' : 'trabajando';
       at.setAttribute('color', d.activo === false ? 'neutral' : dormido ? 'info' : 'success');
       $('adm-detalle').textContent = (adm.ultimo ? 'Última actividad ' + fechaHora(adm.ultimo) + (adm.minutos != null ? ' (hace ' + duracion(adm.minutos * 60000) + ')' : '') : 'Sin actividad registrada')
@@ -251,7 +251,7 @@
       vig = esObj(d.vigilante) ? d.vigilante : null;
       const v = vig ?? {};
       $('vig-detalle').textContent = vig
-        ? 'Ventana ' + num(v.ventanaMin) + ' min' + (num(v.ventanaProximaMin) && v.ventanaProximaMin !== v.ventanaMin ? ' → ' + v.ventanaProximaMin + ' min' : '')
+        ? 'Ventana ' + num(v.windowMin) + ' min' + (num(v.nextWindowMin) && v.nextWindowMin !== v.windowMin ? ' → ' + v.nextWindowMin + ' min' : '')
           + ' · ' + num(v.hallazgos) + ' hallazgo(s) · ' + num(v.despertares) + ' despertar(es) del admin' + (v.aviso ? ' · ' + txt(v.aviso) : '')
         : '';
       $('estado').hidden = false;
@@ -264,8 +264,8 @@
       $('vacio-errores').hidden = errs.length > 0;
       $('errores-caja').hidden = errs.length === 0;
       const h = JSON.stringify(errs.map((e) => [e.id, e.desde, e.estado]));
-      if (huella.err === h) return;
-      huella.err = h;
+      if (fingerprint.err === h) return;
+      fingerprint.err = h;
       erroresUltimos = errs;
       if (gridListo === 'pendiente') return;
       const filas = errs.map((e, i) => ({ id: txt(e.id ?? 'e' + i), desde: fechaHora(num(e.desde)), tipo: txt(e.tipo), problema: txt(e.problema), estado: txt(e.estado) }));
@@ -306,13 +306,13 @@
     }
     /* ─────────── ciclo de datos ─────────── */
     const IDS_VACIOS = ['vacio-admin', 'vacio-vig', 'vacio-errores'];
-    const porDefecto = Object.fromEntries(IDS_VACIOS.map((id) => [id, { titulo: $(id).getAttribute('titulo') ?? '', texto: $(id).getAttribute('texto') ?? '' }]));
+    const byDefault = Object.fromEntries(IDS_VACIOS.map((id) => [id, { titulo: $(id).getAttribute('titulo') ?? '', texto: $(id).getAttribute('texto') ?? '' }]));
     function vaciosAEstado(estado, titulo, texto) {
       for (const id of IDS_VACIOS) {
         const e = $(id);
         e.setAttribute('estado', estado);
-        e.setAttribute('titulo', estado === 'error' ? titulo : porDefecto[id].titulo);
-        e.setAttribute('texto', estado === 'error' ? texto : porDefecto[id].texto);
+        e.setAttribute('titulo', estado === 'error' ? titulo : byDefault[id].titulo);
+        e.setAttribute('texto', estado === 'error' ? texto : byDefault[id].texto);
       }
     }
     let ultimoOk = 0;
@@ -341,7 +341,7 @@
         }
         pintarChat($('chat-admin'), $('vacio-admin'), 'admin', lista(d.items).filter((x) => !x.app || x.app === APP), filaAdmin);
         pintarChat($('chat-vig'), $('vacio-vig'), 'vig', lista(esObj(d.vigilante) ? d.vigilante.lineas : []).slice().reverse(), filaVigilante);
-        pintarEstado(d);
+        paintState(d);
         pintarErrores(lista(d.errores));
         if (d.nota) banner(txt(d.nota));
         $('actualizado').textContent = 'actualizado ' + hora(ultimoOk);

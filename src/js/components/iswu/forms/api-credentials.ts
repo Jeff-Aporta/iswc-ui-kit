@@ -4,12 +4,12 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type ApiCredentialsEventos } from './schemas.ts';
+import { type ApiCredentialsEvents } from './schemas.ts';
 import css from 'iswc:css';
 import './input.js';
 import '../actions/button.js';
 import '../actions/copy-button.js';
-import { colaMascarada, puedeGuardar } from './utils/credentials.js';
+import { colaMascarada, canSave } from './utils/credentials.js';
 
 /**
  * <iswc-api-credentials> — La credencial (clave de API) de una integración.
@@ -59,10 +59,10 @@ import { colaMascarada, puedeGuardar } from './utils/credentials.js';
   });
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la pagina lo resuelve por CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** La entidad de las credenciales (la misma que siembra la pagina de prueba). */
-  const ENTIDAD_CREDENCIALES = {
+  const ENTITY_CREDENTIALS = {
     plural: 'credenciales',
     singular: 'credencial',
     schema: {
@@ -76,7 +76,7 @@ import { colaMascarada, puedeGuardar } from './utils/credentials.js';
   };
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Promise<Record<string, unknown> | null>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, pk: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; obtener(plural: string, pk: string): Promise<Record<string, unknown> | null>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, pk: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** Los atributos que el campo de dentro ya sabe resolver: se le pasan tal cual. */
   const REENVIADOS: string[] = [
@@ -104,7 +104,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
 
   class IswcApiCredentials extends IswcFormChrome {
     static override tag = 'iswc-api-credentials';
-    declare static events: ApiCredentialsEventos;
+    declare static events: ApiCredentialsEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override observed = OBSERVADOS;
@@ -126,7 +126,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
     #aviso!: HTMLElement;
 
     /** El motor de la base de datos del navegador (se abre la primera vez que hace falta). */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     constructor() {
       super();
@@ -140,7 +140,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
       // Los eventos del campo interno se atienden aqui y no salen hacia fuera (la credencial no viaja en un evento).
       this.#campo.addEventListener('iswc-input', (e: Event) => {
         e.stopPropagation();
-        this.#alEscribir();
+        this.#onWrite();
       });
       this.#campo.addEventListener('iswc-change', (e: Event) => {
         e.stopPropagation();
@@ -153,7 +153,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
       });
       this.#copiar.addEventListener('iswc-error', (e: Event) => {
         e.stopPropagation();
-        this.#copiaFallida();
+        this.#copyFailed();
       });
       this.#ver.addEventListener('click', (e: Event) => {
         e.stopPropagation();
@@ -243,12 +243,12 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
     // ---- privados ---------------------------------------------------------
 
     /** El motor de la base de datos del navegador (se abre la primera vez). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (this.#motor) return this.#motor;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (!mod.crearMotorNavegador) return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_CREDENCIALES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_CREDENTIALS] });
         await motor.abrir();
         this.#motor = motor;
         return motor;
@@ -268,7 +268,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
         return;
       }
       try {
-        const fila = await motor.obtener(ENTIDAD_CREDENCIALES.plural, integracion);
+        const fila = await motor.obtener(ENTITY_CREDENTIALS.plural, integracion);
         const valor = fila?.valor;
         // Si la persona ya escribio su credencial mientras se cargaba, la suya manda.
         if (this.value) return;
@@ -288,23 +288,23 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
     async #guardarCredencial(): Promise<void> {
       const integracion = this.integration;
       const credencial = this.value;
-      if (!puedeGuardar(credencial, integracion)) {
-        this.#avisoError(this.t('credencialFalta'));
+      if (!canSave(credencial, integracion)) {
+        this.#noticeError(this.t('credencialFalta'));
         return;
       }
       const motor = await this.#abrirMotor();
       if (!motor) {
-        this.#avisoError(this.t('credencialFalloGuardado'));
+        this.#noticeError(this.t('credencialFalloGuardado'));
         this.emit('iswc-credential-error', { message: this.t('credencialFalloGuardado') });
         return;
       }
       const actualizado = new Date().toISOString();
       try {
-        const existente = await motor.obtener(ENTIDAD_CREDENCIALES.plural, integracion);
+        const existente = await motor.obtener(ENTITY_CREDENTIALS.plural, integracion);
         if (existente) {
-          await motor.actualizar(ENTIDAD_CREDENCIALES.plural, integracion, { valor: credencial, actualizado });
+          await motor.actualizar(ENTITY_CREDENTIALS.plural, integracion, { valor: credencial, actualizado });
         } else {
-          await motor.insertar(ENTIDAD_CREDENCIALES.plural, {
+          await motor.insertar(ENTITY_CREDENTIALS.plural, {
             id: integracion,
             integracion,
             valor: credencial,
@@ -312,16 +312,16 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
           });
         }
         this.estado('saved', true);
-        this.#avisoOk(this.t('credencialGuardada'));
+        this.#noticeOk(this.t('credencialGuardada'));
         this.emit('iswc-credential-save', { integration: integracion, actualizado });
       } catch {
-        this.#avisoError(this.t('credencialFalloGuardado'));
+        this.#noticeError(this.t('credencialFalloGuardado'));
         this.emit('iswc-credential-error', { message: this.t('credencialFalloGuardado') });
       }
     }
 
     /** Lo que se escribe: la credencial cambia y deja de estar guardada. */
-    #alEscribir(): void {
+    #onWrite(): void {
       const valor = this.#campo.value;
       if (valor !== this.value) {
         this.value = valor;
@@ -341,15 +341,15 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
     /** La copia salio bien. */
     #copiado(): void {
       this.estado('copy-error', false);
-      this.#limpiarAviso();
+      this.#clearNotice();
       this.emit('iswc-credential-copy', { ok: true });
     }
 
     /** La copia fallo: se avisa (el aviso queda a la vista y el estado lo marca). */
-    #copiaFallida(): void {
+    #copyFailed(): void {
       this.estado('copy-error', true);
       const mensaje = this.t('credencialCopiaFallida');
-      this.#avisoError(mensaje);
+      this.#noticeError(mensaje);
       this.emit('iswc-credential-copy', { ok: false });
       this.emit('iswc-credential-error', { message: mensaje });
     }
@@ -378,7 +378,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
 
     /** La integracion cambio: se repinta el campo (los botones dependen de ella). */
     @watch('integration')
-    onIntegracionChanged(): void {
+    onIntegrationChanged(): void {
       if (this.mounted) this.#pintar();
     }
 
@@ -390,7 +390,7 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
       this.#campo.setAttribute('suffix', this.#cola());
       this.estado('empty', credencial === '');
       this.estado('revealed', this.reveal);
-      this.#guardar.toggleAttribute('disabled', !puedeGuardar(credencial, this.integration));
+      this.#guardar.toggleAttribute('disabled', !canSave(credencial, this.integration));
       this.#copiar.toggleAttribute('disabled', !credencial);
       this.sincronizarFormulario();
     }
@@ -413,21 +413,21 @@ type Motor = { abrir(): Promise<void>; obtener(plural: string, pk: string): Prom
     }
 
     /** Pone un aviso de error en la linea de abajo. */
-    #avisoError(mensaje: string): void {
+    #noticeError(mensaje: string): void {
       this.#aviso.textContent = mensaje;
       this.#aviso.hidden = false;
       this.#aviso.setAttribute('data-tipo', 'error');
     }
 
     /** Pone un aviso de que la operacion salio bien. */
-    #avisoOk(mensaje: string): void {
+    #noticeOk(mensaje: string): void {
       this.#aviso.textContent = mensaje;
       this.#aviso.hidden = false;
       this.#aviso.setAttribute('data-tipo', 'ok');
     }
 
     /** Quita el aviso. */
-    #limpiarAviso(): void {
+    #clearNotice(): void {
       this.#aviso.textContent = '';
       this.#aviso.hidden = true;
       this.#aviso.removeAttribute('data-tipo');

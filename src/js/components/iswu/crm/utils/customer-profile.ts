@@ -9,7 +9,7 @@
 import { type CustomerData, type CustomerOrder, type CustomerRedemption } from '../schemas.ts';
 
 /** The states of an order that DO NOT count for the accumulated value. */
-export const ORDENES_ANULADOS = ['anulada', 'anulado', 'cancelada', 'cancelado', 'reembolsada', 'reembolsado'] as const;
+export const ORDERS_VOIDED = ['anulada', 'anulado', 'cancelada', 'cancelado', 'reembolsada', 'reembolsado'] as const;
 
 /** A clean text (without the extra spaces). */
 function str(value: unknown): string {
@@ -162,7 +162,7 @@ export function normalizeRedemptions(raw: unknown): CustomerRedemption[] {
 
 /** `true` when the order does NOT count for the accumulated value (it was annulled or cancelled). */
 export function orderCounts(state: unknown): boolean {
-  return !ORDENES_ANULADOS.includes(str(state).toLowerCase() as (typeof ORDENES_ANULADOS)[number]);
+  return !ORDERS_VOIDED.includes(str(state).toLowerCase() as (typeof ORDERS_VOIDED)[number]);
 }
 
 /** The orders of a customer (the ones of other customers do not come). */
@@ -199,7 +199,7 @@ export function accumulatedValue(orders: readonly CustomerOrder[]): number {
 
 /** The value of the redemptions that count (the annulled ones do not count). */
 export function redeemedValue(redemptions: readonly CustomerRedemption[]): number {
-  return redemptions.filter((canje) => !ORDENES_ANULADOS.includes(canje.state.toLowerCase() as (typeof ORDENES_ANULADOS)[number]))
+  return redemptions.filter((canje) => !ORDERS_VOIDED.includes(canje.state.toLowerCase() as (typeof ORDERS_VOIDED)[number]))
     .reduce((total, canje) => total + canje.value, 0);
 }
 
@@ -209,9 +209,9 @@ export function formatDate(value: unknown, locale: string, now = new Date()): st
   if (!texto) return '';
   const fecha = new Date(texto);
   if (Number.isNaN(fecha.getTime())) return texto;
-  const mismoAno = fecha.getFullYear() === now.getFullYear();
+  const sameYear = fecha.getFullYear() === now.getFullYear();
   try {
-    return new Intl.DateTimeFormat(locale, mismoAno ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' })
+    return new Intl.DateTimeFormat(locale, sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' })
       .format(fecha);
   } catch {
     return texto;

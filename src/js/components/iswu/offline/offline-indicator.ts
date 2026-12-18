@@ -4,10 +4,10 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type OfflineIndicatorEventos } from './schemas.ts';
-import { ESTADOS_CONEXION, hayRiesgo, iconoDeEstado, normalizarEstado } from './utils/offline-indicator.js';
-import type { EstadoConexion } from './utils/offline-indicator.js';
-import { guardarEstado, leerEstado } from './utils/offline-der.js';
+import { type OfflineIndicatorEvents } from './schemas.ts';
+import { STATES_CONNECTION, hasRisk, StateIcon, normalizeState } from './utils/offline-indicator.js';
+import type { ConnectionState } from './utils/offline-indicator.js';
+import { saveState, readState } from './utils/offline-der.js';
 import css from 'iswc:css';
 
 /**
@@ -57,12 +57,12 @@ import css from 'iswc:css';
 
   class IswcOfflineIndicator extends IswcReactive {
     static override tag = 'iswc-offline-indicator';
-    declare static events: OfflineIndicatorEventos;
+    declare static events: OfflineIndicatorEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
 
     /** El estado de conexión que se pinta (vacío = el que esté en la base de datos). */
-    @prop({ enum: [...ESTADOS_CONEXION, ''], attr: 'estado' }) accessor estadoConexion = '';
+    @prop({ enum: [...STATES_CONNECTION, ''], attr: 'estado' }) accessor estadoConexion = '';
 
     /** Los cambios que aún no se han sincronizado. */
     @prop({ type: 'num' }) accessor pendientes = 0;
@@ -77,7 +77,7 @@ import css from 'iswc:css';
     @prop({ type: 'bool', attr: 'forzable' }) accessor forzable = true;
 
     /** El estado de conexión que se ve ahora (el modelo). */
-    #estado: EstadoConexion = 'online';
+    #estado: ConnectionState = 'online';
 
     /** Los cambios sin sincronizar que se ven ahora (el modelo). */
     #pendientes = 0;
@@ -95,59 +95,59 @@ import css from 'iswc:css';
     #cargado = false;
 
     /** La funcion de quitar los escuchas del navegador. */
-    #soltarEscucha: (() => void) | null = null;
+    #releaseListener: (() => void) | null = null;
 
     override onConnected(): void {
-      this.#estado = normalizarEstado(this.estadoConexion || 'online');
+      this.#estado = normalizeState(this.estadoConexion || 'online');
       this.#pendientes = Math.max(0, Math.trunc(Number(this.pendientes) || 0));
-      this.#escuchaNavegador();
+      this.#browserListener();
       void this.#cargar();
     }
 
     override onDisconnected(): void {
-      this.#soltarEscucha?.();
-      this.#soltarEscucha = null;
+      this.#releaseListener?.();
+      this.#releaseListener = null;
     }
 
     override actualizado(): void {
       this.estado('online', this.#estado === 'online');
       this.estado('offline', this.#estado === 'offline');
       this.estado('forced', this.#estado === 'forced');
-      this.estado('riesgo', hayRiesgo(this.#estado, this.#pendientes));
+      this.estado('riesgo', hasRisk(this.#estado, this.#pendientes));
     }
 
     /** El estado de conexión que se ve ahora. */
-    get estadoActual(): EstadoConexion {
+    get currentState(): ConnectionState {
       return this.#estado;
     }
 
     /** Los cambios sin sincronizar que se ven ahora. */
-    get pendientesActual(): number {
+    get pendingCurrent(): number {
       return this.#pendientes;
     }
 
     /** Si se avisa del riesgo de perder información. */
-    get hayRiesgo(): boolean {
-      return hayRiesgo(this.#estado, this.#pendientes);
+    get hasRisk(): boolean {
+      return hasRisk(this.#estado, this.#pendientes);
     }
 
     /** El estado que se escribe en la propiedad cambia (la app lo pone). */
     @watch('estadoConexion')
-    onEstadoChanged(): void {
+    onStateChanged(): void {
       if (this.#desdeBase) return;
-      this.#estado = normalizarEstado(this.estadoConexion || 'online');
+      this.#estado = normalizeState(this.estadoConexion || 'online');
       this.solicitarRender();
-      this.#avisaCambio();
+      this.#notifiesChange();
       if (this.#cargado) void this.#guardar();
     }
 
     /** Los pendientes que se escriben en la propiedad cambian. */
     @watch('pendientes')
-    onPendientesChanged(): void {
+    onPendingChanged(): void {
       if (this.#desdeBase) return;
       this.#pendientes = Math.max(0, Math.trunc(Number(this.pendientes) || 0));
       this.solicitarRender();
-      this.#avisaCambio();
+      this.#notifiesChange();
       if (this.#cargado) void this.#guardar();
     }
 
@@ -158,7 +158,7 @@ import css from 'iswc:css';
       this.#forzado = forzado;
       this.#estado = forzado ? 'forced' : 'online';
       this.solicitarRender();
-      this.#avisaCambio();
+      this.#notifiesChange();
       void this.#guardar();
     }
 
@@ -167,7 +167,7 @@ import css from 'iswc:css';
       this.#forzado = false;
       this.#estado = typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'online';
       this.solicitarRender();
-      this.#avisaCambio();
+      this.#notifiesChange();
       void this.#guardar();
     }
 
@@ -176,12 +176,12 @@ import css from 'iswc:css';
     override render(): Resultado | null {
       const estado = this.#estado;
       const pendientes = this.#pendientes;
-      const riesgo = hayRiesgo(estado, pendientes);
+      const riesgo = hasRisk(estado, pendientes);
       const aviso = this.#aviso(estado, pendientes);
       return html`
         <div class="base" part="base" role="status" aria-live="polite" data-estado=${estado}>
-          <span class="icono" part="icono" aria-hidden="true"><iswc-icon icon=${iconoDeEstado(estado)}></iswc-icon></span>
-          <span class="etiqueta" part="etiqueta">${this.t(this.#claveEstado(estado))}</span>
+          <span class="icono" part="icono" aria-hidden="true"><iswc-icon icon=${StateIcon(estado)}></iswc-icon></span>
+          <span class="etiqueta" part="etiqueta">${this.t(this.#keyState(estado))}</span>
           <span class="pendientes" part="pendientes" ?hidden=${pendientes <= 0}>${this.t('pendientes', pendientes)}</span>
           <button
             class="forzar"
@@ -201,15 +201,15 @@ import css from 'iswc:css';
     // ---- private ------------------------------------------------------------
 
     /** La clave del termino del estado. */
-    #claveEstado(estado: EstadoConexion): string {
+    #keyState(estado: ConnectionState): string {
       if (estado === 'forced') return 'estadoForced';
       if (estado === 'offline') return 'estadoOffline';
       return 'estadoOnline';
     }
 
     /** El texto del aviso de riesgo (si lo hay). */
-    #aviso(estado: EstadoConexion, pendientes: number): string {
-      if (!hayRiesgo(estado, pendientes)) return '';
+    #aviso(estado: ConnectionState, pendientes: number): string {
+      if (!hasRisk(estado, pendientes)) return '';
       if (estado === 'forced') return this.t('avisoForzado');
       if (pendientes > 0) return this.t('avisoCaida', pendientes);
       return this.t('avisoCaidaSinPendientes');
@@ -222,34 +222,34 @@ import css from 'iswc:css';
     }
 
     /** Avisa de que el estado cambio. */
-    #avisaCambio(): void {
+    #notifiesChange(): void {
       this.emit('iswc-offline-change', {
         estado: this.#estado,
         pendientes: this.#pendientes,
-        riesgo: this.hayRiesgo,
+        riesgo: this.hasRisk,
       });
     }
 
     /** Escucha los eventos de conexion del navegador (la caida y la vuelta). */
-    #escuchaNavegador(): void {
+    #browserListener(): void {
       if (!this.automatico || typeof window === 'undefined') return;
       const caida = (): void => {
         if (this.#forzado) return;
         this.#estado = 'offline';
         this.solicitarRender();
-        this.#avisaCambio();
+        this.#notifiesChange();
       };
-      const vuelta = (): void => {
+      const turn = (): void => {
         if (this.#forzado) return;
         this.#estado = 'online';
         this.solicitarRender();
-        this.#avisaCambio();
+        this.#notifiesChange();
       };
       window.addEventListener('offline', caida);
-      window.addEventListener('online', vuelta);
-      this.#soltarEscucha = (): void => {
+      window.addEventListener('online', turn);
+      this.#releaseListener = (): void => {
         window.removeEventListener('offline', caida);
-        window.removeEventListener('online', vuelta);
+        window.removeEventListener('online', turn);
       };
     }
 
@@ -257,7 +257,7 @@ import css from 'iswc:css';
     async #cargar(): Promise<void> {
       if (this.#leido) return;
       this.#leido = true;
-      const guardado = await leerEstado(this.base);
+      const guardado = await readState(this.base);
       if (guardado && !this.#forzado) {
         this.#desdeBase = true;
         this.#estado = guardado.estado;
@@ -269,14 +269,14 @@ import css from 'iswc:css';
       this.emit('iswc-offline-load', {
         estado: this.#estado,
         pendientes: this.#pendientes,
-        riesgo: this.hayRiesgo,
+        riesgo: this.hasRisk,
       });
     }
 
     /** Guarda el estado en la base de datos del navegador (si hay base). */
     async #guardar(): Promise<void> {
       if (!this.base) return;
-      await guardarEstado(this.base, this.#estado, this.#pendientes);
+      await saveState(this.base, this.#estado, this.#pendientes);
     }
   }
 

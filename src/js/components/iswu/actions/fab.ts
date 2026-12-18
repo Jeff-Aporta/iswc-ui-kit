@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import './button.js';
 import css from 'iswc:css';
-import { type FabEventos } from './schemas.ts';
+import { type FabEvents } from './schemas.ts';
 
 /**
  * <iswc-fab> — Floating Action Button (vanilla, zero dependencies).
@@ -68,7 +68,7 @@ import { type FabEventos } from './schemas.ts';
 
   class IswcFab extends IswcElement {
     static override tag = 'iswc-fab';
-    declare static events: FabEventos;
+    declare static events: FabEvents;
     static override css = css;
 
 

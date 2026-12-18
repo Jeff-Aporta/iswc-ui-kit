@@ -6,7 +6,7 @@ import { observarIdioma, resolverLocale, termino } from '@jeff-aporta/iswc-base/
 
 import { readUrlNav, readUrlTabs, writeUrlNav, writeUrlTab } from './utils/url-nav.js';
 import css from 'iswc:css';
-import { type TabGroupEventos, type TabEventos } from './schemas.ts';
+import { type TabGroupEvents, type TabEvents } from './schemas.ts';
 
 /**
  * <iswc-tab-group>, <iswc-tab>, <iswc-tab-panel> — Web Components (vanilla, zero dependencies).
@@ -95,7 +95,7 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
 
   class IswcTabGroup extends withStyleAttrs(IswcReactive) {
     static override tag = 'iswc-tab-group';
-    declare static events: TabGroupEventos;
+    declare static events: TabGroupEvents;
     static override css = css;
 
 
@@ -142,15 +142,15 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
       if (!this.hasAttribute('placement')) this.setAttribute('placement', 'top');
       if (!this.hasAttribute('activation')) this.setAttribute('activation', 'auto');
       this.#restoreFromUrl();
-      this.#restaurarEstado();
+      this.#restoreState();
       this.#syncPanels();
       this.#syncScrollUI();
-      this.#inicial = this.#indiceActivo();
-      if (this.hasAttribute('state')) window.addEventListener('popstate', this.#alVolver);
+      this.#inicial = this.#indexActive();
+      if (this.hasAttribute('state')) window.addEventListener('popstate', this.#onReturn);
     }
 
     override disconnectedCallback(): void {
-      window.removeEventListener('popstate', this.#alVolver);
+      window.removeEventListener('popstate', this.#onReturn);
       this.#mounted = false;
       this.#scrollRo?.disconnect();
       this.#scrollRo = null;
@@ -170,7 +170,7 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
       if (name === 'active') {
         this.#syncPanels();
         this.#persistToUrl();
-        this.#guardarEstado();
+        this.#saveState();
       }
       if (name === 'url-key') {
         this.#restoreFromUrl();
@@ -249,15 +249,15 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
     /** Índice inicial (el del HTML o el restaurado): no se escribe en la URL si no cambia. */
     #inicial = -1;
     #restaurando = false;
-    #alVolver = (): void => this.#restaurarEstado();
+    #onReturn = (): void => this.#restoreState();
 
-    #indiceActivo(): number {
+    #indexActive(): number {
       const activo = this.active;
       return this.#allTabs().findIndex((t) => t.getAttribute('panel') === activo);
     }
 
     /** `state`: activa la pestaña guardada en `?s=` (`tabs[id]`), si la hay y existe. */
-    #restaurarEstado(): void {
+    #restoreState(): void {
       if (!this.hasAttribute('state') || !this.id) return;
       const i = readUrlTabs()[this.id];
       const tab = i === undefined ? null : this.#allTabs()[i];
@@ -269,9 +269,9 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
     }
 
     /** `state`: guarda el índice activo en `?s=`; con `history`, como entrada nueva del historial. */
-    #guardarEstado(): void {
+    #saveState(): void {
       if (!this.#mounted || this.#restaurando || !this.hasAttribute('state') || !this.id) return;
-      const i = this.#indiceActivo();
+      const i = this.#indexActive();
       if (i < 0) return;
       const guardado = readUrlTabs()[this.id];
       if (guardado === i || (guardado === undefined && i === this.#inicial)) return;
@@ -447,7 +447,7 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
 
   class IswcTab extends IswcElement {
     static override tag = 'iswc-tab';
-    declare static events: TabEventos;
+    declare static events: TabEvents;
     static override css = css;
     static override observed = TAB_OBSERVED;
 
@@ -495,7 +495,7 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
       this.setAttribute('role', 'tab');
       this.addEventListener('keydown', this.#onKeyDown);
       this.#syncState();
-      this.#padreTablist();
+      this.#parentTablist();
       observarIdioma(this.#idioma, true);
       // Si está dentro de un tab-group, parent lo descubre y conecta.
     }
@@ -506,7 +506,7 @@ import { type TabGroupEventos, type TabEventos } from './schemas.ts';
      * playground del kit) no hay ninguno: se le pone el rol al padre que no tenga
      * ninguno (axe:aria-required-parent).
      */
-    #padreTablist(): void {
+    #parentTablist(): void {
       const padre = this.parentElement;
       if (!padre) return;
       if (padre.getAttribute('role')) return;

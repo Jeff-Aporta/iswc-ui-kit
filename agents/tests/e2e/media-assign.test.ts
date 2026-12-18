@@ -9,12 +9,12 @@
 //   W-MA-04  en modo jerarquía los objetivos son las secciones y la imagen la heredan sus descendientes.
 //   W-MA-05  las variantes sin imágenes y sin objetivos avisan.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { lanzarNavegador } from './browser.ts';
+import { launchBrowser } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/media-assign/index.html', BASE).href;
 
-type Navegador = Awaited<ReturnType<typeof lanzarNavegador>>;
+type Navegador = Awaited<ReturnType<typeof launchBrowser>>;
 type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
 let navegador: Navegador | null = null;
@@ -30,7 +30,7 @@ function estado(selector: string): Promise<{
     const el = document.querySelector(sel) as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
     const sombra = el?.shadowRoot;
     const objetivos = [...(sombra?.querySelectorAll('[part="lista-objetivos"] button.objetivo') ?? [])];
-    const imagenes = [...(sombra?.querySelectorAll('[part="rejilla"] button.imagen') ?? [])];
+    const images = [...(sombra?.querySelectorAll('[part="rejilla"] button.imagen') ?? [])];
     const previa = sombra?.querySelector('[part="previa-imagen"]') as HTMLImageElement | null;
     const pie = sombra?.querySelector('[part="pie"]');
     return {
@@ -39,7 +39,7 @@ function estado(selector: string): Promise<{
         nombre: (o.querySelector('.objetivo-nombre')?.textContent ?? '').trim(),
         presionado: o.getAttribute('aria-pressed') === 'true',
       })),
-      galeria: imagenes.map((i) => ({
+      galeria: images.map((i) => ({
         id: (i as HTMLElement).dataset.imagen ?? '',
         titulo: (i.querySelector('.imagen-titulo')?.textContent ?? '').trim(),
         presionada: i.getAttribute('aria-pressed') === 'true',
@@ -103,8 +103,8 @@ export default definirPruebas([
       const registro = await pagina!.evaluate(() => document.querySelector('#log')?.textContent ?? '');
       expect('el evento avisa del objetivo y de la imagen', registro.includes('p2: i3 (propia)'), `registro="${registro}"`);
       const filas = await pagina!.evaluate(async () => await (globalThis as unknown as { leerAsignacionesMedia: () => Promise<unknown[]> }).leerAsignacionesMedia());
-      const fila = (filas as { objetivo_id?: string; imagen_id?: string }[]).find((f) => f.objetivo_id === 'p2');
-      expect('la asignación queda guardada en la base de datos del navegador', fila?.imagen_id === 'i3', `fila=${JSON.stringify(fila)}`);
+      const fila = (filas as { objective_id?: string; image_id?: string }[]).find((f) => f.objective_id === 'p2');
+      expect('la asignación queda guardada en la base de datos del navegador', fila?.image_id === 'i3', `fila=${JSON.stringify(fila)}`);
     },
   },
   {
@@ -139,7 +139,7 @@ export default definirPruebas([
   },
 ], {
   antes: async () => {
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });

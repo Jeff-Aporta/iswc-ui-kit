@@ -12,23 +12,23 @@ import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
   contarHechos,
-  estaCompleta,
-  marcarPunto,
-  normalizarPuntos,
-  normalizarReceta,
-  ordenarPuntos,
-  puntosDeReceta,
+  isComplete,
+  markPoint,
+  normalizePoints,
+  normalizeRecipe,
+  sortPoints,
+  RecipePoints,
 } from '../../../src/js/components/iswu/kds/utils/prep-checklist.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'kds');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'kds');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -51,21 +51,21 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['prep-checklist.ts', 'prep-checklist.scss', 'prep-checklist.md', 'prep-checklist.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'prep-checklist.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'prep-checklist.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-prep-checklist', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del cambio', ficha.events?.some((e) => e.name === 'iswc-prep-checklist-change') ?? false, 'falta iswc-prep-checklist-change');
-      const tipos = Deno.readTextFileSync(join(CARPETA, 'schemas.ts'), 'utf8');
-      expect('el tipo de los eventos existe', tipos.includes('iswc-prep-checklist-change'), 'falta el tipo del evento');
+      const types = Deno.readTextFileSync(join(Folder, 'schemas.ts'), 'utf8');
+      expect('el tipo de los eventos existe', types.includes('iswc-prep-checklist-change'), 'falta el tipo del evento');
     },
   },
   {
     nombre: 'W-PC-03 los puntos de una receta se normalizan y se ordenan (los que ya estan hechos se marcan)',
     categoria: 'what',
     correr({ expect }) {
-      const puntos = normalizarPuntos([
+      const puntos = normalizePoints([
         { id: 'p2', texto: 'Formar la carne', orden: 2, hecho: 0 },
         { id: 'p1', texto: 'Picar la cebolla', orden: 1, hecho: 1 },
         { id: 'p3', texto: 'Cocinar a la parrilla', orden: 3, hecho: 0, nota: 'Término medio' },
@@ -74,37 +74,37 @@ export default definirPruebas([
       expect('el punto con hecho=1 sale marcado', puntos.find((p) => p.id === 'p1')?.done === true, `puntos=${JSON.stringify(puntos)}`);
       expect('el punto con hecho=0 sale pendiente', puntos.find((p) => p.id === 'p2')?.done === false, `puntos=${JSON.stringify(puntos)}`);
       expect('la nota del punto se lee', puntos.find((p) => p.id === 'p3')?.note === 'Término medio', `puntos=${JSON.stringify(puntos)}`);
-      const ordenados = ordenarPuntos(puntos).map((p) => p.id);
-      expect('los puntos quedan en el orden de la receta', ordenados.join(',') === 'p1,p2,p3', `orden=${ordenados.join(',')}`);
-      expect('lo que no es un punto se descarta', normalizarPuntos([{ id: 'x' }, 'basura', null]).length === 0, `puntos=${JSON.stringify(normalizarPuntos([{ id: 'x' }, 'basura', null]))}`);
-      const receta = normalizarReceta({ id: 'r1', plato: 'Hamburguesa', points: [{ id: 'p1', texto: 'Picar', hecho: 1 }] });
+      const ordered = sortPoints(puntos).map((p) => p.id);
+      expect('los puntos quedan en el orden de la receta', ordered.join(',') === 'p1,p2,p3', `orden=${ordered.join(',')}`);
+      expect('lo que no es un punto se descarta', normalizePoints([{ id: 'x' }, 'basura', null]).length === 0, `puntos=${JSON.stringify(normalizePoints([{ id: 'x' }, 'basura', null]))}`);
+      const receta = normalizeRecipe({ id: 'r1', plato: 'Hamburguesa', points: [{ id: 'p1', texto: 'Picar', hecho: 1 }] });
       expect('la receta trae el nombre del plato', receta?.dish === 'Hamburguesa', `receta=${JSON.stringify(receta)}`);
       expect('la receta cuenta los puntos hechos', contarHechos(receta?.points ?? []) === 1, `hechos=${contarHechos(receta?.points ?? [])}`);
-      expect('una receta sin puntos no esta completa', estaCompleta([]) === false, 'completa=true');
-      expect('una receta con todo hecho esta completa', estaCompleta(receta?.points ?? []) === true, 'completa=false');
+      expect('una receta sin puntos no esta completa', isComplete([]) === false, 'completa=true');
+      expect('una receta con todo hecho esta completa', isComplete(receta?.points ?? []) === true, 'completa=false');
     },
   },
   {
     nombre: 'W-PC-04 marcar un punto cambia su estado (y el de la lista) sin tocar los demas',
     categoria: 'what',
     correr({ expect }) {
-      const puntos = normalizarPuntos([
+      const puntos = normalizePoints([
         { id: 'p1', texto: 'Picar la cebolla', orden: 1, hecho: 0 },
         { id: 'p2', texto: 'Formar la carne', orden: 2, hecho: 0 },
       ]);
-      const marcados = marcarPunto(puntos, 'p1', true);
+      const marcados = markPoint(puntos, 'p1', true);
       expect('el punto marcado queda hecho', marcados.find((p) => p.id === 'p1')?.done === true, `puntos=${JSON.stringify(marcados)}`);
       expect('los demas puntos no se tocan', marcados.find((p) => p.id === 'p2')?.done === false, `puntos=${JSON.stringify(marcados)}`);
       expect('la lista cuenta los hechos', contarHechos(marcados) === 1, `hechos=${contarHechos(marcados)}`);
-      const desmarcados = marcarPunto(marcados, 'p1', false);
+      const desmarcados = markPoint(marcados, 'p1', false);
       expect('un punto se puede desmarcar', desmarcados.find((p) => p.id === 'p1')?.done === false, `puntos=${JSON.stringify(desmarcados)}`);
-      const deLaReceta = puntosDeReceta([
+      const ofTheRecipe = RecipePoints([
         { id: 'x1', recetaId: 'r1', orden: 2, texto: 'Cocinar', hecho: 1 },
         { id: 'x2', recetaId: 'r2', orden: 1, texto: 'Otra receta', hecho: 0 },
         { id: 'x3', recetaId: 'r1', orden: 1, texto: 'Preparar', hecho: 0 },
       ], 'r1');
-      expect('solo salen los puntos de la receta', deLaReceta.length === 2, `puntos=${deLaReceta.length}`);
-      expect('los puntos de la receta van en orden', deLaReceta.map((p) => p.id).join(',') === 'x3,x1', `orden=${deLaReceta.map((p) => p.id).join(',')}`);
+      expect('solo salen los puntos de la receta', ofTheRecipe.length === 2, `puntos=${ofTheRecipe.length}`);
+      expect('los puntos de la receta van en orden', ofTheRecipe.map((p) => p.id).join(',') === 'x3,x1', `orden=${ofTheRecipe.map((p) => p.id).join(',')}`);
     },
   },
 ]);

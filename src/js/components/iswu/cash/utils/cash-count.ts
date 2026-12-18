@@ -8,7 +8,7 @@
 import { type CashCountLine, type Denomination } from '../schemas.ts';
 
 /** The longest justification that is kept (the one that closes a count with a difference). */
-export const JUSTIFICACION_MAXIMO = 500;
+export const MAX_JUSTIFICATION = 500;
 
 /** A clean text (without the extra spaces). */
 function str(value: unknown): string {
@@ -126,9 +126,9 @@ export function totalCounted(lines: readonly CashCountLine[]): number {
  * otherwise the expected total that comes as a whole (the amount the shift should have).
  */
 export function totalExpected(lines: readonly CashCountLine[], esperado: unknown): number {
-  const conEsperado = lines.filter((linea) => linea.expectedSubtotal != null);
-  if (conEsperado.length === 0) return num(esperado);
-  return conEsperado.reduce((total, linea) => total + (linea.expectedSubtotal ?? 0), 0);
+  const withExpected = lines.filter((linea) => linea.expectedSubtotal != null);
+  if (withExpected.length === 0) return num(esperado);
+  return withExpected.reduce((total, linea) => total + (linea.expectedSubtotal ?? 0), 0);
 }
 
 /** The difference between what was counted and what was expected (positive: there is more cash than expected). */
@@ -138,7 +138,7 @@ export function differenceOf(counted: number, expected: number): number {
 
 /** The justification, clean (without the extra spaces and never longer than the maximum). */
 export function cleanJustification(value: unknown): string {
-  return str(value).slice(0, JUSTIFICACION_MAXIMO);
+  return str(value).slice(0, MAX_JUSTIFICATION);
 }
 
 /**

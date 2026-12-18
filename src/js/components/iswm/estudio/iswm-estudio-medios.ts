@@ -1,9 +1,9 @@
 // @contexto INDICE.md · skills/iswc-foundation/SKILL.md
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../base/component.js';
+import { Component, html } from '../../../base/component.js';
 import { type IswmEstudioMediosProps } from '../../../consts/schemas.ts';
-import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
+import { ETIQUETAS, Figure, Person, QR } from './muestras.js';
 
 /**
  * <iswm-estudio-medios> — el shell de la vista «estudio»: la página que junta los componentes de
@@ -21,7 +21,7 @@ import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
  * CSS parts: cabecera, rejilla, tarjeta.
  * Eventos: ninguno (la vista es de lectura).
  */
-class IswmEstudioMedios extends Componente<IswmEstudioMediosProps> {
+class IswmEstudioMedios extends Component<IswmEstudioMediosProps> {
   static tag = 'iswm-estudio-medios';
   static css = css;
   static observed = ['titulo'];
@@ -61,14 +61,14 @@ class IswmEstudioMedios extends Componente<IswmEstudioMediosProps> {
             <iswc-icon icon="mdi:package-variant-closed"></iswc-icon>
             <b>Figura</b>
           </span>
-          <iswc-figure src="${FIGURA.src}" alt="${FIGURA.alt}" caption="${FIGURA.caption}"></iswc-figure>
+          <iswc-figure src="${Figure.src}" alt="${Figure.alt}" caption="${Figure.caption}"></iswc-figure>
         </iswc-card>
         <iswc-card variant="outlined" part="tarjeta">
           <span slot="header" class="cab">
             <iswc-icon icon="mdi:account-group"></iswc-icon>
             <b>Persona</b>
           </span>
-          <iswc-person name="${PERSONA.nombre}" detail="${PERSONA.detalle}"></iswc-person>
+          <iswc-person name="${Person.nombre}" detail="${Person.detalle}"></iswc-person>
         </iswc-card>
         <iswc-card variant="outlined" part="tarjeta">
           <span slot="header" class="cab">

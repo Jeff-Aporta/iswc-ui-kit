@@ -59,7 +59,7 @@ Los nodos se declaran como hijos (`<iswc-tree-item>`) y la pieza los pinta dentr
 | `base` | string | `iswc-tree-view` | Nombre de la base DER donde se guardan los nodos. |
 | `selection` | `none` \| `single` \| `leaf` \| `multiple` | `single` | Modo de selección del árbol. |
 | `nodos` | `Nodo[]` (lectura) | — | Los nodos del modelo en memoria. |
-| `estadoDe(id)` | método | — | El estado de un nodo (`null` si no tiene). |
+| `ofState(id)` | método | — | El estado de un nodo (`null` si no tiene). |
 | `setEstado(id, estado)` | método | — | Cambia el estado de un nodo y lo guarda. |
 
 ### Atributos de los nodos (`<iswc-tree-item>`)

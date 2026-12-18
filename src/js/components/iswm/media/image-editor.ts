@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/media/image-editor.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { type CropRect, type DragHandle, type DragState, type ImageEditorEventos } from './schemas.ts';
+import { type CropRect, type DragHandle, type DragState, type ImageEditorEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -33,7 +33,7 @@ import css from 'iswc:css';
 
   class IswcImageEditor extends IswcElement {
     static override tag = 'iswc-image-editor';
-    declare static events: ImageEditorEventos;
+    declare static events: ImageEditorEvents;
     static override css = css;
     static override observed = OBSERVED;
     #mounted = false;
@@ -307,8 +307,8 @@ import css from 'iswc:css';
         // invierte la transformación aplicada (escala + rotación + traslación inversa)
         const dx = (x - img.width / 2) * scale;
         const dy = (y - img.height / 2) * scale;
-        const xr = dx * Math.cos(rot) - dy * Math.sin(rot);
-        const yr = dx * Math.sin(rot) + dy * Math.cos(rot);
+        const xr = dx * Math.cos(rot) - dy * Math.without(rot);
+        const yr = dx * Math.without(rot) + dy * Math.cos(rot);
         return { x: cx + xr, y: cy + yr };
       });
       const xs = corners.map((c) => c.x);
@@ -367,9 +367,9 @@ import css from 'iswc:css';
       const scale = base * this.zoom;
       const rot = this.rotation * Math.PI / 180;
       const cosA = Math.cos(-rot);
-      const sinA = Math.sin(-rot);
-      const ldx = (dx * cosA - dy * sinA) / scale;
-      const ldy = (dx * sinA + dy * cosA) / scale;
+      const withoutA = Math.without(-rot);
+      const ldx = (dx * cosA - dy * withoutA) / scale;
+      const ldy = (dx * withoutA + dy * cosA) / scale;
 
       switch (this.#drag.handle) {
         case 'move':  { x += ldx; y += ldy; break; }

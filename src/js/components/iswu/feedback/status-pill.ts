@@ -12,8 +12,8 @@ import css from 'iswc:css';
  * CSS parts: pill, marca, texto, estado.
  */
 
-const INICIAL: StatusPillProps = { text: '', status: 'pending', ts: '', icon: '', pendingLabel: 'en curso', doneLabel: 'listo', errorLabel: 'error' };
-const ICONOS: Record<Exclude<StatusPillStatus, 'pending'>, string> = { done: 'mdi:check-circle-outline', error: 'mdi:alert-circle-outline' };
+const Initial: StatusPillProps = { text: '', status: 'pending', ts: '', icon: '', pendingLabel: 'en curso', doneLabel: 'listo', errorLabel: 'error' };
+const ICONS: Record<Exclude<StatusPillStatus, 'pending'>, string> = { done: 'mdi:check-circle-outline', error: 'mdi:alert-circle-outline' };
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
@@ -28,7 +28,7 @@ class IswcStatusPill extends PropsElement<StatusPillProps> {
   static override tag = 'iswc-status-pill';
   static override css = css;
   static override deps = ['iswc-icon'];
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #pill: HTMLElement;
   #spinner: HTMLElement;
@@ -37,7 +37,7 @@ class IswcStatusPill extends PropsElement<StatusPillProps> {
   #estado: HTMLElement;
 
   constructor() {
-    super(INICIAL, StatusPillPropsSchema.partial());
+    super(Initial, StatusPillPropsSchema.partial());
     const shadow = this.shadowRoot!;
     shadow.appendChild(TEMPLATE.content.cloneNode(true));
     this.#pill = shadow.querySelector<HTMLElement>('.pill')!;
@@ -54,7 +54,7 @@ class IswcStatusPill extends PropsElement<StatusPillProps> {
     this.#pill.title = [text, rotulo, ts].filter(Boolean).join(' · ');
     this.#spinner.hidden = status !== 'pending';
     this.#icono.hidden = status === 'pending';
-    if (status !== 'pending') this.#icono.setAttribute('icon', icon || ICONOS[status]);
+    if (status !== 'pending') this.#icono.setAttribute('icon', icon || ICONS[status]);
     this.#texto.textContent = text;
     this.#estado.textContent = rotulo;
   }

@@ -27,17 +27,17 @@
  */
 import { IswcElement } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { revisarProps } from './props-registry.js';
-import { type Atributos, type Hijos } from '../consts/schemas.ts';
+import { type Atributos, type Children } from '../consts/schemas.ts';
 
 /* ── Plantillas ─────────────────────────────────────────────── */
 
 export const esc = (s: unknown): string =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-const CRUDO = Symbol('html-crudo');
+const Raw = Symbol('html-crudo');
 /** HTML de confianza (ya saneado) dentro de `html`. */
-export const raw = (valor: unknown) => ({ [CRUDO]: String(valor ?? '') });
-const esCrudo = (v: unknown): v is Record<symbol, string> => typeof v === 'object' && v !== null && CRUDO in v;
+export const raw = (valor: unknown) => ({ [Raw]: String(valor ?? '') });
+const isRaw = (v: unknown): v is Record<symbol, string> => typeof v === 'object' && v !== null && Raw in v;
 
 /**
  * `html` — plantilla etiquetada que devuelve un DocumentFragment.
@@ -71,7 +71,7 @@ export const html = (strings: TemplateStringsArray, ...values: unknown[]): Docum
       if (item instanceof Node) {
         acc += `<template data-nodo="${nodos.length}"></template>`;
         nodos.push(item);
-      } else acc += esCrudo(item) ? item[CRUDO] : esc(item);
+      } else acc += isRaw(item) ? item[Raw] : esc(item);
     }
   }
   const t = document.createElement('template');
@@ -88,7 +88,7 @@ export const html = (strings: TemplateStringsArray, ...values: unknown[]): Docum
 };
 
 /** Elemento suelto (cuando una plantilla es demasiado). */
-export function el(tag: string, attrs: Atributos = {}, hijos: Hijos = []): HTMLElement {
+export function el(tag: string, attrs: Atributos = {}, hijos: Children = []): HTMLElement {
   const nodo = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v === false || v == null) continue;
@@ -99,7 +99,7 @@ export function el(tag: string, attrs: Atributos = {}, hijos: Hijos = []): HTMLE
   return nodo;
 }
 
-/* ── Componente con props ───────────────────────────────────── */
+/* ── Component con props ───────────────────────────────────── */
 
 /**
  * Igualdad profunda de las props: si el valor nuevo es el mismo que el anterior, NO se repinta (el mecanismo del
@@ -121,7 +121,7 @@ function iguales(a: unknown, b: unknown): boolean {
  * respaldo del molde se conserva) y `parcial` evita el repintado completo cuando devuelve `true` (foco, scroll).
  * Eventos: `this.emit(nombre, detail)` del molde (bubbles + composed), la única forma de emitir.
  */
-export class Componente<P extends object = Record<string, never>> extends IswcElement {
+export class Component<P extends object = Record<string, never>> extends IswcElement {
   #props: P | null = null;
 
   /** Props por defecto de la clase. */

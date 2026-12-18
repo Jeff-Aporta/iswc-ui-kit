@@ -5,7 +5,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import type { DateFieldKind, DefineDateFieldOpts, DateFieldEventos } from "../schemas.ts";
+import type { DateFieldKind, DefineDateFieldOpts, DateFieldEvents } from "../schemas.ts";
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
 /**
@@ -48,10 +48,10 @@ const OBSERVED = ['label', 'hint', 'value', 'locale', 'ampm', 'hour24', 'seconds
 
 /** Opciones de `defineDateField`. */
 
-export function defineDateField({ tag, kind: kindPorDefecto, css }: DefineDateFieldOpts): typeof HTMLElement {
+export function defineDateField({ tag, kind: kindByDefault, css }: DefineDateFieldOpts): typeof HTMLElement {
   class IswcDateFieldBase extends IswcFormChrome {
     static override tag = tag;
-    declare static events: DateFieldEventos;
+    declare static events: DateFieldEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
@@ -66,7 +66,7 @@ export function defineDateField({ tag, kind: kindPorDefecto, css }: DefineDateFi
     #silent = false;
     #writing = false;
     /** La última validación falló por una regla propia (no por `setCustomValidity`). */
-    #reglaFallida = false;
+    #ruleFailed = false;
 
     constructor() {
       super();
@@ -80,7 +80,7 @@ export function defineDateField({ tag, kind: kindPorDefecto, css }: DefineDateFi
 
       this.#field = new SectionField({
         container: shadow.querySelector<HTMLElement>('.sections')!,
-        kind: kindPorDefecto,
+        kind: kindByDefault,
         locale: this.locale,
         ampm: this.ampm,
         seconds: this.seconds,
@@ -159,7 +159,7 @@ export function defineDateField({ tag, kind: kindPorDefecto, css }: DefineDateFi
     get kind(): DateFieldKind {
       const attr = this.getAttribute('type');
       if (attr === 'date' || attr === 'datetime' || attr === 'time') return attr;
-      return kindPorDefecto;
+      return kindByDefault;
     }
 
     @prop() accessor min: string = '';
@@ -215,16 +215,16 @@ export function defineDateField({ tag, kind: kindPorDefecto, css }: DefineDateFi
     /** `setCustomValidity` primero; después las reglas propias (el valor es ordenable: min/max se comparan directo). */
     override validar(): Validez {
       const base = super.validar();
-      this.#reglaFallida = false;
+      this.#ruleFailed = false;
       if (base[0].customError) return base;
       const propia = this.#reglas();
-      this.#reglaFallida = !!propia;
+      this.#ruleFailed = !!propia;
       return propia ?? [{}, ''];
     }
 
     override actualizarValidez(): void {
       super.actualizarValidez();
-      const fallo = this.#reglaFallida && !this.inhabilitado;
+      const fallo = this.#ruleFailed && !this.inhabilitado;
       this.estado('invalid', fallo);
       this.#base.toggleAttribute('data-invalid', fallo);
     }

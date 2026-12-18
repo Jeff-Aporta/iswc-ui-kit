@@ -9,25 +9,25 @@
  * La entidad de la reserva (la tabla `reservas` del motor de DER) NO vive aqui: es la que ya usa el
  * calendario (`forms/utils/full-calendar-reservations.ts`). Una sola definicion para las dos piezas.
  */
-import { type Reserva } from '../../forms/schemas.ts';
+import { type Reservation } from '../../forms/schemas.ts';
 
 /** Los campos que escribe la persona (los del formulario). */
-export type CampoReserva = 'fecha' | 'hora' | 'mesa' | 'turno' | 'cliente' | 'personas' | 'notas';
+export type FieldReservation = 'fecha' | 'hora' | 'mesa' | 'turno' | 'cliente' | 'personas' | 'notas';
 
 /** El codigo del error de un campo (la pieza lo traduce con `t()`). */
-export type CodigoError = 'obligatorio' | 'fecha' | 'hora' | 'personas' | 'notas';
+export type CodeError = 'obligatorio' | 'fecha' | 'hora' | 'personas' | 'notas';
 
 /** Los errores de la reserva (un campo por cada error). */
-export type ErroresReserva = Partial<Record<CampoReserva, CodigoError>>;
+export type ErrorsReservation = Partial<Record<FieldReservation, CodeError>>;
 
 /** Una opcion de una lista (la mesa, el turno o el cliente). */
-export type OpcionReserva = { /** El identificador de la opcion (lo que se guarda). */ id: string; /** El texto que se ve. */ texto: string; /** El detalle (el sector de la mesa, el telefono del cliente). */ detalle: string; };
+export type OptionReservation = { /** El identificador de la opcion (lo que se guarda). */ id: string; /** El texto que se ve. */ texto: string; /** El detalle (el sector de la mesa, el telefono del cliente). */ detalle: string; };
 
 /** Los campos del formulario, en el orden en que se ven. */
-export const CAMPOS_RESERVA: readonly CampoReserva[] = ['fecha', 'hora', 'mesa', 'turno', 'cliente', 'personas', 'notas'];
+export const FIELDS_RESERVATION: readonly FieldReservation[] = ['fecha', 'hora', 'mesa', 'turno', 'cliente', 'personas', 'notas'];
 
 /** La reserva vacia (la que se ve cuando no hay ninguna). */
-export const RESERVA_VACIA: Reserva = {
+export const RESERVATION_EMPTY: Reservation = {
   id: '',
   fecha: '',
   hora: '',
@@ -46,7 +46,7 @@ export function texto(valor: unknown): string {
 }
 
 /** La reserva limpia (de la base de datos o de la propiedad: se leen los dos nombres). */
-export function normalizarReserva(crudo: Partial<Reserva> | Record<string, unknown> | null | undefined): Reserva {
+export function normalizeReservation(crudo: Partial<Reservation> | Record<string, unknown> | null | undefined): Reservation {
   const datos = (crudo ?? {}) as Record<string, unknown>;
   const personas = Number(datos['personas']);
   return {
@@ -63,7 +63,7 @@ export function normalizarReserva(crudo: Partial<Reserva> | Record<string, unkno
 }
 
 /** `true` cuando la fecha es un dia real (`YYYY-MM-DD`). */
-export function fechaValida(valor: string): boolean {
+export function dateValid(valor: string): boolean {
   const limpio = texto(valor);
   const coincidencia = /^(\d{4})-(\d{2})-(\d{2})$/.exec(limpio);
   if (!coincidencia) return false;
@@ -77,7 +77,7 @@ export function fechaValida(valor: string): boolean {
 }
 
 /** `true` cuando la hora es real (`HH:MM`). */
-export function horaValida(valor: string): boolean {
+export function timeValid(valor: string): boolean {
   const coincidencia = /^(\d{2}):(\d{2})$/.exec(texto(valor));
   if (!coincidencia) return false;
   const horas = Number(coincidencia[1]);
@@ -86,13 +86,13 @@ export function horaValida(valor: string): boolean {
 }
 
 /** Los errores de la reserva (los campos que faltan o que estan mal). */
-export function validarReserva(reserva: Partial<Reserva> | null | undefined): ErroresReserva {
-  const limpio = normalizarReserva(reserva ?? {});
-  const errores: ErroresReserva = {};
+export function validateReservation(reserva: Partial<Reservation> | null | undefined): ErrorsReservation {
+  const limpio = normalizeReservation(reserva ?? {});
+  const errores: ErrorsReservation = {};
   if (!limpio.fecha) errores.fecha = 'obligatorio';
-  else if (!fechaValida(limpio.fecha)) errores.fecha = 'fecha';
+  else if (!dateValid(limpio.fecha)) errores.fecha = 'fecha';
   if (!limpio.hora) errores.hora = 'obligatorio';
-  else if (!horaValida(limpio.hora)) errores.hora = 'hora';
+  else if (!timeValid(limpio.hora)) errores.hora = 'hora';
   if (!limpio.mesa) errores.mesa = 'obligatorio';
   if (!limpio.turno) errores.turno = 'obligatorio';
   if (!limpio.cliente) errores.cliente = 'obligatorio';
@@ -103,35 +103,35 @@ export function validarReserva(reserva: Partial<Reserva> | null | undefined): Er
 }
 
 /** `true` cuando la reserva no tiene errores. */
-export function reservaValida(reserva: Partial<Reserva> | null | undefined): boolean {
-  return Object.keys(validarReserva(reserva)).length === 0;
+export function reservationValid(reserva: Partial<Reservation> | null | undefined): boolean {
+  return Object.keys(validateReservation(reserva)).length === 0;
 }
 
 /** Los campos con error (en el orden del formulario). */
-export function camposConError(errores: ErroresReserva | null | undefined): CampoReserva[] {
+export function fieldsWithError(errores: ErrorsReservation | null | undefined): FieldReservation[] {
   const lista = errores ?? {};
-  return CAMPOS_RESERVA.filter((campo) => lista[campo] !== undefined);
+  return FIELDS_RESERVATION.filter((campo) => lista[campo] !== undefined);
 }
 
 /** La mesa que se escribe (la que se elige o la que se teclea). */
-export function mesasOpciones(lista: readonly Record<string, unknown>[] | null | undefined): OpcionReserva[] {
+export function tablesOptions(lista: readonly Record<string, unknown>[] | null | undefined): OptionReservation[] {
   return opciones(lista, ['numero', 'id'], ['sector']);
 }
 
 /** El turno que se escribe (el que se elige o el que se teclea). */
-export function turnosOpciones(lista: readonly Record<string, unknown>[] | null | undefined): OpcionReserva[] {
+export function shiftsOptions(lista: readonly Record<string, unknown>[] | null | undefined): OptionReservation[] {
   return opciones(lista, ['nombre', 'id'], []);
 }
 
 /** El cliente que se escribe (el que se elige o el que se teclea). */
-export function clientesOpciones(lista: readonly Record<string, unknown>[] | null | undefined): OpcionReserva[] {
+export function clientsOptions(lista: readonly Record<string, unknown>[] | null | undefined): OptionReservation[] {
   return opciones(lista, ['nombre', 'id'], ['telefono']);
 }
 
 /** Las opciones de una lista (el texto sale del primer campo que exista). */
-function opciones(lista: readonly Record<string, unknown>[] | null | undefined, textos: string[], detalles: string[]): OpcionReserva[] {
+function opciones(lista: readonly Record<string, unknown>[] | null | undefined, textos: string[], detalles: string[]): OptionReservation[] {
   if (!Array.isArray(lista)) return [];
-  const salida: OpcionReserva[] = [];
+  const salida: OptionReservation[] = [];
   for (const item of lista) {
     if (!item || typeof item !== 'object') continue;
     const id = texto(item['id']);
@@ -144,7 +144,7 @@ function opciones(lista: readonly Record<string, unknown>[] | null | undefined, 
 }
 
 /** El identificador de una reserva nueva (el que se guarda). */
-export function nuevoIdReserva(): string {
+export function newIdReservation(): string {
   const marca = Date.now().toString(36);
   const azar = Math.random().toString(36).slice(2, 6);
   return `res-${marca}-${azar}`;

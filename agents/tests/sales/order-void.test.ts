@@ -16,27 +16,27 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
-  ESTADO_REINICIO,
-  limpiarMotivo,
-  motivoValido,
-  normalizarEstado,
-  normalizarPagos,
-  puedeAnular,
-  reiniciarPagos,
-  totalPagado,
-  totalPagos,
+  RESTART_STATE,
+  clearReason,
+  reasonValid,
+  normalizeState,
+  normalizePayments,
+  canVoid,
+  restartPayments,
+  totalPaid,
+  totalPayments,
 } from '../../../src/js/components/iswu/ventas/utils/order-void.ts';
-import { COLUMNAS_ANULACION, ENTIDADES_ANULACION } from '../../../src/js/components/iswu/ventas/utils/order-void-der.ts';
+import { COLUMNS_VOID, ENTITIES_VOID } from '../../../src/js/components/iswu/ventas/utils/order-void-der.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'ventas');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'ventas');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -59,9 +59,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const archivo of ['order-void.ts', 'order-void.scss', 'order-void.md', 'order-void.json']) {
-        expect(`el fichero ${archivo} existe`, existsSync(join(CARPETA, archivo)), 'falta');
+        expect(`el fichero ${archivo} existe`, existsSync(join(Folder, archivo)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'order-void.json'))) as { $schema: string; tag: string; sections: unknown[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'order-void.json'))) as { $schema: string; tag: string; sections: unknown[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `esquema="${ficha.$schema}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-order-void', `tag="${ficha.tag}"`);
       expect('la ficha tiene secciones', ficha.sections.length > 0, 'sin secciones');
@@ -71,70 +71,70 @@ export default definirPruebas([
     nombre: 'W-OV-03 los tres estados de la orden se normalizan',
     categoria: 'what',
     correr({ expect }) {
-      expect('abierta es abierta', normalizarEstado('abierta') === 'abierta', 'no es abierta');
-      expect('cerrada es cerrada', normalizarEstado('cerrada') === 'cerrada', 'no es cerrada');
-      expect('anulada es anulada', normalizarEstado('anulada') === 'anulada', 'no es anulada');
-      expect('el alias en espanol se acepta', normalizarEstado('Cancelada') === 'anulada', 'no es anulada');
-      expect('lo que no se conoce es abierta', normalizarEstado('lo-que-sea') === 'abierta', 'no es abierta');
+      expect('abierta es abierta', normalizeState('abierta') === 'abierta', 'no es abierta');
+      expect('cerrada es cerrada', normalizeState('cerrada') === 'cerrada', 'no es cerrada');
+      expect('anulada es anulada', normalizeState('anulada') === 'anulada', 'no es anulada');
+      expect('el alias en espanol se acepta', normalizeState('Cancelada') === 'anulada', 'no es anulada');
+      expect('lo que no se conoce es abierta', normalizeState('lo-que-sea') === 'abierta', 'no es abierta');
     },
   },
   {
     nombre: 'W-OV-04 solo se anula una orden cerrada',
     categoria: 'what',
     correr({ expect }) {
-      expect('una orden cerrada se puede anular', puedeAnular('cerrada', false), 'no se puede anular');
-      expect('una orden abierta no se puede anular', !puedeAnular('abierta', false), 'se puede anular');
-      expect('una orden ya anulada no se puede anular', !puedeAnular('anulada', false), 'se puede anular');
-      expect('una orden anulada en la base no se puede anular', !puedeAnular('cerrada', true), 'se puede anular');
+      expect('una orden cerrada se puede anular', canVoid('cerrada', false), 'no se puede anular');
+      expect('una orden abierta no se puede anular', !canVoid('abierta', false), 'se puede anular');
+      expect('una orden ya anulada no se puede anular', !canVoid('anulada', false), 'se puede anular');
+      expect('una orden anulada en la base no se puede anular', !canVoid('cerrada', true), 'se puede anular');
     },
   },
   {
     nombre: 'W-OV-05 el motivo es obligatorio',
     categoria: 'what',
     correr({ expect }) {
-      expect('un motivo vacio no vale', !motivoValido(''), 'vale');
-      expect('un motivo de una palabra corta no vale', !motivoValido('x'), 'vale');
-      expect('un motivo de cinco caracteres vale', motivoValido('error'), 'no vale');
-      expect('un motivo con espacios vale', motivoValido('error de cobro'), 'no vale');
-      expect('el motivo se limpia', limpiarMotivo('  error   de  cobro ') === 'error de cobro', `motivo="${limpiarMotivo('  error   de  cobro ')}"`);
+      expect('un motivo vacio no vale', !reasonValid(''), 'vale');
+      expect('un motivo de una palabra corta no vale', !reasonValid('x'), 'vale');
+      expect('un motivo de cinco caracteres vale', reasonValid('error'), 'no vale');
+      expect('un motivo con espacios vale', reasonValid('error de cobro'), 'no vale');
+      expect('el motivo se limpia', clearReason('  error   de  cobro ') === 'error de cobro', `motivo="${clearReason('  error   de  cobro ')}"`);
     },
   },
   {
     nombre: 'W-OV-06 al anular los pagos se reinician',
     categoria: 'what',
     correr({ expect }) {
-      const pagos = normalizarPagos([
+      const pagos = normalizePayments([
         { id: 'p1', metodo: 'tarjeta', monto: 1000, estado: 'pagado' },
         { id: 'p2', metodo: 'efectivo', monto: 500, estado: 'pendiente' },
       ]);
       expect('los pagos se leen', pagos.length === 2, `pagos=${pagos.length}`);
-      const reiniciados = reiniciarPagos(pagos);
-      expect('los pagos vuelven a pendiente', reiniciados.every((pago) => pago.estado === ESTADO_REINICIO), 'quedan como estaban');
-      expect('lo pagado antes era el total pagado', totalPagado(pagos) === 1000, `total=${totalPagado(pagos)}`);
-      expect('un pago anulado no cuenta', totalPagos(normalizarPagos([{ id: 'p3', metodo: 'tarjeta', monto: 700, estado: 'anulado' }])) === 0, 'cuenta');
+      const reiniciados = restartPayments(pagos);
+      expect('los pagos vuelven a pendiente', reiniciados.every((pago) => pago.estado === RESTART_STATE), 'quedan como estaban');
+      expect('lo pagado antes era el total pagado', totalPaid(pagos) === 1000, `total=${totalPaid(pagos)}`);
+      expect('un pago anulado no cuenta', totalPayments(normalizePayments([{ id: 'p3', metodo: 'tarjeta', monto: 700, estado: 'anulado' }])) === 0, 'cuenta');
     },
   },
   {
     nombre: 'W-OV-07 la entidad DER de la anulacion es una sola',
     categoria: 'what',
     correr({ expect }) {
-      expect('la entidad tiene su plural', ENTIDADES_ANULACION[0]?.plural === 'anulacion_orden', `plural="${ENTIDADES_ANULACION[0]?.plural ?? ''}"`);
-      expect('la entidad tiene la clave primaria', COLUMNAS_ANULACION['id']?.pk === true, 'sin clave primaria');
-      expect('la entidad tiene el motivo', 'motivo' in COLUMNAS_ANULACION, 'sin la columna del motivo');
-      expect('la entidad tiene la fecha', 'anuladaEn' in COLUMNAS_ANULACION, 'sin la columna de la fecha');
+      expect('la entidad tiene su plural', ENTITIES_VOID[0]?.plural === 'anulacion_orden', `plural="${ENTITIES_VOID[0]?.plural ?? ''}"`);
+      expect('la entidad tiene la clave primaria', COLUMNS_VOID['id']?.pk === true, 'sin clave primaria');
+      expect('la entidad tiene el motivo', 'motivo' in COLUMNS_VOID, 'sin la columna del motivo');
+      expect('la entidad tiene la fecha', 'anuladaEn' in COLUMNS_VOID, 'sin la columna de la fecha');
     },
   },
   {
     nombre: 'W-OV-08 la pagina de prueba esta en el indice y sembrada con el motor de DER',
     categoria: 'what',
     correr({ expect }) {
-      const pagina = join(RAIZ, 'view', 'order-void', 'index.html');
+      const pagina = join(Root, 'view', 'order-void', 'index.html');
       expect('la pagina de prueba existe', existsSync(pagina), 'falta');
       const html = Deno.readTextFileSync(pagina);
       expect('la pagina siembra la base con el motor de DER', html.includes('crearMotorNavegador'), 'no siembra');
       expect('la pagina declara las MISMAS entidades que el componente', html.includes("plural: 'anulacion_orden'"), 'declara otras entidades');
       expect('la pagina marca el listo', html.includes('orderVoidReady'), 'no marca el listo');
-      const indice = Deno.readTextFileSync(join(RAIZ, 'view', 'index.html'));
+      const indice = Deno.readTextFileSync(join(Root, 'view', 'index.html'));
       expect('la pagina esta en el indice de prueba', indice.includes('order-void/'), 'no esta en el indice');
     },
   },

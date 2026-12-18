@@ -24,20 +24,20 @@
 import { chromium, type Browser, type Page } from 'playwright';
 
 /** Edge del sistema: nunca el Chrome del usuario (regla del repo: siempre Edge). */
-const RUTAS_EDGE = [
+const ROUTES_EDGE = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   '/usr/bin/microsoft-edge',
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
 ];
-const rutaEdge = (): string | undefined => RUTAS_EDGE.find((r) => { try { return Deno.statSync(r).isFile; } catch { return false; } });
+const routeEdge = (): string | undefined => ROUTES_EDGE.find((r) => { try { return Deno.statSync(r).isFile; } catch { return false; } });
 
 /**
  * Abre la ruta (relativa a la raíz de la app) y espera a que el arranque marque `data-app-ready`.
  */
 export async function abrir(ruta = 'index.html') {
   const base = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
-  const executablePath = rutaEdge();
+  const executablePath = routeEdge();
   const browser: Browser = await chromium.launch({
     headless: Deno.env.get('E2E_HEADLESS') !== 'false',
     ...(executablePath ? { executablePath } : { channel: 'msedge' }),
@@ -48,7 +48,7 @@ export async function abrir(ruta = 'index.html') {
   page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
   await page.goto(new URL(ruta, base).href, { waitUntil: 'load' });
   // La app marca `data-app-ready` al terminar el arranque (o a los 6 s por su watchdog).
-  await esperar(page, () => document.documentElement.hasAttribute('data-app-ready'), 15_000);
+  await wait(page, () => document.documentElement.hasAttribute('data-app-ready'), 15_000);
   return {
     page,
     errores: () => [...errores],
@@ -60,7 +60,7 @@ export async function abrir(ruta = 'index.html') {
 }
 
 /** Sondea `cond` en la página hasta que sea verdadera (timeout en ms). */
-export async function esperar(page: Page, cond: () => boolean, timeoutMs = 10_000): Promise<void> {
+export async function wait(page: Page, cond: () => boolean, timeoutMs = 10_000): Promise<void> {
   const fin = Date.now() + timeoutMs;
   while (Date.now() < fin) {
     if (await page.evaluate((c: string) => Boolean(new Function(`return (${c})()`)()), cond.toString())) return;
@@ -73,7 +73,7 @@ export async function esperar(page: Page, cond: () => boolean, timeoutMs = 10_00
  * Atraviesa shadow roots: `ruta` = selectores encadenados (cada uno dentro del shadow del anterior).
  * `que`: 'text' (textContent recortado) | 'existe' | 'click' (dispara click en el elemento).
  */
-export function enSombra(page: Page, ruta: string[], que: 'text' | 'existe' | 'click' = 'existe'): Promise<string | boolean | null> {
+export function inShadow(page: Page, ruta: string[], que: 'text' | 'existe' | 'click' = 'existe'): Promise<string | boolean | null> {
   return page.evaluate(({ ruta, que }) => {
     let nodo: Element | null = null;
     let raiz: ParentNode = document;

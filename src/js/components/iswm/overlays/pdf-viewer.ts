@@ -7,7 +7,7 @@ import {
   resolveFileSource,
 } from '../files/utils/file-source.ts';
 import css from 'iswc:css';
-import type { PdfViewerEventos } from './pdf-viewer.schemas.js';
+import type { PdfViewerEvents } from './pdf-viewer.schemas.js';
 
 /**
  * <iswc-pdf-viewer> — Visor de PDF. Por defecto usa el visor nativo del navegador
@@ -37,7 +37,7 @@ import type { PdfViewerEventos } from './pdf-viewer.schemas.js';
 
   class IswcPdfViewer extends IswcElement {
     static override tag = 'iswc-pdf-viewer';
-    declare static events: PdfViewerEventos;
+    declare static events: PdfViewerEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon', 'iswc-empty-state'];
 

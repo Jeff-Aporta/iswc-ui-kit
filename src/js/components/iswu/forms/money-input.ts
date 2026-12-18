@@ -3,10 +3,10 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type MoneyInputEventos } from './schemas.ts';
+import { type MoneyInputEvents } from './schemas.ts';
 import css from 'iswc:css';
 import './input.js';
-import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, simboloAdorno, simboloMoneda, textoImporte } from './utils/money.js';
+import { analyzeAmount, formatCurrency, limitDecimals, separatorDecimal, symbolDecoration, symbolCurrency, textAmount } from './utils/money.js';
 
 /**
  * <iswc-money-input> — Campo de importe (moneda y decimales) form-associated.
@@ -46,14 +46,14 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
   const OBSERVED = [...REENVIADOS, 'value', 'currency', 'decimals', 'locale', 'min', 'max', 'align'];
 
   /** La moneda por defecto cuando el consumidor no dice ninguna. */
-  const MONEDA_DEFECTO = 'USD';
+  const CURRENCY_DEFAULT = 'USD';
 
   /** Los decimales por defecto. */
-  const DECIMALES_DEFECTO = 2;
+  const DECIMALS_DEFAULT = 2;
 
   class IswcMoneyInput extends IswcFormChrome {
     static override tag = 'iswc-money-input';
-    declare static events: MoneyInputEventos;
+    declare static events: MoneyInputEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override observed = OBSERVED;
@@ -79,7 +79,7 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
       // Los eventos del campo interno se atienden aquí y no salen hacia fuera.
       this.#campo.addEventListener('iswc-input', (e: Event) => {
         e.stopPropagation();
-        this.#alEscribir();
+        this.#onWrite();
       });
       this.#campo.addEventListener('iswc-change', (e: Event) => {
         e.stopPropagation();
@@ -146,7 +146,7 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
 
     /** La moneda (código ISO 4217). */
     get currency(): string {
-      return (this.getAttribute('currency') || MONEDA_DEFECTO).toUpperCase();
+      return (this.getAttribute('currency') || CURRENCY_DEFAULT).toUpperCase();
     }
 
     set currency(v: string) {
@@ -155,10 +155,10 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
 
     /** Los decimales del importe (0-6). */
     get decimals(): number {
-      const bruto = this.getAttribute('decimals');
-      if (bruto == null || bruto === '') return DECIMALES_DEFECTO;
-      const n = Number(bruto);
-      return Number.isFinite(n) ? limitarDecimales(n) : DECIMALES_DEFECTO;
+      const gross = this.getAttribute('decimals');
+      if (gross == null || gross === '') return DECIMALS_DEFAULT;
+      const n = Number(gross);
+      return Number.isFinite(n) ? limitDecimals(n) : DECIMALS_DEFAULT;
     }
 
     set decimals(v: number | string) {
@@ -187,12 +187,12 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
 
     /** El importe con su moneda ('$1.234,50'). */
     get formatted(): string {
-      return formatoMoneda(this.#valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(this.#valor, this.currency, this.locale, this.decimals);
     }
 
     /** El símbolo de la moneda ('$', '€'…). */
     get symbol(): string {
-      return simboloMoneda(this.currency, this.locale);
+      return symbolCurrency(this.currency, this.locale);
     }
 
     // ---- API pública ------------------------------------------------------
@@ -208,7 +208,7 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
     /** Lo que el campo entrega al `<form>`: el importe normalizado con punto decimal (o `null` si está vacío). */
     override valorFormulario(): string | null {
       if (!this.#texto.trim()) return null;
-      return textoImporte(this.#valor, this.decimals, '.');
+      return textAmount(this.#valor, this.decimals, '.');
     }
 
     /** Fuera del rango (o vacío con `required`) el campo no es válido. */
@@ -238,20 +238,20 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
 
     /** Un límite numérico del atributo (o `null` si no hay o no es número). */
     #limite(nombre: string): number | null {
-      const bruto = this.getAttribute(nombre);
-      if (bruto == null || bruto === '') return null;
-      const n = Number(bruto);
+      const gross = this.getAttribute(nombre);
+      if (gross == null || gross === '') return null;
+      const n = Number(gross);
       return Number.isFinite(n) ? n : null;
     }
 
     /** Pone el texto en el campo y calcula el importe normalizado. */
     #fijar(texto: string, normalizar: boolean): void {
-      const analisis = analizarImporte(texto, this.decimals);
-      const destino = normalizar && analisis.texto !== '' && analisis.texto !== '-'
-        ? textoImporte(analisis.valor, this.decimals, separadorDecimal(this.locale))
-        : analisis.texto;
+      const analysis = analyzeAmount(texto, this.decimals);
+      const destino = normalizar && analysis.texto !== '' && analysis.texto !== '-'
+        ? textAmount(analysis.valor, this.decimals, separatorDecimal(this.locale))
+        : analysis.texto;
       this.#texto = destino;
-      this.#valor = analisis.valor;
+      this.#valor = analysis.valor;
       if (this.#campo.value !== destino) this.#campo.value = destino;
       this.#sincronizarEstado();
     }
@@ -264,9 +264,9 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
 
     /** El campo de dentro: adornos (símbolo y código), ayuda (el importe con su moneda) y el input. */
     #configurar(): void {
-      this.#campo.setAttribute('prefix', this.#simboloDelAdorno());
+      this.#campo.setAttribute('prefix', this.#DecorationSymbol());
       this.#campo.setAttribute('suffix', this.currency);
-      this.#campo.setAttribute('hint', this.#ayuda());
+      this.#campo.setAttribute('hint', this.#help());
       const input = this.#input();
       if (!input) {
         if (this.#intentos < 20) {
@@ -281,21 +281,21 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
     }
 
     /** Lo que escribe la persona: se bloquea lo que no es número y se avisa del valor normalizado. */
-    #alEscribir(): void {
+    #onWrite(): void {
       const escrito = this.#campo.value;
-      const analisis = analizarImporte(escrito, this.decimals);
-      if (analisis.texto !== escrito) {
-        this.#campo.value = analisis.texto;
+      const analysis = analyzeAmount(escrito, this.decimals);
+      if (analysis.texto !== escrito) {
+        this.#campo.value = analysis.texto;
         const input = this.#input();
         if (input) {
           const pos = input.value.length;
           input.setSelectionRange(pos, pos);
         }
       }
-      this.#texto = analisis.texto;
-      this.#valor = analisis.valor;
+      this.#texto = analysis.texto;
+      this.#valor = analysis.valor;
       this.#sincronizarEstado();
-      this.#campo.setAttribute('hint', this.#ayuda());
+      this.#campo.setAttribute('hint', this.#help());
       this.sincronizarFormulario();
       this.#emitir();
     }
@@ -320,9 +320,9 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
     }
 
     /** La ayuda del consumidor (si la puso; si no, el campo muestra el importe con su moneda). */
-    #ayuda(): string {
-      const ayuda = (this.getAttribute('hint') ?? '').trim();
-      return ayuda ? ayuda : this.formatted;
+    #help(): string {
+      const help = (this.getAttribute('hint') ?? '').trim();
+      return help ? help : this.formatted;
     }
 
     /**
@@ -331,8 +331,8 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
      * y entonces el campo lo pintaría dos veces («COP 12500 COP»). El código de la
      * moneda vive en un solo adorno: el de detrás.
      */
-    #simboloDelAdorno(): string {
-      return simboloAdorno(this.currency, this.locale);
+    #DecorationSymbol(): string {
+      return symbolDecoration(this.currency, this.locale);
     }
 
     /** Pasa un atributo al campo de dentro. */

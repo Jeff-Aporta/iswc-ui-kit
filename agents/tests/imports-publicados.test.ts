@@ -11,11 +11,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La base del kit en el CDN (el pin de `deno.json`): `https://cdn.jsdelivr.net/gh/<repo>@<sha>/dist/cdn/`. */
 function baseKit(): string {
-  const cfg = JSON.parse(Deno.readTextFileSync(join(RAIZ, 'deno.json'), 'utf8')) as { imports?: Record<string, string> };
+  const cfg = JSON.parse(Deno.readTextFileSync(join(Root, 'deno.json'), 'utf8')) as { imports?: Record<string, string> };
   return cfg.imports?.['@jeff-aporta/iswc-base/'] ?? '';
 }
 
@@ -28,16 +28,16 @@ function guardian(): string {
 async function revisar(): Promise<{ rotas: string[]; detalle: string } | null> {
   const url = guardian();
   if (!url) return { rotas: ['la LIB no declara el alias @jeff-aporta/iswc-base/ en deno.json'], detalle: 'sin alias' };
-  let salud: Response;
+  let health: Response;
   try {
-    salud = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
+    health = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
   } catch {
     return null;
   }
-  if (!salud.ok) return { rotas: [`el kit no publica el guardian ${url}`], detalle: `guardian ${salud.status}` };
+  if (!health.ok) return { rotas: [`el kit no publica el guardian ${url}`], detalle: `guardian ${health.status}` };
   const proceso = new Deno.Command(Deno.execPath(), {
     args: ['run', '-A', '--no-check', url, '--dist=dist/cdn', '--deno=deno.json'],
-    cwd: RAIZ,
+    cwd: Root,
     stdout: 'piped',
     stderr: 'piped',
   });
@@ -55,7 +55,7 @@ export default definirPruebas([
     nombre: 'imports W-IMP-01 el dist de la LIB solo pide rutas que el kit publica',
     categoria: 'what',
     async correr({ expect, saltar }) {
-      if (!existsSync(join(RAIZ, 'dist', 'cdn'))) {
+      if (!existsSync(join(Root, 'dist', 'cdn'))) {
         expect('el dist de la LIB existe', false, 'dist/cdn no esta: corre `deno task build`');
         return;
       }

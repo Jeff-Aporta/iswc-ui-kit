@@ -27,18 +27,18 @@ import {
   summaryOf,
 } from '../../../src/js/components/iswu/crm/utils/promotion-builder.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'crm');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'crm');
 
 /** El codigo del componente (para leer como se construye). */
-const codigo = (): string => readFileSync(join(CARPETA, 'promotion-builder.ts'), 'utf8');
+const codigo = (): string => readFileSync(join(Folder, 'promotion-builder.ts'), 'utf8');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -61,9 +61,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['promotion-builder.ts', 'promotion-builder.scss', 'promotion-builder.md', 'promotion-builder.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'promotion-builder.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'promotion-builder.json'), 'utf8')) as { $schema?: string; tag?: string; category?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-promotion-builder', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha es de la categoria crm', ficha.category === 'crm', `categoria="${ficha.category ?? ''}"`);
@@ -71,7 +71,7 @@ export default definirPruebas([
       expect('la ficha declara el guardado', ficha.events?.some((e) => e.name === 'iswc-promotion-save') ?? false, 'falta iswc-promotion-save');
       expect('la ficha declara el paso', ficha.events?.some((e) => e.name === 'iswc-promotion-step') ?? false, 'falta iswc-promotion-step');
       expect('la ficha declara el intento invalido', ficha.events?.some((e) => e.name === 'iswc-promotion-invalid') ?? false, 'falta iswc-promotion-invalid');
-      const md = Deno.readTextFileSync(join(CARPETA, 'promotion-builder.md'), 'utf8');
+      const md = Deno.readTextFileSync(join(Folder, 'promotion-builder.md'), 'utf8');
       expect('la ficha .md tiene el frontmatter del tag', md.includes('tag: iswc-promotion-builder'), 'falta el frontmatter');
       expect('la ficha .md documenta los estados', md.includes('### Custom states'), 'falta la tabla de estados');
       expect('la ficha .md documenta los eventos', md.includes('iswc-promotion-save'), 'falta la tabla de eventos');
@@ -142,10 +142,10 @@ export default definirPruebas([
       expect('la fila tiene los usos maximos', fila['max_usos'] === 100, `usos=${String(fila['max_usos'] ?? '')}`);
       expect('la fila tiene el consumo minimo', fila['minimo_consumo'] === 20000, `minimo=${String(fila['minimo_consumo'] ?? '')}`);
       expect('la fila tiene el uso por cliente', fila['uno_por_cliente'] === 1, `uno="${String(fila['uno_por_cliente'] ?? '')}"`);
-      const deLaBase = draftOfRow(fila);
-      expect('la fila de la base vuelve al mismo borrador', deLaBase.name === borrador.name && deLaBase.benefit.value === borrador.benefit.value, `borrador=${JSON.stringify(deLaBase)}`);
-      expect('la fila de la base vuelve con la audiencia', deLaBase.audience.id === 'S-1', `audiencia="${deLaBase.audience.id}"`);
-      expect('la fila de la base vuelve con la vigencia', deLaBase.specs.validTo === '2026-02-01', `vigencia="${deLaBase.specs.validTo}"`);
+      const ofTheBase = draftOfRow(fila);
+      expect('la fila de la base vuelve al mismo borrador', ofTheBase.name === borrador.name && ofTheBase.benefit.value === borrador.benefit.value, `borrador=${JSON.stringify(ofTheBase)}`);
+      expect('la fila de la base vuelve con la audiencia', ofTheBase.audience.id === 'S-1', `audiencia="${ofTheBase.audience.id}"`);
+      expect('la fila de la base vuelve con la vigencia', ofTheBase.specs.validTo === '2026-02-01', `vigencia="${ofTheBase.specs.validTo}"`);
       const grupos = [{ id: 'G-1', name: 'Frecuentes' }];
       const segmentos = [{ id: 'S-1', name: 'Compra alta' }];
       expect('el nombre de la audiencia se busca por id', audienceNameOf('grupo', 'G-1', grupos, segmentos) === 'Frecuentes', 'no se encuentra');
@@ -163,10 +163,10 @@ export default definirPruebas([
       expect('la pieza REUSA el indicador de pasos del catalogo', fuente.includes("deps = ['iswc-stepper'") || fuente.includes("'iswc-stepper'"), 'no usa el iswc-stepper');
       expect('la pieza REUSA el selector de audiencia del catalogo', fuente.includes("'iswc-segment-picker'"), 'no usa el iswc-segment-picker');
       expect('la pieza REUSA el campo de importe del catalogo', fuente.includes("'iswc-money-input'"), 'no usa el iswc-money-input');
-      expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'promotion-builder', 'index.html')), 'falta view/promotion-builder/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      expect('la pagina de prueba existe', existsSync(join(Root, 'view', 'promotion-builder', 'index.html')), 'falta view/promotion-builder/index.html');
+      const indice = readFileSync(join(Root, 'view', 'index.html'), 'utf8');
       expect('la pagina de prueba esta en el indice', indice.includes('promotion-builder/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'promotion-builder', 'index.html'), 'utf8');
+      const pagina = readFileSync(join(Root, 'view', 'promotion-builder', 'index.html'), 'utf8');
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'grupo_cliente'") && pagina.includes("plural: 'segmento'") && pagina.includes("plural: 'promocion'"), 'no declara las entidades');
     },

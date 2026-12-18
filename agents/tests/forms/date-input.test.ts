@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Las entradas publicas para elegir fecha (y su rango). */
 const PUBLICAS = ['iswc-date-input', 'iswc-date-range-input'];
@@ -31,7 +31,7 @@ const ALIAS = [
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -59,8 +59,8 @@ export default definirPruebas([
         ['iswc-date-time-input', 'iswc-date-input'],
         ['iswc-date-time-field', 'iswc-date-field'],
       ];
-      for (const [alias, canonica] of pares) {
-        expect(`${alias} apunta a ${canonica}`, RUTAS[alias] === RUTAS[canonica], `ruta distinta: ${RUTAS[alias]}`);
+      for (const [alias, canonical] of pares) {
+        expect(`${alias} apunta a ${canonical}`, RUTAS[alias] === RUTAS[canonical], `ruta distinta: ${RUTAS[alias]}`);
       }
       for (const tag of ALIAS) {
         expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
@@ -71,11 +71,11 @@ export default definirPruebas([
     nombre: 'W-DATE-03 cada alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
       for (const tag of ALIAS) {
         expect(`${tag} es un alias (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
         expect(`${tag} no es un componente publico`, !APP_TAGS.includes(tag), 'esta todavia en APP_TAGS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
       }
     },
   },
@@ -89,7 +89,7 @@ export default definirPruebas([
       ];
       for (const [tag, modulo] of copias) {
         const ruta = RUTAS[tag] ?? '';
-        const propio = join(RAIZ, 'src', `${ruta.split('/').slice(0, -1).join('/')}/${modulo}.ts`);
+        const propio = join(Root, 'src', `${ruta.split('/').slice(0, -1).join('/')}/${modulo}.ts`);
         expect(`${tag} no tiene copia`, !existsSync(propio), `sigue el modulo duplicado: ${propio}`);
       }
     },
@@ -103,11 +103,11 @@ export default definirPruebas([
         ['src/js/components/iswu/forms/date-field.ts', 'iswc-date-time-field'],
       ];
       for (const [ruta, alias] of modulos) {
-        const ts = Deno.readTextFileSync(join(RAIZ, ruta));
+        const ts = Deno.readTextFileSync(join(Root, ruta));
         expect(`${alias} lo registra ${ruta}`, ts.includes(alias), 'el modulo canonico no registra el alias');
         expect(`${alias} fija el tipo datetime`, ts.includes(`'${alias}'`) && ts.includes("'datetime'"), 'el alias no fija el tipo');
       }
-      const md = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/date-input.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/date-input.md'));
       expect('el tipo esta documentado', md.includes('type="datetime"'), 'la ficha no documenta el atributo type');
     },
   },

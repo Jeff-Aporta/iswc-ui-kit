@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
 import { setStringAttr, DEFAULT_MEDIA_SHAPE, MEDIA_SHAPE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type AvatarEventos, type AvatarShape } from './schemas.ts';
+import { type AvatarEvents, type AvatarShape } from './schemas.ts';
 
 /**
  * <iswc-avatar> — Web Component (vanilla).
@@ -70,7 +70,7 @@ import { type AvatarEventos, type AvatarShape } from './schemas.ts';
 
   class IswcAvatar extends IswcElement {
     static override tag = 'iswc-avatar';
-    declare static events: AvatarEventos;
+    declare static events: AvatarEvents;
     static override css = css;
     static override observed = OBSERVED;
 

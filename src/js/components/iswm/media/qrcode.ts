@@ -3,8 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type QrcodeEstado, type QrcodeEventos, type QRInstance, type QRLib } from './schemas.ts';
-import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from './utils/qrcode-tables.js';
+import { type QrcodeState, type QrcodeEvents, type QRInstance, type QRLib } from './schemas.ts';
+import { saveRevocation, readRegistry, type RegistryQr, type TablaQr } from './utils/qrcode-tables.js';
 
 /**
  * <iswc-qrcode> — QR en SVG, con su enlace y su caducidad.
@@ -62,12 +62,12 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
     qrRevocado: 'QR revocado',
     qrActivo: 'QR activo',
     qrCaducaEl: 'Caduca el',
-    qrSinCaducidad: 'Sin caducidad',
+    qrWithoutExpiry: 'Sin caducidad',
     qrVenceEn: 'vence en',
-    qrEnlace: 'Enlace',
+    qrLink: 'Enlace',
   });
 
-  const NIVELES = ['L', 'M', 'Q', 'H'] as const;
+  const Levels = ['L', 'M', 'Q', 'H'] as const;
   const MODOS = ['libre', 'mesa', 'caja'] as const;
 
   /** El generador de QR (por CDN, con la versión fijada): el primero que responde gana. */
@@ -78,8 +78,8 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
 
   const NS_SVG = 'http://www.w3.org/2000/svg';
 
-  const PLANTILLA = document.createElement('template');
-  PLANTILLA.innerHTML = /* html */ `
+  const Template = document.createElement('template');
+  Template.innerHTML = /* html */ `
     <div part="root" class="root">
       <p part="etiqueta" class="etiqueta" hidden></p>
       <div part="canvas" class="canvas"></div>
@@ -94,13 +94,13 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
     static override tag = 'iswc-qrcode';
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
-    declare static events: QrcodeEventos;
+    declare static events: QrcodeEvents;
 
     /** El texto a codificar (modo libre). */
     @prop() accessor value = '';
 
     /** El nivel de corrección de errores. */
-    @prop({ enum: NIVELES }) accessor level: 'L' | 'M' | 'Q' | 'H' = 'L';
+    @prop({ enum: Levels }) accessor level: 'L' | 'M' | 'Q' | 'H' = 'L';
 
     /** El tamaño del módulo del SVG (en píxeles del SVG). */
     @prop({ type: 'num' }) accessor cell = 4;
@@ -139,10 +139,10 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
     #lib: QRLib | null = null;
 
     /** La fila de la mesa o de la caja en la base de datos del navegador. */
-    #registro: RegistroQr | null = null;
+    #registro: RegistryQr | null = null;
 
     /** El estado actual del QR. */
-    #estado: QrcodeEstado = 'vacio';
+    #estado: QrcodeState = 'vacio';
 
     /** El reloj de la caducidad (un segundo). */
     #reloj: number | null = null;
@@ -164,7 +164,7 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
     constructor() {
       super();
       const sombra = this.shadowRoot!;
-      sombra.appendChild(PLANTILLA.content.cloneNode(true));
+      sombra.appendChild(Template.content.cloneNode(true));
       this.#lienzo = sombra.querySelector('.canvas')!;
       this.#aviso = sombra.querySelector('.aviso')!;
       this.#caducidad = sombra.querySelector('.caducidad')!;
@@ -202,12 +202,12 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
     }
 
     /** El estado del QR: `activo`, `caducado`, `revocado` o `vacio`. */
-    get estadoQr(): QrcodeEstado {
+    get estadoQr(): QrcodeState {
       return this.#estado;
     }
 
     /** La fila de la mesa o de la caja (la de la base de datos del navegador). */
-    get registro(): RegistroQr | null {
+    get registro(): RegistryQr | null {
       return this.#registro;
     }
 
@@ -244,12 +244,12 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
 
     /** Revoca el QR: deja de ser válido (la fila queda revocada en la base de datos). */
     async revocar(): Promise<void> {
-      await this.#guardarRevocacion(true);
+      await this.#saveRevocation(true);
     }
 
     /** Devuelve el QR a la vida (la fila deja de estar revocada). */
     async restaurar(): Promise<void> {
-      await this.#guardarRevocacion(false);
+      await this.#saveRevocation(false);
     }
 
     // ---- private ----
@@ -260,20 +260,20 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
         return;
       }
       try {
-        this.#registro = await leerRegistro(this.base, this.#tabla(), this.codigo);
+        this.#registro = await readRegistry(this.base, this.#tabla(), this.codigo);
       } catch {
         // Sin motor (o sin la fila): el componente sigue con los atributos.
         this.#registro = null;
       }
     }
 
-    async #guardarRevocacion(revocado: boolean): Promise<void> {
+    async #saveRevocation(revocado: boolean): Promise<void> {
       if (this.modo === 'libre' || !this.codigo) {
         this.revocado = revocado;
         return;
       }
       try {
-        await guardarRevocacion(this.base, this.#tabla(), this.codigo, revocado, {
+        await saveRevocation(this.base, this.#tabla(), this.codigo, revocado, {
           etiqueta: this.etiqueta,
           url: this.url,
           caduca: this.#caducaMs() ?? 0,
@@ -409,7 +409,7 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
       return null;
     }
 
-    #calcularEstado(contenido: string): QrcodeEstado {
+    #calcularEstado(contenido: string): QrcodeState {
       if (this.revocado || this.#registro?.revocado) return 'revocado';
       const caduca = this.#caducaMs();
       if (caduca !== null && Date.now() >= caduca) return 'caducado';
@@ -418,10 +418,10 @@ import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from '
     }
 
     #caducaMs(): number | null {
-      const bruto = this.#registro?.caduca ?? this.caduca;
-      if (bruto === '' || bruto === undefined || bruto === null) return null;
-      if (typeof bruto === 'number') return Number.isFinite(bruto) && bruto > 0 ? bruto : null;
-      const texto = String(bruto).trim();
+      const gross = this.#registro?.caduca ?? this.caduca;
+      if (gross === '' || gross === undefined || gross === null) return null;
+      if (typeof gross === 'number') return Number.isFinite(gross) && gross > 0 ? gross : null;
+      const texto = String(gross).trim();
       if (!texto) return null;
       if (/^\d+$/.test(texto)) {
         const numero = Number(texto);

@@ -4,15 +4,15 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type FiscalDocument, type FiscalDocumentCrudo, type FiscalDocumentEventos, type FiscalItem } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { type FiscalDocument, type FiscalDocumentRaw, type FiscalDocumentEvents, type FiscalItem } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
 import {
-  ENTIDAD_DOCUMENTOS_FISCALES,
-  camposFiscalesDeFila,
-  documentoVacio,
-  estadoAnulado,
-  fusionarDocumento,
-  normalizarDocumento,
+  ENTITY_DOCUMENTS_FISCAL,
+  fieldsFiscalOfRow,
+  documentEmpty,
+  voidedState,
+  mergeDocument,
+  normalizeDocument,
   payloadQr,
   texto,
 } from './utils/fiscal-document.js';
@@ -96,17 +96,17 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Una fila de la base de datos del navegador (una fila viene como un objeto plano). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   /** El cargador de plugins (para traer el QR si la pagina no lo trajo). */
-  type Cargador = { load?: (tag: string) => Promise<void> };
+  type Loader = { load?: (tag: string) => Promise<void> };
 
   class IswcFiscalDocumentView extends IswcReactive {
     static override tag = 'iswc-fiscal-document-view';
-    declare static events: FiscalDocumentEventos;
+    declare static events: FiscalDocumentEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -114,7 +114,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ vacio: true }) accessor base = 'iswc-fiscal-documents';
 
     /** El documento fiscal (la semilla cuando la base esta vacia). */
-    @prop({ type: 'json', reflect: false }) accessor document: FiscalDocumentCrudo = {};
+    @prop({ type: 'json', reflect: false }) accessor document: FiscalDocumentRaw = {};
 
     /** El identificador del documento a leer de la base (vacio = el primero). */
     @prop() accessor documentId = '';
@@ -132,16 +132,16 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop() accessor qr = '';
 
     /** El documento que se ve (el que se ha resuelto). */
-    #modelo: FiscalDocument = normalizarDocumento({});
+    #modelo: FiscalDocument = normalizeDocument({});
 
     /** El documento de la propiedad (el emisor, el receptor y las lineas). */
-    #propiedad: FiscalDocument = normalizarDocumento({});
+    #propiedad: FiscalDocument = normalizeDocument({});
 
     /** Los campos fiscales que salieron de la base de datos (la base manda sobre la propiedad). */
-    #camposBase: Partial<FiscalDocument> = {};
+    #fieldsBase: Partial<FiscalDocument> = {};
 
     /** El motor de la base de datos del navegador. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** Si la pieza esta leyendo la base de datos. */
     #leyendo = false;
@@ -158,14 +158,14 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     override actualizado(): void {
       this.estado('loading', this.#leyendo);
       this.estado('empty', this.vacio);
-      this.estado('anulado', estadoAnulado(this.estadoActual));
+      this.estado('anulado', voidedState(this.currentState));
     }
 
     /** El documento cambia: se ve el que llega (con los campos fiscales de la base, si los hay). */
     @watch('document')
     onDocumentChanged(): void {
-      this.#propiedad = normalizarDocumento(this.document);
-      this.#modelo = fusionarDocumento(this.#propiedad, this.#camposBase);
+      this.#propiedad = normalizeDocument(this.document);
+      this.#modelo = mergeDocument(this.#propiedad, this.#fieldsBase);
       this.solicitarRender();
     }
 
@@ -204,13 +204,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** El estado de la emision. */
-    get estadoActual(): string {
+    get currentState(): string {
       return this.#modelo.estado;
     }
 
     /** `true` cuando no hay documento que mostrar. */
     get vacio(): boolean {
-      return documentoVacio(this.#modelo);
+      return documentEmpty(this.#modelo);
     }
 
     /** El texto que va en el QR. */
@@ -235,7 +235,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Vuelve a leer el documento de la base de datos. */
     async reload(): Promise<void> {
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     // ---- vista --------------------------------------------------------------
@@ -262,7 +262,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               <p class="folio" part="folio"><span class="etiqueta">${this.t('fiscalFolio')}</span> <span class="valor">${documento.folio || '—'}</span></p>
               <p class="cufe" part="cufe"><span class="etiqueta">${this.t('fiscalCufe')}</span> <span class="valor">${documento.cufe || '—'}</span></p>
               ${documento.emitidaEn ? html`<p class="fecha" part="fecha"><span class="etiqueta">${this.t('fiscalIssuedAt')}</span> <span class="valor">${documento.emitidaEn}</span></p>` : ''}
-              ${documento.estado ? html`<p class="estado" part="estado">${this.#textoEstado()}</p>` : ''}
+              ${documento.estado ? html`<p class="estado" part="estado">${this.#textState()}</p>` : ''}
             </div>
           </header>
 
@@ -313,7 +313,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
           <div class="qr" part="qr">
             ${payload ? html`<iswc-qrcode value=${payload} cell="3" margin="1"></iswc-qrcode>` : ''}
             <p class="qr-caption" part="qr-caption">${this.t('fiscalQrCaption')}: ${documento.cufe || '—'}</p>
-            ${estadoAnulado(documento.estado) ? html`<p class="aviso" part="aviso" role="status">${this.t('fiscalVoidedNotice')}</p>` : ''}
+            ${voidedState(documento.estado) ? html`<p class="aviso" part="aviso" role="status">${this.t('fiscalVoidedNotice')}</p>` : ''}
           </div>
 
           <div class="acciones" part="acciones" ?hidden=${!this.printable}>
@@ -330,16 +330,16 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privado ------------------------------------------------------------
 
     /** El estado de la emision, en texto. */
-    #textoEstado(): string {
+    #textState(): string {
       const estado = texto(this.#modelo.estado).toLowerCase();
-      if (estadoAnulado(estado)) return this.t('fiscalStatusVoided');
+      if (voidedState(estado)) return this.t('fiscalStatusVoided');
       if (estado === 'pendiente' || estado === 'pending') return this.t('fiscalStatusPending');
       return this.t('fiscalStatusIssued');
     }
 
     /** El importe con su moneda. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     // ---- los datos ----------------------------------------------------------
@@ -353,11 +353,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#aplicarPropiedades();
         return;
       }
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     /** El documento de la base de datos (el que pide `documentId`, o el primero). */
-    async #leerDeBase(): Promise<void> {
+    async #BaseRead(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
         this.#aplicarPropiedades();
@@ -366,11 +366,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.#leyendo = true;
       this.solicitarRender();
       try {
-        const filas = await motor.listar(ENTIDAD_DOCUMENTOS_FISCALES.plural);
-        const fila = this.#elegirDocumento(filas);
+        const filas = await motor.listar(ENTITY_DOCUMENTS_FISCAL.plural);
+        const fila = this.#chooseDocument(filas);
         if (fila) {
-          this.#camposBase = camposFiscalesDeFila(fila);
-          this.#modelo = fusionarDocumento(this.#propiedad, this.#camposBase);
+          this.#fieldsBase = fieldsFiscalOfRow(fila);
+          this.#modelo = mergeDocument(this.#propiedad, this.#fieldsBase);
         }
       } catch {
         /* la base no se pudo leer: se queda con la propiedad */
@@ -388,8 +388,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Se queda con lo que llega en la propiedad (la semilla). */
     #aplicarPropiedades(): void {
-      this.#propiedad = normalizarDocumento(this.document);
-      this.#modelo = fusionarDocumento(this.#propiedad, this.#camposBase);
+      this.#propiedad = normalizeDocument(this.document);
+      this.#modelo = mergeDocument(this.#propiedad, this.#fieldsBase);
       this.#leyendo = false;
       this.solicitarRender();
       this.emit('iswc-fiscal-document-load', {
@@ -402,7 +402,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La fila del documento que se muestra (la que pide `documentId`, o la primera). */
-    #elegirDocumento(filas: Fila[]): Fila | null {
+    #chooseDocument(filas: Row[]): Row | null {
       if (!filas.length) return null;
       const pedido = texto(this.documentId);
       if (!pedido) return filas[0] ?? null;
@@ -410,12 +410,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Abre el motor de DER (si la pagina no lo trae, se queda con la propiedad). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_DOCUMENTOS_FISCALES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_DOCUMENTS_FISCAL] });
         await motor.abrir();
         return motor;
       } catch {
@@ -426,7 +426,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     /** Trae el componente del QR si la pagina no lo trajo (el QR es una pieza del kit, no una copia). */
     async #traerQr(): Promise<void> {
       if (customElements.get('iswc-qrcode')) return;
-      const cargador = (globalThis as { iswcLoader?: Cargador }).iswcLoader;
+      const cargador = (globalThis as { iswcLoader?: Loader }).iswcLoader;
       if (typeof cargador?.load !== 'function') return;
       try {
         await cargador.load('iswc-qrcode');

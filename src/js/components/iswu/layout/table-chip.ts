@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type EstadoMesa, type MesaChip, type TableChipEventos } from './schemas.ts';
+import { type TableState, type TableChip, type TableChipEvents } from './schemas.ts';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 
@@ -40,17 +40,17 @@ registrarTerminos('es', {
   estadoLibre: 'libre',
   estadoOcupada: 'ocupada',
   estadoReservada: 'reservada',
-  reservaDe: (numero: string) => `Mesa ${numero} reservada`,
+  reservationOf: (numero: string) => `Mesa ${numero} reservada`,
 });
 
 /** Los estados de una mesa (los del ciclo del salón). */
-const ESTADOS: readonly EstadoMesa[] = ['libre', 'ocupada', 'reservada'];
+const States: readonly TableState[] = ['libre', 'ocupada', 'reservada'];
 
 /** El motor de DER se pide por el alias del import map (`@der/navegador`): la pagina lo resuelve por CDN. */
-const ESPECIFICADOR_DER = '@der/navegador';
+const SPECIFIER_DER = '@der/navegador';
 
 /** La entidad de las mesas (la misma que siembra la pagina de prueba). */
-const ENTIDAD_MESAS = {
+const ENTITY_TABLES = {
   plural: 'mesas',
   singular: 'mesa',
   schema: {
@@ -66,11 +66,11 @@ const ENTIDAD_MESAS = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
 class IswcTableChip extends IswcReactive {
   static override tag = 'iswc-table-chip';
-  declare static events: TableChipEventos;
+  declare static events: TableChipEvents;
   static override css = css;
 
   /** El número de la mesa. */
@@ -86,7 +86,7 @@ class IswcTableChip extends IswcReactive {
   @prop({ vacio: true }) accessor sector = '';
 
   /** El estado de la mesa: libre, ocupada o reservada (el atributo es `estado`). */
-  @prop({ attr: 'estado', enum: ESTADOS }) accessor estadoMesa: EstadoMesa = 'libre';
+  @prop({ attr: 'estado', enum: States }) accessor estadoMesa: TableState = 'libre';
 
   /** La base de datos (el namespace del motor de DER). */
   @prop() accessor base = 'iswc-table-chip';
@@ -95,12 +95,12 @@ class IswcTableChip extends IswcReactive {
   @prop({ vacio: true }) accessor mesa = '';
 
   /** La mesa tal como se ve (la de la base si la hay, si no la de los atributos). */
-  #modelo: MesaChip = { id: '', numero: '', capacidad: 0, comensales: 0, sector: '', estado: 'libre' };
+  #modelo: TableChip = { id: '', numero: '', capacidad: 0, comensales: 0, sector: '', estado: 'libre' };
 
   /** Si la mesa viene de la base de datos (entonces manda sobre los atributos). */
   #desdeBase = false;
 
-  #motor: Motor | null = null;
+  #motor: Engine | null = null;
 
   override onConnected(): void {
     void this.#arrancar();
@@ -111,34 +111,34 @@ class IswcTableChip extends IswcReactive {
   }
 
   /** El número cambió: si la pastilla vive de los atributos, se repinta con el nuevo. */
-  @watch('numero') alCambiarNumero(): void {
-    this.#sincronizarAtributos();
+  @watch('numero') onChangeNumber(): void {
+    this.#syncAttributes();
   }
 
   /** La capacidad cambió: si la pastilla vive de los atributos, se repinta con la nueva. */
-  @watch('capacidad') alCambiarCapacidad(): void {
-    this.#sincronizarAtributos();
+  @watch('capacidad') onChangeCapacity(): void {
+    this.#syncAttributes();
   }
 
   /** Los comensales sentados cambiaron: si la pastilla vive de los atributos, se repinta con los nuevos. */
-  @watch('comensales') alCambiarComensales(): void {
-    this.#sincronizarAtributos();
+  @watch('comensales') onChangeDiners(): void {
+    this.#syncAttributes();
   }
 
   /** El sector cambió: si la pastilla vive de los atributos, se repinta con el nuevo. */
-  @watch('sector') alCambiarSector(): void {
-    this.#sincronizarAtributos();
+  @watch('sector') onChangeSector(): void {
+    this.#syncAttributes();
   }
 
   /** El estado cambió: si la pastilla vive de los atributos, se repinta con el nuevo. */
-  @watch('estadoMesa') alCambiarEstadoMesa(): void {
-    this.#sincronizarAtributos();
+  @watch('estadoMesa') onChangeStateTable(): void {
+    this.#syncAttributes();
   }
 
   /** Sin fila en la base de datos, la pastilla vive de los atributos: si cambian, se repinta. */
-  #sincronizarAtributos(): void {
+  #syncAttributes(): void {
     if (this.#desdeBase || !this.isConnected) return;
-    this.#modelo = this.#modeloDeAtributos();
+    this.#modelo = this.#AttributesModel();
     this.solicitarRender();
   }
 
@@ -150,7 +150,7 @@ class IswcTableChip extends IswcReactive {
   }
 
   /** La mesa que se ve (la de la base si la hay, si no la de los atributos). */
-  get mesaActual(): MesaChip {
+  get tableCurrent(): TableChip {
     return { ...this.#modelo };
   }
 
@@ -163,7 +163,7 @@ class IswcTableChip extends IswcReactive {
         part="chip"
         type="button"
         data-estado=${mesa.estado}
-        aria-label=${this.#ariaDeMesa(mesa)}
+        aria-label=${this.#TableAria(mesa)}
         @click=${() => this.#elegir()}
       >
         <span class="cabeza">
@@ -171,9 +171,9 @@ class IswcTableChip extends IswcReactive {
           <span class="reserva" part="reserva" ?hidden=${!reservada} aria-hidden="true">R</span>
         </span>
         <span class="datos">
-          <span class="capacidad" part="capacidad" ?hidden=${mesa.capacidad <= 0}>${this.#textoCapacidad(mesa)}</span>
+          <span class="capacidad" part="capacidad" ?hidden=${mesa.capacidad <= 0}>${this.#textCapacity(mesa)}</span>
           <span class="sector" part="sector" ?hidden=${mesa.sector === ''}>${mesa.sector}</span>
-          <span class="estado" part="estado">${this.#textoDeEstado(mesa.estado)}</span>
+          <span class="estado" part="estado">${this.#StateText(mesa.estado)}</span>
         </span>
       </button>
     `;
@@ -183,27 +183,27 @@ class IswcTableChip extends IswcReactive {
 
   /** Arranca: si se le dijo qué mesa es, la lee de la base de datos del navegador. */
   async #arrancar(): Promise<void> {
-    this.#modelo = this.#modeloDeAtributos();
+    this.#modelo = this.#AttributesModel();
     if (!this.mesa) {
       this.solicitarRender();
       return;
     }
     const motor = await this.#abrirMotor();
     this.#motor = motor;
-    const filas = motor ? await motor.listar(ENTIDAD_MESAS.plural) : [];
+    const filas = motor ? await motor.listar(ENTITY_TABLES.plural) : [];
     const fila = filas.find((f) => String(f['id'] ?? '') === this.mesa);
     if (fila) {
-      this.#modelo = this.#modeloDeFila(fila);
+      this.#modelo = this.#RowModel(fila);
       this.#desdeBase = true;
     }
     this.solicitarRender();
   }
 
-  async #abrirMotor(): Promise<Motor | null> {
+  async #abrirMotor(): Promise<Engine | null> {
     try {
-      const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+      const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
-      const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_MESAS] });
+      const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_TABLES] });
       await motor.abrir();
       return motor;
     } catch {
@@ -212,7 +212,7 @@ class IswcTableChip extends IswcReactive {
   }
 
   /** La mesa que piden los atributos. */
-  #modeloDeAtributos(): MesaChip {
+  #AttributesModel(): TableChip {
     return {
       id: this.mesa,
       numero: this.numero,
@@ -224,7 +224,7 @@ class IswcTableChip extends IswcReactive {
   }
 
   /** Una mesa tal como está en la base de datos. */
-  #modeloDeFila(fila: Record<string, unknown>): MesaChip {
+  #RowModel(fila: Record<string, unknown>): TableChip {
     const estado = String(fila['estado'] ?? 'libre');
     return {
       id: String(fila['id'] ?? ''),
@@ -232,39 +232,39 @@ class IswcTableChip extends IswcReactive {
       capacidad: Math.max(0, Number(fila['capacidad'] ?? 0)),
       comensales: Math.max(0, Number(fila['comensales'] ?? 0)),
       sector: String(fila['sector'] ?? ''),
-      estado: (ESTADOS as readonly string[]).includes(estado) ? (estado as EstadoMesa) : 'libre',
+      estado: (States as readonly string[]).includes(estado) ? (estado as TableState) : 'libre',
     };
   }
 
   // ---- el pintado ----
 
   /** El texto de la capacidad (los comensales sentados sobre los que caben). */
-  #textoCapacidad(mesa: MesaChip): string {
+  #textCapacity(mesa: TableChip): string {
     if (mesa.comensales > 0) return `${mesa.comensales}/${mesa.capacidad}`;
     return String(mesa.capacidad);
   }
 
   /** El texto del estado (el que se ve en la pastilla). */
-  #textoDeEstado(estado: EstadoMesa): string {
+  #StateText(estado: TableState): string {
     if (estado === 'ocupada') return this.t('estadoOcupada');
     if (estado === 'reservada') return this.t('estadoReservada');
     return this.t('estadoLibre');
   }
 
   /** La etiqueta de la pastilla (lo que oye el lector de pantalla). */
-  #ariaDeMesa(mesa: MesaChip): string {
+  #TableAria(mesa: TableChip): string {
     const propio = this.getAttribute('aria-label');
     if (propio) return propio;
     const partes = [this.t('mesaDe', mesa.numero || '—')];
-    if (mesa.capacidad > 0) partes.push(this.#textoAriaCapacidad(mesa));
+    if (mesa.capacidad > 0) partes.push(this.#textAriaCapacity(mesa));
     if (mesa.sector) partes.push(this.t('sectorDe', mesa.sector));
     if (mesa.estado === 'reservada') partes.push(this.t('estadoReservada'));
-    else partes.push(this.#textoDeEstado(mesa.estado));
+    else partes.push(this.#StateText(mesa.estado));
     return partes.join(', ');
   }
 
   /** La capacidad dicha en palabras (para el lector de pantalla). */
-  #textoAriaCapacidad(mesa: MesaChip): string {
+  #textAriaCapacity(mesa: TableChip): string {
     if (mesa.comensales > 0) return this.t('comensalesDe', mesa.comensales, mesa.capacidad);
     return this.t('capacidadDe', mesa.capacidad);
   }

@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type MaskedInputEventos } from './schemas.ts';
+import { type MaskedInputEvents } from './schemas.ts';
 import { apply, isComplete } from './utils/input-tokens.js';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import './input.js';
@@ -51,7 +51,7 @@ import css from 'iswc:css';
 
   class IswcMaskedInput extends IswcFormChrome {
     static override tag = 'iswc-masked-input';
-    declare static events: MaskedInputEventos;
+    declare static events: MaskedInputEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override observed = OBSERVED;

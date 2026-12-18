@@ -3,9 +3,9 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
-import { jerarquiaDe } from '../_shared/hierarchy.js';
-import type { NodoJerarquia } from '../_shared/hierarchy.js';
-import { TenantSelectorPropsSchema, type TenantChangeDetail, type TenantOpcion, type TenantSelectEl, type TenantSelectorEventos, type TenantSelectorProps } from './schemas.ts';
+import { hierarchyOf } from '../_shared/hierarchy.js';
+import type { NodeHierarchy } from '../_shared/hierarchy.js';
+import { TenantSelectorPropsSchema, type TenantChangeDetail, type TenantOption, type TenantSelectEl, type TenantSelectorEvents, type TenantSelectorProps } from './schemas.ts';
 import './select.js';
 import '../navigation/breadcrumb.js';
 import '../navigation/breadcrumb-item.js';
@@ -23,32 +23,32 @@ import css from 'iswc:css';
 
 registrarTerminos('es', { jerarquia: 'Jerarquía', alcanceDatos: 'Alcance de datos' });
 
-const INICIAL: TenantSelectorProps = {
+const Initial: TenantSelectorProps = {
   opciones: [],
   activa: null,
   icono: 'mdi:domain',
   etiqueta: 'Cliente activo',
-  sinOpciones: 'Sin opciones',
+  withoutOptions: 'Sin opciones',
   jerarquia: 'auto',
   alcance: 'auto',
-  tituloJerarquia: '',
-  tituloAlcance: '',
+  titleHierarchy: '',
+  titleScope: '',
 };
 
 /** Un nodo de la jerarquía con su profundidad y su camino (raíz → nodo). */
-type Nodo = NodoJerarquia<TenantOpcion>;
+type Nodo = NodeHierarchy<TenantOption>;
 
 class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
   static override tag = 'iswc-tenant-selector';
-  declare static events: TenantSelectorEventos;
+  declare static events: TenantSelectorEvents;
   static override css = css;
   static override deps = ['iswc-tag', 'iswc-icon'];
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #root: ShadowRoot;
 
   constructor() {
-    super(INICIAL, TenantSelectorPropsSchema.partial());
+    super(Initial, TenantSelectorPropsSchema.partial());
     this.#root = this.shadowRoot!;
   }
 
@@ -57,7 +57,7 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
     const { opciones, activa } = this.props;
     const opcion = opciones.find((o) => String(o.id) === valor);
     if (!opcion || String(activa) === valor) return;
-    const nodos = jerarquiaDe(opciones);
+    const nodos = hierarchyOf(opciones);
     const nodo = nodos.get(String(opcion.id));
     emit<TenantChangeDetail>(this, 'iswc-tenant-change', {
       id: opcion.id,
@@ -67,7 +67,7 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
   };
 
   /** La opción activa (o la primera, si no hay ninguna activa). */
-  #activa(opciones: TenantOpcion[], nodos: Map<string, Nodo>): Nodo | null {
+  #activa(opciones: TenantOption[], nodos: Map<string, Nodo>): Nodo | null {
     const id = String(this.props.activa ?? opciones[0]!.id);
     return nodos.get(id) ?? null;
   }
@@ -79,24 +79,24 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
   }
 
   /** Qué datos cambian con el nodo (su alcance y su detalle). */
-  #alcanceTexto(nodo: Nodo | null): string {
+  #scopeText(nodo: Nodo | null): string {
     if (!nodo) return '';
     const partes = [nodo.opcion.alcance ?? '', nodo.opcion.datos ?? ''].filter((p) => p.trim() !== '');
     return partes.join(' · ');
   }
 
   protected override pintar(): void {
-    const { opciones, icono, etiqueta, sinOpciones, jerarquia, alcance, tituloJerarquia, tituloAlcance } = this.props;
+    const { opciones, icono, etiqueta, withoutOptions, jerarquia, alcance, titleHierarchy, titleScope } = this.props;
     if (opciones.length === 0) {
-      this.#root.replaceChildren(crearNodo('iswc-tag', { color: 'neutral', part: 'sin-opciones' }, sinOpciones));
+      this.#root.replaceChildren(crearNodo('iswc-tag', { color: 'neutral', part: 'sin-opciones' }, withoutOptions));
       return;
     }
-    const nodos = jerarquiaDe(opciones);
+    const nodos = hierarchyOf(opciones);
     const activa = this.#activa(opciones, nodos);
-    const hayJerarquia = [...nodos.values()].some((n) => n.profundidad > 0);
-    const verJerarquia = jerarquia === 'visible' || (jerarquia === 'auto' && hayJerarquia);
-    const alcanceTexto = this.#alcanceTexto(activa);
-    const verAlcance = alcance === 'visible' || (alcance === 'auto' && alcanceTexto !== '');
+    const hasHierarchy = [...nodos.values()].some((n) => n.profundidad > 0);
+    const seeHierarchy = jerarquia === 'visible' || (jerarquia === 'auto' && hasHierarchy);
+    const scopeText = this.#scopeText(activa);
+    const seeScope = alcance === 'visible' || (alcance === 'auto' && scopeText !== '');
 
     const select = crearNodo(
       'iswc-select',
@@ -104,7 +104,7 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
       crearNodo('iswc-icon', { slot: 'start', icon: icono }),
       ...opciones.map((opcion) => {
         const nodo = nodos.get(String(opcion.id));
-        const descripcion = verAlcance ? this.#alcanceTexto(nodo) : '';
+        const descripcion = seeScope ? this.#scopeText(nodo) : '';
         const hijos: (string | HTMLElement)[] = [nodo ? this.#etiqueta(nodo) : opcion.nombre];
         if (descripcion) hijos.push(crearNodo('span', { slot: 'description' }, descripcion));
         return crearNodo('iswc-option', { value: String(opcion.id) }, ...hijos);
@@ -114,10 +114,10 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
 
     const hijos: HTMLElement[] = [select];
 
-    if (verJerarquia && activa && activa.camino.length > 1) {
+    if (seeHierarchy && activa && activa.camino.length > 1) {
       const migas = crearNodo(
         'iswc-breadcrumb',
-        { class: 'jerarquia', part: 'jerarquia', label: tituloJerarquia || this.t('jerarquia') },
+        { class: 'jerarquia', part: 'jerarquia', label: titleHierarchy || this.t('jerarquia') },
         ...activa.camino.map((nodo, indice) =>
           crearNodo('iswc-breadcrumb-item', indice === activa.camino.length - 1 ? { 'aria-current': 'true' } : {}, nodo.nombre),
         ),
@@ -125,13 +125,13 @@ class IswcTenantSelector extends PropsElement<TenantSelectorProps> {
       hijos.push(migas);
     }
 
-    if (verAlcance && alcanceTexto) {
+    if (seeScope && scopeText) {
       const linea = crearNodo(
         'p',
         { class: 'alcance', part: 'alcance', role: 'status', 'aria-live': 'polite' },
         crearNodo('iswc-icon', { icon: 'mdi:chart-box', 'aria-hidden': 'true' }),
-        crearNodo('span', { class: 'alcance-titulo' }, tituloAlcance || this.t('alcanceDatos')),
-        crearNodo('span', { class: 'alcance-texto' }, alcanceTexto),
+        crearNodo('span', { class: 'alcance-titulo' }, titleScope || this.t('alcanceDatos')),
+        crearNodo('span', { class: 'alcance-texto' }, scopeText),
       );
       hijos.push(linea);
     }

@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type RatingEventos } from './schemas.ts';
+import { type RatingEvents } from './schemas.ts';
 import { setStringAttr, setOptionalAttr, INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { hasSlotted, clampTo, tidyToStep } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
@@ -79,7 +79,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 
   class IswcRating extends IswcFormChrome {
     static override tag = 'iswc-rating';
-    declare static events: RatingEventos;
+    declare static events: RatingEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override deps = ['iswc-icon'];

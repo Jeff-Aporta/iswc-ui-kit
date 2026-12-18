@@ -59,7 +59,7 @@ function log(): Promise<string> {
 }
 
 /** Espera a que el control este pintado con los descuentos. */
-async function esperarControl(): Promise<void> {
+async function waitControl(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-discount-control-ready'), null, { timeout: 20_000 });
   await pagina!.waitForFunction(() => {
     const control = document.querySelector('#descuentos') as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
@@ -124,12 +124,12 @@ export default definirPruebas([
     async correr({ expect }) {
       // La prueba es independiente: si no hay ningun descuento puesto (el boton de quitar solo se
       // habilita con uno aplicado), se pone uno antes de quitarlo.
-      const sinDescuento = await pagina!.evaluate(() => {
+      const withoutDiscount = await pagina!.evaluate(() => {
         const control = document.querySelector('#descuentos') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
         const boton = control?.shadowRoot?.querySelector('.remove') as HTMLButtonElement | null;
         return boton?.disabled ?? true;
       });
-      if (sinDescuento) {
+      if (withoutDiscount) {
         await pagina!.click('#descuentos .discount[data-id="promo-casa"]');
         await pagina!.waitForTimeout(500);
       }
@@ -149,7 +149,7 @@ export default definirPruebas([
       await pagina!.click('#descuentos .discount[data-id="promo-casa"]');
       await pagina!.waitForFunction(() => document.querySelector('#log')?.textContent?.includes('aplicado: Promo de la casa') ?? false, null, { timeout: 10_000 });
       await pagina!.reload({ waitUntil: 'load' });
-      await esperarControl();
+      await waitControl();
       const lista = await descuentos();
       expect('el descuento sigue puesto tras recargar', lista.find((d) => d.id === 'promo-casa')?.checked === 'true', 'no sigue puesto');
       const suma = await resumen();
@@ -163,7 +163,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarControl();
+    await waitControl();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

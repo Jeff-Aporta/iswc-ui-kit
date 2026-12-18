@@ -13,7 +13,7 @@
  * Atributos:
  *   label   string — header del panel (default: "Atributos").
  */
-import { type OpcionPanel, type PanelInfo, type ControlPanel, type ControlPanelEnriquecido, type PreviewControlsEventos } from './schemas.ts';
+import { type OptionPanel, type PanelInfo, type ControlPanel, type ControlPanelEnriquecido, type PreviewControlsEvents } from './schemas.ts';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
@@ -126,8 +126,8 @@ function enriquecerControl(c: ControlPanel): ControlPanelEnriquecido {
   const copy: ControlPanelEnriquecido = { ...c, options: undefined };
   if (!Array.isArray(c.options)) return copy;
   const attr = attrDeProp(c.prop);
-  const mapped: OpcionPanel[] = c.options.map((op): OpcionPanel => {
-    const base: OpcionPanel = typeof op === 'string'
+  const mapped: OptionPanel[] = c.options.map((op): OptionPanel => {
+    const base: OptionPanel = typeof op === 'string'
       ? { value: op, label: op }
       : {
         value: op.value,
@@ -142,7 +142,7 @@ function enriquecerControl(c: ControlPanel): ControlPanelEnriquecido {
     return icon ? { ...base, icon } : base;
   });
   // Semánticos primero; custom CSS (hex/rgb/…) al final.
-  const opciones: OpcionPanel[] = [
+  const opciones: OptionPanel[] = [
     ...mapped.filter((o) => !esColorCustom(o.value)),
     ...mapped.filter((o) => esColorCustom(o.value)),
   ];
@@ -241,7 +241,7 @@ async function asegurarWidgets(): Promise<void> {
 
 class IswcPreviewControls extends IswcElement {
   static override tag = 'iswc-preview-controls';
-  declare static events: PreviewControlsEventos;
+  declare static events: PreviewControlsEvents;
   static override css = css;
   static override shadowInit: ShadowRootInit | null = null;
   #spec: ControlPanelEnriquecido[] = [];
@@ -370,21 +370,21 @@ class IswcPreviewControls extends IswcElement {
     sr.querySelector('.titulo')!.textContent = this.#titulo();
     const grupos = sr.querySelector<HTMLElement>('.grupos')!;
     grupos.textContent = '';
-    const porGrupo = new Map<string, ControlPanelEnriquecido[]>();
+    const byGroup = new Map<string, ControlPanelEnriquecido[]>();
     for (const c of this.#spec) {
       const g = (c.group || 'General').trim() || 'General';
-      if (!porGrupo.has(g)) porGrupo.set(g, []);
-      porGrupo.get(g)!.push(c);
+      if (!byGroup.has(g)) byGroup.set(g, []);
+      byGroup.get(g)!.push(c);
     }
     // General (plano) primero; extras en disclosure al final.
-    const nombres = [...porGrupo.keys()].sort((a, b) => {
+    const nombres = [...byGroup.keys()].sort((a, b) => {
       if (a === 'General') return -1;
       if (b === 'General') return 1;
       return a.localeCompare(b, 'es');
     });
     for (const nombre of nombres) {
-      const lista = porGrupo.get(nombre)!;
-      const ordenados = ordenarPorTipo(lista);
+      const lista = byGroup.get(nombre)!;
+      const ordered = ordenarPorTipo(lista);
       const asDisclosure = grupoEsDisclosure(nombre, lista);
       if (asDisclosure) {
         const det = document.createElement('iswc-details');
@@ -394,7 +394,7 @@ class IswcPreviewControls extends IswcElement {
         det.setAttribute('icon-placement', 'end');
         const inner = document.createElement('div');
         inner.className = 'grupo-extra__grid';
-        for (const control of ordenados) inner.appendChild(this.#fila(control));
+        for (const control of ordered) inner.appendChild(this.#fila(control));
         det.appendChild(inner);
         grupos.appendChild(det);
         continue;
@@ -405,7 +405,7 @@ class IswcPreviewControls extends IswcElement {
         h.textContent = nombre;
         grupos.appendChild(h);
       }
-      for (const control of ordenados) grupos.appendChild(this.#fila(control));
+      for (const control of ordered) grupos.appendChild(this.#fila(control));
     }
   }
 

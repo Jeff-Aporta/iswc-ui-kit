@@ -31,7 +31,7 @@ export default definirPruebas([
       expect('observa message', ts.includes("'message'"), 'no observa el atributo message');
       expect('observa verify-text', ts.includes("'verify-text'"), 'no observa el atributo verify-text');
       expect('botones aceptar y cancelar', ts.includes('name="confirm"') && ts.includes('name="cancel"'), 'no tiene los slots de la decisión');
-      expect('verifica el texto escrito', ts.includes('#verificacionCumple'), 'no verifica el texto escrito');
+      expect('verifica el texto escrito', ts.includes('#verificationMeets'), 'no verifica el texto escrito');
       expect('evento de aceptar', ts.includes('iswc-dialog-confirm'), 'no emite iswc-dialog-confirm');
       expect('evento de cancelar', ts.includes('iswc-dialog-cancel'), 'no emite iswc-dialog-cancel');
     },

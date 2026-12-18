@@ -24,9 +24,9 @@ const servidor = await asegurarServidor(raiz);
 Deno.env.set('E2E_BASE_URL', servidor.base);
 let codigo = 1;
 try {
-  const reporte = await correrPruebas({ archivos, raiz, aislar: { comando: [Deno.execPath(), 'run', '-A', '--no-check'] }, ...opcionesDeArgv() });
-  console.log(resumirReporte(reporte));
-  codigo = codigoSalida(reporte);
+  const report = await correrPruebas({ archivos, raiz, aislar: { comando: [Deno.execPath(), 'run', '-A', '--no-check'] }, ...opcionesDeArgv() });
+  console.log(resumirReporte(report));
+  codigo = codigoSalida(report);
 } finally {
   await servidor.apagar();
 }

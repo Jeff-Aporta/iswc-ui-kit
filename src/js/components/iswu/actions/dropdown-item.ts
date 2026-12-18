@@ -4,7 +4,7 @@ import { INTENT, setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/co
 
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import { type DropdownItemEventos } from './schemas.ts';
+import { type DropdownItemEvents } from './schemas.ts';
 
 /**
  * <iswc-dropdown-item> — ítem de menú para iswc-dropdown.
@@ -52,7 +52,7 @@ import { type DropdownItemEventos } from './schemas.ts';
 
   class IswcDropdownItem extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-dropdown-item';
-    declare static events: DropdownItemEventos;
+    declare static events: DropdownItemEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
 

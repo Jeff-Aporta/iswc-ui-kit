@@ -10,8 +10,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);
+const Root = Deno.cwd();
+const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(Root, ruta)).catch(() => null);
 
 export default definirPruebas([
   {
@@ -40,7 +40,7 @@ export default definirPruebas([
       expect('región viva', ts.includes('role="status"'), 'no hay región viva');
       const schemas = (await leer('src/js/components/iswm/media/schemas.ts')) ?? '';
       expect('los eventos están tipados', schemas.includes("'iswc-qrcode-estado'") && schemas.includes("'iswc-render'"), 'faltan tipos de eventos');
-      expect('el estado está tipado', schemas.includes('QrcodeEstado'), 'falta el tipo del estado');
+      expect('el estado está tipado', schemas.includes('QrcodeState'), 'falta el tipo del estado');
     },
   },
   {
@@ -48,16 +48,16 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       const datos = (await leer('src/js/components/iswm/media/utils/qrcode-tables.ts')) ?? '';
-      expect('el módulo de los datos existe', datos !== '', 'no se lee qrcode-mesas.ts');
-      expect('usa el motor de DER (el compartido del plugin)', datos.includes('motorDer('), 'no usa el motor de DER');
+      expect('el módulo de los datos existe', datos !== '', 'no se lee qrcode-tables.ts');
+      expect('usa el motor de DER (el compartido del plugin)', datos.includes('engineDer('), 'no usa el motor de DER');
       const motor = (await leer('src/js/base/der-browser.ts')) ?? '';
       expect('el motor compartido importa el DER por CDN', motor.includes("import('@der/navegador')"), 'el motor compartido no importa el DER');
       expect('la entidad es «mesas»', datos.includes("plural: 'mesas'"), 'no declara la entidad mesas');
       expect('la entidad es «cajas»', datos.includes("plural: 'cajas'"), 'no declara la entidad cajas');
-      expect('guarda la revocación', datos.includes('export async function guardarRevocacion'), 'no guarda la revocación');
+      expect('guarda la revocación', datos.includes('export async function saveRevocation'), 'no guarda la revocación');
       const build = (await leer('src/utils/build.ts')) ?? '';
       expect('el módulo queda externo', build.includes("externos: ['@der/navegador']"), 'el módulo no se declara externo');
-      expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_NAVEGADOR }"), 'el import map no declara el alias');
+      expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_BROWSER }"), 'el import map no declara el alias');
       expect('el SHA está fijado (40 hex)', /DER@[0-9a-f]{40}\//.test(build), 'el pin de DER no es un SHA de 40 hex');
       const deno = (await leer('deno.json')) ?? '';
       expect('deno.json mapea el alias', deno.includes('"@der/navegador"'), 'deno.json no mapea @der/navegador');
@@ -83,15 +83,15 @@ export default definirPruebas([
     nombre: 'W-QR-A4 el componente tiene su página de prueba y su e2e',
     categoria: 'what',
     async correr({ expect }) {
-      expect('la página de prueba existe', existsSync(join(RAIZ, 'view/qrcode/index.html')), 'falta view/qrcode/index.html');
+      expect('la página de prueba existe', existsSync(join(Root, 'view/qrcode/index.html')), 'falta view/qrcode/index.html');
       const pagina = (await leer('view/qrcode/index.html')) ?? '';
       expect('la página siembra con el motor de DER', pagina.includes('@der/navegador'), 'la página no usa el motor de DER');
       expect('la página monta el QR por mesa', pagina.includes("modo: 'mesa'"), 'la página no monta el QR por mesa');
       expect('la página monta el QR por caja', pagina.includes("modo: 'caja'"), 'la página no monta el QR por caja');
-      expect('la página está en el índice de prueba', existsSync(join(RAIZ, 'view/index.html')), 'falta view/index.html');
+      expect('la página está en el índice de prueba', existsSync(join(Root, 'view/index.html')), 'falta view/index.html');
       const indice = (await leer('view/index.html')) ?? '';
       expect('el índice enlaza la página del QR', indice.includes('qrcode/'), 'el índice no enlaza la página del QR');
-      expect('el e2e existe', existsSync(join(RAIZ, 'agents/tests/e2e/qrcode-tables.test.ts')), 'falta el e2e del QR');
+      expect('el e2e existe', existsSync(join(Root, 'agents/tests/e2e/qrcode-tables.test.ts')), 'falta el e2e del QR');
     },
   },
 ]);

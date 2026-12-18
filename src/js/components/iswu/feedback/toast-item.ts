@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, normalizeIntent, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type ToastItemEventos } from './schemas.ts';
+import { type ToastItemEvents } from './schemas.ts';
 
 /**
  * <iswc-toast-item> — Web Component (vanilla).
@@ -62,7 +62,7 @@ import { type ToastItemEventos } from './schemas.ts';
 
   class IswcToastItem extends IswcReactive {
     static override tag = 'iswc-toast-item';
-    declare static events: ToastItemEventos;
+    declare static events: ToastItemEvents;
     static override css = css;
     static override deps = ['iswc-icon', 'iswc-button'];
     static override observed = OBSERVED;

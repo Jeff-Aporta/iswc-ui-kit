@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/doc-editor.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { type DocEditorEventos } from './schemas.ts';
+import { type DocEditorEvents } from './schemas.ts';
 
 /**
  * <iswc-doc-editor> — EL editor de documentos (grupo 16 del plan del ecosistema).
@@ -68,7 +68,7 @@ import { type DocEditorEventos } from './schemas.ts';
 
   class IswcDocEditor extends IswcElement {
     static override tag = 'iswc-doc-editor';
-    declare static events: DocEditorEventos;
+    declare static events: DocEditorEvents;
     static override css = css;
     static override observed = OBSERVED;
     /** La vista previa del markdown la pinta el núcleo (`iswc-md-render`): el motor de markdown es uno. */
@@ -198,7 +198,7 @@ import { type DocEditorEventos } from './schemas.ts';
       this.#markdownEl.hidden = !markdown;
       if (markdown) {
         this.#hideMenu();
-        this.#pintarMarkdown();
+        this.#paintMarkdown();
         return;
       }
       this.#blocksEl.innerHTML = '';
@@ -206,7 +206,7 @@ import { type DocEditorEventos } from './schemas.ts';
     }
 
     /** Pinta el modo markdown: la fuente y su vista previa. */
-    #pintarMarkdown(): void {
+    #paintMarkdown(): void {
       if (this.#sourceEl.value !== this.#markdown) this.#sourceEl.value = this.#markdown;
       this.#syncReadonly();
       this.#previewEl.setAttribute('value', this.#markdown);

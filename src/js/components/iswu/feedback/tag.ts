@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { ocultarSlotsVacios } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, TONE, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type TagEventos } from './schemas.ts';
+import { type TagEvents } from './schemas.ts';
 
 /**
  * <iswc-tag> — Web Component (vanilla).
@@ -52,7 +52,7 @@ import { type TagEventos } from './schemas.ts';
 
   class IswcTag extends IswcReactive {
     static override tag = 'iswc-tag';
-    declare static events: TagEventos;
+    declare static events: TagEvents;
     static override css = css;
     static override deps = ['iswc-icon', 'iswc-button'];
     static override observed = OBSERVED;

@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type FloorPlanEventos, type Mesa, type Sector } from './schemas.ts';
+import { type FloorPlanEvents, type Mesa, type Sector } from './schemas.ts';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 
@@ -49,13 +49,13 @@ registrarTerminos('es', {
 });
 
 /** Los estados de una mesa, en el orden del ciclo (un clic pasa al siguiente). */
-const ESTADOS = ['libre', 'ocupada', 'reservada'] as const;
+const States = ['libre', 'ocupada', 'reservada'] as const;
 
 /** El motor de DER se pide por el alias del import map (`@der/navegador`): la pagina lo resuelve por CDN. */
-const ESPECIFICADOR_DER = '@der/navegador';
+const SPECIFIER_DER = '@der/navegador';
 
 /** La entidad de las mesas (la misma que siembra la pagina de prueba). */
-const ENTIDAD_MESAS = {
+const ENTITY_TABLES = {
   plural: 'mesas',
   singular: 'mesa',
   schema: {
@@ -71,7 +71,7 @@ const ENTIDAD_MESAS = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
 /** Las teclas que mueven una mesa (el paso va en el sentido de la flecha). */
 const DIRECCIONES: Record<string, [number, number]> = {
@@ -83,7 +83,7 @@ const DIRECCIONES: Record<string, [number, number]> = {
 
 class IswcFloorPlan extends IswcReactive {
   static override tag = 'iswc-floor-plan';
-  declare static events: FloorPlanEventos;
+  declare static events: FloorPlanEvents;
   static override css = css;
 
   /** La base de datos (el namespace del motor de DER). */
@@ -93,10 +93,10 @@ class IswcFloorPlan extends IswcReactive {
   @prop({ type: 'json', attr: false }) accessor mesas: Mesa[] = [];
 
   /** Los sectores del salón (los del filtro). */
-  @prop({ type: 'json', attr: false }) accessor sectores: Sector[] = [];
+  @prop({ type: 'json', attr: false }) accessor sectors: Sector[] = [];
 
   /** El sector del filtro (vacío = todos). */
-  @prop({ attr: 'filtro-sector' }) accessor filtroSector = '';
+  @prop({ attr: 'filtro-sector' }) accessor filterSector = '';
 
   /** El paso del movimiento con el teclado (en % del plano). */
   @prop({ type: 'num' }) accessor paso = 2;
@@ -110,7 +110,7 @@ class IswcFloorPlan extends IswcReactive {
   /** Si el modelo vino de la base de datos (entonces la base manda sobre la semilla). */
   #desdeBase = false;
 
-  #motor: Motor | null = null;
+  #motor: Engine | null = null;
 
   /** La mesa que se está arrastrando (su id). */
   #arrastrando: string | null = null;
@@ -130,21 +130,21 @@ class IswcFloorPlan extends IswcReactive {
   }
 
   override actualizado(): void {
-    this.estado('filtrado', this.filtroSector !== '');
+    this.estado('filtrado', this.filterSector !== '');
     this.estado('arrastrando', this.#arrastrando !== null);
     this.estado('vacio', this.#modelo.length === 0);
   }
 
   /** Las mesas del plano (la semilla): si la base ya tiene mesas, mandan las de la base. */
-  @watch('mesas') alCambiarMesas(): void {
+  @watch('mesas') onChangeTables(): void {
     if (this.#desdeBase) return;
     this.#modelo = this.#normalizar(this.mesas);
     this.solicitarRender();
   }
 
   /** Los sectores del filtro: los declarados o, si no hay, los que usan las mesas. */
-  get sectoresDelPlano(): Sector[] {
-    const declarados = (this.sectores ?? []).map((s) => ({ id: String(s.id), nombre: String(s.nombre ?? s.id) }));
+  get FlatSectors(): Sector[] {
+    const declarados = (this.sectors ?? []).map((s) => ({ id: String(s.id), nombre: String(s.nombre ?? s.id) }));
     if (declarados.length) return declarados;
     const vistos = new Set<string>();
     const salida: Sector[] = [];
@@ -157,18 +157,26 @@ class IswcFloorPlan extends IswcReactive {
   }
 
   /** Las mesas del modelo en memoria. */
-  get mesasDelPlano(): Mesa[] {
+  get FlatTables(): Mesa[] {
     return this.#modelo.map((m) => ({ ...m }));
   }
 
   /** El estado de una mesa (null si no está). */
-  estadoDe(id: string): string | null {
+  /**
+   * @deprecated Renombrado a `ofState` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
+  get estadoDe(): typeof this.ofState {
+    return this.ofState.bind(this);
+  }
+
+  ofState(id: string): string | null {
     return this.#modelo.find((m) => m.id === id)?.estado ?? null;
   }
 
   /** Cambia el estado de una mesa y lo guarda. */
   async setEstado(id: string, estado: string): Promise<void> {
-    await this.#cambiarEstado(id, estado);
+    await this.#changeState(id, estado);
   }
 
   /** Cambia el sector de una mesa (la mesa se queda donde está, pero pasa a otro sector). */
@@ -183,7 +191,7 @@ class IswcFloorPlan extends IswcReactive {
 
   override render(): Resultado | null {
     const visibles = this.#visibles();
-    const sectores = this.sectoresDelPlano;
+    const sectors = this.FlatSectors;
     return html`
       <div class="base" part="base">
         <div class="filtro" part="filtro" role="group" aria-label=${this.t('filtroPorSector')}>
@@ -192,16 +200,16 @@ class IswcFloorPlan extends IswcReactive {
             part="filtro-chip"
             type="button"
             data-sector=""
-            aria-pressed=${this.filtroSector === '' ? 'true' : 'false'}
+            aria-pressed=${this.filterSector === '' ? 'true' : 'false'}
             @click=${() => this.#filtrar('')}
           >${this.t('todosLosSectores')}</button>
-          ${repetir(sectores, (s) => s.id, (s) => html`
+          ${repetir(sectors, (s) => s.id, (s) => html`
             <button
               class="chip"
               part="filtro-chip"
               type="button"
               data-sector=${s.id}
-              aria-pressed=${this.filtroSector === s.id ? 'true' : 'false'}
+              aria-pressed=${this.filterSector === s.id ? 'true' : 'false'}
               @click=${() => this.#filtrar(s.id)}
             >${s.nombre}</button>`)}
         </div>
@@ -217,16 +225,16 @@ class IswcFloorPlan extends IswcReactive {
                 data-estado=${m.estado}
                 data-sector=${m.sector}
                 style=${`left:${m.x}%;top:${m.y}%`}
-                aria-label=${this.#ariaDeMesa(m)}
-                @pointerdown=${(e: PointerEvent) => this.#arrancarArrastre(e, m)}
+                aria-label=${this.#TableAria(m)}
+                @pointerdown=${(e: PointerEvent) => this.#startDrag(e, m)}
                 @pointermove=${(e: PointerEvent) => this.#mover(e, m)}
-                @pointerup=${(e: PointerEvent) => this.#soltar(e, m)}
-                @pointercancel=${(e: PointerEvent) => this.#soltar(e, m)}
+                @pointerup=${(e: PointerEvent) => this.#release(e, m)}
+                @pointercancel=${(e: PointerEvent) => this.#release(e, m)}
                 @keydown=${(e: KeyboardEvent) => this.#tecla(e, m)}
                 @click=${() => this.#activar(m)}
               >
                 <span class="numero" part="numero">${m.numero}</span>
-                <span class="estado" part="estado">${this.#textoDeEstado(m.estado)}</span>
+                <span class="estado" part="estado">${this.#StateText(m.estado)}</span>
               </button>`)}
           </div>
         </div>
@@ -240,9 +248,9 @@ class IswcFloorPlan extends IswcReactive {
   async #arrancar(): Promise<void> {
     const motor = await this.#abrirMotor();
     this.#motor = motor;
-    const guardadas = motor ? await motor.listar(ENTIDAD_MESAS.plural) : [];
+    const guardadas = motor ? await motor.listar(ENTITY_TABLES.plural) : [];
     if (guardadas.length) {
-      this.#modelo = guardadas.map((f) => this.#mesaDeFila(f));
+      this.#modelo = guardadas.map((f) => this.#RowTable(f));
       this.#desdeBase = true;
       this.solicitarRender();
       return;
@@ -252,11 +260,11 @@ class IswcFloorPlan extends IswcReactive {
     this.solicitarRender();
   }
 
-  async #abrirMotor(): Promise<Motor | null> {
+  async #abrirMotor(): Promise<Engine | null> {
     try {
-      const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+      const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
-      const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_MESAS] });
+      const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_TABLES] });
       await motor.abrir();
       return motor;
     } catch {
@@ -278,7 +286,7 @@ class IswcFloorPlan extends IswcReactive {
   }
 
   /** Una mesa tal como está en la base de datos. */
-  #mesaDeFila(fila: Record<string, unknown>): Mesa {
+  #RowTable(fila: Record<string, unknown>): Mesa {
     return {
       id: String(fila['id'] ?? ''),
       numero: String(fila['numero'] ?? fila['id'] ?? ''),
@@ -301,8 +309,8 @@ class IswcFloorPlan extends IswcReactive {
       y: Math.round(mesa.y),
     };
     try {
-      const guardado = await this.#motor.actualizar(ENTIDAD_MESAS.plural, mesa.id, fila);
-      if (!guardado) await this.#motor.insertar(ENTIDAD_MESAS.plural, fila);
+      const guardado = await this.#motor.actualizar(ENTITY_TABLES.plural, mesa.id, fila);
+      if (!guardado) await this.#motor.insertar(ENTITY_TABLES.plural, fila);
     } catch {
       /* el motor puede estar cerrado: el estado sigue en memoria */
     }
@@ -312,27 +320,27 @@ class IswcFloorPlan extends IswcReactive {
 
   /** Las mesas que se ven (las del sector del filtro). */
   #visibles(): Mesa[] {
-    if (!this.filtroSector) return this.#modelo;
-    return this.#modelo.filter((m) => m.sector === this.filtroSector);
+    if (!this.filterSector) return this.#modelo;
+    return this.#modelo.filter((m) => m.sector === this.filterSector);
   }
 
   /** La caja del lienzo (la que recibe el arrastre: el área donde caen las mesas). */
-  #cajaDelPlano(): DOMRect | null {
+  #FlatCash(): DOMRect | null {
     const lienzo = this.shadowRoot?.querySelector('.lienzo');
     if (!lienzo) return null;
     return lienzo.getBoundingClientRect();
   }
 
   /** La etiqueta de la mesa (lo que oye el lector de pantalla). */
-  #ariaDeMesa(mesa: Mesa): string {
-    const sector = this.sectoresDelPlano.find((s) => s.id === mesa.sector);
-    const partes = [this.t('mesa', mesa.numero), this.#textoDeEstado(mesa.estado)];
+  #TableAria(mesa: Mesa): string {
+    const sector = this.FlatSectors.find((s) => s.id === mesa.sector);
+    const partes = [this.t('mesa', mesa.numero), this.#StateText(mesa.estado)];
     if (sector) partes.push(this.t('sectorDe', sector.nombre));
     return partes.join(', ');
   }
 
   /** El texto del estado (el que se ve en la mesa). */
-  #textoDeEstado(estado: string): string {
+  #StateText(estado: string): string {
     if (estado === 'libre') return this.t('estadoLibre');
     if (estado === 'ocupada') return this.t('estadoOcupada');
     if (estado === 'reservada') return this.t('estadoReservada');
@@ -348,7 +356,7 @@ class IswcFloorPlan extends IswcReactive {
   // ---- el movimiento ----
 
   /** Empieza el arrastre (la mesa sigue al puntero). */
-  #arrancarArrastre = (e: PointerEvent, mesa: Mesa): void => {
+  #startDrag = (e: PointerEvent, mesa: Mesa): void => {
     if (!this.arrastrable || e.button !== 0) return;
     const boton = e.currentTarget as HTMLElement | null;
     boton?.setPointerCapture?.(e.pointerId);
@@ -361,7 +369,7 @@ class IswcFloorPlan extends IswcReactive {
   /** El arrastre: la mesa va con el puntero. */
   #mover = (e: PointerEvent, mesa: Mesa): void => {
     if (this.#arrastrando !== mesa.id || !this.#origen) return;
-    const caja = this.#cajaDelPlano();
+    const caja = this.#FlatCash();
     if (!caja || caja.width === 0 || caja.height === 0) return;
     const dx = ((e.clientX - this.#origen.cx) / caja.width) * 100;
     const dy = ((e.clientY - this.#origen.cy) / caja.height) * 100;
@@ -375,7 +383,7 @@ class IswcFloorPlan extends IswcReactive {
   };
 
   /** Fin del arrastre: se guarda la posición y se avisa. */
-  #soltar = (e: PointerEvent, mesa: Mesa): void => {
+  #release = (e: PointerEvent, mesa: Mesa): void => {
     if (this.#arrastrando !== mesa.id) return;
     this.#arrastrando = null;
     this.#origen = null;
@@ -405,11 +413,11 @@ class IswcFloorPlan extends IswcReactive {
       this.#movido = false;
       return;
     }
-    void this.#cambiarEstado(mesa.id);
+    void this.#changeState(mesa.id);
   };
 
   /** Cambia el estado de una mesa (al que le toca en el ciclo) y lo guarda. */
-  async #cambiarEstado(id: string, estado?: string): Promise<void> {
+  async #changeState(id: string, estado?: string): Promise<void> {
     const mesa = this.#modelo.find((m) => m.id === id);
     if (!mesa) return;
     const anterior = mesa.estado;
@@ -423,15 +431,15 @@ class IswcFloorPlan extends IswcReactive {
 
   /** El estado que sigue al actual en el ciclo (libre → ocupada → reservada → libre). */
   #siguienteEstado(estado: string): string {
-    const indice = ESTADOS.indexOf(estado as (typeof ESTADOS)[number]);
-    const siguiente = ESTADOS[(indice + 1) % ESTADOS.length];
+    const indice = States.indexOf(estado as (typeof States)[number]);
+    const siguiente = States[(indice + 1) % States.length];
     return siguiente ?? 'libre';
   }
 
   /** El filtro por sector. */
   #filtrar = (sector: string): void => {
-    if (this.filtroSector === sector) return;
-    this.filtroSector = sector;
+    if (this.filterSector === sector) return;
+    this.filterSector = sector;
     emit(this, 'iswc-floor-plan-filter', { sector });
     this.solicitarRender();
   };

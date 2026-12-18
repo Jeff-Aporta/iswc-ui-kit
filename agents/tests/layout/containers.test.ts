@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Las entradas publicas de los contenedores. */
 const PUBLICAS = ['iswc-flex-layout', 'iswc-grid-layout'];
@@ -26,7 +26,7 @@ const ALIAS = ['iswc-block-layout'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -52,11 +52,11 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('iswc-block-layout apunta al modulo del flexible', RUTAS['iswc-block-layout'] === RUTAS['iswc-flex-layout'], `ruta distinta: ${RUTAS['iswc-block-layout']}`);
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/layout/flex-layout.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.ts'));
       expect('el flexible declara el atributo display', ts.includes("'display'"), 'el flexible no tiene el atributo display');
       expect('el flexible declara el modo block', ts.includes("'block'"), 'el flexible no declara el modo block');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-block-layout'"), 'el modulo del flexible no registra el alias');
-      const md = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/layout/flex-layout.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.md'));
       expect('el modo esta documentado', md.includes('display="block"'), 'la ficha no documenta el modo bloque');
     },
   },
@@ -64,12 +64,12 @@ export default definirPruebas([
     nombre: 'W-CTRL-03 el alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
       for (const tag of ALIAS) {
         expect(`${tag} es un alias (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
         expect(`${tag} no es un componente publico`, !APP_TAGS.includes(tag), 'esta todavia en APP_TAGS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
-        const ficha = join(RAIZ, `src/js/components/iswu/layout/${tag.replace('iswc-', '')}.json`);
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
+        const ficha = join(Root, `src/js/components/iswu/layout/${tag.replace('iswc-', '')}.json`);
         expect(`${tag} conserva su ficha`, existsSync(ficha), `falta la ficha: ${ficha}`);
       }
     },
@@ -78,7 +78,7 @@ export default definirPruebas([
     nombre: 'W-CTRL-04 ningun alias tiene modulo propio (no hay copia del .ts ni del .scss)',
     categoria: 'what',
     correr({ expect }) {
-      const carpeta = join(RAIZ, 'src/js/components/iswu/layout');
+      const carpeta = join(Root, 'src/js/components/iswu/layout');
       for (const ext of ['ts', 'scss']) {
         const copia = join(carpeta, `block-layout.${ext}`);
         expect(`no queda el modulo block-layout.${ext}`, !existsSync(copia), `sigue el modulo duplicado: ${copia}`);
@@ -91,10 +91,10 @@ export default definirPruebas([
     nombre: 'W-CTRL-05 el motor de breakpoints vive una vez (lo comparten los dos contenedores)',
     categoria: 'what',
     correr({ expect }) {
-      const motor = join(RAIZ, 'src/js/components/iswu/layout/utils/breakpoint-host.ts');
+      const motor = join(Root, 'src/js/components/iswu/layout/utils/breakpoint-host.ts');
       expect('el motor compartido existe', existsSync(motor), 'falta el motor de breakpoints');
-      const flex = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/layout/flex-layout.ts'));
-      const grid = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/layout/grid-layout.ts'));
+      const flex = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.ts'));
+      const grid = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/grid-layout.ts'));
       expect('el flexible usa el motor compartido', flex.includes('breakpoint-host.js'), 'el flexible no hereda el motor compartido');
       expect('la rejilla usa el motor compartido', grid.includes('breakpoint-host.js'), 'la rejilla no hereda el motor compartido');
     },

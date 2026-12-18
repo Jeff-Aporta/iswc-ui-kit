@@ -95,7 +95,7 @@ function posicion(mesa: Mesa | undefined): number {
 }
 
 /** Espera a que el plano esté pintado. */
-async function esperarPlano(): Promise<void> {
+async function waitFlat(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-floor-plan-ready'), null, { timeout: 20_000 });
   await pagina!.waitForFunction(() => {
     const plano = document.querySelector('#plano') as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
@@ -176,7 +176,7 @@ export default definirPruebas([
       const antes = (await mesas()).find((m) => m.id === 'm1');
       const m3Antes = (await mesas()).find((m) => m.id === 'm3');
       await pagina!.reload({ waitUntil: 'load' });
-      await esperarPlano();
+      await waitFlat();
       // El plano pinta primero la semilla y después la base de datos: se espera a que llegue la posición.
       await pagina!.waitForFunction((x) => {
         const plano = document.querySelector('#plano') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
@@ -196,7 +196,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarPlano();
+    await waitFlat();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

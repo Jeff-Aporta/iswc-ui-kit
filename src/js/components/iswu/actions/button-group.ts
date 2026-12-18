@@ -2,7 +2,7 @@
 import { emit, upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type ButtonGroupEventos } from './schemas.ts';
+import { type ButtonGroupEvents } from './schemas.ts';
 
 
 /**
@@ -54,7 +54,7 @@ import { type ButtonGroupEventos } from './schemas.ts';
   ];
 
   /** ¿El valor está en la lista? Acota `string | null` al literal de la lista. */
-  const esUno = <L extends readonly string[]>(lista: L, v: string | null | undefined): v is L[number] =>
+  const isOne = <L extends readonly string[]>(lista: L, v: string | null | undefined): v is L[number] =>
     v != null && (lista as readonly string[]).includes(v);
 
   const APPEARANCES = ['joined', 'segmented', 'separated'] as const;
@@ -62,18 +62,18 @@ import { type ButtonGroupEventos } from './schemas.ts';
   type Appearance = (typeof APPEARANCES)[number];
   type Mode = (typeof MODES)[number];
   /** Selección: uno en `single`, varios en `multiple`. */
-  type Seleccion = string[];
+  type Selection = string[];
 
   class IswcButtonGroup extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-button-group';
-    declare static events: ButtonGroupEventos;
+    declare static events: ButtonGroupEvents;
     static override css = css;
 
     static override observed = OBSERVED;
 
     #slot!: HTMLSlotElement;
     #mounted = false;
-    #selected: Seleccion = [];
+    #selected: Selection = [];
 
     constructor() {
       super();
@@ -128,17 +128,17 @@ import { type ButtonGroupEventos } from './schemas.ts';
 
     get variant(): Appearance {
       const v = this.getAttribute('variant');
-      return esUno(APPEARANCES, v) ? v : 'joined';
+      return isOne(APPEARANCES, v) ? v : 'joined';
     }
     set variant(v: string) {
-      this.setAttribute('variant', esUno(APPEARANCES, v) ? v : 'joined');
+      this.setAttribute('variant', isOne(APPEARANCES, v) ? v : 'joined');
     }
 
     get select(): Mode {
       const v = this.getAttribute('select');
-      return esUno(MODES, v) ? v : 'none';
+      return isOne(MODES, v) ? v : 'none';
     }
-    set select(v: string) { this.setAttribute('select', esUno(MODES, v) ? v : 'none'); }
+    set select(v: string) { this.setAttribute('select', isOne(MODES, v) ? v : 'none'); }
 
     /** string en `single`, string[] en `multiple`. */
     get value() {
@@ -149,8 +149,8 @@ import { type ButtonGroupEventos } from './schemas.ts';
       this.#applySelection(list.filter(Boolean), false);
     }
 
-    get values(): Seleccion { return this.#selected.slice(); }
-    set values(v: string | Seleccion) { this.value = v; }
+    get values(): Selection { return this.#selected.slice(); }
+    set values(v: string | Selection) { this.value = v; }
 
     get pill() { return this.hasAttribute('pill'); }
     set pill(v) { this.toggleAttribute('pill', !!v); }
@@ -267,7 +267,7 @@ import { type ButtonGroupEventos } from './schemas.ts';
       });
     }
 
-    #applySelection(next: Seleccion, shouldEmit: boolean): void {
+    #applySelection(next: Selection, shouldEmit: boolean): void {
       const before = this.#selected.join(',');
       this.#selected = next;
       if (this.select === 'none') this.removeAttribute('value');

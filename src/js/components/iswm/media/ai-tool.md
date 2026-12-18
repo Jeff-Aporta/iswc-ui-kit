@@ -55,7 +55,7 @@ Los datos van por atributos o por `el.props = { … }` (se mezcla con lo anterio
 | `panel` | boolean | – | El componente es el botón de IA: abre el panel de conversación (la pregunta, la respuesta y su gráfico). |
 | `titulo` | string | `''` | Título del panel; sin él, el del idioma («Asistente de IA»). |
 | `grafico` | `barras` \| `linea` \| `ninguno` | `barras` | El tipo de gráfico que trae la respuesta. |
-| `modo` | `tool` \| `app` | `tool` | Quién responde: `tool` la herramienta local; `app` la app, que escucha `iswc-ai-pregunta` y contesta con `responder()`. |
+| `modo` | `tool` \| `app` | `tool` | Quién responde: `tool` la herramienta local; `app` la app, que escucha `iswc-ai-pregunta` y contesta con `answer()`. |
 | `base` | string | `iswc-ia` | La base de datos del navegador donde vive la conversación. |
 | `clave` | string | `principal` | La clave de la conversación dentro de la base (dos conversaciones no se mezclan). |
 
@@ -82,7 +82,7 @@ No tiene slots.
 | --- | --- | --- |
 | `iswc-ai-result` | `{ herramienta, salida, entrada }` | Terminó bien. `salida` trae `texto`, `imagen`, `audio`, `cajas` o `barras`. |
 | `iswc-ai-error` | `{ herramienta, mensaje }` | Falló. Posponer la descarga no es un error y no lo emite. |
-| `iswc-ai-pregunta` | `{ pregunta }` | La persona preguntó en el panel (solo en `modo="app"`): la app contesta con `responder()`. |
+| `iswc-ai-pregunta` | `{ pregunta }` | La persona preguntó en el panel (solo en `modo="app"`): la app contesta con `answer()`. |
 | `iswc-ai-answer` | `{ pregunta, texto, series }` | Llegó la respuesta: su texto y su serie (los puntos del gráfico). |
 
 ### Métodos y propiedades públicas
@@ -91,7 +91,7 @@ No tiene slots.
 
 `abrir()` y `cerrar()` abren y cierran el panel de conversación.
 
-`responder({ texto, series })` pinta la respuesta de la app en la conversación (con su gráfico) y emite `iswc-ai-answer`. Es lo que llama la app cuando escucha `iswc-ai-pregunta`.
+`answer({ texto, series })` pinta la respuesta de la app en la conversación (con su gráfico) y emite `iswc-ai-answer`. Es lo que llama la app cuando escucha `iswc-ai-pregunta`.
 
 ### CSS parts
 
@@ -157,7 +157,7 @@ Con `panel`:
 - La conversación vive en la base de datos del navegador (motor de DER): lo que se pregunta y lo que se responde se guardan y vuelven al recargar.
 - La pregunta se manda con <kbd>Enter</kbd> en el campo o con el botón «Preguntar».
 - Cada respuesta con serie trae su gráfico: de barras (`grafico="barras"`, el defecto) o de líneas (`grafico="linea"`). El gráfico se pinta con el motor de gráficas del kit (`core/svg-chart-engine`) y se lee con su `aria-label`.
-- En `modo="app"` el panel espera la respuesta de la app (estado «pensando») y la pinta cuando llega `responder()`.
+- En `modo="app"` el panel espera la respuesta de la app (estado «pensando») y la pinta cuando llega `answer()`.
 - En `modo="tool"` la respuesta la da la herramienta local: su texto y, si la salida trae `barras`, su serie.
 
 ## Dependencias y componentes relacionados
@@ -205,7 +205,7 @@ El panel de conversación (la app contesta con su serie):
 
 - Una herramienta nueva es una entrada en `src/ai/herramientas.ts` y su motor en `src/ai/motores/<id>.ts`; no toca este componente.
 - Nada de descargas propias: toda carga pasa por `conDescarga`.
-- El panel no inventa respuestas: en `modo="app"` espera a la app (`responder()`) y en `modo="tool"` usa la herramienta local.
+- El panel no inventa respuestas: en `modo="app"` espera a la app (`answer()`) y en `modo="tool"` usa la herramienta local.
 - La serie de la respuesta son puntos `{ etiqueta, valor }`: el gráfico los respeta tal cual.
 
 ## Fuentes

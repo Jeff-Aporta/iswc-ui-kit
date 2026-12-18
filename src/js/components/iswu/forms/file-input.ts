@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez, type ValorFormulario } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type FileInputEventos } from './schemas.ts';
+import { type FileInputEvents } from './schemas.ts';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import '@jeff-aporta/iswc-base/helpers/format-bytes.min.mjs';
 import css from 'iswc:css';
@@ -74,7 +74,7 @@ import css from 'iswc:css';
 
   class IswcFileInput extends IswcFormChrome {
     static override tag = 'iswc-file-input';
-    declare static events: FileInputEventos;
+    declare static events: FileInputEvents;
     static override css = css;
     static override deps = ['iswc-icon', 'iswc-button'];
     static override observed = OBSERVED;

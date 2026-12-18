@@ -3,9 +3,9 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type ProofEvidence, type ProofOfDeliveryEventos, type ProofStatus } from './schemas.ts';
+import { type ProofEvidence, type ProofOfDeliveryEvents, type ProofStatus } from './schemas.ts';
 import {
-  CODIGO_LONGITUD,
+  CODE_LENGTH,
   codeIsComplete,
   codeMatches,
   evidenceForDb,
@@ -66,10 +66,10 @@ import {
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The closed deliveries (the same entity the testing page declares). */
-  const ENTIDAD_ENTREGAS = {
+  const ENTITY_DELIVERIES = {
     plural: 'entrega',
     singular: 'entrega',
     schema: {
@@ -86,10 +86,10 @@ import {
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
@@ -103,7 +103,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
   class IswcProofOfDelivery extends IswcReactive {
     static override tag = 'iswc-proof-of-delivery';
-    declare static events: ProofOfDeliveryEventos;
+    declare static events: ProofOfDeliveryEvents;
     static override css = css;
     static override deps = ['iswc-pin-input', 'iswc-file-input'];
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
@@ -134,7 +134,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #evidence: ProofEvidence | null = null;
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** If the piece is saving the closed delivery. */
     #saving = false;
@@ -162,7 +162,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     override onConnected(): void {
       this.#syncFields();
       this.#listen();
-      void this.#leerCierre();
+      void this.#readClose();
     }
 
     override actualizado(): void {
@@ -212,7 +212,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #syncFields(): void {
       const pin = this.#pin;
       if (pin) {
-        pin.setAttribute('length', String(CODIGO_LONGITUD));
+        pin.setAttribute('length', String(CODE_LENGTH));
         pin.setAttribute('label', this.t('codeLabel'));
         pin.setAttribute('hint', this.t('codeHint'));
       }
@@ -334,11 +334,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- the data ------------------------------------------------------------
 
     /** Reads the closed delivery (the one that is already saved). */
-    async #leerCierre(): Promise<void> {
+    async #readClose(): Promise<void> {
       const motor = await this.#abrirMotor();
       if (!motor) return;
       try {
-        const filas = await motor.listar(ENTIDAD_ENTREGAS.plural);
+        const filas = await motor.listar(ENTITY_DELIVERIES.plural);
         const id = this.#id();
         const fila = filas.find((candidate) => String(candidate['id'] ?? '') === id);
         if (!fila) return;
@@ -360,7 +360,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       try {
         const id = this.#id();
         const { evidencia, evidenciaNombre } = evidenceForDb(this.#evidence);
-        const datos: Fila = {
+        const datos: Row = {
           id,
           pedidoId: this.order,
           codigo: this.#codigo,
@@ -369,10 +369,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
           estado: 'cerrada',
           cerradaEn: new Date().toISOString(),
         };
-        const filas = await motor.listar(ENTIDAD_ENTREGAS.plural);
+        const filas = await motor.listar(ENTITY_DELIVERIES.plural);
         const existe = filas.some((fila) => String(fila['id'] ?? '') === id);
-        if (existe) await motor.actualizar?.(ENTIDAD_ENTREGAS.plural, id, datos);
-        else await motor.insertar?.(ENTIDAD_ENTREGAS.plural, datos);
+        if (existe) await motor.actualizar?.(ENTITY_DELIVERIES.plural, id, datos);
+        else await motor.insertar?.(ENTITY_DELIVERIES.plural, datos);
       } catch {
         /* the delivery could not be saved: the event still says that the code matched */
       } finally {
@@ -387,13 +387,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the piece keeps working without the database). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (this.#motor) return this.#motor;
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_ENTREGAS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_DELIVERIES] });
         await motor.abrir();
         this.#motor = motor;
         return motor;

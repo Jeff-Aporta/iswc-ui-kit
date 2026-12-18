@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La entrada publica para editar documentos. */
 const PUBLICA = 'iswc-doc-editor';
@@ -29,7 +29,7 @@ const QUEDAN = ['iswc-rte', 'iswc-code'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -51,7 +51,7 @@ export default definirPruebas([
     correr({ expect }) {
       expect(`${ALIAS} apunta al modulo del editor`, RUTAS[ALIAS] === RUTAS[PUBLICA], `ruta distinta: ${RUTAS[ALIAS]}`);
       expect(`${ALIAS} tiene ruta publicada`, !!RUTAS[ALIAS], 'sin ruta publicada');
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/doc-editor.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/doc-editor.ts'));
       expect('el modulo canonico registra el alias', ts.includes(`'${ALIAS}'`), 'el modulo del editor no registra el alias');
       expect('el alias fija el modo markdown', ts.includes("setAttribute('mode', 'markdown')"), 'el alias no fija el modo');
     },
@@ -60,17 +60,17 @@ export default definirPruebas([
     nombre: 'W-DOC-03 el alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
-      expect(`${ALIAS} en el catalogo de la demo`, enCatalogo.has(ALIAS), 'falta su ficha y su demo');
-      expect(`${ALIAS} conserva su ficha`, existsSync(join(RAIZ, `src/js/components/iswu/forms/md-editor.json`)), 'falta su ficha');
-      expect(`${ALIAS} conserva su documento`, existsSync(join(RAIZ, `src/js/components/iswu/forms/md-editor.md`)), 'falta su documento');
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
+      expect(`${ALIAS} en el catalogo de la demo`, inCatalog.has(ALIAS), 'falta su ficha y su demo');
+      expect(`${ALIAS} conserva su ficha`, existsSync(join(Root, `src/js/components/iswu/forms/md-editor.json`)), 'falta su ficha');
+      expect(`${ALIAS} conserva su documento`, existsSync(join(Root, `src/js/components/iswu/forms/md-editor.md`)), 'falta su documento');
     },
   },
   {
     nombre: 'W-DOC-04 ningun alias tiene modulo propio (no hay copia del .ts ni del .scss)',
     categoria: 'what',
     correr({ expect }) {
-      const carpeta = join(RAIZ, 'src/js/components/iswu/forms');
+      const carpeta = join(Root, 'src/js/components/iswu/forms');
       for (const ext of ['ts', 'scss']) {
         const copia = join(carpeta, `md-editor.${ext}`);
         expect(`no queda el modulo md-editor.${ext}`, !existsSync(copia), `sigue el modulo duplicado: ${copia}`);
@@ -82,10 +82,10 @@ export default definirPruebas([
     nombre: 'W-DOC-05 el editor es una sola pieza con su modo (markdown|bloques)',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/doc-editor.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/doc-editor.ts'));
       expect('el editor declara el modo', ts.includes("'mode'"), 'el editor no declara el modo');
       expect('el editor conoce los dos modos', ts.includes("'markdown'") && ts.includes("'bloques'"), 'faltan los modos');
-      const md = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/doc-editor.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/doc-editor.md'));
       expect('el modo esta documentado', md.includes('`mode`'), 'la ficha no documenta el modo');
       expect('el markdown esta documentado', md.includes('markdown'), 'la ficha no documenta el modo markdown');
     },
@@ -94,7 +94,7 @@ export default definirPruebas([
     nombre: 'W-DOC-06 el modo markdown usa el motor de markdown del nucleo (no hay un segundo motor)',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/forms/doc-editor.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/doc-editor.ts'));
       expect('el editor pide el render del nucleo', ts.includes("'iswc-md-render'"), 'el editor no pide iswc-md-render');
       expect('el editor no trae su propio motor de markdown', !ts.includes('marked'), 'el editor trae un motor de markdown propio');
     },

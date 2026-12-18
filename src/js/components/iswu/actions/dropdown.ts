@@ -5,7 +5,7 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { computePosition, PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import './dropdown-item.js';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type DropdownItemEl, type DropdownEventos } from './schemas.ts';
+import { type DropdownItemEl, type DropdownEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /** Colocacion del panel respecto al trigger. `position.js` es la fuente. */
@@ -51,7 +51,7 @@ import css from 'iswc:css';
 
   class IswcDropdown extends withStyleAttrs(IswcReactive) {
     static override tag = 'iswc-dropdown';
-    declare static events: DropdownEventos;
+    declare static events: DropdownEvents;
     static override css = css;
     static override deps = ['iswc-divider'];
 
@@ -216,8 +216,8 @@ import css from 'iswc:css';
     #onDocKey = (e: KeyboardEvent) => {
       if (!this.open) return;
       // Un control que usa las flechas (slider, campo, spinbutton, combobox…) dentro del panel se queda con ellas.
-      const usaFlechas = e.composedPath().some((n) => n instanceof Element && (/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName) || (n as HTMLElement).isContentEditable || /^(slider|spinbutton|textbox|combobox|listbox|grid|tree)$/.test(n.getAttribute('role') ?? '')));
-      if (usaFlechas) return;
+      const usesArrows = e.composedPath().some((n) => n instanceof Element && (/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName) || (n as HTMLElement).isContentEditable || /^(slider|spinbutton|textbox|combobox|listbox|grid|tree)$/.test(n.getAttribute('role') ?? '')));
+      if (usesArrows) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         this.#focusItem(e.key === 'ArrowDown' ? 1 : -1);

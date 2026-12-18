@@ -9,7 +9,7 @@
  */
 import { emit, IswcElement } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { pintarEstado, sincronizarAlto } from './file-state.js';
+import { paintState, syncHeight } from './file-state.js';
 import { resolveDispatch } from './mime-map.js';
 
 /** Atributos que observan las dos puertas. */
@@ -22,7 +22,7 @@ const MODOS: Record<'view' | 'edit', { noSoportado: string; eventos: readonly st
 };
 
 /** Las hojas internas del despachador: se cargan solo cuando el tipo del archivo las pide. */
-const HOJAS: Record<string, () => Promise<unknown>> = {
+const Sheets: Record<string, () => Promise<unknown>> = {
   'iswc-txt-view': () => import('../txt-view.js'),
   'iswc-txt-edit': () => import('../txt-edit.js'),
   'iswc-csv-view': () => import('../csv-view.js'),
@@ -52,8 +52,8 @@ export class IswcDespachador extends IswcElement {
     this.#stage = shadow.querySelector('.stage')!;
   }
 
-  override onConnected() { sincronizarAlto(this); this.#montar(); }
-  override onAttributeChanged() { sincronizarAlto(this); this.#montar(); }
+  override onConnected() { syncHeight(this); this.#montar(); }
+  override onAttributeChanged() { syncHeight(this); this.#montar(); }
 
   get src() { return this.getAttribute('src'); }
   set src(v) { setOptionalAttr(this, 'src', v); }
@@ -78,11 +78,11 @@ export class IswcDespachador extends IswcElement {
     });
     this.#stage.replaceChildren();
     if (d.unsupported || !d.tag) {
-      pintarEstado(this.#stage, MODOS[modo].noSoportado, 'error');
+      paintState(this.#stage, MODOS[modo].noSoportado, 'error');
       emit(this, 'iswc-error', { reason: 'unsupported', kind: d.kind });
       return;
     }
-    const hoja = HOJAS[d.tag];
+    const hoja = Sheets[d.tag];
     if (hoja) await hoja();
     if (gen !== this.#gen) return;
     await customElements.whenDefined(d.tag);

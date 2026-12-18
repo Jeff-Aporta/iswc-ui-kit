@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, getNumberAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationModo, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos, type PagerDirection, type PagerNavigateDetail } from './schemas.ts';
+import { PaginationTextsSchema, type PaginationChangeDetail, type PaginationMode, type PaginationSizeDetail, type PaginationTexts, type PaginationEvents, type PagerDirection, type PagerNavigateDetail } from './schemas.ts';
 import '../forms/select.ts';
 import css from 'iswc:css';
 
@@ -41,7 +41,7 @@ import css from 'iswc:css';
  */
 
 const OBSERVED = ['mode', 'layout', 'page', 'pages', 'page-size', 'elements-per-page', 'hide-page-size', 'total', 'disabled', 'compact', 'variant', 'color', 'label', 'prev', 'next', 'prev-href', 'next-href', 'prev-label', 'next-label'] as const;
-const TAMANOS = [15, 30, 50];
+const Sizes = [15, 30, 50];
 registrarTerminos('es', {
   desplazarPaginasDerecha: 'Desplazar páginas a la derecha',
   desplazarPaginasIzquierda: 'Desplazar páginas a la izquierda',
@@ -68,7 +68,7 @@ const rellenar = (plantilla: string, n: number, total = 0): string => plantilla.
 
 class IswcPagination extends IswcReactive {
   static override tag = 'iswc-pagination';
-  declare static events: PaginationEventos;
+  declare static events: PaginationEvents;
   static override css = css;
   static override deps = ['iswc-button', 'iswc-icon'];
   static override observed = [...OBSERVED];
@@ -78,7 +78,7 @@ class IswcPagination extends IswcReactive {
   #caja: ResizeObserver | null = null;
   #gen = 0;
   /** Lo que el consumidor fijó en `textos`; el resto sale de `t()` en el idioma heredado. */
-  #propios: Partial<PaginationTextos> = {};
+  #propios: Partial<PaginationTexts> = {};
 
   constructor() {
     super();
@@ -87,7 +87,7 @@ class IswcPagination extends IswcReactive {
 
   override onConnected(): void {
     // El modo por defecto se fija al conectar (nunca en el constructor: el DOM prohibe atributos ahí).
-    if (!this.hasAttribute('mode') && !this.hasAttribute('layout')) this.setAttribute('mode', this.modoPorDefecto());
+    if (!this.hasAttribute('mode') && !this.hasAttribute('layout')) this.setAttribute('mode', this.modeByDefault());
     this.#pintar();
     this.#caja = new ResizeObserver(() => {
       const pista = this.#root.querySelector<HTMLElement>('.pista');
@@ -111,22 +111,22 @@ class IswcPagination extends IswcReactive {
   }
 
   /** El modo por defecto de la pieza (el alias `iswc-pager` lo fija en `prev-next`). */
-  protected modoPorDefecto(): PaginationModo { return 'numbers'; }
+  protected modeByDefault(): PaginationMode { return 'numbers'; }
 
   /**
    * El modo de la pieza: `numbers` (pista de números), `range` (pie de tabla) o `prev-next`
    * (anterior / siguiente con título). El atributo `layout` es el puente viejo: manda `mode`.
    */
-  get modo(): PaginationModo {
+  get modo(): PaginationMode {
     const attr = this.getAttribute('mode');
     if (attr === 'numbers' || attr === 'range' || attr === 'prev-next') return attr;
-    const porDefecto = this.modoPorDefecto();
-    if (porDefecto !== 'numbers') return porDefecto;
+    const byDefault = this.modeByDefault();
+    if (byDefault !== 'numbers') return byDefault;
     const puente = this.getAttribute('layout');
     if (puente === 'range' || puente === 'numbers') return puente;
-    return porDefecto;
+    return byDefault;
   }
-  set modo(v: PaginationModo) { this.setAttribute('mode', v); }
+  set modo(v: PaginationMode) { this.setAttribute('mode', v); }
 
   /** Página actual (1-based, mínimo 1). */
   get page(): number { return Math.max(1, getNumberAttr(this, 'page', 1) || 1); }
@@ -146,12 +146,12 @@ class IswcPagination extends IswcReactive {
     const n = getNumberAttr(this, 'page-size', 0);
     return opciones.includes(n) ? n : opciones[0]!;
   }
-  set pageSize(v: number) { this.setAttribute('page-size', String(Math.max(1, Number(v) || TAMANOS[0]!))); }
+  set pageSize(v: number) { this.setAttribute('page-size', String(Math.max(1, Number(v) || Sizes[0]!))); }
 
   /** Opciones de tamaño. */
   get elementsPerPage(): number[] {
     const lista = parseSizes(this.getAttribute('elements-per-page'));
-    return lista.length ? lista : TAMANOS;
+    return lista.length ? lista : Sizes;
   }
   set elementsPerPage(v: number[] | string) {
     this.setAttribute('elements-per-page', parseSizes(Array.isArray(v) ? v.join(' ') : v).join(' '));
@@ -189,8 +189,8 @@ class IswcPagination extends IswcReactive {
   set nextHref(v: string) { setStringAttr(this, 'next-href', v); }
 
   /** Textos para lectores de pantalla; se mezclan con los de por defecto. */
-  get textos(): PaginationTextos {
-    const porDefecto: PaginationTextos = {
+  get textos(): PaginationTexts {
+    const byDefault: PaginationTexts = {
       pagina: this.t('paginaN'),
       irA: this.t('irAPaginaN'),
       resumen: this.t('paginaDeTotal'),
@@ -198,10 +198,10 @@ class IswcPagination extends IswcReactive {
       derecha: this.t('desplazarPaginasDerecha'),
       tamano: this.t('elementosPorPagina'),
     };
-    return { ...porDefecto, ...this.#propios };
+    return { ...byDefault, ...this.#propios };
   }
-  set textos(v: Partial<PaginationTextos>) {
-    const r = PaginationTextosSchema.partial().safeParse(v);
+  set textos(v: Partial<PaginationTexts>) {
+    const r = PaginationTextsSchema.partial().safeParse(v);
     if (!r.success) return;
     this.#propios = r.data;
     if (this.isConnected) this.#pintar();
@@ -213,9 +213,9 @@ class IswcPagination extends IswcReactive {
     emit<PaginationChangeDetail>(this, 'iswc-page-change', { page: destino });
   }
 
-  #boton(clase: string, attrs: Record<string, string | boolean | null>, alPulsar: (() => void) | null, ...hijos: (Node | string)[]): HTMLElement {
+  #boton(clase: string, attrs: Record<string, string | boolean | null>, onPress: (() => void) | null, ...hijos: (Node | string)[]): HTMLElement {
     const b = crearNodo('iswc-button', { class: clase, shape: 'pill', ...attrs }, ...hijos);
-    if (alPulsar) b.addEventListener('iswc-click', alPulsar);
+    if (onPress) b.addEventListener('iswc-click', onPress);
     return b;
   }
 
@@ -239,7 +239,7 @@ class IswcPagination extends IswcReactive {
   }
 
   /** Modo tabla: tamaño con rótulo visible, rango y cuatro botones de ícono cuadrados. */
-  #pintarRango(): void {
+  #paintRange(): void {
     const { page, pages, disabled, pageSize } = this;
     const total = this.total ?? pages * pageSize;
     const desde = total ? (page - 1) * pageSize + 1 : 0;
@@ -249,7 +249,7 @@ class IswcPagination extends IswcReactive {
       this.#boton('flecha ' + clase, { variant: 'text', padding: 'square', shape: null, 'aria-label': label, disabled: disabled || off }, () => this.#ir(destino), ico(icon));
     const select = this.#selector();
     const tamano = select ? crearNodo('label', { class: 'tamano-caja', part: 'tamano-caja' }, crearNodo('span', { class: 'tamano-rotulo' }, this.t('filasPorPagina')), select) : null;
-    const sinExtremos = this.hasAttribute('hide-first-last');
+    const withoutExtremes = this.hasAttribute('hide-first-last');
     this.#root.replaceChildren(crearNodo(
       'nav',
       { class: 'base rango', part: 'base', 'aria-label': this.getAttribute('label') || this.t('paginacion') },
@@ -257,10 +257,10 @@ class IswcPagination extends IswcReactive {
       crearNodo('span', { class: 'rango-texto', part: 'resumen', 'aria-live': 'polite', 'aria-atomic': 'true' },
         this.t('rangoDeTotal').replace('{desde}', String(desde)).replace('{hasta}', String(hasta)).replace('{total}', String(total))),
       crearNodo('div', { class: 'botones', part: 'carril' },
-        sinExtremos ? null : nav('primera', this.t('primeraPagina'), 'mdi:page-first', 1, page <= 1),
+        withoutExtremes ? null : nav('primera', this.t('primeraPagina'), 'mdi:page-first', 1, page <= 1),
         nav('anterior', this.t('paginaAnterior'), 'mdi:chevron-left', page - 1, page <= 1),
         nav('siguiente', this.t('paginaSiguiente'), 'mdi:chevron-right', page + 1, page >= pages),
-        sinExtremos ? null : nav('ultima', this.t('ultimaPagina'), 'mdi:page-last', pages, page >= pages)),
+        withoutExtremes ? null : nav('ultima', this.t('ultimaPagina'), 'mdi:page-last', pages, page >= pages)),
     ));
   }
 
@@ -268,7 +268,7 @@ class IswcPagination extends IswcReactive {
    * Modo «anterior / siguiente con título»: el pie de una hoja de documentación, de un artículo o de
    * un paso de un tutorial. Cada lado es un enlace si tiene `href` y un botón si no lo tiene.
    */
-  #pintarPrevNext(): void {
+  #paintPrevNext(): void {
     const lados: HTMLAnchorElement[] = [];
     for (const dir of ['prev', 'next'] as const) {
       const titulo = this.getAttribute(dir) ?? '';
@@ -320,19 +320,19 @@ class IswcPagination extends IswcReactive {
     const modo = this.modo;
     if (modo === 'prev-next') {
       this.#abort?.abort();
-      this.#pintarPrevNext();
+      this.#paintPrevNext();
       return;
     }
     if (modo === 'range') {
       this.#abort?.abort();
-      this.#pintarRango();
+      this.#paintRange();
       return;
     }
     const { page, pages, disabled } = this;
     const t = this.textos;
     const variante = this.getAttribute('variant') || 'filled';
-    const colorBruto = this.getAttribute('color');
-    const color = colorBruto && INTENT.includes(colorBruto) ? colorBruto : 'brand';
+    const colorGross = this.getAttribute('color');
+    const color = colorGross && INTENT.includes(colorGross) ? colorGross : 'brand';
     const numeros = Array.from({ length: pages }, (_, i) => i + 1).map((item) => item === page
       ? this.#boton('pagina', { variant: variante, color, 'aria-current': 'page', 'aria-label': rellenar(t.pagina, item) }, null, String(item))
       : this.#boton('pagina', { variant: 'text', 'aria-label': rellenar(t.irA, item), disabled }, () => this.#ir(item), String(item)));
@@ -380,8 +380,8 @@ class IswcPagination extends IswcReactive {
     let id = -1;
     let origen = 0;
     let inicio = 0;
-    let ultimoX = 0;
-    let ultimoT = 0;
+    let lastX = 0;
+    let lastT = 0;
     let vel = 0;
     let inercia = 0;
     const frenar = (): void => {
@@ -392,18 +392,18 @@ class IswcPagination extends IswcReactive {
       if (ev.pointerType === 'mouse' || this.disabled) return;
       frenar();
       id = ev.pointerId;
-      origen = ultimoX = ev.clientX;
+      origen = lastX = ev.clientX;
       inicio = pista.scrollLeft;
-      ultimoT = ev.timeStamp;
+      lastT = ev.timeStamp;
       vel = 0;
       pista.setPointerCapture(id);
     }, { signal });
     pista.addEventListener('pointermove', (ev) => {
       if (ev.pointerId !== id) return;
-      const dt = ev.timeStamp - ultimoT;
-      if (dt > 0) vel = (ev.clientX - ultimoX) / dt;
-      ultimoX = ev.clientX;
-      ultimoT = ev.timeStamp;
+      const dt = ev.timeStamp - lastT;
+      if (dt > 0) vel = (ev.clientX - lastX) / dt;
+      lastX = ev.clientX;
+      lastT = ev.timeStamp;
       pista.scrollLeft = inicio - (ev.clientX - origen);
     }, { signal });
     pista.addEventListener('pointerup', (ev) => {
@@ -474,7 +474,7 @@ class IswcPager extends IswcPagination {
   static override tag = 'iswc-pager';
 
   /** El alias es la misma pieza con el modo prev-next ya fijado. */
-  protected override modoPorDefecto(): PaginationModo { return 'prev-next'; }
+  protected override modeByDefault(): PaginationMode { return 'prev-next'; }
 }
 
 define(IswcPager, true);

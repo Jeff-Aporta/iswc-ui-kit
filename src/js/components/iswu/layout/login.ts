@@ -8,7 +8,7 @@ import '../forms/option.ts';
 import './dialog.ts';
 import '../feedback/toast.ts';
 import '../feedback/tooltip.ts';
-import { type LoginAccount, type LoginSession, type LoginEventos } from './schemas.ts';
+import { type LoginAccount, type LoginSession, type LoginEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -134,7 +134,7 @@ TEMPLATE.innerHTML = HTML_TEMPLATE;
 
 class IswcLogin extends IswcElement {
   static override tag = 'iswc-login';
-  declare static events: LoginEventos;
+  declare static events: LoginEvents;
   static override css = css;
   static override deps = ['iswc-button', 'iswc-avatar', 'iswc-callout'];
   static override observed = [

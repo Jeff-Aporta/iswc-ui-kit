@@ -47,7 +47,7 @@ async function registro(): Promise<string[]> {
 }
 
 /** Espera a que el componente termine de pintarse. */
-async function esperarPintado(selector = '#principal'): Promise<void> {
+async function waitPainted(selector = '#principal'): Promise<void> {
   await pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as unknown as { actualizacionCompleta: Promise<boolean> };
     return el.actualizacionCompleta;
@@ -57,12 +57,12 @@ async function esperarPintado(selector = '#principal'): Promise<void> {
 /** Vuelve a dejar el turno como estaba (el principio de cada prueba). */
 async function reiniciar(): Promise<void> {
   await pagina!.evaluate(() => (globalThis as unknown as { reiniciarCaja: () => Promise<void> }).reiniciarCaja());
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** El último evento del componente: lo guarda la pagina para que la e2e lo lea. */
-async function ultimoEvento(): Promise<Record<string, unknown> | null> {
-  return pagina!.evaluate(() => (globalThis as unknown as { ultimoEventoCaja?: unknown }).ultimoEventoCaja ?? null);
+async function lastEvent(): Promise<Record<string, unknown> | null> {
+  return pagina!.evaluate(() => (globalThis as unknown as { lastEventCash?: unknown }).lastEventCash ?? null);
 }
 
 export default definirPruebas([
@@ -89,17 +89,17 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       await pagina!.evaluate(() => {
-        (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = null;
+        (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = null;
         const turno = document.querySelector('#principal') as HTMLElement & { addEventListener: (t: string, f: (e: Event) => void) => void };
         turno.addEventListener('iswc-cash-open', (e) => {
-          (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = (e as CustomEvent).detail;
+          (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = (e as CustomEvent).detail;
         });
       });
       await pagina!.locator('#principal .boton-abrir').click();
-      await esperarPintado();
+      await waitPainted();
       const datos = await turno();
       expect('el turno queda abierto', datos.estado === 'open', `estado="${datos.estado}"`);
-      const evento = (await ultimoEvento()) as { shift?: string; register?: string; opening?: number } | null;
+      const evento = (await lastEvent()) as { shift?: string; register?: string; opening?: number } | null;
       expect('el evento avisa del turno', evento?.shift === 'T-1', `evento=${JSON.stringify(evento)}`);
       expect('el evento avisa de la caja', evento?.register === 'C-1', `evento=${JSON.stringify(evento)}`);
       expect('el evento avisa del efectivo inicial', evento?.opening === 50000, `evento=${JSON.stringify(evento)}`);
@@ -111,22 +111,22 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       await pagina!.evaluate(() => {
-        (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = null;
+        (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = null;
         const turno = document.querySelector('#principal') as HTMLElement & { addEventListener: (t: string, f: (e: Event) => void) => void };
         turno.addEventListener('iswc-cash-close-x', (e) => {
-          (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = (e as CustomEvent).detail;
+          (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = (e as CustomEvent).detail;
         });
       });
       await pagina!.evaluate(() => {
         const turno = document.querySelector('#principal') as HTMLElement & { abrir: () => boolean };
         turno.abrir();
       });
-      await esperarPintado();
+      await waitPainted();
       await pagina!.locator('#principal .boton-x').click();
-      await esperarPintado();
+      await waitPainted();
       const datos = await turno();
       expect('el turno queda cerrado con X', datos.estado === 'closedX', `estado="${datos.estado}"`);
-      const evento = (await ultimoEvento()) as { shift?: string; summary?: Resumen } | null;
+      const evento = (await lastEvent()) as { shift?: string; summary?: Resumen } | null;
       expect('el evento avisa del turno', evento?.shift === 'T-1', `evento=${JSON.stringify(evento)}`);
       expect('el evento avisa del efectivo esperado', evento?.summary?.expected === 170000, `evento=${JSON.stringify(evento)}`);
       const log = await registro();
@@ -139,25 +139,25 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       await pagina!.evaluate(() => {
-        (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = null;
+        (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = null;
         const turno = document.querySelector('#principal') as HTMLElement & { addEventListener: (t: string, f: (e: Event) => void) => void };
         turno.addEventListener('iswc-cash-close-z', (e) => {
-          (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = (e as CustomEvent).detail;
+          (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = (e as CustomEvent).detail;
         });
       });
       await pagina!.evaluate(() => {
         const turno = document.querySelector('#principal') as HTMLElement & { abrir: () => boolean };
         turno.abrir();
       });
-      await esperarPintado();
+      await waitPainted();
       await pagina!.evaluate(() => {
         const turno = document.querySelector('#principal') as HTMLElement & { cerrarZ: (r: { register: string; counted: number }[]) => boolean };
         turno.cerrarZ([{ register: 'C-1', counted: 90000 }, { register: 'C-2', counted: 80000 }]);
       });
-      await esperarPintado();
+      await waitPainted();
       const datos = await turno();
       expect('el turno queda cerrado con Z', datos.estado === 'closedZ', `estado="${datos.estado}"`);
-      const evento = (await ultimoEvento()) as { registers?: { register: string; counted: number }[]; summary?: Resumen } | null;
+      const evento = (await lastEvent()) as { registers?: { register: string; counted: number }[]; summary?: Resumen } | null;
       expect('el evento avisa de las cajas leidas', evento?.registers?.length === 2, `evento=${JSON.stringify(evento)}`);
       expect('el evento avisa del efectivo contado', evento?.summary?.counted === 170000, `evento=${JSON.stringify(evento)}`);
       const log = await registro();
@@ -170,19 +170,19 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       await pagina!.evaluate(() => {
-        (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = null;
+        (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = null;
         for (const turno of document.querySelectorAll('iswc-cash-session')) {
           turno.addEventListener('iswc-cash-blocked', (e) => {
-            (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = (e as CustomEvent).detail;
+            (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = (e as CustomEvent).detail;
           });
         }
       });
       // El turno sin movimientos esta abierto: no se puede cerrar.
       await pagina!.locator('#vacio .boton-x').click();
-      await esperarPintado('#vacio');
+      await waitPainted('#vacio');
       const vacio = await turno('#vacio');
       expect('el turno sin movimientos sigue abierto', vacio.estado === 'open', `estado="${vacio.estado}"`);
-      const evento = (await ultimoEvento()) as { reason?: string } | null;
+      const evento = (await lastEvent()) as { reason?: string } | null;
       expect('el evento avisa del motivo', typeof evento?.reason === 'string' && evento.reason.length > 0, `evento=${JSON.stringify(evento)}`);
       const log = await registro();
       expect('el registro anota el bloqueo', log.some((linea) => linea.includes('bloqueado')), `log="${log.join(' | ')}"`);
@@ -197,7 +197,7 @@ export default definirPruebas([
         const turno = document.querySelector('#principal') as HTMLElement & { abrir: () => boolean };
         turno.abrir();
       });
-      await esperarPintado();
+      await waitPainted();
       await pagina!.waitForTimeout(300);
       const filas = await pagina!.evaluate(async () => {
         const leer = (globalThis as unknown as { leerSesionesCaja: () => Promise<Record<string, unknown>[]> }).leerSesionesCaja;
@@ -216,9 +216,9 @@ export default definirPruebas([
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-cash-session-ready'), null, { timeout: 20_000 });
-    await esperarPintado();
+    await waitPainted();
     await pagina.evaluate(() => {
-      (globalThis as unknown as { ultimoEventoCaja: unknown }).ultimoEventoCaja = null;
+      (globalThis as unknown as { lastEventCash: unknown }).lastEventCash = null;
     });
   },
   despues: async () => {

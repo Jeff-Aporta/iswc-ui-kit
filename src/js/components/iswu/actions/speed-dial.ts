@@ -6,7 +6,7 @@ import './check-icon-button.js';
 import { clampTo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import { type SpeedDialEventos } from './schemas.ts';
+import { type SpeedDialEvents } from './schemas.ts';
 
 /**
  * <iswc-speed-dial> — FAB que despliega un abanico de acciones.
@@ -80,7 +80,7 @@ import { type SpeedDialEventos } from './schemas.ts';
 
   class IswcSpeedDial extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-speed-dial';
-    declare static events: SpeedDialEventos;
+    declare static events: SpeedDialEvents;
     static override css = css;
 
     static override observed = [...OBSERVED, 'radius'];
@@ -222,8 +222,8 @@ import { type SpeedDialEventos } from './schemas.ts';
     #toggleActionBindings() {
       if (!this.shadowRoot!) return;
       const actions = [...(this.shadowRoot!.querySelector<HTMLSlotElement>('slot')?.assignedElements?.() ?? [])];
-      for (const bruto of actions) {
-        const el = bruto as HTMLElement;
+      for (const gross of actions) {
+        const el = gross as HTMLElement;
         // Marca en el propio nodo para no volver a enganchar el listener al
         // reasignarse el slot; no hay sitio mejor que el elemento.
         const a = el as HTMLElement & { __bound?: boolean };
@@ -325,7 +325,7 @@ import { type SpeedDialEventos } from './schemas.ts';
       for (let i = 0; i <= steps; i += 1) {
         const a = (startDeg + (arcDeg * i) / steps) * DEG;
         const ux = Math.cos(a);
-        const uy = Math.sin(a);
+        const uy = Math.without(a);
         // Distancia hasta el borde en la direccion (ux, uy), menos el radio del item.
         const dx = ux > 0 ? (bounds.right - cx) : (ux < 0 ? (cx - bounds.left) : Infinity);
         const dy = uy > 0 ? (bounds.bottom - cy) : (uy < 0 ? (cy - bounds.top) : Infinity);
@@ -381,8 +381,8 @@ import { type SpeedDialEventos } from './schemas.ts';
       // inflado el arco calculado no cabia y el abanico caia al reparto
       // empaquetado; ademas era la causa de que "se arreglara" al hacer
       // scroll, porque la segunda pasada ya medía el circulo.
-      for (const bruto of actions) {
-        const a = bruto as HTMLElement;
+      for (const gross of actions) {
+        const a = gross as HTMLElement;
         a.setAttribute('data-radial', '');
         const label = a.getAttribute('label') || (a.textContent ?? '').trim();
         if (label) {
@@ -392,8 +392,8 @@ import { type SpeedDialEventos } from './schemas.ts';
       }
 
       let itemSize = 0;
-      for (const bruto of actions) {
-        const a = bruto as HTMLElement;
+      for (const gross of actions) {
+        const a = gross as HTMLElement;
         const r = a.getBoundingClientRect();
         itemSize = Math.max(itemSize, r.width, r.height);
       }
@@ -492,7 +492,7 @@ import { type SpeedDialEventos } from './schemas.ts';
         for (let k = 0; k < ring.count; k += 1) {
           const angle = (ring.start + offset + dir * step * k) * DEG;
           const x = Math.cos(angle) * ring.radius;
-          const y = Math.sin(angle) * ring.radius;
+          const y = Math.without(angle) * ring.radius;
           const el = actions[index++] as HTMLElement | undefined;
           if (!el) return;
           el.setAttribute('data-radial', '');
@@ -537,8 +537,8 @@ import { type SpeedDialEventos } from './schemas.ts';
 
     /** Quita coordenadas polares (al pasar a un layout nativo). */
     #clearPolar(actions: readonly Element[]): void {
-      actions.forEach((bruto: Element, i: number) => {
-        const a = bruto as HTMLElement;
+      actions.forEach((gross: Element, i: number) => {
+        const a = gross as HTMLElement;
         a.style.removeProperty('--sd-x');
         a.style.removeProperty('--sd-y');
         a.style.setProperty('--i', String(i));
@@ -554,8 +554,8 @@ import { type SpeedDialEventos } from './schemas.ts';
     /** Limpia las coordenadas polares al salir de radial. */
     #clearRadial() {
       if (!this.shadowRoot!) return;
-      for (const bruto of this.shadowRoot!.querySelector<HTMLSlotElement>('slot')?.assignedElements?.() ?? []) {
-        const a = bruto as HTMLElement;
+      for (const gross of this.shadowRoot!.querySelector<HTMLSlotElement>('slot')?.assignedElements?.() ?? []) {
+        const a = gross as HTMLElement;
         a.style.removeProperty('--sd-x');
         a.style.removeProperty('--sd-y');
         a.removeAttribute('data-radial');
@@ -604,8 +604,8 @@ import { type SpeedDialEventos } from './schemas.ts';
       if (href) link.setAttribute('href', href);
       const label = this.getAttribute('label');
       if (label) link.setAttribute('aria-label', label);
-      const bruto = this.getAttribute('color');
-      const variant = bruto && INTENT.includes(bruto) ? bruto : DEFAULT_INTENT;
+      const gross = this.getAttribute('color');
+      const variant = gross && INTENT.includes(gross) ? gross : DEFAULT_INTENT;
       link.dataset.color = variant;
       link.tabIndex = this.hasAttribute('disabled') ? -1 : 0;
       // Por defecto se cierra el dial al elegir; si tiene href, no intercepta.

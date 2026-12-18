@@ -1,19 +1,19 @@
 // Prueba de la vista admin-agentes: (1) el template solo usa iswc-* y HTML base, (2) sus {{vars}} están
 // documentadas, (3) el mock respeta el contrato Zod, (4) renderiza sin errores en Playwright (capturas a 1400 y 480).
 import { chromium } from 'playwright';
-import { lanzarNavegador } from '../e2e/browser.ts';
+import { launchBrowser } from '../e2e/browser.ts';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import {
   AdminJsonSchema,
-  EscenarioDemoSchema,
-  VARIABLES_ADMIN_AGENTES,
-  VistaAdminAgentesVarsSchema,
+  ScenarioDemoSchema,
+  VARIABLES_ADMIN_AGENTS,
+  ViewAdminAgentsVarsSchema,
 } from '../../../views/schemas.ts';
 import { mockAdminJson } from '../../../views/demo/mock-admin.mjs';
-import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/cdn-mirror.ts';
+import { enrutarCdn, prepareMirror, serveForTheTests } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
-const RAIZ = new URL('../../../', import.meta.url);
-const TEMPLATE = await Deno.readTextFile(new URL('views/admin-agentes.template.html', RAIZ));
+const Root = new URL('../../../', import.meta.url);
+const TEMPLATE = await Deno.readTextFile(new URL('views/admin-agentes.template.html', Root));
 
 const HTML_BASE = new Set([
   'html', 'head', 'meta', 'title', 'script', 'style', 'body', 'div', 'span', 'section', 'header', 'main', 'h1', 'h2', 'h3',
@@ -30,12 +30,12 @@ function aserto(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
 }
 
-function sinComentariosNiScripts(html: string): string {
+function withoutCommentsNorScripts(html: string): string {
   return html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script[\s\S]*?<\/script>/g, '<script></script>').replace(/<style[\s\S]*?<\/style>/g, '<style></style>');
 }
 
 caso('template: solo componentes iswc-* y HTML base', () => {
-  const marcado = sinComentariosNiScripts(TEMPLATE);
+  const marcado = withoutCommentsNorScripts(TEMPLATE);
   const etiquetas = new Set([...marcado.matchAll(/<([a-zA-Z][a-zA-Z0-9-]*)[\s>/]/g)].map((m) => (m[1] ?? '').toLowerCase()));
   const ajenas = [...etiquetas].filter((t) => !t.startsWith('iswc-') && !HTML_BASE.has(t));
   aserto(ajenas.length === 0, 'Etiquetas no permitidas: ' + ajenas.join(', '));
@@ -48,44 +48,44 @@ caso('template: solo componentes iswc-* y HTML base', () => {
 
 caso('template: todas las {{vars}} documentadas (y viceversa)', () => {
   const usadas = new Set([...TEMPLATE.matchAll(/\{\{\s*([a-z_][a-z0-9_]*)\s*\}\}/g)].map((m) => m[1] ?? ''));
-  const documentadas = new Set(VARIABLES_ADMIN_AGENTES.map((v) => v.nombre));
-  const sinDoc = [...usadas].filter((v) => !documentadas.has(v));
-  const sinUso = [...documentadas].filter((v) => !usadas.has(v));
-  aserto(sinDoc.length === 0, 'Variables sin documentar: ' + sinDoc.join(', '));
-  aserto(sinUso.length === 0, 'Variables documentadas que el template no usa: ' + sinUso.join(', '));
+  const documentadas = new Set(VARIABLES_ADMIN_AGENTS.map((v) => v.nombre));
+  const withoutDoc = [...usadas].filter((v) => !documentadas.has(v));
+  const withoutUse = [...documentadas].filter((v) => !usadas.has(v));
+  aserto(withoutDoc.length === 0, 'Variables sin documentar: ' + withoutDoc.join(', '));
+  aserto(withoutUse.length === 0, 'Variables documentadas que el template no usa: ' + withoutUse.join(', '));
   for (const min of ['app_nombre', 'app_id', 'api_base', 'titulo']) aserto(usadas.has(min), 'Falta la variable mínima ' + min);
   // El script no interpola {{vars}}: solo van en texto y atributos.
   const scripts = [...TEMPLATE.matchAll(/<script[\s\S]*?<\/script>/g)].map((m) => m[0]).join('\n');
   aserto(!/\{\{/.test(scripts), 'Las {{vars}} no pueden ir dentro de <script>');
-  VistaAdminAgentesVarsSchema.parse({ app_nombre: 'x', app_id: 'x', api_base: 'x', titulo: 'x' });
+  ViewAdminAgentsVarsSchema.parse({ app_nombre: 'x', app_id: 'x', api_base: 'x', titulo: 'x' });
 });
 
 caso('mock: respeta el contrato Zod en todos los escenarios', () => {
-  for (const e of EscenarioDemoSchema.options) AdminJsonSchema.parse(mockAdminJson('demo', 'Demo', e));
+  for (const e of ScenarioDemoSchema.options) AdminJsonSchema.parse(mockAdminJson('demo', 'Demo', e));
 });
 
-const TIPOS: Record<string, string> = {
+const Types: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
 };
 
-type CasoRender = { nombre: string; escenario: string; gridCaido: boolean };
+type CasoRender = { nombre: string; scenario: string; gridCaido: boolean };
 const CASOS: readonly CasoRender[] = [
-  { nombre: 'ok', escenario: 'ok', gridCaido: false },
-  { nombre: 'vacio', escenario: 'vacio', gridCaido: false },
-  { nombre: 'error', escenario: 'error', gridCaido: false },
-  { nombre: 'sin-sesion', escenario: 'sin-sesion', gridCaido: false },
-  { nombre: 'grid-caido', escenario: 'ok', gridCaido: true },
+  { nombre: 'ok', scenario: 'ok', gridCaido: false },
+  { nombre: 'vacio', scenario: 'vacio', gridCaido: false },
+  { nombre: 'error', scenario: 'error', gridCaido: false },
+  { nombre: 'sin-sesion', scenario: 'sin-sesion', gridCaido: false },
+  { nombre: 'grid-caido', scenario: 'ok', gridCaido: true },
 ];
 
 caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
     // El servidor de la vista: el HTML se reescribe (el CDN pasa al espejo local) cuando esta maquina
     // no tiene red; el kit se sirve entonces desde el repo local (el MISMO SHA pineado).
-    const espejo = await prepararEspejo();
-    const servidor = Deno.serve({ port: 0, hostname: '127.0.0.1', onListen: () => {} }, servirParaLasPruebas(espejo, RAIZ.pathname));
+    const espejo = await prepareMirror();
+    const servidor = Deno.serve({ port: 0, hostname: '127.0.0.1', onListen: () => {} }, serveForTheTests(espejo, Root.pathname));
     const base = `http://127.0.0.1:${servidor.addr.port}`;
-    const salida = new URL('.tmp/capturas/', RAIZ);
+    const salida = new URL('.tmp/capturas/', Root);
     await Deno.mkdir(salida, { recursive: true });
-    const navegador = await lanzarNavegador();
+    const navegador = await launchBrowser();
     try {
       for (const [ancho, alto] of [[1400, 900], [480, 900]] as const) {
         for (const caso of CASOS) {
@@ -94,17 +94,17 @@ caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
           // Sin red, el CDN se sirve con el espejo local del kit (el mismo SHA pineado).
           if (espejo) await enrutarCdn(pagina, espejo, base);
           if (caso.gridCaido) await pagina.route(/iswc-datos[@/]/, (ruta) => ruta.abort());
-          const fallos: string[] = [];
-          pagina.on('pageerror', (e) => fallos.push('pageerror: ' + e.message));
+          const failures: string[] = [];
+          pagina.on('pageerror', (e) => failures.push('pageerror: ' + e.message));
           pagina.on('console', (m) => {
             const esperado = /Failed to fetch|401|api\.demo\.invalid|ERR_|falta en local/.test(m.text()) || (caso.gridCaido && /Failed to load resource/.test(m.text()));
-            if ((m.type() === 'error') && !esperado) fallos.push('console: ' + m.text());
+            if ((m.type() === 'error') && !esperado) failures.push('console: ' + m.text());
           });
-          await pagina.goto(`${base}/views/demo/index.html?escenario=${caso.escenario}`);
+          await pagina.goto(`${base}/views/demo/index.html?escenario=${caso.scenario}`);
           const marco = pagina.frameLocator('#vista');
           await marco.locator('html[data-app-ready]').waitFor({ state: 'attached', timeout: 60000 });
           await marco.locator('#actualizado:not(:has-text("cargando"))').waitFor({ timeout: 60000 });
-          if (caso.escenario === 'ok') {
+          if (caso.scenario === 'ok') {
             await marco.locator(caso.gridCaido ? '#errores-respaldo tr' : 'iswc-data-grid[rows]:not([rows=""]), iswc-data-grid').first().waitFor({ timeout: 60000 });
             await pagina.waitForTimeout(4000);
           } else {
@@ -138,7 +138,7 @@ caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
           if (caso.nombre === 'error' || caso.nombre === 'sin-sesion') aserto(info.banner, dump + ' debía mostrar el banner');
           if (caso.nombre === 'vacio') aserto(!info.banner && info.burbujas === 0 && info.errores === '0', dump);
           aserto(info.ancho <= ancho + 2, dump + ' desborde horizontal');
-          aserto(fallos.length === 0, etiqueta + ' ' + fallos.join(' | '));
+          aserto(failures.length === 0, etiqueta + ' ' + failures.join(' | '));
           await pagina.screenshot({ path: new URL(`admin-agentes-${caso.nombre}-${ancho}.png`, salida).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
           await pagina.close();
         }

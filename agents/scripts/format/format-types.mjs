@@ -15,7 +15,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { relative, sep } from 'node:path';
-import { enmascararLineas } from './check-format.mjs';
+import { maskLines } from './check-format.mjs';
 
 const RE_DECL = /(?:^|[;}])[ \t]*(export[ \t]+)?(declare[ \t]+)?(type|interface)[ \t]+([A-Za-z_$][\w$]*)/g;
 
@@ -24,7 +24,7 @@ const RE_DECL = /(?:^|[;}])[ \t]*(export[ \t]+)?(declare[ \t]+)?(type|interface)
  * @param {string[]} partes
  * @returns {string[]}
  */
-function agruparComentarios(partes) {
+function groupComments(partes) {
   /** @type {string[]} */
   const out = [];
   let i = 0;
@@ -56,7 +56,7 @@ function agruparComentarios(partes) {
  * @param {string} linea
  * @returns {{codigo: string, comentario: string}}
  */
-function partirComentario(linea) {
+function splitComment(linea) {
   let cita = '';
   for (let i = 0; i < linea.length; i++) {
     const c = linea[i];
@@ -76,8 +76,8 @@ function partirComentario(linea) {
  * @param {string} linea
  * @returns {string}
  */
-function limpiarComentario(linea) {
-  const { codigo, comentario } = partirComentario(linea);
+function clearComment(linea) {
+  const { codigo, comentario } = splitComment(linea);
   if (!comentario) return codigo.trim();
   if (!codigo.trim()) return '/*' + comentario + '*/';
   return codigo.trim() + ' /*' + comentario + '*/';
@@ -91,7 +91,7 @@ function limpiarComentario(linea) {
 export function aplicar(texto) {
   const eol = texto.includes('\r\n') ? '\r\n' : '\n';
   const lineas = texto.split(/\r?\n/);
-  const codigo = enmascararLineas(lineas);
+  const codigo = maskLines(lineas);
   /** @type {string[]} */
   const salida = [];
   let cambios = 0;
@@ -106,9 +106,9 @@ export function aplicar(texto) {
       n++;
       continue;
     }
-    const posTipo = m.index + m[0].length - m[4].length - 1 - m[3].length;
+    const posType = m.index + m[0].length - m[4].length - 1 - m[3].length;
     const prefijo = (m[1] ? 'export ' : '') + (m[2] ? 'declare ' : '');
-    let i = posTipo + m[3].length;
+    let i = posType + m[3].length;
     while (i < cod.length && /[ \t]/.test(cod[i])) i++;
     i += m[4].length;
     while (i < cod.length && /[ \t]/.test(cod[i])) i++;
@@ -136,29 +136,29 @@ export function aplicar(texto) {
       while (i < cod.length && /[ \t]/.test(cod[i])) i++;
     }
     const nombre = m[4];
-    const esInterface = m[3] === 'interface';
+    const isInterface = m[3] === 'interface';
     if (cod[i] === '{') {
       let nivel = 0;
       let j = n;
-      let lineaCorte = -1;
+      let lineCut = -1;
       for (; j < lineas.length; j++) {
         const c = codigo[j];
         for (let k = 0; k < c.length; k++) {
           if (c[k] === '{') nivel++;
           else if (c[k] === '}') {
             nivel--;
-            if (nivel === 0) { lineaCorte = k; break; }
+            if (nivel === 0) { lineCut = k; break; }
           }
         }
         if (nivel === 0) break;
       }
-      if (lineaCorte < 0) {
+      if (lineCut < 0) {
         salida.push(linea);
         n++;
         continue;
       }
-      const soloUnaLinea = n === j;
-      if (soloUnaLinea && !esInterface) {
+      const onlyOneLine = n === j;
+      if (onlyOneLine && !isInterface) {
         salida.push(linea);
         n++;
         continue;
@@ -166,14 +166,14 @@ export function aplicar(texto) {
       const ini = i;
       /** @type {string[]} */
       const interior = [];
-      if (soloUnaLinea) {
-        const dentro = lineas[n].slice(ini + 1, lineaCorte).trim();
+      if (onlyOneLine) {
+        const dentro = lineas[n].slice(ini + 1, lineCut).trim();
         if (dentro) interior.push(dentro);
       } else {
         for (let k = n; k <= j; k++) {
           let trozo;
           if (k === n) trozo = lineas[k].slice(ini + 1);
-          else if (k === j) trozo = lineas[k].slice(0, lineaCorte);
+          else if (k === j) trozo = lineas[k].slice(0, lineCut);
           else trozo = lineas[k];
           const t = trozo.trim();
           if (!t) continue;
@@ -181,9 +181,9 @@ export function aplicar(texto) {
           interior.push(t);
         }
       }
-      const agrupado = agruparComentarios(interior);
-      const cuerpo = '{ ' + agrupado.map(limpiarComentario).join(' ') + ' }';
-      const cola = lineas[j].slice(lineaCorte + 1).trim();
+      const agrupado = groupComments(interior);
+      const cuerpo = '{ ' + agrupado.map(clearComment).join(' ') + ' }';
+      const cola = lineas[j].slice(lineCut + 1).trim();
       const cierra = cola.startsWith(';') ? ';' : '';
       const partes = [];
       if (extiende) partes.push(extiende.replace(/^extends\s*/, '').trim());
@@ -196,51 +196,51 @@ export function aplicar(texto) {
     // sin cuerpo: `type X = …` (unión o alias)
     let nivel = 0;
     let j = n;
-    let corte = -1;
+    let cut = -1;
     for (; j < lineas.length; j++) {
       const c = codigo[j];
       for (let k = 0; k < c.length; k++) {
         if (c[k] === '(' || c[k] === '[' || c[k] === '{') nivel++;
         else if (c[k] === ')' || c[k] === ']' || c[k] === '}') nivel--;
-        else if (c[k] === ';' && nivel === 0) { corte = k; break; }
+        else if (c[k] === ';' && nivel === 0) { cut = k; break; }
       }
-      if (corte >= 0) break;
+      if (cut >= 0) break;
     }
-    if (corte < 0) {
+    if (cut < 0) {
       salida.push(linea);
       n++;
       continue;
     }
-    if (n === j && !esInterface) {
+    if (n === j && !isInterface) {
       salida.push(linea);
       n++;
       continue;
     }
     const ini = i;
-    const textoValor = lineas.slice(n, j + 1).map((l, k) => (k === 0 ? l.slice(ini) : l)).join(' ').replace(/\s+/g, ' ').replace(/,\s*\)/g, ')').trim();
-    salida.push(`${prefijo}type ${nombre}${genericos} = ${textoValor}`);
+    const textValue = lineas.slice(n, j + 1).map((l, k) => (k === 0 ? l.slice(ini) : l)).join(' ').replace(/\s+/g, ' ').replace(/,\s*\)/g, ')').trim();
+    salida.push(`${prefijo}type ${nombre}${genericos} = ${textValue}`);
     cambios++;
     n = j + 1;
   }
   return { texto: salida.join(eol), cambios };
 }
 
-if (process.argv[1] && process.argv[1].endsWith('tipos-formato.mjs')) {
+if (process.argv[1] && process.argv[1].endsWith('format-types.mjs')) {
   const args = process.argv.slice(2);
   const opt = (/** @type {string} */ n, /** @type {string} */ d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
   const REPO = opt('--repo', '');
-  const APLICAR = args.includes('--aplicar');
-  const { ficherosCodigo } = await import('./check-format.mjs');
+  const Apply = args.includes('--aplicar');
+  const { filesCode } = await import('./check-format.mjs');
   let ficheros = 0;
   let cambios = 0;
-  for (const f of ficherosCodigo(REPO)) {
+  for (const f of filesCode(REPO)) {
     const t = readFileSync(f, 'utf8');
     const r = aplicar(t);
     if (!r.cambios) continue;
     ficheros++;
     cambios += r.cambios;
-    if (APLICAR) writeFileSync(f, r.texto, 'utf8');
+    if (Apply) writeFileSync(f, r.texto, 'utf8');
     console.log(`${relative(REPO, f).split(sep).join('/')}: ${r.cambios}`);
   }
-  console.log(`\n${ficheros} ficheros, ${cambios} declaraciones${APLICAR ? ' (escrito)' : ' (dry-run)'}`);
+  console.log(`\n${ficheros} ficheros, ${cambios} declaraciones${Apply ? ' (escrito)' : ' (dry-run)'}`);
 }

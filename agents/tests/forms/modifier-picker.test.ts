@@ -14,15 +14,15 @@ import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import { extraTotal, limits, normalizeExtras, summarize, toggleExtra } from '../../../src/js/components/iswu/forms/utils/modifier.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -45,14 +45,14 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['modifier-picker.ts', 'modifier-picker.scss', 'modifier-picker.md', 'modifier-picker.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'modifier-picker.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'modifier-picker.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-modifier-picker', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento de cambio', ficha.events?.some((e) => e.name === 'iswc-modifier-change') ?? false, 'falta iswc-modifier-change');
       expect('la ficha declara el evento de confirmar', ficha.events?.some((e) => e.name === 'iswc-modifier-apply') ?? false, 'falta iswc-modifier-apply');
-      const md = Deno.readTextFileSync(join(CARPETA, 'modifier-picker.md'), 'utf8');
+      const md = Deno.readTextFileSync(join(Folder, 'modifier-picker.md'), 'utf8');
       for (const token of ['product-price', 'min', 'max', 'iswc-modifier-change', 'iswc-modifier-apply']) {
         expect(`la ficha documenta ${token}`, md.includes(token), 'no lo documenta');
       }
@@ -71,16 +71,16 @@ export default definirPruebas([
       expect('la lista se normaliza', extras.length === 4, `extras=${extras.length}`);
       expect('el extra que no esta disponible se marca', extras[3]?.available === false, 'no se marca');
 
-      const estadoMinimo = limits(0, 1, 2);
-      expect('sin extras no se cumple el minimo', estadoMinimo.valid === false, 'es valido');
-      expect('sin extras el motivo es el minimo', estadoMinimo.reason === 'min', `motivo="${estadoMinimo.reason}"`);
-      const estadoOk = limits(1, 1, 2);
-      expect('con un extra se cumple el minimo', estadoOk.valid, 'no es valido');
-      const estadoMaximo = limits(3, 1, 2);
-      expect('con tres extras se pasa el maximo', estadoMaximo.valid === false, 'es valido');
-      expect('pasado el maximo el motivo es el maximo', estadoMaximo.reason === 'max', `motivo="${estadoMaximo.reason}"`);
-      const sinMaximo = limits(9, 1, 0);
-      expect('sin maximo se pueden elegir todos', sinMaximo.valid, 'no es valido');
+      const minimumState = limits(0, 1, 2);
+      expect('sin extras no se cumple el minimo', minimumState.valid === false, 'es valido');
+      expect('sin extras el motivo es el minimo', minimumState.reason === 'min', `motivo="${minimumState.reason}"`);
+      const okState = limits(1, 1, 2);
+      expect('con un extra se cumple el minimo', okState.valid, 'no es valido');
+      const maximumState = limits(3, 1, 2);
+      expect('con tres extras se pasa el maximo', maximumState.valid === false, 'es valido');
+      expect('pasado el maximo el motivo es el maximo', maximumState.reason === 'max', `motivo="${maximumState.reason}"`);
+      const withoutMaximum = limits(9, 1, 0);
+      expect('sin maximo se pueden elegir todos', withoutMaximum.valid, 'no es valido');
 
       const elegido = toggleExtra([], extras[0]!, 2);
       expect('elegir un extra lo anade', elegido.selected.length === 1, `elegidos=${elegido.selected.length}`);
@@ -110,7 +110,7 @@ export default definirPruebas([
     nombre: 'W-MP-04 los datos van por el motor de DER del navegador (por CDN con el alias del import map)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = await Deno.readTextFile(join(CARPETA, 'modifier-picker.ts'));
+      const ts = await Deno.readTextFile(join(Folder, 'modifier-picker.ts'));
       expect('el motor se pide por el alias del import map', ts.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la entidad son los extras', ts.includes("plural: 'extras'"), 'no declara la entidad de los extras');
       expect('la entidad es la seleccion', ts.includes("plural: 'extraSelections'"), 'no declara la entidad de la seleccion');
@@ -122,14 +122,14 @@ export default definirPruebas([
     nombre: 'W-MP-05 cada extra es una casilla con etiqueta, la nota tiene su nombre y el resumen se anuncia (a11y)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = await Deno.readTextFile(join(CARPETA, 'modifier-picker.ts'));
+      const ts = await Deno.readTextFile(join(Folder, 'modifier-picker.ts'));
       expect('la casilla es un control del navegador', ts.includes('type="checkbox"'), 'la casilla no es un checkbox');
       expect('la casilla esta dentro de una etiqueta', ts.includes('<label class="pick"'), 'la casilla no esta en una etiqueta');
       expect('la nota tiene su nombre', ts.includes("this.t('noteLabel'"), 'la nota no tiene nombre');
       expect('el resumen se anuncia', ts.includes('aria-live="polite"'), 'el resumen no se anuncia');
       expect('la lista tiene nombre', ts.includes("this.t('extrasTitle')"), 'la lista no tiene nombre');
       expect('el boton se desactiva sin el minimo', ts.includes('?disabled=${!resumen.valid}'), 'el boton no se desactiva');
-      const scss = await Deno.readTextFile(join(CARPETA, 'modifier-picker.scss'));
+      const scss = await Deno.readTextFile(join(Folder, 'modifier-picker.scss'));
       expect('las medidas estan en em', !/(?:padding|gap|width|height|font-size|margin)[^;{]*\d+px/.test(scss), 'hay medidas en px');
       expect('los estilos usan los tokens del kit', scss.includes('--iswc-'), 'no usa los tokens del kit');
     },

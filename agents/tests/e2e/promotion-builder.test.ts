@@ -117,7 +117,7 @@ async function elegirAudiencia(selector: string, valor: string): Promise<boolean
 }
 
 /** Pulsa un botón del asistente (anterior, siguiente o guardar). */
-async function pulsar(selector: string, clase: string): Promise<boolean> {
+async function press(selector: string, clase: string): Promise<boolean> {
   return pagina!.evaluate(async (args) => {
     const pieza = document.querySelector(args.selector) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     const boton = pieza?.shadowRoot?.querySelector(args.clase) as HTMLButtonElement | null;
@@ -262,7 +262,7 @@ export default definirPruebas([
       expect('se escriben los usos maximos', await escribir('#principal', 'max-usos', '100'), 'no sale el campo de los usos');
       const ficha = await estado('#principal');
       expect('los tres pasos están listos', ficha.stepsDone === 3, `pasos=${ficha.stepsDone}`);
-      expect('se pulsa guardar', await pulsar('#principal', '.boton-guardar'), 'no sale el boton de guardar');
+      expect('se pulsa guardar', await press('#principal', '.boton-guardar'), 'no sale el boton de guardar');
       await pagina!.waitForTimeout(400);
       const guardadas = await pagina!.evaluate(async () => {
         const leer = globalThis.leerPromociones;

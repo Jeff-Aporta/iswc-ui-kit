@@ -9,17 +9,17 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
-import { colaMascarada, puedeGuardar } from '../../../src/js/components/iswu/forms/utils/credentials.ts';
+import { colaMascarada, canSave } from '../../../src/js/components/iswu/forms/utils/credentials.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -42,9 +42,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['api-credentials.ts', 'api-credentials.scss', 'api-credentials.md', 'api-credentials.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'api-credentials.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'api-credentials.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-api-credentials', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del guardado', ficha.events?.some((e) => e.name === 'iswc-credential-save') ?? false, 'falta iswc-credential-save');
@@ -58,9 +58,9 @@ export default definirPruebas([
       expect('enmascarada solo se ve la cola', colaMascarada('sk_live_1234abcd', false) === '••••abcd', `cola="${colaMascarada('sk_live_1234abcd', false)}"`);
       expect('en claro no se ve cola', colaMascarada('sk_live_1234abcd', true) === '', `cola="${colaMascarada('sk_live_1234abcd', true)}"`);
       expect('una credencial corta no muestra cola', colaMascarada('abc', false) === '', `cola="${colaMascarada('abc', false)}"`);
-      expect('se guarda con credencial e integracion', puedeGuardar('sk_live_1234', 'stripe'), 'no se puede guardar');
-      expect('sin credencial no se guarda', !puedeGuardar('', 'stripe'), 'se puede guardar sin credencial');
-      expect('sin integracion no se guarda', !puedeGuardar('sk_live_1234', ''), 'se puede guardar sin integracion');
+      expect('se guarda con credencial e integracion', canSave('sk_live_1234', 'stripe'), 'no se puede guardar');
+      expect('sin credencial no se guarda', !canSave('', 'stripe'), 'se puede guardar sin credencial');
+      expect('sin integracion no se guarda', !canSave('sk_live_1234', ''), 'se puede guardar sin integracion');
     },
   },
 ]);

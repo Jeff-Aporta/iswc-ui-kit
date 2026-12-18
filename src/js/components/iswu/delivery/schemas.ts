@@ -20,7 +20,7 @@ export type CourierFilter = 'all' | CourierState;
 export type Courier = { /** The identifier of the courier. */ id: string; /** The name of the courier. */ name: string; /** The state of the courier (free by default). */ state?: CourierState; /** The phone of the courier (optional). */ phone?: string; /** The zone the courier works (optional). */ zone?: string; /** How many deliveries are assigned to the courier (the assigned load). */ load?: number; /** The last point the courier reached (optional). */ lastPoint?: string; /** The instant of the last point (ISO string or milliseconds). */ lastPointAt?: string | number; /** How many deliveries are already done (optional). */ deliveries?: number; /** The note of the courier (optional). */ note?: string; };
 
 /** The events of the component: `declare static events` in the class. */
-export type CourierListEventos = { /** The list was loaded (from the browser database or from the properties). */ 'iswc-courier-load': { couriers: number }; /** A courier was picked (the row of the list). */ 'iswc-courier-select': { courier: string; state: CourierState }; };
+export type CourierListEvents = { /** The list was loaded (from the browser database or from the properties). */ 'iswc-courier-load': { couriers: number }; /** A courier was picked (the row of the list). */ 'iswc-courier-select': { courier: string; state: CourierState }; };
 
 /**
  * delivery-board.schemas.ts — the types of `<iswc-delivery-board>`.
@@ -39,7 +39,7 @@ export type DeliveryOrder = { /** The identifier of the order. */ id: string; /*
 export type DeliveryItem = { /** The identifier of the item. */ id: string; /** The order the item belongs to. */ orderId: string; /** The name of the dish. */ name: string; /** How many units (one by default). */ quantity?: number; /** The note of the item (without onion, hot…; optional). */ note?: string; };
 
 /** The events of the component: `declare static events` in the class. */
-export type DeliveryBoardEventos = { /** The tray was loaded (from the browser database or from the properties). */ 'iswc-delivery-load': { orders: number }; /** An order was accepted (by hand or automatically). */ 'iswc-delivery-accepted': { order: string; channel: string; auto: boolean }; /** An order changed of state. */ 'iswc-delivery-moved': { order: string; from: DeliveryState; to: DeliveryState }; /** An order was delivered. */ 'iswc-delivery-delivered': { order: string; code: string }; };
+export type DeliveryBoardEvents = { /** The tray was loaded (from the browser database or from the properties). */ 'iswc-delivery-load': { orders: number }; /** An order was accepted (by hand or automatically). */ 'iswc-delivery-accepted': { order: string; channel: string; auto: boolean }; /** An order changed of state. */ 'iswc-delivery-moved': { order: string; from: DeliveryState; to: DeliveryState }; /** An order was delivered. */ 'iswc-delivery-delivered': { order: string; code: string }; };
 
 /**
  * delivery-zone-map.schemas.ts — the types of `<iswc-delivery-zone-map>`.
@@ -52,7 +52,7 @@ export type ZonePoint = { /** The horizontal coordinate. */ x: number; /** The v
 export type DeliveryZone = { /** The identifier of the zone. */ id: string; /** The name of the zone (the identifier when it has no name). */ name: string; /** The delivery tariff of the zone. */ tariff: number; /** The points of the polygon (in the coordinates of the map). */ points: ZonePoint[]; };
 
 /** The events of the component: `declare static events` in the class. */
-export type DeliveryZoneMapEventos = { /** The map was loaded (from the browser database or from the properties). */ 'iswc-zone-load': { zones: number }; /** A zone was chosen (and drawn on the map). */ 'iswc-zone-select': { zone: string; name: string; tariff: number }; };
+export type DeliveryZoneMapEvents = { /** The map was loaded (from the browser database or from the properties). */ 'iswc-zone-load': { zones: number }; /** A zone was chosen (and drawn on the map). */ 'iswc-zone-select': { zone: string; name: string; tariff: number }; };
 
 /**
  * proof-of-delivery.schemas.ts — the types of `<iswc-proof-of-delivery>`.
@@ -65,4 +65,4 @@ export type ProofStatus = 'pending' | 'rejected' | 'waiting-photo' | 'verified';
 export type ProofEvidence = { /** The name of the file (or «evidencia» when the photo comes from outside). */ name: string; /** The type of the file (the MIME type; empty when it is not known). */ type: string; /** The size of the file in bytes (zero when it is not known). */ size: number; /** The photo itself (a URL or a data URL). */ url: string; };
 
 /** The events of the component: `declare static events` in the class. */
-export type ProofOfDeliveryEventos = { /** The delivery was closed: the code matched the expected one. */ 'iswc-proof-verified': { order: string; code: string; photo: string }; /** The code did not match: the delivery stays open. */ 'iswc-proof-rejected': { order: string; code: string }; /** A photo of evidence was attached. */ 'iswc-proof-photo': { photo: string; name: string }; };
+export type ProofOfDeliveryEvents = { /** The delivery was closed: the code matched the expected one. */ 'iswc-proof-verified': { order: string; code: string; photo: string }; /** The code did not match: the delivery stays open. */ 'iswc-proof-rejected': { order: string; code: string }; /** A photo of evidence was attached. */ 'iswc-proof-photo': { photo: string; name: string }; };

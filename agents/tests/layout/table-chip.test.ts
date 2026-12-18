@@ -12,8 +12,8 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, rel)).catch(() => null);
+const Root = Deno.cwd();
+const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(Root, rel)).catch(() => null);
 
 export default definirPruebas([
   {
@@ -23,7 +23,7 @@ export default definirPruebas([
       expect('el tag está en APP_TAGS', APP_TAGS.includes('iswc-table-chip'), 'no está en APP_TAGS');
       expect('el tag tiene ruta publicada', RUTAS['iswc-table-chip'] === 'js/components/iswu/layout/table-chip', `ruta=${RUTAS['iswc-table-chip']}`);
       for (const ext of ['ts', 'scss', 'md', 'json']) {
-        expect(`table-chip.${ext}`, existsSync(join(RAIZ, 'src/js/components/iswu/layout', `table-chip.${ext}`)), 'no existe');
+        expect(`table-chip.${ext}`, existsSync(join(Root, 'src/js/components/iswu/layout', `table-chip.${ext}`)), 'no existe');
       }
       const catalogo = await leer('view/demo/manifest.json');
       expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-table-chip'), 'falta en view/demo/manifest.json');
@@ -64,7 +64,7 @@ export default definirPruebas([
       const ts = (await leer('src/js/components/iswu/layout/table-chip.ts')) ?? '';
       expect('el motor se pide por el alias del import map', ts.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la entidad son las mesas', ts.includes("plural: 'mesas'"), 'no declara la entidad de las mesas');
-      expect('lee la mesa por su id', ts.includes('motor.listar(ENTIDAD_MESAS.plural'), 'no lee las mesas');
+      expect('lee la mesa por su id', ts.includes('motor.listar(ENTITY_TABLES.plural'), 'no lee las mesas');
       expect('no hay mocks sueltos', !ts.includes('localStorage.setItem') && !ts.includes('Math.random()'), 'hay datos sueltos que no son del motor');
     },
   },

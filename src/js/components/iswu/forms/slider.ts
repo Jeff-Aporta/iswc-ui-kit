@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type SliderEventos } from './schemas.ts';
+import { type SliderEvents } from './schemas.ts';
 import { hasSlotted, clampTo, tidyToStep } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
@@ -104,7 +104,7 @@ import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
   class IswcSlider extends IswcFormChrome {
     static override tag = 'iswc-slider';
-    declare static events: SliderEventos;
+    declare static events: SliderEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -596,9 +596,9 @@ import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
       this.#levelEl.style.width = '';
       this.#levelEl.style.height = '';
       const nivel = this.getAttribute('level');
-      const hayNivel = nivel !== null && nivel !== '' && Number.isFinite(Number(nivel));
-      this.#levelEl.hidden = !hayNivel;
-      if (hayNivel) {
+      const hasLevel = nivel !== null && nivel !== '' && Number.isFinite(Number(nivel));
+      this.#levelEl.hidden = !hasLevel;
+      if (hasLevel) {
         const n = Math.min(max, Math.max(min, Number(nivel)));
         const warn = Number(this.getAttribute('level-warn') ?? 60);
         const danger = Number(this.getAttribute('level-danger') ?? 90);

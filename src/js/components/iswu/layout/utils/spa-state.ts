@@ -13,7 +13,7 @@
  * - Atrás/adelante del navegador vuelven a leer `?s=` y notifican.
  * - Funciona en cualquier hosting estático (Live Server, Pages, SWA): no usa rutas del servidor.
  */
-import type { EstadoSpa, OpcionesSpaState, SpaState } from '../schemas.ts';
+import type { SpaState, OptionsSpaState, SpaState } from '../schemas.ts';
 
 /** Base64 URL-safe (sin `+`, `/` ni `=`) de un texto UTF-8. */
 export function b64urlEncode(texto: string): string {
@@ -32,8 +32,8 @@ export function b64urlDecode(b64: string): string {
 }
 
 /** Copia sin nulos ni valores (cadena u objeto) más largos que `max`; números y booleanos siempre viajan. */
-export function recortarPorValor(estado: EstadoSpa, max: number): EstadoSpa {
-  const out: EstadoSpa = {};
+export function trimByValue(estado: SpaState, max: number): SpaState {
+  const out: SpaState = {};
   for (const [k, v] of Object.entries(estado ?? {})) {
     if (v == null) continue;
     if (typeof v === 'string') { if (v.length <= max) out[k] = v; }
@@ -43,32 +43,32 @@ export function recortarPorValor(estado: EstadoSpa, max: number): EstadoSpa {
   return out;
 }
 
-const esObjeto = (x: unknown): x is EstadoSpa => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isObject = (x: unknown): x is SpaState => typeof x === 'object' && x !== null && !Array.isArray(x);
 
 /** Controlador del estado de la vista serializado en `?<param>=`. */
-export function createSpaState(opts: OpcionesSpaState = {}): SpaState {
+export function createSpaState(opts: OptionsSpaState = {}): SpaState {
   const PARAM = opts.param || 's';
   const debounceMs = opts.debounceMs ?? 300;
-  const inicial = (): EstadoSpa => (typeof opts.initial === 'function' ? opts.initial() : { ...(opts.initial ?? {}) });
+  const inicial = (): SpaState => (typeof opts.initial === 'function' ? opts.initial() : { ...(opts.initial ?? {}) });
 
   let estado = inicial();
-  let oyentes: Array<(s: EstadoSpa) => void> = [];
+  let oyentes: Array<(s: SpaState) => void> = [];
   let temporizador: ReturnType<typeof setTimeout> | null = null;
-  let vistaEnHistorial = '';
+  let viewInHistory = '';
 
-  const copia = (): EstadoSpa => JSON.parse(JSON.stringify(estado));
-  const recortar = (s: EstadoSpa) => (opts.slimForUrl ? opts.slimForUrl(s) : opts.maxValue ? recortarPorValor(s, opts.maxValue) : s);
-  const normalizar = (crudo: unknown) => (opts.normalize ? opts.normalize(crudo, estado) : esObjeto(crudo) ? crudo : estado);
-  const combinar = (s: EstadoSpa, p: EstadoSpa) => (opts.merge ? opts.merge(s, p) : opts.maxValue ? recortarPorValor({ ...s, ...p }, opts.maxValue) : { ...s, ...p });
-  const vistaDe = (s: EstadoSpa) => (opts.viewOf ? String(opts.viewOf(s) ?? '') : '');
+  const copia = (): SpaState => JSON.parse(JSON.stringify(estado));
+  const recortar = (s: SpaState) => (opts.slimForUrl ? opts.slimForUrl(s) : opts.maxValue ? trimByValue(s, opts.maxValue) : s);
+  const normalizar = (crudo: unknown) => (opts.normalize ? opts.normalize(crudo, estado) : isObject(crudo) ? crudo : estado);
+  const combinar = (s: SpaState, p: SpaState) => (opts.merge ? opts.merge(s, p) : opts.maxValue ? trimByValue({ ...s, ...p }, opts.maxValue) : { ...s, ...p });
+  const vistaDe = (s: SpaState) => (opts.viewOf ? String(opts.viewOf(s) ?? '') : '');
 
-  function leerUrl(): unknown {
+  function readUrl(): unknown {
     const crudo = new URLSearchParams(location.search).get(PARAM);
     if (!crudo) return null;
     try { return JSON.parse(b64urlDecode(crudo)); } catch { return null; }
   }
 
-  function urlDe(s: EstadoSpa): URL | null {
+  function urlOf(s: SpaState): URL | null {
     let carga = s;
     if (opts.maxB64Len) {
       if (b64urlEncode(JSON.stringify(carga)).length > opts.maxB64Len) carga = recortar(carga);
@@ -87,52 +87,52 @@ export function createSpaState(opts: OpcionesSpaState = {}): SpaState {
     else history.replaceState(datos, '', url);
   }
 
-  function actualizarUrl(forzar?: 'push' | 'replace') {
+  function updateUrl(forzar?: 'push' | 'replace') {
     try {
       const vista = vistaDe(estado);
-      const empuja = forzar === 'push' || (forzar !== 'replace' && Boolean(vista) && vista !== vistaEnHistorial);
+      const empuja = forzar === 'push' || (forzar !== 'replace' && Boolean(vista) && vista !== viewInHistory);
       // Pestañas recordadas (`tabs`, las escribe url-nav por cada iswc-tab-group con `state`): se
       // conservan mientras la vista no cambie; una vista nueva arranca sin ellas.
-      const enUrl = leerUrl();
-      const tabs = !empuja && esObjeto(enUrl) && esObjeto(enUrl.tabs) && !('tabs' in estado) ? { tabs: enUrl.tabs } : {};
-      const url = urlDe({ ...estado, ...tabs });
+      const inUrl = readUrl();
+      const tabs = !empuja && isObject(inUrl) && isObject(inUrl.tabs) && !('tabs' in estado) ? { tabs: inUrl.tabs } : {};
+      const url = urlOf({ ...estado, ...tabs });
       if (!url) return;
       escribir(url, empuja ? 'push' : 'replace');
-      if (vista) vistaEnHistorial = vista;
+      if (vista) viewInHistory = vista;
     } catch (e) {
       console.warn(`spa-state: no se pudo escribir ?${PARAM}=`, e);
     }
   }
 
   /** La vista anterior se queda en su entrada (con lo pendiente) y la nueva abre otra. */
-  function abrirVista(antes: EstadoSpa) {
-    const habiaPendiente = temporizador !== null;
+  function openView(antes: SpaState) {
+    const wasPending = temporizador !== null;
     if (temporizador) clearTimeout(temporizador);
     temporizador = null;
     const ahora = estado;
-    const previa = urlDe(antes);
-    if (habiaPendiente && previa && previa.href !== location.href) {
+    const previa = urlOf(antes);
+    if (wasPending && previa && previa.href !== location.href) {
       estado = antes;
-      actualizarUrl('replace');
+      updateUrl('replace');
     }
     estado = ahora;
-    actualizarUrl('push');
+    updateUrl('push');
   }
 
   function programar() {
     if (temporizador) clearTimeout(temporizador);
-    temporizador = setTimeout(() => { temporizador = null; actualizarUrl(); }, debounceMs);
+    temporizador = setTimeout(() => { temporizador = null; updateUrl(); }, debounceMs);
   }
 
   function notificar() {
     for (const fn of oyentes) { try { fn(copia()); } catch { /* un oyente roto no corta a los demás */ } }
   }
 
-  function aplicar(nuevo: EstadoSpa, antes: EstadoSpa) {
+  function aplicar(nuevo: SpaState, antes: SpaState) {
     estado = nuevo;
     const va = vistaDe(antes);
     const vn = vistaDe(estado);
-    if (va && vn && va !== vn) abrirVista(antes);
+    if (va && vn && va !== vn) openView(antes);
     else programar();
     notificar();
     return copia();
@@ -144,7 +144,7 @@ export function createSpaState(opts: OpcionesSpaState = {}): SpaState {
    * clic con modificadores o botón no principal, `target` distinto de `_self`,
    * `download` y `data-spa="off"`.
    */
-  const alClicEnlace = (e: MouseEvent) => {
+  const onClickLink = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.composedPath().find((n): n is HTMLAnchorElement => typeof n === 'object' && n !== null && Reflect.get(n, 'tagName') === 'A' && 'href' in n);
     if (!a || a.getAttribute('data-spa') === 'off' || a.hasAttribute('download')) return;
@@ -165,34 +165,34 @@ export function createSpaState(opts: OpcionesSpaState = {}): SpaState {
     else api.navigate(normalizar(nuevo));
   };
 
-  const alNavegar = () => {
+  const onNavigate = () => {
     if (temporizador) clearTimeout(temporizador);
     temporizador = null;
-    const crudo = leerUrl();
+    const crudo = readUrl();
     estado = crudo ? normalizar(crudo) : inicial();
-    vistaEnHistorial = vistaDe(estado);
+    viewInHistory = vistaDe(estado);
     notificar();
   };
 
   const api: SpaState = {
     PARAM,
     get: copia,
-    merge: (parcial) => (esObjeto(parcial) ? aplicar(combinar(estado, parcial), copia()) : copia()),
+    merge: (parcial) => (isObject(parcial) ? aplicar(combinar(estado, parcial), copia()) : copia()),
     navigate(nuevo, modo) {
       const antes = copia();
-      estado = esObjeto(nuevo) ? normalizar(nuevo) : inicial();
+      estado = isObject(nuevo) ? normalizar(nuevo) : inicial();
       if (temporizador) clearTimeout(temporizador);
       temporizador = null;
       const va = vistaDe(antes);
       const vn = vistaDe(estado);
-      actualizarUrl(modo ?? (va !== vn ? 'push' : 'replace'));
+      updateUrl(modo ?? (va !== vn ? 'push' : 'replace'));
       notificar();
       return copia();
     },
     hrefFor(parcial) {
       try {
-        const sig = esObjeto(parcial) ? combinar(copia(), parcial) : copia();
-        return urlDe(sig)?.href ?? location.href;
+        const sig = isObject(parcial) ? combinar(copia(), parcial) : copia();
+        return urlOf(sig)?.href ?? location.href;
       } catch {
         return location.href;
       }
@@ -208,7 +208,7 @@ export function createSpaState(opts: OpcionesSpaState = {}): SpaState {
       const va = vistaDe(antes);
       const vn = vistaDe(estado);
       escribir(url, va && vn && va !== vn ? 'push' : 'replace');
-      vistaEnHistorial = vn;
+      viewInHistory = vn;
       notificar();
       return copia();
     },
@@ -218,20 +218,20 @@ export function createSpaState(opts: OpcionesSpaState = {}): SpaState {
     },
     boot: {},
     destroy() {
-      removeEventListener('popstate', alNavegar);
-      removeEventListener('click', alClicEnlace, true);
+      removeEventListener('popstate', onNavigate);
+      removeEventListener('click', onClickLink, true);
       oyentes = [];
     },
   };
 
-  const crudo = leerUrl();
+  const crudo = readUrl();
   if (crudo) {
     try { estado = normalizar(crudo); } catch (e) { console.warn(`spa-state: ?${PARAM}= inválido`, e); }
   }
   opts.onInit?.(estado, api);
-  vistaEnHistorial = vistaDe(estado);
-  addEventListener('popstate', alNavegar);
-  if (opts.links !== false) addEventListener('click', alClicEnlace, true);
+  viewInHistory = vistaDe(estado);
+  addEventListener('popstate', onNavigate);
+  if (opts.links !== false) addEventListener('click', onClickLink, true);
   api.boot = copia();
   return api;
 }

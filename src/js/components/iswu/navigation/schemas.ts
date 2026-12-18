@@ -31,21 +31,21 @@ const AppNavRowSchema = z.object({
 export type AppNavRow = z.infer<typeof AppNavRowSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type AppNavEventos = { 'iswc-nav-select': { row: string; id: string; href: string | null } };
+export type AppNavEvents = { 'iswc-nav-select': { row: string; id: string; href: string | null } };
 
 /**
  * carousel.schemas.ts — tipos de `<iswc-carousel>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CarouselEventos = { 'iswc-carousel-slide-end': undefined; 'iswc-carousel-change': { from: number; to: number; item: unknown }; 'iswc-carousel-play': undefined; 'iswc-carousel-pause': { reason: string } };
+export type CarouselEvents = { 'iswc-carousel-slide-end': undefined; 'iswc-carousel-change': { from: number; to: number; item: unknown }; 'iswc-carousel-play': undefined; 'iswc-carousel-pause': { reason: string } };
 
 /**
  * mega-menu.schemas.ts — tipos de `<iswc-mega-menu>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MegaMenuEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-after-hide': undefined; 'iswc-select': { href: string | null; text: string } };
+export type MegaMenuEvents = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-after-hide': undefined; 'iswc-select': { href: string | null; text: string } };
 
 /**
  * Tipos del modo prev-next de `<iswc-pagination>` (su alias `<iswc-pager>`).
@@ -53,8 +53,8 @@ export type MegaMenuEventos = { 'iswc-show': undefined; 'iswc-after-show': undef
 
 /** Lado del paginador. */
 /** Modo de la paginacion: `numbers` (pista de numeros), `range` (pie de tabla) o `prev-next` (anterior/siguiente con titulo). */
-const PaginationModoSchema = z.enum(["numbers", "range", "prev-next"]);
-export type PaginationModo = z.infer<typeof PaginationModoSchema>;
+const PaginationModeSchema = z.enum(["numbers", "range", "prev-next"]);
+export type PaginationMode = z.infer<typeof PaginationModeSchema>;
 
 const PagerDirectionSchema = z.enum(["prev", "next"]);
 export type PagerDirection = z.infer<typeof PagerDirectionSchema>;
@@ -64,14 +64,14 @@ const PagerNavigateDetailSchema = z.object({ direction: PagerDirectionSchema, hr
 export type PagerNavigateDetail = z.infer<typeof PagerNavigateDetailSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PagerEventos = { 'iswc-pager-navigate': PagerNavigateDetail };
+export type PagerEvents = { 'iswc-pager-navigate': PagerNavigateDetail };
 
 /**
  * pagination.schemas.ts — tipos de `<iswc-pagination>`.
  */
 
 /** Textos para lectores de pantalla; `{n}` y `{total}` se reemplazan. */
-export const PaginationTextosSchema = z.object({
+export const PaginationTextsSchema = z.object({
   pagina: z.string(),
   irA: z.string(),
   resumen: z.string(),
@@ -79,7 +79,7 @@ export const PaginationTextosSchema = z.object({
   derecha: z.string(),
   tamano: z.string(),
 });
-export type PaginationTextos = z.infer<typeof PaginationTextosSchema>;
+export type PaginationTexts = z.infer<typeof PaginationTextsSchema>;
 
 const PaginationChangeDetailSchema = z.object({ page: z.number() });
 export type PaginationChangeDetail = z.infer<typeof PaginationChangeDetailSchema>;
@@ -88,42 +88,42 @@ const PaginationSizeDetailSchema = z.object({ pageSize: z.number() });
 export type PaginationSizeDetail = z.infer<typeof PaginationSizeDetailSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PaginationEventos = { 'iswc-page-change': PaginationChangeDetail; 'iswc-page-size-change': PaginationSizeDetail; 'iswc-pager-navigate': PagerNavigateDetail };
+export type PaginationEvents = { 'iswc-page-change': PaginationChangeDetail; 'iswc-page-size-change': PaginationSizeDetail; 'iswc-pager-navigate': PagerNavigateDetail };
 
 /**
  * scroller.schemas.ts — tipos de `<iswc-scroller>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ScrollerEventos = { 'iswc-scroll-start': undefined; 'iswc-scroll-end': undefined; 'iswc-scroll-overflow': { overflowing: boolean }; 'iswc-scroll-position': { scrollLeft: number; scrollTop: number } };
+export type ScrollerEvents = { 'iswc-scroll-start': undefined; 'iswc-scroll-end': undefined; 'iswc-scroll-overflow': { overflowing: boolean }; 'iswc-scroll-position': { scrollLeft: number; scrollTop: number } };
 
 /**
  * stepper.schemas.ts — tipos de `<iswc-stepper>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type StepperEventos = { 'iswc-stepper-complete': undefined; 'iswc-stepper-change': { from: number; to: number; step: unknown } };
+export type StepperEvents = { 'iswc-stepper-complete': undefined; 'iswc-stepper-change': { from: number; to: number; step: unknown } };
 
 /**
  * tab-group.schemas.ts — tipos de `<iswc-tab-group>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TabGroupEventos = { 'iswc-tab-show': { name: string; panel: HTMLElement | null; tab: HTMLElement | null } };
+export type TabGroupEvents = { 'iswc-tab-show': { name: string; panel: HTMLElement | null; tab: HTMLElement | null } };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TabEventos = { 'iswc-tab-close': { tab: HTMLElement; name: string | null } };
+export type TabEvents = { 'iswc-tab-close': { tab: HTMLElement; name: string | null } };
 
 /**
  * tree-view.schemas.ts — tipos de `<iswc-tree-view>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type TreeViewEventos = { 'iswc-tree-view-move': { id: string; etiqueta: string; from: string | null; to: string; estado: string | null }; 'iswc-tree-view-state': { id: string; etiqueta: string; estado: string | null; anterior: string | null }; };
+export type TreeViewEvents = { 'iswc-tree-view-move': { id: string; etiqueta: string; from: string | null; to: string; estado: string | null }; 'iswc-tree-view-state': { id: string; etiqueta: string; estado: string | null; anterior: string | null }; };
 
 /**
  * tree.schemas.ts — tipos de `<iswc-tree>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TreeEventos = { 'iswc-tree-toggle': { item: HTMLElement; expanded: boolean }; 'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] }; 'iswc-tree-reorder': { item: HTMLElement; parent: HTMLElement | null; order: string[] }; 'iswc-tree-saved': { key: string; order: string[] }; 'iswc-tree-restored': { key: string; order: string[] }; };
+export type TreeEvents = { 'iswc-tree-toggle': { item: HTMLElement; expanded: boolean }; 'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] }; 'iswc-tree-reorder': { item: HTMLElement; parent: HTMLElement | null; order: string[] }; 'iswc-tree-saved': { key: string; order: string[] }; 'iswc-tree-restored': { key: string; order: string[] }; };

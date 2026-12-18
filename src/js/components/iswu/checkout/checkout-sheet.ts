@@ -4,16 +4,16 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type AccionCobro, type CheckoutSheetEventos, type MetodoPago, type ResumenCobro } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { type ActionCharge, type CheckoutSheetEvents, type MethodPayment, type SummaryCharge } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
 import {
-  calcularResumen,
-  estadoDesdeFila,
-  filaDesdeEstado,
-  limitarDescuento,
-  metodoDeId,
-  normalizarMetodos,
-  normalizarMetodoId,
+  calculateSummary,
+  fromRowState,
+  rowFromState,
+  limitDiscount,
+  IdMethod,
+  normalizeMethods,
+  normalizeMethodId,
 } from './utils/checkout.js';
 import css from 'iswc:css';
 
@@ -78,10 +78,10 @@ import css from 'iswc:css';
   });
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** La entidad del estado del cobro (la misma que siembra la página de prueba). */
-  const ENTIDAD_COBROS = {
+  const ENTITY_CHARGES = {
     plural: 'cobros',
     singular: 'cobro',
     schema: {
@@ -96,17 +96,17 @@ import css from 'iswc:css';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** El detalle del aviso del campo de importe (`<iswc-money-input>`). */
-  type DetalleImporte = { value: number };
+  type DetailAmount = { value: number };
 
   /** El detalle del aviso del campo de propina (`<iswc-tips-input>`). */
-  type DetallePropina = { mode: 'percent' | 'amount'; percent: number; amount: number };
+  type DetailTip = { mode: 'percent' | 'amount'; percent: number; amount: number };
 
   class IswcCheckoutSheet extends IswcReactive {
     static override tag = 'iswc-checkout-sheet';
-    declare static events: CheckoutSheetEventos;
+    declare static events: CheckoutSheetEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     /** Los campos del catálogo que usa (los pide al loader al conectar). */
@@ -122,7 +122,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ type: 'num' }) accessor decimals = 2;
 
     /** Las formas de pago (si la lista está vacía, son las de siempre). */
-    @prop({ type: 'json', reflect: false }) accessor metodos: MetodoPago[] = [];
+    @prop({ type: 'json', reflect: false }) accessor metodos: MethodPayment[] = [];
 
     /** El identificador de la forma de pago elegida. */
     @prop() accessor metodo = '';
@@ -146,12 +146,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop() accessor payLabel = '';
 
     /** El último cambio vino del campo de importe (no hay que volver a escribirle el valor). */
-    #ecoDescuento = false;
+    #ecoDiscount = false;
 
     /** El último cambio vino del campo de propina (no hay que volver a escribirle el valor). */
-    #ecoPropina = false;
+    #ecoTip = false;
 
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       void this.#arrancar();
@@ -170,16 +170,16 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Si el consumo baja, el descuento no puede quedar por encima: se acota. */
-    @watch('consumo') alCambiarConsumo(): void {
-      const acotado = limitarDescuento(this.consumo, this.descuento);
+    @watch('consumo') onChangeConsumption(): void {
+      const acotado = limitDiscount(this.consumo, this.descuento);
       if (acotado !== this.descuento) this.descuento = acotado;
     }
 
     // ---- API pública ------------------------------------------------------
 
     /** El resumen del cobro (el consumo, el descuento, la propina y el total). */
-    get resumen(): ResumenCobro {
-      return calcularResumen({
+    get resumen(): SummaryCharge {
+      return calculateSummary({
         consumo: this.consumo,
         descuento: this.descuento,
         propina: this.propina,
@@ -195,19 +195,27 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Las formas de pago de la lista (las de siempre, si la lista está vacía). */
-    get metodosDisponibles(): MetodoPago[] {
-      return normalizarMetodos(this.metodos);
+    get methodsAvailable(): MethodPayment[] {
+      return normalizeMethods(this.metodos);
     }
 
     /** La forma de pago elegida (la primera de la lista, si la elegida no está). */
-    get metodoActual(): MetodoPago | null {
-      return metodoDeId(this.metodosDisponibles, normalizarMetodoId(this.metodosDisponibles, this.metodo));
+    get methodCurrent(): MethodPayment | null {
+      return IdMethod(this.methodsAvailable, normalizeMethodId(this.methodsAvailable, this.metodo));
     }
 
     /** Elige la forma de pago (la que no está en la lista no cambia nada). */
-    setMetodo(id: string): void {
+    /**
+     * @deprecated Renombrado a `setMethod` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get setMetodo(): typeof this.setMethod {
+      return this.setMethod.bind(this);
+    }
+
+    setMethod(id: string): void {
       if (this.readOnly) return;
-      const elegido = normalizarMetodoId(this.metodosDisponibles, id);
+      const elegido = normalizeMethodId(this.methodsAvailable, id);
       if (!elegido || elegido === this.metodo) return;
       this.metodo = elegido;
       void this.#guardar();
@@ -215,9 +223,17 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Aplica un descuento (un importe; nunca mayor que el consumo). */
-    aplicarDescuento(monto: number): void {
+    /**
+     * @deprecated Renombrado a `applyDiscount` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get aplicarDescuento(): typeof this.applyDiscount {
+      return this.applyDiscount.bind(this);
+    }
+
+    applyDiscount(monto: number): void {
       if (this.readOnly) return;
-      const acotado = limitarDescuento(this.consumo, Number(monto));
+      const acotado = limitDiscount(this.consumo, Number(monto));
       if (acotado === this.descuento) return;
       this.descuento = acotado;
       void this.#guardar();
@@ -234,7 +250,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Pone la propina por importe (la porcentaje se quita). */
-    setPropina(monto: number): void {
+    /**
+     * @deprecated Renombrado a `setTip` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get setPropina(): typeof this.setTip {
+      return this.setTip.bind(this);
+    }
+
+    setTip(monto: number): void {
       if (this.readOnly) return;
       const valor = Math.min(Math.max(0, Number(monto) || 0), this.resumen.base);
       if (valor === this.propina && this.propinaPorcentaje === 0) return;
@@ -245,13 +269,21 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Pone la propina por porcentaje (cero deja la propina a medida, sin importe). */
-    setPropinaPorcentaje(porcentaje: number): void {
+    /**
+     * @deprecated Renombrado a `setTipPercentage` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get setPropinaPorcentaje(): typeof this.setTipPercentage {
+      return this.setTipPercentage.bind(this);
+    }
+
+    setTipPercentage(porcentaje: number): void {
       if (this.readOnly) return;
       const pct = Math.max(0, Number(porcentaje) || 0);
       if (pct === this.propinaPorcentaje) return;
       this.propinaPorcentaje = pct;
       this.propina = pct > 0
-        ? calcularResumen({ consumo: this.consumo, descuento: this.descuento, propinaPorcentaje: pct, decimals: this.decimals }).propina
+        ? calculateSummary({ consumo: this.consumo, descuento: this.descuento, propinaPorcentaje: pct, decimals: this.decimals }).propina
         : 0;
       void this.#guardar();
       this.#emitirCambio('propina');
@@ -262,11 +294,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       if (this.readOnly) return false;
       const resumen = this.resumen;
       if (resumen.consumo <= 0) return false;
-      const metodo = this.metodoActual;
+      const metodo = this.methodCurrent;
       this.emit('iswc-checkout-pay', {
         ...resumen,
         metodo: metodo?.id ?? '',
-        metodoNombre: metodo?.nombre ?? '',
+        methodName: metodo?.nombre ?? '',
       });
       this.#emitirCambio('pago');
       return true;
@@ -276,13 +308,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     override render(): Resultado | null {
       const resumen = this.resumen;
-      const metodos = this.metodosDisponibles;
-      const elegido = normalizarMetodoId(metodos, this.metodo);
+      const metodos = this.methodsAvailable;
+      const elegido = normalizeMethodId(metodos, this.metodo);
       return html`
         <div class="base" part="base">
           <fieldset class="metodos" part="metodos">
             <legend class="leyenda">${this.t('formaDePago')}</legend>
-            ${repetir(metodos, (m: MetodoPago) => m.id, (m: MetodoPago) => this.#plantillaMetodo(m, m.id === elegido))}
+            ${repetir(metodos, (m: MethodPayment) => m.id, (m: MethodPayment) => this.#templateMethod(m, m.id === elegido))}
           </fieldset>
 
           <div class="descuento" part="descuento">
@@ -293,7 +325,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               currency=${this.currency}
               decimals=${String(this.decimals)}
               ?disabled=${this.readOnly}
-              @iswc-money-change=${this.#alCambiarDescuento}
+              @iswc-money-change=${this.#onChangeDiscount}
             ></iswc-money-input>
             <button
               class="boton boton-quitar"
@@ -314,7 +346,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               decimals=${String(this.decimals)}
               percent="0"
               ?disabled=${this.readOnly}
-              @iswc-tips-change=${this.#alCambiarPropina}
+              @iswc-tips-change=${this.#onChangeTip}
             ></iswc-tips-input>
           </div>
 
@@ -355,7 +387,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privados ---------------------------------------------------------
 
     /** La fila de una forma de pago (un radio con su nombre). */
-    #plantillaMetodo(metodo: MetodoPago, elegido: boolean): Resultado {
+    #templateMethod(metodo: MethodPayment, elegido: boolean): Resultado {
       return html`
         <label class="metodo" part="metodo">
           <input
@@ -366,7 +398,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             value=${metodo.id}
             .checked=${elegido}
             ?disabled=${this.readOnly}
-            @change=${() => this.setMetodo(metodo.id)}
+            @change=${() => this.setMethod(metodo.id)}
           >
           <span class="metodo-nombre" part="metodo-nombre">${metodo.nombre}</span>
           ${metodo.nota ? html`<span class="metodo-nota">${metodo.nota}</span>` : ''}
@@ -375,22 +407,22 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El importe con su moneda. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     /** Lo que se escribe en el campo del descuento: el descuento se aplica solo. */
-    #alCambiarDescuento = (e: Event): void => {
-      const detalle = (e as CustomEvent<DetalleImporte>).detail;
-      this.#ecoDescuento = true;
+    #onChangeDiscount = (e: Event): void => {
+      const detalle = (e as CustomEvent<DetailAmount>).detail;
+      this.#ecoDiscount = true;
       this.descuento = Math.max(0, Number(detalle?.value ?? 0));
       void this.#guardar();
       this.#emitirCambio('descuento');
     };
 
     /** Lo que se elige en el campo de la propina: la propina se aplica sola. */
-    #alCambiarPropina = (e: Event): void => {
-      const detalle = (e as CustomEvent<DetallePropina>).detail;
-      this.#ecoPropina = true;
+    #onChangeTip = (e: Event): void => {
+      const detalle = (e as CustomEvent<DetailTip>).detail;
+      this.#ecoTip = true;
       this.propina = Math.max(0, Number(detalle?.amount ?? 0));
       this.propinaPorcentaje = detalle?.mode === 'amount' ? 0 : Math.max(0, Number(detalle?.percent ?? 0));
       void this.#guardar();
@@ -412,14 +444,14 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
      * ellos). Si el cambio vino del campo, no se le devuelve el valor (para no pelearse con quien escribe).
      */
     #sincronizarCampos(): void {
-      if (this.#ecoDescuento) {
-        this.#ecoDescuento = false;
+      if (this.#ecoDiscount) {
+        this.#ecoDiscount = false;
       } else {
         const campo = this.shadowRoot?.querySelector('iswc-money-input') as (HTMLElement & { value?: number }) | null;
         if (campo && typeof campo.value === 'number' && campo.value !== this.descuento) campo.value = this.descuento;
       }
-      if (this.#ecoPropina) {
-        this.#ecoPropina = false;
+      if (this.#ecoTip) {
+        this.#ecoTip = false;
         return;
       }
       const campo = this.shadowRoot?.querySelector('iswc-tips-input') as (HTMLElement & { percent?: number; amount?: number }) | null;
@@ -436,11 +468,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Avisa de que el cobro cambió. */
-    #emitirCambio(accion: AccionCobro): void {
+    #emitirCambio(accion: ActionCharge): void {
       this.emit('iswc-checkout-change', {
         accion,
         resumen: this.resumen,
-        metodo: this.metodoActual?.id ?? '',
+        metodo: this.methodCurrent?.id ?? '',
       });
     }
 
@@ -455,32 +487,32 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#emitirCambio('carga');
         return;
       }
-      const filas = await motor.listar(ENTIDAD_COBROS.plural);
+      const filas = await motor.listar(ENTITY_CHARGES.plural);
       const fila = filas.find((item) => String(item['id'] ?? '') === 'estado');
       if (fila) {
-        const estado = estadoDesdeFila(fila);
-        this.#aplicarEstado(estado);
+        const estado = fromRowState(fila);
+        this.#applyState(estado);
       }
       this.solicitarRender();
       this.#emitirCambio('carga');
     }
 
     /** Pone el estado que venía de la base de datos (lo que el anfitrión puso manda). */
-    #aplicarEstado(estado: { metodo: string; descuento: number; propina: number; propinaPorcentaje: number }): void {
-      const metodos = this.metodosDisponibles;
-      if (!this.hasAttribute('metodo') && estado.metodo) this.metodo = normalizarMetodoId(metodos, estado.metodo);
-      if (!this.hasAttribute('descuento') && estado.descuento > 0) this.descuento = limitarDescuento(this.consumo, estado.descuento);
+    #applyState(estado: { metodo: string; descuento: number; propina: number; propinaPorcentaje: number }): void {
+      const metodos = this.methodsAvailable;
+      if (!this.hasAttribute('metodo') && estado.metodo) this.metodo = normalizeMethodId(metodos, estado.metodo);
+      if (!this.hasAttribute('descuento') && estado.descuento > 0) this.descuento = limitDiscount(this.consumo, estado.descuento);
       if (!this.hasAttribute('propina') && estado.propina > 0) this.propina = estado.propina;
       if (!this.hasAttribute('propina-porcentaje') && estado.propinaPorcentaje > 0) this.propinaPorcentaje = estado.propinaPorcentaje;
     }
 
     /** Abre el motor de DER (si la página no lo trae, la hoja sigue en memoria). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_COBROS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_CHARGES] });
         await motor.abrir();
         return motor;
       } catch {
@@ -492,15 +524,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     async #guardar(): Promise<void> {
       const motor = this.#motor;
       if (!motor) return;
-      const fila = filaDesdeEstado({
-        metodo: this.metodoActual?.id ?? this.metodo,
+      const fila = rowFromState({
+        metodo: this.methodCurrent?.id ?? this.metodo,
         descuento: this.descuento,
         propina: this.propina,
         propinaPorcentaje: this.propinaPorcentaje,
       });
       try {
-        const guardado = await motor.actualizar(ENTIDAD_COBROS.plural, 'estado', fila);
-        if (!guardado) await motor.insertar(ENTIDAD_COBROS.plural, fila);
+        const guardado = await motor.actualizar(ENTITY_CHARGES.plural, 'estado', fila);
+        if (!guardado) await motor.insertar(ENTITY_CHARGES.plural, fila);
       } catch {
         /* el motor puede estar cerrado: el estado sigue en memoria */
       }

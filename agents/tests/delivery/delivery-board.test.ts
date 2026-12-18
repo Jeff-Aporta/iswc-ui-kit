@@ -23,15 +23,15 @@ import {
   stateOf,
 } from '../../../src/js/components/iswu/delivery/utils/delivery.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'delivery');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'delivery');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -54,9 +54,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['delivery-board.ts', 'delivery-board.scss', 'delivery-board.md', 'delivery-board.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'delivery-board.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'delivery-board.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-delivery-board', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara la carga', ficha.events?.some((e) => e.name === 'iswc-delivery-load') ?? false, 'falta iswc-delivery-load');
@@ -111,8 +111,8 @@ export default definirPruebas([
       expect('la columna de preparacion tiene su pedido', columnas.preparing.length === 1, `preparacion=${columnas.preparing.length}`);
       expect('la columna de camino tiene su pedido', columnas.onway.length === 1, `camino=${columnas.onway.length}`);
       expect('la columna de entregado tiene su pedido', columnas.delivered.length === 1, `entregado=${columnas.delivered.length}`);
-      const soloWeb = ordersByState(pedidos, 'web');
-      expect('el canal filtra', soloWeb.received.length === 1 && soloWeb.preparing.length === 0, `recibido=${soloWeb.received.length}`);
+      const onlyWeb = ordersByState(pedidos, 'web');
+      expect('el canal filtra', onlyWeb.received.length === 1 && onlyWeb.preparing.length === 0, `recibido=${onlyWeb.received.length}`);
       expect('los cuatro estados son las columnas', DELIVERY_STATES.length === 4, `estados=${DELIVERY_STATES.length}`);
     },
   },

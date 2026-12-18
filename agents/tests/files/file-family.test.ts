@@ -18,20 +18,20 @@ import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 import { resolveDispatch } from '../../../src/js/components/iswm/files/utils/mime-map.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Las entradas publicas de la familia de ficheros. */
 const PUBLICAS = ['iswc-file-view', 'iswc-file-edit'];
 
 /** Las hojas por tipo de VISTA: piezas internas del despachador (grupo 15 del plan). */
-const HOJAS = ['iswc-txt-view', 'iswc-csv-view', 'iswc-docx-view', 'iswc-pptx-view'];
+const Sheets = ['iswc-txt-view', 'iswc-csv-view', 'iswc-docx-view', 'iswc-pptx-view'];
 
 /** Las hojas de EDICION: no son de este grupo (el plan deja el editor de texto en el grupo 16). */
-const HOJAS_EDIT = ['iswc-txt-edit', 'iswc-csv-edit'];
+const SHEETS_EDIT = ['iswc-txt-edit', 'iswc-csv-edit'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(readFileSync(join(RAIZ, 'view/demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
+    return JSON.parse(readFileSync(join(Root, 'view/demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -48,7 +48,7 @@ export default definirPruebas([
       }
       const familia = APP_TAGS.filter((t) => /^iswc-(txt|csv|docx|pptx)-view$/.test(t));
       expect('ninguna hoja de vista es una entrada publica', familia.length === 0, `hojas publicas de mas: ${familia.join(', ')}`);
-      for (const tag of HOJAS_EDIT) {
+      for (const tag of SHEETS_EDIT) {
         expect(`${tag} sigue siendo un componente publico`, APP_TAGS.includes(tag), 'no esta en APP_TAGS');
       }
     },
@@ -57,12 +57,12 @@ export default definirPruebas([
     nombre: 'W-FF-02 las hojas por tipo son internas y conservan su ficha y su demo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
-      for (const tag of HOJAS) {
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
+      for (const tag of Sheets) {
         expect(`${tag} es una pieza interna (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
         expect(`${tag} no es un componente publico`, !APP_TAGS.includes(tag), 'esta todavia en APP_TAGS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
-        const md = readFileSync(join(RAIZ, `src/js/components/iswm/files/${tag.replace('iswc-', '')}.md`), 'utf8');
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
+        const md = readFileSync(join(Root, `src/js/components/iswm/files/${tag.replace('iswc-', '')}.md`), 'utf8');
         expect(`${tag}.md dice que es interna`, md.includes('status: internal'), 'la ficha no la marca como interna');
         expect(`${tag}.md avisa de la fecha del puente`, md.includes('12-dic-2027'), 'la ficha no avisa de la fecha de retirada');
       }
@@ -72,10 +72,10 @@ export default definirPruebas([
     nombre: 'W-FF-03 las hojas internas tienen ruta publicada (el despachador las carga bajo demanda)',
     categoria: 'what',
     correr({ expect }) {
-      for (const tag of HOJAS) {
+      for (const tag of Sheets) {
         expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
       }
-      expect('la puerta tiene su modulo', existsSync(join(RAIZ, 'src/js/components/iswm/files/file-view.ts')), 'falta el modulo de la puerta');
+      expect('la puerta tiene su modulo', existsSync(join(Root, 'src/js/components/iswm/files/file-view.ts')), 'falta el modulo de la puerta');
     },
   },
   {
@@ -83,12 +83,12 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const puerta of ['file-view', 'file-edit']) {
-        const ts = readFileSync(join(RAIZ, `src/js/components/iswm/files/${puerta}.ts`), 'utf8');
+        const ts = readFileSync(join(Root, `src/js/components/iswm/files/${puerta}.ts`), 'utf8');
         expect(`${puerta}.ts usa el motor comun`, ts.includes("from './utils/dispatcher.js'"), 'no importa el motor comun');
         expect(`${puerta}.ts no lleva copia del despacho`, !ts.includes('resolveDispatch('), 'tiene su propia copia del despacho');
         expect(`${puerta}.ts no lleva copia del mapa de hojas`, !ts.includes('import('), 'tiene su propia tabla de hojas');
       }
-      expect('el motor comun existe', existsSync(join(RAIZ, 'src/js/components/iswm/files/utils/dispatcher.ts')), 'falta el motor comun');
+      expect('el motor comun existe', existsSync(join(Root, 'src/js/components/iswm/files/utils/dispatcher.ts')), 'falta el motor comun');
     },
   },
   {
@@ -116,8 +116,8 @@ export default definirPruebas([
     nombre: 'W-FF-06 la ficha de cada hoja interna dice que lo es',
     categoria: 'what',
     correr({ expect }) {
-      for (const tag of HOJAS) {
-        const ficha = JSON.parse(readFileSync(join(RAIZ, `src/js/components/iswm/files/${tag.replace('iswc-', '')}.json`), 'utf8')) as { description: string };
+      for (const tag of Sheets) {
+        const ficha = JSON.parse(readFileSync(join(Root, `src/js/components/iswm/files/${tag.replace('iswc-', '')}.json`), 'utf8')) as { description: string };
         expect(`${tag}.json lo dice`, ficha.description.includes('Hoja interna'), `la descripcion dice: ${ficha.description}`);
       }
     },

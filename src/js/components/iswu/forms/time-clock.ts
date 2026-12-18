@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/time-clock.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { formatTime, from12Hour, pad, parseTime, to12Hour, toTime, uses12Hour } from './utils/date-utils.js';
-import { type Meridiem, type OptionInput, type ParsedTime, type RingItem, type TimeClockView as View, type CommitOpts, type PickOpts, type TimeClockEventos } from './schemas.ts';
+import { type Meridiem, type OptionInput, type ParsedTime, type RingItem, type TimeClockView as View, type CommitOpts, type PickOpts, type TimeClockEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -54,7 +54,7 @@ import css from 'iswc:css';
 
   class IswcTimeClock extends IswcElement {
     static override tag = 'iswc-time-clock';
-    declare static events: TimeClockEventos;
+    declare static events: TimeClockEvents;
     static override css = css;
 
     static override observed = [...OBSERVED, 'size', 'face-color', 'clock-height'];
@@ -93,14 +93,14 @@ import css from 'iswc:css';
 
     override onConnected(): void {
       // El modo por defecto se fija al conectar (nunca en el constructor: el DOM prohibe atributos ahí).
-      if (!this.hasAttribute('mode')) this.setAttribute('mode', this.modoPorDefecto());
+      if (!this.hasAttribute('mode')) this.setAttribute('mode', this.modeByDefault());
       if (!this.hasAttribute('view')) this.setAttribute('view', 'hours');
       this.#render();
       this.scrollToSelection();
     }
 
     /** El modo por defecto de la pieza (el alias del reloj digital lo fija en `digital`). */
-    protected modoPorDefecto(): 'analog' | 'digital' { return 'analog'; }
+    protected modeByDefault(): 'analog' | 'digital' { return 'analog'; }
 
     override onAttributeChanged(name: string, _oldVal: string | null, _newVal: string | null): void {
       if (name === 'view' && this.mode === 'analog') emit(this, 'iswc-view-change', { view: this.view });
@@ -624,7 +624,7 @@ import css from 'iswc:css';
     static override tag = 'iswc-digital-clock';
 
     /** El alias es el mismo reloj con el modo digital ya fijado. */
-    protected override modoPorDefecto(): 'analog' | 'digital' { return 'digital'; }
+    protected override modeByDefault(): 'analog' | 'digital' { return 'digital'; }
   }
 
   define(IswcDigitalClock, true);

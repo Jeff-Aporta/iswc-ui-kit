@@ -4,19 +4,19 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type Reserva } from '../forms/schemas.ts';
-import { type ModoReserva, type ReservationFormEventos } from './schemas.ts';
-import { guardarReserva, leerReservas, reservaPorId } from '../forms/utils/full-calendar-reservations.js';
-import type { CampoReserva } from './utils/reservation-form.js';
+import { type Reservation } from '../forms/schemas.ts';
+import { type ModeReservation, type ReservationFormEvents } from './schemas.ts';
+import { saveReservation, readReservations, reservationById } from '../forms/utils/full-calendar-reservations.js';
+import type { FieldReservation } from './utils/reservation-form.js';
 import {
-  RESERVA_VACIA,
-  camposConError,
-  clientesOpciones,
-  mesasOpciones,
-  normalizarReserva,
-  nuevoIdReserva,
-  turnosOpciones,
-  validarReserva,
+  RESERVATION_EMPTY,
+  fieldsWithError,
+  clientsOptions,
+  tablesOptions,
+  normalizeReservation,
+  newIdReservation,
+  shiftsOptions,
+  validateReservation,
 } from './utils/reservation-form.js';
 import css from 'iswc:css';
 
@@ -73,22 +73,22 @@ import css from 'iswc:css';
     reservaCliente: 'Cliente',
     reservaPersonas: 'Comensales',
     reservaNotas: 'Notas',
-    reservaSinMesa: 'Sin mesa',
+    reservationWithoutTable: 'Sin mesa',
     reservaSave: 'Guardar reserva',
     reservaSaveChanges: 'Guardar cambios',
     reservaCancel: 'Cancelar',
-    reservaSaved: 'Reserva guardada',
-    reservaErrorObligatorio: 'Este campo es obligatorio',
-    reservaErrorFecha: 'La fecha no es válida',
-    reservaErrorHora: 'La hora no es válida',
-    reservaErrorPersonas: 'Los comensales no pueden ser negativos',
-    reservaErrorNotas: 'Las notas son demasiado largas',
+    reservationSaved: 'Reserva guardada',
+    reservationErrorRequired: 'Este campo es obligatorio',
+    reservationErrorDate: 'La fecha no es válida',
+    reservationErrorTime: 'La hora no es válida',
+    reservationErrorPeople: 'Los comensales no pueden ser negativos',
+    reservationErrorNotes: 'Las notas son demasiado largas',
     reservaSummary: (campos: string): string => `Faltan ${campos} para guardar la reserva`,
   });
 
   class IswcReservationForm extends IswcReactive {
     static override tag = 'iswc-reservation-form';
-    declare static events: ReservationFormEventos;
+    declare static events: ReservationFormEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -96,7 +96,7 @@ import css from 'iswc:css';
     @prop({ vacio: true }) accessor base = 'iswc-reservas';
 
     /** La reserva que se edita (vacia = alta). */
-    @prop({ type: 'json', reflect: false }) accessor reserva: Partial<Reserva> | null = null;
+    @prop({ type: 'json', reflect: false }) accessor reserva: Partial<Reservation> | null = null;
 
     /** El codigo de la reserva que se edita (se lee de la base de datos). */
     @prop({ attr: 'reserva-id', vacio: true }) accessor reservaId = '';
@@ -105,7 +105,7 @@ import css from 'iswc:css';
     @prop({ type: 'json', reflect: false }) accessor mesas: Record<string, unknown>[] = [];
 
     /** Los turnos que se pueden elegir. */
-    @prop({ type: 'json', reflect: false }) accessor turnos: Record<string, unknown>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor shifts: Record<string, unknown>[] = [];
 
     /** Los clientes que se pueden elegir. */
     @prop({ type: 'json', reflect: false }) accessor clientes: Record<string, unknown>[] = [];
@@ -117,22 +117,22 @@ import css from 'iswc:css';
     @prop({ type: 'bool' }) accessor guardar = true;
 
     /** Si se ven las notas de la reserva. */
-    @prop({ attr: 'con-notas', type: 'bool' }) accessor conNotas = true;
+    @prop({ attr: 'con-notas', type: 'bool' }) accessor withNotes = true;
 
     /** La reserva que se esta editando (la del formulario). */
-    #borrador: Reserva = { ...RESERVA_VACIA };
+    #borrador: Reservation = { ...RESERVATION_EMPTY };
 
     /** La reserva como estaba cuando se cargo (a la que vuelve el formulario al cancelar). */
-    #inicial: Reserva = { ...RESERVA_VACIA };
+    #inicial: Reservation = { ...RESERVATION_EMPTY };
 
     /** Los errores de cada campo (los codigos). */
     #errores: Record<string, string> = {};
 
     /** Si ya se han mostrado los errores (a partir del primer envio fallido). */
-    #mostrarErrores = false;
+    #showErrors = false;
 
     /** Si el formulario es un alta o una edicion. */
-    #modo: ModoReserva = 'alta';
+    #modo: ModeReservation = 'alta';
 
     /** Si se esta leyendo la base de datos. */
     #cargando = false;
@@ -149,24 +149,24 @@ import css from 'iswc:css';
       this.estado('editing', this.#modo === 'edicion');
       this.estado('invalid', Object.keys(this.#errores).length > 0);
       this.estado('saving', this.#guardando);
-      this.#sincronizarListas();
+      this.#syncLists();
     }
 
     /** La reserva que se edita cambio: se vuelve a cargar el formulario. */
     @watch('reserva')
-    onReservaChanged(): void {
+    onReservationChanged(): void {
       void this.#cargar();
     }
 
     /** El codigo de la reserva cambio: se vuelve a cargar el formulario. */
     @watch('reservaId')
-    onReservaIdChanged(): void {
+    onReservationIdChanged(): void {
       void this.#cargar();
     }
 
     /** El estado por defecto cambio: solo afecta a las reservas nuevas. */
     @watch('estadoReserva')
-    onEstadoChanged(): void {
+    onStateChanged(): void {
       if (this.#modo === 'edicion') return;
       this.#borrador = { ...this.#borrador, estado: this.estadoReserva };
     }
@@ -174,18 +174,18 @@ import css from 'iswc:css';
     // ---- API publica --------------------------------------------------------
 
     /** La reserva que se esta editando (una copia: quien la lee no toca el modelo). */
-    get reservaActual(): Reserva {
+    get reservationCurrent(): Reservation {
       return { ...this.#borrador };
     }
 
     /** Si el formulario es un alta o una edicion. */
-    get modo(): ModoReserva {
+    get modo(): ModeReservation {
       return this.#modo;
     }
 
     /** `true` cuando la reserva del formulario esta completa y es valida. */
     get valido(): boolean {
-      return Object.keys(validarReserva(this.#borrador)).length === 0;
+      return Object.keys(validateReservation(this.#borrador)).length === 0;
     }
 
     /** Los errores de cada campo (los codigos de la regla). */
@@ -202,7 +202,7 @@ import css from 'iswc:css';
     restablecer(): void {
       this.#borrador = { ...this.#inicial };
       this.#errores = {};
-      this.#mostrarErrores = false;
+      this.#showErrors = false;
       this.solicitarRender();
       this.emit('iswc-reservation-cancel', { id: this.#borrador.id });
     }
@@ -211,8 +211,8 @@ import css from 'iswc:css';
 
     override render(): Resultado | null {
       const borrador = this.#borrador;
-      const errores = this.#mostrarErrores ? this.#errores : {};
-      const faltantes = camposConError(this.#errores);
+      const errores = this.#showErrors ? this.#errores : {};
+      const faltantes = fieldsWithError(this.#errores);
       return html`
         <form class="form" part="form" novalidate @submit=${(e: Event): void => { void this.#enviar(e); }}>
           <fieldset class="campos" part="campos" ?disabled=${this.#guardando}>
@@ -222,13 +222,13 @@ import css from 'iswc:css';
               ${this.t('reservaSummary', String(faltantes.length))}
             </p>
 
-            ${this.#campoFecha(errores['fecha'] ?? '')}
-            ${this.#campoHora(errores['hora'] ?? '')}
-            ${this.#campoMesa(errores['mesa'] ?? '')}
-            ${this.#campoTurno(errores['turno'] ?? '')}
-            ${this.#campoCliente(errores['cliente'] ?? '')}
-            ${this.#campoPersonas(errores['personas'] ?? '')}
-            ${this.conNotas ? this.#campoNotas(errores['notas'] ?? '') : ''}
+            ${this.#fieldDate(errores['fecha'] ?? '')}
+            ${this.#fieldTime(errores['hora'] ?? '')}
+            ${this.#fieldTable(errores['mesa'] ?? '')}
+            ${this.#fieldShift(errores['turno'] ?? '')}
+            ${this.#fieldClient(errores['cliente'] ?? '')}
+            ${this.#fieldPeople(errores['personas'] ?? '')}
+            ${this.withNotes ? this.#fieldNotes(errores['notas'] ?? '') : ''}
           </fieldset>
 
           <div class="acciones" part="acciones">
@@ -246,7 +246,7 @@ import css from 'iswc:css';
     // ---- los campos ---------------------------------------------------------
 
     /** El campo de la fecha. */
-    #campoFecha(error: string): Resultado {
+    #fieldDate(error: string): Resultado {
       const control = html`<input class="control" part="control" id="campo-fecha" type="date" required
         .value=${this.#borrador.fecha ?? ''} aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-fecha"
         @input=${(e: Event): void => this.#cambiar('fecha', e)} />`;
@@ -254,7 +254,7 @@ import css from 'iswc:css';
     }
 
     /** El campo de la hora. */
-    #campoHora(error: string): Resultado {
+    #fieldTime(error: string): Resultado {
       const control = html`<input class="control" part="control" id="campo-hora" type="time" required
         .value=${this.#borrador.hora ?? ''} aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-hora"
         @input=${(e: Event): void => this.#cambiar('hora', e)} />`;
@@ -262,8 +262,8 @@ import css from 'iswc:css';
     }
 
     /** El campo de la mesa (la lista de mesas o el texto, si no hay mesas). */
-    #campoMesa(error: string): Resultado {
-      const opciones = mesasOpciones(this.mesas);
+    #fieldTable(error: string): Resultado {
+      const opciones = tablesOptions(this.mesas);
       const control = opciones.length
         ? html`<select class="control" part="control" id="campo-mesa" required
           aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-mesa"
@@ -277,8 +277,8 @@ import css from 'iswc:css';
     }
 
     /** El campo del turno (la lista de turnos o el texto, si no hay turnos). */
-    #campoTurno(error: string): Resultado {
-      const opciones = turnosOpciones(this.turnos);
+    #fieldShift(error: string): Resultado {
+      const opciones = shiftsOptions(this.shifts);
       const control = opciones.length
         ? html`<select class="control" part="control" id="campo-turno" required
           aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-turno"
@@ -292,8 +292,8 @@ import css from 'iswc:css';
     }
 
     /** El campo del cliente (la lista de clientes o el texto, si no hay clientes). */
-    #campoCliente(error: string): Resultado {
-      const opciones = clientesOpciones(this.clientes);
+    #fieldClient(error: string): Resultado {
+      const opciones = clientsOptions(this.clientes);
       const control = opciones.length
         ? html`<select class="control" part="control" id="campo-cliente" required
           aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-cliente"
@@ -307,7 +307,7 @@ import css from 'iswc:css';
     }
 
     /** El campo de los comensales. */
-    #campoPersonas(error: string): Resultado {
+    #fieldPeople(error: string): Resultado {
       const control = html`<input class="control" part="control" id="campo-personas" type="number" min="0" step="1"
         .value=${this.#borrador.personas ? String(this.#borrador.personas) : ''}
         aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-personas"
@@ -316,7 +316,7 @@ import css from 'iswc:css';
     }
 
     /** El campo de las notas. */
-    #campoNotas(error: string): Resultado {
+    #fieldNotes(error: string): Resultado {
       const control = html`<textarea class="control" part="control" id="campo-notas" rows="3"
         .value=${this.#borrador.notas ?? ''} aria-invalid=${error ? 'true' : 'false'} aria-describedby="error-notas"
         @input=${(e: Event): void => this.#cambiar('notas', e)}></textarea>`;
@@ -324,7 +324,7 @@ import css from 'iswc:css';
     }
 
     /** El campo (la etiqueta, el control y el error). */
-    #campo(campo: CampoReserva, etiqueta: string, control: Resultado, error: string): Resultado {
+    #campo(campo: FieldReservation, etiqueta: string, control: Resultado, error: string): Resultado {
       const id = `campo-${campo}`;
       const errorId = `error-${campo}`;
       const mensaje = error ? this.t(`reservaError${error.charAt(0).toUpperCase()}${error.slice(1)}`) : '';
@@ -342,7 +342,7 @@ import css from 'iswc:css';
     async #cargar(): Promise<void> {
       this.#cargando = true;
       this.solicitarRender();
-      const dada = normalizarReserva(this.reserva ?? {});
+      const dada = normalizeReservation(this.reserva ?? {});
       if (dada.id || dada.fecha) {
         this.#borrador = dada;
         this.#modo = dada.id ? 'edicion' : 'alta';
@@ -352,8 +352,8 @@ import css from 'iswc:css';
       }
       if (this.reservaId && this.base) {
         try {
-          const reservas = await leerReservas(this.base);
-          const encontrada = reservaPorId(reservas, this.reservaId);
+          const reservas = await readReservations(this.base);
+          const encontrada = reservationById(reservas, this.reservaId);
           if (encontrada) {
             this.#borrador = encontrada;
             this.#modo = 'edicion';
@@ -365,7 +365,7 @@ import css from 'iswc:css';
           /* la base no se pudo leer: se queda con una reserva nueva */
         }
       }
-      this.#borrador = { ...RESERVA_VACIA, estado: this.estadoReserva };
+      this.#borrador = { ...RESERVATION_EMPTY, estado: this.estadoReserva };
       this.#modo = 'alta';
       this.#cargando = false;
       this.#terminarCarga();
@@ -375,15 +375,15 @@ import css from 'iswc:css';
     #terminarCarga(): void {
       this.#inicial = { ...this.#borrador };
       this.#errores = {};
-      this.#mostrarErrores = false;
+      this.#showErrors = false;
       this.solicitarRender();
     }
 
     /** Un campo cambio: se guarda en el borrador y se avisa. */
-    #cambiar(campo: CampoReserva, evento: Event): void {
+    #cambiar(campo: FieldReservation, evento: Event): void {
       const nodo = evento.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
       const valor = nodo?.value ?? '';
-      const borrador: Reserva = { ...this.#borrador };
+      const borrador: Reservation = { ...this.#borrador };
       if (campo === 'fecha') borrador.fecha = valor;
       else if (campo === 'hora') borrador.hora = valor;
       else if (campo === 'mesa') borrador.mesa = valor;
@@ -395,25 +395,25 @@ import css from 'iswc:css';
       const errores = { ...this.#errores };
       delete errores[campo];
       this.#errores = errores;
-      this.estado('invalid', Object.keys(validarReserva(this.#borrador)).length > 0);
+      this.estado('invalid', Object.keys(validateReservation(this.#borrador)).length > 0);
       this.emit('iswc-reservation-change', { campo, valor, reserva: { ...this.#borrador } });
     }
 
     /** Envia el formulario: valida, guarda y avisa. */
     async #enviar(evento?: Event): Promise<void> {
       evento?.preventDefault();
-      const errores = validarReserva(this.#borrador);
+      const errores = validateReservation(this.#borrador);
       this.#errores = errores as Record<string, string>;
-      this.#mostrarErrores = true;
+      this.#showErrors = true;
       this.estado('invalid', Object.keys(errores).length > 0);
       if (Object.keys(errores).length) {
         this.solicitarRender();
         await this.actualizacionCompleta;
-        this.#enfocarPrimerError();
-        this.emit('iswc-reservation-invalid', { campos: camposConError(errores) });
+        this.#focusFirstError();
+        this.emit('iswc-reservation-invalid', { campos: fieldsWithError(errores) });
         return;
       }
-      const reserva: Reserva = { ...this.#borrador, id: this.#borrador.id || nuevoIdReserva() };
+      const reserva: Reservation = { ...this.#borrador, id: this.#borrador.id || newIdReservation() };
       this.#borrador = reserva;
       this.#inicial = { ...reserva };
       if (this.base && this.guardar) {
@@ -422,7 +422,7 @@ import css from 'iswc:css';
         this.solicitarRender();
         await this.actualizacionCompleta;
         try {
-          await guardarReserva(this.base, reserva);
+          await saveReservation(this.base, reserva);
           this.emit('iswc-reservation-save', { reserva });
         } catch {
           /* la base no se pudo escribir: la reserva se avisa igual */
@@ -432,24 +432,24 @@ import css from 'iswc:css';
       }
       this.solicitarRender();
       await this.actualizacionCompleta;
-      this.#enfocarGuardar();
+      this.#focusSave();
       this.emit('iswc-reservation-submit', { reserva, modo: this.#modo });
     }
 
     /** Pone el foco en el primer control con error. */
-    #enfocarPrimerError(): void {
+    #focusFirstError(): void {
       const control = this.shadowRoot?.querySelector<HTMLElement>('.control[aria-invalid="true"]');
       control?.focus();
     }
 
     /** Devuelve el foco al boton de guardar (el repintado lo puede quitar). */
-    #enfocarGuardar(): void {
+    #focusSave(): void {
       const boton = this.shadowRoot?.querySelector<HTMLElement>('button.guardar');
       boton?.focus();
     }
 
     /** Pone en las listas el valor de la reserva (el repintado puede dejarlas vacias). */
-    #sincronizarListas(): void {
+    #syncLists(): void {
       const sombra = this.shadowRoot;
       if (!sombra) return;
       const pares: [string, string][] = [

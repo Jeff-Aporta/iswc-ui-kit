@@ -8,17 +8,17 @@
 import { chromium, type Browser } from 'playwright';
 
 /** Si el CDN del kit es el espejo local (resuelve a la máquina), el navegador necesita confiar en él. */
-async function esEspejoLocal(): Promise<boolean> {
+async function isMirrorLocal(): Promise<boolean> {
   try {
-    const registros = await Deno.resolveDns('cdn.jsdelivr.net', 'A');
-    return registros.some((r) => r === '127.0.0.1' || r === '::1');
+    const registries = await Deno.resolveDns('cdn.jsdelivr.net', 'A');
+    return registries.some((r) => r === '127.0.0.1' || r === '::1');
   } catch {
     return false;
   }
 }
 
 /** El navegador de las e2e: Chromium headless (con el espejo local del CDN, si lo hay). */
-export async function lanzarNavegador(): Promise<Browser> {
-  const args = await esEspejoLocal() ? ['--ignore-certificate-errors'] : [];
+export async function launchBrowser(): Promise<Browser> {
+  const args = await isMirrorLocal() ? ['--ignore-certificate-errors'] : [];
   return await chromium.launch({ headless: true, args });
 }

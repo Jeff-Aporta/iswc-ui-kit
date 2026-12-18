@@ -4,15 +4,15 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type PrepChecklistEventos, type PrepPoint, type PrepProgress, type PrepRecipe } from './schemas.ts';
+import { type PrepChecklistEvents, type PrepPoint, type PrepProgress, type PrepRecipe } from './schemas.ts';
 import {
   contarHechos,
-  estaCompleta,
-  marcarPunto,
-  normalizarPuntos,
-  normalizarReceta,
-  ordenarPuntos,
-  puntosDeReceta,
+  isComplete,
+  markPoint,
+  normalizePoints,
+  normalizeRecipe,
+  sortPoints,
+  RecipePoints,
 } from './utils/prep-checklist.js';
 import css from 'iswc:css';
 
@@ -61,10 +61,10 @@ import css from 'iswc:css';
   });
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** La entidad de las recetas (los platos: su nombre y su estación). */
-  const ENTIDAD_RECETAS = {
+  const ENTITY_RECIPES = {
     plural: 'recetas',
     singular: 'receta',
     schema: {
@@ -77,7 +77,7 @@ import css from 'iswc:css';
   };
 
   /** La entidad de los puntos de preparación (los pasos de la receta). */
-  const ENTIDAD_PUNTOS = {
+  const ENTITY_POINTS = {
     plural: 'receta_puntos',
     singular: 'receta_punto',
     schema: {
@@ -93,14 +93,14 @@ import css from 'iswc:css';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** Una fila de la base de datos del navegador (una fila llega como un objeto plano). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcPrepChecklist extends IswcReactive {
     static override tag = 'iswc-prep-checklist';
-    declare static events: PrepChecklistEventos;
+    declare static events: PrepChecklistEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -132,7 +132,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #fromDatabase = false;
 
     /** El motor de la base de datos del navegador. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -146,7 +146,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     override actualizado(): void {
       this.estado('loading', this.#loading);
       this.estado('empty', this.#puntos.length === 0);
-      this.estado('complete', estaCompleta(this.#puntos));
+      this.estado('complete', isComplete(this.#puntos));
       this.estado('readonly', this.readOnly);
     }
 
@@ -174,7 +174,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Si la receta está completa (todos sus puntos hechos). */
     get complete(): boolean {
-      return estaCompleta(this.#puntos);
+      return isComplete(this.#puntos);
     }
 
     /** Marca un punto (o lo desmarca, si no se dice lo contrario) y avisa del cambio. */
@@ -184,9 +184,9 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       if (!punto) return;
       const marcado = done === undefined ? !punto.done : done;
       if (punto.done === marcado) return;
-      this.#puntos = marcarPunto(this.#puntos, pointId, marcado);
+      this.#puntos = markPoint(this.#puntos, pointId, marcado);
       this.solicitarRender();
-      void this.#guardarPunto(pointId);
+      void this.#savePoint(pointId);
       this.#emitirCambio(pointId, marcado);
     }
 
@@ -213,7 +213,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             </span>
           </header>
           <ul class="puntos" part="puntos" aria-label=${this.t('checklist')}>
-            ${repetir(this.#puntos, (punto: PrepPoint) => punto.id, (punto: PrepPoint) => this.#plantillaPunto(punto))}
+            ${repetir(this.#puntos, (punto: PrepPoint) => punto.id, (punto: PrepPoint) => this.#templatePoint(punto))}
           </ul>
           <p class="vacio" part="vacio" ?hidden=${this.#puntos.length > 0}>${this.t('empty')}</p>
         </div>`;
@@ -222,7 +222,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privados -------------------------------------------------------------
 
     /** Un punto de la receta (la casilla, su texto y su nota). */
-    #plantillaPunto(punto: PrepPoint): Resultado {
+    #templatePoint(punto: PrepPoint): Resultado {
       return html`
         <li class=${`punto ${punto.done ? 'hecho' : ''}`} part="punto" data-point=${punto.id}>
           <label class="punto-etiqueta" part="punto-etiqueta">
@@ -232,7 +232,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               type="checkbox"
               .checked=${punto.done}
               ?disabled=${this.readOnly}
-              @change=${(evento: Event) => this.#alMarcar(punto.id, evento)}
+              @change=${(evento: Event) => this.#onMark(punto.id, evento)}
             >
             <span class="punto-texto" part="punto-texto">${punto.text}</span>
           </label>
@@ -241,7 +241,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La persona marca (o desmarca) la casilla de un punto. */
-    #alMarcar(pointId: string, evento: Event): void {
+    #onMark(pointId: string, evento: Event): void {
       const caja = evento.target as HTMLInputElement | null;
       this.toggle(pointId, !!caja?.checked);
     }
@@ -264,15 +264,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Cambia la receta que se lee: se vuelve a leer la base de datos. */
     @watch('recipe')
-    alCambiarReceta(): void {
+    onChangeRecipe(): void {
       if (this.#fromDatabase) void this.#leer();
     }
 
     /** Cambian los puntos que llegan por la propiedad (mientras no mande la base de datos). */
     @watch('points')
-    alCambiarPuntos(): void {
+    onChangePoints(): void {
       if (this.#fromDatabase) return;
-      this.#puntos = ordenarPuntos(normalizarPuntos(this.points));
+      this.#puntos = sortPoints(normalizePoints(this.points));
       this.solicitarRender();
     }
 
@@ -298,17 +298,17 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       this.#loading = true;
       this.solicitarRender();
-      const recetas = await motor.listar(ENTIDAD_RECETAS.plural);
-      const elegida = this.#recetaElegida(recetas);
-      const filas = await motor.listar(ENTIDAD_PUNTOS.plural);
-      const deLaReceta = elegida ? puntosDeReceta(filas, elegida.id) : [];
+      const recetas = await motor.listar(ENTITY_RECIPES.plural);
+      const elegida = this.#recipeChosen(recetas);
+      const filas = await motor.listar(ENTITY_POINTS.plural);
+      const ofTheRecipe = elegida ? RecipePoints(filas, elegida.id) : [];
       if (elegida) {
-        this.#receta = { id: elegida.id, dish: elegida.dish, points: deLaReceta };
-        this.#puntos = deLaReceta;
+        this.#receta = { id: elegida.id, dish: elegida.dish, points: ofTheRecipe };
+        this.#puntos = ofTheRecipe;
         this.#fromDatabase = true;
-      } else if (deLaReceta.length) {
-        this.#receta = { id: this.recipe, dish: this.dish, points: deLaReceta };
-        this.#puntos = deLaReceta;
+      } else if (ofTheRecipe.length) {
+        this.#receta = { id: this.recipe, dish: this.dish, points: ofTheRecipe };
+        this.#puntos = ofTheRecipe;
         this.#fromDatabase = true;
       } else {
         this.#aplicarPropiedad();
@@ -319,7 +319,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La receta que se lee: la del atributo `recipe` o, si no hay, la primera de la base de datos. */
-    #recetaElegida(recetas: readonly Fila[]): { id: string; dish: string } | null {
+    #recipeChosen(recetas: readonly Row[]): { id: string; dish: string } | null {
       if (!recetas.length) return null;
       const pedida = recetas.find((fila) => String(fila['id'] ?? '') === this.recipe);
       if (!pedida && this.recipe) return null;
@@ -329,21 +329,21 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Se queda con los puntos que llegaron por la propiedad (la semilla). */
     #aplicarPropiedad(): void {
-      const receta = normalizarReceta({ id: this.recipe, dish: this.dish, points: this.points });
+      const receta = normalizeRecipe({ id: this.recipe, dish: this.dish, points: this.points });
       this.#receta = receta;
-      this.#puntos = ordenarPuntos(receta?.points ?? []);
+      this.#puntos = sortPoints(receta?.points ?? []);
       this.#loading = false;
       this.solicitarRender();
       this.emit('iswc-prep-checklist-load', { recipe: this.recipeId, dish: this.plate, points: this.#puntos.length });
     }
 
     /** Abre el motor de DER (si la página no lo trae, el checklist sigue con la propiedad). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_RECETAS, ENTIDAD_PUNTOS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_RECIPES, ENTITY_POINTS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -352,7 +352,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Guarda el estado de un punto en la base de datos del navegador (si hay base de datos). */
-    async #guardarPunto(pointId: string): Promise<void> {
+    async #savePoint(pointId: string): Promise<void> {
       const motor = this.#motor;
       if (!motor) return;
       const punto = this.#puntos.find((item) => item.id === pointId);
@@ -366,8 +366,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         hecho: punto.done ? 1 : 0,
       };
       try {
-        const guardado = await motor.actualizar(ENTIDAD_PUNTOS.plural, punto.id, { hecho: fila.hecho });
-        if (!guardado) await motor.insertar(ENTIDAD_PUNTOS.plural, fila);
+        const guardado = await motor.actualizar(ENTITY_POINTS.plural, punto.id, { hecho: fila.hecho });
+        if (!guardado) await motor.insertar(ENTITY_POINTS.plural, fila);
       } catch {
         /* el motor puede estar cerrado: el estado sigue en el componente */
       }

@@ -9,18 +9,18 @@ import type { PaletteEl, SelectDetail } from "../schemas.ts";
 let paleta: PaletteEl | null = null;
 let boton: HTMLElement | null = null;
 let abrir: (() => void) | null = null;
-let alElegir: ((e: Event) => void) | null = null;
+let onChoose: ((e: Event) => void) | null = null;
 
 export async function mount(ctx: PreviewMountContext): Promise<void> {
   paleta = ctx.main.querySelector<PaletteEl>('iswc-command-palette');
   boton = ctx.main.querySelector<HTMLElement>('#openBtn');
   if (!paleta) return;
 
-  alElegir = (e: Event): void => {
+  onChoose = (e: Event): void => {
     const detail = (e as CustomEvent<SelectDetail>).detail;
     console.log('ejecutar:', detail.command.id);
   };
-  paleta.addEventListener('iswc-select', alElegir);
+  paleta.addEventListener('iswc-select', onChoose);
 
   if (boton) {
     abrir = (): void => { paleta!.open(); };
@@ -29,10 +29,10 @@ export async function mount(ctx: PreviewMountContext): Promise<void> {
 }
 
 export function unmount(): void {
-  if (paleta && alElegir) paleta.removeEventListener('iswc-select', alElegir);
+  if (paleta && onChoose) paleta.removeEventListener('iswc-select', onChoose);
   if (boton && abrir) boton.removeEventListener('click', abrir);
   paleta = null;
   boton = null;
   abrir = null;
-  alElegir = null;
+  onChoose = null;
 }

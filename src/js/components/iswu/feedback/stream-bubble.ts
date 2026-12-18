@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/feedback/stream-bubble.md
 import { crearNodo, escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
-import { StreamBubblePropsSchema, type StreamBubblePaso, type StreamBubbleProps, type StreamBubbleTextos } from './schemas.ts';
+import { StreamBubblePropsSchema, type StreamBubblePaso, type StreamBubbleProps, type StreamBubbleTexts } from './schemas.ts';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
@@ -13,8 +13,8 @@ import css from 'iswc:css';
  * CSS parts: bubble, avatar, estado, nombre, progreso, texto.
  */
 
-const INICIAL: StreamBubbleProps = { text: '', state: 'idle', animated: false, progress: [], name: '', avatar: '', textos: {} };
-const TEXTOS: StreamBubbleTextos = { idle: 'en espera', streaming: 'respondiendo', end: 'listo', error: 'error', esperando: '(esperando turno)', pensando: 'pensando', sinDetalle: 'error sin detalle' };
+const Initial: StreamBubbleProps = { text: '', state: 'idle', animated: false, progress: [], name: '', avatar: '', textos: {} };
+const Texts: StreamBubbleTexts = { idle: 'en espera', streaming: 'respondiendo', end: 'listo', error: 'error', esperando: '(esperando turno)', pensando: 'pensando', withoutDetail: 'error sin detalle' };
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
@@ -28,18 +28,18 @@ TEMPLATE.innerHTML = /* html */ `
 `;
 
 /** Solo destinos seguros: un enlace de un texto generado nunca ejecuta código. */
-const hrefSeguro = (href: string): string => (/^(https?:|mailto:|tel:|#|\/)/i.test(href) ? href : '#');
+const hrefSafe = (href: string): string => (/^(https?:|mailto:|tel:|#|\/)/i.test(href) ? href : '#');
 
-function enLinea(linea: string): string {
+function inLine(linea: string): string {
   return linea
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m: string, texto: string, href: string) => `<a href="${hrefSeguro(href)}" target="_blank" rel="noopener noreferrer">${texto}</a>`);
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m: string, texto: string, href: string) => `<a href="${hrefSafe(href)}" target="_blank" rel="noopener noreferrer">${texto}</a>`);
 }
 
 /** Markdown ligero: encabezados, listas, citas y formato en línea, sobre texto ya escapado. */
-export function markdownLigero(texto: string): string {
+export function lightMarkdown(texto: string): string {
   const salida: string[] = [];
   let lista: 'ul' | 'ol' | null = null;
   const cerrar = (): void => {
@@ -52,21 +52,21 @@ export function markdownLigero(texto: string): string {
       salida.push(`<${tipo}>`);
       lista = tipo;
     }
-    salida.push(`<li>${enLinea(contenido)}</li>`);
+    salida.push(`<li>${inLine(contenido)}</li>`);
   };
   for (const cruda of escapeHtml(texto).split('\n')) {
     const linea = cruda.trim();
     if (/^#{1,6}\s+/.test(linea)) {
       cerrar();
-      salida.push(`<strong class="encabezado">${enLinea(linea.replace(/^#{1,6}\s+/, ''))}</strong>`);
+      salida.push(`<strong class="encabezado">${inLine(linea.replace(/^#{1,6}\s+/, ''))}</strong>`);
     } else if (/^[-*]\s+/.test(linea)) item('ul', linea.replace(/^[-*]\s+/, ''));
     else if (/^\d+\.\s+/.test(linea)) item('ol', linea.replace(/^\d+\.\s+/, ''));
     else if (/^&gt;\s+/.test(linea)) {
       cerrar();
-      salida.push(`<blockquote>${enLinea(linea.replace(/^&gt;\s+/, ''))}</blockquote>`);
+      salida.push(`<blockquote>${inLine(linea.replace(/^&gt;\s+/, ''))}</blockquote>`);
     } else {
       cerrar();
-      salida.push(linea ? enLinea(linea) : '<br/>');
+      salida.push(linea ? inLine(linea) : '<br/>');
     }
   }
   cerrar();
@@ -76,7 +76,7 @@ export function markdownLigero(texto: string): string {
 class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
   static override tag = 'iswc-stream-bubble';
   static override css = css;
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #bubble: HTMLElement;
   #avatar: HTMLElement;
@@ -90,7 +90,7 @@ class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
   #pasos: StreamBubblePaso[] = [];
 
   constructor() {
-    super(INICIAL, StreamBubblePropsSchema.partial());
+    super(Initial, StreamBubblePropsSchema.partial());
     const shadow = this.shadowRoot!;
     shadow.appendChild(TEMPLATE.content.cloneNode(true));
     this.#bubble = shadow.querySelector<HTMLElement>('.bubble')!;
@@ -106,15 +106,15 @@ class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
     this.#timer = 0;
   }
 
-  get #t(): StreamBubbleTextos { return { ...TEXTOS, ...this.props.textos }; }
+  get #t(): StreamBubbleTexts { return { ...Texts, ...this.props.textos }; }
 
   /** Cuerpo de la burbuja: el texto con formato, o la marca de cada estado cuando aún no hay texto. */
   #cuerpo(texto: string): string {
-    if (texto) return markdownLigero(texto);
+    if (texto) return lightMarkdown(texto);
     const { state } = this.props;
     const t = this.#t;
     if (state === 'streaming') return `<span class="espera" aria-label="${escapeHtml(t.pensando)}"><span></span><span></span><span></span></span>`;
-    if (state === 'error') return `<em>${escapeHtml(t.sinDetalle)}</em>`;
+    if (state === 'error') return `<em>${escapeHtml(t.withoutDetail)}</em>`;
     return state === 'idle' ? `<span class="aguarda">${escapeHtml(t.esperando)}</span>` : '';
   }
 
@@ -132,7 +132,7 @@ class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
     this.#timer = window.setTimeout(() => requestAnimationFrame(this.#escribir), espera);
   };
 
-  #pintarTexto(): void {
+  #paintText(): void {
     const { text, state, animated } = this.props;
     if (state === 'streaming' && animated && text.length > this.#escritos) {
       this.#objetivo = text;
@@ -147,7 +147,7 @@ class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
   }
 
   /** Los pasos ya pintados no se recrean: su animación de entrada corre una sola vez. */
-  #pintarProgreso(): void {
+  #paintProgress(): void {
     const { progress, state } = this.props;
     const sellado = state === 'end' || state === 'error';
     if (sellado || progress.length === 0) {
@@ -157,8 +157,8 @@ class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
       return;
     }
     this.#progreso.hidden = false;
-    const mismoInicio = this.#pasos.length <= progress.length && this.#pasos.every((p, i) => p.texto === progress[i]?.texto && p.icono === progress[i]?.icono);
-    if (!mismoInicio) {
+    const sameStart = this.#pasos.length <= progress.length && this.#pasos.every((p, i) => p.texto === progress[i]?.texto && p.icono === progress[i]?.icono);
+    if (!sameStart) {
       this.#pasos = [];
       this.#progreso.replaceChildren();
     }
@@ -179,8 +179,8 @@ class IswcStreamBubble extends PropsElement<StreamBubbleProps> {
     this.#rotulo.textContent = this.#t[state];
     this.#nombre.hidden = !name;
     this.#nombre.textContent = name;
-    this.#pintarProgreso();
-    this.#pintarTexto();
+    this.#paintProgress();
+    this.#paintText();
     // El lector espera al final de la respuesta: no deletrea cada letra que llega.
     this.#texto.setAttribute('aria-busy', String(state === 'streaming'));
   }

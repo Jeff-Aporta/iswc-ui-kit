@@ -25,18 +25,18 @@ import {
   totalExpected,
 } from '../../../src/js/components/iswu/cash/utils/cash-count.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'cash');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'cash');
 
 /** El codigo del componente (para leer como se construye). */
-const codigo = (): string => readFileSync(join(CARPETA, 'cash-count.ts'), 'utf8');
+const codigo = (): string => readFileSync(join(Folder, 'cash-count.ts'), 'utf8');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -59,9 +59,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['cash-count.ts', 'cash-count.scss', 'cash-count.md', 'cash-count.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'cash-count.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'cash-count.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-cash-count', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el conteo', ficha.events?.some((e) => e.name === 'iswc-cash-count') ?? false, 'falta iswc-cash-count');
@@ -73,13 +73,13 @@ export default definirPruebas([
     nombre: 'W-CC-03 las denominaciones se limpian (JSON, array, repetidas y las que no valen)',
     categoria: 'what',
     correr({ expect }) {
-      const delJson = normalizeDenominations('[{"value":50000,"expected":2,"label":"billete"}]');
-      expect('el JSON de las denominaciones se lee', delJson.length === 1, `denominaciones=${delJson.length}`);
-      expect('la denominacion guarda el valor', delJson[0]?.value === 50000, `valor=${delJson[0]?.value ?? 0}`);
-      expect('la denominacion guarda lo esperado', delJson[0]?.expected === 2, `esperado=${delJson[0]?.expected ?? 'null'}`);
-      expect('la denominacion guarda la etiqueta', delJson[0]?.label === 'billete', `etiqueta="${delJson[0]?.label ?? ''}"`);
-      const delArray = normalizeDenominations([{ valor: 20000, esperado: 3 }]);
-      expect('las claves en español tambien valen', delArray[0]?.value === 20000 && delArray[0]?.expected === 3, `denominacion=${JSON.stringify(delArray[0] ?? null)}`);
+      const ofJson = normalizeDenominations('[{"value":50000,"expected":2,"label":"billete"}]');
+      expect('el JSON de las denominaciones se lee', ofJson.length === 1, `denominaciones=${ofJson.length}`);
+      expect('la denominacion guarda el valor', ofJson[0]?.value === 50000, `valor=${ofJson[0]?.value ?? 0}`);
+      expect('la denominacion guarda lo esperado', ofJson[0]?.expected === 2, `esperado=${ofJson[0]?.expected ?? 'null'}`);
+      expect('la denominacion guarda la etiqueta', ofJson[0]?.label === 'billete', `etiqueta="${ofJson[0]?.label ?? ''}"`);
+      const ofArray = normalizeDenominations([{ valor: 20000, esperado: 3 }]);
+      expect('las claves en español tambien valen', ofArray[0]?.value === 20000 && ofArray[0]?.expected === 3, `denominacion=${JSON.stringify(ofArray[0] ?? null)}`);
       expect('un JSON roto deja las denominaciones vacias', normalizeDenominations('{no es json').length === 0, 'no esta vacio');
       expect('sin denominaciones no hay ninguna', normalizeDenominations('').length === 0, 'no esta vacio');
       const repetida = normalizeDenominations([{ value: 100 }, { value: 100 }]);
@@ -131,8 +131,8 @@ export default definirPruebas([
       const fuente = codigo();
       expect('usa el campo del catalogo', fuente.includes('iswc-input'), 'no usa el campo del catalogo');
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
-      expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'cash-count', 'index.html')), 'falta view/cash-count/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      expect('la pagina de prueba existe', existsSync(join(Root, 'view', 'cash-count', 'index.html')), 'falta view/cash-count/index.html');
+      const indice = readFileSync(join(Root, 'view', 'index.html'), 'utf8');
       expect('la pagina de prueba esta en el indice', indice.includes('cash-count/'), 'falta el enlace en view/index.html');
     },
   },

@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type StepperEventos } from './schemas.ts';
+import { type StepperEvents } from './schemas.ts';
 
 /**
  * <iswc-stepper> + <iswc-stepper-step> — Web Components (vanilla, zero dependencies).
@@ -60,7 +60,7 @@ import { type StepperEventos } from './schemas.ts';
 
   class IswcStepper extends IswcElement {
     static override tag = 'iswc-stepper';
-    declare static events: StepperEventos;
+    declare static events: StepperEvents;
     static override css = css;
 
 

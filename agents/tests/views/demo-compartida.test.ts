@@ -19,7 +19,7 @@ import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { verificarDemoCompartida } from '../../../src/vendor/iswc-base/tools/demo-compartida.ts';
 import { APP_TAGS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Componentes que publica la LIB (transversales + los de sus vistas). */
 const publicados = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];
@@ -32,9 +32,9 @@ const publicados = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).fla
 const propias = (): Set<string> => {
   const salida = new Set<string>();
   try {
-    const catalogo = JSON.parse(Deno.readTextFileSync(new URL('view/demo/manifest.json', `file://${RAIZ}/`))) as { tag: string; file: string }[];
+    const catalogo = JSON.parse(Deno.readTextFileSync(new URL('view/demo/manifest.json', `file://${Root}/`))) as { tag: string; file: string }[];
     for (const e of catalogo) {
-      const md = new URL(e.file.split('?')[0]!.replace(/\.json$/, '.md'), `file://${RAIZ}/view/demo/`);
+      const md = new URL(e.file.split('?')[0]!.replace(/\.json$/, '.md'), `file://${Root}/view/demo/`);
       const texto = Deno.readTextFileSync(md);
       if (/^---\r?\nname: /.test(texto)) salida.add(e.tag);
     }
@@ -47,12 +47,12 @@ export default definirPruebas([
     nombre: 'demo W-DEMO-01..04 la demo usa el armazón del kit y su catálogo está completo',
     categoria: 'what',
     async correr({ expect }) {
-      const r = await verificarDemoCompartida({ raiz: RAIZ, html: 'view/demo/index.html', manifest: 'view/demo/manifest.json' });
+      const r = await verificarDemoCompartida({ raiz: Root, html: 'view/demo/index.html', manifest: 'view/demo/manifest.json' });
       for (const aviso of r.avisos) console.warn(`[demo] ${aviso}`);
       // Sin componentes publicados, el catálogo vacío es el estado correcto: solo se descarta esa falla.
-      const sinComponentes = publicados().length === 0;
+      const withoutComponents = publicados().length === 0;
       const fallas = r.fallas.filter((f) => {
-        if (sinComponentes && f.startsWith('W-DEMO-02:') && f.includes('está vacío')) return false;
+        if (withoutComponents && f.startsWith('W-DEMO-02:') && f.includes('está vacío')) return false;
         // Un componente MOVIDO del núcleo conserva su ficha del kit: si en el kit no tenía bloque `demo`,
         // aquí tampoco (protocolo 17 §0.1: nada se reescribe al mover). Solo las fichas PROPIAS de la LIB
         // (las que llevan `name:` en el front matter) se exigen con playground.

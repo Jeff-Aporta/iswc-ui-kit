@@ -21,10 +21,10 @@ type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
 let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
-const erroresDePagina: string[] = [];
+const PageErrors: string[] = [];
 
 /** Selecciona el componente en el nav de la galería y espera a que el demo se monte. */
-async function abrirDemo(): Promise<void> {
+async function openDemo(): Promise<void> {
   await pagina!.goto(new URL('view/demo/', BASE).href, { waitUntil: 'load' });
   await pagina!.waitForSelector(`[data-tag="${TAG}"]`, { timeout: 40_000 });
   await pagina!.click(`[data-tag="${TAG}"]`);
@@ -39,7 +39,7 @@ export default definirPruebas([
     async correr({ expect }) {
       const secciones = await pagina!.evaluate(() => document.querySelectorAll('iswc-preview-component iswc-demo-section').length);
       expect('el demo pinta secciones', secciones > 0, `secciones=${secciones}`);
-      expect('la página no lanzó errores', erroresDePagina.length === 0, erroresDePagina.join(' | '));
+      expect('la página no lanzó errores', PageErrors.length === 0, PageErrors.join(' | '));
     },
   },
   {
@@ -103,8 +103,8 @@ export default definirPruebas([
   antes: async () => {
     navegador = await chromium.launch({ headless: true });
     pagina = await (await navegador.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
-    pagina.on('pageerror', (e) => erroresDePagina.push(e.message));
-    await abrirDemo();
+    pagina.on('pageerror', (e) => PageErrors.push(e.message));
+    await openDemo();
   },
   despues: async () => {
     await navegador?.close();

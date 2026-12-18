@@ -4,21 +4,21 @@ import { IswcReactive, prop, state, watch } from '@jeff-aporta/iswc-base/core/is
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type EstadoOrden, type OrderVoidEventos, type Pago } from './schemas.ts';
+import { type OrderState, type OrderVoidEvents, type Pago } from './schemas.ts';
 import css from 'iswc:css';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { formatCurrency } from '../forms/utils/money.js';
 import {
-  ESTADO_REINICIO,
-  limpiarMotivo,
-  motivoValido,
-  normalizarEstado,
-  normalizarPagos,
+  RESTART_STATE,
+  clearReason,
+  reasonValid,
+  normalizeState,
+  normalizePayments,
   pagoPagado,
-  puedeAnular,
-  reiniciarPagos,
-  totalPagado,
+  canVoid,
+  restartPayments,
+  totalPaid,
 } from './utils/order-void.js';
-import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
+import { saveVoid, readVoid } from './utils/order-void-der.js';
 
 /**
  * `<iswc-order-void>` — anula una orden cerrada y reinicia sus pagos: pide un motivo OBLIGATORIO, avisa de
@@ -93,7 +93,7 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
 
   class IswcOrderVoid extends IswcReactive {
     static override tag = 'iswc-order-void';
-    declare static events: OrderVoidEventos;
+    declare static events: OrderVoidEvents;
     static override css = css;
     static override deps = ['iswc-input'];
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
@@ -117,22 +117,22 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
     @prop({ type: 'num' }) accessor decimals = 2;
 
     /** Los pagos que se ven ahora (los que se reinician al anular). */
-    @state() accessor pagosActuales: Pago[] = [];
+    @state() accessor paymentsCurrent: Pago[] = [];
 
     /** Si la orden ya quedo anulada. */
     @state() accessor anulada = false;
 
     /** El motivo con el que se anulo (el que se guarda). */
-    @state() accessor motivoGuardado = '';
+    @state() accessor reasonSaved = '';
 
     /** La fecha de la anulacion (ISO). */
-    @state() accessor fechaAnulacion = '';
+    @state() accessor dateVoid = '';
 
     /** Si se esta guardando la anulacion. */
     @state() accessor guardando = false;
 
     /** Si se avisa de que falta el motivo. */
-    @state() accessor errorMotivo = false;
+    @state() accessor errorReason = false;
 
     /** Si ya se leyo el estado de la anulacion de la base de datos. */
     #leido = false;
@@ -144,93 +144,93 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
 
     override actualizado(): void {
       this.estado('anulada', this.anulada);
-      this.estado('bloqueada', !this.anulada && this.estadoOrden !== 'cerrada');
-      this.estado('sin-motivo', this.errorMotivo);
+      this.estado('bloqueada', !this.anulada && this.orderState !== 'cerrada');
+      this.estado('sin-motivo', this.errorReason);
       this.estado('guardando', this.guardando);
     }
 
     // ---- public API ---------------------------------------------------------
 
     /** La orden que se ve ahora (la que pone la app). */
-    get ordenActual(): { id: string; estado: string; total: number } {
-      const bruto = this.orden && typeof this.orden === 'object' ? (this.orden as Record<string, unknown>) : {};
-      const total = Number(bruto['total'] ?? 0);
+    get orderCurrent(): { id: string; estado: string; total: number } {
+      const gross = this.orden && typeof this.orden === 'object' ? (this.orden as Record<string, unknown>) : {};
+      const total = Number(gross['total'] ?? 0);
       return {
-        id: String(bruto['id'] ?? '').trim(),
-        estado: String(bruto['estado'] ?? '').trim(),
+        id: String(gross['id'] ?? '').trim(),
+        estado: String(gross['estado'] ?? '').trim(),
         total: Number.isFinite(total) ? total : 0,
       };
     }
 
     /** El estado de la orden (`abierta`, `cerrada` o `anulada`). */
-    get estadoOrden(): EstadoOrden {
+    get orderState(): OrderState {
       if (this.anulada) return 'anulada';
-      return normalizarEstado(this.ordenActual.estado);
+      return normalizeState(this.orderCurrent.estado);
     }
 
     /** El total de la orden. */
     get total(): number {
-      return this.ordenActual.total;
+      return this.orderCurrent.total;
     }
 
     /** Lo que ya se ha cobrado. */
-    get totalPagado(): number {
-      return totalPagado(this.pagosActuales);
+    get totalPaid(): number {
+      return totalPaid(this.paymentsCurrent);
     }
 
     /** Si la orden se puede anular ahora mismo. */
-    get puedeAnular(): boolean {
-      return puedeAnular(this.estadoOrden, this.anulada);
+    get canVoid(): boolean {
+      return canVoid(this.orderState, this.anulada);
     }
 
     /** Anula la orden: reinicia sus pagos y guarda el motivo. */
     anular(): void {
-      const id = this.ordenActual.id;
+      const id = this.orderCurrent.id;
       if (this.anulada) {
         this.emit('iswc-order-void-blocked', { orden: id, reason: this.t('blockedVoided') });
         return;
       }
-      if (this.estadoOrden !== 'cerrada') {
+      if (this.orderState !== 'cerrada') {
         this.emit('iswc-order-void-blocked', { orden: id, reason: this.t('blockedNotClosed') });
         return;
       }
-      const motivo = limpiarMotivo(this.motivo);
-      if (!motivoValido(motivo)) {
-        this.errorMotivo = true;
+      const motivo = clearReason(this.motivo);
+      if (!reasonValid(motivo)) {
+        this.errorReason = true;
         this.emit('iswc-order-void-blocked', { orden: id, reason: this.t('blockedNoReason') });
-        this.#enfocarMotivo();
+        this.#focusReason();
         return;
       }
-      this.errorMotivo = false;
+      this.errorReason = false;
       this.anulada = true;
-      this.motivoGuardado = motivo;
-      this.fechaAnulacion = new Date().toISOString();
-      this.pagosActuales = reiniciarPagos(this.pagosActuales);
+      this.reasonSaved = motivo;
+      this.dateVoid = new Date().toISOString();
+      this.paymentsCurrent = restartPayments(this.paymentsCurrent);
       this.solicitarRender();
       void this.#guardar(motivo);
       this.emit('iswc-order-void', {
         orden: id,
         motivo,
-        pagos: this.pagosActuales,
-        fecha: this.fechaAnulacion,
+        pagos: this.paymentsCurrent,
+        fecha: this.dateVoid,
       });
     }
 
     // ---- the view ------------------------------------------------------------
 
     override render(): Resultado | null {
-      const orden = this.ordenActual;
-      const pagos = this.pagosActuales;
+      const orden = this.orderCurrent;
+      const pagos = this.paymentsCurrent;
       return html`
         <div class="base" part="base">
           <header class="cabecera" part="header">
             <span class="orden-id" part="order-id">${orden.id || this.t('noOrder')}</span>
-            <span class="estado" part="order-state">${this.#textoEstado(this.estadoOrden)}</span>
+            <span class="estado" part="order-state">${this.#textState(this.orderState)}</span>
             <span class="total" part="total">${this.#importe(this.total)}</span>
           </header>
 
           <ul class="pagos" part="payments">
-            ${repetir(pagos, (pago: Pago) => pago.id, (pago: Pago) => this.#plantillaPago(pago))}
+            ${repetir(pagos, (pago: Pago) => pago.id, (pago: Pago) => this.#templatePayment(pago))}
           </ul>
 
           <p class="aviso" part="notice" role="status" aria-live="polite">
@@ -245,7 +245,7 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
             hint=${this.t('reasonHint')}
             required
             ?disabled=${this.anulada}
-            ?error=${this.errorMotivo}
+            ?error=${this.errorReason}
             error-text=${this.t('reasonError')}
           ></iswc-input>
 
@@ -253,35 +253,35 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
             class="anular"
             part="void-button"
             type="button"
-            ?disabled=${!this.puedeAnular || this.guardando}
+            ?disabled=${!this.canVoid || this.guardando}
             @click=${(): void => this.anular()}
-          >${this.#textoBoton()}</button>
+          >${this.#textButton()}</button>
         </div>`;
     }
 
     // ---- the parts of the view -----------------------------------------------
 
     /** La fila de un pago (la forma, el importe y el estado). */
-    #plantillaPago(pago: Pago): Resultado {
+    #templatePayment(pago: Pago): Resultado {
       return html`
         <li class="pago" part="payment" ?data-pagado=${pagoPagado(pago)}>
           <span class="pago-metodo" part="payment-method">${pago.metodo || this.t('methodLabel')}</span>
           <span class="pago-monto" part="payment-amount">${this.#importe(pago.monto)}</span>
-          <span class="pago-estado" part="payment-state">${this.#textoEstadoPago(pago.estado)}</span>
+          <span class="pago-estado" part="payment-state">${this.#textStatePayment(pago.estado)}</span>
         </li>`;
     }
 
     /** El texto del estado de la orden. */
-    #textoEstado(estado: EstadoOrden): string {
+    #textState(estado: OrderState): string {
       if (estado === 'anulada') return this.t('stateVoid');
       if (estado === 'cerrada') return this.t('stateClosed');
       return this.t('stateOpen');
     }
 
     /** El texto del estado del pago. */
-    #textoEstadoPago(estado: string): string {
+    #textStatePayment(estado: string): string {
       if (estado === 'pagado') return this.t('paymentPaid');
-      if (estado === ESTADO_REINICIO) return this.t('paymentPending');
+      if (estado === RESTART_STATE) return this.t('paymentPending');
       if (estado === 'revertido') return this.t('paymentReversed');
       if (estado === 'anulado') return this.t('paymentVoid');
       return estado;
@@ -289,13 +289,13 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
 
     /** El aviso: el de la anulacion hecha o el de lo que va a pasar. */
     #aviso(): string {
-      if (this.anulada) return this.t('voidedNotice', this.#fecha(), this.motivoGuardado);
-      if (this.estadoOrden !== 'cerrada') return this.t('blockedNotClosed');
-      return this.t('warning', this.errorMotivo ? limpiarMotivo(this.motivo) : '');
+      if (this.anulada) return this.t('voidedNotice', this.#fecha(), this.reasonSaved);
+      if (this.orderState !== 'cerrada') return this.t('blockedNotClosed');
+      return this.t('warning', this.errorReason ? clearReason(this.motivo) : '');
     }
 
     /** El texto del boton (segun lo que este pasando). */
-    #textoBoton(): string {
+    #textButton(): string {
       if (this.anulada) return this.t('voidedButton');
       if (this.guardando) return this.t('voidingButton');
       return this.t('voidButton');
@@ -303,14 +303,14 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
 
     /** La fecha de la anulacion (el dia, sin la hora). */
     #fecha(): string {
-      const iso = this.fechaAnulacion;
+      const iso = this.dateVoid;
       if (!iso) return '';
       return iso.slice(0, 10);
     }
 
     /** Un importe con su moneda. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     // ---- the fields ----------------------------------------------------------
@@ -324,13 +324,13 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
         if (!(campo instanceof HTMLElement)) return;
         if (!campo.hasAttribute('data-motivo')) return;
         const detail = (event as CustomEvent<{ value?: string }>).detail;
-        this.motivo = limpiarMotivo(detail?.value ?? '');
-        if (this.errorMotivo && motivoValido(this.motivo)) this.errorMotivo = false;
+        this.motivo = clearReason(detail?.value ?? '');
+        if (this.errorReason && reasonValid(this.motivo)) this.errorReason = false;
       });
     }
 
     /** Pone el foco en el campo del motivo. */
-    #enfocarMotivo(): void {
+    #focusReason(): void {
       const root = this.shadowRoot;
       const campo = root?.querySelector('[data-motivo]') as (HTMLElement & { focus?: () => void }) | null;
       campo?.focus?.();
@@ -340,29 +340,29 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
 
     /** Los pagos que pone la app (a la lista que se ve). */
     @watch('pagos')
-    onPagosChanged(): void {
-      this.pagosActuales = normalizarPagos(this.pagos);
+    onPaymentsChanged(): void {
+      this.paymentsCurrent = normalizePayments(this.pagos);
     }
 
     /** Lee la anulacion guardada (si la orden ya estaba anulada). */
     async #cargar(): Promise<void> {
       if (this.#leido) return;
       this.#leido = true;
-      if (this.pagosActuales.length === 0) this.pagosActuales = normalizarPagos(this.pagos);
-      const id = this.ordenActual.id;
-      const guardado = await leerAnulacion(this.base, id);
+      if (this.paymentsCurrent.length === 0) this.paymentsCurrent = normalizePayments(this.pagos);
+      const id = this.orderCurrent.id;
+      const guardado = await readVoid(this.base, id);
       if (guardado) {
         this.anulada = true;
-        this.motivoGuardado = guardado.motivo;
-        this.fechaAnulacion = guardado.fecha;
-        if (guardado.pagos.length > 0) this.pagosActuales = guardado.pagos;
+        this.reasonSaved = guardado.motivo;
+        this.dateVoid = guardado.fecha;
+        if (guardado.pagos.length > 0) this.paymentsCurrent = guardado.pagos;
       }
       this.solicitarRender();
       this.emit('iswc-order-void-load', {
         orden: id,
         anulada: this.anulada,
-        motivo: this.motivoGuardado,
-        fecha: this.fechaAnulacion,
+        motivo: this.reasonSaved,
+        fecha: this.dateVoid,
       });
     }
 
@@ -372,7 +372,7 @@ import { guardarAnulacion, leerAnulacion } from './utils/order-void-der.js';
       this.guardando = true;
       this.solicitarRender();
       try {
-        await guardarAnulacion(this.base, this.ordenActual.id, motivo, this.pagosActuales);
+        await saveVoid(this.base, this.orderCurrent.id, motivo, this.paymentsCurrent);
       } finally {
         this.guardando = false;
         this.solicitarRender();

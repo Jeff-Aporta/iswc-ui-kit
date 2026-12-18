@@ -10,14 +10,14 @@ import { codigoSalida, correrCarpeta, opcionesDeArgv, resumirReporte } from '../
 
 const raiz = Deno.cwd();
 // Cada archivo en su proceso: varios instalan DOM, localStorage o fetch globales.
-const reporte = await correrCarpeta({
+const report = await correrCarpeta({
   carpeta: join(raiz, 'agents', 'tests'),
   excluir: ['e2e'],
   raiz,
   aislar: { comando: [Deno.execPath(), 'run', '-A', '--no-check'] },
   ...opcionesDeArgv(),
 });
-console.log(resumirReporte(reporte));
+console.log(resumirReporte(report));
 mkdirSync(join(raiz, '.tmp'), { recursive: true });
-writeFileSync(join(raiz, '.tmp', 'test-health.json'), JSON.stringify(reporte, null, 2));
-Deno.exit(codigoSalida(reporte));
+writeFileSync(join(raiz, '.tmp', 'test-health.json'), JSON.stringify(report, null, 2));
+Deno.exit(codigoSalida(report));

@@ -90,7 +90,7 @@ import './reservation-board.js';
 | --- | --- |
 | `abrirReserva(id)` | Abre la ficha de una reserva (la eligen las filas). |
 | `cerrarFicha()` | Cierra la ficha de la reserva abierta. |
-| `cambiarEstado(id, estado)` | Cambia el estado de una reserva (y lo guarda en la base de datos). |
+| `changeState(id, estado)` | Cambia el estado de una reserva (y lo guarda en la base de datos). |
 
 ### CSS parts
 

@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type MediaRecorderEventos } from './schemas.ts';
+import { type MediaRecorderEvents } from './schemas.ts';
 
 /**
  * <iswc-media-recorder> — getUserMedia / getDisplayMedia + MediaRecorder.
@@ -32,7 +32,7 @@ import { type MediaRecorderEventos } from './schemas.ts';
 
   class IswcMediaRecorder extends IswcElement {
     static override tag = 'iswc-media-recorder';
-    declare static events: MediaRecorderEventos;
+    declare static events: MediaRecorderEvents;
     static override css = css;
     static override deps = ['iswc-button'];
     static override observed = ['source', 'disabled'];

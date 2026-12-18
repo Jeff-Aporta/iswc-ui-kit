@@ -13,25 +13,25 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
-  camposFiscalesDeFila,
-  documentoVacio,
-  estadoAnulado,
-  fusionarDocumento,
-  normalizarDocumento,
-  normalizarItems,
+  fieldsFiscalOfRow,
+  documentEmpty,
+  voidedState,
+  mergeDocument,
+  normalizeDocument,
+  normalizeItems,
   payloadQr,
-  totalesDesdeItems,
+  totalsFromItems,
 } from '../../../src/js/components/iswu/fiscal/utils/fiscal-document.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'fiscal');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'fiscal');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -54,9 +54,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['fiscal-document-view.ts', 'fiscal-document-view.scss', 'fiscal-document-view.md', 'fiscal-document-view.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'fiscal-document-view.json'))) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'fiscal-document-view.json'))) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-fiscal-document-view', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara la carga', ficha.events?.some((e) => e.name === 'iswc-fiscal-document-load') ?? false, 'falta iswc-fiscal-document-load');
@@ -67,7 +67,7 @@ export default definirPruebas([
     nombre: 'W-FDV-03 el documento sucio se limpia (el emisor, el receptor y las lineas)',
     categoria: 'what',
     correr({ expect }) {
-      const documento = normalizarDocumento({
+      const documento = normalizeDocument({
         id: ' DOC-1 ',
         folio: ' F-001 ',
         cufe: ' CUFE-1 ',
@@ -88,14 +88,14 @@ export default definirPruebas([
       expect('la cantidad en texto se lee', documento.items[0]?.cantidad === 2, `cantidad=${documento.items[0]?.cantidad ?? 0}`);
       expect('el valor unitario en texto se lee', documento.items[0]?.valorUnitario === 25000, `valor=${documento.items[0]?.valorUnitario ?? 0}`);
       expect('el total de la linea se calcula', documento.items[0]?.total === 69000, `total=${documento.items[0]?.total ?? 0}`);
-      expect('la linea sin descripcion se descarta', normalizarItems([{ descripcion: '' }]).length === 0, 'lineas');
+      expect('la linea sin descripcion se descarta', normalizeItems([{ descripcion: '' }]).length === 0, 'lineas');
     },
   },
   {
     nombre: 'W-FDV-04 los campos fiscales se leen de la fila de la base (y la base manda sobre la propiedad)',
     categoria: 'what',
     correr({ expect }) {
-      const campos = camposFiscalesDeFila({
+      const campos = fieldsFiscalOfRow({
         id: 'DOC-1',
         comanda_id: 'C-100',
         tipo: 'Factura electronica',
@@ -112,7 +112,7 @@ export default definirPruebas([
       expect('el XML sale de la fila', campos.xmlUrl === 'https://ejemplo.test/xml/F-001.xml', `xml="${campos.xmlUrl ?? ''}"`);
       expect('la fecha sale de la fila', campos.emitidaEn === '2026-12-12 18:40', `fecha="${campos.emitidaEn ?? ''}"`);
 
-      const fusionado = fusionarDocumento(
+      const fusionado = mergeDocument(
         { folio: 'F-999', cufe: 'CUFE-9999', emisor: { nombre: 'La Mesa' } },
         campos,
       );
@@ -120,7 +120,7 @@ export default definirPruebas([
       expect('la base manda en el CUFE', fusionado.cufe === 'CUFE-1234', `cufe="${fusionado.cufe}"`);
       expect('la propiedad manda en el emisor', fusionado.emisor.nombre === 'La Mesa', `nombre="${fusionado.emisor.nombre}"`);
 
-      const vacio = camposFiscalesDeFila({ id: 'DOC-2', folio: '' });
+      const vacio = fieldsFiscalOfRow({ id: 'DOC-2', folio: '' });
       expect('el folio vacio no pisa el de la propiedad', vacio.folio === undefined, `folio="${vacio.folio ?? ''}"`);
     },
   },
@@ -128,26 +128,26 @@ export default definirPruebas([
     nombre: 'W-FDV-05 los totales salen de las lineas, el anulado se avisa y el QR tiene texto',
     categoria: 'what',
     correr({ expect }) {
-      const items = normalizarItems([
+      const items = normalizeItems([
         { id: 'I-1', descripcion: 'Almuerzo', cantidad: 2, valorUnitario: 25000, impuesto: 19000 },
         { id: 'I-2', descripcion: 'Postre', cantidad: 1, valorUnitario: 8000, impuesto: 6080 },
       ]);
-      const totales = totalesDesdeItems(items);
+      const totales = totalsFromItems(items);
       expect('el subtotal es la base', totales.subtotal === 58000, `subtotal=${totales.subtotal}`);
       expect('el impuesto se suma', totales.impuesto === 25080, `impuesto=${totales.impuesto}`);
       expect('el total es la base mas el impuesto', totales.total === 83080, `total=${totales.total}`);
 
-      expect('el estado emitido no esta anulado', estadoAnulado('emitido') === false, 'estado');
-      expect('el estado anulado se avisa', estadoAnulado('anulado') === true, 'estado');
-      expect('el estado cancelado se avisa', estadoAnulado('CANCELADO') === true, 'estado');
+      expect('el estado emitido no esta anulado', voidedState('emitido') === false, 'estado');
+      expect('el estado anulado se avisa', voidedState('anulado') === true, 'estado');
+      expect('el estado cancelado se avisa', voidedState('CANCELADO') === true, 'estado');
 
-      const documento = normalizarDocumento({ cufe: 'CUFE-1', items });
+      const documento = normalizeDocument({ cufe: 'CUFE-1', items });
       expect('el QR usa el XML cuando lo hay', payloadQr({ ...documento, xmlUrl: 'https://ejemplo.test/x.xml' }, '') === 'https://ejemplo.test/x.xml', 'qr');
       expect('el QR usa el CUFE cuando no hay XML', payloadQr(documento, '') === 'CUFE-1', 'qr');
       expect('el QR del consumidor manda', payloadQr(documento, 'texto-propio') === 'texto-propio', 'qr');
 
-      expect('un documento sin datos esta vacio', documentoVacio(normalizarDocumento({})) === true, 'vacio');
-      expect('un documento con folio no esta vacio', documentoVacio(normalizarDocumento({ folio: 'F-1' })) === false, 'vacio');
+      expect('un documento sin datos esta vacio', documentEmpty(normalizeDocument({})) === true, 'vacio');
+      expect('un documento con folio no esta vacio', documentEmpty(normalizeDocument({ folio: 'F-1' })) === false, 'vacio');
     },
   },
 ]);

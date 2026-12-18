@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './radio.js';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type IswcRadioElement, type RadioGroupEventos } from './schemas.ts';
+import { type IswcRadiusElement, type RadiusGroupEvents } from './schemas.ts';
 import { setOptionalAttr, INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
@@ -52,7 +52,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
   class IswcRadioGroup extends IswcFormChrome {
     static override tag = 'iswc-radio-group';
-    declare static events: RadioGroupEventos;
+    declare static events: RadiusGroupEvents;
     static override css = css;
 
     static override observed = [...OBSERVED, 'accent'];
@@ -84,7 +84,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
       this.#labelSlot.addEventListener('slotchange', this.#syncMeta);
       this.#hintSlot.addEventListener('slotchange', this.#syncMeta);
       this.#errorSlot.addEventListener('slotchange', this.#onErrorSlotChange);
-      this.addEventListener('iswc-radio-select', this.#onRadioSelect);
+      this.addEventListener('iswc-radio-select', this.#onRadiusSelect);
       this.addEventListener('keydown', this.#onKey);
     }
 
@@ -156,7 +156,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
       else this.removeAttribute('label-placement');
     }
 
-    get radios(): IswcRadioElement[] { return this.#radios(); }
+    get radios(): IswcRadiusElement[] { return this.#radios(); }
 
     override focus(options?: FocusOptions): void {
       const radios = this.#radios();
@@ -187,8 +187,8 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     get #isInert(): boolean { return this.inhabilitado || this.readonly; }
 
     /** Radios propios: ignora los de un grupo anidado. */
-    #radios(): IswcRadioElement[] {
-      return [...this.querySelectorAll<HTMLElement>('iswc-radio')].filter((r) => r.closest('iswc-radio-group') === this) as IswcRadioElement[];
+    #radios(): IswcRadiusElement[] {
+      return [...this.querySelectorAll<HTMLElement>('iswc-radio')].filter((r) => r.closest('iswc-radio-group') === this) as IswcRadiusElement[];
     }
 
     /** Muestra el texto del atributo salvo que el slot homónimo traiga contenido. */
@@ -235,7 +235,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     #syncRadios(): void {
       const radios = this.#radios();
       const value = this.value;
-      let focusable: IswcRadioElement | null = null;
+      let focusable: IswcRadiusElement | null = null;
       for (const r of radios) {
         const on = value !== '' && r.value === value;
         if (r.checked !== on) r.checked = on;
@@ -259,16 +259,16 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     }
 
     /** Mueve foco (y selección, salvo readonly) al radio habilitado vecino, con wrap. */
-    #move(from: IswcRadioElement, delta: number): void {
+    #move(from: IswcRadiusElement, delta: number): void {
       const usable = this.#radios().filter((r) => !r.disabled);
       if (!usable.length) return;
       let idx = usable.indexOf(from);
       if (idx < 0) idx = delta > 0 ? -1 : 0;
       const next = usable[(((idx + delta) % usable.length) + usable.length) % usable.length];
-      if (next) this.#focusRadio(next);
+      if (next) this.#focusRadius(next);
     }
 
-    #focusRadio(radio: IswcRadioElement | undefined): void {
+    #focusRadius(radio: IswcRadiusElement | undefined): void {
       if (!radio) return;
       this.#select(radio.value);
       radio.focus();
@@ -278,9 +278,9 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
     #onErrorSlotChange = (): void => { this.#syncMeta(); this.#sync(); };
 
-    #onRadioSelect = (e: Event): void => {
+    #onRadiusSelect = (e: Event): void => {
       const target = e.target as HTMLElement | null;
-      const radio = target?.closest('iswc-radio') as IswcRadioElement | null;
+      const radio = target?.closest('iswc-radio') as IswcRadiusElement | null;
       if (!radio || radio.closest('iswc-radio-group') !== this) return;
       e.stopPropagation();
       this.#select(radio.value);
@@ -289,7 +289,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     #onKey = (e: KeyboardEvent): void => {
       if (this.inhabilitado) return;
       const target = e.target as HTMLElement | null;
-      const radio = target?.closest('iswc-radio') as IswcRadioElement | null;
+      const radio = target?.closest('iswc-radio') as IswcRadiusElement | null;
       if (!radio || radio.closest('iswc-radio-group') !== this) return;
       if (NEXT_KEYS.includes(e.key)) {
         e.preventDefault();
@@ -300,7 +300,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
       } else if (e.key === 'Home' || e.key === 'End') {
         e.preventDefault();
         const usable = this.#radios().filter((r) => !r.disabled);
-        this.#focusRadio(e.key === 'Home' ? usable[0] : usable[usable.length - 1]);
+        this.#focusRadius(e.key === 'Home' ? usable[0] : usable[usable.length - 1]);
       }
     };
   }

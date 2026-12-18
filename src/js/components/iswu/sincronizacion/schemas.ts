@@ -11,5 +11,5 @@
  */
 
 /** Los eventos del componente: `declare static events` en la clase. */
-import type { Pendiente } from './utils/sync-queue.js';
-export type SyncQueueEventos = { /** Se cargaron los pendientes (de la base de datos o de la propiedad). */ 'iswc-sync-load': { total: number; reintentables: number }; /** Se reintentó un pendiente (vuelve a la cola, al final). */ 'iswc-sync-retry': { pendiente: Pendiente; total: number }; };
+import type { Pending } from './utils/sync-queue.js';
+export type SyncQueueEvents = { /** Se cargaron los pendientes (de la base de datos o de la propiedad). */ 'iswc-sync-load': { total: number; retriable: number }; /** Se reintentó un pendiente (vuelve a la cola, al final). */ 'iswc-sync-retry': { pendiente: Pending; total: number }; };

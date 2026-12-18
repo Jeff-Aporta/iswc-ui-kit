@@ -7,7 +7,7 @@ import { pospuesta } from '@jeff-aporta/iswc-base/lib/ai/descarga.min.mjs';
 import { herramienta, mbDe, pesoDe } from '@jeff-aporta/iswc-base/lib/ai/herramientas.min.mjs';
 import { ejecutar } from '@jeff-aporta/iswc-base/lib/ai/motores.min.mjs';
 import type { Caja, Entrada, Herramienta, Opcion, Opciones, Salida } from '@iswc/ai-schemas';
-import { AiToolPropsSchema, type AiCampo, type AiMensaje, type AiSerie, type AiToolErrorDetalle, type AiToolPreguntaDetalle, type AiToolProps, type AiToolResultadoDetalle, type AiToolRespuestaDetalle, type AiZona, type AiToolEventos } from './schemas.ts';
+import { AiToolPropsSchema, type AiField, type AiMessage, type AiSeries, type AiToolErrorDetail, type AiToolQuestionDetail, type AiToolProps, type AiToolResultDetail, type AiToolResponseDetail, type AiZone, type AiToolEvents } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
 import '../../iswu/feedback/progress-ring.ts';
 import '../../iswu/forms/dropzone.ts';
@@ -18,7 +18,7 @@ import '../../iswu/forms/textarea.ts';
 import '../../iswu/layout/drawer.js';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
 import './media-recorder.js';
-import { guardarMensaje, listarMensajes } from './utils/ai-conversation.js';
+import { saveMessage, listMessages } from './utils/ai-conversation.js';
 import { graficoDe } from './utils/ai-chart.js';
 import css from 'iswc:css';
 
@@ -30,7 +30,7 @@ registrarTerminos('es', {
   iaPensando: 'Pensando…',
   iaVacio: 'Todavía no hay preguntas en esta conversación.',
   iaSinTexto: 'Esta herramienta no admite preguntas: necesita una imagen o un audio.',
-  iaRespuestaVacia: 'La respuesta no trae texto.',
+  iaResponseEmpty: 'La respuesta no trae texto.',
 });
 
 /**
@@ -45,7 +45,7 @@ registrarTerminos('es', {
  * CSS parts: herramienta, resultado, abrir, panel, hilos, mensaje.
  */
 
-const INICIAL: AiToolProps = {
+const Initial: AiToolProps = {
   herramienta: 'ocr',
   texto: '',
   variant: 'plain',
@@ -68,7 +68,7 @@ const motivo = (err: unknown): string => {
   return 'El modelo falló en este navegador. El detalle está en la consola.';
 };
 
-const campoDeOpcion = (o: Opcion): HTMLElement => (o.valores
+const OptionField = (o: Opcion): HTMLElement => (o.valores
   ? crearNodo('iswc-select', { class: 'opcion', 'data-id': o.id, label: o.rotulo, value: o.defecto }, ...Object.entries(o.valores).map(([v, r]) => crearNodo('iswc-option', { value: v }, r)))
   : crearNodo('iswc-input', { class: 'opcion', 'data-id': o.id, label: o.rotulo, value: o.defecto }));
 
@@ -76,10 +76,10 @@ const aviso = (color: string, texto: string): HTMLElement => crearNodo('iswc-cal
 
 class IswcAiTool extends PropsElement<AiToolProps> {
   static override tag = 'iswc-ai-tool';
-  declare static events: AiToolEventos;
+  declare static events: AiToolEvents;
   static override css = css;
   static override deps = ['iswc-button', 'iswc-copy-button', 'iswc-tag', 'iswc-callout', 'iswc-drawer', 'iswc-input'];
-  static override observed = atributosDe(INICIAL);
+  static override observed = atributosDe(Initial);
 
   #root: ShadowRoot;
   #caja: HTMLElement | null = null;
@@ -89,14 +89,14 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   #ocupada = false;
   #h: Herramienta = herramienta('');
   /** La conversación del panel (lo que se ha preguntar y lo que se ha respondido). */
-  #mensajes: AiMensaje[] = [];
+  #mensajes: AiMessage[] = [];
   /** La pregunta que está esperando la respuesta de la app. */
-  #preguntaActual = '';
+  #questionCurrent = '';
   /** Si se espera la respuesta de la app (se pinta el estado «pensando»). */
   #esperando = false;
 
   constructor() {
-    super(INICIAL, AiToolPropsSchema.partial());
+    super(Initial, AiToolPropsSchema.partial());
     this.#root = this.shadowRoot!;
   }
 
@@ -106,10 +106,10 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   }
 
   override onDisconnected(): void {
-    this.#soltarUrls();
+    this.#releaseUrls();
   }
 
-  #soltarUrls(): void {
+  #releaseUrls(): void {
     for (const u of this.#urls) URL.revokeObjectURL(u);
     this.#urls = [];
   }
@@ -125,12 +125,12 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   }
 
   #opciones(): Opciones {
-    return Object.fromEntries([...this.#caja!.querySelectorAll<AiCampo>('.opcion')].map((c) => [c.dataset['id']!, c.value]));
+    return Object.fromEntries([...this.#caja!.querySelectorAll<AiField>('.opcion')].map((c) => [c.dataset['id']!, c.value]));
   }
 
   #entrada(): Entrada | null {
-    if (this.#h.entrada === 'texto') return this.#q<AiCampo>('.entrada').value.trim() || null;
-    return this.#q<AiZona>('.entrada').files.at(-1)?.file ?? this.#grabado;
+    if (this.#h.entrada === 'texto') return this.#q<AiField>('.entrada').value.trim() || null;
+    return this.#q<AiZone>('.entrada').files.at(-1)?.file ?? this.#grabado;
   }
 
   #rotular(): void {
@@ -158,7 +158,7 @@ class IswcAiTool extends PropsElement<AiToolProps> {
     return crearNodo('div', { class: 'texto' }, crearNodo('p', {}, t), copiar ? crearNodo('iswc-copy-button', { value: t }) : null);
   }
 
-  #pintarSalida(s: Salida, e: Entrada): void {
+  #paintOutput(s: Salida, e: Entrada): void {
     const h = this.#h;
     const lista: HTMLElement[] = [];
     if (s.cajas && e instanceof Blob) lista.push(crearNodo('figure', { class: 'lienzo' }, crearNodo('img', { src: this.#url(e), alt: '' }), ...s.cajas.map((c) => this.#marca(c, !s.texto))));
@@ -193,7 +193,7 @@ class IswcAiTool extends PropsElement<AiToolProps> {
     this.#ocupada = true;
     boton.toggleAttribute('loading', true);
     resultado.replaceChildren();
-    this.#soltarUrls();
+    this.#releaseUrls();
     const inicio = performance.now();
     let salida: Salida | null = null;
     try {
@@ -201,16 +201,16 @@ class IswcAiTool extends PropsElement<AiToolProps> {
       salida = await ejecutar(h, e, this.#opciones(), (t) => resultado.replaceChildren(this.#texto(t, false)));
       // Cambiaron de herramienta a mitad: el resultado ya no tiene dónde pintarse, pero el evento sí vale.
       if (caja === this.#caja) {
-        this.#pintarSalida(salida, e);
+        this.#paintOutput(salida, e);
         estado.textContent = `Listo en ${((performance.now() - inicio) / 1000).toFixed(1)} s`;
       }
-      emit<AiToolResultadoDetalle>(this, 'iswc-ai-result', { herramienta: h.id, salida, entrada: e });
+      emit<AiToolResultDetail>(this, 'iswc-ai-result', { herramienta: h.id, salida, entrada: e });
     } catch (err) {
       estado.textContent = '';
       if (!pospuesta(err)) {
         const mensaje = motivo(err);
         if (caja === this.#caja) this.#fallar(mensaje);
-        emit<AiToolErrorDetalle>(this, 'iswc-ai-error', { herramienta: h.id, mensaje });
+        emit<AiToolErrorDetail>(this, 'iswc-ai-error', { herramienta: h.id, mensaje });
       }
     }
     this.#ocupada = false;
@@ -227,7 +227,7 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   }
 
   /** Un mensaje de la conversación, con su gráfico si trae serie. */
-  #mensaje(m: AiMensaje): HTMLElement {
+  #mensaje(m: AiMessage): HTMLElement {
     const articulo = crearNodo('article', { class: 'mensaje', part: 'mensaje', 'data-rol': m.rol });
     if (m.texto) articulo.appendChild(crearNodo('p', { class: 'frase' }, m.texto));
     if (m.series.length && this.props.grafico !== 'ninguno') {
@@ -237,7 +237,7 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   }
 
   /** Pinta la conversación (y el estado de «pensando» si la app todavía no ha respondido). */
-  #pintarMensajes(): void {
+  #paintMessages(): void {
     const hilos = this.#caja?.querySelector('.hilos');
     if (!hilos) return;
     if (!this.#mensajes.length) {
@@ -251,12 +251,12 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   }
 
   /** Agrega un mensaje a la conversación: lo pinta y lo guarda en la base de datos del navegador. */
-  async #añadir(rol: 'persona' | 'asistente', texto: string, series: AiSerie[] = []): Promise<void> {
-    const mensaje: AiMensaje = { id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, rol, texto, series, fecha: Date.now() };
+  async #añadir(rol: 'persona' | 'asistente', texto: string, series: AiSeries[] = []): Promise<void> {
+    const mensaje: AiMessage = { id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, rol, texto, series, fecha: Date.now() };
     this.#mensajes = [...this.#mensajes, mensaje];
-    this.#pintarMensajes();
+    this.#paintMessages();
     try {
-      await guardarMensaje(this.props.base, this.props.clave, mensaje);
+      await saveMessage(this.props.base, this.props.clave, mensaje);
     } catch (err) {
       console.error('[iswc-ai-tool] no se pudo guardar el mensaje', err);
     }
@@ -265,10 +265,10 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   /** Lee la conversación guardada en la base de datos del navegador. */
   async #cargar(): Promise<void> {
     try {
-      const mensajes = await listarMensajes(this.props.base, this.props.clave);
+      const mensajes = await listMessages(this.props.base, this.props.clave);
       if (!mensajes.length) return;
       this.#mensajes = mensajes;
-      this.#pintarMensajes();
+      this.#paintMessages();
     } catch (err) {
       console.error('[iswc-ai-tool] no se pudo leer la conversación', err);
     }
@@ -276,24 +276,24 @@ class IswcAiTool extends PropsElement<AiToolProps> {
 
   /** La pregunta que se hace: la guarda en la conversación y pide la respuesta. */
   async #preguntar(): Promise<void> {
-    const campo = this.#caja?.querySelector<AiCampo>('.pregunta');
+    const campo = this.#caja?.querySelector<AiField>('.pregunta');
     if (!campo) return;
     const pregunta = (campo.value ?? '').trim();
     if (!pregunta) return;
     campo.value = '';
     await this.#añadir('persona', pregunta);
     if (this.props.modo === 'app') {
-      this.#preguntaActual = pregunta;
+      this.#questionCurrent = pregunta;
       this.#esperando = true;
-      this.#pintarMensajes();
-      emit<AiToolPreguntaDetalle>(this, 'iswc-ai-pregunta', { pregunta });
+      this.#paintMessages();
+      emit<AiToolQuestionDetail>(this, 'iswc-ai-pregunta', { pregunta });
       return;
     }
-    await this.#responderConHerramienta(pregunta);
+    await this.#answerWithTool(pregunta);
   }
 
   /** La respuesta de la herramienta local: su texto y, si la trae, su serie (el gráfico). */
-  async #responderConHerramienta(pregunta: string): Promise<void> {
+  async #answerWithTool(pregunta: string): Promise<void> {
     const h = this.#h;
     if (h.entrada !== 'texto') {
       await this.#añadir('asistente', this.t('iaSinTexto'));
@@ -304,12 +304,12 @@ class IswcAiTool extends PropsElement<AiToolProps> {
       const series = (salida.barras ?? []).map((b) => ({ etiqueta: b.etiqueta, valor: Number(b.valor) || 0 }));
       const texto = salida.texto ?? '';
       await this.#añadir('asistente', texto, series);
-      emit<AiToolRespuestaDetalle>(this, 'iswc-ai-answer', { pregunta, texto, series });
-      emit<AiToolResultadoDetalle>(this, 'iswc-ai-result', { herramienta: h.id, salida, entrada: pregunta });
+      emit<AiToolResponseDetail>(this, 'iswc-ai-answer', { pregunta, texto, series });
+      emit<AiToolResultDetail>(this, 'iswc-ai-result', { herramienta: h.id, salida, entrada: pregunta });
     } catch (err) {
       const mensaje = motivo(err);
       await this.#añadir('asistente', mensaje);
-      emit<AiToolErrorDetalle>(this, 'iswc-ai-error', { herramienta: h.id, mensaje });
+      emit<AiToolErrorDetail>(this, 'iswc-ai-error', { herramienta: h.id, mensaje });
     }
   }
 
@@ -317,13 +317,21 @@ class IswcAiTool extends PropsElement<AiToolProps> {
    * La respuesta de la app: la pintan en la conversación con su gráfico. Es lo que llama la app cuando
    * escucha `iswc-ai-pregunta`.
    */
-  async responder(detalle: { texto: string; series?: AiSerie[] }): Promise<void> {
-    const pregunta = this.#preguntaActual;
+  /**
+   * @deprecated Renombrado a `answer` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
+  get responder(): typeof this.answer {
+    return this.answer.bind(this);
+  }
+
+  async answer(detalle: { texto: string; series?: AiSeries[] }): Promise<void> {
+    const pregunta = this.#questionCurrent;
     const series = detalle.series ?? [];
-    this.#preguntaActual = '';
+    this.#questionCurrent = '';
     this.#esperando = false;
     await this.#añadir('asistente', detalle.texto, series);
-    emit<AiToolRespuestaDetalle>(this, 'iswc-ai-answer', { pregunta, texto: detalle.texto, series });
+    emit<AiToolResponseDetail>(this, 'iswc-ai-answer', { pregunta, texto: detalle.texto, series });
   }
 
   /** Abre el panel de conversación (y relee la conversación guardada). */
@@ -338,7 +346,7 @@ class IswcAiTool extends PropsElement<AiToolProps> {
   }
 
   /** El panel: el botón de IA y la conversación, con el gráfico de cada respuesta. */
-  #construirPanel(): HTMLElement {
+  #buildPanel(): HTMLElement {
     const boton = crearNodo('iswc-button', { class: 'abrir', part: 'abrir', color: 'brand', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
       crearNodo('iswc-icon', { slot: 'start', icon: 'mdi:creation' }), this.t('iaAbrir'));
     const cajon = crearNodo('iswc-drawer', { class: 'cajon', part: 'panel', placement: 'end', size: '26em', label: this.#titulo() },
@@ -350,14 +358,14 @@ class IswcAiTool extends PropsElement<AiToolProps> {
     boton.addEventListener('iswc-click', () => this.abrir());
     cajon.addEventListener('iswc-show', () => boton.setAttribute('aria-expanded', 'true'));
     cajon.addEventListener('iswc-hide', () => boton.setAttribute('aria-expanded', 'false'));
-    const campo = caja.querySelector<AiCampo>('.pregunta');
+    const campo = caja.querySelector<AiField>('.pregunta');
     campo?.addEventListener('iswc-enter', () => void this.#preguntar());
     caja.querySelector('.enviar')?.addEventListener('iswc-click', () => void this.#preguntar());
     return caja;
   }
 
   #construir(h: Herramienta, texto: string): HTMLElement {
-    const sinGpu = h.gpu && !('gpu' in navigator);
+    const withoutGpu = h.gpu && !('gpu' in navigator);
     const caja = crearNodo('section', { class: 'ia', part: 'herramienta', 'data-entrada': h.entrada },
       crearNodo('header', {},
         crearNodo('iswc-icon', { class: 'icono', icon: h.icono }),
@@ -367,11 +375,11 @@ class IswcAiTool extends PropsElement<AiToolProps> {
         ? crearNodo('iswc-textarea', { class: 'entrada', rows: 4, 'aria-label': h.nombre, value: texto || h.ejemplo || '' })
         : crearNodo('iswc-dropzone', { class: 'entrada', 'max-files': 1, accept: h.entrada === 'imagen' ? 'image/*' : 'audio/*,video/webm' }),
       h.entrada === 'audio' ? crearNodo('iswc-media-recorder', { class: 'grabar', source: 'mic' }) : null,
-      h.opciones?.length ? crearNodo('div', { class: 'opciones' }, ...h.opciones.map(campoDeOpcion)) : null,
+      h.opciones?.length ? crearNodo('div', { class: 'opciones' }, ...h.opciones.map(OptionField)) : null,
       h.aviso ? aviso('brand', h.aviso) : null,
-      sinGpu ? aviso('warning', 'Este navegador no tiene WebGPU, que esta herramienta necesita.') : null,
+      withoutGpu ? aviso('warning', 'Este navegador no tiene WebGPU, que esta herramienta necesita.') : null,
       crearNodo('div', { class: 'accion' },
-        crearNodo('iswc-button', { class: 'correr', color: 'brand', disabled: !!sinGpu }, 'Ejecutar'),
+        crearNodo('iswc-button', { class: 'correr', color: 'brand', disabled: !!withoutGpu }, 'Ejecutar'),
         crearNodo('span', { class: 'estado', role: 'status' })),
       crearNodo('iswc-callout', { class: 'error', color: 'danger', hidden: true }),
       crearNodo('div', { class: 'resultado', part: 'resultado', 'aria-live': 'polite' }));
@@ -385,20 +393,20 @@ class IswcAiTool extends PropsElement<AiToolProps> {
 
   protected override pintar(): void {
     const { herramienta: id, texto, variant, panel, titulo, grafico, modo, base, clave } = this.props;
-    const firma = `${id}\n${texto}\n${panel}\n${titulo}\n${grafico}\n${modo}\n${base}\n${clave}`;
-    if (this.#caja && firma !== this.#pintada) {
+    const signature = `${id}\n${texto}\n${panel}\n${titulo}\n${grafico}\n${modo}\n${base}\n${clave}`;
+    if (this.#caja && signature !== this.#pintada) {
       this.#caja.remove();
       this.#caja = null;
     }
     if (!this.#caja) {
-      this.#soltarUrls();
+      this.#releaseUrls();
       this.#grabado = null;
       this.#h = herramienta(id);
-      this.#pintada = firma;
-      this.#caja = panel ? this.#construirPanel() : this.#construir(this.#h, texto);
+      this.#pintada = signature;
+      this.#caja = panel ? this.#buildPanel() : this.#construir(this.#h, texto);
       this.#root.append(this.#caja);
       if (panel) {
-        this.#pintarMensajes();
+        this.#paintMessages();
         void this.#cargar();
       } else {
         this.#rotular();

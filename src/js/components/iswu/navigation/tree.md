@@ -129,7 +129,7 @@ el.addEventListener('iswc-tree-toggle', (e) => {
 | --- | --- |
 | `focus()` | Método público declarado. |
 | `ordenGuardado()` | El orden guardado en la base de datos del navegador (`null` si no hay). |
-| `borrarOrdenGuardado()` | Borra el orden guardado de este árbol. |
+| `deleteOrderSaved()` | Borra el orden guardado de este árbol. |
 
 Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en dependencia base.
 

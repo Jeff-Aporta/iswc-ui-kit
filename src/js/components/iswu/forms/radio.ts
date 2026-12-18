@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setOptionalAttr, INTENT, DEFAULT_INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import { type RadioEventos } from './schemas.ts';
+import { type RadiusEvents } from './schemas.ts';
 
 /**
  * <iswc-radio> — Opción de radio. NO es form-associated a propósito: el valor lo
@@ -43,7 +43,7 @@ import { type RadioEventos } from './schemas.ts';
 
   class IswcRadio extends IswcReactive {
     static override tag = 'iswc-radio';
-    declare static events: RadioEventos;
+    declare static events: RadiusEvents;
     static override css = css;
 
     static override observed = [...OBSERVED, 'accent'];

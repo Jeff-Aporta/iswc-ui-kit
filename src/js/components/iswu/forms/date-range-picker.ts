@@ -11,10 +11,10 @@ import {
   startOfMonth,
   toISO,
 } from './utils/date-utils.js';
-import { limiteInferior, limiteSuperior, mesAncla, mesesDelRango } from './utils/month-range.js';
+import { limitLower, limitUpper, monthAnchor, RangeMonths } from './utils/month-range.js';
 import './date-picker.js';
 import css from 'iswc:css';
-import { type DateRangePickerEventos } from './schemas.ts';
+import { type DateRangePickerEvents } from './schemas.ts';
 
 /**
  * <iswc-date-range-picker> — Rango de fechas en UN scroll continuo.
@@ -133,11 +133,11 @@ import { type DateRangePickerEventos } from './schemas.ts';
   }
 
   /** Un mes del rango, con su seccion en el DOM. */
-type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElement; picker: HTMLElement | null; }
+type Section = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElement; picker: HTMLElement | null; }
 
   class IswcDateRangePicker extends IswcElement {
     static override tag = 'iswc-date-range-picker';
-    declare static events: DateRangePickerEventos;
+    declare static events: DateRangePickerEvents;
     static override css = css;
     static override deps = ['iswc-button'];
 
@@ -147,12 +147,12 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
     #presets!: HTMLElement;
     #scroll!: HTMLElement;
     #months!: HTMLElement;
-    #secciones = new Map<string, Seccion>();
+    #secciones = new Map<string, Section>();
     #observador: IntersectionObserver | null = null;
     /** Mes al que se desplaza el scroll (yyyy-mm). */
     #anchor = '';
     /** Mes que se ve arriba del scroll (yyyy-mm). */
-    #mesVisible = '';
+    #monthVisible = '';
     /** El ancla ya se alineo con el alto real de los meses. */
     #alineado = false;
     #rafScroll = 0;
@@ -175,14 +175,14 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       solicitarRender: (): void => {
         this.#renderShortcuts();
         this.#markActiveShortcut();
-        this.#renderEncabezados();
+        this.#renderHeaders();
       },
     };
 
     override onConnected(): void {
       this.dataset.orientation = this.orientation;
       this.#anchor = this.#anchorFromState();
-      this.#renderMeses();
+      this.#renderMonths();
       this.#renderShortcuts();
       this.#sync();
       observarIdioma(this.#idioma, true);
@@ -201,9 +201,9 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
         this.dataset.orientation = this.orientation;
         this.#observador?.disconnect();
         this.#observador = null;
-        this.#renderMeses();
+        this.#renderMonths();
       }
-      if (name === 'min' || name === 'max' || name === 'month') this.#renderMeses();
+      if (name === 'min' || name === 'max' || name === 'month') this.#renderMonths();
       if (name === 'shortcuts' || name === 'locale') this.#renderShortcuts();
       this.#sync();
     }
@@ -217,11 +217,11 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
     get end(): string | null { return this.#parts()[1]; }
 
     /** Limite inferior del rango (ISO). Por defecto: 12 meses atras. */
-    get min(): string { return this.#limiteMin(); }
+    get min(): string { return this.#limitMin(); }
     set min(v: string | null) { v ? this.setAttribute('min', v) : this.removeAttribute('min'); }
 
     /** Limite superior del rango (ISO). Por defecto: 12 meses adelante. */
-    get max(): string { return this.#limiteMax(); }
+    get max(): string { return this.#limitMax(); }
     set max(v: string | null) { v ? this.setAttribute('max', v) : this.removeAttribute('max'); }
 
     /** Direccion del scroll: vertical (por defecto) u horizontal. */
@@ -267,41 +267,41 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
     }
 
     /** Primer dia del rango: el atributo `min` o, por defecto, hace 12 meses. */
-    #limiteMin(): string {
-      return limiteInferior(this.getAttribute('min'));
+    #limitMin(): string {
+      return limitLower(this.getAttribute('min'));
     }
 
     /** Ultimo dia del rango: el atributo `max` o, por defecto, dentro de 12 meses. */
-    #limiteMax(): string {
-      return limiteSuperior(this.getAttribute('max'));
+    #limitMax(): string {
+      return limitUpper(this.getAttribute('max'));
     }
 
     /** Primer mes visible (`yyyy-mm`). */
-    #primerMes(): string {
-      const d = parseISO(this.#limiteMin());
+    #firstMonth(): string {
+      const d = parseISO(this.#limitMin());
       return monthKey(d || startOfMonth(new Date()));
     }
 
     /** Ultimo mes visible (`yyyy-mm`). */
-    #ultimoMes(): string {
-      const d = parseISO(this.#limiteMax());
+    #lastMonth(): string {
+      const d = parseISO(this.#limitMax());
       return monthKey(d || startOfMonth(new Date()));
     }
 
     /** Lista de meses visibles, del primero al ultimo. */
-    #listaMeses(): string[] {
-      return mesesDelRango(this.getAttribute('min'), this.getAttribute('max'));
+    #listMonths(): string[] {
+      return RangeMonths(this.getAttribute('min'), this.getAttribute('max'));
     }
 
     #anchorFromState(): string {
-      return mesAncla(this.value, this.getAttribute('month'));
+      return monthAnchor(this.value, this.getAttribute('month'));
     }
 
     /* ── Interno: el DOM de los meses ─────────────────────────────────── */
 
-    #renderMeses(): void {
+    #renderMonths(): void {
       this.#alineado = false;
-      const lista = this.#listaMeses();
+      const lista = this.#listMonths();
       const idioma = this.locale ?? '';
       const meses = lista.map((key: string) => {
         const d = parseISO(`${key}-01`);
@@ -311,12 +311,12 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       });
 
       const nodos: Node[] = [];
-      const nuevas = new Map<string, Seccion>();
-      let anioPrevio = -1;
+      const nuevas = new Map<string, Section>();
+      let previousYear = -1;
       for (const mes of meses) {
-        if (mes.year !== anioPrevio) {
-          anioPrevio = mes.year;
-          nodos.push(this.#separadorAnio(mes.year));
+        if (mes.year !== previousYear) {
+          previousYear = mes.year;
+          nodos.push(this.#separatorYear(mes.year));
         }
         const sec = this.#seccion(mes.key);
         sec.head.textContent = `${mes.etiqueta} ${mes.year}`;
@@ -337,7 +337,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       this.#sync();
     }
 
-    #separadorAnio(year: number): HTMLElement {
+    #separatorYear(year: number): HTMLElement {
       const sep = document.createElement('div');
       sep.className = 'year-sep';
       sep.setAttribute('part', 'year-separator');
@@ -353,7 +353,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
     }
 
     /** Crea (o reutiliza) la seccion de un mes. */
-    #seccion(key: string): Seccion {
+    #seccion(key: string): Section {
       const existente = this.#secciones.get(key);
       if (existente) return existente;
       const el = document.createElement('section');
@@ -370,7 +370,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
     }
 
     /** Vuelve a pintar los encabezados (cambio de idioma). */
-    #renderEncabezados(): void {
+    #renderHeaders(): void {
       const idioma = this.locale ?? '';
       for (const sec of this.#secciones.values()) {
         const d = parseISO(`${sec.key}-01`);
@@ -388,7 +388,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       const horizontal = this.orientation === 'horizontal';
       this.#observador = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
         for (const entry of entries) {
-          const sec = this.#seccionDe(entry.target as HTMLElement);
+          const sec = this.#sectionOf(entry.target as HTMLElement);
           if (!sec) continue;
           if (entry.isIntersecting) this.#montar(sec);
           else this.#desmontar(sec);
@@ -400,7 +400,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       for (const sec of this.#secciones.values()) this.#observador.observe(sec.el);
     }
 
-    #seccionDe(el: HTMLElement): Seccion | undefined {
+    #sectionOf(el: HTMLElement): Section | undefined {
       for (const sec of this.#secciones.values()) {
         if (sec.el === el) return sec;
       }
@@ -408,7 +408,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
     }
 
     /** Monta el calendario de un mes (carga perezosa). */
-    #montar(sec: Seccion): void {
+    #montar(sec: Section): void {
       if (sec.picker) return;
       const picker = document.createElement('iswc-date-picker');
       picker.setAttribute('mode', 'range');
@@ -427,11 +427,11 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       sec.picker = picker;
       sec.body.appendChild(picker);
       this.#syncPicker(picker, sec.key);
-      this.#medirAlto();
+      this.#measureHeight();
     }
 
     /** Desmonta el calendario de un mes (el mes sigue occupying su sitio). */
-    #desmontar(sec: Seccion): void {
+    #desmontar(sec: Section): void {
       if (!sec.picker) return;
       sec.picker.remove();
       sec.picker = null;
@@ -443,9 +443,9 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
      * El alto va al host (asi lo heredan el scroll y los meses) y, la primera
      * vez, se vuelve a alinear el ancla: hasta medir, el mes se desplaza mal.
      */
-    #medirAlto(): void {
+    #measureHeight(): void {
       requestAnimationFrame(() => {
-        const sec = [...this.#secciones.values()].find((s: Seccion) => s.picker);
+        const sec = [...this.#secciones.values()].find((s: Section) => s.picker);
         if (!sec) return;
         const alto = sec.el.offsetHeight;
         if (!alto) return;
@@ -465,8 +465,8 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       const value = this.value;
       if (value) picker.setAttribute('value', value);
       else picker.removeAttribute('value');
-      picker.setAttribute('min', this.#limiteMin());
-      picker.setAttribute('max', this.#limiteMax());
+      picker.setAttribute('min', this.#limitMin());
+      picker.setAttribute('max', this.#limitMax());
       for (const name of MIRRORED) {
         const v = this.getAttribute(name);
         if (v == null) picker.removeAttribute(name);
@@ -478,12 +478,12 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       for (const sec of this.#secciones.values()) {
         if (sec.picker) this.#syncPicker(sec.picker, sec.key);
       }
-      this.#pintarRango();
+      this.#paintRange();
       this.#markActiveShortcut();
     }
 
     /** Marca los meses que toca el rango: la banda se ve continua. */
-    #pintarRango(): void {
+    #paintRange(): void {
       const [start, end] = this.#parts();
       const desde = start ?? null;
       const hasta = end ?? null;
@@ -504,12 +504,12 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
       if (this.#rafScroll) return;
       this.#rafScroll = requestAnimationFrame(() => {
         this.#rafScroll = 0;
-        this.#avisarMesVisible();
+        this.#notifyMonthVisible();
       });
     };
 
     /** El mes que queda pegado arriba del scroll (para `iswc-month-change`). */
-    #avisarMesVisible(): void {
+    #notifyMonthVisible(): void {
       const horizontal = this.orientation === 'horizontal';
       const pos = horizontal ? this.#scroll.scrollLeft : this.#scroll.scrollTop;
       let visible = '';
@@ -518,9 +518,9 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
         if (inicio <= pos + 1) visible = sec.key;
         else break;
       }
-      if (!visible) visible = this.#primerMes();
-      if (visible === this.#mesVisible) return;
-      this.#mesVisible = visible;
+      if (!visible) visible = this.#firstMonth();
+      if (visible === this.#monthVisible) return;
+      this.#monthVisible = visible;
       emit(this, 'iswc-month-change', { month: visible });
     }
 
@@ -538,7 +538,7 @@ type Seccion = { key: string; el: HTMLElement; head: HTMLElement; body: HTMLElem
             [horizontal ? 'left' : 'top']: destino,
             behavior,
           });
-          this.#mesVisible = this.#anchor;
+          this.#monthVisible = this.#anchor;
         });
       });
     }

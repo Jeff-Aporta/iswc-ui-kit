@@ -14,7 +14,7 @@ import { type OverlapReason, type PriceMode, type PriceScope, type ShiftPriceOve
 export const DEFAULT_BASE = 'iswc-shift-prices';
 
 /** Los minutos de un dia. */
-export const MINUTOS_DIA = 1440;
+export const MINUTES_DAY = 1440;
 
 /** El contexto en el que se mira si una regla aplica (el turno y la hora). */
 export type PriceContext = { /** El turno que se esta cobrando (vacio = ninguno). */ shift: string; /** La hora (`HH:MM`) que se esta cobrando (vacia = ninguna). */ time: string; };
@@ -62,17 +62,17 @@ export function bandRanges(start: unknown, end: unknown): [number, number][] {
   const desde = minutesOf(start);
   const hasta = minutesOf(end);
   if (desde === null || hasta === null) return [];
-  if (desde === hasta) return [[0, MINUTOS_DIA]];
+  if (desde === hasta) return [[0, MINUTES_DAY]];
   if (desde < hasta) return [[desde, hasta]];
-  return [[desde, MINUTOS_DIA], [0, hasta]];
+  return [[desde, MINUTES_DAY], [0, hasta]];
 }
 
 /** `true` cuando las dos franjas se tocan (alguna hora cae en las dos). */
 export function bandsOverlap(a: ShiftPriceRule, b: ShiftPriceRule): boolean {
   const una = bandRanges(a.start, a.end);
-  const otra = bandRanges(b.start, b.end);
-  if (!una.length || !otra.length) return false;
-  return una.some(([ini1, fin1]) => otra.some(([ini2, fin2]) => ini1 < fin2 && ini2 < fin1));
+  const other = bandRanges(b.start, b.end);
+  if (!una.length || !other.length) return false;
+  return una.some(([ini1, fin1]) => other.some(([ini2, fin2]) => ini1 < fin2 && ini2 < fin1));
 }
 
 /** La lista limpia de reglas (lo que entrega el consumidor se normaliza aqui). */
@@ -84,10 +84,10 @@ export function normalizeRules(list: unknown): ShiftPriceRule[] {
     const item = raw as Record<string, unknown>;
     const id = texto(item['id']);
     if (!id) return;
-    const ambitoCrudo = texto(item['scope']).toLowerCase();
-    const modoCrudo = texto(item['mode']).toLowerCase();
-    const ambito: PriceScope = ambitoCrudo === 'band' || ambitoCrudo === 'franja' ? 'band' : 'shift';
-    const modo: PriceMode = modoCrudo === 'price' || modoCrudo === 'precio' ? 'price' : 'discount';
+    const scopeRaw = texto(item['scope']).toLowerCase();
+    const modeRaw = texto(item['mode']).toLowerCase();
+    const ambito: PriceScope = scopeRaw === 'band' || scopeRaw === 'franja' ? 'band' : 'shift';
+    const modo: PriceMode = modeRaw === 'price' || modeRaw === 'precio' ? 'price' : 'discount';
     const inicio = texto(item['start']);
     const fin = texto(item['end']);
     const regla: ShiftPriceRule = {
@@ -120,9 +120,9 @@ export function ruleMatches(rule: ShiftPriceRule, shift: string, time: string): 
     return shift === rule.shift;
   }
   if (rule.shift && shift && rule.shift !== shift) return false;
-  const momento = minutesOf(time);
-  if (momento === null) return false;
-  return bandRanges(rule.start, rule.end).some(([ini, fin]) => momento >= ini && momento < fin);
+  const moment = minutesOf(time);
+  if (moment === null) return false;
+  return bandRanges(rule.start, rule.end).some(([ini, fin]) => moment >= ini && moment < fin);
 }
 
 /**

@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import { type ContextMenuEventos } from './schemas.ts';
+import { type ContextMenuEvents } from './schemas.ts';
 
 /**
  * <iswc-context-menu> — Menú emergente anclado al clic derecho del ratón sobre
@@ -40,7 +40,7 @@ import { type ContextMenuEventos } from './schemas.ts';
 
   class IswcContextMenu extends IswcElement {
     static override tag = 'iswc-context-menu';
-    declare static events: ContextMenuEventos;
+    declare static events: ContextMenuEvents;
     static override css = css;
     static override observed = OBSERVED;
 

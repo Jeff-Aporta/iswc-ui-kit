@@ -2,7 +2,7 @@
 import { applyToneRamp, isCssColorValue, DEFAULT_BUTTON_SHAPE, normalizeButtonShape, DEFAULT_INTENT, ensureDefaultColor } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { type ButtonEventos } from './schemas.ts';
+import { type ButtonEvents } from './schemas.ts';
 
 /**
  * <iswc-button> — Web Component (vanilla).
@@ -138,7 +138,7 @@ import { type ButtonEventos } from './schemas.ts';
   const TABINDEX = "tabindex";
 
   /** Textos del anuncio de carga en español; otro idioma los pide a `core/localize` (solo entonces se descarga). */
-  const TEXTOS = { estadoCargando: 'Cargando', listo: 'Listo' } as const;
+  const Texts = { estadoCargando: 'Cargando', listo: 'Listo' } as const;
   let localize: Promise<typeof import('@jeff-aporta/iswc-base/core/localize.min.mjs')> | null = null;
 
   // Sobre el molde, no `IswcReactive`/`IswcFormControl`: el botón es la pieza más usada del kit y su cierre no puede
@@ -146,7 +146,7 @@ import { type ButtonEventos } from './schemas.ts';
   // `IswcFormControl` emitiría su propio `iswc-invalid` ({ message }) además del del botón ({ originalEvent, … }).
   class IswcButton extends IswcElement {
     static override tag = 'iswc-button';
-    declare static events: ButtonEventos;
+    declare static events: ButtonEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: "open", delegatesFocus: true };
     static override deps = ['iswc-icon'];
@@ -177,7 +177,7 @@ import { type ButtonEventos } from './schemas.ts';
     #rootEl!: HTMLElement;       // shadow root first child wrapper
     #wired = false; // idem-potente: re-registrar listeners de eventos
     /** Nombre accesible puesto por el componente (el de la etiqueta visible se oculta al cargar). */
-    #nombreFallback = '';
+    #nameFallback = '';
     /** Último `tabindex` que el autor puso en el host: el que se reenvía al <button> interno. */
     #tabindex: string | null = null;
     /** Marca la retirada del `tabindex` del host (la hacemos nosotros: no invalida el valor reenviado). */
@@ -204,7 +204,7 @@ import { type ButtonEventos } from './schemas.ts';
       shadow.querySelectorAll<HTMLSlotElement>("slot").forEach(slot => {
         slot.addEventListener("slotchange", () => {
           this.#updateIconOnly();
-          this.#nombreAccesible();
+          this.#nameAccessible();
         });
       });
     }
@@ -463,7 +463,7 @@ import { type ButtonEventos } from './schemas.ts';
         else b.setAttribute(attr, v);
       }
 
-      this.#nombreAccesible();
+      this.#nameAccessible();
     }
 
     /**
@@ -472,27 +472,27 @@ import { type ButtonEventos } from './schemas.ts';
      * y el boton se queda sin nombre (axe:button-name): se hereda del host
      * (aria-label/title) y, si no hay, del texto de la etiqueta.
      */
-    #nombreAccesible(): void {
+    #nameAccessible(): void {
       const b = this.#btn;
       if (!b) return;
       const aria = (b.getAttribute("aria-label") || "").trim();
       const titulo = (b.getAttribute("title") || "").trim();
       if (titulo) return;
-      if (aria && aria !== this.#nombreFallback) return;
+      if (aria && aria !== this.#nameFallback) return;
       if (!this.hasAttribute("loading")) {
-        if (this.#nombreFallback) {
+        if (this.#nameFallback) {
           b.removeAttribute("aria-label");
-          this.#nombreFallback = "";
+          this.#nameFallback = "";
         }
         return;
       }
-      const nombre = this.#textoEtiqueta() || TEXTOS.estadoCargando;
+      const nombre = this.#textLabel() || Texts.estadoCargando;
       b.setAttribute("aria-label", nombre);
-      this.#nombreFallback = nombre;
+      this.#nameFallback = nombre;
     }
 
     /** El texto de la etiqueta (el slot por defecto) tal como lo ve el autor. */
-    #textoEtiqueta(): string {
+    #textLabel(): string {
       const slot = this.shadowRoot?.querySelector<HTMLSlotElement>("slot:not([name])");
       if (!slot) return "";
       let texto = "";
@@ -532,7 +532,7 @@ import { type ButtonEventos } from './schemas.ts';
      * una rejilla de cientos de botones esos dos `iswc-icon` eran un tercio del
      * costo de crear cada instancia.
      */
-    #iconoPerezoso(part: string, icon: string): void {
+    #iconLazy(part: string, icon: string): void {
       const caja = this.shadowRoot?.querySelector<HTMLElement>(`[part="${part}"]`);
       if (!caja || caja.firstElementChild) return;
       const i = document.createElement("iswc-icon");
@@ -541,7 +541,7 @@ import { type ButtonEventos } from './schemas.ts';
     }
 
     #syncCaret() {
-      if (this.hasAttribute("with-caret")) this.#iconoPerezoso("caret", "mdi:chevron-down");
+      if (this.hasAttribute("with-caret")) this.#iconLazy("caret", "mdi:chevron-down");
     }
 
     #updateIconOnly() {
@@ -570,20 +570,20 @@ import { type ButtonEventos } from './schemas.ts';
     }
 
     /** Escribe el anuncio en el idioma heredado; en español sin cargar nada. */
-    #anunciar(sr: HTMLElement, clave: keyof typeof TEXTOS): void {
-      sr.textContent = TEXTOS[clave];
+    #anunciar(sr: HTMLElement, clave: keyof typeof Texts): void {
+      sr.textContent = Texts[clave];
       const lang = (this.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || navigator.language || 'es').toLowerCase();
       if (lang.startsWith('es')) return;
       localize ??= import('@jeff-aporta/iswc-base/core/localize.min.mjs');
       localize.then(async (m) => {
-        await m.cargarIdioma(lang);
-        if (sr.textContent === TEXTOS[clave]) sr.textContent = m.termino(lang, clave);
+        await m.loadLanguage(lang);
+        if (sr.textContent === Texts[clave]) sr.textContent = m.termino(lang, clave);
       }, () => {});
     }
 
     #updateLoadingState() {
       const loading = this.hasAttribute("loading");
-      if (loading) this.#iconoPerezoso("spinner", "mdi:loading");
+      if (loading) this.#iconLazy("spinner", "mdi:loading");
       this.#estado("loading", loading);
       this.toggleAttribute("data-state-loading", loading);
       this.#btn.setAttribute("aria-busy", String(loading));
@@ -598,7 +598,7 @@ import { type ButtonEventos } from './schemas.ts';
         this.#syncDisabled();
       }
       // La etiqueta visible se oculta al cargar: el nombre accesible se repara.
-      this.#nombreAccesible();
+      this.#nameAccessible();
     }
 
     /**

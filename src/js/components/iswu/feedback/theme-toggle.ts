@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import '../actions/check-icon-button.ts';
 import { findThemeContainer } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { guardarAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
-import { type IswcCheckIconButtonEvent, type ThemeChangeDetail, type ThemeName, type ThemeToggleEventos } from './schemas.ts';
+import { type IswcCheckIconButtonEvent, type ThemeChangeDetail, type ThemeName, type ThemeToggleEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -58,7 +58,7 @@ import css from 'iswc:css';
 
   class IswcThemeToggle extends IswcElement {
     static override tag = 'iswc-theme-toggle';
-    declare static events: ThemeToggleEventos;
+    declare static events: ThemeToggleEvents;
     static override css = css;
     static override observed = ['dark', 'scope'];
 

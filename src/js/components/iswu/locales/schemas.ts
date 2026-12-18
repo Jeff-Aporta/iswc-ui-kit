@@ -12,7 +12,7 @@ import { z } from 'zod';
  */
 
 /** Los tipos de nodo de la jerarquía: la cadena, la zona y el local. */
-export const TIPOS_LOCAL = ['cadena', 'zona', 'local'] as const;
+export const LOCAL_TYPES = ['cadena', 'zona', 'local'] as const;
 
 /**
  * Un nodo de la jerarquía de locales: la cadena, la zona o el local.
@@ -22,7 +22,7 @@ const LocalSchema = z.object({
   id: z.string(),
   nombre: z.string(),
   /** El tipo de nodo (cadena, zona o local). */
-  tipo: z.enum(TIPOS_LOCAL),
+  tipo: z.enum(LOCAL_TYPES),
   /** El id del padre en la jerarquía (cadena → zona → local). */
   padreId: z.string().optional(),
   /** El código del local (la sucursal). */
@@ -34,14 +34,14 @@ const LocalSchema = z.object({
   /** El detalle del alcance (nº de locales, módulos…). */
   datos: z.string().optional(),
 });
-export type Local = z.infer<typeof LocalSchema>;
+export type LocalBranch = z.infer<typeof LocalSchema>;
 
 /** Detalle de `iswc-branch-change`: el nodo elegido, su camino y su alcance. */
 const BranchChangeDetailSchema = z.object({
   /** El id del nodo elegido. */
   id: z.string(),
   /** El tipo del nodo elegido (cadena, zona o local). */
-  tipo: z.enum(TIPOS_LOCAL),
+  tipo: z.enum(LOCAL_TYPES),
   /** El nombre del nodo elegido. */
   nombre: z.string(),
   /** Los nombres del camino (raíz → nodo). */
@@ -54,4 +54,4 @@ const BranchChangeDetailSchema = z.object({
 export type BranchChangeDetail = z.infer<typeof BranchChangeDetailSchema>;
 
 /** Los eventos del componente (HOW-6): `declare static events` en la clase. */
-export type BranchSelectorEventos = { /** Los locales se cargaron: cuántos hay y de dónde salieron. */ 'iswc-branch-load': { total: number; origen: 'base' | 'propiedad' }; /** Se eligió un nodo (un local, una zona o una cadena). */ 'iswc-branch-change': BranchChangeDetail; };
+export type BranchSelectorEvents = { /** Los locales se cargaron: cuántos hay y de dónde salieron. */ 'iswc-branch-load': { total: number; origen: 'base' | 'propiedad' }; /** Se eligió un nodo (un local, una zona o una cadena). */ 'iswc-branch-change': BranchChangeDetail; };

@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import './button.js';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import css from 'iswc:css';
-import { type CheckIconButtonEventos } from './schemas.ts';
+import { type CheckIconButtonEvents } from './schemas.ts';
 
 /**
  * <iswc-check-icon-button> — botón icon-only con dos estados (unchecked / checked).
@@ -45,7 +45,7 @@ import { type CheckIconButtonEventos } from './schemas.ts';
 
   class IswcCheckIconButton extends IswcElement {
     static override tag = 'iswc-check-icon-button';
-    declare static events: CheckIconButtonEventos;
+    declare static events: CheckIconButtonEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
     static override observed = OBSERVED;

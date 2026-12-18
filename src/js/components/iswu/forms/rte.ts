@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/forms/rte.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { type RteCommandDef, type RteEventos } from './schemas.ts';
+import { type RteCommandDef, type RteEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -85,7 +85,7 @@ export function registerRteCommand(name: string, def: RteCommandDef): void {
 
   class IswcRte extends IswcElement {
     static override tag = 'iswc-rte';
-    declare static events: RteEventos;
+    declare static events: RteEvents;
     static override css = css;
     static override observed = OBSERVED;
 

@@ -12,8 +12,8 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, rel)).catch(() => null);
+const Root = Deno.cwd();
+const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(Root, rel)).catch(() => null);
 
 export default definirPruebas([
   {
@@ -23,12 +23,12 @@ export default definirPruebas([
       expect('el tag está en APP_TAGS', APP_TAGS.includes('iswc-seat-panel'), 'no está en APP_TAGS');
       expect('el tag tiene ruta publicada', RUTAS['iswc-seat-panel'] === 'js/components/iswu/layout/seat-panel', `ruta=${RUTAS['iswc-seat-panel']}`);
       for (const ext of ['ts', 'scss', 'md', 'json']) {
-        expect(`seat-panel.${ext}`, existsSync(join(RAIZ, 'src/js/components/iswu/layout', `seat-panel.${ext}`)), 'no existe');
+        expect(`seat-panel.${ext}`, existsSync(join(Root, 'src/js/components/iswu/layout', `seat-panel.${ext}`)), 'no existe');
       }
       const catalogo = await leer('view/demo/manifest.json');
       expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-seat-panel'), 'falta en view/demo/manifest.json');
       const schemas = await leer('src/js/components/iswu/layout/schemas.ts');
-      expect('el tipo de los eventos existe', (schemas ?? '').includes('SeatPanelEventos'), 'falta el tipo de los eventos');
+      expect('el tipo de los eventos existe', (schemas ?? '').includes('SeatPanelEvents'), 'falta el tipo de los eventos');
     },
   },
   {
@@ -52,7 +52,7 @@ export default definirPruebas([
     async correr({ expect }) {
       const ts = (await leer('src/js/components/iswu/layout/seat-panel.ts')) ?? '';
       expect('los garzones son botones', ts.includes('class="garzon"') && ts.includes('type="button"'), 'los garzones no son botones');
-      expect('el garzón que atiende la mesa va marcado', ts.includes("aria-pressed=${this.#mesa.garzonId === g.id"), 'no marca el garzón de la mesa');
+      expect('el garzón que atiende la mesa va marcado', ts.includes("aria-pressed=${this.#mesa.waiterId === g.id"), 'no marca el garzón de la mesa');
       expect('avisa del cambio de garzón', ts.includes("'iswc-seat-panel-garzon'"), 'no avisa del cambio de garzón');
       expect('los textos salen por t()', ts.includes("this.t('garzonesDe')"), 'los textos no salen por t()');
     },
@@ -67,7 +67,7 @@ export default definirPruebas([
       expect('la cuenta tiene su parte', ts.includes('part="cuenta"'), 'no hay parte de la cuenta');
       expect('el total tiene su parte', ts.includes('part="total"'), 'no hay parte del total');
       expect('la suma de la cuenta es la del carrito (no una copia)', ts.includes("from '../cart/utils/cart.js'"), 'no reusa las reglas del carrito');
-      expect('la cuenta se calcula con las reglas del carrito', ts.includes('importeDeLinea(') && ts.includes('calcularTotales('), 'no usa las reglas del carrito');
+      expect('la cuenta se calcula con las reglas del carrito', ts.includes('LineAmount(') && ts.includes('calculateTotals('), 'no usa las reglas del carrito');
       expect('el importe se formatea con la moneda', ts.includes("from '../forms/utils/money.js'"), 'no formatea el importe con el campo del kit');
     },
   },
@@ -81,7 +81,7 @@ export default definirPruebas([
       expect('declara la entidad de los comensales', ts.includes("plural: 'comensales'"), 'no declara la entidad de los comensales');
       expect('declara la entidad de las cuentas', ts.includes("plural: 'cuentas'"), 'no declara la entidad de las cuentas');
       expect('declara la entidad de los garzones', ts.includes("plural: 'garzones'"), 'no declara la entidad de los garzones');
-      expect('guarda la mesa en la base', ts.includes('motor.actualizar(ENTIDAD_MESAS.plural'), 'no guarda la mesa');
+      expect('guarda la mesa en la base', ts.includes('motor.actualizar(ENTITY_TABLES.plural'), 'no guarda la mesa');
       expect('no hay mocks sueltos', !ts.includes('localStorage.setItem') && !ts.includes('Math.random()'), 'hay datos sueltos que no son del motor');
     },
   },

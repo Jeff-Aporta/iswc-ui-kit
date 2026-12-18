@@ -5,13 +5,13 @@ import { z } from 'zod';
 /* ───────────────────────── Variables de la vista `admin-agentes` ───────────────────────── */
 
 /** Valores que DER sustituye en `{{nombre}}` (texto y atributos). Todos obligatorios. */
-export const VistaAdminAgentesVarsSchema = z.object({
+export const ViewAdminAgentsVarsSchema = z.object({
   app_nombre: z.string().min(1),
   app_id: z.string().min(1),
   api_base: z.string().min(1),
   titulo: z.string().min(1),
 });
-export type VistaAdminAgentesVars = z.infer<typeof VistaAdminAgentesVarsSchema>;
+export type ViewAdminAgentsVars = z.infer<typeof ViewAdminAgentsVarsSchema>;
 
 export const VariableDocSchema = z.object({
   nombre: z.string(),
@@ -22,7 +22,7 @@ export const VariableDocSchema = z.object({
 export type VariableDoc = z.infer<typeof VariableDocSchema>;
 
 /** Catálogo documentado de variables: la prueba exige que las `{{vars}}` del template estén aquí (y viceversa). */
-export const VARIABLES_ADMIN_AGENTES: readonly VariableDoc[] = [
+export const VARIABLES_ADMIN_AGENTS: readonly VariableDoc[] = [
   { nombre: 'app_nombre', requerida: true, descripcion: 'Nombre visible de la app cuyo administrador se muestra.', ejemplo: 'Muestralo API' },
   { nombre: 'app_id', requerida: true, descripcion: 'Identificador de la app (`?app=` del EP de datos).', ejemplo: 'muestralo-api' },
   { nombre: 'api_base', requerida: true, descripcion: 'URL base de la API de esa misma app (sin barra final).', ejemplo: 'https://api.ejemplo.com' },
@@ -54,8 +54,8 @@ export const VigilanteSchema = z.object({
   app: z.string(),
   /** Epoch ms de la última pasada (0 si nunca ha pasado). */
   ultimo: z.number(),
-  ventanaMs: z.number(),
-  ventanaMin: z.number(),
+  windowMs: z.number(),
+  windowMin: z.number(),
   hallazgos: z.number(),
   escalon: z.number(),
   /** Epoch ms de la próxima pasada (0 si aún no hay). */
@@ -65,9 +65,9 @@ export const VigilanteSchema = z.object({
   faltanMin: z.number().nullable(),
   /** 0..1 de la ventana ya consumida. */
   progreso: z.number(),
-  ventanaProximaMs: z.number(),
-  ventanaProximaMin: z.number(),
-  ventanaSube: z.boolean(),
+  nextWindowMs: z.number(),
+  nextWindowMin: z.number(),
+  windowUp: z.boolean(),
   pendiente: z.boolean(),
   lineas: z.array(VigilanteLineaSchema),
   origen: z.enum(['vigilante-aux', 'registro', 'ninguno']),
@@ -78,7 +78,7 @@ export type Vigilante = z.infer<typeof VigilanteSchema>;
 
 export const AdminEstadoSchema = z.object({
   ultimo: z.number(),
-  enReposo: z.boolean(),
+  inRest: z.boolean(),
   minutos: z.number().nullable(),
 });
 export type AdminEstado = z.infer<typeof AdminEstadoSchema>;
@@ -117,5 +117,5 @@ export type AdminJson = z.infer<typeof AdminJsonSchema>;
 
 /* ───────────────────────── Validación de templates (prueba) ───────────────────────── */
 
-export const EscenarioDemoSchema = z.enum(['ok', 'vacio', 'error', 'sin-sesion', 'retrasado', 'sin-admin']);
-export type EscenarioDemo = z.infer<typeof EscenarioDemoSchema>;
+export const ScenarioDemoSchema = z.enum(['ok', 'vacio', 'error', 'sin-sesion', 'retrasado', 'sin-admin']);
+export type ScenarioDemo = z.infer<typeof ScenarioDemoSchema>;

@@ -18,14 +18,14 @@
  * Aquí vive también la lógica pura (la que se prueba sin navegador): qué reserva sigue viva, qué evento
  * pinta el calendario y qué mesas quedan reservadas en una fecha.
  */
-import { motorDer } from '../../../../base/der-browser.js';
-import { type CalEvent, type Reserva } from '../schemas.ts';
+import { engineDer } from '../../../../base/der-browser.js';
+import { type CalEvent, type Reservation } from '../schemas.ts';
 
 /** Los estados que ANNULAN la reserva: una mesa anulada no queda reservada. */
-export const ESTADOS_ANULADOS = ['cancelada', 'cancelado', 'anulada', 'anulado'];
+export const STATES_VOIDED = ['cancelada', 'cancelado', 'anulada', 'anulado'];
 
 /** Las columnas de la fila de una reserva. */
-const COLUMNAS = {
+const Columns = {
   id: { type: 'string', pk: true, length: 40 },
   fecha: { type: 'string', length: 10 },
   hora: { type: 'string', length: 5 },
@@ -38,18 +38,18 @@ const COLUMNAS = {
 };
 
 /** La entidad DER de las reservas. */
-export const ENTIDADES_RESERVAS = [
-  { plural: 'reservas', singular: 'reserva', schema: { columns: { ...COLUMNAS } } },
+export const ENTITIES_RESERVATIONS = [
+  { plural: 'reservas', singular: 'reserva', schema: { columns: { ...Columns } } },
 ];
 
 /** La reserva sigue viva (no está anulada): su mesa sigue reservada. */
-export function esReservaActiva(reserva: Reserva): boolean {
+export function isReservationActive(reserva: Reservation): boolean {
   const estado = (reserva.estado ?? '').trim().toLowerCase();
-  return !ESTADOS_ANULADOS.includes(estado);
+  return !STATES_VOIDED.includes(estado);
 }
 
 /** El evento que pinta el calendario por una reserva. */
-export function reservaAEvento(reserva: Reserva): CalEvent {
+export function reservationAEvent(reserva: Reservation): CalEvent {
   return {
     id: `reserva:${reserva.id}`,
     title: reserva.cliente || '',
@@ -66,11 +66,11 @@ export function reservaAEvento(reserva: Reserva): CalEvent {
 }
 
 /** Las mesas que quedan reservadas en una fecha (las de las reservas vivas, sin repetir). */
-export function mesasReservadasDe(reservas: Reserva[], fecha: string): string[] {
+export function tablesReservedOf(reservas: Reservation[], fecha: string): string[] {
   const mesas: string[] = [];
   for (const reserva of reservas) {
     if (reserva.fecha !== fecha) continue;
-    if (!esReservaActiva(reserva)) continue;
+    if (!isReservationActive(reserva)) continue;
     const mesa = (reserva.mesa ?? '').trim();
     if (!mesa) continue;
     if (!mesas.includes(mesa)) mesas.push(mesa);
@@ -79,14 +79,14 @@ export function mesasReservadasDe(reservas: Reserva[], fecha: string): string[] 
 }
 
 /** La reserva que hay en una lista por su código (`null` si no está). */
-export function reservaPorId(reservas: Reserva[], id: string): Reserva | null {
+export function reservationById(reservas: Reservation[], id: string): Reservation | null {
   return reservas.find((r) => r.id === id) ?? null;
 }
 
 /** Lee las reservas de la base de datos del navegador (vacío si no hay base o si el motor falla). */
-export async function leerReservas(base: string): Promise<Reserva[]> {
+export async function readReservations(base: string): Promise<Reservation[]> {
   if (!base) return [];
-  const motor = await motorDer(base, ENTIDADES_RESERVAS);
+  const motor = await engineDer(base, ENTITIES_RESERVATIONS);
   const filas = await motor.listar('reservas');
   return filas.map((fila) => ({
     id: String(fila['id'] ?? ''),
@@ -102,9 +102,9 @@ export async function leerReservas(base: string): Promise<Reserva[]> {
 }
 
 /** Guarda una reserva en la base de datos del navegador (la crea si no estaba, la actualiza si estaba). */
-export async function guardarReserva(base: string, reserva: Reserva): Promise<void> {
+export async function saveReservation(base: string, reserva: Reservation): Promise<void> {
   if (!base) return;
-  const motor = await motorDer(base, ENTIDADES_RESERVAS);
+  const motor = await engineDer(base, ENTITIES_RESERVATIONS);
   const fila = await motor.obtener('reservas', reserva.id);
   const datos = {
     id: reserva.id,
@@ -125,9 +125,9 @@ export async function guardarReserva(base: string, reserva: Reserva): Promise<vo
 }
 
 /** Cambia el estado de una reserva en la base de datos del navegador (la crea si no estaba). */
-export async function guardarEstadoReserva(base: string, id: string, estado: string): Promise<void> {
+export async function saveStateReservation(base: string, id: string, estado: string): Promise<void> {
   if (!base || !id) return;
-  const motor = await motorDer(base, ENTIDADES_RESERVAS);
+  const motor = await engineDer(base, ENTITIES_RESERVATIONS);
   const fila = await motor.obtener('reservas', id);
   if (fila) {
     await motor.actualizar('reservas', id, { estado });

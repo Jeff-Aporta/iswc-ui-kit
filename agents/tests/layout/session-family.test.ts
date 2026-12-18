@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La entrada publica de la sesion en la barra. */
 const PUBLICA = 'iswc-session-menu';
@@ -24,7 +24,7 @@ const ALIAS = ['iswc-login-dropdown'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(readFileSync(join(RAIZ, 'view/demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
+    return JSON.parse(readFileSync(join(Root, 'view/demo/manifest.json'), 'utf8')) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -48,12 +48,12 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('iswc-login-dropdown apunta al modulo de la sesion', RUTAS['iswc-login-dropdown'] === RUTAS[PUBLICA], `ruta distinta: ${RUTAS['iswc-login-dropdown']}`);
-      const ts = readFileSync(join(RAIZ, 'src/js/components/iswu/layout/session-menu.ts'), 'utf8');
+      const ts = readFileSync(join(Root, 'src/js/components/iswu/layout/session-menu.ts'), 'utf8');
       expect('la pieza declara el atributo mode', ts.includes("'mode'"), 'la pieza no tiene el atributo mode');
       expect('la pieza declara los dos modos', ts.includes("'login'") && ts.includes("'session'"), 'faltan los modos login|session');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-login-dropdown'"), 'el modulo canonico no registra el alias');
       expect('el alias fija el modo login', ts.includes("this.setAttribute('mode', 'login')"), 'el alias no fija el modo login');
-      const md = readFileSync(join(RAIZ, 'src/js/components/iswu/layout/session-menu.md'), 'utf8');
+      const md = readFileSync(join(Root, 'src/js/components/iswu/layout/session-menu.md'), 'utf8');
       expect('los modos estan documentados', md.includes('mode="login"') && md.includes('mode="session"'), 'la ficha no documenta los modos');
     },
   },
@@ -61,14 +61,14 @@ export default definirPruebas([
     nombre: 'W-SES-03 el alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
       for (const tag of ALIAS) {
         expect(`${tag} es un alias (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
         expect(`${tag} no es un componente publico`, !APP_TAGS.includes(tag), 'esta todavia en APP_TAGS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
-        const ficha = join(RAIZ, `src/js/components/iswu/layout/${tag.replace('iswc-', '')}.json`);
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
+        const ficha = join(Root, `src/js/components/iswu/layout/${tag.replace('iswc-', '')}.json`);
         expect(`${tag} conserva su ficha`, existsSync(ficha), `falta la ficha: ${ficha}`);
-        const md = join(RAIZ, `src/js/components/iswu/layout/${tag.replace('iswc-', '')}.md`);
+        const md = join(Root, `src/js/components/iswu/layout/${tag.replace('iswc-', '')}.md`);
         expect(`${tag} conserva su documento`, existsSync(md), `falta el documento: ${md}`);
         expect(`${tag} esta marcado como alias`, readFileSync(md, 'utf8').includes('status: alias'), 'el documento no dice status: alias');
       }
@@ -78,7 +78,7 @@ export default definirPruebas([
     nombre: 'W-SES-04 ningun alias tiene modulo propio (no hay copia del .ts ni del .scss)',
     categoria: 'what',
     correr({ expect }) {
-      const carpeta = join(RAIZ, 'src/js/components/iswu/layout');
+      const carpeta = join(Root, 'src/js/components/iswu/layout');
       for (const ext of ['ts', 'scss']) {
         const copia = join(carpeta, `login-dropdown.${ext}`);
         expect(`no queda el modulo login-dropdown.${ext}`, !existsSync(copia), `sigue el modulo duplicado: ${copia}`);

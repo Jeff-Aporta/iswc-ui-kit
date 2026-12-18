@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { isOtpAutocomplete, listenWebOtp } from './utils/input-tokens.js';
 import css from 'iswc:css';
-import { type PinInputEventos } from './schemas.ts';
+import { type PinInputEvents } from './schemas.ts';
 
 /**
  * <iswc-pin-input> — Web Component (vanilla, zero dependencies).
@@ -51,7 +51,7 @@ import { type PinInputEventos } from './schemas.ts';
 
   class IswcPinInput extends IswcElement {
     static override tag = 'iswc-pin-input';
-    declare static events: PinInputEventos;
+    declare static events: PinInputEvents;
     static override css = css;
 
 
@@ -92,7 +92,7 @@ import { type PinInputEventos } from './schemas.ts';
       this.#onPaste = (e: ClipboardEvent) => this.#handlePaste(e);
       this.addEventListener('paste', this.#onPaste);
       this.#syncState();
-      this.#syncTextos();
+      this.#syncTexts();
       this.#listenOtp();
     }
 
@@ -103,7 +103,7 @@ import { type PinInputEventos } from './schemas.ts';
     }
 
     /** Rótulo y ayuda como en iswc-input. */
-    #syncTextos(): void {
+    #syncTexts(): void {
       for (const cls of ['label', 'hint']) {
         const el = this.shadowRoot?.querySelector<HTMLElement>('.' + cls);
         if (!el) continue;
@@ -114,7 +114,7 @@ import { type PinInputEventos } from './schemas.ts';
     }
 
     override onAttributeChanged(name: string, _oldVal: string | null, _newVal: string | null): void {
-      if (name === 'label' || name === 'hint') this.#syncTextos();
+      if (name === 'label' || name === 'hint') this.#syncTexts();
       if (name === 'length' || name === 'type' || name === 'placeholder' || name === 'mask') {
         this.#render();
       }

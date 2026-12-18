@@ -11,5 +11,5 @@
  */
 
 /** Los eventos del componente: `declare static events` en la clase. */
-import type { FiltroIntegraciones, Integracion } from './utils/integration-catalog.js';
-export type IntegrationCatalogEventos = { /** Cambió uno de los filtros (país, categoría o estado). */ 'iswc-integration-filter': FiltroIntegraciones; /** Se eligió una integración (su ficha). */ 'iswc-integration-select': { integracion: Integracion }; /** Las integraciones se cargaron (de la base de datos o de la propiedad). */ 'iswc-integration-load': { total: number }; };
+import type { FilterIntegrations, Integration } from './utils/integration-catalog.js';
+export type IntegrationCatalogEvents = { /** Cambió uno de los filtros (país, categoría o estado). */ 'iswc-integration-filter': FilterIntegrations; /** Se eligió una integración (su ficha). */ 'iswc-integration-select': { integracion: Integration }; /** Las integraciones se cargaron (de la base de datos o de la propiedad). */ 'iswc-integration-load': { total: number }; };

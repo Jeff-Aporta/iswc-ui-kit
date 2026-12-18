@@ -10,17 +10,17 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
-import { analizarImporte, simboloAdorno, textoImporte } from '../../../src/js/components/iswu/forms/utils/money.ts';
+import { analyzeAmount, symbolDecoration, textAmount } from '../../../src/js/components/iswu/forms/utils/money.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -43,9 +43,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['money-input.ts', 'money-input.scss', 'money-input.md', 'money-input.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'money-input.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'money-input.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-money-input', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara el evento del cambio', ficha.events?.some((e) => e.name === 'iswc-money-change') ?? false, 'falta iswc-money-change');
@@ -55,39 +55,39 @@ export default definirPruebas([
     nombre: 'W-MI-03 la aritmetica normaliza el importe, recorta los decimales y descarta lo que no es numero',
     categoria: 'what',
     correr({ expect }) {
-      const normal = analizarImporte('1234.5', 2);
+      const normal = analyzeAmount('1234.5', 2);
       expect('el importe se normaliza a sus decimales', normal.valor === 1234.5, `valor=${normal.valor}`);
       expect('el texto conserva lo escrito', normal.texto === '1234.5', `texto="${normal.texto}"`);
 
-      const letras = analizarImporte('12a34b', 2);
+      const letras = analyzeAmount('12a34b', 2);
       expect('las letras se descartan', letras.texto === '1234' && letras.valor === 1234, `texto="${letras.texto}" valor=${letras.valor}`);
 
-      const deMas = analizarImporte('1234.5678', 2);
-      expect('los decimales de mas se recortan', deMas.valor === 1234.56, `valor=${deMas.valor}`);
+      const ofMore = analyzeAmount('1234.5678', 2);
+      expect('los decimales de mas se recortan', ofMore.valor === 1234.56, `valor=${ofMore.valor}`);
 
-      const millar = analizarImporte('1,234', 2);
+      const millar = analyzeAmount('1,234', 2);
       expect('el separador de millar se quita', millar.valor === 1234, `valor=${millar.valor}`);
 
-      const negativo = analizarImporte('-25.5', 2);
+      const negativo = analyzeAmount('-25.5', 2);
       expect('el signo menos se respeta', negativo.valor === -25.5 && negativo.negativo, `valor=${negativo.valor}`);
 
-      const vacio = analizarImporte('', 2);
+      const vacio = analyzeAmount('', 2);
       expect('un texto vacio vale cero', vacio.valor === 0 && vacio.texto === '', `valor=${vacio.valor}`);
 
-      expect('el texto plano lleva los decimales fijos', textoImporte(1234.5, 2, '.') === '1234.50', textoImporte(1234.5, 2, '.'));
-      expect('el texto plano admite coma', textoImporte(1234.5, 2, ',') === '1234,50', textoImporte(1234.5, 2, ','));
-      expect('sin decimales no hay separador', textoImporte(12500, 0, '.') === '12500', textoImporte(12500, 0, '.'));
+      expect('el texto plano lleva los decimales fijos', textAmount(1234.5, 2, '.') === '1234.50', textAmount(1234.5, 2, '.'));
+      expect('el texto plano admite coma', textAmount(1234.5, 2, ',') === '1234,50', textAmount(1234.5, 2, ','));
+      expect('sin decimales no hay separador', textAmount(12500, 0, '.') === '12500', textAmount(12500, 0, '.'));
     },
   },
   {
     nombre: 'W-MI-04 el simbolo del adorno de delante no repite el codigo de la moneda',
     categoria: 'what',
     correr({ expect }) {
-      const pesos = simboloAdorno('COP', 'es');
+      const pesos = symbolDecoration('COP', 'es');
       expect('una moneda sin simbolo propio no repite el codigo delante', pesos === '', `simbolo="${pesos}"`);
-      const dolares = simboloAdorno('USD', 'es');
-      expect('una moneda con simbolo propio lo pone delante', dolares.length > 0 && !dolares.includes('USD'), `simbolo="${dolares}"`);
-      const euros = simboloAdorno('EUR', 'es');
+      const dollars = symbolDecoration('USD', 'es');
+      expect('una moneda con simbolo propio lo pone delante', dollars.length > 0 && !dollars.includes('USD'), `simbolo="${dollars}"`);
+      const euros = symbolDecoration('EUR', 'es');
       expect('el euro trae su simbolo y no su codigo', euros.length > 0 && !euros.includes('EUR'), `simbolo="${euros}"`);
     },
   },

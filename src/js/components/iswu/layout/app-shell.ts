@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import './drawer.js';
 import '../feedback/toast.ts';
 import css from 'iswc:css';
-import { type AppShellEventos } from './schemas.ts';
+import { type AppShellEvents } from './schemas.ts';
 
 /**
  * <iswc-app-shell> — Armazón de aplicación: barra superior fija + vista con scroll propio.
@@ -117,7 +117,7 @@ TEMPLATE.innerHTML = HTML_TEMPLATE;
 
 class IswcAppShell extends IswcReactive {
   static override tag = 'iswc-app-shell';
-  declare static events: AppShellEventos;
+  declare static events: AppShellEvents;
   static override css = css;
   static override deps = ['iswc-icon', 'iswc-button'];
   static override observed = ['brand', 'logo', 'brand-href', 'home-label', 'sidebar-label', 'toast'];

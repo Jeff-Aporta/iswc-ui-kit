@@ -26,13 +26,13 @@ let pagina: Pagina | null = null;
 async function reparto(selector = '#principal'): Promise<{ partes: Parte[]; asignado: number; pendiente: number; evento: unknown }> {
   return pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as (HTMLElement & { reparto: Parte[]; asignado: number; pendiente: number }) | null;
-    const evento = (window as unknown as { ultimoEventoSplit?: unknown }).ultimoEventoSplit;
+    const evento = (window as unknown as { lastEventSplit?: unknown }).lastEventSplit;
     return { partes: el?.reparto ?? [], asignado: el?.asignado ?? NaN, pendiente: el?.pendiente ?? NaN, evento: evento ?? null };
   }, selector);
 }
 
 /** Espera a que el componente termine de pintarse. */
-async function esperarPintado(selector = '#principal'): Promise<void> {
+async function waitPainted(selector = '#principal'): Promise<void> {
   await pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as unknown as { actualizacionCompleta: Promise<boolean> };
     return el.actualizacionCompleta;
@@ -42,23 +42,23 @@ async function esperarPintado(selector = '#principal'): Promise<void> {
 /** Vuelve a dejar las cuentas como estaban (el principio de cada prueba). */
 async function reiniciar(): Promise<void> {
   await pagina!.evaluate(() => (globalThis as unknown as { reiniciarSplit: () => void }).reiniciarSplit());
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Elige el modo del reparto (el botón del shadow). */
-async function elegirModo(modo: 'equal' | 'amount', selector = '#principal'): Promise<void> {
+async function chooseMode(modo: 'equal' | 'amount', selector = '#principal'): Promise<void> {
   await pagina!.evaluate(([sel, valor]) => {
     const el = document.querySelector(sel as string) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     el?.shadowRoot?.querySelector(`.modo[data-modo="${valor}"]`)?.click();
   }, [selector, modo] as const);
-  await esperarPintado(selector);
+  await waitPainted(selector);
 }
 
 /** Escribe el importe de una persona (como la persona: el campo del catálogo). */
 async function escribirMonto(indice: number, texto: string, selector = '#principal'): Promise<void> {
   const campos = pagina!.locator(`${selector} iswc-money-input input`);
   await campos.nth(indice).fill(texto);
-  await esperarPintado(selector);
+  await waitPainted(selector);
 }
 
 export default definirPruebas([
@@ -91,7 +91,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await reiniciar();
-      await elegirModo('amount');
+      await chooseMode('amount');
       await escribirMonto(0, '50000');
       const datos = await reparto('#principal');
       expect('el importe escrito es el de la persona', datos.partes[0]?.monto === 50000, `monto=${datos.partes[0]?.monto}`);
@@ -109,13 +109,13 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await reiniciar();
-      await elegirModo('amount');
+      await chooseMode('amount');
       await escribirMonto(0, '50000');
       await pagina!.evaluate(() => {
         const el = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
         el?.shadowRoot?.querySelector('[part="completar"]')?.click();
       });
-      await esperarPintado();
+      await waitPainted();
       const datos = await reparto('#principal');
       expect('no queda nada pendiente', datos.pendiente === 0, `pendiente=${datos.pendiente}`);
       expect('el total queda repartido entero', datos.partes.reduce((total, parte) => total + parte.monto, 0) === 180000, `partes=${datos.partes.map((p) => p.monto).join(',')}`);
@@ -127,7 +127,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await reiniciar();
-      await elegirModo('amount');
+      await chooseMode('amount');
       await escribirMonto(0, '60000');
       const filas = await pagina!.evaluate(async () => {
         const leer = (globalThis as unknown as { leerRepartosSplit: () => Promise<Record<string, unknown>[]> }).leerRepartosSplit;
@@ -147,13 +147,13 @@ export default definirPruebas([
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-split-bill-ready'), null, { timeout: 20_000 });
-    await esperarPintado();
+    await waitPainted();
     // El último evento del componente: lo guarda la página para que la e2e lo lea.
     await pagina.evaluate(() => {
-      (window as unknown as { ultimoEventoSplit: unknown }).ultimoEventoSplit = null;
+      (window as unknown as { lastEventSplit: unknown }).lastEventSplit = null;
       for (const campo of document.querySelectorAll('iswc-split-bill')) {
         campo.addEventListener('iswc-split-bill-change', (e) => {
-          (window as unknown as { ultimoEventoSplit: unknown }).ultimoEventoSplit = (e as CustomEvent).detail;
+          (window as unknown as { lastEventSplit: unknown }).lastEventSplit = (e as CustomEvent).detail;
         });
       }
     });

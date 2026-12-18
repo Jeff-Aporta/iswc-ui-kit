@@ -4,7 +4,7 @@ import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import '@jeff-aporta/iswc-base/helpers/floating.min.mjs';
 import css from 'iswc:css';
-import { type TooltipEventos } from './schemas.ts';
+import { type TooltipEvents } from './schemas.ts';
 
 /**
  * <iswc-tooltip> — tip contextual anclado vía `for`.
@@ -53,7 +53,7 @@ type PopupRef = HTMLElement & { placement: string; distance: number; skidding: n
 
   class IswcTooltip extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-tooltip';
-    declare static events: TooltipEventos;
+    declare static events: TooltipEvents;
     static override css = css;
 
 

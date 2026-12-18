@@ -9,7 +9,7 @@
 //             reserva la mesa deja de estar reservada (y el estado queda en la base de datos).
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
-import { lanzarNavegador } from './browser.ts';
+import { launchBrowser } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/full-calendar/index.html', BASE).href;
@@ -21,7 +21,7 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** Las pastillas de reserva que pinta el calendario del mes (la «R», el texto y la etiqueta). */
-async function pastillas(id: string): Promise<{ texto: string; marca: string; etiqueta: string }[]> {
+async function pills(id: string): Promise<{ texto: string; marca: string; etiqueta: string }[]> {
   return pagina!.evaluate((selector) => {
     const el = document.querySelector(selector) as HTMLElement | null;
     const raiz = el?.shadowRoot;
@@ -68,11 +68,11 @@ async function fila(id: string): Promise<{ estado?: string; mesa?: string } | nu
 }
 
 /** Espera a que el calendario haya pintado sus reservas. */
-async function esperarPastillas(cantidad: number, ms = 20_000): Promise<number> {
+async function waitPills(cantidad: number, ms = 20_000): Promise<number> {
   const fin = Date.now() + ms;
   let total = 0;
   while (Date.now() < fin) {
-    total = (await pastillas('cal-mes')).length;
+    total = (await pills('cal-mes')).length;
     if (total >= cantidad) return total;
     await new Promise((r) => setTimeout(r, 150));
   }
@@ -84,9 +84,9 @@ export default definirPruebas([
     nombre: 'W-CAL-01 la reserva se pinta en el calendario con la «R» y su mesa',
     categoria: 'what',
     async correr({ expect }) {
-      const total = await esperarPastillas(2);
+      const total = await waitPills(2);
       expect('el calendario pinta las reservas', total >= 2, `pastillas=${total}`);
-      const lista = await pastillas('cal-mes');
+      const lista = await pills('cal-mes');
       const ana = lista.find((p) => p.texto.includes('Ana Ruiz'));
       expect('la reserva de Ana está pintada', !!ana, `lista=${JSON.stringify(lista)}`);
       expect('la reserva lleva la «R»', ana?.marca === 'R', `marca="${ana?.marca}"`);
@@ -99,7 +99,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       // La prueba es independiente: espera a que las reservas estén pintadas.
-      await esperarPastillas(2);
+      await waitPills(2);
       await pagina!.evaluate(() => {
         const el = document.querySelector('iswc-full-calendar') as HTMLElement & { shadowRoot: ShadowRoot };
         const chip = [...el.shadowRoot.querySelectorAll('.ev.res')].find((c) => (c.textContent ?? '').includes('Ana Ruiz'));
@@ -124,7 +124,7 @@ export default definirPruebas([
       // La página se recarga: vuelve a sembrar las reservas (la prueba las cancela).
       await pagina!.reload({ waitUntil: 'load' });
       await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-calendar-ready'), null, { timeout: 20_000 });
-      await esperarPastillas(2);
+      await waitPills(2);
 
       const mesas = await mesasReservadas();
       expect('el calendario dice las mesas reservadas del día', mesas.includes('Mesa 7'), `mesas=${JSON.stringify(mesas)}`);
@@ -153,14 +153,14 @@ export default definirPruebas([
       expect('la mesa cancelada deja de estar reservada', !trasCancelar.includes('Mesa 7'), `mesas=${JSON.stringify(trasCancelar)}`);
       const filaReserva = await fila('r-1');
       expect('el estado queda en la base de datos del navegador', filaReserva?.estado === 'cancelada', `fila=${JSON.stringify(filaReserva)}`);
-      const lista = await pastillas('cal-mes');
+      const lista = await pills('cal-mes');
       const ana = lista.find((p) => p.texto.includes('Ana Ruiz'));
       expect('la reserva cancelada no lleva la «R»', ana?.marca === '', `marca="${ana?.marca}"`);
     },
   },
 ], {
   antes: async () => {
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });

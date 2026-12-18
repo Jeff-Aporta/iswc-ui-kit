@@ -52,7 +52,7 @@ const urlCruda = (url: string): string => {
 };
 
 /** Quita el frontmatter YAML (`--- … ---`) del `.md`: no es para leer. */
-const sinFrontmatter = (md: string): string => md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+const withoutFrontmatter = (md: string): string => md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
 
 (() => {
   const TEMPLATE = document.createElement('template');
@@ -369,7 +369,7 @@ const sinFrontmatter = (md: string): string => md.replace(/^---\r?\n[\s\S]*?\r?\
     }
 
     /** Abre el modal con el md formateado (el ojo); el enlace del pie lo abre en una pestaña nueva. */
-    async #leerMd(href: string, etiqueta: string): Promise<void> {
+    async #readMd(href: string, etiqueta: string): Promise<void> {
       const raiz = this.shadowRoot!;
       const dialogo = raiz.querySelector<HTMLElement & { open: boolean; label: string }>('[data-slot="md-dialog"]');
       const md = raiz.querySelector<HTMLElement & { value: string }>('[data-slot="md"]');
@@ -382,7 +382,7 @@ const sinFrontmatter = (md: string): string => md.replace(/^---\r?\n[\s\S]*?\r?\
       try {
         const res = await fetch(urlCruda(href));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        md.value = sinFrontmatter(await res.text());
+        md.value = withoutFrontmatter(await res.text());
       } catch (err) {
         md.value = `No se pudo leer el documento (${err instanceof Error ? err.message : String(err)}). Ábrelo en una pestaña nueva.`;
       }
@@ -395,7 +395,7 @@ const sinFrontmatter = (md: string): string => md.replace(/^---\r?\n[\s\S]*?\r?\
         e.preventDefault();
         e.stopPropagation();
         const href = ver.getAttribute('data-href') || '';
-        if (href) await this.#leerMd(href, ver.getAttribute('data-label') || 'Documento');
+        if (href) await this.#readMd(href, ver.getAttribute('data-label') || 'Documento');
         return;
       }
       const btn = target?.closest('.cdn__copy') as HTMLElement | null;

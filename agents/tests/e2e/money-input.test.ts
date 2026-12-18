@@ -24,7 +24,7 @@ let pagina: Pagina | null = null;
 function estado(selector: string): Promise<{ valor: number; texto: string; evento: { value: number; currency: string; decimals: number; formatted: string } | null }> {
   return pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as (HTMLElement & { value: number; text: string }) | null;
-    const evento = (window as unknown as { ultimoEvento?: { value: number; currency: string; decimals: number; formatted: string } }).ultimoEvento;
+    const evento = (window as unknown as { lastEvent?: { value: number; currency: string; decimals: number; formatted: string } }).lastEvent;
     return { valor: el?.value ?? NaN, texto: el?.text ?? '', evento: evento ?? null };
   }, selector);
 }
@@ -53,9 +53,9 @@ export default definirPruebas([
       const pesos = ejemplos.find((e) => e.moneda === 'COP');
       expect('el importe en pesos trae sus decimales', pesos?.decimales === '0', `decimales="${pesos?.decimales ?? ''}"`);
       expect('el importe en pesos vale lo sembrado', pesos?.valor === 125000, `valor=${pesos?.valor}`);
-      const dolares = ejemplos.find((e) => e.moneda === 'USD' && e.decimales === '2');
-      expect('el importe en dólares trae dos decimales', dolares != null, `ejemplos=${JSON.stringify(ejemplos)}`);
-      expect('el importe en dólares vale lo sembrado', dolares?.valor === 12500.5, `valor=${dolares?.valor}`);
+      const dollars = ejemplos.find((e) => e.moneda === 'USD' && e.decimales === '2');
+      expect('el importe en dólares trae dos decimales', dollars != null, `ejemplos=${JSON.stringify(ejemplos)}`);
+      expect('el importe en dólares vale lo sembrado', dollars?.valor === 12500.5, `valor=${dollars?.valor}`);
     },
   },
   {
@@ -92,20 +92,20 @@ export default definirPruebas([
       const adornos = await pagina!.evaluate(() => {
         const campos = Array.from(document.querySelectorAll('#ejemplos iswc-money-input'));
         return campos.map((campo) => {
-          const interno = (campo as HTMLElement & { shadowRoot: ShadowRoot | null }).shadowRoot?.querySelector('iswc-input');
+          const internal = (campo as HTMLElement & { shadowRoot: ShadowRoot | null }).shadowRoot?.querySelector('iswc-input');
           return {
             moneda: (campo.getAttribute('currency') ?? '').toUpperCase(),
-            prefix: interno?.getAttribute('prefix') ?? '',
-            suffix: interno?.getAttribute('suffix') ?? '',
+            prefix: internal?.getAttribute('prefix') ?? '',
+            suffix: internal?.getAttribute('suffix') ?? '',
           };
         });
       });
       expect('la página tiene los campos con sus adornos', adornos.length === 3, `campos=${adornos.length}`);
-      for (const adorno of adornos) {
-        const apariciones = [adorno.prefix, adorno.suffix].filter((a) => a.includes(adorno.moneda)).length;
-        expect(`el código ${adorno.moneda} va en un solo adorno`, apariciones === 1, `prefix="${adorno.prefix}" suffix="${adorno.suffix}"`);
-        expect(`el adorno de delante no repite el código ${adorno.moneda}`, !adorno.prefix.includes(adorno.moneda), `prefix="${adorno.prefix}"`);
-        expect(`el adorno de detrás trae el código ${adorno.moneda}`, adorno.suffix === adorno.moneda, `suffix="${adorno.suffix}"`);
+      for (const decoration of adornos) {
+        const apariciones = [decoration.prefix, decoration.suffix].filter((a) => a.includes(decoration.moneda)).length;
+        expect(`el código ${decoration.moneda} va en un solo adorno`, apariciones === 1, `prefix="${decoration.prefix}" suffix="${decoration.suffix}"`);
+        expect(`el adorno de delante no repite el código ${decoration.moneda}`, !decoration.prefix.includes(decoration.moneda), `prefix="${decoration.prefix}"`);
+        expect(`el adorno de detrás trae el código ${decoration.moneda}`, decoration.suffix === decoration.moneda, `suffix="${decoration.suffix}"`);
       }
     },
   },
@@ -118,10 +118,10 @@ export default definirPruebas([
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-money-input-ready'), null, { timeout: 20_000 });
     // El último evento del campo: lo guarda la página para que la e2e lo lea.
     await pagina.evaluate(() => {
-      (window as unknown as { ultimoEvento: unknown }).ultimoEvento = null;
+      (window as unknown as { lastEvent: unknown }).lastEvent = null;
       for (const campo of document.querySelectorAll('iswc-money-input')) {
         campo.addEventListener('iswc-money-change', (e) => {
-          (window as unknown as { ultimoEvento: unknown }).ultimoEvento = (e as CustomEvent).detail;
+          (window as unknown as { lastEvent: unknown }).lastEvent = (e as CustomEvent).detail;
         });
       }
     });

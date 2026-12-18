@@ -4,7 +4,7 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import './input.js';
 import css from 'iswc:css';
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import { type MentionEventos } from './schemas.ts';
+import { type MentionEvents } from './schemas.ts';
 
 /**
  * <iswc-mention> — Input con autocompletado al tipear @usuario o #etiqueta.
@@ -45,7 +45,7 @@ import { type MentionEventos } from './schemas.ts';
 
   class IswcMention extends IswcFormChrome {
     static override tag = 'iswc-mention';
-    declare static events: MentionEventos;
+    declare static events: MentionEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override observed = OBSERVED;
@@ -110,14 +110,14 @@ import { type MentionEventos } from './schemas.ts';
       // El <iswc-input> de dentro pinta su shadow al conectar él: su input nativo (y el
       // ARIA que lo acompaña) existen en la microtarea siguiente, cuando ya se han vaciado
       // las reacciones de los custom elements.
-      queueMicrotask(() => this.#prepararInput());
+      queueMicrotask(() => this.#prepareInput());
       this.#sync();
       this.#readSlot();
       document.addEventListener('pointerdown', this.#onDocPointerDown, true);
     }
 
     /** Engancha el input nativo del campo (ya pintado) con su ARIA de combobox. */
-    #prepararInput(): void {
+    #prepareInput(): void {
       if (this.#inputListo) return;
       const input = this.#field.shadowRoot?.getElementById('input');
       if (!input) return;

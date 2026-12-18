@@ -4,9 +4,9 @@ import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type CashCountEventos, type CashCountLine, type CashCountStatus, type Denomination } from './schemas.ts';
+import { type CashCountEvents, type CashCountLine, type CashCountStatus, type Denomination } from './schemas.ts';
 import css from 'iswc:css';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { formatCurrency } from '../forms/utils/money.js';
 import {
   buildLines,
   cleanJustification,
@@ -85,36 +85,36 @@ import {
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The closed counts (the same entity the testing page declares). */
-  const ENTIDAD_CONTEO = {
+  const ENTITY_COUNT = {
     plural: 'conteo_caja',
     singular: 'conteo_caja',
     schema: {
       columns: {
         id: { type: 'string', pk: true, length: 40 },
-        cajaId: { type: 'string', length: 40 },
+        cashId: { type: 'string', length: 40 },
         totalContado: { type: 'float' },
         totalEsperado: { type: 'float' },
         diferencia: { type: 'float' },
         justificacion: { type: 'string', length: 600 },
         detalle: { type: 'string', length: 20000 },
         estado: { type: 'string', length: 20 },
-        cerradoEn: { type: 'string', length: 40 },
+        closedIn: { type: 'string', length: 40 },
       },
     },
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar?(plural: string, datos: Record<string, unknown>): Promise<unknown>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcCashCount extends IswcReactive {
     static override tag = 'iswc-cash-count';
-    declare static events: CashCountEventos;
+    declare static events: CashCountEvents;
     static override css = css;
     static override deps = ['iswc-input'];
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
@@ -153,11 +153,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @state() accessor saving = false;
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       this.#escuchar();
-      void this.#leerCierre();
+      void this.#readClose();
     }
 
     override onDisconnected(): void {
@@ -266,7 +266,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               </tr>
             </thead>
             <tbody>
-              ${repetir(lineas, (linea: CashCountLine) => linea.value, (linea: CashCountLine) => this.#plantillaLinea(linea))}
+              ${repetir(lineas, (linea: CashCountLine) => linea.value, (linea: CashCountLine) => this.#templateLine(linea))}
             </tbody>
             <tfoot>
               <tr class="totales" part="totals">
@@ -274,7 +274,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
                 <td class="totales-esperado" part="total-expected">${this.#importe(esperado)}</td>
                 <td class="totales-contado-vacio"></td>
                 <td class="totales-contado" part="total-counted">${this.#importe(contado)}</td>
-                <td class="totales-diferencia" part="total-difference">${this.#importeDiferencia(diferencia)}</td>
+                <td class="totales-diferencia" part="total-difference">${this.#amountDifference(diferencia)}</td>
               </tr>
             </tfoot>
           </table>
@@ -298,7 +298,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** The row of a denomination (its value, what was expected, what was counted and the difference). */
-    #plantillaLinea(linea: CashCountLine): Resultado {
+    #templateLine(linea: CashCountLine): Resultado {
       const valor = this.#importe(linea.value);
       return html`
         <tr class="linea" part="row">
@@ -323,7 +323,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             >
           </td>
           <td class="subtotal" part="subtotal">${this.#importe(linea.subtotal)}</td>
-          <td class="diferencia" part="difference">${linea.difference == null ? '—' : this.#importeDiferencia(linea.difference)}</td>
+          <td class="diferencia" part="difference">${linea.difference == null ? '—' : this.#amountDifference(linea.difference)}</td>
         </tr>`;
     }
 
@@ -335,16 +335,16 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         if (this.totalExpected === 0) return this.t('withoutExpected');
         return this.t('square');
       }
-      return this.t('withDifference', this.#importeDiferencia(diferencia));
+      return this.t('withDifference', this.#amountDifference(diferencia));
     }
 
     /** An amount with its currency. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     /** A difference with its sign (the positive ones carry a `+`). */
-    #importeDiferencia(diferencia: number): string {
+    #amountDifference(diferencia: number): string {
       if (diferencia === 0) return this.#importe(0);
       const signo = diferencia > 0 ? '+' : '-';
       return signo + this.#importe(Math.abs(diferencia));
@@ -375,11 +375,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- the data -------------------------------------------------------------
 
     /** Reads the closed count (the one that is already saved). */
-    async #leerCierre(): Promise<void> {
+    async #readClose(): Promise<void> {
       const motor = await this.#abrirMotor();
       if (!motor) return;
       try {
-        const filas = await motor.listar(ENTIDAD_CONTEO.plural);
+        const filas = await motor.listar(ENTITY_COUNT.plural);
         const id = this.#id();
         const fila = filas.find((candidate) => String(candidate['id'] ?? '') === id);
         if (!fila) return;
@@ -397,7 +397,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** The counted quantities of a saved count (the detail is the JSON of the lines). */
-    #countsFromDetail(fila: Fila): Record<string, number> {
+    #countsFromDetail(fila: Row): Record<string, number> {
       const detalle = String(fila['detalle'] ?? '');
       if (!detalle) return {};
       try {
@@ -423,21 +423,21 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.solicitarRender();
       try {
         const id = this.#id();
-        const datos: Fila = {
+        const datos: Row = {
           id,
-          cajaId: this.count,
+          cashId: this.count,
           totalContado: this.totalCounted,
           totalEsperado: this.totalExpected,
           diferencia: this.difference,
           justificacion: cleanJustification(this.justification),
           detalle: JSON.stringify(this.lines.map((linea) => ({ value: linea.value, counted: linea.counted }))),
           estado: 'cerrado',
-          cerradoEn: new Date().toISOString(),
+          closedIn: new Date().toISOString(),
         };
-        const filas = await motor.listar(ENTIDAD_CONTEO.plural);
+        const filas = await motor.listar(ENTITY_COUNT.plural);
         const existe = filas.some((fila) => String(fila['id'] ?? '') === id);
-        if (existe) await motor.actualizar?.(ENTIDAD_CONTEO.plural, id, datos);
-        else await motor.insertar?.(ENTIDAD_CONTEO.plural, datos);
+        if (existe) await motor.actualizar?.(ENTITY_COUNT.plural, id, datos);
+        else await motor.insertar?.(ENTITY_COUNT.plural, datos);
       } catch {
         /* the count could not be saved: the event still says that the count closed */
       } finally {
@@ -452,13 +452,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the piece keeps working without the database). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (this.#motor) return this.#motor;
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_CONTEO] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_COUNT] });
         await motor.abrir();
         this.#motor = motor;
         return motor;

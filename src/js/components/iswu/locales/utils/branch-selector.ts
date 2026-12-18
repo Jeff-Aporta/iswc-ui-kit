@@ -17,12 +17,12 @@
  * Aquí vive también la lógica pura (la que se prueba sin navegador): la jerarquía, el orden, la
  * búsqueda y el texto del alcance.
  */
-import { motorDer } from '../../../../base/der-browser.js';
-import { jerarquiaDe } from '../../_shared/hierarchy.js';
-import { type Local } from '../schemas.ts';
+import { engineDer } from '../../../../base/der-browser.js';
+import { hierarchyOf } from '../../_shared/hierarchy.js';
+import { type LocalBranch } from '../schemas.ts';
 
 /** Las columnas de la fila de un nodo (cadena, zona o local). */
-export const COLUMNAS_LOCAL = {
+export const LOCAL_COLUMNS = {
   id: { type: 'string', pk: true, length: 40 },
   nombre: { type: 'string', length: 80 },
   tipo: { type: 'string', length: 20 },
@@ -34,20 +34,20 @@ export const COLUMNAS_LOCAL = {
 };
 
 /** Las columnas de la fila con la selección (el local activo). */
-export const COLUMNAS_SELECCION = {
+export const COLUMNS_SELECTION = {
   id: { type: 'string', pk: true, length: 40 },
   local_id: { type: 'string', length: 40 },
   actualizado: { type: 'string', length: 20 },
 };
 
 /** Las entidades DER del selector de local (los nodos y la selección). */
-export const ENTIDADES_LOCALES = [
-  { plural: 'locales', singular: 'local', schema: { columns: { ...COLUMNAS_LOCAL } } },
-  { plural: 'selecciones_local', singular: 'seleccion_local', schema: { columns: { ...COLUMNAS_SELECCION } } },
+export const ENTITIES_LOCATIONS = [
+  { plural: 'locales', singular: 'local', schema: { columns: { ...LOCAL_COLUMNS } } },
+  { plural: 'selecciones_local', singular: 'seleccion_local', schema: { columns: { ...COLUMNS_SELECTION } } },
 ];
 
 /** El nodo de una fila de la base de datos. */
-export function localDeFila(fila: Record<string, unknown>): Local {
+export function LocalRow(fila: Record<string, unknown>): LocalBranch {
   const tipo = String(fila['tipo'] ?? '').trim().toLowerCase();
   return {
     id: String(fila['id'] ?? ''),
@@ -62,7 +62,7 @@ export function localDeFila(fila: Record<string, unknown>): Local {
 }
 
 /** El nodo de una semilla (la propiedad `locales`). */
-export function localDeSemilla(semilla: Partial<Local>): Local {
+export function LocalSeed(semilla: Partial<LocalBranch>): LocalBranch {
   const tipo = String(semilla.tipo ?? '').trim().toLowerCase();
   return {
     id: String(semilla.id ?? ''),
@@ -77,10 +77,10 @@ export function localDeSemilla(semilla: Partial<Local>): Local {
 }
 
 /** Los locales en el orden de la jerarquía (la cadena, sus zonas y sus locales). */
-export function localesOrdenados(locales: Local[]): Local[] {
-  const nodos = jerarquiaDe(locales);
-  const hijos = new Map<string, Local[]>();
-  const raices: Local[] = [];
+export function locationsOrdered(locales: LocalBranch[]): LocalBranch[] {
+  const nodos = hierarchyOf(locales);
+  const hijos = new Map<string, LocalBranch[]>();
+  const raices: LocalBranch[] = [];
   for (const local of locales) {
     const padre = local.padreId && nodos.has(String(local.padreId)) ? String(local.padreId) : '';
     if (!padre) {
@@ -91,9 +91,9 @@ export function localesOrdenados(locales: Local[]): Local[] {
     lista.push(local);
     hijos.set(padre, lista);
   }
-  const orden = (a: Local, b: Local): number => a.nombre.localeCompare(b.nombre, 'es') || a.id.localeCompare(b.id);
-  const salida: Local[] = [];
-  const bajar = (local: Local): void => {
+  const orden = (a: LocalBranch, b: LocalBranch): number => a.nombre.localeCompare(b.nombre, 'es') || a.id.localeCompare(b.id);
+  const salida: LocalBranch[] = [];
+  const bajar = (local: LocalBranch): void => {
     salida.push(local);
     for (const hijo of (hijos.get(local.id) ?? []).sort(orden)) bajar(hijo);
   };
@@ -106,11 +106,11 @@ export function localesOrdenados(locales: Local[]): Local[] {
 }
 
 /** Los locales que coinciden con la búsqueda (con sus antecesores, para que se vea el camino). */
-export function localesVisibles(locales: Local[], busqueda: string): Local[] {
+export function locationsVisible(locales: LocalBranch[], busqueda: string): LocalBranch[] {
   const texto = busqueda.trim().toLowerCase();
   if (!texto) return locales;
-  const nodos = jerarquiaDe(locales);
-  const coincide = (local: Local): boolean => {
+  const nodos = hierarchyOf(locales);
+  const coincide = (local: LocalBranch): boolean => {
     const nombre = local.nombre.toLowerCase();
     const codigo = (local.codigo ?? '').toLowerCase();
     return nombre.includes(texto) || codigo.includes(texto);
@@ -125,51 +125,51 @@ export function localesVisibles(locales: Local[], busqueda: string): Local[] {
 }
 
 /** El camino de un nodo (los nombres de la raíz al nodo). */
-export function rutaDe(locales: Local[], id: string): string[] {
-  const nodos = jerarquiaDe(locales);
+export function routeOf(locales: LocalBranch[], id: string): string[] {
+  const nodos = hierarchyOf(locales);
   const nodo = nodos.get(String(id));
   if (!nodo) return [];
   return nodo.camino.map((local) => local.nombre);
 }
 
 /** El texto del alcance (qué datos cambian): el alcance y su detalle. */
-export function textoAlcance(alcance: string | undefined, datos: string | undefined, defecto: string): string {
+export function textScope(alcance: string | undefined, datos: string | undefined, defecto: string): string {
   const partes = [(alcance ?? '').trim() || defecto, (datos ?? '').trim()].filter((parte) => parte !== '');
   return partes.join(' · ');
 }
 
 /** El tono del aviso del alcance: la cadena y la zona avisan, el local informa. */
-export function tonoDeAlcance(tipo: string): 'info' | 'warning' {
+export function ScopeTone(tipo: string): 'info' | 'warning' {
   return tipo === 'local' ? 'info' : 'warning';
 }
 
 /** El nivel de un nodo en la jerarquía (la cadena es 0). */
-export function nivelDe(locales: Local[], id: string): number {
-  const nodos = jerarquiaDe(locales);
+export function levelOf(locales: LocalBranch[], id: string): number {
+  const nodos = hierarchyOf(locales);
   return nodos.get(String(id))?.profundidad ?? 0;
 }
 
 /** Lee los locales de la base de datos del navegador (vacío si no hay base o si el motor falla). */
-export async function leerLocales(base: string): Promise<Local[]> {
+export async function readLocations(base: string): Promise<LocalBranch[]> {
   if (!base) return [];
-  const motor = await motorDer(base, ENTIDADES_LOCALES);
+  const motor = await engineDer(base, ENTITIES_LOCATIONS);
   const filas = await motor.listar('locales');
-  return filas.map((fila) => localDeFila(fila));
+  return filas.map((fila) => LocalRow(fila));
 }
 
 /** Lee la selección guardada (el id del nodo activo; vacío si no hay). */
-export async function leerSeleccion(base: string): Promise<string> {
+export async function readSelection(base: string): Promise<string> {
   if (!base) return '';
-  const motor = await motorDer(base, ENTIDADES_LOCALES);
+  const motor = await engineDer(base, ENTITIES_LOCATIONS);
   const filas = await motor.listar('selecciones_local');
   const fila = filas[0];
   return fila ? String(fila['local_id'] ?? '') : '';
 }
 
 /** Guarda la selección (el nodo activo) en la base de datos del navegador. */
-export async function guardarSeleccion(base: string, id: string): Promise<void> {
+export async function saveSelection(base: string, id: string): Promise<void> {
   if (!base || !id) return;
-  const motor = await motorDer(base, ENTIDADES_LOCALES);
+  const motor = await engineDer(base, ENTITIES_LOCATIONS);
   const fila = await motor.obtener('selecciones_local', 'actual');
   const actualizado = new Date().toISOString().slice(0, 19);
   if (fila) {

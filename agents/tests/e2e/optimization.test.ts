@@ -18,11 +18,11 @@ type Pagina = Awaited<ReturnType<Navegador['newPage']>>;
 
 let navegador: Navegador | null = null;
 /** La pagina del campo de importe (carga perezosa) y la de la vista «estudio» (repintado). */
-let paginaDinero: Pagina | null = null;
-let paginaEstudio: Pagina | null = null;
+let pageMoney: Pagina | null = null;
+let pageStudy: Pagina | null = null;
 /** Las peticiones que hizo cada pagina (para mirar que se pidio y que no). */
 let pedidasDinero: string[] = [];
-let pedidasEstudio: string[] = [];
+let studyOrders: string[] = [];
 
 /** Abre una pagina y anota sus peticiones. */
 async function abrir(ruta: string,TARGET: string[]): Promise<Pagina> {
@@ -38,7 +38,7 @@ export default definirPruebas([
     nombre: 'W-OPT-E1 la vista solo descarga los tags que usa (lo que no se usa, no se pide)',
     categoria: 'what',
     async correr({ expect }) {
-      const usadas = await paginaDinero!.evaluate(() => ({
+      const usadas = await pageMoney!.evaluate(() => ({
         dinero: !!document.querySelector('iswc-money-input'),
         carrito: !!document.querySelector('iswc-cart'),
       }));
@@ -52,7 +52,7 @@ export default definirPruebas([
     nombre: 'W-OPT-E2 el cierre va precargado: ningun modulo se pide sin su modulepreload (no hay cascadas)',
     categoria: 'what',
     async correr({ expect }) {
-      const precargados = await paginaDinero!.evaluate(() =>
+      const precargados = await pageMoney!.evaluate(() =>
         Array.from(document.querySelectorAll('link[rel="modulepreload"]')).map((l) => (l as HTMLLinkElement).getAttribute('href') ?? ''),
       );
       // El registrador del plugin y el loader del kit los carga la pagina con su `script` (es la puerta de entrada,
@@ -71,7 +71,7 @@ export default definirPruebas([
     nombre: 'W-OPT-E3 las props iguales NO repintan (el DOM no se toca)',
     categoria: 'what',
     async correr({ expect }) {
-      const datos = await paginaEstudio!.evaluate(async () => {
+      const datos = await pageStudy!.evaluate(async () => {
         const el = document.querySelector('iswm-estudio-medios') as (HTMLElement & { props?: Record<string, unknown> }) | null;
         if (!el) return null;
         const nodoAntes = el.shadowRoot?.firstElementChild ?? null;
@@ -99,14 +99,14 @@ export default definirPruebas([
   antes: async () => {
     navegador = await chromium.launch({ headless: true });
     pedidasDinero = [];
-    pedidasEstudio = [];
-    paginaDinero = await abrir('view/money-input/index.html', pedidasDinero);
-    paginaEstudio = await abrir('view/estudio/index.html', pedidasEstudio);
+    studyOrders = [];
+    pageMoney = await abrir('view/money-input/index.html', pedidasDinero);
+    pageStudy = await abrir('view/estudio/index.html', studyOrders);
   },
   despues: async () => {
     await navegador?.close().catch(() => {});
     navegador = null;
-    paginaDinero = null;
-    paginaEstudio = null;
+    pageMoney = null;
+    pageStudy = null;
   },
 });

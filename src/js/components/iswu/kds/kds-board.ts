@@ -4,11 +4,11 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type KdsBoardEventos, type Order, type OrderItem, type Station, type Ticket } from './schemas.ts';
+import { type KdsBoardEvents, type Order, type OrderItem, type Station, type Ticket } from './schemas.ts';
 import {
-  ENTIDAD_COMANDA_ITEMS,
-  ENTIDAD_COMANDAS,
-  ENTIDAD_ESTACIONES,
+  ENTITY_ORDER_ITEMS,
+  ENTITY_COMMANDS,
+  ENTITY_STATIONS,
 } from './utils/order.js';
 import {
   DEFAULT_WARNING_MINUTES,
@@ -92,17 +92,17 @@ import css from 'iswc:css';
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcKdsBoard extends IswcReactive {
     static override tag = 'iswc-kds-board';
-    declare static events: KdsBoardEventos;
+    declare static events: KdsBoardEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -152,7 +152,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #alerted = new Set<string>();
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** The timer of the stopwatch (one tick per second). */
     #timer: number | null = null;
@@ -368,9 +368,9 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       this.#loading = true;
       this.solicitarRender();
-      const stations = await motor.listar(ENTIDAD_ESTACIONES.plural);
-      const orders = await motor.listar(ENTIDAD_COMANDAS.plural);
-      const items = await motor.listar(ENTIDAD_COMANDA_ITEMS.plural);
+      const stations = await motor.listar(ENTITY_STATIONS.plural);
+      const orders = await motor.listar(ENTITY_COMMANDS.plural);
+      const items = await motor.listar(ENTITY_ORDER_ITEMS.plural);
       this.#stations = normalizeStations(stations.map((row) => this.#stationOfRow(row)));
       this.#orders = normalizeOrders(orders.map((row) => this.#orderOfRow(row)));
       this.#items = normalizeItems(items.map((row) => this.#itemOfRow(row)));
@@ -387,8 +387,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = this.#motor;
       if (!motor) return;
       try {
-        const orders = normalizeOrders((await motor.listar(ENTIDAD_COMANDAS.plural)).map((row) => this.#orderOfRow(row)));
-        const items = normalizeItems((await motor.listar(ENTIDAD_COMANDA_ITEMS.plural)).map((row) => this.#itemOfRow(row)));
+        const orders = normalizeOrders((await motor.listar(ENTITY_COMMANDS.plural)).map((row) => this.#orderOfRow(row)));
+        const items = normalizeItems((await motor.listar(ENTITY_ORDER_ITEMS.plural)).map((row) => this.#itemOfRow(row)));
         this.#orders = orders;
         this.#items = items;
         this.solicitarRender();
@@ -409,12 +409,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the board keeps the properties). */
-    async #openEngine(): Promise<Motor | null> {
+    async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_ESTACIONES, ENTIDAD_COMANDAS, ENTIDAD_COMANDA_ITEMS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_STATIONS, ENTITY_COMMANDS, ENTITY_ORDER_ITEMS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -423,7 +423,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** A station of a row of the database. */
-    #stationOfRow(row: Fila): Partial<Station> {
+    #stationOfRow(row: Row): Partial<Station> {
       return {
         id: String(row['id'] ?? ''),
         name: String(row['nombre'] ?? ''),
@@ -433,7 +433,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** An order of a row of the database. */
-    #orderOfRow(row: Fila): Partial<Order> {
+    #orderOfRow(row: Row): Partial<Order> {
       return {
         id: String(row['id'] ?? ''),
         table: String(row['mesa'] ?? '') || undefined,
@@ -447,7 +447,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** An item of a row of the database. */
-    #itemOfRow(row: Fila): Partial<OrderItem> {
+    #itemOfRow(row: Row): Partial<OrderItem> {
       return {
         id: String(row['id'] ?? ''),
         orderId: String(row['comandaId'] ?? ''),
@@ -464,7 +464,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = this.#motor;
       if (!motor?.actualizar) return;
       try {
-        await motor.actualizar(ENTIDAD_COMANDA_ITEMS.plural, item.id, { estado: 'listo' });
+        await motor.actualizar(ENTITY_ORDER_ITEMS.plural, item.id, { estado: 'listo' });
       } catch {
         /* the state stays in the component: the app can save it too */
       }
@@ -475,7 +475,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = this.#motor;
       if (!motor?.actualizar) return;
       try {
-        await motor.actualizar(ENTIDAD_COMANDAS.plural, order.id, { estado: 'listo' });
+        await motor.actualizar(ENTITY_COMMANDS.plural, order.id, { estado: 'listo' });
       } catch {
         /* the state stays in the component: the app can save it too */
       }

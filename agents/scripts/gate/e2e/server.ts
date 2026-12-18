@@ -7,7 +7,7 @@
  *     responde, se REUSA y se deja vivo (no se mata lo que no se encendió). Si no, se levanta (dueño)
  *     y se apaga al terminar. Si está ocupado por otra cosa, sube hasta +50.
  */
-import { prepararEspejo, servirParaLasPruebas } from './cdn-mirror.ts';
+import { prepareMirror, serveForTheTests } from './cdn-mirror.ts';
 
 const vivo = async (url: string) => {
   try {
@@ -24,7 +24,7 @@ const vivo = async (url: string) => {
  * worktree o otro agente en la misma), no se reusa: se levanta otro en el puerto siguiente. Sin esto,
  * la prueba abre paginas de otro repo y falla por el entorno.
  */
-const esNuestro = async (url: string): Promise<boolean> => {
+const isOurs = async (url: string): Promise<boolean> => {
   try {
     const r = await fetch(new URL('deno.json', url), { signal: AbortSignal.timeout(1500) });
     if (!r.ok) return false;
@@ -44,7 +44,7 @@ export async function asegurarServidor(raiz: string): Promise<Servidor> {
   const base0 = Number(Deno.env.get('E2E_PORT') ?? 8851);
   // El espejo local del CDN (para las maquinas sin red): si hace falta, el servidor tiene que ser el
   // propio (el que se reusa puede estar sirviendo otra app y no reescribir el CDN).
-  const espejo = await prepararEspejo();
+  const espejo = await prepareMirror();
   if (espejo) console.log(`[e2e] espejo local del CDN (${espejo.bases.length} bases)`);
   for (let port = base0; port <= base0 + 50; port++) {
     const url = `http://127.0.0.1:${port}/`;
@@ -52,7 +52,7 @@ export async function asegurarServidor(raiz: string): Promise<Servidor> {
       // El servidor vivo tiene que ser NUESTRO (que sirva este repo): si el puerto lo tiene otro
       // (otra maquina, otro worktree u otro agente), no se reusa: se levanta otro en el puerto
       // siguiente. Sin esto, la prueba abre paginas de otro repo y falla por el entorno.
-      if (!espejo && await esNuestro(url)) {
+      if (!espejo && await isOurs(url)) {
         console.log(`[e2e] reuso el servidor vivo en ${url} (no lo apago al final)`);
         return { base: url, apagar: async () => {} };
       }
@@ -60,7 +60,7 @@ export async function asegurarServidor(raiz: string): Promise<Servidor> {
     }
     try {
       const ac = new AbortController();
-      const srv = Deno.serve({ port, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, servirParaLasPruebas(espejo, raiz));
+      const srv = Deno.serve({ port, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, serveForTheTests(espejo, raiz));
       console.log(`[e2e] servidor propio en ${url}`);
       return { base: url, apagar: async () => { ac.abort(); await srv.finished; } };
     } catch {

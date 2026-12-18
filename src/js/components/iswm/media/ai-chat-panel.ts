@@ -4,11 +4,11 @@ import { IswcReactive, prop, state, watch } from '@jeff-aporta/iswc-base/core/is
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type AiMensaje, type AiSerie, type AiChatEventos } from './schemas.ts';
+import { type AiMessage, type AiSeries, type AiChatEvents } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
 import '../../iswu/actions/button.ts';
 import '../../iswu/forms/input.ts';
-import { listarMensajes } from './utils/ai-conversation.js';
+import { listMessages } from './utils/ai-conversation.js';
 import { graficoDe } from './utils/ai-chart.js';
 import css from 'iswc:css';
 
@@ -50,17 +50,17 @@ registrarTerminos('es', {
  * Custom states: loading (lee la base de datos), empty (no hay mensajes), waiting (se espera la respuesta).
  */
 
-const TIPOS = ['barras', 'linea', 'ninguno'] as const;
+const Types = ['barras', 'linea', 'ninguno'] as const;
 
 /** El tipo de gráfico que respalda la respuesta. */
-type TipoGrafico = (typeof TIPOS)[number];
+type TypeChart = (typeof Types)[number];
 
 /** El campo de la pregunta (el `iswc-input` del kit). */
-type CampoPregunta = HTMLElement & { value: string };
+type FieldQuestion = HTMLElement & { value: string };
 
 class IswcAiChatPanel extends IswcReactive {
   static override tag = 'iswc-ai-chat-panel';
-  declare static events: AiChatEventos;
+  declare static events: AiChatEvents;
   static override css = css;
   static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
   static override deps = ['iswc-input', 'iswc-button'];
@@ -75,16 +75,16 @@ class IswcAiChatPanel extends IswcReactive {
   @prop() accessor titulo = '';
 
   /** El tipo de gráfico que respalda la respuesta (`barras`, `linea` o ninguno). */
-  @prop({ enum: TIPOS }) accessor grafico: TipoGrafico = 'barras';
+  @prop({ enum: Types }) accessor grafico: TypeChart = 'barras';
 
   /** El texto de ejemplo del campo de la pregunta. */
   @prop() accessor placeholder = '';
 
   /** La conversación leída de la base de datos del navegador. */
-  @state() accessor mensajes: AiMensaje[] = [];
+  @state() accessor mensajes: AiMessage[] = [];
 
   /** La conversación de esta sesión (la pregunta y la respuesta en vivo). */
-  @state() accessor vivo: AiMensaje[] = [];
+  @state() accessor vivo: AiMessage[] = [];
 
   /** Si se espera la respuesta de la app. */
   @state() accessor esperando = false;
@@ -93,7 +93,7 @@ class IswcAiChatPanel extends IswcReactive {
   @state() accessor leyendo = false;
 
   /** La pregunta que espera la respuesta de la app. */
-  #preguntaActual = '';
+  #questionCurrent = '';
 
   /** Los gráficos ya pintados (uno por mensaje: no se redibuja en cada pintado). */
   #graficos = new Map<string, HTMLElement>();
@@ -119,13 +119,13 @@ class IswcAiChatPanel extends IswcReactive {
 
   /** La clave de la conversación cambia: se relee la conversación. */
   @watch('clave')
-  onClaveChanged(): void {
+  onKeyChanged(): void {
     void this.#leer();
   }
 
   /** El tipo de gráfico cambia: se redibujan los gráficos. */
   @watch('grafico')
-  onGraficoChanged(): void {
+  onChartChanged(): void {
     this.#graficos.clear();
     this.solicitarRender();
   }
@@ -139,21 +139,29 @@ class IswcAiChatPanel extends IswcReactive {
 
   /** Hace la pregunta que hay escrita en el campo (y avisa con `iswc-ai-chat-question`). */
   preguntar(): void {
-    const campo = this.shadowRoot?.querySelector<CampoPregunta>('iswc-input.pregunta') ?? null;
+    const campo = this.shadowRoot?.querySelector<FieldQuestion>('iswc-input.pregunta') ?? null;
     const pregunta = (campo?.value ?? '').trim();
     if (!pregunta) return;
     if (campo) campo.value = '';
-    this.#preguntaActual = pregunta;
+    this.#questionCurrent = pregunta;
     this.vivo = [...this.vivo, this.#mensaje('persona', pregunta)];
     this.esperando = true;
     this.emit('iswc-ai-chat-question', { pregunta });
   }
 
   /** Muestra la respuesta con su gráfico (el dato y la serie que lo respalda). */
-  responder(detalle: { texto: string; series?: AiSerie[] }): void {
-    const pregunta = this.#preguntaActual;
+  /**
+   * @deprecated Renombrado a `answer` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
+  get responder(): typeof this.answer {
+    return this.answer.bind(this);
+  }
+
+  answer(detalle: { texto: string; series?: AiSeries[] }): void {
+    const pregunta = this.#questionCurrent;
     const series = detalle.series ?? [];
-    this.#preguntaActual = '';
+    this.#questionCurrent = '';
     this.esperando = false;
     this.vivo = [...this.vivo, this.#mensaje('asistente', detalle.texto, series)];
     this.emit('iswc-ai-chat-answer', { pregunta, texto: detalle.texto, series });
@@ -161,7 +169,7 @@ class IswcAiChatPanel extends IswcReactive {
 
   /** Muestra que la respuesta no llegó (y avisa con `iswc-ai-chat-error`). */
   fallar(mensaje: string): void {
-    this.#preguntaActual = '';
+    this.#questionCurrent = '';
     this.esperando = false;
     this.vivo = [...this.vivo, this.#mensaje('asistente', mensaje)];
     this.emit('iswc-ai-chat-error', { mensaje });
@@ -179,7 +187,7 @@ class IswcAiChatPanel extends IswcReactive {
         </header>
 
         <div class="hilos" part="hilos" role="log" aria-live="polite" aria-busy=${this.leyendo ? 'true' : 'false'}>
-          ${repetir(mensajes, (m: AiMensaje) => m.id, (m: AiMensaje) => this.#mensajeTemplate(m))}
+          ${repetir(mensajes, (m: AiMessage) => m.id, (m: AiMessage) => this.#messageTemplate(m))}
           ${this.esperando ? html`<p class="esperando" part="esperando" role="status">${this.t('iaChatPensando')}</p>` : ''}
           ${mensajes.length ? '' : html`<p class="vacio" part="vacio">${this.t('iaChatVacio')}</p>`}
         </div>
@@ -195,7 +203,7 @@ class IswcAiChatPanel extends IswcReactive {
   // ---- privado ------------------------------------------------------------
 
   /** Un mensaje del hilo: su texto y, si trae serie, el gráfico que lo respalda. */
-  #mensajeTemplate(m: AiMensaje): Resultado {
+  #messageTemplate(m: AiMessage): Resultado {
     const serie = this.grafico !== 'ninguno' && m.series.length ? this.#grafico(m) : '';
     return html`
       <article class="mensaje" part="mensaje" data-rol=${m.rol}>
@@ -205,7 +213,7 @@ class IswcAiChatPanel extends IswcReactive {
   }
 
   /** El gráfico de un mensaje (el motor del kit; se guarda para no redibujarlo). */
-  #grafico(m: AiMensaje): HTMLElement {
+  #grafico(m: AiMessage): HTMLElement {
     const guardado = this.#graficos.get(m.id);
     if (guardado) return guardado;
     const figura = graficoDe(m.series, this.grafico === 'linea' ? 'linea' : 'barras');
@@ -214,7 +222,7 @@ class IswcAiChatPanel extends IswcReactive {
   }
 
   /** Un mensaje de la sesión en vivo. */
-  #mensaje(rol: 'persona' | 'asistente', texto: string, series: AiSerie[] = []): AiMensaje {
+  #mensaje(rol: 'persona' | 'asistente', texto: string, series: AiSeries[] = []): AiMessage {
     this.#contador += 1;
     return { id: `v-${Date.now().toString(36)}-${this.#contador}`, rol, texto, series, fecha: Date.now() };
   }
@@ -223,7 +231,7 @@ class IswcAiChatPanel extends IswcReactive {
   async #leer(): Promise<void> {
     this.leyendo = true;
     try {
-      const lista = await listarMensajes(this.base, this.clave);
+      const lista = await listMessages(this.base, this.clave);
       this.#graficos.clear();
       this.mensajes = lista;
     } catch (err) {

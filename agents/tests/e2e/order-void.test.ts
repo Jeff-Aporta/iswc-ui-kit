@@ -83,7 +83,7 @@ async function escribirMotivo(selector: string, valor: string): Promise<void> {
 }
 
 /** Pulsa el boton de anular del shadow. */
-async function pulsar(selector: string): Promise<void> {
+async function press(selector: string): Promise<void> {
   await pagina!.evaluate((sel) => {
     const el = document.querySelector(sel as string) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     const boton = el?.shadowRoot?.querySelector('button.anular') as HTMLButtonElement | null;
@@ -114,7 +114,7 @@ export default definirPruebas([
     nombre: 'W-OV-02 sin motivo la orden NO se anula',
     categoria: 'what',
     async correr({ expect }) {
-      await pulsar('#cerrada');
+      await press('#cerrada');
       const log = await registro();
       expect('la pieza avisa de que falta el motivo', log.some((linea) => linea.includes('bloqueada:') && linea.includes('motivo')), `log="${log.join(' | ')}"`);
       expect('la orden sigue sin anular', !(await texto('#cerrada', 'estado')).includes('Anulada'), `estado="${await texto('#cerrada', 'estado')}"`);
@@ -126,7 +126,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await escribirMotivo('#cerrada', 'Error de cobro en la tarjeta');
-      await pulsar('#cerrada');
+      await press('#cerrada');
       expect('la orden queda anulada', (await texto('#cerrada', 'estado')).includes('Anulada'), `estado="${await texto('#cerrada', 'estado')}"`);
       expect('el aviso dice el motivo', (await aviso('#cerrada')).includes('Error de cobro en la tarjeta'), `aviso="${await aviso('#cerrada')}"`);
       expect('el aviso dice que los pagos quedan reiniciados', (await aviso('#cerrada')).includes('pendiente'), `aviso="${await aviso('#cerrada')}"`);
@@ -143,7 +143,7 @@ export default definirPruebas([
     async correr({ expect }) {
       // La prueba no depende de la anterior: anula la orden (si ya lo esta, la fila ya esta en la base).
       await escribirMotivo('#cerrada', 'Error de cobro en la tarjeta');
-      await pulsar('#cerrada');
+      await press('#cerrada');
       const filas = await pagina!.evaluate(async () => {
         const leer = (globalThis as unknown as { leerAnulacionesDemo?: () => Promise<Record<string, unknown>[]> }).leerAnulacionesDemo;
         return leer ? await leer() : [];

@@ -4,17 +4,17 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type CashMovement, type CashSessionCloseX, type CashSessionCloseZ, type CashSessionEventos, type CashSessionStatus, type CashSessionSummary } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { type CashMovement, type CashSessionCloseX, type CashSessionCloseZ, type CashSessionEvents, type CashSessionStatus, type CashSessionSummary } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
 import {
-  estaAbierto,
-  estaCerrado,
-  motivoDeAbrir,
-  motivoDeCerrar,
-  normalizarEstado,
-  normalizarMovimientos,
+  thisOpen,
+  thisClosed,
+  OpenReason,
+  CloseReason,
+  normalizeState,
+  normalizeMovements,
   numero,
-  resumenTurno,
+  summaryShift,
 } from './utils/cash-session.js';
 import css from 'iswc:css';
 
@@ -107,10 +107,10 @@ import css from 'iswc:css';
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The session of the shift (the row that says how the shift stands). */
-  const ENTIDAD_SESIONES = {
+  const ENTITY_SESSIONS = {
     plural: 'sesion_caja',
     singular: 'sesion_caja',
     schema: {
@@ -121,14 +121,14 @@ import css from 'iswc:css';
         estado: { type: 'string', length: 20 },
         efectivoInicial: { type: 'float' },
         efectivoContado: { type: 'float' },
-        abiertoEn: { type: 'string', length: 40 },
-        cerradoEn: { type: 'string', length: 40 },
+        openIn: { type: 'string', length: 40 },
+        closedIn: { type: 'string', length: 40 },
       },
     },
   };
 
   /** The movements of the turn (what enters and leaves the cash register). */
-  const ENTIDAD_MOVIMIENTOS = {
+  const ENTITY_MOVEMENTS = {
     plural: 'movimiento_caja',
     singular: 'movimiento_caja',
     schema: {
@@ -143,14 +143,14 @@ import css from 'iswc:css';
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
   /** The detail of the amount field (`<iswc-money-input>`). */
-  type DetalleImporte = { value: number };
+  type DetailAmount = { value: number };
 
   class IswcCashSession extends IswcReactive {
     static override tag = 'iswc-cash-session';
-    declare static events: CashSessionEventos;
+    declare static events: CashSessionEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     /** The fields of the catalog it uses (it asks the loader for them when it connects). */
@@ -189,13 +189,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     /** It is reading the browser database. */
     #cargando = false;
 
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** The last change came from the opening amount field (it is not written back to it). */
-    #ecoApertura = false;
+    #ecoOpening = false;
 
     /** The last change came from the counted amount field (it is not written back to it). */
-    #ecoConteo = false;
+    #ecoCount = false;
 
     override onConnected(): void {
       void this.#arrancar();
@@ -219,17 +219,17 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** If the shift is open. */
     get isOpen(): boolean {
-      return estaAbierto(this.status);
+      return thisOpen(this.status);
     }
 
     /** If the shift is already closed. */
     get isClosed(): boolean {
-      return estaCerrado(this.status);
+      return thisClosed(this.status);
     }
 
     /** The totals of the turn. */
     get summary(): CashSessionSummary {
-      return resumenTurno({
+      return summaryShift({
         opening: this.opening,
         movements: this.movements,
         counted: this.counted,
@@ -238,7 +238,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** The movements of the turn (clean). */
     get turnMovements(): CashMovement[] {
-      return normalizarMovimientos(this.movements);
+      return normalizeMovements(this.movements);
     }
 
     /** Sets the opening cash (before opening the shift). */
@@ -279,7 +279,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#bloquear(this.t('noRegister'));
         return false;
       }
-      const motivo = motivoDeAbrir(this.status, this.isOpen);
+      const motivo = OpenReason(this.status, this.isOpen);
       if (motivo) {
         this.#bloquear(motivo);
         return false;
@@ -305,7 +305,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#bloquear('El turno es de solo lectura');
         return false;
       }
-      const motivo = motivoDeCerrar(this.status, this.turnMovements.length > 0);
+      const motivo = CloseReason(this.status, this.turnMovements.length > 0);
       if (motivo) {
         this.#bloquear(motivo);
         return false;
@@ -329,21 +329,21 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Closes the shift with the reading of every cash register (the close Z). */
-    cerrarZ(registros: { register: string; counted: number }[] = []): boolean {
+    cerrarZ(registries: { register: string; counted: number }[] = []): boolean {
       if (this.readOnly) {
         this.#bloquear('El turno es de solo lectura');
         return false;
       }
-      const motivo = motivoDeCerrar(this.status, this.turnMovements.length > 0);
+      const motivo = CloseReason(this.status, this.turnMovements.length > 0);
       if (motivo) {
         this.#bloquear(motivo);
         return false;
       }
-      const lista = registros.length
-        ? registros.map((r) => ({ register: String(r.register ?? ''), counted: numero(r.counted) }))
+      const lista = registries.length
+        ? registries.map((r) => ({ register: String(r.register ?? ''), counted: numero(r.counted) }))
         : [{ register: this.register, counted: this.counted }];
       const totalContado = lista.reduce((suma, r) => suma + r.counted, 0);
-      const resumen = resumenTurno({
+      const resumen = summaryShift({
         opening: this.opening,
         movements: this.turnMovements,
         counted: totalContado,
@@ -379,7 +379,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               <span class="turno">${this.t('shift')}: ${this.shift || '—'}</span>
               <span class="caja">${this.t('register')}: ${this.register || '—'}</span>
             </div>
-            <span class="estado" part="status" data-estado=${estado}>${this.#textoEstado(estado)}</span>
+            <span class="estado" part="status" data-estado=${estado}>${this.#textState(estado)}</span>
           </header>
 
           <div class="apertura" part="opening">
@@ -391,7 +391,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               currency=${this.currency}
               decimals=${String(this.decimals)}
               ?disabled=${this.readOnly || this.isOpen}
-              @iswc-money-change=${this.#alCambiarApertura}
+              @iswc-money-change=${this.#onChangeOpening}
             ></iswc-money-input>
             <button
               class="boton boton-abrir"
@@ -408,7 +408,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               ? html`<ul class="movimientos-lista">
                   ${repetir(movimientos, (m: CashMovement) => m.id, (m: CashMovement) => html`
                     <li class="movimiento" part="movement" data-tipo=${m.type}>
-                      <span class="movimiento-tipo" part="movement-type">${this.#textoMovimiento(m.type)}</span>
+                      <span class="movimiento-tipo" part="movement-type">${this.#textMovement(m.type)}</span>
                       <span class="movimiento-importe" part="movement-amount">${this.#importe(m.amount)}</span>
                       <span class="movimiento-nota">${m.note}</span>
                     </li>`)}
@@ -434,10 +434,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               decimals=${String(this.decimals)}
               value=${String(this.counted)}
               ?disabled=${this.readOnly || !this.isOpen}
-              @iswc-money-change=${this.#alCambiarConteo}
+              @iswc-money-change=${this.#onChangeCount}
             ></iswc-money-input>
             <p class="diferencia" part="difference" role="status" aria-live="polite">
-              ${this.#textoDiferencia(resumen.difference)}
+              ${this.#textDifference(resumen.difference)}
             </p>
           </div>
 
@@ -477,11 +477,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** The amount with its currency. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     /** The state of the shift, in words. */
-    #textoEstado(estado: CashSessionStatus): string {
+    #textState(estado: CashSessionStatus): string {
       if (estado === 'open') return this.t('statusOpen');
       if (estado === 'counting') return this.t('statusCounting');
       if (estado === 'closedX') return this.t('statusClosedX');
@@ -490,7 +490,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** The kind of a movement, in words. */
-    #textoMovimiento(tipo: string): string {
+    #textMovement(tipo: string): string {
       if (tipo === 'sale') return this.t('movementSale');
       if (tipo === 'payment') return this.t('movementPayment');
       if (tipo === 'out') return this.t('movementOut');
@@ -498,7 +498,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** The difference between the count and what was expected, in words. */
-    #textoDiferencia(diferencia: number): string {
+    #textDifference(diferencia: number): string {
       if (diferencia === 0) return this.t('differenceNone');
       const importe = this.#importe(Math.abs(diferencia));
       return diferencia < 0 ? `${this.t('differenceShort')} ${importe}` : `${this.t('differenceLong')} ${importe}`;
@@ -521,23 +521,23 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const campos = this.shadowRoot?.querySelectorAll('iswc-money-input') ?? [];
       const apertura = campos[0] as (HTMLElement & { value?: number }) | undefined;
       const conteo = campos[1] as (HTMLElement & { value?: number }) | undefined;
-      if (this.#ecoApertura) this.#ecoApertura = false;
+      if (this.#ecoOpening) this.#ecoOpening = false;
       else if (apertura && typeof apertura.value === 'number' && apertura.value !== this.opening) apertura.value = this.opening;
-      if (this.#ecoConteo) this.#ecoConteo = false;
+      if (this.#ecoCount) this.#ecoCount = false;
       else if (conteo && typeof conteo.value === 'number' && conteo.value !== this.counted) conteo.value = this.counted;
     }
 
     /** The opening amount changed in its field. */
-    #alCambiarApertura = (e: Event): void => {
-      const detalle = (e as CustomEvent<DetalleImporte>).detail;
-      this.#ecoApertura = true;
+    #onChangeOpening = (e: Event): void => {
+      const detalle = (e as CustomEvent<DetailAmount>).detail;
+      this.#ecoOpening = true;
       this.setOpening(detalle?.value ?? 0);
     };
 
     /** The counted amount changed in its field. */
-    #alCambiarConteo = (e: Event): void => {
-      const detalle = (e as CustomEvent<DetalleImporte>).detail;
-      this.#ecoConteo = true;
+    #onChangeCount = (e: Event): void => {
+      const detalle = (e as CustomEvent<DetailAmount>).detail;
+      this.#ecoCount = true;
       this.setCounted(detalle?.value ?? 0);
     };
 
@@ -570,12 +570,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.solicitarRender();
         return;
       }
-      const filas = await motor.listar(ENTIDAD_SESIONES.plural);
+      const filas = await motor.listar(ENTITY_SESSIONS.plural);
       const fila = filas.find((item) => String(item['id'] ?? '') === this.shift);
       if (fila) this.#aplicarFila(fila);
-      const movimientos = await motor.listar(ENTIDAD_MOVIMIENTOS.plural);
-      const delTurno = movimientos.filter((item) => String(item['turnoId'] ?? '') === this.shift);
-      if (delTurno.length) this.movements = delTurno.map((fila) => this.#movimientoDesdeFila(fila));
+      const movimientos = await motor.listar(ENTITY_MOVEMENTS.plural);
+      const ofShift = movimientos.filter((item) => String(item['turnoId'] ?? '') === this.shift);
+      if (ofShift.length) this.movements = ofShift.map((fila) => this.#movementFromRow(fila));
       this.#cargando = false;
       this.estado('loading', false);
       this.solicitarRender();
@@ -583,7 +583,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Puts what the database says (the row of the session). */
     #aplicarFila(fila: Record<string, unknown>): void {
-      const estado = normalizarEstado(String(fila['estado'] ?? ''));
+      const estado = normalizeState(String(fila['estado'] ?? ''));
       if (estado !== 'closed') this.status = estado;
       if (!this.hasAttribute('opening')) this.opening = numero(fila['efectivoInicial']);
       if (!this.hasAttribute('counted')) this.counted = numero(fila['efectivoContado']);
@@ -593,7 +593,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
      * A movement from the browser database (its columns are `tipo` and `importe`: the movement of the
      * database is the same movement of the turn, with the column names of the entity).
      */
-    #movimientoDesdeFila(fila: Record<string, unknown>): CashMovement {
+    #movementFromRow(fila: Record<string, unknown>): CashMovement {
       return {
         id: String(fila['id'] ?? '').trim(),
         type: String(fila['tipo'] ?? '').trim().toLowerCase(),
@@ -603,12 +603,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the shift stays in memory). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_SESIONES, ENTIDAD_MOVIMIENTOS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_SESSIONS, ENTITY_MOVEMENTS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -627,12 +627,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         estado: this.status,
         efectivoInicial: this.opening,
         efectivoContado: this.counted,
-        abiertoEn: this.isOpen ? new Date().toISOString() : '',
-        cerradoEn: this.isClosed ? new Date().toISOString() : '',
+        openIn: this.isOpen ? new Date().toISOString() : '',
+        closedIn: this.isClosed ? new Date().toISOString() : '',
       };
       try {
-        const guardado = await motor.actualizar(ENTIDAD_SESIONES.plural, this.shift, fila);
-        if (!guardado) await motor.insertar(ENTIDAD_SESIONES.plural, fila);
+        const guardado = await motor.actualizar(ENTITY_SESSIONS.plural, this.shift, fila);
+        if (!guardado) await motor.insertar(ENTITY_SESSIONS.plural, fila);
       } catch {
         /* the engine may be closed: the shift stays in memory */
       }

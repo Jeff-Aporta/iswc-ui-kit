@@ -11,33 +11,33 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
 import {
-  conEstado,
-  estadosPresentes,
-  etiquetaDeEstado,
-  filtrarPorEstado,
-  filtrarPorTurno,
-  ordenarPorHora,
-  reservasDeFecha,
-  turnosPresentes,
+  withState,
+  statesPresent,
+  StateLabel,
+  filterByState,
+  filterByShift,
+  sortByTime,
+  DateReservations,
+  shiftsPresent,
 } from '../../../src/js/components/iswu/reservas/utils/reservation-board.ts';
-import { type Reserva } from '../../../src/js/components/iswu/forms/schemas.ts';
+import { type Reservation } from '../../../src/js/components/iswu/forms/schemas.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'reservas');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'reservas');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
 };
 
 /** Las reservas de la prueba (tres del dia y una de otro dia). */
-const RESERVAS: Reserva[] = [
+const Reservations: Reservation[] = [
   { id: 'r-2', fecha: '2026-12-12', hora: '19:30', mesa: 'Mesa 7', cliente: 'Ana Ruiz', estado: 'confirmada', turno: 'cena', personas: 4 },
   { id: 'r-1', fecha: '2026-12-12', hora: '13:00', mesa: 'Mesa 5', cliente: 'Sara Gómez', estado: 'pendiente', turno: 'comida', personas: 6 },
   { id: 'r-3', fecha: '2026-12-12', hora: '21:00', mesa: 'Mesa 3', cliente: 'Luis Prado', estado: 'cancelada', turno: 'cena', personas: 2 },
@@ -61,15 +61,15 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['reservation-board.ts', 'reservation-board.scss', 'reservation-board.md', 'reservation-board.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'reservation-board.json'))) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'reservation-board.json'))) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-reservation-board', `tag="${ficha.tag ?? ''}"`);
       for (const evento of ['iswc-reservation-load', 'iswc-reservation-open', 'iswc-reservation-close', 'iswc-reservation-change']) {
         expect(`la ficha declara ${evento}`, ficha.events?.some((e) => e.name === evento) ?? false, `falta ${evento}`);
       }
-      const md = Deno.readTextFileSync(join(CARPETA, 'reservation-board.md'));
+      const md = Deno.readTextFileSync(join(Folder, 'reservation-board.md'));
       expect('la ficha del componente explica la agenda', md.includes('agenda de reservas por día'), 'no explica la agenda');
       expect('la ficha del componente documenta el filtro', md.includes('filtro'), 'no documenta el filtro');
       expect('la ficha del componente documenta la ficha de la reserva', md.includes('ficha'), 'no documenta la ficha de la reserva');
@@ -79,22 +79,22 @@ export default definirPruebas([
     nombre: 'W-RSB-03 la agenda muestra las reservas del dia, ordenadas, y el filtro deja solo las que se piden',
     categoria: 'what',
     correr({ expect }) {
-      const delDia = reservasDeFecha(RESERVAS, '2026-12-12');
-      expect('el dia solo trae sus reservas', delDia.length === 3, `reservas=${delDia.length}`);
-      expect('las de otro dia no salen', !delDia.some((r) => r.id === 'r-9'), 'sale una reserva de otro dia');
-      const ordenadas = ordenarPorHora(delDia).map((r) => r.id);
+      const ofDay = DateReservations(Reservations, '2026-12-12');
+      expect('el dia solo trae sus reservas', ofDay.length === 3, `reservas=${ofDay.length}`);
+      expect('las de otro dia no salen', !ofDay.some((r) => r.id === 'r-9'), 'sale una reserva de otro dia');
+      const ordenadas = sortByTime(ofDay).map((r) => r.id);
       expect('las reservas van por hora', ordenadas.join(',') === 'r-1,r-2,r-3', `orden=${ordenadas.join(',')}`);
-      const confirmadas = filtrarPorEstado(delDia, 'confirmada');
+      const confirmadas = filterByState(ofDay, 'confirmada');
       expect('el filtro por estado deja las suyas', confirmadas.length === 1 && confirmadas[0]?.id === 'r-2', `reservas=${confirmadas.length}`);
-      const sinFiltro = filtrarPorEstado(delDia, '');
-      expect('el filtro vacio deja todas', sinFiltro.length === 3, `reservas=${sinFiltro.length}`);
-      const cena = filtrarPorTurno(delDia, 'cena');
+      const withoutFilter = filterByState(ofDay, '');
+      expect('el filtro vacio deja todas', withoutFilter.length === 3, `reservas=${withoutFilter.length}`);
+      const cena = filterByShift(ofDay, 'cena');
       expect('el filtro por turno deja las suyas', cena.length === 2, `reservas=${cena.length}`);
-      expect('los estados del dia se listan', estadosPresentes(delDia).join(',') === 'cancelada,confirmada,pendiente', `estados=${estadosPresentes(delDia).join(',')}`);
-      expect('los turnos del dia se listan', turnosPresentes(delDia).join(',') === 'cena,comida', `turnos=${turnosPresentes(delDia).join(',')}`);
-      expect('la etiqueta del estado se capitaliza', etiquetaDeEstado('confirmada') === 'Confirmada', `etiqueta="${etiquetaDeEstado('confirmada')}"`);
-      const cambiadas = conEstado(RESERVAS, 'r-2', 'cancelada');
-      expect('cambiar el estado copia la lista', RESERVAS[0]?.estado === 'confirmada', 'la lista original cambio');
+      expect('los estados del dia se listan', statesPresent(ofDay).join(',') === 'cancelada,confirmada,pendiente', `estados=${statesPresent(ofDay).join(',')}`);
+      expect('los turnos del dia se listan', shiftsPresent(ofDay).join(',') === 'cena,comida', `turnos=${shiftsPresent(ofDay).join(',')}`);
+      expect('la etiqueta del estado se capitaliza', StateLabel('confirmada') === 'Confirmada', `etiqueta="${StateLabel('confirmada')}"`);
+      const cambiadas = withState(Reservations, 'r-2', 'cancelada');
+      expect('cambiar el estado copia la lista', Reservations[0]?.estado === 'confirmada', 'la lista original cambio');
       expect('cambiar el estado toca la reserva', cambiadas[0]?.estado === 'cancelada', `estado="${cambiadas[0]?.estado ?? ''}"`);
     },
   },
@@ -102,26 +102,26 @@ export default definirPruebas([
     nombre: 'W-RSB-04 los datos de las reservas son del motor de DER (CDN con SHA pinado) y hay pagina de prueba y e2e',
     categoria: 'what',
     correr({ expect }) {
-      const componente = Deno.readTextFileSync(join(CARPETA, 'reservation-board.ts'));
-      expect('la agenda lee las reservas', componente.includes('leerReservas('), 'no lee las reservas');
-      expect('la agenda guarda el estado', componente.includes('guardarEstadoReserva('), 'no guarda el estado');
+      const componente = Deno.readTextFileSync(join(Folder, 'reservation-board.ts'));
+      expect('la agenda lee las reservas', componente.includes('readReservations('), 'no lee las reservas');
+      expect('la agenda guarda el estado', componente.includes('saveStateReservation('), 'no guarda el estado');
       expect('la agenda usa el motor compartido', componente.includes("'../forms/utils/full-calendar-reservations.js'"), 'no reusa el modulo de las reservas del calendario');
-      const datos = Deno.readTextFileSync(join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms', 'utils', 'full-calendar-reservas.ts'));
+      const datos = Deno.readTextFileSync(join(Root, 'src', 'js', 'components', 'iswu', 'forms', 'utils', 'full-calendar-reservations.ts'));
       expect('la entidad es «reservas»', datos.includes("plural: 'reservas'"), 'no declara la entidad reservas');
-      const motor = Deno.readTextFileSync(join(RAIZ, 'src', 'js', 'base', 'der-navegador.ts'));
+      const motor = Deno.readTextFileSync(join(Root, 'src', 'js', 'base', 'der-browser.ts'));
       expect('el motor abre el DER por CDN', motor.includes("import('@der/navegador')"), 'no importa el motor de DER');
-      const build = Deno.readTextFileSync(join(RAIZ, 'src', 'utils', 'build.ts'));
+      const build = Deno.readTextFileSync(join(Root, 'src', 'utils', 'build.ts'));
       expect('el modulo queda externo', build.includes("externos: ['@der/navegador']"), 'el modulo no se declara externo');
-      expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_NAVEGADOR }"), 'el import map no declara el alias');
+      expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_BROWSER }"), 'el import map no declara el alias');
       expect('el SHA esta fijado (40 hex)', /DER@[0-9a-f]{40}\//.test(build), 'el pin de DER no es un SHA de 40 hex');
-      expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'reservation-board', 'index.html')), 'no existe view/reservation-board/index.html');
-      const pagina = Deno.readTextFileSync(join(RAIZ, 'view', 'reservation-board', 'index.html'));
+      expect('la pagina de prueba existe', existsSync(join(Root, 'view', 'reservation-board', 'index.html')), 'no existe view/reservation-board/index.html');
+      const pagina = Deno.readTextFileSync(join(Root, 'view', 'reservation-board', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con el motor de DER');
       expect('la pagina pinta la agenda', pagina.includes('iswc-reservation-board'), 'no pinta la agenda');
       expect('la pagina enlaza la base de datos', pagina.includes("agenda.setAttribute('base', BASE)"), 'no pasa la base de datos');
-      const indice = Deno.readTextFileSync(join(RAIZ, 'view', 'index.html'));
+      const indice = Deno.readTextFileSync(join(Root, 'view', 'index.html'));
       expect('el indice enlaza la pagina', indice.includes('reservation-board/'), 'el indice no enlaza la pagina');
-      expect('la e2e existe', existsSync(join(RAIZ, 'agents', 'tests', 'e2e', 'reservation-board.test.ts')), 'no existe la e2e');
+      expect('la e2e existe', existsSync(join(Root, 'agents', 'tests', 'e2e', 'reservation-board.test.ts')), 'no existe la e2e');
     },
   },
 ], {

@@ -12,13 +12,13 @@ import { z } from 'zod';
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ConfirmModalEventos = { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; 'iswc-confirm-show': { trigger: HTMLElement | null }; 'iswc-confirm-hide': { trigger: HTMLElement | null }; 'iswc-confirm-confirm': { trigger: HTMLElement | null }; 'iswc-confirm-cancel': { trigger: HTMLElement | null }; };
+export type ConfirmModalEvents = { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; 'iswc-confirm-show': { trigger: HTMLElement | null }; 'iswc-confirm-hide': { trigger: HTMLElement | null }; 'iswc-confirm-confirm': { trigger: HTMLElement | null }; 'iswc-confirm-cancel': { trigger: HTMLElement | null }; };
 
 /**
  * empty-state.schemas.ts — props de `<iswc-empty-state>`.
  */
 
-const EmptyStateEstadoSchema = z.enum(["vacio", "cargando", "error"]);
+const EmptyStateStateSchema = z.enum(["vacio", "cargando", "error"]);
 
 /** `caja` punteada para listas; `tarjeta` con cuerpo propio para una vista entera (sin sesión, sin permiso). */
 const EmptyStateVarianteSchema = z.enum(["caja", "tarjeta"]);
@@ -27,10 +27,10 @@ export const EmptyStatePropsSchema = z.object({
   icono: z.string(),
   titulo: z.string(),
   texto: z.string(),
-  estado: EmptyStateEstadoSchema,
+  estado: EmptyStateStateSchema,
   variante: EmptyStateVarianteSchema,
   /** Título mientras `estado` es `cargando`. */
-  textoCargando: z.string(),
+  textLoading: z.string(),
 });
 export type EmptyStateProps = z.infer<typeof EmptyStatePropsSchema>;
 
@@ -104,14 +104,14 @@ const PaletteCrudaSchema = z.object({
 export type PaletteCruda = z.infer<typeof PaletteCrudaSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PaletteSelectorEventos = { 'iswc-palette-change': { value: string; palette: Palette; container: HTMLElement }; 'iswc-panda-change': { panda: boolean; container: HTMLElement } };
+export type PaletteSelectorEvents = { 'iswc-palette-change': { value: string; palette: Palette; container: HTMLElement }; 'iswc-panda-change': { panda: boolean; container: HTMLElement } };
 
 /**
  * popconfirm.schemas.ts — tipos de `<iswc-popconfirm>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PopconfirmEventos = { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; 'iswc-popconfirm-show': { trigger: HTMLElement | null }; 'iswc-popconfirm-hide': { trigger: HTMLElement | null }; 'iswc-popconfirm-confirm': { trigger: HTMLElement | null }; 'iswc-popconfirm-cancel': { trigger: HTMLElement | null }; };
+export type PopconfirmEvents = { 'iswc-dialog-confirm': { trigger: HTMLElement | null }; 'iswc-dialog-cancel': { trigger: HTMLElement | null }; 'iswc-popconfirm-show': { trigger: HTMLElement | null }; 'iswc-popconfirm-hide': { trigger: HTMLElement | null }; 'iswc-popconfirm-confirm': { trigger: HTMLElement | null }; 'iswc-popconfirm-cancel': { trigger: HTMLElement | null }; };
 
 /**
  * prefs-clear.schemas.ts — tipos de `<iswc-prefs-clear>`.
@@ -135,7 +135,7 @@ const PrefsClearDetailSchema = z.object({
 export type PrefsClearDetail = z.infer<typeof PrefsClearDetailSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type PrefsClearEventos = { 'iswc-prefs-clear': PrefsClearDetail };
+export type PrefsClearEvents = { 'iswc-prefs-clear': PrefsClearDetail };
 
 /**
  * progress-bar.preview.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -182,16 +182,16 @@ const StreamBubblePasoSchema = z.object({ icono: z.string().default(""), texto: 
 export type StreamBubblePaso = z.infer<typeof StreamBubblePasoSchema>;
 
 /** Textos visibles; cada clave reemplaza la de por defecto. */
-const StreamBubbleTextosSchema = z.object({
+const StreamBubbleTextsSchema = z.object({
   idle: z.string(),
   streaming: z.string(),
   end: z.string(),
   error: z.string(),
   esperando: z.string(),
   pensando: z.string(),
-  sinDetalle: z.string(),
+  withoutDetail: z.string(),
 });
-export type StreamBubbleTextos = z.infer<typeof StreamBubbleTextosSchema>;
+export type StreamBubbleTexts = z.infer<typeof StreamBubbleTextsSchema>;
 
 export const StreamBubblePropsSchema = z.object({
   /** Texto en markdown ligero, acumulado hasta el momento. */
@@ -204,7 +204,7 @@ export const StreamBubblePropsSchema = z.object({
   name: z.string(),
   /** Inicial del avatar. Vacío lo oculta. */
   avatar: z.string(),
-  textos: StreamBubbleTextosSchema.partial(),
+  textos: StreamBubbleTextsSchema.partial(),
 });
 export type StreamBubbleProps = z.infer<typeof StreamBubblePropsSchema>;
 
@@ -213,7 +213,7 @@ export type StreamBubbleProps = z.infer<typeof StreamBubblePropsSchema>;
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TagEventos = { 'iswc-remove': undefined };
+export type TagEvents = { 'iswc-remove': undefined };
 
 /**
  * theme-toggle.schemas.ts — tipos de `<iswc-theme-toggle>`.
@@ -230,14 +230,14 @@ export type ThemeChangeDetail = { theme: ThemeName; dark: boolean; container: HT
 export type IswcCheckIconButtonEvent = CustomEvent<{ checked: boolean }>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ThemeToggleEventos = { 'iswc-theme-change': ThemeChangeDetail };
+export type ThemeToggleEvents = { 'iswc-theme-change': ThemeChangeDetail };
 
 /**
  * toast-item.schemas.ts — tipos de `<iswc-toast-item>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ToastItemEventos = { 'iswc-after-show': { color: string; message: string; caption: string | undefined; log: unknown }; 'iswc-after-hide': undefined };
+export type ToastItemEvents = { 'iswc-after-show': { color: string; message: string; caption: string | undefined; log: unknown }; 'iswc-after-hide': undefined };
 
 /**
  * toast.preview.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -258,4 +258,4 @@ export type IswcToastEl = z.infer<typeof IswcToastElSchema>;
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type TooltipEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined };
+export type TooltipEvents = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined };

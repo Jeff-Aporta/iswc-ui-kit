@@ -10,10 +10,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Las carpetas donde viven las páginas de la LIB. */
-const CARPETAS = ['view'];
+const Folders = ['view'];
 
 /** Todas las páginas HTML de la LIB (rutas relativas al repo). */
 function paginas(): string[] {
@@ -28,11 +28,11 @@ function paginas(): string[] {
     for (const entrada of entradas) {
       const ruta = join(dir, entrada.name);
       if (entrada.isDirectory) visitar(ruta);
-      else if (entrada.name.endsWith('.html')) salida.push(ruta.slice(RAIZ.length + 1));
+      else if (entrada.name.endsWith('.html')) salida.push(ruta.slice(Root.length + 1));
     }
   };
-  for (const carpeta of CARPETAS) {
-    const base = join(RAIZ, carpeta);
+  for (const carpeta of Folders) {
+    const base = join(Root, carpeta);
     if (existsSync(base)) visitar(base);
   }
   return salida.sort();
@@ -52,7 +52,7 @@ export default definirPruebas([
       const distintos: string[] = [];
       let primero: string | null = null;
       for (const pagina of paginas()) {
-        const bloque = pie(readFileSync(join(RAIZ, pagina), 'utf8'));
+        const bloque = pie(readFileSync(join(Root, pagina), 'utf8'));
         if (!bloque) {
           distintos.push(`${pagina} (sin pie)`);
           continue;
@@ -70,7 +70,7 @@ export default definirPruebas([
       const faltan: string[] = [];
       const propios: string[] = [];
       for (const pagina of paginas()) {
-        const bloque = pie(readFileSync(join(RAIZ, pagina), 'utf8')) ?? '';
+        const bloque = pie(readFileSync(join(Root, pagina), 'utf8')) ?? '';
         if (!bloque.includes('iswc-palette-selector') || !bloque.includes('iswc-theme-toggle')) faltan.push(pagina);
         if (/<(select|button)\b/.test(bloque)) propios.push(pagina);
       }
@@ -82,7 +82,7 @@ export default definirPruebas([
     nombre: 'W-PIE-03 el pie se pinta con tokens y sin px',
     categoria: 'what',
     correr({ expect }) {
-      const hoja = join(RAIZ, 'src/styles/footer.scss');
+      const hoja = join(Root, 'src/styles/footer.scss');
       const css = readFileSync(hoja, 'utf8');
       expect('la hoja del pie existe', existsSync(hoja), `falta ${hoja}`);
       expect('sin px en la hoja del pie', !/\d+px\b/.test(css), 'la hoja del pie trae medidas en px');
@@ -93,7 +93,7 @@ export default definirPruebas([
     nombre: 'W-PIE-04 los tags del pie estan en el registro de la LIB',
     categoria: 'what',
     correr({ expect }) {
-      const registro = readFileSync(join(RAIZ, 'src/js/kit-tags.ts'), 'utf8');
+      const registro = readFileSync(join(Root, 'src/js/kit-tags.ts'), 'utf8');
       for (const tag of ['iswc-palette-selector', 'iswc-theme-toggle']) {
         expect(`${tag} en APP_TAGS`, registro.includes(`'${tag}'`), `${tag} no está en el registro`);
       }

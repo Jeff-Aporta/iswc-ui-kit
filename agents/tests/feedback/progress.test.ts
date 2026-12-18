@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La entrada publica del progreso. */
 const PUBLICAS = ['iswc-progress-ring'];
@@ -24,7 +24,7 @@ const ALIAS = ['iswc-progress-bar'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -58,11 +58,11 @@ export default definirPruebas([
     nombre: 'W-PROG-03 el alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
       for (const tag of ALIAS) {
         expect(`${tag} es un alias (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
         expect(`${tag} no es un componente publico`, !APP_TAGS.includes(tag), 'esta todavia en APP_TAGS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
       }
     },
   },
@@ -70,7 +70,7 @@ export default definirPruebas([
     nombre: 'W-PROG-04 ningun alias tiene modulo propio (no hay copia del .ts ni del .scss)',
     categoria: 'what',
     correr({ expect }) {
-      const carpeta = join(RAIZ, 'src/js/components/iswu/feedback');
+      const carpeta = join(Root, 'src/js/components/iswu/feedback');
       for (const ext of ['ts', 'scss']) {
         const copia = join(carpeta, `progress-bar.${ext}`);
         expect(`no queda el modulo progress-bar.${ext}`, !existsSync(copia), `sigue el modulo duplicado: ${copia}`);
@@ -81,15 +81,15 @@ export default definirPruebas([
     nombre: 'W-PROG-05 la pieza es una sola con su forma y su rango; el alias fija la barra',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/feedback/progress-ring.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/progress-ring.ts'));
       expect('la pieza declara el atributo shape', ts.includes("'shape'"), 'la pieza no tiene el atributo shape');
       expect('la pieza declara las dos formas', ts.includes("'ring'") && ts.includes("'bar'"), 'faltan las formas ring|bar');
       expect('la pieza declara el rango', ts.includes("'min'") && ts.includes("'max'"), 'la pieza no tiene min|max');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-progress-bar'"), 'el modulo canonico no registra el alias');
       expect('el alias fija la forma de barra', ts.includes("defaultShape(): 'ring' | 'bar' { return 'bar'; }"), 'el alias no fija la forma de barra');
-      const scss = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/feedback/progress-ring.scss'));
+      const scss = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/progress-ring.scss'));
       expect('la hoja tiene las dos formas', scss.includes("[shape='bar']") && scss.includes("shape='bar'"), 'la hoja no tiene la forma de barra');
-      const md = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/feedback/progress-ring.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/progress-ring.md'));
       expect('la forma esta documentada', md.includes('shape="bar"'), 'la ficha no documenta la forma de barra');
     },
   },

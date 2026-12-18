@@ -1,5 +1,5 @@
 // @contexto INDICE.md · src/components/media/parallax-collage.md
-import { type Capa } from './schemas.ts';
+import { type Layer } from './schemas.ts';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 
@@ -41,28 +41,28 @@ import css from 'iswc:css';
   const alMover = (ev: PointerEvent): void => {
     if (ev.pointerType === 'mouse') avisar((ev.clientX / innerWidth) * 2 - 1, (ev.clientY / innerHeight) * 2 - 1);
   };
-  const alSalir = (): void => avisar(0, 0);
+  const onExit = (): void => avisar(0, 0);
 
   /** Un solo oyente por página, sea cual sea el número de collages. */
-  function seguir(s: Seguidor): void {
+  function follow(s: Seguidor): void {
     if (!seguidores.size) {
       addEventListener('pointermove', alMover, { passive: true });
-      document.addEventListener('pointerleave', alSalir);
+      document.addEventListener('pointerleave', onExit);
     }
     seguidores.add(s);
   }
 
-  function dejarDeSeguir(s: Seguidor): void {
+  function FollowLeave(s: Seguidor): void {
     seguidores.delete(s);
     if (seguidores.size) return;
     removeEventListener('pointermove', alMover);
-    document.removeEventListener('pointerleave', alSalir);
+    document.removeEventListener('pointerleave', onExit);
   }
 
   /** Lo que está más arriba parece más cerca y se mueve más. */
-  const profundidad = (c: Capa): number => c.prof ?? 0.4 + (c.z ?? 1) * 0.3;
+  const profundidad = (c: Layer): number => c.prof ?? 0.4 + (c.z ?? 1) * 0.3;
 
-  function capaDom(c: Capa): HTMLElement {
+  function layerDom(c: Layer): HTMLElement {
     const capa = document.createElement('div');
     capa.className = 'capa';
     capa.setAttribute('part', 'capa');
@@ -90,7 +90,7 @@ import css from 'iswc:css';
     static override css = css;
     static override observed = OBSERVED;
     #lienzo!: HTMLElement;
-    #capas: Capa[] = [];
+    #capas: Layer[] = [];
     #siguiendo = false;
     #destino = { x: 0, y: 0 };
     #actual = { x: 0, y: 0 };
@@ -105,11 +105,11 @@ import css from 'iswc:css';
       shadow.append(this.#lienzo);
     }
 
-    get capas(): Capa[] { return this.#capas; }
+    get capas(): Layer[] { return this.#capas; }
 
-    set capas(valor: Capa[]) {
+    set capas(valor: Layer[]) {
       this.#capas = Array.isArray(valor) ? valor : [];
-      this.#lienzo.replaceChildren(...this.#capas.map(capaDom));
+      this.#lienzo.replaceChildren(...this.#capas.map(layerDom));
     }
 
     override onConnected(): void {
@@ -122,16 +122,16 @@ import css from 'iswc:css';
     }
 
     override onDisconnected(): void {
-      this.#soltar();
+      this.#release();
     }
 
     override onAttributeChanged(): void {
       this.#sync();
     }
 
-    #numero(nombre: string, porDefecto: number): number {
+    #numero(nombre: string, byDefault: number): number {
       const n = Number.parseFloat(this.getAttribute(nombre) ?? '');
-      return Number.isFinite(n) ? n : porDefecto;
+      return Number.isFinite(n) ? n : byDefault;
     }
 
     #sync(): void {
@@ -152,18 +152,18 @@ import css from 'iswc:css';
         this.#lienzo.removeAttribute('aria-label');
         this.#lienzo.setAttribute('aria-hidden', 'true');
       }
-      if (efecto === 'ninguno') this.#soltar();
+      if (efecto === 'ninguno') this.#release();
       else this.#tomar();
     }
 
     #tomar(): void {
       if (this.#siguiendo || !this.isConnected || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       this.#siguiendo = true;
-      seguir(this.#mover);
+      follow(this.#mover);
     }
 
-    #soltar(): void {
-      if (this.#siguiendo) dejarDeSeguir(this.#mover);
+    #release(): void {
+      if (this.#siguiendo) FollowLeave(this.#mover);
       this.#siguiendo = false;
       this.#mover(0, 0);
     }

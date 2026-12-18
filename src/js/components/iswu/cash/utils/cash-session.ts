@@ -9,10 +9,10 @@
 import { type CashMovement, type CashSessionSummary } from '../schemas.ts';
 
 /** Los tipos de movimiento que el turno entiende. */
-export const TIPOS_MOVIMIENTO = ['sale', 'payment', 'in', 'out'] as const;
+export const TYPES_MOVEMENT = ['sale', 'payment', 'in', 'out'] as const;
 
 /** Los estados de la sesión de caja. */
-export const ESTADOS_SESION = ['closed', 'open', 'counting', 'closedX', 'closedZ'] as const;
+export const STATES_SESSION = ['closed', 'open', 'counting', 'closedX', 'closedZ'] as const;
 
 /** Un importe que sea un número de verdad (ni NaN, ni infinito). */
 export function numero(valor: unknown): number {
@@ -21,9 +21,9 @@ export function numero(valor: unknown): number {
 }
 
 /** El estado de la sesión, limpio (uno de los que el turno entiende). */
-export function normalizarEstado(valor: unknown): (typeof ESTADOS_SESION)[number] {
+export function normalizeState(valor: unknown): (typeof STATES_SESSION)[number] {
   const texto = String(valor ?? '').trim().toLowerCase();
-  const encontrado = ESTADOS_SESION.find((e) => e.toLowerCase() === texto);
+  const encontrado = STATES_SESSION.find((e) => e.toLowerCase() === texto);
   return encontrado ?? 'closed';
 }
 
@@ -31,7 +31,7 @@ export function normalizarEstado(valor: unknown): (typeof ESTADOS_SESION)[number
  * Los movimientos del turno, limpios: sin id repetido, con el importe en número y el tipo
  * reconocido (lo que no se reconoce es un ingreso de caja, que siempre suma).
  */
-export function normalizarMovimientos(movimientos: readonly unknown[] | null | undefined): CashMovement[] {
+export function normalizeMovements(movimientos: readonly unknown[] | null | undefined): CashMovement[] {
   const salida: CashMovement[] = [];
   const vistos = new Set<string>();
   for (const crudo of movimientos ?? []) {
@@ -43,7 +43,7 @@ export function normalizarMovimientos(movimientos: readonly unknown[] | null | u
     const tipo = String(fila['type'] ?? '').trim().toLowerCase();
     salida.push({
       id,
-      type: (TIPOS_MOVIMIENTO as readonly string[]).includes(tipo) ? tipo : 'in',
+      type: (TYPES_MOVEMENT as readonly string[]).includes(tipo) ? tipo : 'in',
       amount: numero(fila['amount']),
       note: String(fila['note'] ?? '').trim(),
     });
@@ -57,7 +57,7 @@ export function normalizarMovimientos(movimientos: readonly unknown[] | null | u
  * El efectivo esperado es el inicial MAS las ventas en efectivo, los ingresos de caja, MENOS los
  * egresos de caja. Los pagos de otros medios (tarjeta o transferencia) NO cuentan: no son efectivo.
  */
-export function resumenTurno(entrada: {
+export function summaryShift(entrada: {
   opening: number;
   movements: readonly CashMovement[];
   counted?: number;
@@ -89,8 +89,8 @@ export function resumenTurno(entrada: {
 }
 
 /** `true` cuando el turno está abierto (se puede abrir el arqueo y cerrar). */
-export function estaAbierto(estado: string): boolean {
-  const limpio = normalizarEstado(estado);
+export function thisOpen(estado: string): boolean {
+  const limpio = normalizeState(estado);
   return limpio === 'open' || limpio === 'counting';
 }
 
@@ -98,22 +98,22 @@ export function estaAbierto(estado: string): boolean {
  * `true` cuando el turno ya se cerró con X o con Z (no se puede volver a abrir ni a cerrar).
  * El estado `closed` es el de un turno que aun no se ha abierto: ese SI se puede abrir.
  */
-export function estaCerrado(estado: string): boolean {
-  const limpio = normalizarEstado(estado);
+export function thisClosed(estado: string): boolean {
+  const limpio = normalizeState(estado);
   return limpio === 'closedX' || limpio === 'closedZ';
 }
 
 /** El motivo por el que no se puede abrir el turno (o `null` si se puede). */
-export function motivoDeAbrir(estado: string, yaAbierto: boolean): string | null {
-  if (yaAbierto) return 'El turno ya está abierto';
-  if (estaCerrado(estado)) return 'El turno ya está cerrado';
+export function OpenReason(estado: string, alreadyOpen: boolean): string | null {
+  if (alreadyOpen) return 'El turno ya está abierto';
+  if (thisClosed(estado)) return 'El turno ya está cerrado';
   return null;
 }
 
 /** El motivo por el que no se puede cerrar el turno (o `null` si se puede). */
-export function motivoDeCerrar(estado: string, hayMovimientos: boolean): string | null {
-  if (estaCerrado(estado)) return 'El turno ya está cerrado';
-  if (!estaAbierto(estado)) return 'El turno no está abierto';
-  if (!hayMovimientos) return 'El turno no tiene movimientos';
+export function CloseReason(estado: string, hasMovements: boolean): string | null {
+  if (thisClosed(estado)) return 'El turno ya está cerrado';
+  if (!thisOpen(estado)) return 'El turno no está abierto';
+  if (!hasMovements) return 'El turno no tiene movimientos';
   return null;
 }

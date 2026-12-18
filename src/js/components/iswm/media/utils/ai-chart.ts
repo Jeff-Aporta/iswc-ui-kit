@@ -7,18 +7,18 @@
  * barras o la línea, la rejilla y las etiquetas. Los colores salen de los tokens `--iswc-chart-*`.
  */
 import { niceTicks, scaleBand, scaleLinear, svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import { type AiSerie } from '../schemas.ts';
+import { type AiSeries } from '../schemas.ts';
 
 /** El tipo de gráfico que se pinta. */
-export type TipoGrafico = 'barras' | 'linea';
+export type TypeChart = 'barras' | 'linea';
 
 /** El lienzo del gráfico (en unidades del viewBox). */
-const ANCHO = 320;
-const ALTO = 160;
-const MARGEN = { arriba: 12, derecha: 10, abajo: 26, izquierda: 36 };
+const Width = 320;
+const Height = 160;
+const Margin = { arriba: 12, derecha: 10, abajo: 26, izquierda: 36 };
 
 /** El texto que se le a la gráfica (lo lee el lector de pantalla). */
-function descripcion(series: AiSerie[], tipo: TipoGrafico): string {
+function descripcion(series: AiSeries[], tipo: TypeChart): string {
   const nombre = tipo === 'linea' ? 'Gráfico de líneas' : 'Gráfico de barras';
   const datos = series.map((s) => `${s.etiqueta}: ${s.valor}`).join(', ');
   return `${nombre}. ${datos}`;
@@ -30,20 +30,20 @@ function numero(v: number): string {
 }
 
 /** Pinta el gráfico de la serie y devuelve el `<figure>` con el lienzo y su descripción. */
-export function graficoDe(series: AiSerie[], tipo: TipoGrafico): HTMLElement {
+export function graficoDe(series: AiSeries[], tipo: TypeChart): HTMLElement {
   const figura = document.createElement('figure');
   figura.className = 'grafico';
-  const svg = svgEl('svg', { viewBox: `0 0 ${ANCHO} ${ALTO}`, role: 'img', 'aria-label': descripcion(series, tipo), preserveAspectRatio: 'xMidYMid meet' });
+  const svg = svgEl('svg', { viewBox: `0 0 ${Width} ${Height}`, role: 'img', 'aria-label': descripcion(series, tipo), preserveAspectRatio: 'xMidYMid meet' });
   const valores = series.map((s) => Number(s.valor) || 0);
   const maximo = Math.max(0, ...valores);
-  const y = scaleLinear([0, maximo || 1], [ALTO - MARGEN.abajo, MARGEN.arriba]);
-  const x = scaleBand(series.length, [MARGEN.izquierda, ANCHO - MARGEN.derecha]);
+  const y = scaleLinear([0, maximo || 1], [Height - Margin.abajo, Margin.arriba]);
+  const x = scaleBand(series.length, [Margin.izquierda, Width - Margin.derecha]);
 
   // La rejilla: una línea por tick, con su valor al lado.
   for (const tick of niceTicks(0, maximo, 4)) {
     const py = y(tick);
-    svg.appendChild(svgEl('line', { class: 'rejilla', x1: MARGEN.izquierda, x2: ANCHO - MARGEN.derecha, y1: py, y2: py }));
-    const etiqueta = svgEl('text', { class: 'eje', x: MARGEN.izquierda - 4, y: py + 3, 'text-anchor': 'end' });
+    svg.appendChild(svgEl('line', { class: 'rejilla', x1: Margin.izquierda, x2: Width - Margin.derecha, y1: py, y2: py }));
+    const etiqueta = svgEl('text', { class: 'eje', x: Margin.izquierda - 4, y: py + 3, 'text-anchor': 'end' });
     etiqueta.textContent = numero(tick);
     svg.appendChild(etiqueta);
   }
@@ -74,7 +74,7 @@ export function graficoDe(series: AiSerie[], tipo: TipoGrafico): HTMLElement {
 
   // Las etiquetas de abajo: la de cada punto.
   series.forEach((s, i) => {
-    const etiqueta = svgEl('text', { class: 'eje', x: x.start(i) + x.bandwidth / 2, y: ALTO - MARGEN.abajo + 14, 'text-anchor': 'middle' });
+    const etiqueta = svgEl('text', { class: 'eje', x: x.start(i) + x.bandwidth / 2, y: Height - Margin.abajo + 14, 'text-anchor': 'middle' });
     etiqueta.textContent = s.etiqueta;
     svg.appendChild(etiqueta);
   });

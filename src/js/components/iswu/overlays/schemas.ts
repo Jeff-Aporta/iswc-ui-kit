@@ -33,21 +33,21 @@ export type SelectDetail = z.infer<typeof SelectDetailSchema>;
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CommandPaletteEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined; 'iswc-select': { command: { id: string; run?: () => void }; id: string } };
+export type CommandPaletteEvents = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined; 'iswc-select': { command: { id: string; run?: () => void }; id: string } };
 
 /**
  * json-dialog.schemas.ts — props de `<iswc-json-dialog>`.
  */
 
 /** Resultado de validar el texto: `normalized` es lo que viaja en `iswc-json-apply`. */
-export const JsonValidacionSchema = z.object({
+export const JsonValidationSchema = z.object({
   ok: z.boolean(),
   errors: z.array(z.string()),
   normalized: z.unknown(),
 });
-export type JsonValidacion = z.infer<typeof JsonValidacionSchema>;
+export type JsonValidation = z.infer<typeof JsonValidationSchema>;
 
-type JsonValidador = (texto: string) => JsonValidacion;
+type JsonValidador = (texto: string) => JsonValidation;
 
 export const JsonDialogPropsSchema = z.object({
   open: z.boolean(),
@@ -57,19 +57,19 @@ export const JsonDialogPropsSchema = z.object({
   readonly: z.boolean(),
   /** Validador del consumidor; sin él, basta con que sea JSON válido. */
   validar: z.custom<JsonValidador>((v) => v === null || typeof v === "function").nullable(),
-  textoCerrar: z.string(),
-  textoCancelar: z.string(),
-  textoAplicar: z.string(),
+  textClose: z.string(),
+  textCancel: z.string(),
+  textApply: z.string(),
 });
 export type JsonDialogProps = z.infer<typeof JsonDialogPropsSchema>;
 
 /** Lo que este componente usa de sus piezas del kit. */
 export type JsonDialogoEl = HTMLElement & { open: boolean };
 export type JsonEditorEl = HTMLElement & { value: string };
-export type JsonBotonEl = HTMLElement & { disabled: boolean };
+export type JsonButton = HTMLElement & { disabled: boolean };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type JsonDialogEventos = { 'iswc-json-close': undefined; 'iswc-json-apply': { valor: unknown } };
+export type JsonDialogEvents = { 'iswc-json-close': undefined; 'iswc-json-apply': { valor: unknown } };
 
 /**
  * semantic-search.schemas.ts — props de `<iswc-semantic-search>`.
@@ -89,12 +89,12 @@ export type SemanticComando = z.infer<typeof SemanticComandoSchema>;
 /** Reordena (o filtra) por significado los comandos para la consulta. */
 type SemanticRanker = (consulta: string, comandos: SemanticComando[]) => SemanticComando[] | Promise<SemanticComando[]>;
 /** Trae resultados que no son comandos (registros encontrados por embeddings en el servidor del consumidor). */
-type SemanticBuscar = (consulta: string) => Promise<SemanticComando[]>;
+type SemanticFind = (consulta: string) => Promise<SemanticComando[]>;
 
 export const SemanticSearchPropsSchema = z.object({
   comandos: z.array(SemanticComandoSchema),
   ranker: z.custom<SemanticRanker>((v) => v === null || typeof v === "function").nullable(),
-  buscar: z.custom<SemanticBuscar>((v) => v === null || typeof v === "function").nullable(),
+  buscar: z.custom<SemanticFind>((v) => v === null || typeof v === "function").nullable(),
   /** Texto del botón. */
   boton: z.string(),
   /** `aria-label` del botón. */
@@ -105,16 +105,16 @@ export const SemanticSearchPropsSchema = z.object({
   hotkey: z.string(),
   placeholder: z.string(),
   vacio: z.string(),
-  maxResultados: z.number().int().positive(),
+  maxResults: z.number().int().positive(),
 });
 export type SemanticSearchProps = z.infer<typeof SemanticSearchPropsSchema>;
 
 /** Lo que este componente usa de `iswc-command-palette`. */
-export type SemanticPaletaEl = HTMLElement & { open(): void; close(): void; ranker?: (q: string, comandos: SemanticComando[]) => Promise<SemanticComando[]> };
+export type SemanticPalette = HTMLElement & { open(): void; close(): void; ranker?: (q: string, comandos: SemanticComando[]) => Promise<SemanticComando[]> };
 
 /**
  * window.schemas.ts — tipos de `<iswc-window>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type WindowEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-minimize': undefined; 'iswc-maximize': undefined; 'iswc-restore': { was: 'normal' | 'minimized' | 'maximized' }; 'iswc-hide': undefined; 'iswc-after-hide': undefined };
+export type WindowEvents = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-minimize': undefined; 'iswc-maximize': undefined; 'iswc-restore': { was: 'normal' | 'minimized' | 'maximized' }; 'iswc-hide': undefined; 'iswc-after-hide': undefined };

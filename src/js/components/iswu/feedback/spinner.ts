@@ -67,11 +67,11 @@ import css from 'iswc:css';
       this.#etiqueta.hidden = etiqueta === '';
       // Con etiqueta, el estado lo anuncia el texto: el «Cargando» del anillo sobraria.
       this.#anillo.setAttribute('aria-hidden', String(etiqueta !== ''));
-      this.#pintarAria(etiqueta);
+      this.#paintAria(etiqueta);
     }
 
     /** El `aria-label` por defecto (el idioma heredado); el del consumidor no se toca. */
-    #pintarAria(etiqueta: string): void {
+    #paintAria(etiqueta: string): void {
       const actual = this.getAttribute('aria-label');
       if (actual !== null && actual !== this.#ariaPropio) return;
       const texto = etiqueta === '' ? this.t('estadoCargando') : etiqueta;
@@ -95,20 +95,20 @@ import css from 'iswc:css';
     static override observed: readonly string[] = ['texto'];
 
     /** Traduce el `texto` viejo a la etiqueta de la pieza. */
-    #traducirTexto(): void {
+    #translateText(): void {
       const texto = this.getAttribute('texto');
       if (texto === null) return;
       this.label = texto;
     }
 
     override connectedCallback(): void {
-      this.#traducirTexto();
+      this.#translateText();
       super.connectedCallback();
     }
 
     override onAttributeChanged(nombre: string, antes: string | null, ahora: string | null): void {
       super.onAttributeChanged(nombre, antes, ahora);
-      if (nombre === 'texto') this.#traducirTexto();
+      if (nombre === 'texto') this.#translateText();
     }
   }
 

@@ -24,7 +24,7 @@ let pagina: Pagina | null = null;
 async function checklist(selector = '#principal'): Promise<{ puntos: Punto[]; done: number; total: number; plato: string; evento: unknown }> {
   return pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as (HTMLElement & { checklist: Punto[]; progress: { done: number; total: number }; plate: string }) | null;
-    const evento = (window as unknown as { ultimoEventoPrep?: unknown }).ultimoEventoPrep;
+    const evento = (window as unknown as { lastEventPrep?: unknown }).lastEventPrep;
     return {
       puntos: el?.checklist ?? [],
       done: el?.progress.done ?? NaN,
@@ -36,7 +36,7 @@ async function checklist(selector = '#principal'): Promise<{ puntos: Punto[]; do
 }
 
 /** Espera a que el componente termine de pintarse. */
-async function esperarPintado(selector = '#principal'): Promise<void> {
+async function waitPainted(selector = '#principal'): Promise<void> {
   await pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as unknown as { actualizacionCompleta: Promise<boolean> };
     return el.actualizacionCompleta;
@@ -46,7 +46,7 @@ async function esperarPintado(selector = '#principal'): Promise<void> {
 /** Vuelve a dejar la receta como estaba (el principio de cada prueba). */
 async function reiniciar(): Promise<void> {
   await pagina!.evaluate(() => (globalThis as unknown as { reiniciarPrep: () => Promise<void> }).reiniciarPrep());
-  await esperarPintado();
+  await waitPainted();
 }
 
 export default definirPruebas([
@@ -72,7 +72,7 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       await pagina!.locator('#principal input[type="checkbox"]').nth(1).click();
-      await esperarPintado();
+      await waitPainted();
       const datos = await checklist();
       expect('el punto marcado queda hecho', datos.puntos.find((p) => p.id === 'h2')?.done === true, `puntos=${JSON.stringify(datos.puntos)}`);
       expect('el avance suma el punto marcado', datos.done === 1, `done=${datos.done}`);
@@ -93,7 +93,7 @@ export default definirPruebas([
     async correr({ expect }) {
       await reiniciar();
       await pagina!.locator('#principal input[type="checkbox"]').nth(2).click();
-      await esperarPintado();
+      await waitPainted();
       const filas = await pagina!.evaluate(async () => {
         const leer = (globalThis as unknown as { leerPuntosPrep: () => Promise<Record<string, unknown>[]> }).leerPuntosPrep;
         return await leer();
@@ -101,8 +101,8 @@ export default definirPruebas([
       const punto = filas.find((fila) => String(fila['id'] ?? '') === 'h3');
       expect('el punto guardado existe', punto != null, `filas=${JSON.stringify(filas)}`);
       expect('el punto guardado sale hecho', Number(punto?.['hecho'] ?? 0) === 1, `hecho=${punto?.['hecho']}`);
-      const otros = filas.find((fila) => String(fila['id'] ?? '') === 'h2');
-      expect('los demas puntos no se tocan', Number(otros?.['hecho'] ?? 0) === 0, `hecho=${otros?.['hecho']}`);
+      const others = filas.find((fila) => String(fila['id'] ?? '') === 'h2');
+      expect('los demas puntos no se tocan', Number(others?.['hecho'] ?? 0) === 0, `hecho=${others?.['hecho']}`);
     },
   },
 ], {
@@ -112,13 +112,13 @@ export default definirPruebas([
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-prep-checklist-ready'), null, { timeout: 20_000 });
-    await esperarPintado();
+    await waitPainted();
     // El último evento del componente: lo guarda la página para que la e2e lo lea.
     await pagina.evaluate(() => {
-      (window as unknown as { ultimoEventoPrep: unknown }).ultimoEventoPrep = null;
+      (window as unknown as { lastEventPrep: unknown }).lastEventPrep = null;
       for (const lista of document.querySelectorAll('iswc-prep-checklist')) {
         lista.addEventListener('iswc-prep-checklist-change', (e) => {
-          (window as unknown as { ultimoEventoPrep: unknown }).ultimoEventoPrep = (e as CustomEvent).detail;
+          (window as unknown as { lastEventPrep: unknown }).lastEventPrep = (e as CustomEvent).detail;
         });
       }
     });

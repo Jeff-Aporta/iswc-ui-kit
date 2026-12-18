@@ -9,14 +9,14 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { limiteInferior, limiteSuperior, mesAncla, mesesDelRango } from '../../../src/js/components/iswu/forms/utils/month-range.ts';
+import { limitLower, limitUpper, monthAnchor, RangeMonths } from '../../../src/js/components/iswu/forms/utils/month-range.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
 
-const fuente = (nombre: string): string => readFileSync(join(CARPETA, nombre), 'utf8');
+const fuente = (nombre: string): string => readFileSync(join(Folder, nombre), 'utf8');
 
 export default definirPruebas([
   {
@@ -24,7 +24,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['date-range-picker.ts', 'date-range-picker.scss', 'date-range-picker.md', 'date-range-picker.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
       const ficha = JSON.parse(fuente('date-range-picker.json')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
@@ -38,24 +38,24 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const hoy = new Date(2026, 5, 15);
-      expect('sin limites, el rango empieza 12 meses atras', limiteInferior(null, hoy) === '2025-06-01', `valor=${limiteInferior(null, hoy)}`);
-      expect('sin limites, el rango termina 12 meses adelante', limiteSuperior(null, hoy) === '2027-06-30', `valor=${limiteSuperior(null, hoy)}`);
-      expect('el min dado manda', limiteInferior('2026-03-10', hoy) === '2026-03-10', `valor=${limiteInferior('2026-03-10', hoy)}`);
-      expect('el max dado manda', limiteSuperior('2026-08-05', hoy) === '2026-08-05', `valor=${limiteSuperior('2026-08-05', hoy)}`);
+      expect('sin limites, el rango empieza 12 meses atras', limitLower(null, hoy) === '2025-06-01', `valor=${limitLower(null, hoy)}`);
+      expect('sin limites, el rango termina 12 meses adelante', limitUpper(null, hoy) === '2027-06-30', `valor=${limitUpper(null, hoy)}`);
+      expect('el min dado manda', limitLower('2026-03-10', hoy) === '2026-03-10', `valor=${limitLower('2026-03-10', hoy)}`);
+      expect('el max dado manda', limitUpper('2026-08-05', hoy) === '2026-08-05', `valor=${limitUpper('2026-08-05', hoy)}`);
 
-      const porDefecto = mesesDelRango(null, null, hoy);
-      expect('el rango por defecto trae 25 meses', porDefecto.length === 25, `meses=${porDefecto.length}`);
-      expect('el rango por defecto empieza en el mes pasado', porDefecto[0] === '2025-06', `mes=${porDefecto[0] ?? ''}`);
-      expect('el rango por defecto termina en el mes que viene', porDefecto[porDefecto.length - 1] === '2027-06', `mes=${porDefecto[porDefecto.length - 1] ?? ''}`);
+      const byDefault = RangeMonths(null, null, hoy);
+      expect('el rango por defecto trae 25 meses', byDefault.length === 25, `meses=${byDefault.length}`);
+      expect('el rango por defecto empieza en el mes pasado', byDefault[0] === '2025-06', `mes=${byDefault[0] ?? ''}`);
+      expect('el rango por defecto termina en el mes que viene', byDefault[byDefault.length - 1] === '2027-06', `mes=${byDefault[byDefault.length - 1] ?? ''}`);
 
-      const corto = mesesDelRango('2026-07-01', '2026-08-31', hoy);
+      const corto = RangeMonths('2026-07-01', '2026-08-31', hoy);
       expect('un rango corto trae sus dos meses', corto.length === 2, `meses=${corto.length}`);
       expect('el rango corto empieza en julio', corto[0] === '2026-07', `mes=${corto[0] ?? ''}`);
       expect('el rango corto termina en agosto', corto[1] === '2026-08', `mes=${corto[1] ?? ''}`);
 
-      expect('el ancla es el mes de la seleccion', mesAncla('2026-03-04/2026-05-06', null, hoy) === '2026-03', `ancla=${mesAncla('2026-03-04/2026-05-06', null, hoy)}`);
-      expect('sin seleccion, el ancla es el atributo month', mesAncla('', '2026-02', hoy) === '2026-02', `ancla=${mesAncla('', '2026-02', hoy)}`);
-      expect('sin nada, el ancla es el mes de hoy', mesAncla('', null, hoy) === '2026-06', `ancla=${mesAncla('', null, hoy)}`);
+      expect('el ancla es el mes de la seleccion', monthAnchor('2026-03-04/2026-05-06', null, hoy) === '2026-03', `ancla=${monthAnchor('2026-03-04/2026-05-06', null, hoy)}`);
+      expect('sin seleccion, el ancla es el atributo month', monthAnchor('', '2026-02', hoy) === '2026-02', `ancla=${monthAnchor('', '2026-02', hoy)}`);
+      expect('sin nada, el ancla es el mes de hoy', monthAnchor('', null, hoy) === '2026-06', `ancla=${monthAnchor('', null, hoy)}`);
     },
   },
   {
@@ -122,7 +122,7 @@ export default definirPruebas([
       expect('la barra es fina', scss.includes('scrollbar-width: thin'), 'la barra no es fina');
       expect('el separador de año tiene linea y año', scss.includes('year-sep-line') && scss.includes('year-sep-label'), 'falta el separador de año');
       expect('el año queda centrado', /grid-template-columns:\s*1fr auto 1fr/.test(scss), 'el año no queda centrado');
-      const picker = readFileSync(join(CARPETA, 'utils', 'picker-element.ts'), 'utf8');
+      const picker = readFileSync(join(Folder, 'utils', 'picker-element.ts'), 'utf8');
       expect('el picker no reenvia el atributo calendars', !/['"]calendars['"]/.test(picker), 'el atributo calendars sigue vivo');
     },
   },

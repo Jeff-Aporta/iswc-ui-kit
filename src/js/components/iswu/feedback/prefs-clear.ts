@@ -5,7 +5,7 @@ import { clearAllComponentPrefs, peekComponentPrefsRoot } from '@jeff-aporta/isw
 import { leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import { clearIswcStorage, listIswcKeys } from '@jeff-aporta/iswc-base/core/iswc-storage.min.mjs';
 // Solo tipos: el schema Zod no entra al bundle del CDN (sumaría ~330 KB al componente).
-import { type PrefsClearDetail, type PrefsClearScope, type PrefsClearEventos } from './schemas.ts';
+import { type PrefsClearDetail, type PrefsClearScope, type PrefsClearEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -42,7 +42,7 @@ import css from 'iswc:css';
   `;
 
   /** Cache Storage, bases IndexedDB y sessionStorage del origen (y localStorage si `todo`). */
-  async function limpiarCaches(todo: boolean): Promise<{ caches: string[]; bases: string[] }> {
+  async function clearCaches(todo: boolean): Promise<{ caches: string[]; bases: string[] }> {
     const borradas: string[] = [];
     const bases: string[] = [];
     try {
@@ -64,7 +64,7 @@ import css from 'iswc:css';
 
   class IswcPrefsClear extends IswcElement {
     static override tag = 'iswc-prefs-clear';
-    declare static events: PrefsClearEventos;
+    declare static events: PrefsClearEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
     static override observed = ['confirm', 'reload', 'scope', 'variant', 'color', 'shape', 'disabled', 'title', 'aria-label'];
@@ -145,9 +145,9 @@ import css from 'iswc:css';
       modal.setAttribute('color', 'danger');
       modal.setAttribute('confirm-label', 'Borrar');
       this.shadowRoot!.append(modal);
-      return new Promise((responder) => {
-        modal.addEventListener('iswc-confirm-confirm', () => responder(true), { once: true });
-        modal.addEventListener('iswc-confirm-cancel', () => responder(false), { once: true });
+      return new Promise((answer) => {
+        modal.addEventListener('iswc-confirm-confirm', () => answer(true), { once: true });
+        modal.addEventListener('iswc-confirm-cancel', () => answer(false), { once: true });
         modal.addEventListener('iswc-confirm-hide', () => modal.remove(), { once: true });
         modal.show();
       });
@@ -184,7 +184,7 @@ import css from 'iswc:css';
       const result = clearAllComponentPrefs(); // también los roots legacy (is-components…)
       const limpieza = clearIswcStorage();
       const keys = [...limpieza.local, ...limpieza.session];
-      const extra = this.scope === 'prefs' ? { caches: [], bases: [] } : await limpiarCaches(this.scope === 'all');
+      const extra = this.scope === 'prefs' ? { caches: [], bases: [] } : await clearCaches(this.scope === 'all');
       const detalle: PrefsClearDetail = { tags: result.tags, keys, appCfg, reloaded: this.reload, scope: this.scope, ...extra };
       emit(this, 'iswc-prefs-clear', detalle);
 

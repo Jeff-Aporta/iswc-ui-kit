@@ -14,11 +14,11 @@ import { dirname, join, resolve } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 const PLAYGROUND = 'view/demo';
 const leer = (rel: string): string | null => {
   try {
-    return Deno.readTextFileSync(join(RAIZ, rel));
+    return Deno.readTextFileSync(join(Root, rel));
   } catch {
     return null;
   }
@@ -26,7 +26,7 @@ const leer = (rel: string): string | null => {
 
 /** Las carpetas de `view/`: cada una es una vista (el playground `view/demo/` no lo es). */
 const vistas = (): string[] => {
-  const dir = join(RAIZ, 'view');
+  const dir = join(Root, 'view');
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
     .filter((e) => e.isDirectory() && e.name !== 'demo')
@@ -54,7 +54,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const vista of vistas()) {
-        expect(`view/${vista}/index.html`, existsSync(join(RAIZ, 'view', vista, 'index.html')), 'no existe');
+        expect(`view/${vista}/index.html`, existsSync(join(Root, 'view', vista, 'index.html')), 'no existe');
       }
     },
   },
@@ -63,11 +63,11 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const vista of vistas()) {
-        expect(`view/${vista}/components/`, !existsSync(join(RAIZ, 'view', vista, 'components')), 'existe la carpeta components/');
-        expect(`view/${vista}/utils/`, !existsSync(join(RAIZ, 'view', vista, 'utils')), 'existe la carpeta utils/');
-        for (const f of ficheros(join(RAIZ, 'view', vista))) {
-          const esCodigo = /\.(ts|scss|js|mjs)$/.test(f);
-          expect(`${f.slice(RAIZ.length + 1)}`, !esCodigo, 'en view/ solo hay vistas: nada de código');
+        expect(`view/${vista}/components/`, !existsSync(join(Root, 'view', vista, 'components')), 'existe la carpeta components/');
+        expect(`view/${vista}/utils/`, !existsSync(join(Root, 'view', vista, 'utils')), 'existe la carpeta utils/');
+        for (const f of ficheros(join(Root, 'view', vista))) {
+          const isCode = /\.(ts|scss|js|mjs)$/.test(f);
+          expect(`${f.slice(Root.length + 1)}`, !isCode, 'en view/ solo hay vistas: nada de código');
         }
       }
     },
@@ -76,9 +76,9 @@ export default definirPruebas([
     nombre: 'W-VD-03 el playground vive en view/demo/ con index.html y manifest.json',
     categoria: 'what',
     correr({ expect }) {
-      expect(`${PLAYGROUND}/`, existsSync(join(RAIZ, PLAYGROUND)), `no existe ${PLAYGROUND}/`);
-      expect(`${PLAYGROUND}/index.html`, existsSync(join(RAIZ, PLAYGROUND, 'index.html')), 'no existe');
-      expect(`${PLAYGROUND}/manifest.json`, existsSync(join(RAIZ, PLAYGROUND, 'manifest.json')), 'no existe');
+      expect(`${PLAYGROUND}/`, existsSync(join(Root, PLAYGROUND)), `no existe ${PLAYGROUND}/`);
+      expect(`${PLAYGROUND}/index.html`, existsSync(join(Root, PLAYGROUND, 'index.html')), 'no existe');
+      expect(`${PLAYGROUND}/manifest.json`, existsSync(join(Root, PLAYGROUND, 'manifest.json')), 'no existe');
     },
   },
   {
@@ -89,9 +89,9 @@ export default definirPruebas([
       expect(`${PLAYGROUND}/manifest.json`, texto !== null, 'no se puede leer');
       if (!texto) return;
       const catalogo = JSON.parse(texto) as { tag: string }[];
-      const enCatalogo = new Set(catalogo.map((e) => e.tag));
+      const inCatalog = new Set(catalogo.map((e) => e.tag));
       for (const tag of [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()]) {
-        expect(`${tag} en el catálogo`, enCatalogo.has(tag), `falta su línea en ${PLAYGROUND}/manifest.json`);
+        expect(`${tag} en el catálogo`, inCatalog.has(tag), `falta su línea en ${PLAYGROUND}/manifest.json`);
       }
     },
   },
@@ -103,7 +103,7 @@ export default definirPruebas([
       expect(`${PLAYGROUND}/index.html`, playground !== null, 'no se puede leer');
       if (!playground) return;
       for (const vista of Object.keys(VIEW_TAGS)) {
-        expect(`${PLAYGROUND}/${vista}/index.html`, existsSync(join(RAIZ, PLAYGROUND, vista, 'index.html')), 'la vista no tiene su página en el playground');
+        expect(`${PLAYGROUND}/${vista}/index.html`, existsSync(join(Root, PLAYGROUND, vista, 'index.html')), 'la vista no tiene su página en el playground');
         expect(`la vista ${vista} en el playground`, playground.includes(`${vista}/index.html`), 'el playground no la presenta');
       }
     },
@@ -112,7 +112,7 @@ export default definirPruebas([
     nombre: 'W-VD-07 las URLs locales del playground existen (el registrador se importa con la ruta de la página)',
     categoria: 'what',
     correr({ expect }) {
-      const pagina = join(RAIZ, PLAYGROUND, 'index.html');
+      const pagina = join(Root, PLAYGROUND, 'index.html');
       expect(`${PLAYGROUND}/index.html`, existsSync(pagina), 'no existe');
       if (!existsSync(pagina)) return;
       const html = Deno.readTextFileSync(pagina);
@@ -123,8 +123,8 @@ export default definirPruebas([
         .filter((u) => u.startsWith('.') && u.includes('dist/cdn/'));
       expect('URLs locales en el playground', locales.length > 0, 'el playground no carga nada local');
       for (const url of locales) {
-        const sinSello = url.split('?')[0] ?? url;
-        expect(`${url}`, existsSync(resolve(carpeta, sinSello)), `no existe el fichero local: ${url}`);
+        const withoutStamp = url.split('?')[0] ?? url;
+        expect(`${url}`, existsSync(resolve(carpeta, withoutStamp)), `no existe el fichero local: ${url}`);
       }
     },
   },
@@ -137,7 +137,7 @@ export default definirPruebas([
         expect(`${tag} ruta`, !!ruta, 'sin ruta publicada');
         if (!ruta) continue;
         expect(`${tag} en src/js/components/`, ruta.startsWith('js/components/'), `la ruta no apunta a src/js/components/: ${ruta}`);
-        const base = join(RAIZ, 'src', ruta);
+        const base = join(Root, 'src', ruta);
         expect(`${tag}.ts`, existsSync(`${base}.ts`), 'no existe');
         expect(`${tag}.md`, existsSync(`${base}.md`), 'no existe');
         expect(`${tag}.json`, existsSync(`${base}.json`), 'no existe');

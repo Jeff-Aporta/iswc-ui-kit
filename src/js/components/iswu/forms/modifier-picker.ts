@@ -6,7 +6,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type Extra, type ModifierPickerEvents, type ModifierSummary, type SelectedExtra } from './schemas.ts';
 import { limits, normalizeExtras, summarize, toggleExtra } from './utils/modifier.js';
-import { formatoMoneda } from './utils/money.js';
+import { formatCurrency } from './utils/money.js';
 import css from 'iswc:css';
 
 /**
@@ -95,10 +95,10 @@ const ENTITY_SELECTION = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
 /** Lo que se guarda de cada extra tocado (si está elegido y su nota). */
-type EstadoExtra = { selected: boolean; note: string };
+type ExtraState = { selected: boolean; note: string };
 
 class IswcModifierPicker extends IswcReactive {
   static override tag = 'iswc-modifier-picker';
@@ -133,12 +133,12 @@ class IswcModifierPicker extends IswcReactive {
   #extras: Extra[] = [];
 
   /** Lo elegido por extra (solo los extras tocados). */
-  #estado = new Map<string, EstadoExtra>();
+  #estado = new Map<string, ExtraState>();
 
   /** Si el catálogo vino de la base de datos (entonces la base manda sobre la semilla). */
   #fromBase = false;
 
-  #motor: Motor | null = null;
+  #motor: Engine | null = null;
 
   override onConnected(): void {
     void this.#start();
@@ -333,7 +333,7 @@ class IswcModifierPicker extends IswcReactive {
 
   /** El importe con su moneda. */
   #money(value: number): string {
-    return formatoMoneda(value, this.currency, this.locale, this.decimals);
+    return formatCurrency(value, this.currency, this.locale, this.decimals);
   }
 
   /** El resumen de la selección. */
@@ -375,11 +375,11 @@ class IswcModifierPicker extends IswcReactive {
     this.solicitarRender();
   }
 
-  async #openMotor(): Promise<Motor | null> {
+  async #openMotor(): Promise<Engine | null> {
     try {
-      const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+      const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
-      const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_EXTRAS, ENTITY_SELECTION] });
+      const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_EXTRAS, ENTITY_SELECTION] });
       await motor.abrir();
       return motor;
     } catch {

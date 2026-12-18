@@ -2,7 +2,7 @@
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcDespachador } from './utils/dispatcher.js';
 import css from 'iswc:css';
-import { type FileEditEventos } from './schemas.ts';
+import { type FileEditEvents } from './schemas.ts';
 
 (() => {
   /**
@@ -14,7 +14,7 @@ import { type FileEditEventos } from './schemas.ts';
    */
   class IswcFileEdit extends IswcDespachador {
     static override tag = 'iswc-file-edit';
-    declare static events: FileEditEventos;
+    declare static events: FileEditEvents;
     static override css = css;
     static override modo: 'view' | 'edit' = 'edit';
   }

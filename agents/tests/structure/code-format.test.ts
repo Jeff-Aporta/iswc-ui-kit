@@ -10,9 +10,9 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { analizarRepo } from '../../scripts/formato/check-format.mjs';
+import { analyzeRepo } from '../../scripts/format/check-format.mjs';
 
-const RAIZ = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
+const Root = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
 
 export default definirPruebas([
   {
@@ -20,7 +20,7 @@ export default definirPruebas([
     categoria: 'what',
     factorCooldown: 0.1,
     correr({ expect }) {
-      const informe = analizarRepo(RAIZ);
+      const informe = analyzeRepo(Root);
       const detalle = informe.violaciones.map((v) => `${v.archivo}:${v.linea} [${v.regla}] ${v.detalle}`).join('\n');
       expect('sin violaciones de formato', informe.violaciones.length === 0, detalle);
     },

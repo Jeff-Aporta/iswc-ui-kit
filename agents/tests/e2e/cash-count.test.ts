@@ -70,8 +70,8 @@ async function justificar(selector: string, texto: string): Promise<boolean> {
 /** Pulsa el botón de cerrar el conteo. */
 async function cerrar(selector: string): Promise<boolean> {
   return pagina!.evaluate(async (sel) => {
-    const pulsar = (globalThis as unknown as { cerrarConteo?: (id: string) => Promise<boolean> }).cerrarConteo;
-    return (await pulsar?.(sel)) ?? false;
+    const press = (globalThis as unknown as { cerrarConteo?: (id: string) => Promise<boolean> }).cerrarConteo;
+    return (await press?.(sel)) ?? false;
   }, selector);
 }
 

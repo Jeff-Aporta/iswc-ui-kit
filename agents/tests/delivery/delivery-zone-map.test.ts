@@ -24,15 +24,15 @@ import {
   zoneById,
 } from '../../../src/js/components/iswu/delivery/utils/zone-map.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'delivery');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'delivery');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -55,9 +55,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['delivery-zone-map.ts', 'delivery-zone-map.scss', 'delivery-zone-map.md', 'delivery-zone-map.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'delivery-zone-map.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'delivery-zone-map.json'), 'utf8')) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-delivery-zone-map', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara la carga', ficha.events?.some((e) => e.name === 'iswc-zone-load') ?? false, 'falta iswc-zone-load');
@@ -104,8 +104,8 @@ export default definirPruebas([
       expect('la zona se busca por su identificador', zoneById(zonas, 'Z-2')?.name === 'Sur', 'zona');
       expect('una zona que no existe no sale', zoneById(zonas, 'Z-9') === null, 'zona');
 
-      const conElegida = drawableZones(zonas, 'Z-2');
-      expect('la zona elegida se dibuja encima', conElegida[conElegida.length - 1]?.id === 'Z-2', `orden=${conElegida.map((z) => z.id).join(',')}`);
+      const withChosen = drawableZones(zonas, 'Z-2');
+      expect('la zona elegida se dibuja encima', withChosen[withChosen.length - 1]?.id === 'Z-2', `orden=${withChosen.map((z) => z.id).join(',')}`);
       expect('la zona sin polígono no se dibuja', drawableZones([...zonas, { id: 'Z-3', name: 'Sin polígono', tariff: 1, points: [] }]).length === 2, 'zonas');
     },
   },

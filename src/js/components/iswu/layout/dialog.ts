@@ -2,9 +2,9 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DEFAULT_INTENT, INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { ModalBase } from './utils/modal-base.js';
-import { bloquearScroll } from './utils/scroll-lock.js';
+import { blockScroll } from './utils/scroll-lock.js';
 import css from 'iswc:css';
-import { type DialogEventos } from './schemas.ts';
+import { type DialogEvents } from './schemas.ts';
 
 /**
  * <iswc-dialog> — Web Component (vanilla, zero dependencies).
@@ -78,7 +78,7 @@ import { type DialogEventos } from './schemas.ts';
 const MODOS = ['dialog', 'confirm'] as const;
 
 /** Modo del diálogo. */
-export type DialogModo = (typeof MODOS)[number];
+export type DialogMode = (typeof MODOS)[number];
 
 /** Valores oficiales del componente. Cualquier otro → se trata como none. */
 const BACKDROP_VARIANTS = new Set(['none', 'basic', 'dim', 'blur']);
@@ -138,12 +138,12 @@ TEMPLATE.innerHTML = /* html */ `
 
 export class IswcDialog extends ModalBase {
   static override tag = 'iswc-dialog';
-  declare static events: DialogEventos;
+  declare static events: DialogEvents;
   static override css = css;
   static override deps = ['iswc-icon', 'iswc-button'];
 
   /** Modo por defecto; los alias de confirmación lo fijan en `confirm`. */
-  static modoPorDefecto: DialogModo = 'dialog';
+  static modeByDefault: DialogMode = 'dialog';
 
   static override observed = [
     ...super.observed,
@@ -167,60 +167,60 @@ export class IswcDialog extends ModalBase {
   #bloqueaScroll = false;
 
   #mensaje!: HTMLElement;
-  #textoMensaje!: HTMLElement;
-  #slotMensaje!: HTMLSlotElement;
+  #textMessage!: HTMLElement;
+  #slotMessage!: HTMLSlotElement;
   #verificar!: HTMLElement;
-  #etiquetaVerificar!: HTMLElement;
-  #campoVerificar!: HTMLInputElement;
-  #ayudaVerificar!: HTMLElement;
+  #labelVerify!: HTMLElement;
+  #fieldVerify!: HTMLInputElement;
+  #helpVerify!: HTMLElement;
   #acciones!: HTMLElement;
-  #envolturaAceptar!: HTMLElement;
-  #envolturaCancelar!: HTMLElement;
+  #acceptWrapper!: HTMLElement;
+  #cancelWrapper!: HTMLElement;
   /** Disparador que abre el diálogo (`for`), si lo hay. Va en el detail de los eventos. */
   #trigger: HTMLElement | null = null;
   #onTriggerClick: ((e: Event) => void) | null = null;
   /** El disparador ya se buscó una vez sin éxito: no se reintenta más. */
-  #reintentoTrigger = false;
+  #retryTrigger = false;
 
   constructor() {
     super();
     const shadow = this.shadowRoot!;
     this.#mensaje = shadow.querySelector<HTMLElement>('.confirm-message')!;
-    this.#textoMensaje = shadow.querySelector<HTMLElement>('.message-text')!;
-    this.#slotMensaje = shadow.querySelector<HTMLSlotElement>('slot[name="message"]')!;
+    this.#textMessage = shadow.querySelector<HTMLElement>('.message-text')!;
+    this.#slotMessage = shadow.querySelector<HTMLSlotElement>('slot[name="message"]')!;
     this.#verificar = shadow.querySelector<HTMLElement>('.confirm-verify')!;
-    this.#etiquetaVerificar = shadow.querySelector<HTMLElement>('.verify-label')!;
-    this.#campoVerificar = shadow.querySelector<HTMLInputElement>('.verify-input')!;
-    this.#ayudaVerificar = shadow.querySelector<HTMLElement>('.verify-help')!;
+    this.#labelVerify = shadow.querySelector<HTMLElement>('.verify-label')!;
+    this.#fieldVerify = shadow.querySelector<HTMLInputElement>('.verify-input')!;
+    this.#helpVerify = shadow.querySelector<HTMLElement>('.verify-help')!;
     this.#acciones = shadow.querySelector<HTMLElement>('.confirm-actions')!;
-    this.#envolturaAceptar = shadow.querySelector<HTMLElement>('.confirm-wrap')!;
-    this.#envolturaCancelar = shadow.querySelector<HTMLElement>('.cancel-wrap')!;
+    this.#acceptWrapper = shadow.querySelector<HTMLElement>('.confirm-wrap')!;
+    this.#cancelWrapper = shadow.querySelector<HTMLElement>('.cancel-wrap')!;
     // Cada envoltura cubre su slot: el botón por defecto o el del consumidor, una sola vez.
-    this.#envolturaAceptar.addEventListener('click', () => this.#decidir('confirm'));
-    this.#envolturaCancelar.addEventListener('click', () => this.#decidir('cancel'));
-    this.#slotMensaje.addEventListener('slotchange', () => this.#syncMensaje());
-    this.#campoVerificar.addEventListener('input', () => this.#syncVerificacion());
+    this.#acceptWrapper.addEventListener('click', () => this.#decidir('confirm'));
+    this.#cancelWrapper.addEventListener('click', () => this.#decidir('cancel'));
+    this.#slotMessage.addEventListener('slotchange', () => this.#syncMessage());
+    this.#fieldVerify.addEventListener('input', () => this.#syncVerification());
     // Cerrar el diálogo (Escape, velo o aspa) en modo confirmación ES cancelar.
-    this.addEventListener('iswc-hide', () => this.#alCerrar());
+    this.addEventListener('iswc-hide', () => this.#onClose());
   }
 
   override onConnected(): void {
-    this.#bloquearScroll(this.open);
+    this.#blockScroll(this.open);
     this.#bindTrigger();
     this.#syncConfirmacion();
-    this.#syncBotones();
+    this.#syncButtons();
   }
 
   override onDisconnected(): void {
     this.#unbindTrigger();
-    this.#bloquearScroll(false);
+    this.#blockScroll(false);
   }
 
   /** Un solo bloqueo por diálogo: el documento se libera cuando sale el último. */
-  #bloquearScroll(bloquear: boolean): void {
+  #blockScroll(bloquear: boolean): void {
     if (this.#bloqueaScroll === bloquear) return;
     this.#bloqueaScroll = bloquear;
-    bloquearScroll(bloquear);
+    blockScroll(bloquear);
   }
 
   /** basic | dim | blur | none. Ausente o inválido → basic. */
@@ -235,12 +235,12 @@ export class IswcDialog extends ModalBase {
   }
 
   /** `dialog` (normal) o `confirm` (confirmación). Sin atributo → el modo por defecto de la clase. */
-  get modo(): DialogModo {
-    const bruto = (this.getAttribute('mode') ?? '').trim().toLowerCase();
-    if ((MODOS as readonly string[]).includes(bruto)) return bruto as DialogModo;
-    return (this.constructor as typeof IswcDialog).modoPorDefecto;
+  get modo(): DialogMode {
+    const gross = (this.getAttribute('mode') ?? '').trim().toLowerCase();
+    if ((MODOS as readonly string[]).includes(gross)) return gross as DialogMode;
+    return (this.constructor as typeof IswcDialog).modeByDefault;
   }
-  set modo(v: DialogModo) {
+  set modo(v: DialogMode) {
     if (v === 'dialog') this.removeAttribute('mode');
     else this.setAttribute('mode', v);
   }
@@ -321,7 +321,7 @@ export class IswcDialog extends ModalBase {
     withoutHeader: boolean;
     lightDismiss: boolean;
     backdropVariant: 'none' | 'basic' | 'dim' | 'blur';
-    mode: DialogModo;
+    mode: DialogMode;
     message: string;
     confirmLabel: string;
     cancelLabel: string;
@@ -349,8 +349,8 @@ export class IswcDialog extends ModalBase {
       this.#bindTrigger();
     }
     if (name === 'mode' || name === 'message') this.#syncConfirmacion();
-    if (name === 'confirm-label' || name === 'cancel-label' || name === 'color') this.#syncBotones();
-    if (name === 'verify-text' || name === 'verify-case-sensitive') this.#syncVerificacion();
+    if (name === 'confirm-label' || name === 'cancel-label' || name === 'color') this.#syncButtons();
+    if (name === 'verify-text' || name === 'verify-case-sensitive') this.#syncVerification();
     if (name === 'open') {
       this.#syncTrigger();
       // Al abrir de nuevo, la decisión anterior ya no cuenta.
@@ -361,36 +361,36 @@ export class IswcDialog extends ModalBase {
   /** Repinta los textos cuando cambia el idioma heredado. */
   override actualizado(): void {
     super.actualizado();
-    this.#syncBotones();
+    this.#syncButtons();
   }
 
   // ── Modo de confirmación ─────────────────────────────────────────────
 
   /** Pinta (o esconde) la parte de confirmación según el modo y los atributos. */
   #syncConfirmacion(): void {
-    const esConfirm = this.modo === 'confirm';
-    this.#acciones.hidden = !esConfirm;
-    this.#mensaje.hidden = !esConfirm || !this.#hayMensaje();
-    this.$modal.setAttribute('role', esConfirm ? 'alertdialog' : 'dialog');
-    this.#syncMensaje();
-    this.#syncVerificacion();
+    const isConfirm = this.modo === 'confirm';
+    this.#acciones.hidden = !isConfirm;
+    this.#mensaje.hidden = !isConfirm || !this.#hasMessage();
+    this.$modal.setAttribute('role', isConfirm ? 'alertdialog' : 'dialog');
+    this.#syncMessage();
+    this.#syncVerification();
   }
 
   /** ¿Hay mensaje? El atributo o el slot `message`. */
-  #hayMensaje(): boolean {
+  #hasMessage(): boolean {
     if (this.message.trim() !== '') return true;
-    return this.#slotMensaje.assignedNodes({ flatten: true }).some((n) => n.parentNode !== this.#slotMensaje);
+    return this.#slotMessage.assignedNodes({ flatten: true }).some((n) => n.parentNode !== this.#slotMessage);
   }
 
   /** El texto del mensaje: el slot `message` gana sobre el atributo. */
-  #syncMensaje(): void {
-    const haySlot = this.#slotMensaje.assignedNodes({ flatten: true }).some((n) => n.parentNode !== this.#slotMensaje);
-    this.#textoMensaje.textContent = haySlot ? '' : this.message;
-    this.#mensaje.hidden = this.modo !== 'confirm' || !this.#hayMensaje();
+  #syncMessage(): void {
+    const hasSlot = this.#slotMessage.assignedNodes({ flatten: true }).some((n) => n.parentNode !== this.#slotMessage);
+    this.#textMessage.textContent = hasSlot ? '' : this.message;
+    this.#mensaje.hidden = this.modo !== 'confirm' || !this.#hasMessage();
   }
 
   /** Textos y color de los botones por defecto. */
-  #syncBotones(): void {
+  #syncButtons(): void {
     const aceptar = this.shadowRoot!.querySelector<HTMLElement>('.confirm')!;
     const cancelar = this.shadowRoot!.querySelector<HTMLElement>('.cancel')!;
     aceptar.setAttribute('color', this.color || DEFAULT_INTENT);
@@ -399,46 +399,46 @@ export class IswcDialog extends ModalBase {
   }
 
   /** El campo de verificación (si hay) y el estado del botón de aceptar. */
-  #syncVerificacion(): void {
+  #syncVerification(): void {
     const esperado = this.verifyText;
     const hay = this.modo === 'confirm' && esperado !== '';
     this.#verificar.hidden = !hay;
     if (hay) {
       const texto = `Escribe «${esperado}» para confirmar`;
-      this.#etiquetaVerificar.textContent = texto;
-      this.#campoVerificar.setAttribute('aria-label', texto);
-      this.#campoVerificar.placeholder = esperado;
+      this.#labelVerify.textContent = texto;
+      this.#fieldVerify.setAttribute('aria-label', texto);
+      this.#fieldVerify.placeholder = esperado;
     }
-    this.#aplicarEstadoAceptar();
+    this.#applyStateAccept();
   }
 
   /** ¿El texto escrito es el que hay que escribir? */
-  #verificacionCumple(): boolean {
+  #verificationMeets(): boolean {
     const esperado = this.verifyText.trim();
     if (esperado === '') return true;
-    const escrito = this.#campoVerificar.value.trim();
+    const escrito = this.#fieldVerify.value.trim();
     if (this.verifyCaseSensitive) return escrito === esperado;
     return escrito.toLowerCase() === esperado.toLowerCase();
   }
 
   /** El botón de aceptar solo se habilita cuando la verificación se cumple. */
-  #aplicarEstadoAceptar(): void {
-    const cumple = this.#verificacionCumple();
-    const porDefecto = this.shadowRoot!.querySelector<HTMLElement>('.confirm')!;
-    porDefecto.toggleAttribute('disabled', !cumple);
+  #applyStateAccept(): void {
+    const meets = this.#verificationMeets();
+    const byDefault = this.shadowRoot!.querySelector<HTMLElement>('.confirm')!;
+    byDefault.toggleAttribute('disabled', !meets);
     const propio = this.querySelector<HTMLElement>('[slot="confirm"]');
-    if (propio) propio.toggleAttribute('disabled', !cumple);
-    const escrito = this.#campoVerificar.value.trim();
-    const fallo = this.verifyText !== '' && escrito !== '' && !cumple;
-    this.#ayudaVerificar.textContent = fallo ? 'El texto no coincide' : '';
-    this.#campoVerificar.setAttribute('aria-invalid', fallo ? 'true' : 'false');
+    if (propio) propio.toggleAttribute('disabled', !meets);
+    const escrito = this.#fieldVerify.value.trim();
+    const fallo = this.verifyText !== '' && escrito !== '' && !meets;
+    this.#helpVerify.textContent = fallo ? 'El texto no coincide' : '';
+    this.#fieldVerify.setAttribute('aria-invalid', fallo ? 'true' : 'false');
   }
 
   /** Acepta o cancela: emite el evento y cierra. */
   async #decidir(decision: 'confirm' | 'cancel'): Promise<void> {
     if (this.#decidido) return;
-    if (decision === 'confirm' && !this.#verificacionCumple()) {
-      this.#aplicarEstadoAceptar();
+    if (decision === 'confirm' && !this.#verificationMeets()) {
+      this.#applyStateAccept();
       return;
     }
     this.#decidido = true;
@@ -448,7 +448,7 @@ export class IswcDialog extends ModalBase {
   }
 
   /** Cerrar el diálogo (Escape, velo o aspa) en modo confirmación ES cancelar. */
-  #alCerrar(): void {
+  #onClose(): void {
     if (this.modo !== 'confirm') return;
     if (this.#decidido) return;
     this.#decidido = true;
@@ -471,8 +471,8 @@ export class IswcDialog extends ModalBase {
     const trigger = root.getElementById?.(id) || document.getElementById(id);
     if (!trigger) {
       // El disparador puede montarse despues: se reintenta una vez en el siguiente cuadro.
-      if (!this.#reintentoTrigger) {
-        this.#reintentoTrigger = true;
+      if (!this.#retryTrigger) {
+        this.#retryTrigger = true;
         requestAnimationFrame(() => {
           if (this.isConnected && !this.#trigger) this.#bindTrigger();
         });
@@ -503,7 +503,7 @@ export class IswcDialog extends ModalBase {
   }
 
   override animateOpen(): Promise<void> {
-    this.#bloquearScroll(true);
+    this.#blockScroll(true);
     const dur = this.#readDur('--iswc-dialog-show-duration', 200);
     this.$modal.animate(
       [
@@ -533,7 +533,7 @@ export class IswcDialog extends ModalBase {
       { duration: dur, easing: 'ease-in', fill: 'forwards' },
     );
     return new Promise((resolve) => setTimeout(resolve, dur)).then(() => {
-      this.#bloquearScroll(false);
+      this.#blockScroll(false);
     });
   }
 

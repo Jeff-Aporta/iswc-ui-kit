@@ -6,7 +6,7 @@ import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import css from 'iswc:css';
-import { type WindowEventos } from './schemas.ts';
+import { type WindowEvents } from './schemas.ts';
 
 /**
  * <iswc-window> — Ventana flotante (estilo escritorio).
@@ -55,7 +55,7 @@ type ResizeState = { x: number; y: number; rect: Rect; }
 
   class IswcWindow extends IswcReactive {
     static override tag = 'iswc-window';
-    declare static events: WindowEventos;
+    declare static events: WindowEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
 
@@ -70,7 +70,7 @@ type ResizeState = { x: number; y: number; rect: Rect; }
     /** Elemento que tenia el foco antes de abrir la ventana no modal; se restaura al close (la modal lo hace la pila). */
     #previouslyFocused: HTMLElement | null = null;
     /** `true` mientras la ventana es una capa modal de la pila. */
-    #enCapa = false;
+    #inLayer = false;
     /** Evita teardown al mudar el nodo a body por scope=global. */
     #moving = false;
     /** Padre original para devolver la ventana cuando scope vuelve a local. */
@@ -154,11 +154,11 @@ type ResizeState = { x: number; y: number; rect: Rect; }
       else if (def === 'minimized') this.minimize();
       else this.dataset.state = 'normal';
       // Después de #placeScope: el `inert` se calcula sobre la posición definitiva del nodo.
-      this.#syncCapa();
+      this.#syncLayer();
       // No modal: mover foco al body de la ventana (focuseable via tabindex=0) para
       // que el foco no se quede en el documento. Se difiere al siguiente tick para
       // evitar robar el foco durante el connect. La modal lo enfoca la pila.
-      if (!this.#enCapa) {
+      if (!this.#inLayer) {
         queueMicrotask(() => {
           if (this.isConnected && this.#body) this.#body.focus({ preventScroll: true });
         });
@@ -171,8 +171,8 @@ type ResizeState = { x: number; y: number; rect: Rect; }
       window.removeEventListener('pointermove', this.#onWinMove);
       window.removeEventListener('pointerup', this.#onWinUp);
       this.#dismiss.detach();
-      const eraModal = this.#enCapa;
-      this.#syncCapa();
+      const eraModal = this.#inLayer;
+      this.#syncLayer();
       // Restaurar foco al elemento que lo tenia antes de abrir la ventana (la modal ya lo
       // devolvió al salir de la pila). Si ya no esta en el DOM, el browser cae al body.
       if (!eraModal && this.#previouslyFocused && this.#previouslyFocused.isConnected) {
@@ -185,7 +185,7 @@ type ResizeState = { x: number; y: number; rect: Rect; }
     override onAttributeChanged(name: string) {
       this.#sync();
       if (name === 'scope') this.#placeScope();
-      if (name === 'scope' && this.#enCapa) this.#recalcularCapa();
+      if (name === 'scope' && this.#inLayer) this.#recalculateLayer();
       if (name === 'scope' || name === 'position') this.#reflowBars();
     }
 
@@ -198,11 +198,11 @@ type ResizeState = { x: number; y: number; rect: Rect; }
     });
 
     /** Modal salvo aria-modal="false" o minimizada: entra o sale de la pila de capas de core/position.ts. */
-    #syncCapa(): void {
+    #syncLayer(): void {
       const modal = this.isConnected && this.getAttribute('aria-modal') !== 'false';
-      const enPila = modal && this.#state !== 'minimized';
-      if (enPila && !this.#enCapa) {
-        this.#enCapa = true;
+      const inStack = modal && this.#state !== 'minimized';
+      if (inStack && !this.#inLayer) {
+        this.#inLayer = true;
         abrirCapaModal(this, {
           cerrar: () => { if (this.hasAttribute('closable')) this.close(); },
           inicial: this.#body,
@@ -211,8 +211,8 @@ type ResizeState = { x: number; y: number; rect: Rect; }
           inertizar: false,
         });
       }
-      if (!enPila && this.#enCapa) {
-        this.#enCapa = false;
+      if (!inStack && this.#inLayer) {
+        this.#inLayer = false;
         cerrarCapaModal(this);
       }
       if (this.isConnected && !modal) this.#dismiss.attach();
@@ -220,10 +220,10 @@ type ResizeState = { x: number; y: number; rect: Rect; }
     }
 
     /** Al cambiar de sitio (scope) el `inert` alrededor es otro: sale y vuelve a entrar en la pila. */
-    #recalcularCapa(): void {
-      this.#enCapa = false;
+    #recalculateLayer(): void {
+      this.#inLayer = false;
       cerrarCapaModal(this);
-      this.#syncCapa();
+      this.#syncLayer();
     }
 
     minimize() {
@@ -236,7 +236,7 @@ type ResizeState = { x: number; y: number; rect: Rect; }
       this.style.height = '';
       this.#raise();
       this.#reflowBars();
-      this.#syncCapa();
+      this.#syncLayer();
       emit(this, 'iswc-minimize');
     }
 
@@ -254,7 +254,7 @@ type ResizeState = { x: number; y: number; rect: Rect; }
       this.style.height = '100%';
       this.style.transform = 'none';
       this.#reflowBars();
-      this.#syncCapa();
+      this.#syncLayer();
       emit(this, 'iswc-maximize');
     }
 
@@ -276,7 +276,7 @@ type ResizeState = { x: number; y: number; rect: Rect; }
       }
       emit(this, 'iswc-restore', { was: target });
       this.#reflowBars();
-      this.#syncCapa();
+      this.#syncLayer();
     }
 
     unmaximize() {

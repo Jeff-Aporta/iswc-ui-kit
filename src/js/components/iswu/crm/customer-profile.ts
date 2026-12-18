@@ -4,8 +4,8 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type CustomerData, type CustomerOrder, type CustomerProfileEventos, type CustomerRedemption } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { type CustomerData, type CustomerOrder, type CustomerProfileEvents, type CustomerRedemption } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
 import { ENTIDAD_CANJES } from './utils/coupons.js';
 import {
   accumulatedValue,
@@ -87,7 +87,7 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** The customers (the same entity the testing page seeds). */
-  const ENTIDAD_CLIENTES = {
+  const ENTITY_CLIENTS = {
     plural: 'cliente',
     singular: 'cliente',
     schema: {
@@ -104,7 +104,7 @@ import css from 'iswc:css';
   };
 
   /** The purchases of the customers (the same entity the testing page seeds). */
-  const ENTIDAD_ORDENES = {
+  const ENTITY_ORDERS = {
     plural: 'orden',
     singular: 'orden',
     schema: {
@@ -119,17 +119,17 @@ import css from 'iswc:css';
   };
 
   /** The entities the piece reads (the same ones the testing page declares). */
-  const ENTIDADES = [ENTIDAD_CLIENTES, ENTIDAD_ORDENES, ENTIDAD_CANJES];
+  const Entities = [ENTITY_CLIENTS, ENTITY_ORDERS, ENTIDAD_CANJES];
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcCustomerProfile extends IswcReactive {
     static override tag = 'iswc-customer-profile';
-    declare static events: CustomerProfileEventos;
+    declare static events: CustomerProfileEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -170,7 +170,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #loading = false;
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -360,7 +360,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** The amount with its currency. */
     #money(value: number): string {
-      return formatoMoneda(value, this.currency, this.locale, this.decimals);
+      return formatCurrency(value, this.currency, this.locale, this.decimals);
     }
 
     /** The purchases of the history of the customer that is shown (from the newest to the oldest). */
@@ -393,8 +393,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.solicitarRender();
       try {
         const [clientes, ordenes, canjes] = await Promise.all([
-          motor.listar(ENTIDAD_CLIENTES.plural),
-          motor.listar(ENTIDAD_ORDENES.plural),
+          motor.listar(ENTITY_CLIENTS.plural),
+          motor.listar(ENTITY_ORDERS.plural),
           motor.listar(ENTIDAD_CANJES.plural),
         ]);
         if (clientes.length) {
@@ -423,7 +423,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** The customer of the database: the one that is asked for, or the first one. */
-    #pickCustomer(clientes: Fila[]): CustomerData | null {
+    #pickCustomer(clientes: Row[]): CustomerData | null {
       const candidatos = clientes.map((fila) => customerOfRow(fila));
       if (!candidatos.length) return null;
       const pedido = this.customer.trim();
@@ -442,12 +442,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the piece keeps the properties). */
-    async #openMotor(): Promise<Motor | null> {
+    async #openMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: ENTIDADES });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: Entities });
         await motor.abrir();
         return motor;
       } catch {

@@ -4,21 +4,21 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type SyncQueueEventos } from './schemas.ts';
+import { type SyncQueueEvents } from './schemas.ts';
 import '../actions/button.js';
 import '../feedback/empty-state.js';
 import '../feedback/tag.js';
-import { motorDer } from '../../../base/der-browser.js';
+import { engineDer } from '../../../base/der-browser.js';
 import {
-  aplicarReintento,
-  ENTIDAD_SINCRONIZACION,
-  normalizarPendientes,
-  ordenarPorSalida,
-  pendienteDeFila,
-  pendientesReintentables,
-  siguienteEnSalida,
+  applyRetry,
+  ENTITY_SYNCHRONIZATION,
+  normalizePending,
+  sortByOutput,
+  RowPending,
+  pendingRetriable,
+  nextInOutput,
 } from './utils/sync-queue.js';
-import type { Pendiente } from './utils/sync-queue.js';
+import type { Pending } from './utils/sync-queue.js';
 import css from 'iswc:css';
 
 /**
@@ -60,8 +60,8 @@ import css from 'iswc:css';
 (() => {
   registrarTerminos('es', {
     syncQueueTitle: 'Pendiente de sincronizar',
-    syncQueueSummary: (total: number, reintentables: number) =>
-      (total === 0 ? 'No hay nada pendiente' : `${total} pendiente${total === 1 ? '' : 's'}${reintentables ? ` · ${reintentables} con error` : ''}`),
+    syncQueueSummary: (total: number, retriable: number) =>
+      (total === 0 ? 'No hay nada pendiente' : `${total} pendiente${total === 1 ? '' : 's'}${retriable ? ` · ${retriable} con error` : ''}`),
     syncQueueEmptyTitle: 'Todo sincronizado',
     syncQueueEmptyText: 'No hay nada pendiente de enviar.',
     syncQueuePosition: (posicion: number) => `Sale en el puesto ${posicion}`,
@@ -75,7 +75,7 @@ import css from 'iswc:css';
 
   class IswcSyncQueue extends IswcReactive {
     static override tag = 'iswc-sync-queue';
-    declare static events: SyncQueueEventos;
+    declare static events: SyncQueueEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -83,10 +83,10 @@ import css from 'iswc:css';
     @prop({ vacio: true }) accessor base = 'iswc-sync-queue';
 
     /** Los pendientes (la semilla cuando la base de datos está vacía). */
-    @prop({ type: 'json', reflect: false }) accessor pendientes: Partial<Pendiente>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor pendientes: Partial<Pending>[] = [];
 
     /** La cola (los pendientes, en orden de salida). */
-    #cola: Pendiente[] = [];
+    #cola: Pending[] = [];
 
     /** Si los datos vienen de la base de datos (entonces la propiedad no los cambia). */
     #desdeBase = false;
@@ -95,7 +95,7 @@ import css from 'iswc:css';
     #cargando = false;
 
     /** El motor de la base de datos del navegador. */
-    #motor: Awaited<ReturnType<typeof motorDer>> | null = null;
+    #motor: Awaited<ReturnType<typeof engineDer>> | null = null;
 
     override onConnected(): void {
       this.#cargando = true;
@@ -114,16 +114,16 @@ import css from 'iswc:css';
 
     /** Los pendientes de la propiedad cambian: se ven (si la base no los tiene). */
     @watch('pendientes')
-    onPendientesChanged(): void {
+    onPendingChanged(): void {
       if (this.#desdeBase) return;
-      this.#cola = ordenarPorSalida(normalizarPendientes(this.pendientes as unknown[]));
+      this.#cola = sortByOutput(normalizePending(this.pendientes as unknown[]));
       this.solicitarRender();
     }
 
     // ---- API publica --------------------------------------------------------
 
     /** La cola, en orden de salida (una copia: quien la lee no toca el modelo). */
-    get pendientesVisibles(): Pendiente[] {
+    get pendingVisible(): Pending[] {
       return this.#cola.map((pendiente) => ({ ...pendiente }));
     }
 
@@ -133,13 +133,13 @@ import css from 'iswc:css';
     }
 
     /** Cuántos pendientes fallaron (los que se pueden reintentar). */
-    get reintentables(): number {
-      return pendientesReintentables(this.#cola).length;
+    get retriable(): number {
+      return pendingRetriable(this.#cola).length;
     }
 
     /** El pendiente que sale ahora (el primero de la cola); `null` cuando no hay cola. */
-    get siguiente(): Pendiente | null {
-      return siguienteEnSalida(this.#cola);
+    get siguiente(): Pending | null {
+      return nextInOutput(this.#cola);
     }
 
     /** Vuelve a leer los pendientes de la base de datos. */
@@ -152,7 +152,7 @@ import css from 'iswc:css';
      * guarda en la base de datos. Avisa con `iswc-sync-retry`.
      */
     async reintentar(id: string): Promise<void> {
-      const { pendientes, pendiente } = aplicarReintento(this.#cola, id, new Date().toISOString());
+      const { pendientes, pendiente } = applyRetry(this.#cola, id, new Date().toISOString());
       if (!pendiente) return;
       this.#cola = pendientes;
       this.solicitarRender();
@@ -168,11 +168,11 @@ import css from 'iswc:css';
         <div class="base" part="base">
           <header class="cabecera" part="cabecera">
             <h3 class="titulo" part="titulo">${this.t('syncQueueTitle')}</h3>
-            <span class="conteo" part="conteo" aria-live="polite">${this.t('syncQueueSummary', this.total, this.reintentables)}</span>
+            <span class="conteo" part="conteo" aria-live="polite">${this.t('syncQueueSummary', this.total, this.retriable)}</span>
             <slot name="cabecera"></slot>
           </header>
           <ol class="cola" part="cola" aria-busy=${this.#cargando ? 'true' : 'false'}>
-            ${repetir(cola, (pendiente: Pendiente) => pendiente.id, (pendiente: Pendiente, indice: number) => this.#item(pendiente, indice + 1))}
+            ${repetir(cola, (pendiente: Pending) => pendiente.id, (pendiente: Pending, indice: number) => this.#item(pendiente, indice + 1))}
           </ol>
           <div class="vacio" part="vacio" ?hidden=${this.total > 0}>
             <iswc-empty-state estado="vacio" titulo=${this.t('syncQueueEmptyTitle')} texto=${this.t('syncQueueEmptyText')}></iswc-empty-state>
@@ -184,8 +184,8 @@ import css from 'iswc:css';
     // ---- privado ------------------------------------------------------------
 
     /** Un pendiente de la cola (la posición de salida, el tipo, el destino, el estado y el reintento). */
-    #item(pendiente: Pendiente, posicion: number): Resultado {
-      const conError = pendiente.estado === 'error';
+    #item(pendiente: Pending, posicion: number): Resultado {
+      const withError = pendiente.estado === 'error';
       return html`
         <li class="item" part="item" data-id=${pendiente.id} data-estado=${pendiente.estado}>
           <span class="posicion" part="posicion" aria-label=${this.t('syncQueuePosition', posicion)}>${posicion}</span>
@@ -194,11 +194,11 @@ import css from 'iswc:css';
             <span class="destino" part="destino">${pendiente.destino}</span>
             <span class="intentos" part="intentos">${this.t('syncQueueAttempts', pendiente.intentos)}</span>
           </div>
-          <iswc-tag class="estado" part="estado" color=${conError ? 'danger' : 'neutral'}>
-            ${conError ? this.t('syncQueueStateError') : this.t('syncQueueStatePending')}
+          <iswc-tag class="estado" part="estado" color=${withError ? 'danger' : 'neutral'}>
+            ${withError ? this.t('syncQueueStateError') : this.t('syncQueueStatePending')}
           </iswc-tag>
           ${pendiente.error ? html`<p class="error" part="error">${pendiente.error}</p>` : ''}
-          ${conError
+          ${withError
             ? html`<iswc-button
                 class="reintentar"
                 part="reintentar"
@@ -219,11 +219,11 @@ import css from 'iswc:css';
       const base = this.base;
       if (base) {
         try {
-          const motor = await motorDer(base, [ENTIDAD_SINCRONIZACION]);
+          const motor = await engineDer(base, [ENTITY_SYNCHRONIZATION]);
           this.#motor = motor;
-          const filas = await motor.listar(ENTIDAD_SINCRONIZACION.plural);
+          const filas = await motor.listar(ENTITY_SYNCHRONIZATION.plural);
           if (filas.length) {
-            this.#cola = ordenarPorSalida(normalizarPendientes(filas.map((fila) => pendienteDeFila(fila as Record<string, unknown>))));
+            this.#cola = sortByOutput(normalizePending(filas.map((fila) => RowPending(fila as Record<string, unknown>))));
             this.#desdeBase = true;
           }
         } catch {
@@ -231,19 +231,19 @@ import css from 'iswc:css';
         }
       }
       if (!this.#desdeBase) {
-        this.#cola = ordenarPorSalida(normalizarPendientes(this.pendientes as unknown[]));
+        this.#cola = sortByOutput(normalizePending(this.pendientes as unknown[]));
       }
       this.#cargando = false;
       this.solicitarRender();
-      this.emit('iswc-sync-load', { total: this.total, reintentables: this.reintentables });
+      this.emit('iswc-sync-load', { total: this.total, retriable: this.retriable });
     }
 
     /** Guarda el reintento en la base de datos del navegador (si hay base). */
-    async #guardar(pendiente: Pendiente): Promise<void> {
+    async #guardar(pendiente: Pending): Promise<void> {
       const motor = this.#motor;
       if (!motor) return;
       try {
-        await motor.actualizar(ENTIDAD_SINCRONIZACION.plural, pendiente.id, {
+        await motor.actualizar(ENTITY_SYNCHRONIZATION.plural, pendiente.id, {
           estado: pendiente.estado,
           intentos: pendiente.intentos,
           error: pendiente.error,

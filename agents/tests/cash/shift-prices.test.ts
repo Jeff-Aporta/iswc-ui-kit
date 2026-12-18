@@ -24,15 +24,15 @@ import {
   ruleMatches,
 } from '../../../src/js/components/iswu/cash/utils/shift-prices.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const CARPETA = join(RAIZ, 'src', 'js', 'components', 'iswu', 'cash');
+const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'cash');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view', 'demo', 'manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -55,9 +55,9 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const nombre of ['shift-prices.ts', 'shift-prices.scss', 'shift-prices.md', 'shift-prices.json']) {
-        expect(`${nombre} existe`, existsSync(join(CARPETA, nombre)), 'falta');
+        expect(`${nombre} existe`, existsSync(join(Folder, nombre)), 'falta');
       }
-      const ficha = JSON.parse(Deno.readTextFileSync(join(CARPETA, 'shift-prices.json'))) as { $schema?: string; tag?: string; events?: { name: string }[] };
+      const ficha = JSON.parse(Deno.readTextFileSync(join(Folder, 'shift-prices.json'))) as { $schema?: string; tag?: string; events?: { name: string }[] };
       expect('la ficha es iswc-preview/v1', ficha.$schema === 'iswc-preview/v1', `schema="${ficha.$schema ?? ''}"`);
       expect('la ficha es del tag', ficha.tag === 'iswc-shift-prices', `tag="${ficha.tag ?? ''}"`);
       expect('la ficha declara la carga', ficha.events?.some((e) => e.name === 'iswc-shift-price-load') ?? false, 'falta iswc-shift-price-load');
@@ -123,15 +123,15 @@ export default definirPruebas([
       expect('el solape marca las dos reglas', ids.has('P-HH') && ids.has('P-HH2') && ids.has('P-T1') && ids.has('P-T1B'), 'ids');
       expect('la regla que no se solapa no se marca', !ids.has('P-T2'), 'ids');
 
-      const conContexto = overlapsOf(reglas, { shift: 'T1', time: '17:30' });
-      expect('el turno y la franja que aplican los dos tambien se solapan', conContexto.length === 6, `solapes=${conContexto.length}`);
+      const withContext = overlapsOf(reglas, { shift: 'T1', time: '17:30' });
+      expect('el turno y la franja que aplican los dos tambien se solapan', withContext.length === 6, `solapes=${withContext.length}`);
 
-      const sinCruce = normalizeRules([
+      const withoutCross = normalizeRules([
         { id: 'A', name: 'A', scope: 'band', start: '06:00', end: '10:00', mode: 'discount', value: 10 },
         { id: 'B', name: 'B', scope: 'band', start: '12:00', end: '14:00', mode: 'discount', value: 10 },
       ]);
-      expect('las franjas separadas no se solapan', overlapsOf(sinCruce).length === 0, 'solapes');
-      expect('las franjas separadas no se cruzan', bandsOverlap(sinCruce[0]!, sinCruce[1]!) === false, 'franjas');
+      expect('las franjas separadas no se solapan', overlapsOf(withoutCross).length === 0, 'solapes');
+      expect('las franjas separadas no se cruzan', bandsOverlap(withoutCross[0]!, withoutCross[1]!) === false, 'franjas');
     },
   },
   {

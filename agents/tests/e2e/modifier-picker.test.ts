@@ -82,7 +82,7 @@ function ultimoLog(): Promise<string> {
 }
 
 /** Espera a que el selector esté pintado con los extras. */
-async function esperarSelector(): Promise<void> {
+async function waitSelector(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-modifier-picker-ready'), null, { timeout: ESPERA });
   await pagina!.waitForFunction(() => {
     const selector = document.querySelector('#extras') as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
@@ -221,7 +221,7 @@ export default definirPruebas([
       await pagina!.fill('#extras .extra[data-id="queso"] .note', 'sin cebolla');
       await pagina!.waitForFunction(() => (document.querySelector('#log')?.firstElementChild?.textContent ?? '').includes('sin cebolla'), null, { timeout: ESPERA });
       await pagina!.reload({ waitUntil: 'load' });
-      await esperarSelector();
+      await waitSelector();
       const lista = await extras();
       expect('el extra sigue elegido tras recargar', lista.find((x) => x.id === 'queso')?.marcado === true, 'no sigue elegido');
       const suma = await resumen();
@@ -241,7 +241,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarSelector();
+    await waitSelector();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

@@ -92,10 +92,10 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await pagina!.evaluate(() => {
-        (window as unknown as { ultimaPeticion?: unknown }).ultimaPeticion = null;
+        (window as unknown as { lastRequest?: unknown }).lastRequest = null;
         const grilla = document.querySelector('#principal');
         grilla?.addEventListener('iswc-catalog-pick', (e) => {
-          (window as unknown as { ultimaPeticion?: unknown }).ultimaPeticion = (e as CustomEvent).detail;
+          (window as unknown as { lastRequest?: unknown }).lastRequest = (e as CustomEvent).detail;
         });
       });
       await pagina!.evaluate(() => {
@@ -103,7 +103,7 @@ export default definirPruebas([
         const boton = grilla?.shadowRoot?.querySelector('.item[data-id="p6"] .item-action') as HTMLButtonElement | null;
         boton?.click();
       });
-      const peticion = await pagina!.evaluate(() => (window as unknown as { ultimaPeticion?: { id: string; producto: { nombre: string } } }).ultimaPeticion ?? null);
+      const peticion = await pagina!.evaluate(() => (window as unknown as { lastRequest?: { id: string; producto: { nombre: string } } }).lastRequest ?? null);
       expect('el aviso trae el identificador del producto', peticion?.id === 'p6', `peticion=${JSON.stringify(peticion)}`);
       expect('el aviso trae el producto', peticion?.producto?.nombre === 'Limonada de la casa', `peticion=${JSON.stringify(peticion)}`);
     },
@@ -117,15 +117,15 @@ export default definirPruebas([
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-catalog-grid-ready'), null, { timeout: 20_000 });
     // Los últimos eventos: los guarda la pagina para que la e2e los lea.
     await pagina.evaluate(() => {
-      const ventana = window as unknown as { ultimoFiltro?: unknown; ultimaPeticion?: unknown };
+      const ventana = window as unknown as { ultimoFiltro?: unknown; lastRequest?: unknown };
       ventana.ultimoFiltro = null;
-      ventana.ultimaPeticion = null;
+      ventana.lastRequest = null;
       for (const grilla of document.querySelectorAll('iswc-catalog-grid')) {
         grilla.addEventListener('iswc-catalog-filter', (e) => {
           ventana.ultimoFiltro = (e as CustomEvent).detail;
         });
         grilla.addEventListener('iswc-catalog-pick', (e) => {
-          ventana.ultimaPeticion = (e as CustomEvent).detail;
+          ventana.lastRequest = (e as CustomEvent).detail;
         });
       }
     });

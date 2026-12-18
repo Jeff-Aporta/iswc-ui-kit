@@ -2,15 +2,15 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { loadText, resolveFileSource } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
+import { paintState, syncHeight } from './utils/file-state.js';
 import css from 'iswc:css';
-import { type TxtViewEventos } from './schemas.ts';
+import { type TxtViewEvents } from './schemas.ts';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];
   class IswcTxtView extends IswcElement {
     static override tag = 'iswc-txt-view';
-    declare static events: TxtViewEventos;
+    declare static events: TxtViewEvents;
     static override css = css;
     static override observed = OBSERVED;
     #pre!: HTMLElement;
@@ -29,8 +29,8 @@ import { type TxtViewEventos } from './schemas.ts';
       this.#empty = shadow.querySelector('.estado')!;
     }
 
-    override onConnected() { sincronizarAlto(this); this.#reload(); }
-    override onAttributeChanged() { sincronizarAlto(this); this.#reload(); }
+    override onConnected() { syncHeight(this); this.#reload(); }
+    override onAttributeChanged() { syncHeight(this); this.#reload(); }
 
     get src() { return this.getAttribute('src'); }
     set src(v) { setOptionalAttr(this, 'src', v); }
@@ -45,7 +45,7 @@ import { type TxtViewEventos } from './schemas.ts';
       if (source.kind === 'empty') {
         this.#pre.hidden = true;
         this.#empty.hidden = false;
-        pintarEstado(this.#empty, 'Sin contenido');
+        paintState(this.#empty, 'Sin contenido');
         return;
       }
       try {
@@ -59,7 +59,7 @@ import { type TxtViewEventos } from './schemas.ts';
         if (gen !== this.#gen) return;
         this.#pre.hidden = true;
         this.#empty.hidden = false;
-        pintarEstado(this.#empty, 'No se pudo cargar el texto', 'error');
+        paintState(this.#empty, 'No se pudo cargar el texto', 'error');
         emit(this, 'iswc-error', { reason: (e as { reason?: string })?.reason || 'fetch' });
       }
     }

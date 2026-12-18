@@ -13,8 +13,8 @@ import { type Entrada, type Salida } from '@iswc/ai-schemas';
  */
 
 const AiToolVarianteSchema = z.enum(['plain', 'card']);
-const AiToolGraficoSchema = z.enum(['barras', 'linea', 'ninguno']);
-const AiToolModoSchema = z.enum(['tool', 'app']);
+const AiToolChartSchema = z.enum(['barras', 'linea', 'ninguno']);
+const AiToolModeSchema = z.enum(['tool', 'app']);
 
 export const AiToolPropsSchema = z.object({
   /** Herramienta del catálogo (`ocr`, `translate`…). Una desconocida cae en la primera. */
@@ -28,9 +28,9 @@ export const AiToolPropsSchema = z.object({
   /** Título del panel de conversación. */
   titulo: z.string(),
   /** El tipo de gráfico que trae la respuesta (`barras`, `linea` o ninguno). */
-  grafico: AiToolGraficoSchema,
+  grafico: AiToolChartSchema,
   /** Quién responde: `tool` la herramienta local; `app` la app (escucha `iswc-ai-pregunta` y llama `responder()`). */
-  modo: AiToolModoSchema,
+  modo: AiToolModeSchema,
   /** La base de datos del navegador donde vive la conversación. */
   base: z.string(),
   /** La clave de la conversación dentro de la base. */
@@ -39,22 +39,22 @@ export const AiToolPropsSchema = z.object({
 export type AiToolProps = z.infer<typeof AiToolPropsSchema>;
 
 /** Campos del kit que la herramienta lee. */
-export type AiCampo = HTMLElement & { value: string };
-export type AiZona = HTMLElement & { files: { file: File }[] };
+export type AiField = HTMLElement & { value: string };
+export type AiZone = HTMLElement & { files: { file: File }[] };
 
 /** Un punto de la serie de la respuesta (la etiqueta y su valor). */
-export type AiSerie = { etiqueta: string; valor: number };
+export type AiSeries = { etiqueta: string; valor: number };
 
 /** Un mensaje de la conversación: lo pregunta la persona o lo responde el asistente. */
-export type AiMensaje = { id: string; rol: 'persona' | 'asistente'; texto: string; series: AiSerie[]; fecha: number; };
+export type AiMessage = { id: string; rol: 'persona' | 'asistente'; texto: string; series: AiSeries[]; fecha: number; };
 
-export type AiToolResultadoDetalle = { herramienta: string; salida: Salida; entrada: Entrada };
-export type AiToolErrorDetalle = { herramienta: string; mensaje: string };
-export type AiToolPreguntaDetalle = { pregunta: string };
-export type AiToolRespuestaDetalle = { pregunta: string; texto: string; series: AiSerie[] };
+export type AiToolResultDetail = { herramienta: string; salida: Salida; entrada: Entrada };
+export type AiToolErrorDetail = { herramienta: string; mensaje: string };
+export type AiToolQuestionDetail = { pregunta: string };
+export type AiToolResponseDetail = { pregunta: string; texto: string; series: AiSeries[] };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type AiToolEventos = { 'iswc-ai-result': { herramienta: string; salida: unknown; entrada: unknown }; 'iswc-ai-error': { herramienta: string; mensaje: string }; 'iswc-ai-pregunta': { pregunta: string }; 'iswc-ai-answer': { pregunta: string; texto: string; series: AiSerie[] }; };
+export type AiToolEvents = { 'iswc-ai-result': { herramienta: string; salida: unknown; entrada: unknown }; 'iswc-ai-error': { herramienta: string; mensaje: string }; 'iswc-ai-pregunta': { pregunta: string }; 'iswc-ai-answer': { pregunta: string; texto: string; series: AiSeries[] }; };
 
 /**
  * ai-chat-panel.schemas.ts — tipos de `<iswc-ai-chat-panel>`.
@@ -64,22 +64,22 @@ export type AiToolEventos = { 'iswc-ai-result': { herramienta: string; salida: u
  */
 
 /** La serie que respalda la respuesta (los puntos del gráfico). */
-export type AiChatSerie = AiSerie;
+export type AiChatSeries = AiSeries;
 
 /** Un mensaje del hilo: lo pregunta la persona o lo responde el asistente. */
-export type AiChatMensaje = AiMensaje;
+export type AiChatMessage = AiMessage;
 
 /** La pregunta que hace la persona (en lenguaje natural). */
-export type AiChatPreguntaDetalle = { pregunta: string };
+export type AiChatQuestionDetail = { pregunta: string };
 
 /** La respuesta del asistente: el dato y la serie que lo respalda. */
-export type AiChatRespuestaDetalle = { pregunta: string; texto: string; series: AiSerie[] };
+export type AiChatResponseDetail = { pregunta: string; texto: string; series: AiSeries[] };
 
 /** El aviso de que la respuesta no llegó. */
-export type AiChatErrorDetalle = { mensaje: string };
+export type AiChatErrorDetail = { mensaje: string };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
-export type AiChatEventos = { 'iswc-ai-chat-question': AiChatPreguntaDetalle; 'iswc-ai-chat-answer': AiChatRespuestaDetalle; 'iswc-ai-chat-error': AiChatErrorDetalle; };
+export type AiChatEvents = { 'iswc-ai-chat-question': AiChatQuestionDetail; 'iswc-ai-chat-answer': AiChatResponseDetail; 'iswc-ai-chat-error': AiChatErrorDetail; };
 
 /**
  * avatar.schemas.ts — tipos de `<iswc-avatar>`.
@@ -89,7 +89,7 @@ export type AiChatEventos = { 'iswc-ai-chat-question': AiChatPreguntaDetalle; 'i
 export type AvatarShape = 'circle' | 'square' | 'rounded';
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type AvatarEventos = { 'iswc-error': undefined };
+export type AvatarEvents = { 'iswc-error': undefined };
 
 /**
  * barcode-scanner.ts — Tipos del subset de Barcode Detector que usa el componente.
@@ -105,14 +105,14 @@ type BarcodeDetectorInstance = { detect(source: CanvasImageSource): Promise<Dete
 export type BarcodeDetectorCtor = { new (init?: { formats?: string[] }): BarcodeDetectorInstance; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type BarcodeScannerEventos = { 'iswc-error': { message: string }; 'iswc-detect': { barcodes: DetectedBarcode[]; rawValue: string; format: string } };
+export type BarcodeScannerEvents = { 'iswc-error': { message: string }; 'iswc-detect': { barcodes: DetectedBarcode[]; rawValue: string; format: string } };
 
 /**
  * barcode.schemas.ts — tipos de `<iswc-barcode>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type BarcodeEventos = { 'iswc-render': { svg: SVGElement } };
+export type BarcodeEvents = { 'iswc-render': { svg: SVGElement } };
 
 /**
  * figure.schemas.ts — tipos de `<iswc-figure>`.
@@ -131,7 +131,7 @@ const FigureOpenDetailSchema = z.object({ href: z.string() });
 export type FigureOpenDetail = z.infer<typeof FigureOpenDetailSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FigureEventos = { 'iswc-figure-open': FigureOpenDetail };
+export type FigureEvents = { 'iswc-figure-open': FigureOpenDetail };
 
 /**
  * image-editor.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -162,14 +162,14 @@ const DragStateSchema = z.object({
 export type DragState = z.infer<typeof DragStateSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ImageEditorEventos = { 'iswc-change': { crop: { x: number; y: number; w: number; h: number } }; 'iswc-crop': { dataURL: string; crop: { x: number; y: number; w: number; h: number } }; 'iswc-load': { image: HTMLImageElement }; 'iswc-error': { src: string } };
+export type ImageEditorEvents = { 'iswc-change': { crop: { x: number; y: number; w: number; h: number } }; 'iswc-crop': { dataURL: string; crop: { x: number; y: number; w: number; h: number } }; 'iswc-load': { image: HTMLImageElement }; 'iswc-error': { src: string } };
 
 /**
  * media-assign.schemas.ts — props de `<iswc-media-assign>`.
  */
 
 /** Una imagen de la galería. */
-const MediaImagenSchema = z.object({
+const MediaImageSchema = z.object({
   /** El id de la imagen (la clave con la que se asigna). */
   id: z.string(),
   /** La URL de la imagen (la miniatura y la vista previa). */
@@ -177,28 +177,28 @@ const MediaImagenSchema = z.object({
   /** El nombre de la imagen (el texto alternativo y el pie de la vista previa). */
   titulo: z.string().optional(),
 });
-export type MediaImagen = z.infer<typeof MediaImagenSchema>;
+export type MediaImage = z.infer<typeof MediaImageSchema>;
 
 /** Un producto (el objetivo de la asignación cuando el modo es `producto`). */
-const MediaProductoSchema = z.object({
+const MediaProductSchema = z.object({
   id: z.string(),
   nombre: z.string(),
   /** La categoría del producto (el nodo de la jerarquía del que hereda la imagen). */
   categoria: z.string().optional(),
 });
-export type MediaProducto = z.infer<typeof MediaProductoSchema>;
+export type MediaProduct = z.infer<typeof MediaProductSchema>;
 
 /** Un nodo de la jerarquía (el objetivo de la asignación cuando el modo es `jerarquia`). */
-const MediaNodoSchema = z.object({
+const MediaNodeSchema = z.object({
   id: z.string(),
   nombre: z.string(),
   /** El id del nodo padre (la jerarquía: sección › subsección). */
   padreId: z.string().optional(),
 });
-export type MediaNodo = z.infer<typeof MediaNodoSchema>;
+export type MediaNode = z.infer<typeof MediaNodeSchema>;
 
 /** Una asignación guardada: qué imagen tiene cada objetivo. */
-const MediaAsignacionSchema = z.object({
+const MediaAssignmentSchema = z.object({
   /** El id del objetivo (un producto o un nodo de la jerarquía). */
   objetivo: z.string(),
   /** El id de la imagen asignada. */
@@ -206,10 +206,10 @@ const MediaAsignacionSchema = z.object({
   /** El modo en el que se hizo la asignación. */
   modo: z.enum(["producto", "jerarquia"]),
 });
-export type MediaAsignacion = z.infer<typeof MediaAsignacionSchema>;
+export type MediaAssignment = z.infer<typeof MediaAssignmentSchema>;
 
 /** El modo de asignación: por producto o por jerarquía. */
-export const ModoMediaAssign = ["producto", "jerarquia"] as const;
+export const ModeMediaAssign = ["producto", "jerarquia"] as const;
 
 /** Detalle de `iswc-media-assign-change`: la imagen que tiene ahora el objetivo. */
 const MediaAssignChangeDetailSchema = z.object({
@@ -225,14 +225,14 @@ const MediaAssignChangeDetailSchema = z.object({
 export type MediaAssignChangeDetail = z.infer<typeof MediaAssignChangeDetailSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MediaAssignEventos = { "iswc-media-assign-change": MediaAssignChangeDetail };
+export type MediaAssignEvents = { "iswc-media-assign-change": MediaAssignChangeDetail };
 
 /**
  * media-recorder.schemas.ts — tipos de `<iswc-media-recorder>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type MediaRecorderEventos = { 'iswc-error': { message: string }; 'iswc-start': { source: string }; 'iswc-stop': { blob: Blob; url: string; type: string } };
+export type MediaRecorderEvents = { 'iswc-error': { message: string }; 'iswc-start': { source: string }; 'iswc-stop': { blob: Blob; url: string; type: string } };
 
 /**
  * parallax-collage.schemas.ts — capas de `<iswc-parallax-collage>`.
@@ -240,11 +240,11 @@ export type MediaRecorderEventos = { 'iswc-error': { message: string }; 'iswc-st
  * Coordenadas: centro de la capa en % del lienzo; `ancho` en % de su ancho.
  */
 
-const ZAnimacionCapa = z.enum(["flotar", "mecer", "girar", "latir", "ninguna"]);
-const ZFormaCapa = z.enum(["circulo", "anillo", "triangulo", "zigzag", "puntos"]);
-const ZColorCapa = z.enum(["acento", "contraste", "marca", "suave"]);
+const ZAnimacionLayer = z.enum(["flotar", "mecer", "girar", "latir", "ninguna"]);
+const ZShapeLayer = z.enum(["circulo", "anillo", "triangulo", "zigzag", "puntos"]);
+const ZColorLayer = z.enum(["acento", "contraste", "marca", "suave"]);
 
-const ZCapaBase = z.object({
+const ZLayerBase = z.object({
   x: z.number(),
   y: z.number(),
   ancho: z.number().positive(),
@@ -252,19 +252,19 @@ const ZCapaBase = z.object({
   z: z.number().int().optional(),
   /** Profundidad del parallax: 0 = quieta; sin valor, sale de `z`. */
   prof: z.number().min(0).optional(),
-  anim: ZAnimacionCapa.optional(),
+  anim: ZAnimacionLayer.optional(),
   /** Desfase de `anim`, en segundos. */
   retraso: z.number().optional(),
   /** Giro de reposo, en grados. */
   giro: z.number().optional(),
 });
 
-const ZCapaImagen = ZCapaBase.extend({ tipo: z.literal("imagen"), src: z.string().min(1) }).strict();
-const ZCapaForma = ZCapaBase.extend({ tipo: z.literal("forma"), forma: ZFormaCapa, color: ZColorCapa.optional() }).strict();
-const ZCapa = z.discriminatedUnion("tipo", [ZCapaImagen, ZCapaForma]);
-export const ZCapas = z.array(ZCapa);
+const ZLayerImage = ZLayerBase.extend({ tipo: z.literal("imagen"), src: z.string().min(1) }).strict();
+const ZLayerShape = ZLayerBase.extend({ tipo: z.literal("forma"), forma: ZShapeLayer, color: ZColorLayer.optional() }).strict();
+const ZLayer = z.discriminatedUnion("tipo", [ZLayerImage, ZLayerShape]);
+export const ZLayers = z.array(ZLayer);
 
-export type Capa = z.infer<typeof ZCapa>;
+export type Layer = z.infer<typeof ZLayer>;
 
 /**
  * person.schemas.ts — props de `<iswc-person>`.
@@ -293,10 +293,10 @@ export type QRInstance = { addData(data: string): void; make(): void; getModuleC
 export type QRLib = { (typeNumber: number, errorCorrectionLevel: string): QRInstance; };
 
 /** El estado del QR: vivo, caducado (pasó la fecha), revocado (caducado a propósito) o vacío. */
-export type QrcodeEstado = 'activo' | 'caducado' | 'revocado' | 'vacio';
+export type QrcodeState = 'activo' | 'caducado' | 'revocado' | 'vacio';
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type QrcodeEventos = { 'iswc-render': { svg: SVGElement }; 'iswc-qrcode-estado': { estado: QrcodeEstado; modo: string; codigo: string; contenido: string; caduca: number | null; }; };
+export type QrcodeEvents = { 'iswc-render': { svg: SVGElement }; 'iswc-qrcode-estado': { estado: QrcodeState; modo: string; codigo: string; contenido: string; caduca: number | null; }; };
 
 /**
  * speech.ts — Tipos del subset de Web Speech API que usa `<iswc-speech>`.
@@ -323,14 +323,14 @@ export type SpeechRecognitionCtor = { new (): SpeechRecognitionInstance; };
 export type SpeechRecognitionConstructorBag = { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SpeechEventos = { 'iswc-error': { message: string }; 'iswc-result': { transcript: string; isFinal: boolean }; 'iswc-speak-end': undefined };
+export type SpeechEvents = { 'iswc-error': { message: string }; 'iswc-result': { transcript: string; isFinal: boolean }; 'iswc-speak-end': undefined };
 
 /**
  * theme-img.schemas.ts — tipos de `<iswc-theme-img>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ThemeImgEventos = { 'iswc-error': { src: string } };
+export type ThemeImgEvents = { 'iswc-error': { src: string } };
 
 /**
  * video-playlist.preview.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -387,7 +387,7 @@ const ApplyActiveOptionsSchema = z.object({
 export type ApplyActiveOptions = z.infer<typeof ApplyActiveOptionsSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type VideoPlaylistEventos = { 'iswc-error': { index: number }; 'iswc-video-change': { previousIndex: number; currentIndex: number; video: HTMLVideoElement }; 'iswc-change': { index: number } };
+export type VideoPlaylistEvents = { 'iswc-error': { index: number }; 'iswc-video-change': { previousIndex: number; currentIndex: number; video: HTMLVideoElement }; 'iswc-change': { index: number } };
 
 /**
  * video.ts — Zod schemas para los tipos extraídos de este módulo.
@@ -404,4 +404,4 @@ const IswcCheckIconButtonSchema = z.intersection(z.custom<HTMLElement>(() => tru
 export type IswcCheckIconButton = z.infer<typeof IswcCheckIconButtonSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type VideoEventos = { 'iswc-play': undefined; 'iswc-pause': undefined; 'iswc-ended': undefined; 'iswc-error': { code: number; message: string } };
+export type VideoEvents = { 'iswc-play': undefined; 'iswc-pause': undefined; 'iswc-ended': undefined; 'iswc-error': { code: number; message: string } };

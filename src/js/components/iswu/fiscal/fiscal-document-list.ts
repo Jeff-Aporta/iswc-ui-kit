@@ -4,18 +4,18 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type FiscalDocumentFila, type FiscalDocumentFiltros, type FiscalDocumentListEventos } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
-import { ENTIDAD_DOCUMENTOS_FISCALES } from './utils/fiscal-document.js';
+import { type FiscalDocumentRow, type FiscalDocumentFilter, type FiscalDocumentListEvents } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
+import { ENTITY_DOCUMENTS_FISCAL } from './utils/fiscal-document.js';
 import {
-  estadosDe,
-  filtrarDocumentos,
-  filtrosActivos,
-  normalizarFiltros,
-  normalizarFilas,
-  ordenarPorFecha,
-  totalDe,
-  tiposDe,
+  statesOf,
+  filterDocuments,
+  filterActive,
+  normalizeFilter,
+  normalizeRows,
+  sortByDate,
+  totalOf,
+  typesOf,
 } from './utils/fiscal-document-list.js';
 import css from 'iswc:css';
 
@@ -86,14 +86,14 @@ import css from 'iswc:css';
   const DER_SPECIFIER = '@der/navegador';
 
   /** Lo minimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Una fila de la base de datos del navegador (una fila viene como un objeto plano). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   class IswcFiscalDocumentList extends IswcReactive {
     static override tag = 'iswc-fiscal-document-list';
-    declare static events: FiscalDocumentListEventos;
+    declare static events: FiscalDocumentListEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -101,7 +101,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ vacio: true }) accessor base = 'iswc-fiscal-documents';
 
     /** Los documentos (la semilla cuando la base esta vacia). */
-    @prop({ type: 'json', reflect: false }) accessor documents: Partial<FiscalDocumentFila>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor documents: Partial<FiscalDocumentRow>[] = [];
 
     /** La fecha desde la que se ve (YYYY-MM-DD). */
     @prop() accessor desde = '';
@@ -128,13 +128,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ type: 'bool' }) accessor filters = true;
 
     /** Todo el historial (sin filtros). */
-    #filas: FiscalDocumentFila[] = [];
+    #filas: FiscalDocumentRow[] = [];
 
     /** El historial que se ve (con los filtros aplicados). */
-    #visibles: FiscalDocumentFila[] = [];
+    #visibles: FiscalDocumentRow[] = [];
 
     /** El motor de la base de datos del navegador. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** Si la pieza esta leyendo la base de datos. */
     #leyendo = false;
@@ -151,37 +151,37 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     override actualizado(): void {
       this.estado('loading', this.#leyendo);
       this.estado('empty', this.vacio);
-      this.estado('filtered', filtrosActivos(this.#filtrosActuales()));
-      this.#sincronizarFiltros();
+      this.estado('filtered', filterActive(this.#filterCurrent()));
+      this.#syncFilter();
     }
 
     /** Los documentos de la propiedad cambian: se ven (si la base no tiene). */
     @watch('documents')
     onDocumentsChanged(): void {
       if (this.#filas.length) return;
-      this.#filas = ordenarPorFecha(normalizarFilas(this.documents as unknown as Fila[]));
-      this.#recalcular(false);
+      this.#filas = sortByDate(normalizeRows(this.documents as unknown as Row[]));
+      this.#recalculate(false);
     }
 
     /** Un filtro cambia: se vuelve a pintar el historial. */
     @watch('desde')
-    onDesdeChanged(): void {
-      this.#recalcular(true);
+    onFromChanged(): void {
+      this.#recalculate(true);
     }
 
     @watch('hasta')
-    onHastaChanged(): void {
-      this.#recalcular(true);
+    onUntilChanged(): void {
+      this.#recalculate(true);
     }
 
     @watch('filtroTipo')
-    onFiltroTipoChanged(): void {
-      this.#recalcular(true);
+    onFilterTypeChanged(): void {
+      this.#recalculate(true);
     }
 
     @watch('filtroEstado')
-    onFiltroEstadoChanged(): void {
-      this.#recalcular(true);
+    onFilterStateChanged(): void {
+      this.#recalculate(true);
     }
 
     /** La moneda o los decimales cambian: los importes se vuelven a pintar. */
@@ -198,28 +198,28 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- API publica --------------------------------------------------------
 
     /** El historial que se ve (una copia: quien la lee no toca el modelo). */
-    get documentos(): FiscalDocumentFila[] {
+    get documentos(): FiscalDocumentRow[] {
       return this.#visibles.map((fila) => ({ ...fila }));
     }
 
     /** Todo el historial (sin filtros; una copia). */
-    get filas(): FiscalDocumentFila[] {
+    get filas(): FiscalDocumentRow[] {
       return this.#filas.map((fila) => ({ ...fila }));
     }
 
     /** Los filtros que hay puestos. */
-    get filtros(): FiscalDocumentFiltros {
-      return normalizarFiltros(this.#filtrosActuales());
+    get filtros(): FiscalDocumentFilter {
+      return normalizeFilter(this.#filterCurrent());
     }
 
     /** Los tipos que hay en el historial (los del filtro de tipo). */
-    get tipos(): string[] {
-      return tiposDe(this.#filas);
+    get types(): string[] {
+      return typesOf(this.#filas);
     }
 
     /** Los estados que hay en el historial (los del filtro de estado). */
     get estados(): string[] {
-      return estadosDe(this.#filas);
+      return statesOf(this.#filas);
     }
 
     /** `true` cuando no hay ningun documento que ver. */
@@ -229,12 +229,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** La suma de los importes que se ven. */
     get totalMostrado(): number {
-      return totalDe(this.#visibles);
+      return totalOf(this.#visibles);
     }
 
     /** Vuelve a leer el historial de la base de datos. */
     async reload(): Promise<void> {
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     /** Quita los filtros (la fecha, el tipo y el estado). */
@@ -243,17 +243,17 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.hasta = '';
       this.filtroTipo = '';
       this.filtroEstado = '';
-      this.#recalcular(true);
+      this.#recalculate(true);
     }
 
     // ---- vista --------------------------------------------------------------
 
     override render(): Resultado | null {
       const visibles = this.#visibles;
-      const filtros = this.#filtrosActuales();
-      const tipos = this.tipos;
+      const filtros = this.#filterCurrent();
+      const types = this.types;
       const estados = this.estados;
-      const activo = filtrosActivos(filtros);
+      const activo = filterActive(filtros);
       return html`
         <article class="base" part="base">
           <header class="cabecera" part="cabecera">
@@ -266,23 +266,23 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               <label class="filtro" part="filtro" for="desde">
                 <span class="filtro-etiqueta" part="filtro-etiqueta">${this.t('fiscalListFrom')}</span>
                 <input class="filtro-control" part="filtro-control" id="desde" type="date" .value=${filtros.desde}
-                  @change=${(e: Event): void => this.#cambiarDesde(e)} />
+                  @change=${(e: Event): void => this.#changeFrom(e)} />
               </label>
               <label class="filtro" part="filtro" for="hasta">
                 <span class="filtro-etiqueta" part="filtro-etiqueta">${this.t('fiscalListTo')}</span>
                 <input class="filtro-control" part="filtro-control" id="hasta" type="date" .value=${filtros.hasta}
-                  @change=${(e: Event): void => this.#cambiarHasta(e)} />
+                  @change=${(e: Event): void => this.#changeUntil(e)} />
               </label>
               <label class="filtro" part="filtro" for="tipo">
                 <span class="filtro-etiqueta" part="filtro-etiqueta">${this.t('fiscalListType')}</span>
-                <select class="filtro-control" part="filtro-control" id="tipo" @change=${(e: Event): void => this.#cambiarTipo(e)}>
+                <select class="filtro-control" part="filtro-control" id="tipo" @change=${(e: Event): void => this.#changeType(e)}>
                   <option value="">${this.t('fiscalListAll')}</option>
-                  ${repetir(tipos, (tipo: string) => tipo, (tipo: string) => html`<option value=${tipo}>${tipo}</option>`)}
+                  ${repetir(types, (tipo: string) => tipo, (tipo: string) => html`<option value=${tipo}>${tipo}</option>`)}
                 </select>
               </label>
               <label class="filtro" part="filtro" for="estado">
                 <span class="filtro-etiqueta" part="filtro-etiqueta">${this.t('fiscalListStatus')}</span>
-                <select class="filtro-control" part="filtro-control" id="estado" @change=${(e: Event): void => this.#cambiarEstado(e)}>
+                <select class="filtro-control" part="filtro-control" id="estado" @change=${(e: Event): void => this.#changeState(e)}>
                   <option value="">${this.t('fiscalListAll')}</option>
                   ${repetir(estados, (estado: string) => estado, (estado: string) => html`<option value=${estado}>${estado}</option>`)}
                 </select>
@@ -302,7 +302,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               </tr>
             </thead>
             <tbody>
-              ${repetir(visibles, (fila: FiscalDocumentFila) => fila.id || fila.folio, (fila: FiscalDocumentFila) => html`
+              ${repetir(visibles, (fila: FiscalDocumentRow) => fila.id || fila.folio, (fila: FiscalDocumentRow) => html`
                 <tr class="fila" part="fila" data-id=${fila.id} data-folio=${fila.folio} data-estado=${fila.estado}>
                   <td class="folio" part="folio">
                     ${this.selectable ? html`
@@ -331,12 +331,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privado ------------------------------------------------------------
 
     /** Los filtros que hay puestos (los de las propiedades). */
-    #filtrosActuales(): FiscalDocumentFiltros {
+    #filterCurrent(): FiscalDocumentFilter {
       return { desde: this.desde, hasta: this.hasta, tipo: this.filtroTipo, estado: this.filtroEstado };
     }
 
     /** Pone los filtros en los controles (despues de pintar: los `select` ya tienen sus opciones). */
-    #sincronizarFiltros(): void {
+    #syncFilter(): void {
       const sombra = this.shadowRoot;
       if (!sombra) return;
       const tipo = sombra.querySelector('#tipo') as HTMLSelectElement | null;
@@ -350,9 +350,9 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Vuelve a pintar el historial con los filtros puestos. */
-    #recalcular(avisar: boolean): void {
-      const filtros = this.#filtrosActuales();
-      this.#visibles = filtrarDocumentos(this.#filas, filtros);
+    #recalculate(avisar: boolean): void {
+      const filtros = this.#filterCurrent();
+      this.#visibles = filterDocuments(this.#filas, filtros);
       this.solicitarRender();
       if (!avisar) return;
       this.emit('iswc-fiscal-document-filter', {
@@ -365,27 +365,27 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La fecha desde la que se ve. */
-    #cambiarDesde(evento: Event): void {
+    #changeFrom(evento: Event): void {
       this.desde = (evento.target as HTMLInputElement).value;
     }
 
     /** La fecha hasta la que se ve. */
-    #cambiarHasta(evento: Event): void {
+    #changeUntil(evento: Event): void {
       this.hasta = (evento.target as HTMLInputElement).value;
     }
 
     /** El tipo que se ve. */
-    #cambiarTipo(evento: Event): void {
+    #changeType(evento: Event): void {
       this.filtroTipo = (evento.target as HTMLSelectElement).value;
     }
 
     /** El estado que se ve. */
-    #cambiarEstado(evento: Event): void {
+    #changeState(evento: Event): void {
       this.filtroEstado = (evento.target as HTMLSelectElement).value;
     }
 
     /** Se pica un documento del historial: avisa. */
-    #elegir(fila: FiscalDocumentFila): void {
+    #elegir(fila: FiscalDocumentRow): void {
       this.emit('iswc-fiscal-document-select', {
         id: fila.id,
         folio: fila.folio,
@@ -397,7 +397,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El importe con su moneda. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, this.currency, this.locale, this.decimals);
     }
 
     // ---- los datos ----------------------------------------------------------
@@ -407,30 +407,30 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = await this.#abrirMotor();
       this.#motor = motor;
       if (!motor) {
-        this.#usarPropiedad();
+        this.#useProperty();
         return;
       }
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     /** El historial de la base de datos del navegador. */
-    async #leerDeBase(): Promise<void> {
+    async #BaseRead(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
-        this.#usarPropiedad();
+        this.#useProperty();
         return;
       }
       this.#leyendo = true;
       this.solicitarRender();
       try {
-        const filas = await motor.listar(ENTIDAD_DOCUMENTOS_FISCALES.plural);
-        this.#filas = ordenarPorFecha(normalizarFilas(filas.length ? filas : (this.documents as unknown as Fila[])));
+        const filas = await motor.listar(ENTITY_DOCUMENTS_FISCAL.plural);
+        this.#filas = sortByDate(normalizeRows(filas.length ? filas : (this.documents as unknown as Row[])));
       } catch {
         /* la base no se pudo leer: se queda con la propiedad */
-        this.#filas = ordenarPorFecha(normalizarFilas(this.documents as unknown as Fila[]));
+        this.#filas = sortByDate(normalizeRows(this.documents as unknown as Row[]));
       }
       this.#leyendo = false;
-      this.#recalcular(false);
+      this.#recalculate(false);
       this.emit('iswc-fiscal-document-list-load', {
         total: this.#filas.length,
         visibles: this.#visibles.length,
@@ -438,10 +438,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Se queda con lo que llega en la propiedad (la semilla). */
-    #usarPropiedad(): void {
-      this.#filas = ordenarPorFecha(normalizarFilas(this.documents as unknown as Fila[]));
+    #useProperty(): void {
+      this.#filas = sortByDate(normalizeRows(this.documents as unknown as Row[]));
       this.#leyendo = false;
-      this.#recalcular(false);
+      this.#recalculate(false);
       this.emit('iswc-fiscal-document-list-load', {
         total: this.#filas.length,
         visibles: this.#visibles.length,
@@ -449,12 +449,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Abre el motor de DER (si la pagina no lo trae, se queda con la propiedad). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_DOCUMENTOS_FISCALES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_DOCUMENTS_FISCAL] });
         await motor.abrir();
         return motor;
       } catch {

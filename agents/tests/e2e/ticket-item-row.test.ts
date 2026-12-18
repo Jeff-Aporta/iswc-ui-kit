@@ -85,7 +85,7 @@ function ultimoLog(): Promise<string> {
 }
 
 /** Espera a que la página esté lista y la línea pintada. */
-async function esperarLinea(): Promise<void> {
+async function waitLine(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-ticket-item-row-ready'), null, { timeout: ESPERA });
   await pagina!.waitForFunction(() => {
     const fila = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
@@ -182,7 +182,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarLinea();
+    await waitLine();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

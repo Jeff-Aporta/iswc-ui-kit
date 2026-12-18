@@ -11,8 +11,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);
+const Root = Deno.cwd();
+const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(Root, ruta)).catch(() => null);
 
 export default definirPruebas([
   {
@@ -39,12 +39,12 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       const orden = (await leer('src/js/components/iswu/navigation/utils/tree-order.ts')) ?? '';
-      expect('el módulo del orden existe', orden !== '', 'no se lee tree-orden.ts');
+      expect('el módulo del orden existe', orden !== '', 'no se lee tree-order.ts');
       expect('usa el motor de DER', orden.includes("import('@der/navegador')"), 'no importa el motor de DER');
       expect('la entidad es «arboles»', orden.includes("plural: 'arboles'"), 'no declara la entidad arboles');
       const build = (await leer('src/utils/build.ts')) ?? '';
       expect('el módulo queda externo', build.includes("externos: ['@der/navegador']"), 'el módulo no se declara externo');
-      expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_NAVEGADOR }"), 'el import map no declara el alias');
+      expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_BROWSER }"), 'el import map no declara el alias');
       expect('el SHA está fijado (40 hex)', /DER@[0-9a-f]{40}\//.test(build), 'el pin de DER no es un SHA de 40 hex');
       const deno = (await leer('deno.json')) ?? '';
       expect('deno.json mapea el alias', deno.includes('"@der/navegador"'), 'deno.json no mapea @der/navegador');
@@ -68,14 +68,14 @@ export default definirPruebas([
     nombre: 'W-TREE-A4 el componente tiene su página de prueba y su e2e',
     categoria: 'what',
     async correr({ expect }) {
-      expect('la página de prueba existe', existsSync(join(RAIZ, 'view/tree/index.html')), 'falta view/tree/index.html');
+      expect('la página de prueba existe', existsSync(join(Root, 'view/tree/index.html')), 'falta view/tree/index.html');
       const pagina = (await leer('view/tree/index.html')) ?? '';
       expect('la página siembra con el motor de DER', pagina.includes('@der/navegador'), 'la página no usa el motor de DER');
       expect('la página monta el árbol guardado', pagina.includes('store-key'), 'la página no monta el árbol con store-key');
-      expect('la página está en el índice de prueba', existsSync(join(RAIZ, 'view/index.html')), 'falta view/index.html');
+      expect('la página está en el índice de prueba', existsSync(join(Root, 'view/index.html')), 'falta view/index.html');
       const indice = (await leer('view/index.html')) ?? '';
       expect('el índice enlaza la página del árbol', indice.includes('tree/'), 'el índice no enlaza la página del árbol');
-      expect('el e2e existe', existsSync(join(RAIZ, 'agents/tests/e2e/tree-order.test.ts')), 'falta el e2e del árbol');
+      expect('el e2e existe', existsSync(join(Root, 'agents/tests/e2e/tree-order.test.ts')), 'falta el e2e del árbol');
     },
   },
 ]);

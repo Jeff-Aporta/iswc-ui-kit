@@ -10,7 +10,7 @@
  * Con `scope="root"` la paleta y el modo se escriben en `<html>`: cambia la página entera.
  */
 
-const TAGS_PIE = ['iswc-palette-selector', 'iswc-theme-toggle'];
+const TAGS_FOOTER = ['iswc-palette-selector', 'iswc-theme-toggle'];
 
 type LoaderLike = { load(...ids: string[]): Promise<unknown> };
 
@@ -23,7 +23,7 @@ const loader = (): LoaderLike | null => {
 const L = loader();
 
 if (L?.load) {
-  await L.load(...TAGS_PIE);
+  await L.load(...TAGS_FOOTER);
 } else {
   console.warn('[pie] no hay loader del kit: los controles del pie no se cargan');
 }

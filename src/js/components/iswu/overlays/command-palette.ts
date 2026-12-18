@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import { type CommandPaletteEventos } from './schemas.ts';
+import { type CommandPaletteEvents } from './schemas.ts';
 
 /**
  * <iswc-command-palette> — Paleta de comandos al estilo Cmd+K / Ctrl+K.
@@ -66,7 +66,7 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
 
   class IswcCommandPalette extends IswcReactive {
     static override tag = 'iswc-command-palette';
-    declare static events: CommandPaletteEventos;
+    declare static events: CommandPaletteEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
 
@@ -85,7 +85,7 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
     /** Anuncios debounced (aria-live polite) — max 1 por ~120ms. */
     #announceTimer = 0;
     #rankerTimer = 0;
-    #rankerTurno = 0;
+    #rankerShift = 0;
     /** id para aria-activedescendant; null si no hay opcion activa. */
     #activeId(): string | null {
       const id = this.#optionIds[this.#active];
@@ -361,7 +361,7 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
           .map((x) => x.c);
       }
       this.#mostrar(q);
-      this.#ordenarConRanker(q, items);
+      this.#sortWithRanker(q, items);
     }
 
     #mostrar(q: string): void {
@@ -374,14 +374,14 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
 
     /** El orden léxico se ve al instante; el del `ranker` lo reemplaza tras una pausa al escribir. Una respuesta de una
      *  consulta ya superada se descarta, y un ranker vacío o caído deja el orden léxico. */
-    #ordenarConRanker(q: string, items: Command[]): void {
+    #sortWithRanker(q: string, items: Command[]): void {
       clearTimeout(this.#rankerTimer);
-      const turno = ++this.#rankerTurno;
+      const turno = ++this.#rankerShift;
       if (!q || !this.ranker) return;
       this.#rankerTimer = setTimeout(async () => {
         try {
           const orden = await this.ranker!(q, items);
-          if (turno !== this.#rankerTurno || !orden?.length) return;
+          if (turno !== this.#rankerShift || !orden?.length) return;
           this.#results = orden.slice(0, Number(this.getAttribute('max-results')) || 12);
           this.#mostrar(q);
         } catch { /* queda el orden léxico */ }

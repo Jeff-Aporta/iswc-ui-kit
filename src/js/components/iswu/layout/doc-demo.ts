@@ -26,7 +26,7 @@ import './preview-component.js';
 import '../feedback/theme-toggle.ts';
 import '../feedback/palette-selector.ts';
 import '../code/code.ts';
-import { type LoaderLike, type DemoEventos, type DocDemoEventos } from './schemas.ts';
+import { type LoaderLike, type DemoEvents, type DocDemoEvents } from './schemas.ts';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 
 /** CSS del shell vía aliases del loader (apps pueden override con `page-styles`). */
@@ -67,7 +67,7 @@ function parseListAttr(raw: string | null, fallback: string[]): string[] {
 
 class IswcDocDemo extends IswcElement {
   static override tag = 'iswc-doc-demo';
-  declare static events: DocDemoEventos;
+  declare static events: DocDemoEvents;
   static override shadowInit: ShadowRootInit | null = null;
   static override deps = ['iswc-button', 'iswc-icon'];
   #booted = false;
@@ -257,7 +257,7 @@ class IswcDocDemo extends IswcElement {
  */
 class IswcDemo extends IswcElement {
   static override tag = 'iswc-demo';
-  declare static events: DemoEventos;
+  declare static events: DemoEvents;
   static override shadowInit: ShadowRootInit | null = null;
   #headingEl: HTMLElement | null = null;
 

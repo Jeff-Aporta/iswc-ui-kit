@@ -26,7 +26,7 @@ let pagina: Pagina | null = null;
 type Pastilla = { id: string; numero: string; capacidad: string; sector: string; estado: string; reserva: string; aria: string };
 
 /** Las pastillas que se ven (lo que el usuario tiene delante). */
-function pastillas(selector = '#mesas iswc-table-chip'): Promise<Pastilla[]> {
+function pills(selector = '#mesas iswc-table-chip'): Promise<Pastilla[]> {
   return pagina!.evaluate((sel) => {
     const chips = Array.from(document.querySelectorAll(sel));
     return chips.map((chip) => {
@@ -59,7 +59,7 @@ function ultimoLog(): Promise<string> {
 }
 
 /** Espera a que la página esté lista y las pastillas pintadas. */
-async function esperarPastillas(): Promise<void> {
+async function waitPills(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-table-chip-ready'), null, { timeout: ESPERA });
   await pagina!.waitForFunction(() => {
     const chips = Array.from(document.querySelectorAll('#mesas iswc-table-chip'));
@@ -72,7 +72,7 @@ export default definirPruebas([
     nombre: 'W-TC-E1 las pastillas dicen el número, la capacidad, el sector y el estado de cada mesa',
     categoria: 'what',
     async correr({ expect }) {
-      const lista = await pastillas();
+      const lista = await pills();
       expect('el salón pinta las seis mesas', lista.length === 6, `pastillas=${lista.length}`);
       const m2 = lista.find((p) => p.id === 'm2');
       expect('la mesa 2 dice su número', m2?.numero === '2', `numero="${m2?.numero}"`);
@@ -90,10 +90,10 @@ export default definirPruebas([
     nombre: 'W-TC-E2 la mesa reservada lleva la «R» y las otras no',
     categoria: 'what',
     async correr({ expect }) {
-      const lista = await pastillas();
-      const reservadas = lista.filter((p) => p.estado === 'reservada');
-      expect('hay dos mesas reservadas', reservadas.length === 2, `reservadas=${reservadas.length}`);
-      expect('la mesa reservada lleva la «R»', reservadas.every((p) => p.reserva === 'R'), `reservas=${reservadas.map((p) => p.reserva).join(',')}`);
+      const lista = await pills();
+      const reserved = lista.filter((p) => p.estado === 'reservada');
+      expect('hay dos mesas reservadas', reserved.length === 2, `reservadas=${reserved.length}`);
+      expect('la mesa reservada lleva la «R»', reserved.every((p) => p.reserva === 'R'), `reservas=${reserved.map((p) => p.reserva).join(',')}`);
       const libres = lista.filter((p) => p.estado !== 'reservada');
       expect('las demás no llevan la «R»', libres.every((p) => p.reserva === ''), `reservas=${libres.map((p) => p.reserva).join(',')}`);
     },
@@ -125,13 +125,13 @@ export default definirPruebas([
     nombre: 'W-TC-E5 las variantes: comensales sentados, sin capacidad y sin número',
     categoria: 'what',
     async correr({ expect }) {
-      const comensales = await pastillas('#con-comensales');
+      const comensales = await pills('#con-comensales');
       expect('la pastilla con comensales dice los sentados sobre los que caben', comensales[0]?.capacidad === '2/4', `capacidad="${comensales[0]?.capacidad}"`);
       expect('la pastilla con comensales dice su sector', comensales[0]?.sector === 'barra', `sector="${comensales[0]?.sector}"`);
-      const simple = await pastillas('#simple');
+      const simple = await pills('#simple');
       expect('la pastilla sin capacidad no dice capacidad', simple[0]?.capacidad === '', `capacidad="${simple[0]?.capacidad}"`);
       expect('la pastilla sin capacidad sí dice su estado', simple[0]?.estado === 'libre', `estado="${simple[0]?.estado}"`);
-      const vacia = await pastillas('#vacia');
+      const vacia = await pills('#vacia');
       expect('la pastilla vacía no tiene número', vacia[0]?.numero === '', `numero="${vacia[0]?.numero}"`);
       expect('la pastilla vacía tampoco dice capacidad', vacia[0]?.capacidad === '', `capacidad="${vacia[0]?.capacidad}"`);
     },
@@ -142,7 +142,7 @@ export default definirPruebas([
     const contexto = await navegador.newContext();
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await esperarPastillas();
+    await waitPills();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

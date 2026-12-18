@@ -133,9 +133,9 @@ export function zoneById(zones: readonly DeliveryZone[] | null | undefined, id: 
 /** The zones that can be drawn (the ones with polygon); the chosen one goes the last (so it is on top). */
 export function drawableZones(zones: readonly DeliveryZone[] | null | undefined, selected = ''): DeliveryZone[] {
   const lista = Array.isArray(zones) ? zones : [];
-  const conPoligono = lista.filter((zona) => zona.points.length >= 3);
+  const withPolygon = lista.filter((zona) => zona.points.length >= 3);
   const elegida = str(selected);
-  const primero = conPoligono.filter((zona) => zona.id !== elegida);
-  const ultima = conPoligono.filter((zona) => zona.id === elegida);
+  const primero = withPolygon.filter((zona) => zona.id !== elegida);
+  const ultima = withPolygon.filter((zona) => zona.id === elegida);
   return [...primero, ...ultima];
 }

@@ -16,7 +16,7 @@ export async function mount(ctx: import('@jeff-aporta/iswc-base/previews/_kit/sc
     });
     cal.addEventListener('iswc-reserva-click', (e: Event) => {
       const detail = (e as CustomEvent<{ reserva: { cliente?: string; mesa?: string; fecha: string } }>).detail;
-      const linea = `Reserva ${detail.reserva.cliente ?? ''} (${detail.reserva.mesa ?? ''}) @ ${detail.reserva.fecha}\n`;
+      const linea = `Reservation ${detail.reserva.cliente ?? ''} (${detail.reserva.mesa ?? ''}) @ ${detail.reserva.fecha}\n`;
       log.textContent = linea + log.textContent;
     });
   }

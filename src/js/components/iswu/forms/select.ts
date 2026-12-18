@@ -4,7 +4,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './option.js';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type SelectEventos } from './schemas.ts';
+import { type SelectEvents } from './schemas.ts';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
@@ -105,7 +105,7 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
 
   class IswcSelect extends IswcFormChrome {
     static override tag = 'iswc-select';
-    declare static events: SelectEventos;
+    declare static events: SelectEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override deps = ['iswc-icon', 'iswc-button', 'iswc-tag'];
@@ -477,8 +477,8 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
       // Nombre accesible del trigger (role=combobox): la etiqueta visible, el aria-label
       // del host o un texto por defecto. Sin esto el combobox se queda sin nombre.
       const ariaHost = (this.getAttribute('aria-label') || '').trim();
-      const etiquetaVisible = !!labelAttr || labelSlotted;
-      if (etiquetaVisible) {
+      const labelVisible = !!labelAttr || labelSlotted;
+      if (labelVisible) {
         // La etiqueta visible nombra al trigger: asi el valor seleccionado sigue
         // siendo el contenido y no el nombre accesible.
         this.#trigger.setAttribute('aria-labelledby', 'label');

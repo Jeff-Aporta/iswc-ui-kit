@@ -18,7 +18,7 @@ import css from 'iswc:css';
  * CSS parts: persona, avatar, name, detail.
  */
 
-const INICIAL: PersonProps = { username: '', name: null, detail: '', compacto: false };
+const Initial: PersonProps = { username: '', name: null, detail: '', compacto: false };
 
 /** Los atributos viejos y su equivalente canónico: el canónico gana siempre. */
 const ALIAS: Record<string, string> = { nombre: 'name', usuario: 'username', detalle: 'detail' };
@@ -34,7 +34,7 @@ TEMPLATE.innerHTML = /* html */ `
 class IswcPerson extends PropsElement<PersonProps> {
   static override tag = 'iswc-person';
   static override css = css;
-  static override observed = [...atributosDe(INICIAL), ...Object.keys(ALIAS)];
+  static override observed = [...atributosDe(Initial), ...Object.keys(ALIAS)];
 
   #persona: HTMLElement;
   #avatar: HTMLElement;
@@ -43,7 +43,7 @@ class IswcPerson extends PropsElement<PersonProps> {
   #detalle: HTMLElement;
 
   constructor() {
-    super(INICIAL, PersonPropsSchema.partial());
+    super(Initial, PersonPropsSchema.partial());
     const shadow = this.shadowRoot!;
     shadow.appendChild(TEMPLATE.content.cloneNode(true));
     this.#persona = shadow.querySelector<HTMLElement>('.persona')!;
@@ -58,7 +58,7 @@ class IswcPerson extends PropsElement<PersonProps> {
    * las props (el canónico gana: si están los dos, el viejo se ignora).
    */
   override onConnected(): void {
-    this.#traducirAlias();
+    this.#translateAlias();
     super.onConnected();
   }
 
@@ -76,7 +76,7 @@ class IswcPerson extends PropsElement<PersonProps> {
   }
 
   /** Pasa el valor de los atributos viejos al canónico (el canónico gana). */
-  #traducirAlias(): void {
+  #translateAlias(): void {
     for (const [viejo, canonico] of Object.entries(ALIAS)) {
       if (!this.hasAttribute(viejo)) continue;
       if (this.hasAttribute(canonico)) continue;

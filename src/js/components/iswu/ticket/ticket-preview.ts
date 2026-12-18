@@ -4,9 +4,9 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type EncabezadoTicket, type ItemTicket, type TicketPreviewEventos, type TotalesTicket, type VarianteTicket } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
-import { calcularTotalesTicket, normalizarEncabezado, normalizarItems } from './utils/ticket.js';
+import { type HeaderTicket, type ItemTicket, type TicketPreviewEvents, type TotalsTicket, type VarianteTicket } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
+import { calculateTotalsTicket, normalizeHeader, normalizeItems } from './utils/ticket.js';
 import css from 'iswc:css';
 
 /**
@@ -79,10 +79,10 @@ import css from 'iswc:css';
   });
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** La entidad de las comandas (la misma que siembra la página de prueba). */
-  const ENTIDAD_COMANDAS = {
+  const ENTITY_COMMANDS = {
     plural: 'comandas',
     singular: 'comanda',
     schema: {
@@ -102,7 +102,7 @@ import css from 'iswc:css';
   };
 
   /** La entidad de los ítems de la comanda (la misma que siembra la página de prueba). */
-  const ENTIDAD_ITEMS = {
+  const ENTITY_ITEMS = {
     plural: 'comanda_items',
     singular: 'comanda_item',
     schema: {
@@ -120,19 +120,19 @@ import css from 'iswc:css';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; };
 
   /** Un dato de la cabecera (la etiqueta y su valor). */
-  type DatoCabecera = { etiqueta: string; valor: string };
+  type HeaderData = { etiqueta: string; valor: string };
 
   class IswcTicketPreview extends IswcReactive {
     static override tag = 'iswc-ticket-preview';
-    declare static events: TicketPreviewEventos;
+    declare static events: TicketPreviewEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
     /** La cabecera de la comanda (la semilla cuando la base de datos está vacía). */
-    @prop({ type: 'json', reflect: false }) accessor ticket: Partial<EncabezadoTicket> = {};
+    @prop({ type: 'json', reflect: false }) accessor ticket: Partial<HeaderTicket> = {};
 
     /** Los ítems del ticket (la semilla cuando la base de datos está vacía). */
     @prop({ type: 'json', reflect: false }) accessor items: ItemTicket[] = [];
@@ -159,7 +159,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ type: 'bool', reflect: false }) accessor imprimible = true;
 
     /** La cabecera que se ve (la de la base de datos si la hay; si no, la de la propiedad). */
-    #encabezado: EncabezadoTicket = normalizarEncabezado({});
+    #encabezado: HeaderTicket = normalizeHeader({});
 
     /** Los ítems que se ven (los de la base de datos si la hay; si no, los de la propiedad). */
     #items: ItemTicket[] = [];
@@ -170,7 +170,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     /** Si la pieza está leyendo la base de datos. */
     #leyendo = false;
 
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -188,31 +188,31 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** La cabecera que llega en la prop: si la base ya trajo la comanda, manda la de la base. */
     @watch('ticket')
-    alCambiarTicket(): void {
+    onChangeTicket(): void {
       if (this.#desdeBase) return;
-      this.#encabezado = normalizarEncabezado(this.ticket);
+      this.#encabezado = normalizeHeader(this.ticket);
       this.solicitarRender();
     }
 
     /** Los ítems que llegan en la prop: si la base ya trajo la comanda, mandan los de la base. */
     @watch('items')
-    alCambiarItems(): void {
+    onChangeItems(): void {
       if (this.#desdeBase) return;
-      this.#items = normalizarItems(this.items);
+      this.#items = normalizeItems(this.items);
       this.solicitarRender();
     }
 
     /** Cambia la comanda que se lee de la base de datos. */
     @watch('ticketId')
-    alCambiarTicketId(): void {
+    onChangeTicketId(): void {
       if (!this.#motor) return;
-      void this.#leerDeBase();
+      void this.#BaseRead();
     }
 
     // ---- API pública ------------------------------------------------------
 
     /** La cabecera que se ve (una copia: el que la lee no toca el modelo). */
-    get encabezadoDelTicket(): EncabezadoTicket {
+    get TicketHeader(): HeaderTicket {
       return { ...this.#encabezado };
     }
 
@@ -222,8 +222,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Los totales del ticket (el subtotal, el descuento, la propina y el total). */
-    get totales(): TotalesTicket {
-      return calcularTotalesTicket(this.#items, this.#encabezado);
+    get totales(): TotalsTicket {
+      return calculateTotalsTicket(this.#items, this.#encabezado);
     }
 
     /** `true` cuando el ticket no tiene ítems. */
@@ -248,7 +248,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
             <h2 class="titulo" part="titulo">${titulo}</h2>
             ${this.negocio ? html`<p class="negocio" part="negocio">${this.negocio}</p>` : ''}
             <dl class="datos" part="datos">
-              ${repetir(this.#datosCabecera(), (dato: DatoCabecera) => dato.etiqueta, (dato: DatoCabecera) => html`
+              ${repetir(this.#headerData(), (dato: HeaderData) => dato.etiqueta, (dato: HeaderData) => html`
                 <div class="dato" part="dato">
                   <dt>${dato.etiqueta}</dt>
                   <dd>${dato.valor}</dd>
@@ -267,7 +267,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               </tr>
             </thead>
             <tbody>
-              ${repetir(this.#items, (item: ItemTicket) => item.id, (item: ItemTicket) => this.#plantillaItem(item))}
+              ${repetir(this.#items, (item: ItemTicket) => item.id, (item: ItemTicket) => this.#templateItem(item))}
             </tbody>
           </table>
 
@@ -310,7 +310,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privados ---------------------------------------------------------
 
     /** Un ítem del ticket (su fila y, si tiene nota, la fila de la nota). */
-    #plantillaItem(item: ItemTicket): Resultado {
+    #templateItem(item: ItemTicket): Resultado {
       const importe = Math.max(0, item.precio * item.cantidad - (item.descuento ?? 0));
       return html`
         <tr class="item" part="item" data-id=${item.id}>
@@ -328,9 +328,9 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Los datos de la cabecera (los que hay). */
-    #datosCabecera(): DatoCabecera[] {
+    #headerData(): HeaderData[] {
       const encabezado = this.#encabezado;
-      const datos: DatoCabecera[] = [];
+      const datos: HeaderData[] = [];
       if (encabezado.mesa) datos.push({ etiqueta: this.t('mesa'), valor: encabezado.mesa });
       if (encabezado.comensal) datos.push({ etiqueta: this.t('comensal'), valor: encabezado.comensal });
       if (encabezado.comensales) datos.push({ etiqueta: this.t('comensales'), valor: this.t('comensalesDe', encabezado.comensales) });
@@ -341,7 +341,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El importe con su moneda. */
     #importe(valor: number): string {
-      return formatoMoneda(valor, this.moneda, this.locale, this.decimals);
+      return formatCurrency(valor, this.moneda, this.locale, this.decimals);
     }
 
     /** Se pide imprimir el ticket: avisa y llama al imprimir del navegador. */
@@ -364,11 +364,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#aplicarPropiedades();
         return;
       }
-      await this.#leerDeBase();
+      await this.#BaseRead();
     }
 
     /** Lee la comanda de la base de datos (la que pide `ticketId`, o la primera). */
-    async #leerDeBase(): Promise<void> {
+    async #BaseRead(): Promise<void> {
       const motor = this.#motor;
       if (!motor) {
         this.#aplicarPropiedades();
@@ -376,15 +376,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       this.#leyendo = true;
       this.solicitarRender();
-      const comandas = await motor.listar(ENTIDAD_COMANDAS.plural);
-      const comanda = this.#elegirComanda(comandas);
+      const comandas = await motor.listar(ENTITY_COMMANDS.plural);
+      const comanda = this.#chooseOrder(comandas);
       if (!comanda) {
         this.#aplicarPropiedades();
         return;
       }
-      const filas = await motor.listar(ENTIDAD_ITEMS.plural);
-      this.#encabezado = normalizarEncabezado(this.#encabezadoDeFila(comanda));
-      this.#items = normalizarItems(this.#itemsDeFilas(filas, this.#encabezado.id));
+      const filas = await motor.listar(ENTITY_ITEMS.plural);
+      this.#encabezado = normalizeHeader(this.#RowHeader(comanda));
+      this.#items = normalizeItems(this.#RowsItems(filas, this.#encabezado.id));
       this.#desdeBase = true;
       this.#leyendo = false;
       this.solicitarRender();
@@ -392,12 +392,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Abre el motor de DER (si la página no lo trae, el ticket se queda con las propiedades). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_COMANDAS, ENTIDAD_ITEMS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_COMMANDS, ENTITY_ITEMS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -407,15 +407,15 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Se queda con lo que llega en las propiedades (la semilla). */
     #aplicarPropiedades(): void {
-      this.#encabezado = normalizarEncabezado(this.ticket);
-      this.#items = normalizarItems(this.items);
+      this.#encabezado = normalizeHeader(this.ticket);
+      this.#items = normalizeItems(this.items);
       this.#leyendo = false;
       this.solicitarRender();
       this.emit('iswc-ticket-load', { comanda: this.#encabezado.id, items: this.#items.length, variante: this.variante });
     }
 
     /** La comanda que se lee (la del identificador pedido; si no, la primera). */
-    #elegirComanda(comandas: Record<string, unknown>[]): Record<string, unknown> | null {
+    #chooseOrder(comandas: Record<string, unknown>[]): Record<string, unknown> | null {
       if (!Array.isArray(comandas) || !comandas.length) return null;
       if (this.ticketId) {
         const elegida = comandas.find((fila) => String(fila['id'] ?? '') === this.ticketId);
@@ -425,7 +425,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** La cabecera tal como está en la base de datos. */
-    #encabezadoDeFila(fila: Record<string, unknown>): Partial<EncabezadoTicket> {
+    #RowHeader(fila: Record<string, unknown>): Partial<HeaderTicket> {
       const comensales = Number(fila['comensales'] ?? 0);
       return {
         id: String(fila['id'] ?? ''),
@@ -442,10 +442,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Los ítems de la base: los de la comanda (si las filas dicen de qué comanda son). */
-    #itemsDeFilas(filas: Record<string, unknown>[], comandaId: string): Partial<ItemTicket>[] {
+    #RowsItems(filas: Record<string, unknown>[], comandaId: string): Partial<ItemTicket>[] {
       const lista = Array.isArray(filas) ? filas : [];
-      const conComanda = lista.filter((fila) => String(fila['comandaId'] ?? '').trim() !== '');
-      const propias = conComanda.length ? lista.filter((fila) => String(fila['comandaId'] ?? '') === comandaId) : lista;
+      const withOrder = lista.filter((fila) => String(fila['comandaId'] ?? '').trim() !== '');
+      const propias = withOrder.length ? lista.filter((fila) => String(fila['comandaId'] ?? '') === comandaId) : lista;
       return propias.map((fila) => ({
         id: String(fila['id'] ?? ''),
         comandaId: String(fila['comandaId'] ?? '') || undefined,

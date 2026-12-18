@@ -5,23 +5,23 @@
  * Al crear un componente con `props`: su schema va en `consts/schemas.ts` y se
  * registra AQUÍ con una línea. Todo setter de `props` pasa por `revisarProps`.
  */
-import { avisarPropsNoIdentificadas, clavesDe, instalarVigilanciaAtributos } from './zod.js';
+import { notifyUnknownProps, keysOf, installWatchdogAttributes } from './zod.js';
 import { IswmEstudioMediosPropsSchema, IswuAppPropsSchema, IswuHolaPropsSchema } from '../consts/schemas.ts';
 
 const MAPA = new Map<string, ReadonlySet<string>>();
 
-export function registrarClaves(tag: string, esquema: { shape: object }): void {
-  MAPA.set(tag, clavesDe(esquema));
+export function registerKeys(tag: string, esquema: { shape: object }): void {
+  MAPA.set(tag, keysOf(esquema));
 }
 
-registrarClaves('iswu-app', IswuAppPropsSchema);
-registrarClaves('iswu-hola', IswuHolaPropsSchema);
-registrarClaves('iswm-estudio-medios', IswmEstudioMediosPropsSchema);
+registerKeys('iswu-app', IswuAppPropsSchema);
+registerKeys('iswu-hola', IswuHolaPropsSchema);
+registerKeys('iswm-estudio-medios', IswmEstudioMediosPropsSchema);
 
 export function revisarProps(tag: string, valor: unknown): void {
   if (!valor || typeof valor !== 'object') return;
   const claves = MAPA.get(tag);
-  if (claves) avisarPropsNoIdentificadas(tag, claves, valor);
+  if (claves) notifyUnknownProps(tag, claves, valor);
 }
 
-if (typeof document !== 'undefined') instalarVigilanciaAtributos('iswu');
+if (typeof document !== 'undefined') installWatchdogAttributes('iswu');

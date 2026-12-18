@@ -8,19 +8,19 @@
  */
 
 /** El modo de la propina: por porcentaje sobre el consumo o por importe escrito. */
-export const MODO_PORCENTAJE = 'percent';
+export const MODE_PERCENTAGE = 'percent';
 
 /** El modo de la propina por importe escrito. */
-export const MODO_IMPORTE = 'amount';
+export const MODE_AMOUNT = 'amount';
 
 /** Los modos admitidos (en el orden en que se ofrecen). */
-export const MODOS = [MODO_PORCENTAJE, MODO_IMPORTE] as const;
+export const MODOS = [MODE_PERCENTAGE, MODE_AMOUNT] as const;
 
 /** Los porcentajes sugeridos por defecto (los botones rápidos). */
-export const SUGERENCIAS_DEFECTO = '5,10,15,20';
+export const SUGGESTIONS_DEFAULT = '5,10,15,20';
 
 /** El porcentaje por defecto (el que se aplica cuando no se dice otro). */
-export const PORCENTAJE_DEFECTO = 10;
+export const PERCENTAGE_DEFAULT = 10;
 
 /**
  * Redondea a los decimales del importe (los decimales de la moneda).
@@ -35,9 +35,9 @@ export function redondear(valor: number, decimales: number): number {
 /**
  * El importe de la propina que sale del consumo y del porcentaje (con los decimales del importe).
  */
-export function propinaDesdePorcentaje(consumo: number, percent: number, decimales: number): number {
+export function tipFromPercentage(consumo: number, percent: number, decimales: number): number {
   const base = Number.isFinite(consumo) ? consumo : 0;
-  const pct = limitarPorcentaje(percent);
+  const pct = limitPercentage(percent);
   return redondear((base * pct) / 100, decimales);
 }
 
@@ -45,7 +45,7 @@ export function propinaDesdePorcentaje(consumo: number, percent: number, decimal
  * El porcentaje que representa un importe sobre el consumo (0 si no hay consumo).
  * El resultado tiene un decimal (10.5 %).
  */
-export function porcentajeDesdeImporte(consumo: number, importe: number): number {
+export function percentageFromAmount(consumo: number, importe: number): number {
   const base = Number.isFinite(consumo) ? consumo : 0;
   const monto = Number.isFinite(importe) ? importe : 0;
   if (base <= 0) return 0;
@@ -55,7 +55,7 @@ export function porcentajeDesdeImporte(consumo: number, importe: number): number
 /**
  * Acota un porcentaje al rango util (0 a 100). Lo que no es numero, 0.
  */
-export function limitarPorcentaje(percent: number): number {
+export function limitPercentage(percent: number): number {
   const numero = Number(percent);
   if (!Number.isFinite(numero)) return 0;
   if (numero < 0) return 0;
@@ -67,7 +67,7 @@ export function limitarPorcentaje(percent: number): number {
  * Los porcentajes sugeridos de una lista separada por comas ("5,10,15,20").
  * Se descartan los que no son numeros y se repiten los que se repiten.
  */
-export function parsearSugerencias(texto: string): number[] {
+export function parseSuggestions(texto: string): number[] {
   const partes = String(texto ?? '').split(',');
   const salida: number[] = [];
   for (const parte of partes) {
@@ -75,7 +75,7 @@ export function parsearSugerencias(texto: string): number[] {
     if (!limpio) continue;
     const numero = Number(limpio);
     if (!Number.isFinite(numero)) continue;
-    const pct = limitarPorcentaje(numero);
+    const pct = limitPercentage(numero);
     if (!salida.includes(pct)) salida.push(pct);
   }
   return salida;
@@ -85,7 +85,7 @@ export function parsearSugerencias(texto: string): number[] {
  * El texto escrito como porcentaje: solo digitos y un separador decimal (coma o punto),
  * con el valor acotado al rango util (0 a 100).
  */
-export function analizarPorcentaje(texto: string): { texto: string; valor: number } {
+export function analyzePercentage(texto: string): { texto: string; valor: number } {
   const limpio = String(texto ?? '').replace(/[^\d,.]/g, '');
   if (!limpio) return { texto: '', valor: 0 };
   const ultima = limpio.lastIndexOf(',') > limpio.lastIndexOf('.') ? limpio.lastIndexOf(',') : limpio.lastIndexOf('.');
@@ -93,16 +93,16 @@ export function analizarPorcentaje(texto: string): { texto: string; valor: numbe
   const fraccion = ultima >= 0 ? limpio.slice(ultima + 1) : '';
   const digitos = cuerpo.replace(/\D/g, '');
   if (!digitos) return { texto: '', valor: 0 };
-  const valorFraccion = fraccion.replace(/\D/g, '').slice(0, 2);
-  const valor = limitarPorcentaje(Number(`${digitos}.${valorFraccion || '0'}`));
-  const textoNormalizado = valorFraccion ? `${digitos}.${valorFraccion}` : digitos;
-  return { texto: textoNormalizado, valor };
+  const valueFraction = fraccion.replace(/\D/g, '').slice(0, 2);
+  const valor = limitPercentage(Number(`${digitos}.${valueFraction || '0'}`));
+  const textNormalized = valueFraction ? `${digitos}.${valueFraction}` : digitos;
+  return { texto: textNormalized, valor };
 }
 
 /**
  * El texto del porcentaje con un decimal (para el resumen: "10 %" o "10,5 %").
  */
-export function textoPorcentaje(percent: number): string {
-  const valor = limitarPorcentaje(percent);
+export function textPercentage(percent: number): string {
+  const valor = limitPercentage(percent);
   return Number.isInteger(valor) ? String(valor) : String(valor).replace('.', ',');
 }

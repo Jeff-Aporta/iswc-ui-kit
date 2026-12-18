@@ -4,18 +4,18 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type BranchSelectorEventos, type Local } from './schemas.ts';
+import { type BranchSelectorEvents, type LocalBranch } from './schemas.ts';
 import {
-  guardarSeleccion,
-  leerLocales,
-  leerSeleccion,
-  localDeSemilla,
-  localesOrdenados,
-  localesVisibles,
-  nivelDe,
-  rutaDe,
-  textoAlcance,
-  tonoDeAlcance,
+  saveSelection,
+  readLocations,
+  readSelection,
+  LocalSeed,
+  locationsOrdered,
+  locationsVisible,
+  levelOf,
+  routeOf,
+  textScope,
+  ScopeTone,
 } from './utils/branch-selector.js';
 import css from 'iswc:css';
 
@@ -67,11 +67,11 @@ import css from 'iswc:css';
   });
 
   const ALCANCES = ['auto', 'visible', 'oculta'] as const;
-  type Alcance = (typeof ALCANCES)[number];
+  type Scope = (typeof ALCANCES)[number];
 
   class IswcBranchSelector extends IswcReactive {
     static override tag = 'iswc-branch-selector';
-    declare static events: BranchSelectorEventos;
+    declare static events: BranchSelectorEvents;
     static override css = css;
     static override deps = ['iswc-icon'];
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
@@ -83,10 +83,10 @@ import css from 'iswc:css';
     @prop() accessor activa = '';
 
     /** Los locales (la semilla cuando la base de datos está vacía). */
-    @prop({ type: 'json', reflect: false }) accessor locales: Partial<Local>[] = [];
+    @prop({ type: 'json', reflect: false }) accessor locales: Partial<LocalBranch>[] = [];
 
     /** `auto` muestra el aviso del alcance solo si el nodo lo declara; `visible` lo fuerza; `oculta` lo esconde. */
-    @prop({ enum: ALCANCES }) accessor alcance: Alcance = 'auto';
+    @prop({ enum: ALCANCES }) accessor alcance: Scope = 'auto';
 
     /** El título del selector (vacío = el texto del idioma). */
     @prop() accessor etiqueta = '';
@@ -95,7 +95,7 @@ import css from 'iswc:css';
     @prop() accessor busqueda = '';
 
     /** Los locales que se están mostrando (los que se leyeron). */
-    #locales: Local[] = [];
+    #locales: LocalBranch[] = [];
 
     /** Si los locales vienen de la base de datos (entonces la propiedad no los cambia). */
     #desdeBase = false;
@@ -120,36 +120,36 @@ import css from 'iswc:css';
 
     /** Los locales de la semilla cambian: se repinta la lista. */
     @watch('locales')
-    onLocalesChanged(): void {
+    onLocationsChanged(): void {
       if (this.#desdeBase) return;
-      this.#aplicarSemilla();
+      this.#applySeed();
     }
 
     /** La búsqueda cambia: se repinta la lista. */
     @watch('busqueda')
-    onBusquedaChanged(): void {
+    onSearchChanged(): void {
       this.solicitarRender();
     }
 
     // ---- public API --------------------------------------------------------
 
     /** Los locales que se están mostrando (en el orden de la jerarquía y filtrados). */
-    get visibles(): Local[] {
-      const ordenados = localesOrdenados(this.#locales);
-      return localesVisibles(ordenados, this.busqueda);
+    get visibles(): LocalBranch[] {
+      const ordered = locationsOrdered(this.#locales);
+      return locationsVisible(ordered, this.busqueda);
     }
 
     /** El nodo activo (el local, la zona o la cadena). */
-    get localActual(): Local | null {
-      if (!this.activa) return this.#porDefecto();
+    get localCurrent(): LocalBranch | null {
+      if (!this.activa) return this.#byDefault();
       return this.#locales.find((local) => String(local.id) === String(this.activa)) ?? null;
     }
 
     /** El camino del nodo activo (los nombres de la raíz al nodo). */
     get ruta(): string[] {
-      const local = this.localActual;
+      const local = this.localCurrent;
       if (!local) return [];
-      return rutaDe(this.#locales, local.id);
+      return routeOf(this.#locales, local.id);
     }
 
     /** Cuántos locales hay. */
@@ -168,18 +168,18 @@ import css from 'iswc:css';
         id: local.id,
         tipo: local.tipo,
         nombre: local.nombre,
-        jerarquia: rutaDe(this.#locales, local.id),
-        alcance: local.alcance ?? this.#alcanceDefecto(local),
+        jerarquia: routeOf(this.#locales, local.id),
+        alcance: local.alcance ?? this.#scopeDefault(local),
         datos: local.datos,
       });
       if (!this.base) return;
-      void guardarSeleccion(this.base, local.id);
+      void saveSelection(this.base, local.id);
     }
 
     // ---- view ---------------------------------------------------------------
 
     override render(): Resultado | null {
-      const local = this.localActual;
+      const local = this.localCurrent;
       const visibles = this.visibles;
       const titulo = this.etiqueta.trim() || this.t('localActivo');
       return html`
@@ -199,7 +199,7 @@ import css from 'iswc:css';
             />
           </label>
           <div class="lista" part="lista" role="radiogroup" aria-label=${this.t('jerarquia')}>
-            ${repetir(visibles, (local: Local) => local.id, (local: Local) => this.#opcion(local))}
+            ${repetir(visibles, (local: LocalBranch) => local.id, (local: LocalBranch) => this.#opcion(local))}
           </div>
           <p class="vacio" part="vacio" ?hidden=${visibles.length > 0}>${this.#vacio()}</p>
           ${this.#aviso(local)}
@@ -209,9 +209,9 @@ import css from 'iswc:css';
     // ---- private ------------------------------------------------------------
 
     /** Una opción de la lista (el radio con su nombre y su código). */
-    #opcion(local: Local): Resultado {
-      const activo = String(this.localActual?.id ?? '') === String(local.id);
-      const nivel = nivelDe(this.#locales, local.id);
+    #opcion(local: LocalBranch): Resultado {
+      const activo = String(this.localCurrent?.id ?? '') === String(local.id);
+      const nivel = levelOf(this.#locales, local.id);
       return html`
         <label class="opcion" part="opcion" data-tipo=${local.tipo} style=${`--_nivel:${nivel}`}>
           <input
@@ -228,21 +228,21 @@ import css from 'iswc:css';
     }
 
     /** El aviso del alcance de los datos (qué se ve al cambiar de nodo). */
-    #aviso(local: Local | null): Resultado | '' {
+    #aviso(local: LocalBranch | null): Resultado | '' {
       if (!local) return '';
       if (this.alcance === 'oculta') return '';
-      const defecto = this.#alcanceDefecto(local);
-      const texto = textoAlcance(local.alcance, local.datos, defecto);
+      const defecto = this.#scopeDefault(local);
+      const texto = textScope(local.alcance, local.datos, defecto);
       if (this.alcance === 'auto' && !(local.alcance ?? '').trim() && !(local.datos ?? '').trim()) return '';
       return html`
-        <div class="alcance" part="alcance" data-tono=${tonoDeAlcance(local.tipo)} role="status" aria-live="polite">
+        <div class="alcance" part="alcance" data-tono=${ScopeTone(local.tipo)} role="status" aria-live="polite">
           <span class="alcance-titulo" part="alcance-titulo">${this.t('alcanceDatos')}</span>
           <span class="alcance-texto" part="alcance-texto">${texto}</span>
         </div>`;
     }
 
     /** El texto del aviso cuando el nodo no lo declara (según su tipo). */
-    #alcanceDefecto(local: Local): string {
+    #scopeDefault(local: LocalBranch): string {
       if (local.tipo === 'cadena') return this.t('alcanceCadena');
       if (local.tipo === 'zona') return this.t('alcanceZona');
       return this.t('alcanceLocal');
@@ -255,24 +255,24 @@ import css from 'iswc:css';
     }
 
     /** El nodo por defecto (el primer local; si no hay ninguno, el primero). */
-    #porDefecto(): Local | null {
-      const ordenados = localesOrdenados(this.#locales);
-      return ordenados.find((local) => local.tipo === 'local') ?? ordenados[0] ?? null;
+    #byDefault(): LocalBranch | null {
+      const ordered = locationsOrdered(this.#locales);
+      return ordered.find((local) => local.tipo === 'local') ?? ordered[0] ?? null;
     }
 
     // ---- the data ------------------------------------------------------------
 
     /** Lee la base de datos del navegador (si no hay, se queda con la semilla). */
     async #leer(): Promise<void> {
-      const filas = this.base ? await leerLocales(this.base) : [];
+      const filas = this.base ? await readLocations(this.base) : [];
       if (filas.length) {
         this.#locales = filas;
         this.#desdeBase = true;
       } else {
-        this.#aplicarSemilla();
+        this.#applySeed();
       }
       if (!this.activa) {
-        const guardada = this.base ? await leerSeleccion(this.base) : '';
+        const guardada = this.base ? await readSelection(this.base) : '';
         if (guardada) this.activa = guardada;
       }
       this.#cargando = false;
@@ -281,8 +281,8 @@ import css from 'iswc:css';
     }
 
     /** Se queda con los locales de la propiedad (la semilla). */
-    #aplicarSemilla(): void {
-      this.#locales = this.locales.map((local) => localDeSemilla(local));
+    #applySeed(): void {
+      this.#locales = this.locales.map((local) => LocalSeed(local));
       this.solicitarRender();
     }
   }

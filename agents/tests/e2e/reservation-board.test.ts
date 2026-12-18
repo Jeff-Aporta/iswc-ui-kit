@@ -179,8 +179,8 @@ export default definirPruebas([
       expect('la reserva queda cancelada', sara?.estado === 'Cancelada', `estado="${sara?.estado ?? ''}"`);
       const eventosReservas = await eventos();
       expect('el cambio de estado se avisa', eventosReservas.some((e) => e.tipo === 'change' && e.estado === 'cancelada'), `eventos=${JSON.stringify(eventosReservas)}`);
-      const enBase = await filaEnBase('r-1');
-      expect('el estado queda en la base de datos', enBase?.estado === 'cancelada', `estado="${enBase?.estado ?? ''}"`);
+      const inBase = await filaEnBase('r-1');
+      expect('el estado queda en la base de datos', inBase?.estado === 'cancelada', `estado="${inBase?.estado ?? ''}"`);
     },
   },
 ], {

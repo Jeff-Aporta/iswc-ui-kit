@@ -3,10 +3,10 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type ComensalPanel, type CuentaComensal, type EstadoMesaPanel, type Garzon, type LineaCuenta, type MesaPanel, type SeatPanelEventos } from './schemas.ts';
+import { type DinerPanel, type AccountDiner, type TablePanelState, type Waiter, type LineAccount, type TablePanel, type SeatPanelEvents } from './schemas.ts';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import { calcularTotales, importeDeLinea } from '../cart/utils/cart.js';
-import { formatoMoneda } from '../forms/utils/money.js';
+import { calculateTotals, LineAmount } from '../cart/utils/cart.js';
+import { formatCurrency } from '../forms/utils/money.js';
 import css from 'iswc:css';
 
 /**
@@ -49,21 +49,21 @@ registrarTerminos('es', {
   comensalesDe: 'Comensales de la mesa',
   sinComensales: 'Todavía no hay comensales sentados en la mesa',
   cuentaDe: (nombre: string) => `Cuenta de ${nombre}`,
-  totalDe: 'Total de la mesa',
-  mesaAbierta: 'Mesa abierta',
-  mesaCerrada: 'Mesa cerrada',
-  garzonDe: (nombre: string) => `Garzón ${nombre}`,
+  totalOf: 'Total de la mesa',
+  tableOpen: 'Mesa abierta',
+  tableClosed: 'Mesa cerrada',
+  waiterOf: (nombre: string) => `Garzón ${nombre}`,
   mesaDe: (numero: string) => `Mesa ${numero}`,
 });
 
 /** Los estados de la mesa en el panel. */
-const ESTADOS: readonly EstadoMesaPanel[] = ['libre', 'ocupada'];
+const States: readonly TablePanelState[] = ['libre', 'ocupada'];
 
 /** El motor de DER se pide por el alias del import map (`@der/navegador`): la pagina lo resuelve por CDN. */
-const ESPECIFICADOR_DER = '@der/navegador';
+const SPECIFIER_DER = '@der/navegador';
 
 /** La entidad de las mesas (la misma que siembra la pagina de prueba). */
-const ENTIDAD_MESAS = {
+const ENTITY_TABLES = {
   plural: 'mesas',
   singular: 'mesa',
   schema: {
@@ -79,7 +79,7 @@ const ENTIDAD_MESAS = {
 };
 
 /** La entidad de los comensales sentados en la mesa. */
-const ENTIDAD_COMENSALES = {
+const ENTITY_DINERS = {
   plural: 'comensales',
   singular: 'comensal',
   schema: {
@@ -92,7 +92,7 @@ const ENTIDAD_COMENSALES = {
 };
 
 /** La entidad de las líneas de la cuenta (una por comensal). */
-const ENTIDAD_CUENTAS = {
+const ENTITY_ACCOUNTS = {
   plural: 'cuentas',
   singular: 'cuenta',
   schema: {
@@ -109,7 +109,7 @@ const ENTIDAD_CUENTAS = {
 };
 
 /** La entidad de los garzones (a quién se le puede asignar la mesa). */
-const ENTIDAD_GARZONES = {
+const ENTITY_WAITERS = {
   plural: 'garzones',
   singular: 'garzon',
   schema: {
@@ -121,11 +121,11 @@ const ENTIDAD_GARZONES = {
 };
 
 /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; };
 
 class IswcSeatPanel extends IswcReactive {
   static override tag = 'iswc-seat-panel';
-  declare static events: SeatPanelEventos;
+  declare static events: SeatPanelEvents;
   static override css = css;
   static override deps = ['iswc-table-chip'];
 
@@ -142,13 +142,13 @@ class IswcSeatPanel extends IswcReactive {
   @prop({ vacio: true }) accessor sector = '';
 
   /** Los garzones que se pueden asignar a la mesa (la semilla; la base manda). */
-  @prop({ type: 'json', attr: false }) accessor garzones: Garzon[] = [];
+  @prop({ type: 'json', attr: false }) accessor garzones: Waiter[] = [];
 
   /** Los comensales sentados en la mesa (la semilla; la base manda). */
-  @prop({ type: 'json', attr: false }) accessor comensales: ComensalPanel[] = [];
+  @prop({ type: 'json', attr: false }) accessor comensales: DinerPanel[] = [];
 
   /** Las líneas de la cuenta de cada comensal (la semilla; la base manda). */
-  @prop({ type: 'json', attr: false }) accessor cuentas: LineaCuenta[] = [];
+  @prop({ type: 'json', attr: false }) accessor cuentas: LineAccount[] = [];
 
   /** La moneda de las cuentas. */
   @prop() accessor currency = 'USD';
@@ -157,21 +157,21 @@ class IswcSeatPanel extends IswcReactive {
   @prop({ type: 'num' }) accessor decimals = 2;
 
   /** La mesa que se ve. */
-  #mesa: MesaPanel = { id: '', numero: '', capacidad: 0, sector: '', estado: 'libre', garzonId: '' };
+  #mesa: TablePanel = { id: '', numero: '', capacidad: 0, sector: '', estado: 'libre', waiterId: '' };
 
   /** Los comensales que se ven. */
-  #comensales: ComensalPanel[] = [];
+  #comensales: DinerPanel[] = [];
 
   /** Las líneas de la cuenta que se ven. */
-  #cuentas: LineaCuenta[] = [];
+  #cuentas: LineAccount[] = [];
 
   /** La lista de garzones que se ve. */
-  #garzones: Garzon[] = [];
+  #garzones: Waiter[] = [];
 
   /** Si los datos vienen de la base de datos (entonces la base manda sobre las semillas). */
   #desdeBase = false;
 
-  #motor: Motor | null = null;
+  #motor: Engine | null = null;
 
   override onConnected(): void {
     void this.#arrancar();
@@ -188,55 +188,55 @@ class IswcSeatPanel extends IswcReactive {
   }
 
   /** La mesa que se ve (la de la base si la hay, si no la de los atributos). */
-  get mesaActual(): MesaPanel {
+  get tableCurrent(): TablePanel {
     return { ...this.#mesa };
   }
 
   /** Los comensales que se ven. */
-  get comensalesDelPanel(): ComensalPanel[] {
+  get PanelDiners(): DinerPanel[] {
     return this.#comensales.map((c) => ({ ...c }));
   }
 
   /** La cuenta de cada comensal (con lo que suman sus líneas). */
-  get cuentasDelPanel(): CuentaComensal[] {
+  get PanelAccounts(): AccountDiner[] {
     return this.#comensales.map((comensal) => {
-      const suyas = this.#cuentas.filter((c) => c.comensalId === comensal.id);
-      const importe = suyas.reduce((suma, linea) => suma + importeDeLinea(this.#lineaDeCarrito(linea)), 0);
+      const suyas = this.#cuentas.filter((c) => c.dinerId === comensal.id);
+      const importe = suyas.reduce((suma, linea) => suma + LineAmount(this.#cartLine(linea)), 0);
       return { id: comensal.id, nombre: comensal.nombre, lineas: suyas.length, importe };
     });
   }
 
   /** Lo que hay que cobrar en la mesa (todas las cuentas juntas). */
-  get totalMesa(): number {
-    const totales = calcularTotales(this.#cuentas.map((c) => this.#lineaDeCarrito(c)));
+  get totalTable(): number {
+    const totales = calculateTotals(this.#cuentas.map((c) => this.#cartLine(c)));
     return totales.total;
   }
 
   /** Los garzones que se ven. */
-  get garzonesDelPanel(): Garzon[] {
+  get PanelWaiters(): Waiter[] {
     return this.#garzones.map((g) => ({ ...g }));
   }
 
   // ---- las semillas ----
 
   /** Los garzones de la semilla (si la base no los trae). */
-  @watch('garzones') alCambiarGarzones(): void {
+  @watch('garzones') onChangeWaiters(): void {
     if (this.#desdeBase) return;
-    this.#garzones = this.#normalizarGarzones(this.garzones);
+    this.#garzones = this.#normalizeWaiters(this.garzones);
     this.solicitarRender();
   }
 
   /** Los comensales de la semilla (si la base no los trae). */
-  @watch('comensales') alCambiarComensales(): void {
+  @watch('comensales') onChangeDiners(): void {
     if (this.#desdeBase) return;
-    this.#comensales = this.#normalizarComensales(this.comensales);
+    this.#comensales = this.#normalizeDiners(this.comensales);
     this.solicitarRender();
   }
 
   /** Las cuentas de la semilla (si la base no las trae). */
-  @watch('cuentas') alCambiarCuentas(): void {
+  @watch('cuentas') onChangeAccounts(): void {
     if (this.#desdeBase) return;
-    this.#cuentas = this.#normalizarCuentas(this.cuentas);
+    this.#cuentas = this.#normalizeAccounts(this.cuentas);
     this.solicitarRender();
   }
 
@@ -244,8 +244,8 @@ class IswcSeatPanel extends IswcReactive {
 
   override render(): Resultado | null {
     const abierta = this.#mesa.estado === 'ocupada';
-    const cuentas = this.cuentasDelPanel;
-    const total = this.totalMesa;
+    const cuentas = this.PanelAccounts;
+    const total = this.totalTable;
     return html`
       <section class="base" part="base" aria-label=${this.t('mesaDe', this.#mesa.numero || '—')}>
         <header class="cabecera" part="cabecera">
@@ -283,10 +283,10 @@ class IswcSeatPanel extends IswcReactive {
               part="garzon"
               type="button"
               data-id=${g.id}
-              aria-pressed=${this.#mesa.garzonId === g.id ? 'true' : 'false'}
+              aria-pressed=${this.#mesa.waiterId === g.id ? 'true' : 'false'}
               @click=${() => this.#asignar(g)}
             >${g.nombre}</button>`)}
-          <span class="sin-garzon" ?hidden=${this.#mesa.garzonId !== ''}>${this.t('sinGarzon')}</span>
+          <span class="sin-garzon" ?hidden=${this.#mesa.waiterId !== ''}>${this.t('sinGarzon')}</span>
         </div>
 
         <ul class="comensales" part="comensales" aria-label=${this.t('comensalesDe')}>
@@ -299,7 +299,7 @@ class IswcSeatPanel extends IswcReactive {
         <p class="vacio" ?hidden=${cuentas.length > 0}>${this.t('sinComensales')}</p>
 
         <p class="total" part="total" role="status" aria-live="polite">
-          <span class="total-etiqueta">${this.t('totalDe')}</span>
+          <span class="total-etiqueta">${this.t('totalOf')}</span>
           <span class="total-importe">${this.#importe(total)}</span>
         </p>
       </section>
@@ -310,40 +310,40 @@ class IswcSeatPanel extends IswcReactive {
 
   /** Arranca: lee la mesa, sus comensales, sus cuentas y los garzones de la base de datos del navegador. */
   async #arrancar(): Promise<void> {
-    this.#mesa = this.#mesaDeAtributos();
-    this.#comensales = this.#normalizarComensales(this.comensales);
-    this.#cuentas = this.#normalizarCuentas(this.cuentas);
-    this.#garzones = this.#normalizarGarzones(this.garzones);
+    this.#mesa = this.#AttributesTable();
+    this.#comensales = this.#normalizeDiners(this.comensales);
+    this.#cuentas = this.#normalizeAccounts(this.cuentas);
+    this.#garzones = this.#normalizeWaiters(this.garzones);
     const motor = await this.#abrirMotor();
     this.#motor = motor;
     if (!motor) {
       this.solicitarRender();
       return;
     }
-    const mesas = await motor.listar(ENTIDAD_MESAS.plural);
+    const mesas = await motor.listar(ENTITY_TABLES.plural);
     const fila = mesas.find((f) => String(f['id'] ?? '') === this.mesa);
-    if (fila) this.#mesa = this.#mesaDeFila(fila);
-    const comensales = await motor.listar(ENTIDAD_COMENSALES.plural);
-    const cuentas = await motor.listar(ENTIDAD_CUENTAS.plural);
-    const garzones = await motor.listar(ENTIDAD_GARZONES.plural);
-    this.#comensales = this.#normalizarComensales(
+    if (fila) this.#mesa = this.#RowTable(fila);
+    const comensales = await motor.listar(ENTITY_DINERS.plural);
+    const cuentas = await motor.listar(ENTITY_ACCOUNTS.plural);
+    const garzones = await motor.listar(ENTITY_WAITERS.plural);
+    this.#comensales = this.#normalizeDiners(
       comensales.filter((f) => String(f['mesa_id'] ?? '') === this.mesa).map((f) => ({ id: String(f['id'] ?? ''), nombre: String(f['nombre'] ?? '') })),
     );
-    this.#cuentas = this.#normalizarCuentas(
-      cuentas.filter((f) => String(f['mesa_id'] ?? '') === this.mesa).map((f) => this.#cuentaDeFila(f)),
+    this.#cuentas = this.#normalizeAccounts(
+      cuentas.filter((f) => String(f['mesa_id'] ?? '') === this.mesa).map((f) => this.#RowAccount(f)),
     );
-    this.#garzones = this.#normalizarGarzones(garzones.map((f) => ({ id: String(f['id'] ?? ''), nombre: String(f['nombre'] ?? '') })));
+    this.#garzones = this.#normalizeWaiters(garzones.map((f) => ({ id: String(f['id'] ?? ''), nombre: String(f['nombre'] ?? '') })));
     this.#desdeBase = true;
     this.solicitarRender();
   }
 
-  async #abrirMotor(): Promise<Motor | null> {
+  async #abrirMotor(): Promise<Engine | null> {
     try {
-      const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+      const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
       const motor = mod.crearMotorNavegador({
         base: this.base,
-        entidades: [ENTIDAD_MESAS, ENTIDAD_COMENSALES, ENTIDAD_CUENTAS, ENTIDAD_GARZONES],
+        entities: [ENTITY_TABLES, ENTITY_DINERS, ENTITY_ACCOUNTS, ENTITY_WAITERS],
       });
       await motor.abrir();
       return motor;
@@ -353,35 +353,35 @@ class IswcSeatPanel extends IswcReactive {
   }
 
   /** La mesa que piden los atributos. */
-  #mesaDeAtributos(): MesaPanel {
+  #AttributesTable(): TablePanel {
     return {
       id: this.mesa,
       numero: this.numero,
       capacidad: 0,
       sector: this.sector,
       estado: 'libre',
-      garzonId: '',
+      waiterId: '',
     };
   }
 
   /** Una mesa tal como está en la base de datos. */
-  #mesaDeFila(fila: Record<string, unknown>): MesaPanel {
+  #RowTable(fila: Record<string, unknown>): TablePanel {
     const estado = String(fila['estado'] ?? 'libre');
     return {
       id: String(fila['id'] ?? ''),
       numero: String(fila['numero'] ?? ''),
       capacidad: Math.max(0, Number(fila['capacidad'] ?? 0)),
       sector: String(fila['sector'] ?? ''),
-      estado: (ESTADOS as readonly string[]).includes(estado) ? (estado as EstadoMesaPanel) : 'libre',
-      garzonId: String(fila['garzon_id'] ?? ''),
+      estado: (States as readonly string[]).includes(estado) ? (estado as TablePanelState) : 'libre',
+      waiterId: String(fila['garzon_id'] ?? ''),
     };
   }
 
   /** Una línea de la cuenta tal como está en la base de datos. */
-  #cuentaDeFila(fila: Record<string, unknown>): LineaCuenta {
+  #RowAccount(fila: Record<string, unknown>): LineAccount {
     return {
       id: String(fila['id'] ?? ''),
-      comensalId: String(fila['comensal_id'] ?? ''),
+      dinerId: String(fila['comensal_id'] ?? ''),
       nombre: String(fila['nombre'] ?? ''),
       precio: Math.max(0, Number(fila['precio'] ?? 0)),
       cantidad: Math.max(1, Math.trunc(Number(fila['cantidad'] ?? 1))),
@@ -390,7 +390,7 @@ class IswcSeatPanel extends IswcReactive {
   }
 
   /** Los comensales que llegan, con sus valores por defecto. */
-  #normalizarComensales(comensales: ComensalPanel[]): ComensalPanel[] {
+  #normalizeDiners(comensales: DinerPanel[]): DinerPanel[] {
     return (comensales ?? []).map((comensal, indice) => ({
       id: String(comensal?.id ?? `comensal-${indice + 1}`),
       nombre: String(comensal?.nombre ?? ''),
@@ -398,10 +398,10 @@ class IswcSeatPanel extends IswcReactive {
   }
 
   /** Las cuentas que llegan, con sus valores por defecto. */
-  #normalizarCuentas(cuentas: LineaCuenta[]): LineaCuenta[] {
+  #normalizeAccounts(cuentas: LineAccount[]): LineAccount[] {
     return (cuentas ?? []).map((cuenta, indice) => ({
       id: String(cuenta?.id ?? `cuenta-${indice + 1}`),
-      comensalId: String(cuenta?.comensalId ?? ''),
+      dinerId: String(cuenta?.dinerId ?? ''),
       nombre: String(cuenta?.nombre ?? ''),
       precio: Math.max(0, Number(cuenta?.precio ?? 0)),
       cantidad: Math.max(1, Math.trunc(Number(cuenta?.cantidad ?? 1))),
@@ -410,7 +410,7 @@ class IswcSeatPanel extends IswcReactive {
   }
 
   /** Los garzones que llegan, con sus valores por defecto. */
-  #normalizarGarzones(garzones: Garzon[]): Garzon[] {
+  #normalizeWaiters(garzones: Waiter[]): Waiter[] {
     return (garzones ?? []).map((garzon, indice) => ({
       id: String(garzon?.id ?? `garzon-${indice + 1}`),
       nombre: String(garzon?.nombre ?? ''),
@@ -418,10 +418,10 @@ class IswcSeatPanel extends IswcReactive {
   }
 
   /** Una línea de la cuenta en la forma de una línea del carrito (para sumar con sus reglas). */
-  #lineaDeCarrito(linea: LineaCuenta): { id: string; nombre: string; precio: number; cantidad: number; descuento?: number } {
+  #cartLine(linea: LineAccount): { id: string; nombre: string; precio: number; cantidad: number; descuento?: number } {
     return {
       id: linea.id,
-      nombre: linea.nombre || linea.comensalId,
+      nombre: linea.nombre || linea.dinerId,
       precio: linea.precio,
       cantidad: linea.cantidad,
       descuento: linea.descuento,
@@ -434,43 +434,43 @@ class IswcSeatPanel extends IswcReactive {
   #abrir = async (): Promise<void> => {
     this.#mesa = { ...this.#mesa, estado: 'ocupada' };
     this.solicitarRender();
-    await this.#guardarMesa();
-    emit(this, 'iswc-seat-panel-open', { mesa: this.#mesa.id, garzon: this.#mesa.garzonId });
-    this.#avisarCambio();
+    await this.#saveTable();
+    emit(this, 'iswc-seat-panel-open', { mesa: this.#mesa.id, garzon: this.#mesa.waiterId });
+    this.#notifyChange();
   };
 
   /** Cierra la mesa (y avisa de lo que había que cobrar). */
   #cerrar = async (): Promise<void> => {
-    const total = this.totalMesa;
+    const total = this.totalTable;
     this.#mesa = { ...this.#mesa, estado: 'libre' };
     this.solicitarRender();
-    await this.#guardarMesa();
+    await this.#saveTable();
     emit(this, 'iswc-seat-panel-close', { mesa: this.#mesa.id, total });
-    this.#avisarCambio();
+    this.#notifyChange();
   };
 
   /** Asigna el garzón de la mesa (y avisa). */
-  #asignar = async (garzon: Garzon): Promise<void> => {
-    this.#mesa = { ...this.#mesa, garzonId: garzon.id };
+  #asignar = async (garzon: Waiter): Promise<void> => {
+    this.#mesa = { ...this.#mesa, waiterId: garzon.id };
     this.solicitarRender();
-    await this.#guardarMesa();
+    await this.#saveTable();
     emit(this, 'iswc-seat-panel-garzon', { mesa: this.#mesa.id, garzon: garzon.id });
-    this.#avisarCambio();
+    this.#notifyChange();
   };
 
   /** Avisa de que el panel cambió. */
-  #avisarCambio(): void {
+  #notifyChange(): void {
     emit(this, 'iswc-seat-panel-change', {
       mesa: this.#mesa.id,
       estado: this.#mesa.estado,
-      garzon: this.#mesa.garzonId,
+      garzon: this.#mesa.waiterId,
       comensales: this.#comensales.length,
-      total: this.totalMesa,
+      total: this.totalTable,
     });
   }
 
   /** Guarda la mesa (el estado y el garzón). */
-  async #guardarMesa(): Promise<void> {
+  async #saveTable(): Promise<void> {
     if (!this.#motor || !this.#mesa.id) return;
     const fila = {
       id: this.#mesa.id,
@@ -478,11 +478,11 @@ class IswcSeatPanel extends IswcReactive {
       capacidad: this.#mesa.capacidad,
       sector: this.#mesa.sector,
       estado: this.#mesa.estado,
-      garzon_id: this.#mesa.garzonId,
+      garzon_id: this.#mesa.waiterId,
     };
     try {
-      const guardado = await this.#motor.actualizar(ENTIDAD_MESAS.plural, this.#mesa.id, fila);
-      if (!guardado) await this.#motor.insertar(ENTIDAD_MESAS.plural, fila);
+      const guardado = await this.#motor.actualizar(ENTITY_TABLES.plural, this.#mesa.id, fila);
+      if (!guardado) await this.#motor.insertar(ENTITY_TABLES.plural, fila);
     } catch {
       /* el motor puede estar cerrado: el estado sigue en memoria */
     }
@@ -490,7 +490,7 @@ class IswcSeatPanel extends IswcReactive {
 
   /** El importe con su moneda. */
   #importe(valor: number): string {
-    return formatoMoneda(valor, this.currency, this.locale, this.decimals);
+    return formatCurrency(valor, this.currency, this.locale, this.decimals);
   }
 }
 

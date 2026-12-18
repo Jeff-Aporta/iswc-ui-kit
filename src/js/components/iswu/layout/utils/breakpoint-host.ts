@@ -5,7 +5,7 @@ import {
   ScrollMemory,
   bindScrollMemoryApi,
 } from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
-import type { Breakpoint, BreakpointDetalle, BreakpointFlags, LerpwFn } from './breakpoint-host.schemas.js';
+import type { Breakpoint, BreakpointDetail, BreakpointFlags, LerpwFn } from './breakpoint-host.schemas.js';
 
 /**
  * Motor compartido de los contenedores: mide su propio tamaño y publica el breakpoint.
@@ -138,7 +138,7 @@ export class BreakpointHost extends IswcElement {
     this.style.setProperty('--clientw', String(width));
     this.style.setProperty('--clienth', String(height));
     this.style.setProperty('--lerpw', String(Math.round(lerpFor(width) * 1e4) / 1e4));
-    const detalle: BreakpointDetalle = {
+    const detalle: BreakpointDetail = {
       width,
       height,
       sizew,

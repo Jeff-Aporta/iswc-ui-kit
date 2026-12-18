@@ -6,7 +6,7 @@ import { hasSlotted } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { registrarTerminos, resolverLocale, termino } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type TextareaEventos } from './schemas.ts';
+import { type TextareaEvents } from './schemas.ts';
 import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 /**
@@ -47,7 +47,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 
   class IswcTextarea extends IswcFormChrome {
     static override tag = 'iswc-textarea';
-    declare static events: TextareaEventos;
+    declare static events: TextareaEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -59,7 +59,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     #anclado = false;
     #value = '';
     #etiquetaSloteada = false;
-    #ayudaSloteada = false;
+    #helpSlotted = false;
     #ro: ResizeObserver | null = null;
     #lastWidth = -1;
 
@@ -68,15 +68,15 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     /** Lo que ve el usuario; el texto lo lleva el `<textarea>` nativo (no la plantilla). */
     override render(): Resultado | null {
       const c = this.estadoChrome();
-      const conEtiqueta = !!c.etiqueta || this.#etiquetaSloteada;
-      const conAyuda = !!c.ayuda || this.#ayudaSloteada;
-      const conError = !!c.error;
+      const withLabel = !!c.etiqueta || this.#etiquetaSloteada;
+      const withHelp = !!c.help || this.#helpSlotted;
+      const withError = !!c.error;
       const valor = this.#value;
       const max = this.maxlength;
       const contador = this.showCount ? (max ? `${valor.length}/${max}` : String(valor.length)) : '';
       return html`
         <div part="form-control" class="form-control">
-          <label part="label" class="label" id="label" for="textarea" ?hidden=${!conEtiqueta}>
+          <label part="label" class="label" id="label" for="textarea" ?hidden=${!withLabel}>
             <slot name="label" @slotchange=${this.#onSlotChange}>${c.etiqueta}</slot>
           </label>
           <div part="base" class="base">
@@ -92,11 +92,11 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
               @blur=${this.#onBlur}
             ></textarea>
           </div>
-          <div part="support" class="support" id="support" ?hidden=${!(conError || conAyuda || this.showCount)}>
-            <div part="hint" class="hint" id="hint" ?hidden=${conError || !conAyuda}>
-              <slot name="hint" @slotchange=${this.#onSlotChange}>${c.ayuda}</slot>
+          <div part="support" class="support" id="support" ?hidden=${!(withError || withHelp || this.showCount)}>
+            <div part="hint" class="hint" id="hint" ?hidden=${withError || !withHelp}>
+              <slot name="hint" @slotchange=${this.#onSlotChange}>${c.help}</slot>
             </div>
-            <div part="error-text" class="error-text" id="error-text" ?hidden=${!conError}>${c.error}</div>
+            <div part="error-text" class="error-text" id="error-text" ?hidden=${!withError}>${c.error}</div>
             <div part="count" class="count" id="count" ?hidden=${!this.showCount}>${contador}</div>
           </div>
         </div>
@@ -107,8 +107,8 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     override actualizado(): void {
       super.actualizado();
       this.#anclar();
-      this.#leerRanuras();
-      this.#nombreAccesible();
+      this.#readSlots();
+      this.#nameAccessible();
       this.estado('invalid', this.estadoChrome().invalido);
     }
 
@@ -117,15 +117,15 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
      * aporta el <label for="textarea">; sin ella, el aria-label del host se reenvia
      * y, si no hay, se usa el placeholder, el title o el name.
      */
-    #nombreAccesible(): void {
+    #nameAccessible(): void {
       const nativo = this.#textarea;
       if (!nativo) return;
-      const conEtiqueta = !!this.estadoChrome().etiqueta || this.#etiquetaSloteada;
+      const withLabel = !!this.estadoChrome().etiqueta || this.#etiquetaSloteada;
       // Sin etiqueta visible, el <label> oculto NO puede quedar asociado: axe lo
       // marca como "explicit <label> that is hidden".
       const etiqueta = this.shadowRoot?.getElementById('label');
       if (etiqueta) {
-        if (conEtiqueta) etiqueta.setAttribute('for', 'textarea');
+        if (withLabel) etiqueta.setAttribute('for', 'textarea');
         else etiqueta.removeAttribute('for');
       }
       const ariaHost = this.getAttribute('aria-label');
@@ -134,7 +134,7 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
         // El host no declara role: aria-label en el host es aria-prohibited-attr.
         if (!this.hasAttribute('role')) this.removeAttribute('aria-label');
       }
-      if (!conEtiqueta && !nativo.hasAttribute('aria-label')) {
+      if (!withLabel && !nativo.hasAttribute('aria-label')) {
         const alt = this.getAttribute('placeholder') || this.getAttribute('title') || this.getAttribute('name');
         // Sin nada (p.ej. el playground, que monta el componente pelado) el textarea
         // se queda sin nombre: axe:label. Un texto por defecto es mejor que nada.
@@ -153,14 +153,14 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     }
 
     /** Que hay en las ranuras (la etiqueta y la ayuda pueden venir del slot y no del atributo). */
-    #leerRanuras(): void {
+    #readSlots(): void {
       this.#etiquetaSloteada = hasSlotted(this.#labelSlot);
-      this.#ayudaSloteada = hasSlotted(this.#hintSlot);
+      this.#helpSlotted = hasSlotted(this.#hintSlot);
     }
 
     /** Cambio en una ranura: al repintar puede cambiar lo que se ve (la etiqueta, la ayuda). */
     #onSlotChange = (): void => {
-      this.#leerRanuras();
+      this.#readSlots();
       this.solicitarRender();
     };
 

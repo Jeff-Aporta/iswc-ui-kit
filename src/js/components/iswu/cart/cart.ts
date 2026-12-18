@@ -4,9 +4,9 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type AccionCarrito, type CartEventos, type LineaCarrito, type TotalesCarrito } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
-import { calcularTotales, importeDeLinea, normalizarLinea, normalizarLineas, unirLinea } from './utils/cart.js';
+import { type CartAction, type CartEvents, type CartLine, type CartTotals } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
+import { calculateTotals, LineAmount, normalizeLine, normalizeLines, joinLine } from './utils/cart.js';
 import css from 'iswc:css';
 
 /**
@@ -68,10 +68,10 @@ import css from 'iswc:css';
   });
 
   /** El motor de DER se pide por el alias del import map (`@der/navegador`): la página lo resuelve por CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** La entidad de las líneas (la misma que siembra la página de prueba). */
-  const ENTIDAD_LINEAS = {
+  const ENTITY_LINES = {
     plural: 'lineas',
     singular: 'linea',
     schema: {
@@ -88,17 +88,17 @@ import css from 'iswc:css';
   };
 
   /** Lo mínimo del motor de DER que usa esta pieza (el motor de navegador). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; eliminar(plural: string, id: string): Promise<boolean>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; insertar(plural: string, fila: Record<string, unknown>): Promise<Record<string, unknown>>; actualizar(plural: string, id: string, cambios: Record<string, unknown>): Promise<Record<string, unknown> | null>; eliminar(plural: string, id: string): Promise<boolean>; };
 
   class IswcCart extends IswcReactive {
     static override tag = 'iswc-cart';
-    declare static events: CartEventos;
+    declare static events: CartEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override deps = ['iswc-icon'];
 
     /** Las líneas del carrito (la semilla cuando la base de datos está vacía). */
-    @prop({ type: 'json', reflect: false }) accessor lineas: LineaCarrito[] = [];
+    @prop({ type: 'json', reflect: false }) accessor lineas: CartLine[] = [];
 
     /** La moneda de los importes. */
     @prop() accessor currency = 'USD';
@@ -116,10 +116,10 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     @prop({ type: 'bool' }) accessor readOnly = false;
 
     /** El modelo en memoria (las líneas del carrito). */
-    #modelo: LineaCarrito[] = [];
+    #modelo: CartLine[] = [];
 
     /** Las líneas cuya nota está abierta. */
-    #notasAbiertas = new Set<string>();
+    #openNotes = new Set<string>();
 
     /** Los identificadores que ya están en la base de datos (para saber qué hay que borrar). */
     #guardadas = new Set<string>();
@@ -130,7 +130,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     /** El contador de los identificadores nuevos. */
     #contador = 0;
 
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     override onConnected(): void {
       void this.#arrancar();
@@ -145,22 +145,22 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Las líneas que llegan en la prop: si la base ya tiene líneas, mandan las de la base. */
-    @watch('lineas') alCambiarLineas(): void {
+    @watch('lineas') onChangeLines(): void {
       if (this.#desdeBase) return;
-      this.#modelo = normalizarLineas(this.lineas);
+      this.#modelo = normalizeLines(this.lineas);
       this.solicitarRender();
     }
 
     // ---- API pública ------------------------------------------------------
 
     /** Las líneas del carrito (una copia: el que la lee no toca el modelo). */
-    get lineasDelCarrito(): LineaCarrito[] {
+    get cartLines(): CartLine[] {
       return this.#modelo.map((linea) => ({ ...linea }));
     }
 
     /** Los totales del carrito (el subtotal, el descuento y el total). */
-    get totales(): TotalesCarrito {
-      return calcularTotales(this.#modelo);
+    get totales(): CartTotals {
+      return calculateTotals(this.#modelo);
     }
 
     /** `true` cuando el carrito no tiene líneas. */
@@ -172,20 +172,20 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
      * Añade una línea. Si el producto ya está en el carrito, la cantidad se suma a la línea que ya había.
      * Devuelve la línea que quedó (o `null` si la línea no valía).
      */
-    anadir(linea: Partial<LineaCarrito>): LineaCarrito | null {
+    anadir(linea: Partial<CartLine>): CartLine | null {
       if (this.readOnly) return null;
-      const conId = { ...linea, id: String(linea?.id ?? '').trim() || this.#nuevoId() };
-      const nueva = normalizarLinea(conId, this.#modelo.length);
+      const withId = { ...linea, id: String(linea?.id ?? '').trim() || this.#nuevoId() };
+      const nueva = normalizeLine(withId, this.#modelo.length);
       if (!nueva) return null;
-      this.#modelo = unirLinea(this.#modelo, nueva);
+      this.#modelo = joinLine(this.#modelo, nueva);
       this.solicitarRender();
-      void this.#guardarLineas();
+      void this.#saveLines();
       this.#emitir('anadida');
       return this.#modelo.find((linea) => linea.id === nueva.id) ?? nueva;
     }
 
     /** Cambia la cantidad de una línea (a cero, la línea se quita). */
-    async setCantidad(id: string, cantidad: number): Promise<void> {
+    async setQuantity(id: string, cantidad: number): Promise<void> {
       if (this.readOnly) return;
       const linea = this.#modelo.find((l) => l.id === id);
       if (!linea) return;
@@ -199,7 +199,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.solicitarRender();
       // El aviso va con el cambio, no con el guardado: quien lo escucha ve la linea como queda.
       this.#emitir('cantidad');
-      await this.#guardarLineas();
+      await this.#saveLines();
     }
 
     /** Pone la nota de una línea (la nota del ítem). */
@@ -213,7 +213,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       this.solicitarRender();
       // El aviso va con el cambio, no con el guardado: quien lo escucha ve la linea como queda.
       this.#emitir('nota');
-      await this.#guardarLineas();
+      await this.#saveLines();
     }
 
     /** Quita una línea del carrito. */
@@ -221,11 +221,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       if (this.readOnly) return;
       if (!this.#modelo.some((l) => l.id === id)) return;
       this.#modelo = this.#modelo.filter((l) => l.id !== id);
-      this.#notasAbiertas.delete(id);
+      this.#openNotes.delete(id);
       this.solicitarRender();
       // El aviso va con el cambio, no con el guardado: quien lo escucha ve la linea como queda.
       this.#emitir('eliminada');
-      await this.#guardarLineas();
+      await this.#saveLines();
     }
 
     /** Vacía el carrito (todas las líneas fuera). */
@@ -233,11 +233,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       if (this.readOnly) return;
       if (!this.#modelo.length) return;
       this.#modelo = [];
-      this.#notasAbiertas.clear();
+      this.#openNotes.clear();
       this.solicitarRender();
       // El aviso va con el cambio, no con el guardado: quien lo escucha ve el carrito como queda.
       this.#emitir('limpiado');
-      await this.#guardarLineas();
+      await this.#saveLines();
     }
 
     // ---- vista ------------------------------------------------------------
@@ -247,7 +247,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       return html`
         <div class="base" part="base">
           <ul class="lista" part="lista" role="list" aria-label=${this.t('carrito')}>
-            ${repetir(this.#modelo, (l: LineaCarrito) => l.id, (l: LineaCarrito) => this.#plantillaLinea(l))}
+            ${repetir(this.#modelo, (l: CartLine) => l.id, (l: CartLine) => this.#templateLine(l))}
           </ul>
           <div class="vacio" part="vacio" ?hidden=${!this.vacio}>
             <slot name="empty">${this.emptyText || this.t('carritoVacio')}</slot>
@@ -284,11 +284,11 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     // ---- privados ---------------------------------------------------------
 
     /** La línea de un producto (con sus controles). */
-    #plantillaLinea(linea: LineaCarrito): Resultado {
+    #templateLine(linea: CartLine): Resultado {
       const moneda = linea.moneda ?? this.currency;
-      const notaAbierta = this.#notasAbiertas.has(linea.id);
+      const noteOpen = this.#openNotes.has(linea.id);
       // La nota se ve si se ha abierto o si la línea ya trae texto (una nota guardada no se esconde).
-      const notaVisible = notaAbierta || Boolean(linea.nota);
+      const noteVisible = noteOpen || Boolean(linea.nota);
       return html`
         <li class="linea" part="linea" data-id=${linea.id}>
           <div class="linea-info">
@@ -302,7 +302,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               type="button"
               ?disabled=${this.readOnly}
               aria-label=${this.t('menos', linea.nombre)}
-              @click=${() => this.#cambiarCantidad(linea, -1)}
+              @click=${() => this.#changeQuantity(linea, -1)}
             ><iswc-icon icon="mdi:minus" aria-hidden="true"></iswc-icon></button>
             <input
               class="cantidad-campo"
@@ -314,7 +314,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               .value=${String(linea.cantidad)}
               ?readonly=${this.readOnly}
               aria-label=${this.t('cantidadDe', linea.nombre)}
-              @change=${(e: Event) => this.#ponerCantidad(linea, e)}
+              @change=${(e: Event) => this.#putQuantity(linea, e)}
             >
             <button
               class="boton boton-mas"
@@ -322,20 +322,20 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
               type="button"
               ?disabled=${this.readOnly}
               aria-label=${this.t('mas', linea.nombre)}
-              @click=${() => this.#cambiarCantidad(linea, 1)}
+              @click=${() => this.#changeQuantity(linea, 1)}
             ><iswc-icon icon="mdi:plus" aria-hidden="true"></iswc-icon></button>
           </div>
-          <span class="linea-importe" part="linea-importe">${this.#importe(importeDeLinea(linea), moneda)}</span>
+          <span class="linea-importe" part="linea-importe">${this.#importe(LineAmount(linea), moneda)}</span>
           <button
             class="boton boton-nota"
             part="boton-nota"
             type="button"
             ?disabled=${this.readOnly}
-            aria-expanded=${String(notaAbierta)}
+            aria-expanded=${String(noteOpen)}
             aria-label=${this.t('notaDe', linea.nombre)}
-            @click=${() => this.#abrirNota(linea.id)}
+            @click=${() => this.#openNote(linea.id)}
           >${this.t('nota')}</button>
-          <div class="nota" part="nota" ?hidden=${!notaVisible}>
+          <div class="nota" part="nota" ?hidden=${!noteVisible}>
             <input
               class="nota-campo"
               part="nota-campo"
@@ -359,7 +359,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** El importe con su moneda. */
     #importe(valor: number, moneda?: string): string {
-      return formatoMoneda(valor, moneda ?? this.currency, this.locale, this.decimals);
+      return formatCurrency(valor, moneda ?? this.currency, this.locale, this.decimals);
     }
 
     /** Un identificador nuevo para una línea. */
@@ -369,28 +369,28 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Suma o resta una unidad (si la cantidad llega a cero, la línea se quita). */
-    #cambiarCantidad(linea: LineaCarrito, delta: number): void {
-      void this.setCantidad(linea.id, linea.cantidad + delta);
+    #changeQuantity(linea: CartLine, delta: number): void {
+      void this.setQuantity(linea.id, linea.cantidad + delta);
     }
 
     /** La cantidad que se escribe en el campo de la línea. */
-    #ponerCantidad(linea: LineaCarrito, e: Event): void {
+    #putQuantity(linea: CartLine, e: Event): void {
       const campo = e.target as HTMLInputElement | null;
       const valor = Number(campo?.value ?? 0);
-      void this.setCantidad(linea.id, Number.isFinite(valor) ? valor : 1);
+      void this.setQuantity(linea.id, Number.isFinite(valor) ? valor : 1);
     }
 
     /** La nota que se escribe en el campo de la línea. */
-    #ponerNota(linea: LineaCarrito, e: Event): void {
+    #ponerNota(linea: CartLine, e: Event): void {
       const campo = e.target as HTMLInputElement | null;
       void this.setNota(linea.id, campo?.value ?? '');
     }
 
     /** Abre (o cierra) la nota de una línea. */
-    #abrirNota(id: string): void {
+    #openNote(id: string): void {
       if (this.readOnly) return;
-      if (this.#notasAbiertas.has(id)) this.#notasAbiertas.delete(id);
-      else this.#notasAbiertas.add(id);
+      if (this.#openNotes.has(id)) this.#openNotes.delete(id);
+      else this.#openNotes.add(id);
       this.solicitarRender();
     }
 
@@ -400,9 +400,9 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     };
 
     /** Avisa de que el carrito cambió. */
-    #emitir(accion: AccionCarrito): void {
+    #emitir(accion: CartAction): void {
       this.emit('iswc-cart-change', {
-        lineas: this.lineasDelCarrito,
+        lineas: this.cartLines,
         totales: this.totales,
         accion,
       });
@@ -415,31 +415,31 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = await this.#abrirMotor();
       this.#motor = motor;
       if (!motor) {
-        this.#modelo = normalizarLineas(this.lineas);
+        this.#modelo = normalizeLines(this.lineas);
         this.solicitarRender();
         return;
       }
-      const guardadas = await motor.listar(ENTIDAD_LINEAS.plural);
+      const guardadas = await motor.listar(ENTITY_LINES.plural);
       if (guardadas.length) {
-        this.#modelo = normalizarLineas(guardadas.map((fila) => this.#lineaDeFila(fila)));
+        this.#modelo = normalizeLines(guardadas.map((fila) => this.#RowLine(fila)));
         this.#desdeBase = true;
         for (const fila of guardadas) this.#guardadas.add(String(fila['id'] ?? ''));
         this.solicitarRender();
         this.#emitir('carga');
         return;
       }
-      this.#modelo = normalizarLineas(this.lineas);
-      await this.#guardarLineas();
+      this.#modelo = normalizeLines(this.lineas);
+      await this.#saveLines();
       this.solicitarRender();
     }
 
     /** Abre el motor de DER (si la página no lo trae, el carrito sigue en memoria). */
-    async #abrirMotor(): Promise<Motor | null> {
+    async #abrirMotor(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_LINEAS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_LINES] });
         await motor.abrir();
         return motor;
       } catch {
@@ -448,7 +448,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Una línea tal como está en la base de datos. */
-    #lineaDeFila(fila: Record<string, unknown>): LineaCarrito {
+    #RowLine(fila: Record<string, unknown>): CartLine {
       return {
         id: String(fila['id'] ?? ''),
         productoId: String(fila['productoId'] ?? '') || undefined,
@@ -461,7 +461,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Guarda las líneas del modelo en la base de datos (y borra las que ya no están). */
-    async #guardarLineas(): Promise<void> {
+    async #saveLines(): Promise<void> {
       const motor = this.#motor;
       if (!motor) return;
       for (const linea of this.#modelo) {
@@ -475,8 +475,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
           descuento: linea.descuento ?? 0,
         };
         try {
-          const guardado = await motor.actualizar(ENTIDAD_LINEAS.plural, linea.id, fila);
-          if (!guardado) await motor.insertar(ENTIDAD_LINEAS.plural, fila);
+          const guardado = await motor.actualizar(ENTITY_LINES.plural, linea.id, fila);
+          if (!guardado) await motor.insertar(ENTITY_LINES.plural, fila);
           this.#guardadas.add(linea.id);
         } catch {
           /* el motor puede estar cerrado: el estado sigue en memoria */
@@ -485,7 +485,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       for (const id of [...this.#guardadas]) {
         if (this.#modelo.some((linea) => linea.id === id)) continue;
         try {
-          await motor.eliminar(ENTIDAD_LINEAS.plural, id);
+          await motor.eliminar(ENTITY_LINES.plural, id);
         } catch {
           /* el motor puede estar cerrado: el estado sigue en memoria */
         }

@@ -31,7 +31,7 @@ function booleano(valor: unknown): boolean {
  * Normaliza un punto que llega de la propiedad o de la base de datos: el texto (`text` o `texto`), el
  * orden (`order` u `orden`), lo hecho (`done` o `hecho`) y la nota.
  */
-export function normalizarPunto(valor: unknown, indice = 0): PrepPoint | null {
+export function normalizePoint(valor: unknown, indice = 0): PrepPoint | null {
   if (!valor || typeof valor !== 'object') return null;
   const fila = valor as Record<string, unknown>;
   const contenido = texto(fila['text'] ?? fila['texto'] ?? fila['punto'] ?? fila['nombre']);
@@ -53,11 +53,11 @@ export function normalizarPunto(valor: unknown, indice = 0): PrepPoint | null {
  * Normaliza la lista de puntos de una receta: quita lo que no es punto y deja cada uno con su id, su
  * texto, su orden y su nota.
  */
-export function normalizarPuntos(valor: unknown): PrepPoint[] {
+export function normalizePoints(valor: unknown): PrepPoint[] {
   if (!Array.isArray(valor)) return [];
   const puntos: PrepPoint[] = [];
   for (const [indice, item] of valor.entries()) {
-    const punto = normalizarPunto(item, indice);
+    const punto = normalizePoint(item, indice);
     if (punto) puntos.push(punto);
   }
   return puntos;
@@ -67,17 +67,17 @@ export function normalizarPuntos(valor: unknown): PrepPoint[] {
  * Normaliza una receta que llega como objeto: su id, el nombre del plato y sus puntos (si los puntos
  * vienen aparte, se le pueden pasar).
  */
-export function normalizarReceta(valor: unknown, puntos: unknown = undefined): PrepRecipe | null {
+export function normalizeRecipe(valor: unknown, puntos: unknown = undefined): PrepRecipe | null {
   if (!valor || typeof valor !== 'object') return null;
   const fila = valor as Record<string, unknown>;
-  const lista = puntos === undefined ? normalizarPuntos(fila['points'] ?? fila['puntos']) : normalizarPuntos(puntos);
+  const lista = puntos === undefined ? normalizePoints(fila['points'] ?? fila['puntos']) : normalizePoints(puntos);
   const dish = texto(fila['dish'] ?? fila['plato'] ?? fila['nombre']);
   if (!dish && !lista.length) return null;
   return { id: texto(fila['id']), dish, points: lista };
 }
 
 /** Los puntos de una receta, en orden (el del `orden`, y a igualdad, el del texto). */
-export function ordenarPuntos(puntos: readonly PrepPoint[]): PrepPoint[] {
+export function sortPoints(puntos: readonly PrepPoint[]): PrepPoint[] {
   return [...puntos].sort((a, b) => (a.order - b.order) || a.text.localeCompare(b.text));
 }
 
@@ -89,14 +89,14 @@ export function contarHechos(puntos: readonly PrepPoint[]): number {
 }
 
 /** Si la receta está completa (todos sus puntos hechos). */
-export function estaCompleta(puntos: readonly PrepPoint[]): boolean {
+export function isComplete(puntos: readonly PrepPoint[]): boolean {
   return puntos.length > 0 && contarHechos(puntos) === puntos.length;
 }
 
 /**
  * Marca un punto (o lo desmarca): devuelve la lista nueva. Si el punto no existe, la lista no cambia.
  */
-export function marcarPunto(puntos: readonly PrepPoint[], id: string, hecho?: boolean): PrepPoint[] {
+export function markPoint(puntos: readonly PrepPoint[], id: string, hecho?: boolean): PrepPoint[] {
   let cambio = false;
   const nuevos = puntos.map((punto) => {
     if (punto.id !== id) return punto;
@@ -109,7 +109,7 @@ export function marcarPunto(puntos: readonly PrepPoint[], id: string, hecho?: bo
 }
 
 /** Los puntos de una receta que están en las filas de la base de datos (los de la receta pedida). */
-export function puntosDeReceta(filas: readonly Record<string, unknown>[], recetaId: string): PrepPoint[] {
-  const deLa = filas.filter((fila) => texto(fila['recetaId'] ?? fila['receta_id']) === recetaId);
-  return ordenarPuntos(normalizarPuntos(deLa));
+export function RecipePoints(filas: readonly Record<string, unknown>[], recetaId: string): PrepPoint[] {
+  const ofThe = filas.filter((fila) => texto(fila['recetaId'] ?? fila['receta_id']) === recetaId);
+  return sortPoints(normalizePoints(ofThe));
 }

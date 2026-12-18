@@ -3,16 +3,16 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { loadText, resolveFileSource } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
+import { paintState, syncHeight } from './utils/file-state.js';
 import { parseCsv } from './utils/csv-parse.js';
 import css from 'iswc:css';
-import { type CsvViewEventos } from './schemas.ts';
+import { type CsvViewEvents } from './schemas.ts';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];
   class IswcCsvView extends IswcElement {
     static override tag = 'iswc-csv-view';
-    declare static events: CsvViewEventos;
+    declare static events: CsvViewEvents;
     static override css = css;
     static override observed = OBSERVED;
     #stage!: HTMLElement;
@@ -25,8 +25,8 @@ import { type CsvViewEventos } from './schemas.ts';
       this.#stage = shadow.querySelector('.stage')!;
     }
 
-    override onConnected() { sincronizarAlto(this); this.#reload(); }
-    override onAttributeChanged() { sincronizarAlto(this); this.#reload(); }
+    override onConnected() { syncHeight(this); this.#reload(); }
+    override onAttributeChanged() { syncHeight(this); this.#reload(); }
 
     get src() { return this.getAttribute('src'); }
     set src(v) { setOptionalAttr(this, 'src', v); }
@@ -37,7 +37,7 @@ import { type CsvViewEventos } from './schemas.ts';
       const gen = ++this.#gen;
       const source = resolveFileSource(this.getAttribute('src'), this.getAttribute('content'));
       if (source.kind === 'empty') {
-        pintarEstado(this.#stage, 'Sin CSV');
+        paintState(this.#stage, 'Sin CSV');
         return;
       }
       try {
@@ -45,7 +45,7 @@ import { type CsvViewEventos } from './schemas.ts';
         if (gen !== this.#gen) return;
         const rows = parseCsv(text);
         if (!rows.length) {
-          pintarEstado(this.#stage, 'CSV vacío');
+          paintState(this.#stage, 'CSV vacío');
           emit(this, 'iswc-load', { rows: 0 });
           return;
         }
@@ -58,7 +58,7 @@ import { type CsvViewEventos } from './schemas.ts';
         emit(this, 'iswc-load', { rows: rows.length });
       } catch (e) {
         if (gen !== this.#gen) return;
-        pintarEstado(this.#stage, 'No se pudo cargar el CSV', 'error');
+        paintState(this.#stage, 'No se pudo cargar el CSV', 'error');
         emit(this, 'iswc-error', { reason: (e as { reason?: string })?.reason || 'fetch' });
       }
     }

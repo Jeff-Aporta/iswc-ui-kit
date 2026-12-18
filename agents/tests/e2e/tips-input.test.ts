@@ -26,7 +26,7 @@ let pagina: Pagina | null = null;
 function estado(selector: string): Promise<{ valor: number; porcentaje: number; total: number; evento: Detalle | null }> {
   return pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as (HTMLElement & { amount: number; percent: number; total: number }) | null;
-    const evento = (window as unknown as { ultimoEventoTips?: Detalle }).ultimoEventoTips;
+    const evento = (window as unknown as { lastEventTips?: Detalle }).lastEventTips;
     return { valor: el?.amount ?? NaN, porcentaje: el?.percent ?? NaN, total: el?.total ?? NaN, evento: evento ?? null };
   }, selector);
 }
@@ -55,8 +55,8 @@ export default definirPruebas([
       const pesos = ejemplos.find((e) => e.moneda === 'COP');
       expect('el consumo en pesos trae sus decimales', pesos?.decimales === '0', `decimales="${pesos?.decimales ?? ''}"`);
       expect('el consumo en pesos vale lo sembrado', pesos?.base === 85000 || pesos?.base === 180000, `base=${pesos?.base}`);
-      const dolares = ejemplos.find((e) => e.moneda === 'USD');
-      expect('el consumo en dólares trae dos decimales', dolares?.decimales === '2', `decimales="${dolares?.decimales ?? ''}"`);
+      const dollars = ejemplos.find((e) => e.moneda === 'USD');
+      expect('el consumo en dólares trae dos decimales', dollars?.decimales === '2', `decimales="${dollars?.decimales ?? ''}"`);
       expect('la propina por defecto es el 10 % del consumo', Math.abs((pesos?.valor ?? 0) - (pesos?.base ?? 0) * 0.1) < 0.01, `valor=${pesos?.valor}`);
     },
   },
@@ -125,10 +125,10 @@ export default definirPruebas([
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-tips-input-ready'), null, { timeout: 20_000 });
     // El último evento del componente: lo guarda la página para que la e2e lo lea.
     await pagina.evaluate(() => {
-      (window as unknown as { ultimoEventoTips: unknown }).ultimoEventoTips = null;
+      (window as unknown as { lastEventTips: unknown }).lastEventTips = null;
       for (const campo of document.querySelectorAll('iswc-tips-input')) {
         campo.addEventListener('iswc-tips-change', (e) => {
-          (window as unknown as { ultimoEventoTips: unknown }).ultimoEventoTips = (e as CustomEvent).detail;
+          (window as unknown as { lastEventTips: unknown }).lastEventTips = (e as CustomEvent).detail;
         });
       }
     });

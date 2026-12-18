@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** La entrada publica para los estados de carga. */
 const PUBLICAS = ['iswc-spinner'];
@@ -32,7 +32,7 @@ const QUEDAN = ['iswc-skeleton', 'iswc-empty-state'];
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
-    return JSON.parse(Deno.readTextFileSync(join(RAIZ, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
+    return JSON.parse(Deno.readTextFileSync(join(Root, 'view/demo/manifest.json'))) as { tag: string; file: string }[];
   } catch {
     return [];
   }
@@ -65,13 +65,13 @@ export default definirPruebas([
     nombre: 'W-LOAD-03 el alias conserva su ficha y su demo en el catalogo',
     categoria: 'what',
     correr({ expect }) {
-      const enCatalogo = new Set(catalogo().map((e) => e.tag));
+      const inCatalog = new Set(catalogo().map((e) => e.tag));
       for (const tag of ALIAS) {
         const base = FICHERO[tag] ?? tag;
         expect(`${tag} es un alias (no un componente publico)`, TAGS_ALIAS.includes(tag), 'no esta en TAGS_ALIAS');
-        expect(`${tag} en el catalogo de la demo`, enCatalogo.has(tag), 'falta su ficha y su demo');
-        expect(`${tag} conserva su ficha`, existsSync(join(RAIZ, `src/js/components/iswu/feedback/${base}.json`)), 'falta su ficha');
-        expect(`${tag} conserva su documento`, existsSync(join(RAIZ, `src/js/components/iswu/feedback/${base}.md`)), 'falta su documento');
+        expect(`${tag} en el catalogo de la demo`, inCatalog.has(tag), 'falta su ficha y su demo');
+        expect(`${tag} conserva su ficha`, existsSync(join(Root, `src/js/components/iswu/feedback/${base}.json`)), 'falta su ficha');
+        expect(`${tag} conserva su documento`, existsSync(join(Root, `src/js/components/iswu/feedback/${base}.md`)), 'falta su documento');
       }
     },
   },
@@ -79,7 +79,7 @@ export default definirPruebas([
     nombre: 'W-LOAD-04 ningun alias tiene modulo propio (no hay copia del .ts ni del .scss)',
     categoria: 'what',
     correr({ expect }) {
-      const carpeta = join(RAIZ, 'src/js/components/iswu/feedback');
+      const carpeta = join(Root, 'src/js/components/iswu/feedback');
       for (const ext of ['ts', 'scss']) {
         const copia = join(carpeta, `loading.${ext}`);
         expect(`no queda el modulo loading.${ext}`, !existsSync(copia), `sigue el modulo duplicado: ${copia}`);
@@ -91,12 +91,12 @@ export default definirPruebas([
     nombre: 'W-LOAD-05 el spinner es una sola pieza con etiqueta y modo capa',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/feedback/spinner.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/spinner.ts'));
       expect('el spinner declara la etiqueta', ts.includes('accessor label'), 'el spinner no tiene la etiqueta');
       expect('el spinner declara el modo capa', ts.includes('accessor overlay'), 'el spinner no tiene el modo capa');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-loading'"), 'el modulo del spinner no registra el alias');
       expect('el alias traduce el texto viejo', ts.includes("getAttribute('texto')"), 'el alias no traduce el texto viejo');
-      const md = Deno.readTextFileSync(join(RAIZ, 'src/js/components/iswu/feedback/spinner.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/spinner.md'));
       expect('la etiqueta esta documentada', md.includes('`label`'), 'la ficha no documenta la etiqueta');
       expect('el modo capa esta documentado', md.includes('`overlay`'), 'la ficha no documenta el modo capa');
     },

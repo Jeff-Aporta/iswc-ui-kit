@@ -3,14 +3,14 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { type CalEvent, type FullCalendarEventos, type Reserva, type View } from './schemas.ts';
+import { type CalEvent, type FullCalendarEvents, type Reservation, type View } from './schemas.ts';
 import {
-  esReservaActiva,
-  guardarEstadoReserva,
-  leerReservas,
-  mesasReservadasDe,
-  reservaAEvento,
-  reservaPorId,
+  isReservationActive,
+  saveStateReservation,
+  readReservations,
+  tablesReservedOf,
+  reservationAEvent,
+  reservationById,
 } from "./utils/full-calendar-reservations.js";
 import css from 'iswc:css';
 
@@ -71,15 +71,15 @@ import css from 'iswc:css';
     mesaReservada: 'Mesa reservada',
     confirmar: 'Confirmar',
     anular: 'Cancelar la reserva',
-    reservaConfirmada: 'Reserva confirmada',
-    reservaAnulada: 'Reserva cancelada',
+    reservationConfirmed: 'Reserva confirmada',
+    reservationVoided: 'Reserva cancelada',
     sinReservas: 'No hay reservas',
   });
 
   const OBSERVED = ['view', 'date', 'first-day', 'locale', 'hours-start', 'hours-end', 'base'];
 
   /** La etiqueta del estado de una reserva (la que se ve en la ficha). */
-  const ESTADOS = {
+  const States = {
     pendiente: 'Pendiente',
     confirmada: 'Confirmada',
     cancelada: 'Cancelada',
@@ -88,20 +88,20 @@ import css from 'iswc:css';
 
   class IswcFullCalendar extends IswcReactive {
     static override tag = 'iswc-full-calendar';
-    declare static events: FullCalendarEventos;
+    declare static events: FullCalendarEvents;
     static override css = css;
     static override deps = ['iswc-button'];
     static override observed = OBSERVED;
     #mounted = false;
     #events: CalEvent[] = [];
-    #reservas: Reserva[] = [];
-    #reservaAbierta: Reserva | null = null;
+    #reservas: Reservation[] = [];
+    #reservationOpen: Reservation | null = null;
     #cursor: Date = new Date();
     #titulo!: HTMLElement;
     #grid!: HTMLElement;
     #ficha!: HTMLElement;
-    #fichaDatos!: HTMLElement;
-    #fichaTitulo!: HTMLElement;
+    #cardData!: HTMLElement;
+    #cardTitle!: HTMLElement;
     #foco!: HTMLElement | null;
 
     constructor() {
@@ -135,11 +135,11 @@ import css from 'iswc:css';
       this.#titulo = this.shadowRoot!.getElementById('ttl')!;
       this.#grid = this.shadowRoot!.getElementById('grid')!;
       this.#ficha = this.shadowRoot!.getElementById('ficha')!;
-      this.#fichaDatos = this.shadowRoot!.querySelector('.ficha-datos')!;
-      this.#fichaTitulo = this.shadowRoot!.getElementById('ficha-titulo')!;
+      this.#cardData = this.shadowRoot!.querySelector('.ficha-datos')!;
+      this.#cardTitle = this.shadowRoot!.getElementById('ficha-titulo')!;
       this.#grid.addEventListener('click', (e) => this.#onClick(e));
       this.#grid.addEventListener('keydown', (e) => this.#onKeyDown(e));
-      this.#ficha.addEventListener('click', (e) => this.#onFichaClick(e));
+      this.#ficha.addEventListener('click', (e) => this.#onCardClick(e));
       this.shadowRoot!.querySelector<HTMLElement>('.toolbar')!.addEventListener('click', (e) => this.#onToolbar(e));
       this.shadowRoot!.addEventListener('keydown', (e) => this.#onShadowKeyDown(e));
     }
@@ -156,7 +156,7 @@ import css from 'iswc:css';
       this.shadowRoot!.querySelector<HTMLElement>('.ficha-cerrar')!.setAttribute('aria-label', this.t('cerrarFicha'));
       this.shadowRoot!.querySelector<HTMLElement>('[data-accion="confirmar"]')!.textContent = this.t('confirmar');
       this.shadowRoot!.querySelector<HTMLElement>('[data-accion="anular"]')!.textContent = this.t('anular');
-      this.#pintarFicha();
+      this.#paintCard();
     }
 
     override connectedCallback(): void {
@@ -167,13 +167,13 @@ import css from 'iswc:css';
       this.#readEvents();
       this.#syncViewButtons(this.getAttribute('view') || 'month');
       this.#render();
-      void this.#cargarReservas();
+      void this.#loadReservations();
     }
 
     override attributeChangedCallback(): void {
       if (!this.#mounted) return;
       this.#render();
-      if (this.getAttribute('base')) void this.#cargarReservas();
+      if (this.getAttribute('base')) void this.#loadReservations();
     }
 
     /** La base de datos del navegador con las reservas (vacío = el calendario no tiene reservas). */
@@ -190,10 +190,10 @@ import css from 'iswc:css';
     }
 
     /** Las reservas leídas de la base de datos del navegador. */
-    get reservas(): Reserva[] { return this.#reservas; }
+    get reservas(): Reservation[] { return this.#reservas; }
 
     /** La reserva que tiene abierta la ficha (`null` si no hay ninguna). */
-    get reservaAbierta(): Reserva | null { return this.#reservaAbierta; }
+    get reservationOpen(): Reservation | null { return this.#reservationOpen; }
 
     setDate(iso: string): void { this.setAttribute('date', iso); }
     setView(v: View): void { this.setAttribute('view', v); }
@@ -203,20 +203,20 @@ import css from 'iswc:css';
 
     /** Las mesas reservadas de una fecha (la del cursor por defecto): las que se marcan con la «R». */
     mesasReservadas(fecha?: string): string[] {
-      return mesasReservadasDe(this.#todasReservas(), fecha ?? ymd(this.#cursor));
+      return tablesReservedOf(this.#allReservations(), fecha ?? ymd(this.#cursor));
     }
 
     /** Abre la ficha de una reserva por su código (`null` si no está). */
     abrirReserva(id: string): void {
-      const reserva = reservaPorId(this.#todasReservas(), id);
+      const reserva = reservationById(this.#allReservations(), id);
       if (!reserva) return;
-      this.#abrirFicha(reserva);
+      this.#openCard(reserva);
     }
 
     /** Cierra la ficha de la reserva (si había una). */
     cerrarFicha(): void { this.#cerrarFicha(); }
 
-    async #cargarReservas(): Promise<void> {
+    async #loadReservations(): Promise<void> {
       const base = this.base;
       if (!base) {
         this.#reservas = [];
@@ -224,7 +224,7 @@ import css from 'iswc:css';
         return;
       }
       try {
-        this.#reservas = await leerReservas(base);
+        this.#reservas = await readReservations(base);
       } catch {
         this.#reservas = [];
       }
@@ -242,8 +242,8 @@ import css from 'iswc:css';
     }
 
     /** Todas las reservas: las de la base de datos del navegador y las que llegan como eventos. */
-    #todasReservas(): Reserva[] {
-      const deEventos: Reserva[] = this.#events
+    #allReservations(): Reservation[] {
+      const ofEvents: Reservation[] = this.#events
         .filter((e) => e.tipo === 'reserva')
         .map((e) => ({
           id: String(e.id).replace(/^reserva:/, ''),
@@ -256,12 +256,12 @@ import css from 'iswc:css';
           personas: e.personas,
           notas: e.notas,
         }));
-      return [...this.#reservas, ...deEventos];
+      return [...this.#reservas, ...ofEvents];
     }
 
     /** Los eventos que se pintan (los de la agenda y los de las reservas). */
-    #todosLosEventos(): CalEvent[] {
-      return [...this.#events, ...this.#reservas.map((r) => reservaAEvento(r))];
+    #allTheEvents(): CalEvent[] {
+      return [...this.#events, ...this.#reservas.map((r) => reservationAEvent(r))];
     }
 
     #onToolbar(e: Event): void {
@@ -306,12 +306,12 @@ import css from 'iswc:css';
     }
 
     #onKeyDown(e: Event): void {
-      const teclado = e as KeyboardEvent;
-      if (teclado.key !== 'Enter' && teclado.key !== ' ') return;
-      const target = teclado.target as HTMLElement | null;
+      const keyboard = e as KeyboardEvent;
+      if (keyboard.key !== 'Enter' && keyboard.key !== ' ') return;
+      const target = keyboard.target as HTMLElement | null;
       const chip = target?.closest('[data-evid]');
       if (!chip) return;
-      teclado.preventDefault();
+      keyboard.preventDefault();
       const iso = (chip as HTMLElement).dataset['iso'] ?? '';
       this.#onChip(chip as HTMLElement, iso);
     }
@@ -319,39 +319,39 @@ import css from 'iswc:css';
     /** Lo que pasa al pinchar (o al activar con el teclado) una pastilla. */
     #onChip(chip: HTMLElement, iso: string): void {
       const evId = chip.dataset['evid'] ?? '';
-      const evt = this.#todosLosEventos().find((x) => x.id === evId);
+      const evt = this.#allTheEvents().find((x) => x.id === evId);
       emit(this, 'iswc-event-click', { event: evt, date: iso });
       const resId = chip.dataset['resid'];
       if (!resId) return;
-      const reserva = this.#todasReservas().find((r) => r.id === resId);
+      const reserva = this.#allReservations().find((r) => r.id === resId);
       if (!reserva) return;
-      this.#abrirFicha(reserva);
+      this.#openCard(reserva);
       emit(this, 'iswc-reserva-click', { reserva, fecha: iso });
     }
 
-    #onFichaClick(e: Event): void {
+    #onCardClick(e: Event): void {
       const target = e.target as HTMLElement | null;
       const accion = target?.closest('[data-accion]');
       if (!accion) return;
       const nombre = (accion as HTMLElement).dataset['accion'];
       if (nombre === 'cerrar') { this.#cerrarFicha(); return; }
-      if (nombre === 'confirmar') void this.#cambiarEstado('confirmada');
-      else if (nombre === 'anular') void this.#cambiarEstado('cancelada');
+      if (nombre === 'confirmar') void this.#changeState('confirmada');
+      else if (nombre === 'anular') void this.#changeState('cancelada');
     }
 
     #onShadowKeyDown(e: Event): void {
-      const teclado = e as KeyboardEvent;
-      if (teclado.key !== 'Escape') return;
+      const keyboard = e as KeyboardEvent;
+      if (keyboard.key !== 'Escape') return;
       if (this.#ficha.hidden) return;
-      teclado.preventDefault();
+      keyboard.preventDefault();
       this.#cerrarFicha();
     }
 
     /** Abre la ficha de una reserva (con sus datos y sus acciones). */
-    #abrirFicha(reserva: Reserva): void {
+    #openCard(reserva: Reservation): void {
       this.#foco = (this.shadowRoot!.activeElement as HTMLElement | null) ?? null;
-      this.#reservaAbierta = reserva;
-      this.#pintarFicha();
+      this.#reservationOpen = reserva;
+      this.#paintCard();
       this.#ficha.hidden = false;
       const cerrar = this.shadowRoot!.querySelector<HTMLElement>('.ficha-cerrar');
       cerrar?.focus();
@@ -361,45 +361,45 @@ import css from 'iswc:css';
     #cerrarFicha(): void {
       if (this.#ficha.hidden) return;
       this.#ficha.hidden = true;
-      this.#reservaAbierta = null;
-      this.#pintarFicha();
+      this.#reservationOpen = null;
+      this.#paintCard();
       this.#foco?.focus();
       this.#foco = null;
     }
 
     /** Cambia el estado de la reserva abierta (en la base de datos del navegador y en la agenda). */
-    async #cambiarEstado(estado: string): Promise<void> {
-      const reserva = this.#reservaAbierta;
+    async #changeState(estado: string): Promise<void> {
+      const reserva = this.#reservationOpen;
       if (!reserva) return;
-      const actualizada: Reserva = { ...reserva, estado };
-      this.#reservaAbierta = actualizada;
-      const enBase = this.#reservas.some((r) => r.id === reserva.id);
-      if (this.base && enBase) {
+      const actualizada: Reservation = { ...reserva, estado };
+      this.#reservationOpen = actualizada;
+      const inBase = this.#reservas.some((r) => r.id === reserva.id);
+      if (this.base && inBase) {
         try {
-          await guardarEstadoReserva(this.base, reserva.id, estado);
-          this.#reservas = await leerReservas(this.base);
+          await saveStateReservation(this.base, reserva.id, estado);
+          this.#reservas = await readReservations(this.base);
         } catch {
           // Sin base de datos: el estado vive en memoria.
         }
       }
       this.#events = this.#events.map((e) => (e.tipo === 'reserva' && String(e.id).replace(/^reserva:/, '') === reserva.id ? { ...e, estado } : e));
       this.#render();
-      this.#pintarFicha();
+      this.#paintCard();
       emit(this, 'iswc-reserva-cambio', { reserva: actualizada, estado });
     }
 
     /** Pinta la ficha de la reserva abierta (o la deja vacía si no hay ninguna). */
-    #pintarFicha(): void {
-      const reserva = this.#reservaAbierta;
-      this.#fichaTitulo.textContent = this.t('fichaReserva');
+    #paintCard(): void {
+      const reserva = this.#reservationOpen;
+      this.#cardTitle.textContent = this.t('fichaReserva');
       if (!reserva) {
-        this.#fichaDatos.replaceChildren();
+        this.#cardData.replaceChildren();
         return;
       }
       const etiqueta = (clave: string): string => {
-        const valor = reserva[clave as keyof Reserva];
+        const valor = reserva[clave as keyof Reservation];
         if (valor === undefined || valor === null || valor === '') return this.t('sinDato');
-        if (clave === 'estado') return ESTADOS[valor as keyof typeof ESTADOS] ?? String(valor);
+        if (clave === 'estado') return States[valor as keyof typeof States] ?? String(valor);
         return String(valor);
       };
       const campos: [string, string][] = [
@@ -412,7 +412,7 @@ import css from 'iswc:css';
         ['estado', this.t('estado')],
         ['notas', this.t('notas')],
       ];
-      this.#fichaDatos.innerHTML = campos
+      this.#cardData.innerHTML = campos
         .map(([clave, texto]) => `<dt>${escapeHtml(texto)}</dt><dd>${escapeHtml(etiqueta(clave))}</dd>`)
         .join('');
     }
@@ -429,16 +429,16 @@ import css from 'iswc:css';
     /** La pastilla de un evento (la «R» es la de la mesa reservada). */
     #pastilla(e: CalEvent): string {
       const reserva = e.tipo === 'reserva';
-      const viva = reserva ? esReservaActiva({ id: e.id, fecha: e.date, estado: e.estado }) : true;
+      const viva = reserva ? isReservationActive({ id: e.id, fecha: e.date, estado: e.estado }) : true;
       const marca = reserva && viva ? '<span class="r-mark" aria-hidden="true">R</span>' : '';
       const mesa = e.mesa ? ` · ${escapeHtml(e.mesa)}` : '';
       const texto = reserva ? `${escapeHtml(e.title || this.t('sinReservas'))}${mesa}` : escapeHtml(e.title);
-      const clases = ['ev'];
-      if (reserva) clases.push('res');
-      if (reserva && !viva) clases.push('anulada');
+      const classes = ['ev'];
+      if (reserva) classes.push('res');
+      if (reserva && !viva) classes.push('anulada');
       const rotulo = reserva ? `${this.t('mesaReservada')}: ${texto}` : texto;
       const resId = reserva ? ` data-resid="${escapeHtml(String(e.id).replace(/^reserva:/, ''))}"` : '';
-      return `<button type="button" class="${clases.join(' ')}" data-evid="${escapeHtml(e.id)}"${resId} data-iso="${escapeHtml(e.date)}" style="--c:${e.color || 'var(--iswc-accent)'}" aria-label="${escapeHtml(rotulo)}">${marca}<span class="ev-txt">${texto}</span></button>`;
+      return `<button type="button" class="${classes.join(' ')}" data-evid="${escapeHtml(e.id)}"${resId} data-iso="${escapeHtml(e.date)}" style="--c:${e.color || 'var(--iswc-accent)'}" aria-label="${escapeHtml(rotulo)}">${marca}<span class="ev-txt">${texto}</span></button>`;
     }
 
     #renderMonth(locale: string): void {
@@ -452,7 +452,7 @@ import css from 'iswc:css';
       const today = new Date();
       const wd = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
       const dayOffset = (i: number): string => wd[(i + firstDay - 1) % 7] ?? '';
-      const eventos = this.#todosLosEventos();
+      const eventos = this.#allTheEvents();
       let html = `<div class="month">`;
       for (let i = 0; i < 7; i++) html += `<div class="wk-head">${dayOffset(i)}</div>`;
       for (let i = 0; i < totalDays; i++) {
@@ -490,7 +490,7 @@ import css from 'iswc:css';
         d.setDate(weekStart.getDate() + i);
         return d;
       };
-      const eventos = this.#todosLosEventos();
+      const eventos = this.#allTheEvents();
       let html = `<div class="grid-week"><div class="axis"></div>`;
       for (let i = 0; i < daysCount; i++) {
         const d = headerDay(i);
@@ -517,16 +517,16 @@ import css from 'iswc:css';
           const endMin = e.end ? (() => { const [eh, em] = (e.end ?? '').split(':').map(Number); return (eh - startHour) + em / 60; })() : (hh - startHour) + 1;
           const heightPct = Math.max(((endMin) / (endHour - startHour)) - topPct, 1 / (endHour - startHour));
           const reserva = e.tipo === 'reserva';
-          const viva = reserva ? esReservaActiva({ id: e.id, fecha: e.date, estado: e.estado }) : true;
+          const viva = reserva ? isReservationActive({ id: e.id, fecha: e.date, estado: e.estado }) : true;
           const marca = reserva && viva ? '<span class="r-mark" aria-hidden="true">R</span>' : '';
           const mesa = e.mesa ? ` · ${escapeHtml(e.mesa)}` : '';
-          const estado = e.estado ? ` · ${escapeHtml(ESTADOS[e.estado as keyof typeof ESTADOS] ?? e.estado)}` : '';
-          const clases = ['ev-block'];
-          if (reserva) clases.push('res');
-          if (reserva && !viva) clases.push('anulada');
+          const estado = e.estado ? ` · ${escapeHtml(States[e.estado as keyof typeof States] ?? e.estado)}` : '';
+          const classes = ['ev-block'];
+          if (reserva) classes.push('res');
+          if (reserva && !viva) classes.push('anulada');
           const rotulo = reserva ? `${this.t('mesaReservada')}: ${e.title || ''}${mesa}` : e.title;
           const resId = reserva ? ` data-resid="${escapeHtml(String(e.id).replace(/^reserva:/, ''))}"` : '';
-          html += `<button type="button" class="${clases.join(' ')}" data-evid="${escapeHtml(e.id)}"${resId} data-iso="${iso}" style="top:${(topPct * 100).toFixed(2)}%; height:${(heightPct * 100).toFixed(2)}%; --c:${e.color || 'var(--iswc-accent)'}" aria-label="${escapeHtml(rotulo)}">
+          html += `<button type="button" class="${classes.join(' ')}" data-evid="${escapeHtml(e.id)}"${resId} data-iso="${iso}" style="top:${(topPct * 100).toFixed(2)}%; height:${(heightPct * 100).toFixed(2)}%; --c:${e.color || 'var(--iswc-accent)'}" aria-label="${escapeHtml(rotulo)}">
             ${marca}<strong>${escapeHtml(e.title || '')}</strong><small>${escapeHtml(`${e.start}${e.end ? `–${e.end}` : ''}${mesa}${estado}`)}</small>
           </button>`;
         }

@@ -19,7 +19,7 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** Lo que muestra el selector: el camino del cliente activo, su alcance y las opciones del desplegable. */
-function estado(): Promise<{ jerarquia: string[]; alcance: string; tituloAlcance: string; opciones: { etiqueta: string; descripcion: string }[] }> {
+function estado(): Promise<{ jerarquia: string[]; alcance: string; titleScope: string; opciones: { etiqueta: string; descripcion: string }[] }> {
   return pagina!.evaluate(() => {
     const el = document.querySelector('#selector') as (HTMLElement & { shadowRoot: ShadowRoot }) | null;
     const sombra = el?.shadowRoot;
@@ -30,7 +30,7 @@ function estado(): Promise<{ jerarquia: string[]; alcance: string; tituloAlcance
     return {
       jerarquia: migas.map((m) => m.textContent?.trim() ?? ''),
       alcance: linea?.querySelector('.alcance-texto')?.textContent?.trim() ?? '',
-      tituloAlcance: linea?.querySelector('.alcance-titulo')?.textContent?.trim() ?? '',
+      titleScope: linea?.querySelector('.alcance-titulo')?.textContent?.trim() ?? '',
       opciones: opciones.map((o) => {
         const descripcion = o.querySelector(':scope > [slot="description"]')?.textContent?.trim() ?? '';
         const etiqueta = [...o.childNodes].filter((n) => !(n instanceof HTMLElement && n.hasAttribute('slot'))).map((n) => n.textContent ?? '').join('');
@@ -55,7 +55,7 @@ export default definirPruebas([
       expect('el selector muestra el camino de la cadena a la zona y al local', datos.jerarquia.join(' › ') === 'Cadena Norte › Zona Centro › Local Centro', `jerarquia="${datos.jerarquia.join(' › ')}"`);
       expect('el alcance dice qué datos cambian', datos.alcance.includes('Solo este local'), `alcance="${datos.alcance}"`);
       expect('el alcance dice también el detalle', datos.alcance.includes('ventas, mesas y caja'), `alcance="${datos.alcance}"`);
-      expect('el alcance tiene su título', datos.tituloAlcance === 'Alcance de datos', `titulo="${datos.tituloAlcance}"`);
+      expect('el alcance tiene su título', datos.titleScope === 'Alcance de datos', `titulo="${datos.titleScope}"`);
     },
   },
   {

@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import { type MegaMenuEventos } from './schemas.ts';
+import { type MegaMenuEvents } from './schemas.ts';
 
 /**
  * <iswc-mega-menu> — Mega-menú para e-commerce/portal masivo. Abre un panel
@@ -59,7 +59,7 @@ import { type MegaMenuEventos } from './schemas.ts';
 
   class IswcMegaMenu extends IswcElement {
     static override tag = 'iswc-mega-menu';
-    declare static events: MegaMenuEventos;
+    declare static events: MegaMenuEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
     static override observed = OBSERVED;

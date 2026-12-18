@@ -14,7 +14,7 @@
   <script type="module">
     import { mockAdminJson } from './mock-admin.mjs';
     const q = new URLSearchParams(location.search);
-    const escenario = q.get('escenario') ?? 'ok';
+    const scenario = q.get('escenario') ?? 'ok';
     const vars = {
       app_id: q.get('app_id') ?? 'demo-api',
       app_nombre: q.get('app_nombre') ?? 'Demo API <test & "demo">',
@@ -32,17 +32,17 @@
         if (!u.startsWith(cfg.base + '/admin.json')) return real(url, init);
         const auth = new Headers(init && init.headers).get('Authorization');
         const json = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json' } });
-        if (cfg.escenario === 'error') throw new TypeError('Failed to fetch');
-        if (cfg.escenario === 'sin-sesion' || !auth) return json({ error: 'no autorizado' }, 401);
+        if (cfg.scenario === 'error') throw new TypeError('Failed to fetch');
+        if (cfg.scenario === 'sin-sesion' || !auth) return json({ error: 'no autorizado' }, 401);
         return json(cfg.datos(), 200);
       };
-    }})(${JSON.stringify({ base: vars.api_base, escenario })})`;
+    }})(${JSON.stringify({ base: vars.api_base, scenario })})`;
     // El generador de datos vive en el padre: se evalúa allí (horas siempre relativas a "ahora").
-    const datos = JSON.stringify(mockAdminJson(vars.app_id, vars.app_nombre, escenario));
+    const datos = JSON.stringify(mockAdminJson(vars.app_id, vars.app_nombre, scenario));
     const mockFinal = mockJs.replace('cfg.datos()', () => 'JSON.parse(' + JSON.stringify(datos) + ')');
     html = html.replace('<head>', () => '<head><script>' + mockFinal + '<\/script>');
     // Si no hay JWT, la vista recibe 401: la demo siembra uno de mentira salvo en "sin-sesion".
-    if (escenario !== 'sin-sesion') html = html.replace('<head>', () => "<head><script>try{sessionStorage.setItem('iswc:sesion',JSON.stringify({token:'demo.jwt.token',usuario:'demo'}))}catch{}<\/script>");
+    if (scenario !== 'sin-sesion') html = html.replace('<head>', () => "<head><script>try{sessionStorage.setItem('iswc:sesion',JSON.stringify({token:'demo.jwt.token',usuario:'demo'}))}catch{}<\/script>");
     document.getElementById('vista').srcdoc = html;
   </script>
 </body>

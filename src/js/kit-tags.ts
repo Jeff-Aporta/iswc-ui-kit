@@ -276,17 +276,17 @@ export const RUTAS: Record<string, string> = {
 };
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es del plugin. */
-export function rutaComponente(tag: string): string | null {
+export function routeComponent(tag: string): string | null {
   if (RUTAS[tag]) return RUTAS[tag]!;
   return null;
 }
 
 /** tag → ruta del módulo relativa a `dist/cdn/` (sin extensión: el build la pone). */
-export function mapaRutas(): Record<string, string> {
+export function mapRoutes(): Record<string, string> {
   const mapa: Record<string, string> = {};
   for (const [tag, ruta] of Object.entries(RUTAS)) mapa[tag] = ruta;
   return mapa;
 }
 
 /** Tags que el plugin pide al arrancar (transversales + todas las vistas). */
-export const tagsArranque = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];
+export const tagsStartup = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];

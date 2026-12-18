@@ -1,10 +1,10 @@
 // @contexto INDICE.md · src/components/layout/drawer.md
 import { ModalBase } from './utils/modal-base.js';
-import { bloquearScroll } from './utils/scroll-lock.js';
+import { blockScroll } from './utils/scroll-lock.js';
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type DrawerEventos } from './schemas.ts';
+import { type DrawerEvents } from './schemas.ts';
 
 registrarTerminos('es', { anchoPanel: 'Ancho del panel' });
 
@@ -102,14 +102,14 @@ TEMPLATE.innerHTML = /* html */ `
 const PLACEMENTS = ['start', 'end', 'top', 'bottom'];
 const LATERALES = ['start', 'end'];
 /** < 48rem: el panel que se mide con unidades de ventana pasa a ocupar todo el ancho. */
-const MEDIO_ANGOSTO = '(max-width: 47.99rem)';
+const MEDIUM_NARROW = '(max-width: 47.99rem)';
 /** Topes del ancho cuando se arrastra: ni mas estrecho que un panel ni mas ancho que la ventana. */
-const ANCHO_MIN = 280;
-const ANCHO_MAX_PORCENTAJE = 0.98;
+const WIDTH_MIN = 280;
+const WIDTH_MAX_PERCENTAGE = 0.98;
 
 class IswcDrawer extends ModalBase {
   static override tag = 'iswc-drawer';
-  declare static events: DrawerEventos;
+  declare static events: DrawerEvents;
   static override css = css;
   static override deps = ['iswc-icon', 'iswc-button'];
 
@@ -132,16 +132,16 @@ class IswcDrawer extends ModalBase {
    *  `light-dismiss="false"` lo desactiva en un drawer concreto. */
   override get lightDismissPorDefecto(): boolean { return true; }
 
-  #medio = matchMedia(MEDIO_ANGOSTO);
+  #medio = matchMedia(MEDIUM_NARROW);
   #tirador: HTMLElement | null = null;
-  #tiradorConectado = false;
+  #connectedHandle = false;
   /** Este panel tiene bloqueado el scroll del documento (para no descontar de mas). */
   #bloqueaScroll = false;
   #arrastrando = false;
 
   constructor() {
     super();
-    this.#tomarTirador();
+    this.#takeHandle();
     // El nombre accesible lo manda SIEMPRE el titulo del header: modal-base lo sincroniza al cambiar el
     // contenido del slot, asi que se vuelve a fijar despues de el (mismo evento, listener posterior).
     this.shadowRoot?.querySelector('slot[name="label"]')?.addEventListener('slotchange', () => this.#syncAria());
@@ -151,51 +151,51 @@ class IswcDrawer extends ModalBase {
 
   override onConnected(): void {
     if (!this.hasAttribute('placement')) this.setAttribute('placement', 'end');
-    this.#tomarTirador();
-    this.#medio.addEventListener('change', this.#alMedio);
-    window.addEventListener('resize', this.#alRedimensionar);
-    this.#aplicarTamano();
-    this.#aplicarAltoCabecera();
-    this.#syncCerrar();
+    this.#takeHandle();
+    this.#medio.addEventListener('change', this.#onMedium);
+    window.addEventListener('resize', this.#onResize);
+    this.#applySize();
+    this.#applyHeightHeader();
+    this.#syncClose();
     this.#syncAria();
-    this.#bloquearScroll(this.open);
+    this.#blockScroll(this.open);
   }
 
   override onDisconnected(): void {
-    this.#medio.removeEventListener('change', this.#alMedio);
-    window.removeEventListener('resize', this.#alRedimensionar);
-    this.#bloquearScroll(false);
+    this.#medio.removeEventListener('change', this.#onMedium);
+    window.removeEventListener('resize', this.#onResize);
+    this.#blockScroll(false);
   }
 
   /** Al cambiar el tamano de la ventana el panel se reajusta (y el tirador se esconde en movil). */
-  #alRedimensionar = (): void => this.#aplicarTamano();
-  #alMedio = (): void => this.#aplicarTamano();
+  #onResize = (): void => this.#applySize();
+  #onMedium = (): void => this.#applySize();
 
   override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null): void {
     if (oldVal === newVal) return;
     switch (name) {
       case 'open':
-        this.#bloquearScroll(newVal !== null);
+        this.#blockScroll(newVal !== null);
         return;
       case 'placement':
         if (newVal && !PLACEMENTS.includes(newVal)) this.setAttribute('placement', 'end');
-        else this.#syncTirador();
+        else this.#syncHandle();
         return;
       case 'label':
         this.#syncAria();
         return;
       case 'size':
       case 'storage-key':
-        this.#aplicarTamano();
+        this.#applySize();
         return;
       case 'closable':
-        this.#syncCerrar();
+        this.#syncClose();
         return;
       case 'header-height':
-        this.#aplicarAltoCabecera();
+        this.#applyHeightHeader();
         return;
       case 'resize':
-        this.#syncTirador();
+        this.#syncHandle();
         return;
       default:
         return;
@@ -262,7 +262,7 @@ class IswcDrawer extends ModalBase {
   /* Apertura, cierre y scroll del documento */
 
   override animateOpen(): Promise<void> {
-    this.#bloquearScroll(true);
+    this.#blockScroll(true);
     const dur = this.#readDur('--iswc-drawer-show-duration', 220);
     this.$modal.animate(
       [this.#fuera(), this.#dentro()],
@@ -286,15 +286,15 @@ class IswcDrawer extends ModalBase {
       { duration: dur, easing: 'ease-in', fill: 'forwards' },
     );
     return new Promise((resolve) => setTimeout(resolve, dur)).then(() => {
-      this.#bloquearScroll(false);
+      this.#blockScroll(false);
     });
   }
 
   /** Un solo bloqueo por panel: el documento se libera cuando sale el ultimo panel. */
-  #bloquearScroll(bloquear: boolean): void {
+  #blockScroll(bloquear: boolean): void {
     if (this.#bloqueaScroll === bloquear) return;
     this.#bloqueaScroll = bloquear;
-    bloquearScroll(bloquear);
+    blockScroll(bloquear);
   }
 
   /** Posicion fuera de pantalla, del lado del borde que ocupa el panel. */
@@ -338,7 +338,7 @@ class IswcDrawer extends ModalBase {
   /* Tamano: atributo, ancho recordado o el que se arrastra */
 
   /** El tamano se mide contra la ventana (80vw)? Entonces en movil ocupa el 100%. */
-  #esRelativoALaVentana(): boolean {
+  #isRelativeATheWindow(): boolean {
     return /\d\s*(vw|vh|vmin|vmax)\b/.test(this.size);
   }
 
@@ -346,10 +346,10 @@ class IswcDrawer extends ModalBase {
     return this.#medio.matches;
   }
 
-  #aplicarTamano(): void {
+  #applySize(): void {
     if (this.#arrastrando) return;
-    const relativo = this.#esRelativoALaVentana();
-    const guardado = this.#leerAncho();
+    const relativo = this.#isRelativeATheWindow();
+    const guardado = this.#readWidth();
     if (relativo && this.#movil()) {
       // En pantallas angostas el panel del tamano de la ventana ocupa todo (sin aire ni tirador).
       this.style.setProperty('--iswc-drawer-size', '100vw');
@@ -365,10 +365,10 @@ class IswcDrawer extends ModalBase {
       this.style.removeProperty('--iswc-drawer-spacing');
       this.style.removeProperty('--iswc-drawer-size');
     }
-    this.#syncTirador();
+    this.#syncHandle();
   }
 
-  #leerAncho(): number {
+  #readWidth(): number {
     if (!this.storageKey) return 0;
     try {
       const n = Number(localStorage.getItem(this.storageKey));
@@ -378,7 +378,7 @@ class IswcDrawer extends ModalBase {
     }
   }
 
-  #guardarAncho(px: number): void {
+  #saveWidth(px: number): void {
     if (!this.storageKey) return;
     try {
       localStorage.setItem(this.storageKey, String(Math.round(px)));
@@ -388,17 +388,17 @@ class IswcDrawer extends ModalBase {
   }
 
   /** Fija el ancho en pixeles (arrastrando o con el teclado). */
-  #fijarAncho(px: number, recordar: boolean): void {
-    const tope = Math.max(ANCHO_MIN, Math.round(innerWidth * ANCHO_MAX_PORCENTAJE));
-    const ancho = Math.min(tope, Math.max(ANCHO_MIN, Math.round(px)));
+  #setWidth(px: number, recordar: boolean): void {
+    const tope = Math.max(WIDTH_MIN, Math.round(innerWidth * WIDTH_MAX_PERCENTAGE));
+    const ancho = Math.min(tope, Math.max(WIDTH_MIN, Math.round(px)));
     this.style.removeProperty('--iswc-drawer-spacing');
     this.style.setProperty('--iswc-drawer-size', `${ancho}px`);
     this.#tirador?.setAttribute('aria-valuenow', String(ancho));
-    if (recordar) this.#guardarAncho(ancho);
+    if (recordar) this.#saveWidth(ancho);
   }
 
   /** Ancho actual en pixeles (del tamano efectivo). */
-  #anchoActual(): number {
+  #widthCurrent(): number {
     const caja = this.$modal;
     if (caja) {
       const ancho = caja.getBoundingClientRect().width;
@@ -410,32 +410,32 @@ class IswcDrawer extends ModalBase {
 
   /* El tirador del borde */
 
-  #tomarTirador(): void {
+  #takeHandle(): void {
     const tirador = this.shadowRoot?.querySelector<HTMLElement>('.resize-handle') ?? null;
     if (!tirador) return;
     this.#tirador = tirador;
-    if (this.#tiradorConectado) return;
-    this.#tiradorConectado = true;
-    tirador.addEventListener('pointerdown', this.#alPulsarTirador);
-    tirador.addEventListener('keydown', this.#alTeclaTirador);
+    if (this.#connectedHandle) return;
+    this.#connectedHandle = true;
+    tirador.addEventListener('pointerdown', this.#onPressHandle);
+    tirador.addEventListener('keydown', this.#onKeyHandle);
   }
 
   /** El tirador solo se ve si se puede redimensionar: hay resize, es lateral y no es movil con tamano de ventana. */
-  #syncTirador(): void {
+  #syncHandle(): void {
     const tirador = this.#tirador;
     if (!tirador) return;
-    const puede = this.resize && LATERALES.includes(this.placement) &&
-      !(this.#esRelativoALaVentana() && this.#movil());
-    tirador.hidden = !puede;
-    if (!puede) return;
-    const ancho = Math.round(this.#anchoActual());
+    const can = this.resize && LATERALES.includes(this.placement) &&
+      !(this.#isRelativeATheWindow() && this.#movil());
+    tirador.hidden = !can;
+    if (!can) return;
+    const ancho = Math.round(this.#widthCurrent());
     if (ancho > 0) tirador.setAttribute('aria-valuenow', String(ancho));
-    tirador.setAttribute('aria-valuemin', String(ANCHO_MIN));
-    tirador.setAttribute('aria-valuemax', String(Math.round(innerWidth * ANCHO_MAX_PORCENTAJE)));
+    tirador.setAttribute('aria-valuemin', String(WIDTH_MIN));
+    tirador.setAttribute('aria-valuemax', String(Math.round(innerWidth * WIDTH_MAX_PERCENTAGE)));
   }
 
   /** Arrastrar el borde: el ancho sigue al puntero y, al soltar, se recuerda. */
-  #alPulsarTirador = (e: PointerEvent): void => {
+  #onPressHandle = (e: PointerEvent): void => {
     const tirador = this.#tirador;
     const caja = this.$modal;
     if (!tirador || !caja || e.button !== 0) return;
@@ -446,43 +446,43 @@ class IswcDrawer extends ModalBase {
     const rect = caja.getBoundingClientRect();
     const alMover = (ev: PointerEvent): void => {
       const px = this.placement === 'start' ? ev.clientX - rect.left : rect.right - ev.clientX;
-      this.#fijarAncho(px, false);
+      this.#setWidth(px, false);
     };
-    const alSoltar = (): void => {
+    const onRelease = (): void => {
       tirador.removeEventListener('pointermove', alMover);
       this.#arrastrando = false;
       this.removeAttribute('data-resizing');
-      this.#guardarAncho(this.#anchoActual());
+      this.#saveWidth(this.#widthCurrent());
     };
     tirador.addEventListener('pointermove', alMover);
-    tirador.addEventListener('pointerup', alSoltar, { once: true });
-    tirador.addEventListener('pointercancel', alSoltar, { once: true });
+    tirador.addEventListener('pointerup', onRelease, { once: true });
+    tirador.addEventListener('pointercancel', onRelease, { once: true });
   };
 
   /** El tirador tambien se mueve con el teclado (flechas; Inicio y Fin van a los topes). */
-  #alTeclaTirador = (e: KeyboardEvent): void => {
+  #onKeyHandle = (e: KeyboardEvent): void => {
     const paso = e.shiftKey ? 64 : 32;
-    const actual = this.#anchoActual();
+    const actual = this.#widthCurrent();
     // En el borde derecho (placement end) crecer es ir hacia la izquierda; en el izquierdo, al reves.
-    const haciaAdentro = this.placement === 'end' ? 1 : -1;
+    const towardInside = this.placement === 'end' ? 1 : -1;
     let siguiente: number | null = null;
-    if (e.key === 'ArrowLeft') siguiente = actual + paso * haciaAdentro;
-    else if (e.key === 'ArrowRight') siguiente = actual - paso * haciaAdentro;
-    else if (e.key === 'Home') siguiente = ANCHO_MIN;
-    else if (e.key === 'End') siguiente = innerWidth * ANCHO_MAX_PORCENTAJE;
+    if (e.key === 'ArrowLeft') siguiente = actual + paso * towardInside;
+    else if (e.key === 'ArrowRight') siguiente = actual - paso * towardInside;
+    else if (e.key === 'Home') siguiente = WIDTH_MIN;
+    else if (e.key === 'End') siguiente = innerWidth * WIDTH_MAX_PERCENTAGE;
     if (siguiente === null) return;
     e.preventDefault();
-    this.#fijarAncho(siguiente, true);
+    this.#setWidth(siguiente, true);
   };
 
   /* Boton de cerrar y alto del header */
 
-  #syncCerrar(): void {
+  #syncClose(): void {
     const boton = this.shadowRoot?.querySelector<HTMLElement>('.close-btn');
     if (boton) boton.hidden = !this.closable;
   }
 
-  #aplicarAltoCabecera(): void {
+  #applyHeightHeader(): void {
     if (this.headerHeight) this.style.setProperty('--iswc-drawer-header-height', this.headerHeight);
     else this.style.removeProperty('--iswc-drawer-header-height');
   }

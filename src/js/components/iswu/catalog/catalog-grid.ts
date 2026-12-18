@@ -4,9 +4,9 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type CatalogGridEventos, type ProductoCatalogo } from './schemas.ts';
-import { formatoMoneda } from '../forms/utils/money.js';
-import { categoriasDe, filtrarProductos } from './utils/catalog.js';
+import { type CatalogGridEvents, type ProductCatalog } from './schemas.ts';
+import { formatCurrency } from '../forms/utils/money.js';
+import { categoriesOf, filterProducts } from './utils/catalog.js';
 import '../forms/input.js';
 import css from 'iswc:css';
 
@@ -62,12 +62,12 @@ import css from 'iswc:css';
 
   class IswcCatalogGrid extends IswcReactive {
     static override tag = 'iswc-catalog-grid';
-    declare static events: CatalogGridEventos;
+    declare static events: CatalogGridEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
     /** Los productos que se pintan (por propiedad o por atributo, en JSON). */
-    @prop({ type: 'json', reflect: false }) accessor productos: ProductoCatalogo[] = [];
+    @prop({ type: 'json', reflect: false }) accessor productos: ProductCatalog[] = [];
 
     /** El texto del filtro. */
     @prop() accessor search = '';
@@ -87,19 +87,19 @@ import css from 'iswc:css';
     constructor() {
       super();
       // El evento del campo de búsqueda no sale hacia fuera: es del componente.
-      this.shadowRoot?.addEventListener('iswc-input', this.#alBuscar);
+      this.shadowRoot?.addEventListener('iswc-input', this.#onFind);
     }
 
     // ---- API pública ------------------------------------------------------
 
     /** Los productos que pasan el filtro (los que se ven). */
-    get visibles(): ProductoCatalogo[] {
-      return filtrarProductos(this.#normalizados(), this.search, this.category);
+    get visibles(): ProductCatalog[] {
+      return filterProducts(this.#normalizados(), this.search, this.category);
     }
 
     /** Las categorías de los productos, en el orden en que aparecen. */
     get categorias(): string[] {
-      return categoriasDe(this.#normalizados());
+      return categoriesOf(this.#normalizados());
     }
 
     /** El número de productos que se ven. */
@@ -111,8 +111,8 @@ import css from 'iswc:css';
 
     override render(): Resultado | null {
       const productos = this.#normalizados();
-      const visibles = filtrarProductos(productos, this.search, this.category);
-      const categorias = categoriasDe(productos);
+      const visibles = filterProducts(productos, this.search, this.category);
+      const categorias = categoriesOf(productos);
       const vacio = visibles.length === 0;
       return html`
         <div class="base" part="base">
@@ -126,11 +126,11 @@ import css from 'iswc:css';
               .value=${this.search}
             ></iswc-input>
             <div class="categorias" part="categories" role="group" aria-label=${this.t('categorias')}>
-              ${repetir(['', ...categorias], (c: string) => c, (c: string) => this.#plantillaCategoria(c))}
+              ${repetir(['', ...categorias], (c: string) => c, (c: string) => this.#templateCategory(c))}
             </div>
           </div>
           <div class="grid" part="grid" role="list">
-            ${repetir(visibles, (p: ProductoCatalogo) => p.id, (p: ProductoCatalogo) => this.#plantillaProducto(p))}
+            ${repetir(visibles, (p: ProductCatalog) => p.id, (p: ProductCatalog) => this.#templateProduct(p))}
           </div>
           <div class="vacio" part="empty" ?hidden=${!vacio}>
             <slot name="empty">${this.emptyText || this.t('sinCoincidencias')}</slot>
@@ -146,9 +146,9 @@ import css from 'iswc:css';
     // ---- privados ---------------------------------------------------------
 
     /** Los productos que llegan con datos buenos (los que no, se descartan). */
-    #normalizados(): ProductoCatalogo[] {
+    #normalizados(): ProductCatalog[] {
       const lista = Array.isArray(this.productos) ? this.productos : [];
-      const salida: ProductoCatalogo[] = [];
+      const salida: ProductCatalog[] = [];
       for (const crudo of lista) {
         if (!crudo || typeof crudo !== 'object') continue;
         const nombre = String(crudo.nombre ?? '').trim();
@@ -169,8 +169,8 @@ import css from 'iswc:css';
     }
 
     /** La tarjeta de un producto. */
-    #plantillaProducto(producto: ProductoCatalogo): Resultado {
-      const precio = formatoMoneda(producto.precio, producto.moneda ?? this.currency, this.locale, this.decimals);
+    #templateProduct(producto: ProductCatalog): Resultado {
+      const precio = formatCurrency(producto.precio, producto.moneda ?? this.currency, this.locale, this.decimals);
       return html`
         <article class=${`item ${producto.disponible ? '' : 'agotado'}`} part="item" role="listitem" data-id=${producto.id}>
           ${producto.imagen ? html`<img class="item-media" part="item-media" src=${producto.imagen} alt="" loading="lazy">` : null}
@@ -187,14 +187,14 @@ import css from 'iswc:css';
               type="button"
               ?disabled=${!producto.disponible}
               aria-label=${this.t('elegirProducto', producto.nombre)}
-              @click=${this.#alElegir}
+              @click=${this.#onChoose}
             >${this.t('elegir')}</button>
           </div>
         </article>`;
     }
 
     /** El botón de una categoría (la de todas va la primera). */
-    #plantillaCategoria(categoria: string): Resultado {
+    #templateCategory(categoria: string): Resultado {
       const texto = categoria === '' ? this.t('todasLasCategorias') : categoria;
       return html`
         <button
@@ -203,31 +203,31 @@ import css from 'iswc:css';
           type="button"
           data-categoria=${categoria}
           aria-pressed=${String(this.category === categoria)}
-          @click=${this.#alElegirCategoria}
+          @click=${this.#onChooseCategory}
         >${texto}</button>`;
     }
 
     /** Lo que se escribe en el campo de búsqueda. */
-    #alBuscar = (e: Event): void => {
+    #onFind = (e: Event): void => {
       e.stopPropagation();
       const campo = e.target as HTMLElement & { value?: string };
       const texto = typeof campo?.value === 'string' ? campo.value : '';
       if (texto === this.search) return;
       this.search = texto;
-      this.#emitirFiltro();
+      this.#emitFilter();
     };
 
     /** La categoría que se elige. */
-    #alElegirCategoria = (e: Event): void => {
+    #onChooseCategory = (e: Event): void => {
       const boton = e.currentTarget as HTMLElement | null;
       const categoria = boton?.getAttribute('data-categoria') ?? '';
       if (categoria === this.category) return;
       this.category = categoria;
-      this.#emitirFiltro();
+      this.#emitFilter();
     };
 
     /** El producto que se elige. */
-    #alElegir = (e: Event): void => {
+    #onChoose = (e: Event): void => {
       const boton = e.currentTarget as HTMLElement | null;
       const tarjeta = boton?.closest('[data-id]') as HTMLElement | null;
       const id = tarjeta?.getAttribute('data-id') ?? '';
@@ -237,7 +237,7 @@ import css from 'iswc:css';
     };
 
     /** Avisa de que el filtro cambió. */
-    #emitirFiltro(): void {
+    #emitFilter(): void {
       this.emit('iswc-catalog-filter', {
         search: this.search,
         category: this.category,

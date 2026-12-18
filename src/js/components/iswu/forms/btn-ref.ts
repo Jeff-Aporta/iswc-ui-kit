@@ -7,10 +7,10 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import css from 'iswc:css';
 import type {
-  BtnRefEsquema,
-  BtnRefEventos,
-  BtnRefMotor,
-  BtnRefRegistro,
+  BtnRefSchema,
+  BtnRefEvents,
+  BtnRefEngine,
+  BtnRefRegistry,
 } from './schemas.ts';
 
 /**
@@ -84,7 +84,7 @@ import type {
 
   class IswcBtnRef extends IswcFormChrome {
     static override tag = 'iswc-btn-ref';
-    declare static events: BtnRefEventos;
+    declare static events: BtnRefEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
     static override deps = ['iswc-icon', 'iswc-button'];
@@ -101,7 +101,7 @@ import type {
     #uid = `br-${++contador}`;
     /** Capa en la pila de core/position.ts mientras el picker esta abierto. */
     #capa = createPopupDismiss(this, {});
-    #resultados: BtnRefRegistro[] = [];
+    #resultados: BtnRefRegistry[] = [];
     #activeIndex = -1;
     #query = '';
     #buscando = false;
@@ -113,11 +113,11 @@ import type {
     #wasOpen = false;
 
     /** La entidad DER (para crear el motor si no le pasan uno listo). */
-    esquema: BtnRefEsquema | null = null;
+    esquema: BtnRefSchema | null = null;
     /** El motor DER de navegador ya abierto (tiene prioridad sobre `esquema`). */
-    motor: BtnRefMotor | null = null;
+    motor: BtnRefEngine | null = null;
     /** Callbacks heredados del componente anterior (no dependen del CRUD). */
-    onSelectedRecord: (record: BtnRefRegistro) => void = () => {};
+    onSelectedRecord: (record: BtnRefRegistry) => void = () => {};
     onChange: () => void = () => {};
     onTypingEnd: () => void = () => {};
     handleInput: () => void = () => {};
@@ -159,20 +159,20 @@ import type {
     }
 
     override onConnected(): void {
-      this.#leerEsquema();
+      this.#readSchema();
       this.#syncMeta();
       this.#syncOpen();
       this.sincronizarFormulario();
-      void this.#resolverEtiqueta();
+      void this.#resolveLabel();
     }
 
     /** La entidad puede venir como prop (`esquema`) o como un `<script type="application/json">` hijo. */
-    #leerEsquema(): void {
+    #readSchema(): void {
       if (this.esquema) return;
       const script = [...this.children].find((c) => c.tagName === 'SCRIPT' && /json/i.test((c as HTMLScriptElement).type || ''));
       if (!script) return;
       try {
-        this.esquema = JSON.parse(script.textContent ?? '') as BtnRefEsquema;
+        this.esquema = JSON.parse(script.textContent ?? '') as BtnRefSchema;
       } catch {
         this.esquema = null;
       }
@@ -192,11 +192,11 @@ import type {
       if (name === 'open') this.#syncOpen();
       else if (name === 'value') {
         this.sincronizarFormulario();
-        void this.#resolverEtiqueta();
+        void this.#resolveLabel();
       } else if (name === 'placeholder') this.#syncMeta();
       else if (name === 'entity' || name === 'base' || name === 'pk' || name === 'columns' || name === 'search') {
         this.#resuelto = '';
-        void this.#resolverEtiqueta();
+        void this.#resolveLabel();
       }
     }
 
@@ -270,10 +270,10 @@ import type {
 
     /** La columna pk de la entidad. */
     #pk(): string {
-      return this.getAttribute('pk') || this.#pkDelEsquema() || 'id';
+      return this.getAttribute('pk') || this.#SchemaPk() || 'id';
     }
 
-    #pkDelEsquema(): string {
+    #SchemaPk(): string {
       const columnas = this.esquema?.schema?.columns ?? {};
       for (const [nombre, columna] of Object.entries(columnas)) {
         if (columna.pk) return nombre;
@@ -282,7 +282,7 @@ import type {
     }
 
     /** Las columnas de texto de la entidad (las que se pueden buscar y etiquetar). */
-    #columnasTexto(): string[] {
+    #columnsText(): string[] {
       const columnas = this.esquema?.schema?.columns ?? {};
       const salida: string[] = [];
       for (const [nombre, columna] of Object.entries(columnas)) {
@@ -293,26 +293,26 @@ import type {
     }
 
     /** Las columnas donde se busca (atributo `search`; si no, las de texto). */
-    #columnasBusqueda(): string[] {
+    #columnsSearch(): string[] {
       const attr = (this.getAttribute('search') || '').split(',').map((c) => c.trim()).filter(Boolean);
       if (attr.length) return attr;
-      const texto = this.#columnasTexto();
+      const texto = this.#columnsText();
       if (texto.length) return texto;
       return (this.getAttribute('columns') || '').split(',').map((c) => c.trim()).filter(Boolean);
     }
 
     /** Las columnas que forman la etiqueta (atributo `columns`; si no, las de texto sin pk). */
-    #columnasEtiqueta(): string[] {
+    #columnsLabel(): string[] {
       const attr = (this.getAttribute('columns') || '').split(',').map((c) => c.trim()).filter(Boolean);
       if (attr.length) return attr;
       const pk = this.#pk();
-      return this.#columnasTexto().filter((c) => c !== pk);
+      return this.#columnsText().filter((c) => c !== pk);
     }
 
     /** La etiqueta de una fila (las columnas de etiqueta, unidas por espacio). */
-    #etiqueta(registro: BtnRefRegistro): string {
+    #etiqueta(registro: BtnRefRegistry): string {
       const partes: string[] = [];
-      for (const columna of this.#columnasEtiqueta()) {
+      for (const columna of this.#columnsLabel()) {
         const valor = registro[columna];
         if (valor === null || valor === undefined) continue;
         const texto = String(valor).trim();
@@ -322,15 +322,15 @@ import type {
     }
 
     /** El motor DER: el que le pasan, o el que se crea con `esquema`. */
-    async #motor(): Promise<BtnRefMotor | null> {
+    async #motor(): Promise<BtnRefEngine | null> {
       if (this.motor) return this.motor;
       if (!this.esquema) return null;
       const mod = (await import('@der/navegador')) as unknown as {
-        crearMotorNavegador: (cfg: { base: string; entidades: BtnRefEsquema[] }) => BtnRefMotor;
+        crearMotorNavegador: (cfg: { base: string; entities: BtnRefSchema[] }) => BtnRefEngine;
       };
       const motor = mod.crearMotorNavegador({
         base: this.getAttribute('base') || 'iswc-btn-ref',
-        entidades: [this.esquema],
+        entities: [this.esquema],
       });
       await motor.abrir();
       this.motor = motor;
@@ -350,7 +350,7 @@ import type {
       this.#buscando = true;
       this.#error = '';
       this.#render();
-      const columnas = this.#columnasBusqueda();
+      const columnas = this.#columnsSearch();
       const limpio = texto.trim();
       const where = limpio && columnas.length
         ? { $or: columnas.map((columna) => ({ [columna]: { contains: limpio } })) }
@@ -368,7 +368,7 @@ import type {
     }
 
     /** Resuelve la etiqueta del valor ya puesto (para pintar el nombre de la fila). */
-    async #resolverEtiqueta(): Promise<void> {
+    async #resolveLabel(): Promise<void> {
       const valor = this.value;
       if (!valor) {
         this.#input.value = '';
@@ -394,7 +394,7 @@ import type {
     }
 
     /** Elige una fila: guarda la clave, la etiqueta y avisa. */
-    #elegir(registro: BtnRefRegistro, creado = false): void {
+    #elegir(registro: BtnRefRegistry, creado = false): void {
       const valor = String(registro[this.#pk()] ?? '');
       const etiqueta = this.#etiqueta(registro) || valor;
       this.#resuelto = valor;
@@ -418,7 +418,7 @@ import type {
       const entidad = this.#entidad();
       const motor = await this.#motor();
       if (!texto || !entidad || !motor || this.#creando) return;
-      const columna = this.getAttribute('create-column') || this.#columnasBusqueda()[0] || '';
+      const columna = this.getAttribute('create-column') || this.#columnsSearch()[0] || '';
       if (!columna) return;
       this.#creando = true;
       this.#render();
@@ -467,7 +467,7 @@ import type {
         opcion.textContent = this.#etiqueta(fila) || String(fila[this.#pk()] ?? '');
         this.#listbox.appendChild(opcion);
       });
-      if (this.#puedeCrear()) {
+      if (this.#canCreate()) {
         const crear = document.createElement('div');
         crear.className = 'create';
         crear.setAttribute('part', 'create');
@@ -482,7 +482,7 @@ import type {
     }
 
     /** Se puede ofrecer el alta rapida: hay texto y no hay una fila igual. */
-    #puedeCrear(): boolean {
+    #canCreate(): boolean {
       if (!this.allowCreate) return false;
       const texto = this.#query.trim();
       if (!texto) return false;
@@ -491,7 +491,7 @@ import type {
     }
 
     #syncActiveDescendant(): void {
-      const total = this.#resultados.length + (this.#puedeCrear() ? 1 : 0);
+      const total = this.#resultados.length + (this.#canCreate() ? 1 : 0);
       const idx = this.#activeIndex;
       if (idx < 0 || idx >= total) {
         this.#input.removeAttribute('aria-activedescendant');
@@ -561,7 +561,7 @@ import type {
     };
 
     #onKeydown = (e: KeyboardEvent): void => {
-      const total = this.#resultados.length + (this.#puedeCrear() ? 1 : 0);
+      const total = this.#resultados.length + (this.#canCreate() ? 1 : 0);
       switch (e.key) {
         case 'ArrowDown':
           e.preventDefault();

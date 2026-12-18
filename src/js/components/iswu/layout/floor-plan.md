@@ -66,7 +66,7 @@ plano.addEventListener('iswc-floor-plan-move', (e) => console.log(e.detail));
 | `sectores` | `Sector[]` | `[]` | Los sectores del salón (los del filtro). Sin atributo: es una propiedad. |
 | `mesasDelPlano` | `Mesa[]` (lectura) | — | Las mesas del modelo en memoria. |
 | `sectoresDelPlano` | `Sector[]` (lectura) | — | Los sectores del filtro (los declarados o los que usan las mesas). |
-| `estadoDe(id)` | método | — | El estado de una mesa (`null` si no está). |
+| `ofState(id)` | método | — | El estado de una mesa (`null` si no está). |
 | `setEstado(id, estado)` | método | — | Cambia el estado de una mesa y lo guarda. |
 | `setSector(id, sector)` | método | — | Cambia el sector de una mesa y lo guarda. |
 

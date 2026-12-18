@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/forms/duration-picker.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { type DurationPickerEventos } from './schemas.ts';
+import { type DurationPickerEvents } from './schemas.ts';
 
 /**
  * <iswc-duration-picker> — Selector de duración HH:MM:SS.
@@ -32,7 +32,7 @@ import { type DurationPickerEventos } from './schemas.ts';
 
   class IswcDurationPicker extends IswcElement {
     static override tag = 'iswc-duration-picker';
-    declare static events: DurationPickerEventos;
+    declare static events: DurationPickerEvents;
     static override css = css;
     static override deps = ['iswc-button'];
 

@@ -71,7 +71,7 @@ No tiene slots.
 
 | Evento | Detalle | Cuándo |
 | --- | --- | --- |
-| `iswc-ai-chat-question` | `{ pregunta }` | La persona preguntó: la app lee los datos y contesta con `responder()`. |
+| `iswc-ai-chat-question` | `{ pregunta }` | La persona preguntó: la app lee los datos y contesta con `answer()`. |
 | `iswc-ai-chat-answer` | `{ pregunta, texto, series }` | Llegó la respuesta: su texto (el dato) y su serie (los puntos del gráfico). |
 | `iswc-ai-chat-error` | `{ mensaje }` | No se pudo leer la conversación. |
 
@@ -79,7 +79,7 @@ No tiene slots.
 
 `preguntar()` hace la pregunta que hay escrita en el campo y avisa con `iswc-ai-chat-question`.
 
-`responder({ texto, series })` muestra la respuesta con su gráfico (en memoria: el panel no escribe) y emite `iswc-ai-chat-answer`. Es lo que llama la app cuando escucha `iswc-ai-chat-question`.
+`answer({ texto, series })` muestra la respuesta con su gráfico (en memoria: el panel no escribe) y emite `iswc-ai-chat-answer`. Es lo que llama la app cuando escucha `iswc-ai-chat-question`.
 
 `fallar(mensaje)` muestra que la respuesta no llegó y emite `iswc-ai-chat-error`.
 
@@ -144,7 +144,7 @@ No participa en formularios.
 - El panel **no escribe**: la conversación guardada es de `<iswc-ai-tool>` (o de la app). Si la app guarda la respuesta, llama a `reload()` para que el panel la relea.
 - La pregunta se manda con <kbd>Enter</kbd> en el campo o con el botón «Preguntar». El campo se vacía al preguntar.
 - Al preguntar, el panel pinta la pregunta y el estado «pensando» (mientras espera la respuesta de la app).
-- `responder({ texto, series })` pinta la respuesta: el texto (el dato) y, si trae serie, el gráfico que lo respalda.
+- `answer({ texto, series })` pinta la respuesta: el texto (el dato) y, si trae serie, el gráfico que lo respalda.
 - El gráfico es el MISMO que el de `<iswc-ai-tool>` (el motor de gráficas del kit, `utils/ai-chart.ts`): de barras (`grafico="barras"`, el defecto) o de líneas (`grafico="linea"`).
 - El resumen de la cabecera dice cuántos mensajes hay; el hilo es una región viva (se avisa sin sacar el foco).
 
@@ -179,7 +179,7 @@ El hilo es una región viva (`role="log"` con `aria-live="polite"`) y el resumen
 
 ## Reglas para LLM
 
-- El panel no inventa la respuesta: pregunta (`iswc-ai-chat-question`) y espera a `responder()`.
+- El panel no inventa la respuesta: pregunta (`iswc-ai-chat-question`) y espera a `answer()`.
 - El panel nunca escribe en la base de datos.
 - La serie son puntos `{ etiqueta, valor }`: el gráfico los respeta tal cual.
 - Si la respuesta ya está guardada, `reload()` la trae; no se pintan dos veces.

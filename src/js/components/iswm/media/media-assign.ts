@@ -3,8 +3,8 @@ import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop, state } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type MediaAsignacion, type MediaAssignChangeDetail, type MediaAssignEventos, type MediaImagen, type MediaNodo, type MediaProducto } from './schemas.ts';
-import { borrarAsignacion, guardarAsignacion, leerAsignaciones } from './utils/media-assign-db.js';
+import { type MediaAssignment, type MediaAssignChangeDetail, type MediaAssignEvents, type MediaImage, type MediaNode, type MediaProduct } from './schemas.ts';
+import { deleteAssignment, saveAssignment, readAssignments } from './utils/media-assign-db.js';
 
 /**
  * <iswc-media-assign> — la imagen de cada producto (o de cada nodo de la jerarquía): la galería
@@ -63,8 +63,8 @@ registrarTerminos('es', {
 
 const MODOS = ['producto', 'jerarquia'] as const;
 
-const PLANTILLA = document.createElement('template');
-PLANTILLA.innerHTML = /* html */ `
+const Template = document.createElement('template');
+Template.innerHTML = /* html */ `
   <div class="root" part="root">
     <section class="panel objetivos" part="objetivos">
       <h3 class="titulo" part="titulo-objetivos"></h3>
@@ -88,16 +88,16 @@ PLANTILLA.innerHTML = /* html */ `
 `;
 
 /** Un objetivo de la asignación: un producto o un nodo de la jerarquía. */
-type Objetivo = { id: string; nombre: string; padreId?: string; profundidad: number };
+type Objective = { id: string; nombre: string; padreId?: string; profundidad: number };
 
 /** La imagen que tiene un objetivo: la suya o la heredada de un ancestro. */
-type Efectiva = { imagen: MediaImagen; propia: boolean; origen: string };
+type Efectiva = { imagen: MediaImage; propia: boolean; origen: string };
 
 class IswcMediaAssign extends IswcReactive {
   static override tag = 'iswc-media-assign';
   static override css = css;
   static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
-  declare static events: MediaAssignEventos;
+  declare static events: MediaAssignEvents;
 
   /** `producto` (cada producto con su imagen) o `jerarquia` (la imagen se asigna a un nodo). */
   @prop({ enum: MODOS }) accessor modo: 'producto' | 'jerarquia' = 'producto';
@@ -109,66 +109,66 @@ class IswcMediaAssign extends IswcReactive {
   @prop() accessor seleccion = '';
 
   /** El título de la galería (vacío: el texto del idioma). */
-  @prop() accessor etiquetaGaleria = '';
+  @prop() accessor labelGallery = '';
 
   /** El título de la lista de objetivos (vacío: el texto del idioma). */
-  @prop() accessor etiquetaObjetivos = '';
+  @prop() accessor labelObjectives = '';
 
   /** El título de la vista previa (vacío: el texto del idioma). */
-  @prop() accessor etiquetaPrevia = '';
+  @prop() accessor labelPreview = '';
 
   /** Las imágenes de la galería. */
-  @prop({ type: 'json', attr: false }) accessor imagenes: MediaImagen[] = [];
+  @prop({ type: 'json', attr: false }) accessor images: MediaImage[] = [];
 
   /** Los productos (con su categoría: de ella heredan la imagen). */
-  @prop({ type: 'json', attr: false }) accessor productos: MediaProducto[] = [];
+  @prop({ type: 'json', attr: false }) accessor productos: MediaProduct[] = [];
 
   /** Los nodos de la jerarquía (con su padre). */
-  @prop({ type: 'json', attr: false }) accessor jerarquia: MediaNodo[] = [];
+  @prop({ type: 'json', attr: false }) accessor jerarquia: MediaNode[] = [];
 
   /** Las asignaciones guardadas (las leídas de la base de datos del navegador). */
-  @state() accessor asignaciones: MediaAsignacion[] = [];
+  @state() accessor asignaciones: MediaAssignment[] = [];
 
   #lista!: HTMLElement;
   #rejilla!: HTMLElement;
-  #vacioObjetivos!: HTMLElement;
-  #vacioGaleria!: HTMLElement;
-  #tituloObjetivos!: HTMLElement;
-  #tituloGaleria!: HTMLElement;
-  #tituloPrevia!: HTMLElement;
-  #imagenPrevia!: HTMLImageElement;
+  #emptyObjectives!: HTMLElement;
+  #emptyGallery!: HTMLElement;
+  #titleObjectives!: HTMLElement;
+  #titleGallery!: HTMLElement;
+  #titlePreview!: HTMLElement;
+  #imagePreview!: HTMLImageElement;
   #pie!: HTMLElement;
   #quitar!: HTMLButtonElement;
 
   constructor() {
     super();
     const sombra = this.shadowRoot!;
-    sombra.appendChild(PLANTILLA.content.cloneNode(true));
+    sombra.appendChild(Template.content.cloneNode(true));
     this.#lista = sombra.querySelector('.lista')!;
     this.#rejilla = sombra.querySelector('.rejilla')!;
-    this.#vacioObjetivos = sombra.querySelector('[part="vacio-objetivos"]')!;
-    this.#vacioGaleria = sombra.querySelector('[part="vacio-galeria"]')!;
-    this.#tituloObjetivos = sombra.querySelector('[part="titulo-objetivos"]')!;
-    this.#tituloGaleria = sombra.querySelector('[part="titulo-galeria"]')!;
-    this.#tituloPrevia = sombra.querySelector('[part="titulo-previa"]')!;
-    this.#imagenPrevia = sombra.querySelector('[part="previa-imagen"]')!;
+    this.#emptyObjectives = sombra.querySelector('[part="vacio-objetivos"]')!;
+    this.#emptyGallery = sombra.querySelector('[part="vacio-galeria"]')!;
+    this.#titleObjectives = sombra.querySelector('[part="titulo-objetivos"]')!;
+    this.#titleGallery = sombra.querySelector('[part="titulo-galeria"]')!;
+    this.#titlePreview = sombra.querySelector('[part="titulo-previa"]')!;
+    this.#imagePreview = sombra.querySelector('[part="previa-imagen"]')!;
     this.#pie = sombra.querySelector('[part="pie"]')!;
     this.#quitar = sombra.querySelector('[part="quitar"]')!;
-    this.#rejilla.addEventListener('keydown', this.#alTeclaGaleria);
+    this.#rejilla.addEventListener('keydown', this.#onKeyGallery);
     this.#quitar.addEventListener('click', () => void this.quitar());
   }
 
   /* Ciclo de vida */
 
   override onConnected(): void {
-    void this.#cargarAsignaciones();
+    void this.#loadAssignments();
     this.#pintar();
   }
 
   override actualizado(cambios: Map<string, unknown>): void {
     // La base de datos cambia: las asignaciones se releen de ella.
     if (cambios.has('base')) {
-      void this.#cargarAsignaciones().then(() => this.#pintar());
+      void this.#loadAssignments().then(() => this.#pintar());
       return;
     }
     this.#pintar();
@@ -177,51 +177,51 @@ class IswcMediaAssign extends IswcReactive {
   /* API pública */
 
   /** Las asignaciones guardadas (las leídas de la base de datos del navegador). */
-  get asignacionesGuardadas(): MediaAsignacion[] {
+  get savedAssignments(): MediaAssignment[] {
     return this.asignaciones;
   }
 
   /** La imagen que tiene el objetivo seleccionado: la suya o la heredada de un ancestro. */
-  get asignacionActual(): Efectiva | null {
-    const objetivo = this.#objetivoActual();
+  get assignmentCurrent(): Efectiva | null {
+    const objetivo = this.#objectiveCurrent();
     if (!objetivo) return null;
     return this.#efectiva(objetivo.id);
   }
 
   /** Asigna una imagen al objetivo seleccionado (la guarda en la base de datos del navegador). */
   async asignar(imagen: string): Promise<void> {
-    const objetivo = this.#objetivoActual();
+    const objetivo = this.#objectiveCurrent();
     if (!objetivo || !imagen) return;
-    if (!this.imagenes.some((i) => i.id === imagen)) return;
+    if (!this.images.some((i) => i.id === imagen)) return;
     await this.#guardar(objetivo.id, imagen);
-    await this.#cargarAsignaciones();
+    await this.#loadAssignments();
     this.#pintar();
-    this.#avisa(objetivo.id, imagen, true);
+    this.#notifies(objetivo.id, imagen, true);
   }
 
   /** Quita la asignación propia del objetivo seleccionado (la heredada sigue igual). */
   async quitar(): Promise<void> {
-    const objetivo = this.#objetivoActual();
+    const objetivo = this.#objectiveCurrent();
     if (!objetivo) return;
     const propia = this.asignaciones.find((a) => a.objetivo === objetivo.id);
     if (!propia) return;
-    await borrarAsignacion(this.base, objetivo.id);
-    await this.#cargarAsignaciones();
+    await deleteAssignment(this.base, objetivo.id);
+    await this.#loadAssignments();
     this.#pintar();
-    this.#avisa(objetivo.id, '', false);
+    this.#notifies(objetivo.id, '', false);
   }
 
   /** Relee las asignaciones de la base de datos del navegador. */
   async recargar(): Promise<void> {
-    await this.#cargarAsignaciones();
+    await this.#loadAssignments();
     this.#pintar();
   }
 
   /* Private */
 
-  async #cargarAsignaciones(): Promise<void> {
+  async #loadAssignments(): Promise<void> {
     try {
-      this.asignaciones = await leerAsignaciones(this.base);
+      this.asignaciones = await readAssignments(this.base);
     } catch {
       // Sin motor (o sin base de datos): el componente sigue con lo que ya tenía.
       this.asignaciones = [];
@@ -230,7 +230,7 @@ class IswcMediaAssign extends IswcReactive {
 
   async #guardar(objetivo: string, imagen: string): Promise<void> {
     try {
-      await guardarAsignacion(this.base, objetivo, imagen, this.modo);
+      await saveAssignment(this.base, objetivo, imagen, this.modo);
     } catch {
       // Sin base de datos: la asignación vive solo en el estado del componente.
       const resto = this.asignaciones.filter((a) => a.objetivo !== objetivo);
@@ -238,25 +238,25 @@ class IswcMediaAssign extends IswcReactive {
     }
   }
 
-  #avisa(objetivo: string, imagen: string, propia: boolean): void {
+  #notifies(objetivo: string, imagen: string, propia: boolean): void {
     const detail: MediaAssignChangeDetail = { objetivo, imagen, modo: this.modo, propia };
     this.emit('iswc-media-assign-change', detail);
   }
 
   /** Los objetivos del modo actual: los productos o los nodos de la jerarquía (con su nivel). */
-  #objetivos(): Objetivo[] {
-    if (this.modo === 'jerarquia') return this.#nodosConNivel(this.jerarquia);
+  #objetivos(): Objective[] {
+    if (this.modo === 'jerarquia') return this.#nodesWithLevel(this.jerarquia);
     return this.productos.map((p) => ({ id: p.id, nombre: p.nombre, padreId: p.categoria, profundidad: 0 }));
   }
 
   /** Los nodos de la jerarquía con su nivel (la sangría del camino). */
-  #nodosConNivel(nodos: MediaNodo[]): Objetivo[] {
-    const porId = new Map(nodos.map((n) => [n.id, n]));
+  #nodesWithLevel(nodos: MediaNode[]): Objective[] {
+    const byId = new Map(nodos.map((n) => [n.id, n]));
     const nivel = (id: string, vistos: Set<string>): number => {
-      const nodo = porId.get(id);
+      const nodo = byId.get(id);
       if (!nodo || vistos.has(id)) return 0;
       if (!nodo.padreId) return 0;
-      const padre = porId.get(nodo.padreId);
+      const padre = byId.get(nodo.padreId);
       if (!padre) return 0;
       return nivel(nodo.padreId, new Set([...vistos, id])) + 1;
     };
@@ -264,7 +264,7 @@ class IswcMediaAssign extends IswcReactive {
   }
 
   /** El objetivo seleccionado (o el primero, si el seleccionado no existe). */
-  #objetivoActual(): Objetivo | null {
+  #objectiveCurrent(): Objective | null {
     const objetivos = this.#objetivos();
     if (!objetivos.length) return null;
     const elegido = objetivos.find((o) => o.id === this.seleccion);
@@ -272,7 +272,7 @@ class IswcMediaAssign extends IswcReactive {
   }
 
   /** El camino de un objetivo: él, su categoría y los ancestros de la categoría. */
-  #cadena(objetivo: Objetivo): string[] {
+  #cadena(objetivo: Objective): string[] {
     const cadena: string[] = [objetivo.id];
     const nodos = new Map(this.jerarquia.map((n) => [n.id, n]));
     let padre = objetivo.padreId;
@@ -287,23 +287,23 @@ class IswcMediaAssign extends IswcReactive {
   }
 
   /** La imagen que tiene un objetivo: la suya o la heredada del ancestro más cercano. */
-  #efectiva(objetivoId: string): Efectiva | null {
-    const objetivo = this.#objetivos().find((o) => o.id === objetivoId);
+  #efectiva(objectiveId: string): Efectiva | null {
+    const objetivo = this.#objetivos().find((o) => o.id === objectiveId);
     if (!objetivo) return null;
     for (const id of this.#cadena(objetivo)) {
       const asignacion = this.asignaciones.find((a) => a.objetivo === id);
       if (!asignacion) continue;
-      const imagen = this.imagenes.find((i) => i.id === asignacion.imagen);
+      const imagen = this.images.find((i) => i.id === asignacion.imagen);
       if (!imagen) continue;
       const propia = id === objetivo.id;
-      const origen = propia ? objetivo.nombre : this.#nombreDe(id);
+      const origen = propia ? objetivo.nombre : this.#nameOf(id);
       return { imagen, propia, origen };
     }
     return null;
   }
 
   /** El nombre de un objetivo (un producto o un nodo de la jerarquía). */
-  #nombreDe(id: string): string {
+  #nameOf(id: string): string {
     const producto = this.productos.find((p) => p.id === id);
     if (producto) return producto.nombre;
     const nodo = this.jerarquia.find((n) => n.id === id);
@@ -311,32 +311,32 @@ class IswcMediaAssign extends IswcReactive {
   }
 
   /** El texto de la imagen: su título o su id. */
-  #tituloImagen(imagen: MediaImagen): string {
+  #titleImage(imagen: MediaImage): string {
     return imagen.titulo || imagen.id;
   }
 
   #pintar(): void {
     const objetivos = this.#objetivos();
-    const actual = this.#objetivoActual();
-    this.estado('vacio', this.imagenes.length === 0);
+    const actual = this.#objectiveCurrent();
+    this.estado('vacio', this.images.length === 0);
     this.estado('sin-objetivos', objetivos.length === 0);
     const efectiva = actual ? this.#efectiva(actual.id) : null;
     this.estado('heredada', !!efectiva && !efectiva.propia);
 
-    this.#tituloObjetivos.textContent = this.etiquetaObjetivos || this.t(this.modo === 'jerarquia' ? 'modoJerarquia' : 'modoProducto');
-    this.#tituloGaleria.textContent = this.etiquetaGaleria || this.t('galeria');
-    this.#tituloPrevia.textContent = this.etiquetaPrevia || this.t('previa');
-    this.#vacioObjetivos.textContent = this.t('sinObjetivos');
-    this.#vacioObjetivos.hidden = objetivos.length > 0;
-    this.#vacioGaleria.textContent = this.t('sinImagenes');
-    this.#vacioGaleria.hidden = this.imagenes.length > 0;
+    this.#titleObjectives.textContent = this.labelObjectives || this.t(this.modo === 'jerarquia' ? 'modoJerarquia' : 'modoProducto');
+    this.#titleGallery.textContent = this.labelGallery || this.t('galeria');
+    this.#titlePreview.textContent = this.labelPreview || this.t('previa');
+    this.#emptyObjectives.textContent = this.t('sinObjetivos');
+    this.#emptyObjectives.hidden = objetivos.length > 0;
+    this.#emptyGallery.textContent = this.t('sinImagenes');
+    this.#emptyGallery.hidden = this.images.length > 0;
 
-    this.#pintarObjetivos(objetivos, actual);
-    this.#pintarGaleria(actual);
+    this.#paintObjectives(objetivos, actual);
+    this.#paintGallery(actual);
     this.#pintarPrevia(actual, efectiva);
   }
 
-  #pintarObjetivos(objetivos: Objetivo[], actual: Objetivo | null): void {
+  #paintObjectives(objetivos: Objective[], actual: Objective | null): void {
     const nodos: HTMLElement[] = [];
     for (const objetivo of objetivos) {
       const sangria = '— '.repeat(objetivo.profundidad);
@@ -365,10 +365,10 @@ class IswcMediaAssign extends IswcReactive {
     this.#lista.replaceChildren(...nodos);
   }
 
-  #pintarGaleria(actual: Objetivo | null): void {
+  #paintGallery(actual: Objective | null): void {
     const efectiva = actual ? this.#efectiva(actual.id) : null;
     const botones: HTMLElement[] = [];
-    this.imagenes.forEach((imagen, indice) => {
+    this.images.forEach((imagen, indice) => {
       const boton = document.createElement('button');
       boton.type = 'button';
       boton.className = 'imagen';
@@ -383,7 +383,7 @@ class IswcMediaAssign extends IswcReactive {
       miniatura.loading = 'lazy';
       const pie = document.createElement('span');
       pie.className = 'imagen-titulo';
-      pie.textContent = this.#tituloImagen(imagen);
+      pie.textContent = this.#titleImage(imagen);
       boton.append(miniatura, pie);
       boton.addEventListener('click', () => void this.asignar(imagen.id));
       botones.push(boton);
@@ -391,18 +391,18 @@ class IswcMediaAssign extends IswcReactive {
     this.#rejilla.replaceChildren(...botones);
   }
 
-  #pintarPrevia(actual: Objetivo | null, efectiva: Efectiva | null): void {
+  #pintarPrevia(actual: Objective | null, efectiva: Efectiva | null): void {
     if (!actual || !efectiva) {
-      this.#imagenPrevia.removeAttribute('src');
-      this.#imagenPrevia.alt = '';
-      this.#imagenPrevia.hidden = true;
+      this.#imagePreview.removeAttribute('src');
+      this.#imagePreview.alt = '';
+      this.#imagePreview.hidden = true;
       this.#pie.textContent = actual ? this.t('sinAsignacion') : '';
       this.#quitar.hidden = true;
       return;
     }
-    this.#imagenPrevia.hidden = false;
-    this.#imagenPrevia.src = efectiva.imagen.url;
-    this.#imagenPrevia.alt = this.#tituloImagen(efectiva.imagen);
+    this.#imagePreview.hidden = false;
+    this.#imagePreview.src = efectiva.imagen.url;
+    this.#imagePreview.alt = this.#titleImage(efectiva.imagen);
     this.#pie.textContent = efectiva.propia ? this.t('asignada') : `${this.t('heredada')} ${efectiva.origen}`;
     this.#quitar.textContent = this.t('quitar');
     this.#quitar.hidden = !efectiva.propia;
@@ -416,7 +416,7 @@ class IswcMediaAssign extends IswcReactive {
   }
 
   /** El teclado de la galería: las flechas mueven el foco y Enter asigna. */
-  #alTeclaGaleria = (evento: KeyboardEvent): void => {
+  #onKeyGallery = (evento: KeyboardEvent): void => {
     const teclas = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
     if (!teclas.includes(evento.key)) return;
     const botones = [...this.#rejilla.querySelectorAll<HTMLButtonElement>('button.imagen')];

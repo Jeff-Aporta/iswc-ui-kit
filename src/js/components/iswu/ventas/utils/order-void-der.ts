@@ -11,12 +11,12 @@
  *
  * La entidad vive UNA sola vez aqui: la usan el componente y su pagina de prueba.
  */
-import { motorDer } from '../../../../base/der-browser.js';
-import { normalizarPagos } from './order-void.js';
-import { type Anulacion, type Pago } from '../schemas.ts';
+import { engineDer } from '../../../../base/der-browser.js';
+import { normalizePayments } from './order-void.js';
+import { type Void, type Pago } from '../schemas.ts';
 
 /** Las columnas de la fila con la anulacion. */
-export const COLUMNAS_ANULACION = {
+export const COLUMNS_VOID = {
   id: { type: 'string', pk: true, length: 40 },
   orden: { type: 'string', length: 40 },
   motivo: { type: 'string', length: 600 },
@@ -25,17 +25,17 @@ export const COLUMNAS_ANULACION = {
 };
 
 /** La entidad DER de la anulacion de la orden. */
-export const ENTIDADES_ANULACION = [
-  { plural: 'anulacion_orden', singular: 'anulacion_orden', schema: { columns: { ...COLUMNAS_ANULACION } } },
+export const ENTITIES_VOID = [
+  { plural: 'anulacion_orden', singular: 'anulacion_orden', schema: { columns: { ...COLUMNS_VOID } } },
 ];
 
 /** La anulacion que se lee de la base de datos del navegador (null si no hay). */
-export function anulacionDeFila(fila: Record<string, unknown>): Anulacion | null {
+export function RowVoid(fila: Record<string, unknown>): Void | null {
   const orden = String(fila['orden'] ?? '').trim();
   if (!orden) return null;
   let pagos: Pago[] = [];
   try {
-    pagos = normalizarPagos(JSON.parse(String(fila['pagos'] ?? '[]')) as unknown);
+    pagos = normalizePayments(JSON.parse(String(fila['pagos'] ?? '[]')) as unknown);
   } catch {
     pagos = [];
   }
@@ -48,22 +48,22 @@ export function anulacionDeFila(fila: Record<string, unknown>): Anulacion | null
 }
 
 /** Lee la anulacion de una orden (null si no hay base o no hay fila). */
-export async function leerAnulacion(base: string, orden: string): Promise<Anulacion | null> {
+export async function readVoid(base: string, orden: string): Promise<Void | null> {
   if (!base || !orden) return null;
   try {
-    const motor = await motorDer(base, ENTIDADES_ANULACION);
+    const motor = await engineDer(base, ENTITIES_VOID);
     const fila = await motor.obtener('anulacion_orden', orden);
-    return fila ? anulacionDeFila(fila) : null;
+    return fila ? RowVoid(fila) : null;
   } catch {
     return null;
   }
 }
 
 /** Guarda la anulacion de una orden en la base de datos del navegador. */
-export async function guardarAnulacion(base: string, orden: string, motivo: string, pagos: Pago[]): Promise<boolean> {
+export async function saveVoid(base: string, orden: string, motivo: string, pagos: Pago[]): Promise<boolean> {
   if (!base || !orden) return false;
   try {
-    const motor = await motorDer(base, ENTIDADES_ANULACION);
+    const motor = await engineDer(base, ENTITIES_VOID);
     const datos = {
       id: orden,
       orden,

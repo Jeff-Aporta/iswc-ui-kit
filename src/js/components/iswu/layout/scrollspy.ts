@@ -6,7 +6,7 @@ import {
   setComponentPrefs,
 } from '@jeff-aporta/iswc-base/core/prefs.min.mjs';
 import css from 'iswc:css';
-import { type ScrollspyEventos } from './schemas.ts';
+import { type ScrollspyEvents } from './schemas.ts';
 
 /**
  * <iswc-scrollspy> — Web Component (vanilla, zero dependencies).
@@ -116,7 +116,7 @@ type TriggerEntry = { el: HTMLElement; ratio: number; active: boolean; }
 
   class IswcScrollspy extends IswcElement {
     static override tag = 'iswc-scrollspy';
-    declare static events: ScrollspyEventos;
+    declare static events: ScrollspyEvents;
     static override css = css;
     static override observed = ['target', 'trigger', 'root-margin', 'threshold', 'storage-key'];
 

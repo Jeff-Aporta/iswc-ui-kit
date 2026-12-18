@@ -4,7 +4,7 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import '../actions/dropdown.ts';
 import '../actions/dropdown-item.ts';
 import './login.js';
-import { type LoginChoice, type LoginDropdownSubmit, type LoginMode, type SessionMenuEventos } from './schemas.ts';
+import { type LoginChoice, type LoginDropdownSubmit, type LoginMode, type SessionMenuEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -119,7 +119,7 @@ const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = HTML_TEMPLATE;
 
 /** Los dos modos de la pieza: el acceso y la sesion activa. */
-type ModoBarra = 'login' | 'session';
+type ModeBar = 'login' | 'session';
 
 function iniciales(nombre: string): string {
   const partes = nombre.trim().split(/\s+/).filter(Boolean);
@@ -131,7 +131,7 @@ function iniciales(nombre: string): string {
 
 class IswcSessionMenu extends IswcReactive {
   static override tag = 'iswc-session-menu';
-  declare static events: SessionMenuEventos;
+  declare static events: SessionMenuEvents;
   static override css = css;
   static override deps = ['iswc-button', 'iswc-icon', 'iswc-callout', 'iswc-avatar', 'iswc-divider'];
   static override observed = [
@@ -175,8 +175,8 @@ class IswcSessionMenu extends IswcReactive {
 
   override onAttributeChanged(name: string): void {
     if (name === 'open') {
-      if (this.hasAttribute('open')) this.#dropdownActivo()?.show();
-      else this.#cerrarDesplegables();
+      if (this.hasAttribute('open')) this.#dropdownActive()?.show();
+      else this.#closeDeployables();
     }
     if (name === 'remember') this.#login.toggleAttribute('remember', this.hasAttribute('remember'));
     this.#render();
@@ -201,15 +201,15 @@ class IswcSessionMenu extends IswcReactive {
   @prop({ type: 'bool' }) accessor open: boolean = false;
 
   /** El modo de la pieza: `login` (el acceso) o `session` (la sesion activa). */
-  get mode(): ModoBarra { return this.#modo(); }
-  set mode(v: ModoBarra) { this.setAttribute('mode', v === 'session' ? 'session' : 'login'); }
+  get mode(): ModeBar { return this.#modo(); }
+  set mode(v: ModeBar) { this.setAttribute('mode', v === 'session' ? 'session' : 'login'); }
 
   /** Hay sesion: el puente de los nombres viejos (equivale a `mode="session"`). */
   get logged(): boolean { return this.#modo() === 'session'; }
   set logged(v: boolean) {
     this.toggleAttribute('logged', !!v);
     this.removeAttribute('mode');
-    if (v) this.#cerrarDesplegables();
+    if (v) this.#closeDeployables();
   }
 
   show(): void { this.open = true; }
@@ -234,20 +234,20 @@ class IswcSessionMenu extends IswcReactive {
   #q<T extends Element>(sel: string): T | null { return this.#root.querySelector(sel) as T | null; }
 
   /** El modo: el atributo `mode` manda; sin el, `logged` presente = sesion. */
-  #modo(): ModoBarra {
+  #modo(): ModeBar {
     const attr = this.getAttribute('mode');
     if (attr === 'login' || attr === 'session') return attr;
     return this.hasAttribute('logged') ? 'session' : 'login';
   }
 
   /** Cierra los dos desplegables: tras cambiar de modo, el que quedo abierto puede ser el otro. */
-  #cerrarDesplegables(): void {
+  #closeDeployables(): void {
     this.#acc?.hide();
     this.#ses?.hide();
   }
 
   /** El desplegable del modo activo (el acceso o el menu de sesion). */
-  #dropdownActivo(): (HTMLElement & { show(): void; hide(): void }) | null {
+  #dropdownActive(): (HTMLElement & { show(): void; hide(): void }) | null {
     return this.#modo() === 'session' ? this.#ses : this.#acc;
   }
 
@@ -398,7 +398,7 @@ class IswcSessionMenu extends IswcReactive {
     this.#ses.hidden = modo !== 'session';
     this.estado('logged', modo === 'session');
     this.#renderAcceso();
-    this.#renderSesion();
+    this.#renderSession();
   }
 
   /** El modo `login`: el boton "Entrar" y su panel de acceso. */
@@ -468,9 +468,9 @@ class IswcSessionMenu extends IswcReactive {
 
   #renderChoices(): void {
     const list = this.#q<HTMLElement>('.acc-choices-list')!;
-    const firma = this.#choices.map((c) => `${c.id}|${c.label}|${c.icon ?? ''}`).join(';');
-    if (list.dataset.firma !== firma) {
-      list.dataset.firma = firma;
+    const signature = this.#choices.map((c) => `${c.id}|${c.label}|${c.icon ?? ''}`).join(';');
+    if (list.dataset.signature !== signature) {
+      list.dataset.signature = signature;
       list.replaceChildren(...this.#choices.map((c) => {
         const b = document.createElement('iswc-button');
         b.className = 'acc-choice';
@@ -493,7 +493,7 @@ class IswcSessionMenu extends IswcReactive {
   }
 
   /** El modo `session`: el chip del usuario y su menu. */
-  #renderSesion(): void {
+  #renderSession(): void {
     this.#ses.setAttribute('placement', this.getAttribute('placement') || 'bottom-end');
     const nombre = (this.getAttribute('name') || '').trim();
     const visible = nombre.split(/\s+/)[0] || '';
@@ -532,8 +532,8 @@ class IswcLoginDropdown extends IswcSessionMenu {
   }
 
   /** El alias es SOLO el acceso: su modo esta fijado. */
-  override get mode(): ModoBarra { return 'login'; }
-  override set mode(_v: ModoBarra) { this.setAttribute('mode', 'login'); }
+  override get mode(): ModeBar { return 'login'; }
+  override set mode(_v: ModeBar) { this.setAttribute('mode', 'login'); }
 
   /** El alias es SOLO el acceso: `logged` no lo saca de su modo. */
   override get logged(): boolean { return false; }

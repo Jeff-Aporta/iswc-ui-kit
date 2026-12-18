@@ -7,14 +7,14 @@
  * Es la UNICA implementacion de estas reglas: el componente las usa y las pruebas las comprueban sin
  * necesidad de un navegador.
  */
-import { type FiscalDocument, type FiscalDocumentCrudo, type FiscalEmisor, type FiscalItem, type FiscalItemCrudo, type FiscalReceptor } from '../schemas.ts';
+import { type FiscalDocument, type FiscalDocumentRaw, type FiscalIssuer, type FiscalItem, type FiscalItemRaw, type FiscalReceiver } from '../schemas.ts';
 
 /**
  * La entidad de los documentos fiscales (la que siembran las paginas de prueba).
  * Es la MISMA para el documento (`iswc-fiscal-document-view`) y para el historial (`iswc-fiscal-document-list`):
  * una sola definicion, un solo sitio.
  */
-export const ENTIDAD_DOCUMENTOS_FISCALES = {
+export const ENTITY_DOCUMENTS_FISCAL = {
   plural: 'documento_fiscal',
   singular: 'documento_fiscal',
   schema: {
@@ -33,7 +33,7 @@ export const ENTIDAD_DOCUMENTOS_FISCALES = {
 } as const;
 
 /** El documento vacio (el que se ve cuando no hay ninguno). */
-export const DOCUMENTO_VACIO: FiscalDocument = {
+export const DOCUMENT_EMPTY: FiscalDocument = {
   id: '',
   comandaId: '',
   tipo: '',
@@ -63,7 +63,7 @@ export function numero(valor: unknown): number {
 }
 
 /** El emisor limpio (lo que hay, sin huecos raro). */
-export function normalizarEmisor(emisor: Partial<FiscalEmisor> | undefined | null): FiscalEmisor {
+export function normalizeIssuer(emisor: Partial<FiscalIssuer> | undefined | null): FiscalIssuer {
   return {
     nombre: texto(emisor?.nombre),
     nit: texto(emisor?.nit),
@@ -74,7 +74,7 @@ export function normalizarEmisor(emisor: Partial<FiscalEmisor> | undefined | nul
 }
 
 /** El receptor limpio. */
-export function normalizarReceptor(receptor: Partial<FiscalReceptor> | undefined | null): FiscalReceptor {
+export function normalizeReceiver(receptor: Partial<FiscalReceiver> | undefined | null): FiscalReceiver {
   return {
     nombre: texto(receptor?.nombre),
     nit: texto(receptor?.nit),
@@ -82,7 +82,7 @@ export function normalizarReceptor(receptor: Partial<FiscalReceptor> | undefined
 }
 
 /** Una linea limpia (con su total calculado si no viene). */
-export function normalizarItem(item: FiscalItemCrudo, indice: number): FiscalItem {
+export function normalizeItem(item: FiscalItemRaw, indice: number): FiscalItem {
   const cantidad = numero(item.cantidad);
   const valorUnitario = numero(item.valorUnitario);
   const impuesto = numero(item.impuesto);
@@ -98,15 +98,15 @@ export function normalizarItem(item: FiscalItemCrudo, indice: number): FiscalIte
 }
 
 /** Las lineas limpias (las que no tienen descripcion se descartan). */
-export function normalizarItems(items: FiscalItemCrudo[] | undefined | null): FiscalItem[] {
+export function normalizeItems(items: FiscalItemRaw[] | undefined | null): FiscalItem[] {
   if (!Array.isArray(items)) return [];
   return items
-    .map((item, indice) => normalizarItem(item ?? {}, indice))
+    .map((item, indice) => normalizeItem(item ?? {}, indice))
     .filter((item) => item.descripcion !== '');
 }
 
 /** Los totales que salen de las lineas (el subtotal, el impuesto y el total). */
-export function totalesDesdeItems(items: FiscalItem[]): { subtotal: number; impuesto: number; total: number } {
+export function totalsFromItems(items: FiscalItem[]): { subtotal: number; impuesto: number; total: number } {
   let subtotal = 0;
   let impuesto = 0;
   for (const item of items) {
@@ -121,9 +121,9 @@ export function totalesDesdeItems(items: FiscalItem[]): { subtotal: number; impu
 }
 
 /** El documento limpio (con sus totales calculados si no vienen). */
-export function normalizarDocumento(documento: FiscalDocumentCrudo | undefined | null): FiscalDocument {
-  const items = normalizarItems(documento?.items);
-  const calculados = totalesDesdeItems(items);
+export function normalizeDocument(documento: FiscalDocumentRaw | undefined | null): FiscalDocument {
+  const items = normalizeItems(documento?.items);
+  const calculados = totalsFromItems(items);
   return {
     id: texto(documento?.id),
     comandaId: texto(documento?.comandaId),
@@ -133,8 +133,8 @@ export function normalizarDocumento(documento: FiscalDocumentCrudo | undefined |
     estado: texto(documento?.estado),
     emitidaEn: texto(documento?.emitidaEn),
     xmlUrl: texto(documento?.xmlUrl),
-    emisor: normalizarEmisor(documento?.emisor),
-    receptor: normalizarReceptor(documento?.receptor),
+    emisor: normalizeIssuer(documento?.emisor),
+    receptor: normalizeReceiver(documento?.receptor),
     items,
     subtotal: documento?.subtotal === undefined || documento?.subtotal === null ? calculados.subtotal : numero(documento?.subtotal),
     impuesto: documento?.impuesto === undefined || documento?.impuesto === null ? calculados.impuesto : numero(documento?.impuesto),
@@ -143,7 +143,7 @@ export function normalizarDocumento(documento: FiscalDocumentCrudo | undefined |
 }
 
 /** Los campos fiscales de una fila de la base de datos (los que la base manda). */
-export function camposFiscalesDeFila(fila: Record<string, unknown>): Partial<FiscalDocument> {
+export function fieldsFiscalOfRow(fila: Record<string, unknown>): Partial<FiscalDocument> {
   const campos: Partial<FiscalDocument> = {};
   const folio = texto(fila['folio']);
   const cufe = texto(fila['cufe']);
@@ -163,12 +163,12 @@ export function camposFiscalesDeFila(fila: Record<string, unknown>): Partial<Fis
 }
 
 /** El documento final: el de la propiedad con los campos fiscales de la base encima. */
-export function fusionarDocumento(documento: FiscalDocumentCrudo, campos: Partial<FiscalDocument>): FiscalDocument {
-  return normalizarDocumento({ ...documento, ...campos });
+export function mergeDocument(documento: FiscalDocumentRaw, campos: Partial<FiscalDocument>): FiscalDocument {
+  return normalizeDocument({ ...documento, ...campos });
 }
 
 /** `true` cuando el documento esta anulado (o cancelado). */
-export function estadoAnulado(estado: string): boolean {
+export function voidedState(estado: string): boolean {
   const limpio = texto(estado).toLowerCase();
   return limpio === 'anulado' || limpio === 'anulada' || limpio === 'cancelado' || limpio === 'cancelada';
 }
@@ -182,6 +182,6 @@ export function payloadQr(documento: FiscalDocument, override: string): string {
 }
 
 /** `true` cuando no hay documento que mostrar. */
-export function documentoVacio(documento: FiscalDocument): boolean {
+export function documentEmpty(documento: FiscalDocument): boolean {
   return !documento.id && !documento.folio && !documento.cufe && documento.items.length === 0;
 }

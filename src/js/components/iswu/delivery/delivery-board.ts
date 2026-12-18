@@ -4,7 +4,7 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type AcceptMode, type DeliveryBoardEventos, type DeliveryItem, type DeliveryOrder, type DeliveryState } from './schemas.ts';
+import { type AcceptMode, type DeliveryBoardEvents, type DeliveryItem, type DeliveryOrder, type DeliveryState } from './schemas.ts';
 import { elapsedSeconds, formatStopwatch, sentAt } from '../_shared/time.js';
 import {
   DEFAULT_ACCEPT_MODE,
@@ -85,13 +85,13 @@ import css from 'iswc:css';
   });
 
   /** The DER engine is asked by the alias of the import map (`@der/navegador`): the page resolves it by CDN. */
-  const ESPECIFICADOR_DER = '@der/navegador';
+  const SPECIFIER_DER = '@der/navegador';
 
   /** The ways of accepting the orders (the property `acceptMode`). */
   const ACCEPT_MODES = ['auto', 'manual'] as const;
 
   /** The orders of the delivery (the same ones the testing page seeds). */
-  const ENTIDAD_PEDIDOS = {
+  const ENTITY_REQUESTS = {
     plural: 'pedido_delivery',
     singular: 'pedido_delivery',
     schema: {
@@ -115,7 +115,7 @@ import css from 'iswc:css';
   };
 
   /** The items of the orders (the same ones the testing page seeds). */
-  const ENTIDAD_ITEMS = {
+  const ENTITY_ITEMS = {
     plural: 'pedido_delivery_item',
     singular: 'pedido_delivery_item',
     schema: {
@@ -130,17 +130,17 @@ import css from 'iswc:css';
   };
 
   /** The minimum of the DER engine that this piece uses (the browser engine). */
-type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
+type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<string, unknown>[]>; actualizar?(plural: string, pk: string, datos: Record<string, unknown>): Promise<unknown>; };
 
   /** A row of the browser database (a row comes as a plain object). */
-  type Fila = Record<string, unknown>;
+  type Row = Record<string, unknown>;
 
   /** How many seconds between two readings of the database. */
-  const SEGUNDOS_DE_LECTURA = 5;
+  const SECONDS_OF_READ = 5;
 
   class IswcDeliveryBoard extends IswcReactive {
     static override tag = 'iswc-delivery-board';
-    declare static events: DeliveryBoardEventos;
+    declare static events: DeliveryBoardEvents;
     static override css = css;
     static override shadowInit: ShadowRootInit | null = { mode: 'open', delegatesFocus: true };
 
@@ -178,13 +178,13 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     #seen = new Set<string>();
 
     /** The engine of the browser database. */
-    #motor: Motor | null = null;
+    #motor: Engine | null = null;
 
     /** The timer of the tray (it reads the database and repaints the timers). */
     #timer: number | null = null;
 
     /** What the live region announces (the acceptance of an order). */
-    #avisoTexto = '';
+    #noticeText = '';
 
     override onConnected(): void {
       this.estado('loading', true);
@@ -261,7 +261,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       order.state = 'preparing';
       order.acceptedAt = new Date(this.#now).toISOString();
       await this.#saveOrder(order, { estado: stateName('preparing'), aceptadoEn: order.acceptedAt });
-      this.#avisoTexto = auto ? this.t('autoAccepted', order.id) : this.t('accepted', order.id);
+      this.#noticeText = auto ? this.t('autoAccepted', order.id) : this.t('accepted', order.id);
       this.solicitarRender();
       this.emit('iswc-delivery-accepted', { order: order.id, channel: order.channel ?? '', auto });
       this.emit('iswc-delivery-moved', { order: order.id, from, to: 'preparing' });
@@ -411,7 +411,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** The notice of the tray (what it announces: la aceptación de un pedido). */
     #aviso(): string {
-      return this.#avisoTexto;
+      return this.#noticeText;
     }
 
     // ---- the data ------------------------------------------------------------
@@ -436,8 +436,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       }
       this.#loading = true;
       this.solicitarRender();
-      const orders = await motor.listar(ENTIDAD_PEDIDOS.plural);
-      const items = await motor.listar(ENTIDAD_ITEMS.plural);
+      const orders = await motor.listar(ENTITY_REQUESTS.plural);
+      const items = await motor.listar(ENTITY_ITEMS.plural);
       this.#orders = normalizeOrders(orders.map((row) => this.#orderOfRow(row)));
       this.#items = normalizeItems(items.map((row) => this.#itemOfRow(row)));
       this.#fromDatabase = this.#orders.length > 0;
@@ -452,8 +452,8 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = this.#motor;
       if (!motor) return;
       try {
-        const orders = normalizeOrders((await motor.listar(ENTIDAD_PEDIDOS.plural)).map((row) => this.#orderOfRow(row)));
-        const items = normalizeItems((await motor.listar(ENTIDAD_ITEMS.plural)).map((row) => this.#itemOfRow(row)));
+        const orders = normalizeOrders((await motor.listar(ENTITY_REQUESTS.plural)).map((row) => this.#orderOfRow(row)));
+        const items = normalizeItems((await motor.listar(ENTITY_ITEMS.plural)).map((row) => this.#itemOfRow(row)));
         this.#orders = orders;
         this.#items = items;
         this.solicitarRender();
@@ -485,12 +485,12 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** Opens the DER engine (if the page does not bring it, the tray keeps the properties). */
-    async #openEngine(): Promise<Motor | null> {
+    async #openEngine(): Promise<Engine | null> {
       if (!this.base) return null;
       try {
-        const mod = (await import(ESPECIFICADOR_DER)) as { crearMotorNavegador?: (opciones: unknown) => Motor };
+        const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_PEDIDOS, ENTIDAD_ITEMS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_REQUESTS, ENTITY_ITEMS] });
         await motor.abrir();
         return motor;
       } catch {
@@ -499,7 +499,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** An order of a row of the database. */
-    #orderOfRow(row: Fila): Partial<DeliveryOrder> {
+    #orderOfRow(row: Row): Partial<DeliveryOrder> {
       return {
         id: String(row['id'] ?? ''),
         channel: String(row['canal'] ?? '') || undefined,
@@ -519,7 +519,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
     }
 
     /** An item of a row of the database. */
-    #itemOfRow(row: Fila): Partial<DeliveryItem> {
+    #itemOfRow(row: Row): Partial<DeliveryItem> {
       return {
         id: String(row['id'] ?? ''),
         orderId: String(row['pedidoId'] ?? ''),
@@ -534,7 +534,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
       const motor = this.#motor;
       if (!motor?.actualizar) return;
       try {
-        await motor.actualizar(ENTIDAD_PEDIDOS.plural, order.id, cambios);
+        await motor.actualizar(ENTITY_REQUESTS.plural, order.id, cambios);
       } catch {
         /* the state stays in the component: the app can save it too */
       }
@@ -550,7 +550,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
         this.#now = Date.now();
         this.solicitarRender();
         ticks += 1;
-        if (ticks % SEGUNDOS_DE_LECTURA === 0) void this.#poll();
+        if (ticks % SECONDS_OF_READ === 0) void this.#poll();
       }, 1000);
     }
 

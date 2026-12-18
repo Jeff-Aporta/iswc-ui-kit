@@ -16,7 +16,7 @@ import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { renderDefinition } from '@jeff-aporta/iswc-base/previews/_kit/render.min.mjs';
 import './drawer.js';
 import { type IswcComponentPreviewLike, type PreviewMountContext } from '@jeff-aporta/iswc-base/previews/_kit/schemas.ts';
-import { type DrawerEl, type PreviewComponentEventos } from './schemas.ts';
+import { type DrawerEl, type PreviewComponentEvents } from './schemas.ts';
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 
 /** Ancho a partir del cual el TOC deja de caber al lado del contenido. */
@@ -38,7 +38,7 @@ TEMPLATE.innerHTML = /* html */ `
 
 class IswcPreviewComponent extends withStyleAttrs(IswcElement) {
   static override tag = 'iswc-preview-component';
-  declare static events: PreviewComponentEventos;
+  declare static events: PreviewComponentEvents;
   static override shadowInit: ShadowRootInit | null = null;
   static override deps = ['iswc-button', 'iswc-icon'];
 

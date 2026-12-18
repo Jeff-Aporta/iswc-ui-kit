@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/navigation/app-nav.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import { type AppNavRow, type AppNavEventos } from './schemas.ts';
+import { type AppNavRow, type AppNavEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -32,7 +32,7 @@ import css from 'iswc:css';
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = `<nav class="nav" part="nav"></nav>`;
 
-function normalizarFilas(v: unknown): AppNavRow[] {
+function normalizeRows(v: unknown): AppNavRow[] {
   if (!Array.isArray(v)) return [];
   return v
     .filter((r): r is AppNavRow => !!r && typeof r === 'object' && typeof (r as AppNavRow).id === 'string')
@@ -55,7 +55,7 @@ function normalizarFilas(v: unknown): AppNavRow[] {
 }
 
 /** Firma de la estructura (lo que obliga a reconstruir). Visibilidad y activo no cuentan. */
-function firma(rows: AppNavRow[]): string {
+function signature(rows: AppNavRow[]): string {
   return rows
     .map((r) => `${r.id}|${r.label ?? ''}|${r.parent ?? ''}:${r.tabs.map((t) => `${t.id}|${t.label}|${t.icon ?? ''}|${t.href ?? ''}`).join(',')}`)
     .join(';');
@@ -63,13 +63,13 @@ function firma(rows: AppNavRow[]): string {
 
 class IswcAppNav extends IswcReactive {
   static override tag = 'iswc-app-nav';
-  declare static events: AppNavEventos;
+  declare static events: AppNavEvents;
   static override css = css;
   static override deps = ['iswc-icon'];
   static override observed = ['rows'];
 
   #rows: AppNavRow[] = [];
-  #firma = '';
+  #signature = '';
   #nav!: HTMLElement;
 
   constructor() {
@@ -82,13 +82,13 @@ class IswcAppNav extends IswcReactive {
   }
 
   override onConnected(): void {
-    if (!this.#rows.length && this.hasAttribute('rows')) this.#leerAtributo();
+    if (!this.#rows.length && this.hasAttribute('rows')) this.#readAttribute();
     this.#paint();
   }
 
   override onAttributeChanged(name: string): void {
     if (name === 'rows') {
-      this.#leerAtributo();
+      this.#readAttribute();
       this.#paint();
     }
   }
@@ -97,9 +97,9 @@ class IswcAppNav extends IswcReactive {
   get rows(): AppNavRow[] { return this.#rows.map((r) => ({ ...r, tabs: r.tabs.map((t) => ({ ...t })) })); }
   set rows(v: AppNavRow[] | string | null | undefined) {
     if (typeof v === 'string') {
-      try { this.#rows = normalizarFilas(JSON.parse(v)); } catch { this.#rows = []; }
+      try { this.#rows = normalizeRows(JSON.parse(v)); } catch { this.#rows = []; }
     } else {
-      this.#rows = normalizarFilas(v);
+      this.#rows = normalizeRows(v);
     }
     if (this.mounted) this.#paint();
   }
@@ -110,16 +110,16 @@ class IswcAppNav extends IswcReactive {
     return this.#rows.find((r) => r.id === rowId)?.value ?? '';
   }
 
-  #leerAtributo(): void {
+  #readAttribute(): void {
     const raw = this.getAttribute('rows');
     if (raw == null) return;
-    try { this.#rows = normalizarFilas(JSON.parse(raw)); } catch { this.#rows = []; }
+    try { this.#rows = normalizeRows(JSON.parse(raw)); } catch { this.#rows = []; }
   }
 
   #paint(): void {
-    const f = firma(this.#rows);
-    if (f !== this.#firma) {
-      this.#firma = f;
+    const f = signature(this.#rows);
+    if (f !== this.#signature) {
+      this.#signature = f;
       this.#build();
     }
     this.#update();

@@ -17,7 +17,7 @@ import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { resumenContrato, verificarContratoRendimiento } from '@jeff-aporta/iswc-base/build/contrato-rendimiento.ts';
 import { APP_TAGS } from '../../../src/js/kit-tags.ts';
 
-const RAIZ = Deno.cwd();
+const Root = Deno.cwd();
 
 /** Los ficheros del repo que se pueden leer como texto (para buscar imports y URLs). */
 function ficheros(base: string, fuera = new Set(['node_modules', 'dist', 'vendor', '.git', '.tmp', '.tmp-scss'])): string[] {
@@ -45,12 +45,12 @@ function ficheros(base: string, fuera = new Set(['node_modules', 'dist', 'vendor
  */
 function paginas(): string[] {
   const out = ['view/demo/index.html'];
-  const carpeta = join(RAIZ, 'view');
+  const carpeta = join(Root, 'view');
   if (!existsSync(carpeta)) return out;
   for (const e of readdirSync(carpeta, { withFileTypes: true })) {
     if (!e.isDirectory()) continue;
     const html = join('view', e.name, 'index.html');
-    if (existsSync(join(RAIZ, html))) out.push(html);
+    if (existsSync(join(Root, html))) out.push(html);
   }
   return out;
 }
@@ -60,7 +60,7 @@ export default definirPruebas([
     nombre: 'W-OPT-01 la LIB se construye con el conversor del kit (pineado por SHA de 40 hex)',
     categoria: 'what',
     correr({ expect }) {
-      const build = readFileSync(join(RAIZ, 'src', 'utils', 'build.ts'), 'utf8');
+      const build = readFileSync(join(Root, 'src', 'utils', 'build.ts'), 'utf8');
       const sha = build.match(/is-webcomponents@([0-9a-f]{40})/);
       expect('el build usa el conversor del kit', build.includes('construir-app.ts'), 'no llama a construirApp del kit');
       expect('el pin del kit es un SHA de 40 hex', sha != null, `no hay SHA de 40 hex en src/utils/build.ts`);
@@ -70,19 +70,19 @@ export default definirPruebas([
     nombre: 'W-OPT-02 el contrato de rendimiento del kit se cumple en lo publicado',
     categoria: 'what',
     async correr({ expect, saltar }) {
-      if (!existsSync(join(RAIZ, 'dist', 'cdn'))) {
+      if (!existsSync(join(Root, 'dist', 'cdn'))) {
         saltar('la LIB no está construida (deno task build)');
         return;
       }
-      const fallos = await verificarContratoRendimiento({
-        raiz: RAIZ,
+      const failures = await verificarContratoRendimiento({
+        raiz: Root,
         salida: 'dist/cdn',
         prefijo: 'iswu',
         plugin: true,
         mutable: true,
         html: paginas(),
       });
-      expect('el contrato de rendimiento se cumple', fallos.length === 0, resumenContrato(fallos));
+      expect('el contrato de rendimiento se cumple', failures.length === 0, resumenContrato(failures));
     },
   },
   {
@@ -93,8 +93,8 @@ export default definirPruebas([
       // Solo lo que se publica (el codigo y las paginas): las herramientas del repo llevan la URL en plantillas.
       const raices = ['src', 'view'];
       const sueltas = ['deno.json', 'index.html'];
-      const rutas = [...raices.flatMap((r) => ficheros(join(RAIZ, r))), ...sueltas.map((r) => join(RAIZ, r))];
-      for (const ruta of rutas) {
+      const routes = [...raices.flatMap((r) => ficheros(join(Root, r))), ...sueltas.map((r) => join(Root, r))];
+      for (const ruta of routes) {
         if (!/\.(ts|mjs|js|json|html)$/.test(ruta)) continue;
         const texto = readFileSync(ruta, 'utf8');
         for (const m of texto.matchAll(/is-webcomponents@([^/"'\s)]+)/g)) {
@@ -114,7 +114,7 @@ export default definirPruebas([
       const sinMarcas: string[] = [];
       const sinPrecarga: string[] = [];
       for (const html of paginas()) {
-        const texto = readFileSync(join(RAIZ, html), 'utf8');
+        const texto = readFileSync(join(Root, html), 'utf8');
         if (!texto.includes('<!-- iswc:precarga:inicio -->')) {
           sinMarcas.push(html);
           continue;
@@ -134,13 +134,13 @@ export default definirPruebas([
       const copias = ['response-cache.ts', 'plantilla.ts', 'iswc-reactive.ts', 'loader.ts', 'iswc-element.ts'];
       const encontradas: string[] = [];
       for (const nombre of copias) {
-        for (const ruta of ficheros(join(RAIZ, 'src'))) {
+        for (const ruta of ficheros(join(Root, 'src'))) {
           if (ruta.endsWith(join('base', nombre)) || ruta.endsWith(join('utils', nombre))) encontradas.push(ruta);
         }
       }
       expect('no hay copias locales de los helpers del kit', encontradas.length === 0, encontradas.join(' | '));
       // Y el registro de tags: cada tag público de la LIB tiene su módulo publicado.
-      const manifiesto = join(RAIZ, 'dist', 'cdn', 'plugin.json');
+      const manifiesto = join(Root, 'dist', 'cdn', 'plugin.json');
       if (!existsSync(manifiesto)) return;
       const publicado = JSON.parse(readFileSync(manifiesto, 'utf8')) as { tags?: Record<string, string> };
       const sinModulo = APP_TAGS.filter((tag) => !publicado.tags?.[tag]);

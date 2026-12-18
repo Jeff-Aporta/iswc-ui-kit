@@ -32,7 +32,7 @@ async function columnas(selector: string): Promise<string[]> {
 }
 
 /** Los tickets de una columna (la comanda, el plato, la cantidad y la nota). */
-async function tickets(selector: string, estacion?: string): Promise<{ orden: string; platos: string; cantidad: string; nota: string; cronometro: string; alerta: string }[]> {
+async function tickets(selector: string, estacion?: string): Promise<{ orden: string; dishes: string; cantidad: string; nota: string; cronometro: string; alerta: string }[]> {
   return pagina!.evaluate(({ sel, est }) => {
     const tablero = document.querySelector(sel) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     const sombra = tablero?.shadowRoot;
@@ -42,7 +42,7 @@ async function tickets(selector: string, estacion?: string): Promise<{ orden: st
     if (!columna) return [];
     return Array.from(columna.querySelectorAll('.ticket')).map((t) => ({
       orden: t.getAttribute('data-order') ?? '',
-      platos: Array.from(t.querySelectorAll('.item-name')).map((n) => n.textContent?.trim() ?? '').join(', '),
+      dishes: Array.from(t.querySelectorAll('.item-name')).map((n) => n.textContent?.trim() ?? '').join(', '),
       cantidad: t.querySelector('.item-quantity')?.textContent?.trim() ?? '',
       nota: t.querySelector('.item-note')?.textContent?.trim() ?? '',
       cronometro: t.querySelector('.stopwatch')?.textContent?.trim() ?? '',
@@ -69,7 +69,7 @@ export default definirPruebas([
       expect('la parrilla tiene tres comandas', lista.length === 3, `tickets=${lista.length}`);
       expect('la comanda retrasada esta en la parrilla', lista.some((t) => t.orden === 'K-1042'), `ordenes=${lista.map((t) => t.orden).join(',')}`);
       const lomo = lista.find((t) => t.orden === 'K-1042');
-      expect('el ticket trae su plato', lomo?.platos.includes('Lomo a la parrilla') ?? false, `platos="${lomo?.platos ?? ''}"`);
+      expect('el ticket trae su plato', lomo?.dishes.includes('Lomo a la parrilla') ?? false, `platos="${lomo?.dishes ?? ''}"`);
       expect('el ticket trae la cantidad', lomo?.cantidad === '2×', `cantidad="${lomo?.cantidad ?? ''}"`);
       expect('el ticket trae la nota de coccion', lomo?.nota.includes('Término medio') ?? false, `nota="${lomo?.nota ?? ''}"`);
     },

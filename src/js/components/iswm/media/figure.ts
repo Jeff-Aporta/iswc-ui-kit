@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/media/figure.md
 import { emitCancelable, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { type FigureFit, type FigureOpenDetail, type FigureVariant, type FigureEventos } from './schemas.ts';
+import { type FigureFit, type FigureOpenDetail, type FigureVariant, type FigureEvents } from './schemas.ts';
 import './theme-img.js';
 import css from 'iswc:css';
 
@@ -50,7 +50,7 @@ const asFit = (v: string | null): FigureFit => (v === 'cover' ? 'cover' : 'conta
 
 class IswcFigure extends IswcElement {
   static override tag = 'iswc-figure';
-  declare static events: FigureEventos;
+  declare static events: FigureEvents;
   static override css = css;
   static override observed = [...OBSERVED];
 

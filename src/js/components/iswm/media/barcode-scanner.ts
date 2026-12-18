@@ -1,7 +1,7 @@
 // @contexto INDICE.md · src/components/media/barcode-scanner.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { type BarcodeDetectorCtor, type DetectedBarcode, type BarcodeScannerEventos } from './schemas.ts';
+import { type BarcodeDetectorCtor, type DetectedBarcode, type BarcodeScannerEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 /**
@@ -43,7 +43,7 @@ function getBarcodeDetector(): BarcodeDetectorCtor | undefined {
 
   class IswcBarcodeScanner extends IswcElement {
     static override tag = 'iswc-barcode-scanner';
-    declare static events: BarcodeScannerEventos;
+    declare static events: BarcodeScannerEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
     static override observed = ['formats', 'disabled'];

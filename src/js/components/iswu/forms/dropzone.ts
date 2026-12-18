@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import css from 'iswc:css';
-import { type DropzoneEventos } from './schemas.ts';
+import { type DropzoneEvents } from './schemas.ts';
 
 /**
  * <iswc-dropzone> — Zona de drop con preview, cola y progreso por archivo.
@@ -47,7 +47,7 @@ type FileRecord = { id: string; file: File; name: string; size: number; type: st
 
   class IswcDropzone extends IswcReactive {
     static override tag = 'iswc-dropzone';
-    declare static events: DropzoneEventos;
+    declare static events: DropzoneEvents;
     static override css = css;
     static override deps = ['iswc-icon', 'iswc-button'];
     static override observed = OBSERVED;
@@ -210,8 +210,8 @@ type FileRecord = { id: string; file: File; name: string; size: number; type: st
           <iswc-icon icon="mdi:close" aria-hidden="true"></iswc-icon>
         </iswc-button>
       `;
-      const delEl = li.querySelector<HTMLElement>('.del');
-      if (delEl) delEl.addEventListener('click', (e: Event) => { e.stopPropagation(); this.removeFile(rec.id); });
+      const ofThe = li.querySelector<HTMLElement>('.del');
+      if (ofThe) ofThe.addEventListener('click', (e: Event) => { e.stopPropagation(); this.removeFile(rec.id); });
       return li;
     }
   }

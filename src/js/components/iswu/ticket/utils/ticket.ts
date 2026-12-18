@@ -5,8 +5,8 @@
  * Los totales del ticket se calculan con los del carrito (la UNICA implementacion de la aritmetica de
  * las lineas): aqui solo se aniaden la propina y el descuento del ticket entero.
  */
-import { calcularTotales } from '../../cart/utils/cart.js';
-import { type EncabezadoTicket, type ItemTicket, type TotalesTicket } from '../schemas.ts';
+import { calculateTotals } from '../../cart/utils/cart.js';
+import { type HeaderTicket, type ItemTicket, type TotalsTicket } from '../schemas.ts';
 
 /** Un numero finito (o cero). */
 function numero(valor: unknown): number {
@@ -23,7 +23,7 @@ function texto(valor: unknown): string {
  * La cabecera que llega sucia, limpia: la nota vacia no es nota, la propina y el descuento no son
  * negativos y los comensales son un entero de cero o mas.
  */
-export function normalizarEncabezado(encabezado: Partial<EncabezadoTicket> | null | undefined): EncabezadoTicket {
+export function normalizeHeader(encabezado: Partial<HeaderTicket> | null | undefined): HeaderTicket {
   const fuente = encabezado && typeof encabezado === 'object' ? encabezado : {};
   const comensales = Math.trunc(numero(fuente.comensales));
   const propina = Math.max(0, numero(fuente.propina));
@@ -46,7 +46,7 @@ export function normalizarEncabezado(encabezado: Partial<EncabezadoTicket> | nul
  * Los ítems que llegan sucios, limpios: sin nombre el ítem no vale (fuera); la cantidad es de una o
  * mas unidades y el precio y el descuento no son negativos.
  */
-export function normalizarItems(items: readonly Partial<ItemTicket>[] | null | undefined): ItemTicket[] {
+export function normalizeItems(items: readonly Partial<ItemTicket>[] | null | undefined): ItemTicket[] {
   const lista = Array.isArray(items) ? items : [];
   const salida: ItemTicket[] = [];
   for (const item of lista) {
@@ -73,15 +73,15 @@ export function normalizarItems(items: readonly Partial<ItemTicket>[] | null | u
  * Los totales del ticket: los del carrito (subtotal, descuentos de los ítems y total) mas la propina y
  * el descuento del ticket entero.
  */
-export function calcularTotalesTicket(
+export function calculateTotalsTicket(
   items: readonly ItemTicket[] | null | undefined,
-  encabezado?: Partial<EncabezadoTicket> | null,
-): TotalesTicket {
+  encabezado?: Partial<HeaderTicket> | null,
+): TotalsTicket {
   const lista = Array.isArray(items) ? items : [];
-  const base = calcularTotales(lista);
+  const base = calculateTotals(lista);
   const propina = Math.max(0, numero(encabezado?.propina));
-  const descuentoTicket = Math.max(0, numero(encabezado?.descuento));
-  const descuento = base.descuento + descuentoTicket;
+  const discountTicket = Math.max(0, numero(encabezado?.descuento));
+  const descuento = base.descuento + discountTicket;
   const subtotal = base.subtotal;
   return {
     subtotal,

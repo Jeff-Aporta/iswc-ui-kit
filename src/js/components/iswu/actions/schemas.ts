@@ -12,7 +12,7 @@ import { z } from 'zod';
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ButtonGroupEventos = { 'iswc-change': { value: string | string[]; values: string[] } };
+export type ButtonGroupEvents = { 'iswc-change': { value: string | string[]; values: string[] } };
 
 /**
  * button.preview.ts — tipos del behavior de `<iswc-button>`.
@@ -34,14 +34,14 @@ export type MountCtx = { /** Contenedor principal del preview. */ main?: HTMLEle
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ButtonEventos = { 'iswc-focus': { originalEvent: Event }; 'iswc-blur': { originalEvent: Event }; 'iswc-click': { originalEvent: Event }; 'iswc-invalid': { originalEvent: Event; validationMessage: string } };
+export type ButtonEvents = { 'iswc-focus': { originalEvent: Event }; 'iswc-blur': { originalEvent: Event }; 'iswc-click': { originalEvent: Event }; 'iswc-invalid': { originalEvent: Event; validationMessage: string } };
 
 /**
  * check-icon-button.schemas.ts — tipos de `<iswc-check-icon-button>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CheckIconButtonEventos = { 'iswc-change': { checked: boolean } };
+export type CheckIconButtonEvents = { 'iswc-change': { checked: boolean } };
 
 /**
  * context-menu.preview.ts — tipos del behavior de `<iswc-context-menu>`.
@@ -62,21 +62,21 @@ export type CustomEventWithDetail<T = unknown> = { detail?: T; };
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ContextMenuEventos = { 'iswc-open': { x: number; y: number }; 'iswc-close': undefined; 'iswc-select': { item: HTMLElement; value: string } };
+export type ContextMenuEvents = { 'iswc-open': { x: number; y: number }; 'iswc-close': undefined; 'iswc-select': { item: HTMLElement; value: string } };
 
 /**
  * copy-button.schemas.ts — tipos de `<iswc-copy-button>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type CopyButtonEventos = { 'iswc-copy': { value: string }; 'iswc-error': undefined };
+export type CopyButtonEvents = { 'iswc-copy': { value: string }; 'iswc-error': undefined };
 
 /**
  * dropdown-item.schemas.ts — tipos de `<iswc-dropdown-item>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DropdownItemEventos = { 'iswc-dropdown-item-select': { item: HTMLElement } };
+export type DropdownItemEvents = { 'iswc-dropdown-item-select': { item: HTMLElement } };
 
 /**
  * dropdown.ts — tipos extraídos de este módulo.
@@ -99,44 +99,44 @@ export type DropdownItemEventos = { 'iswc-dropdown-item-select': { item: HTMLEle
 export type DropdownItemEl = HTMLElement & { /** Item deshabilitado: el dropdown lo salta al navegar con flechas. */ disabled?: boolean; /** Rol del item dentro del menú. */ type?: string; /** Cierra el submenú propio del item (si lo tiene). */ closeSubmenu?: () => void; };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type DropdownEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined; 'iswc-select': { item: DropdownItemEl } };
+export type DropdownEvents = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined; 'iswc-select': { item: DropdownItemEl } };
 
 /**
  * fab.schemas.ts — tipos de `<iswc-fab>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type FabEventos = { 'iswc-fab-click': { originalEvent: Event } };
+export type FabEvents = { 'iswc-fab-click': { originalEvent: Event } };
 
 /**
  * opciones.schemas.ts — tipos de `<iswc-opciones>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type OpcionesEventos = { 'iswc-elegir': { value: string }; 'iswc-abrir': { modo: string }; 'iswc-cerrar': { modo: string } };
+export type OptionsEvents = { 'iswc-elegir': { value: string }; 'iswc-abrir': { modo: string }; 'iswc-cerrar': { modo: string } };
 
 /** Modos de presentación del panel. */
-export type ModoOpciones = 'auto' | 'dropdown' | 'modal' | 'drawer';
+export type ModeOptions = 'auto' | 'dropdown' | 'modal' | 'drawer';
 
 /** Una opción del panel. */
-export type OpcionOpciones = { value: string; label?: string; icon?: string; tono?: string; disabled?: boolean; selected?: boolean; };
+export type OptionOptions = { value: string; label?: string; icon?: string; tono?: string; disabled?: boolean; selected?: boolean; };
 
 /** Opciones de la confirmación (`confirmar`). */
-export type OpcionesConfirmar = { titulo?: string; mensaje?: string; aceptar?: string; cancelar?: string; tono?: string; modo?: ModoOpciones; };
+export type ConfirmOptions = { titulo?: string; mensaje?: string; aceptar?: string; cancelar?: string; tono?: string; modo?: ModeOptions; };
 
 /**
  * share-button.schemas.ts — tipos de `<iswc-share-button>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type ShareButtonEventos = { 'iswc-share': { how: 'shared' | 'copied'; url: string; text: string; title: string }; 'iswc-error': undefined };
+export type ShareButtonEvents = { 'iswc-share': { how: 'shared' | 'copied'; url: string; text: string; title: string }; 'iswc-error': undefined };
 
 /**
  * speed-dial.schemas.ts — tipos de `<iswc-speed-dial>`.
  */
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type SpeedDialEventos = { 'iswc-toggle': { open: boolean }; 'iswc-select': { action: HTMLElement } };
+export type SpeedDialEvents = { 'iswc-toggle': { open: boolean }; 'iswc-select': { action: HTMLElement } };
 
 /**
  * web-share.ts — Zod schemas para los tipos extraídos de este módulo.

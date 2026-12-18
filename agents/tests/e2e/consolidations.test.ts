@@ -15,10 +15,10 @@
  */
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser, type Page } from 'playwright';
-import { lanzarNavegador } from './browser.ts';
-import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/cdn-mirror.ts';
+import { launchBrowser } from './browser.ts';
+import { enrutarCdn, prepareMirror, serveForTheTests } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
-const RAIZ = new URL('../../../', import.meta.url);
+const Root = new URL('../../../', import.meta.url);
 const PAGINA = 'view/consolidations/index.html';
 
 let navegador: Browser | null = null;
@@ -26,14 +26,14 @@ let servidor: { base: string; apagar: () => Promise<void> } | null = null;
 let pagina: Page | null = null;
 
 /** El texto del log de eventos de la pagina. */
-const logDe = async (pag: Page): Promise<string> => (await pag.locator('#log').textContent()) ?? '';
+const logOf = async (pag: Page): Promise<string> => (await pag.locator('#log').textContent()) ?? '';
 
 /** Si la clase del alias hereda de la clase de la pieza canonica (la misma pieza, no una copia). */
-const heredaDe = (pag: Page, alias: string, canonico: string): Promise<boolean> =>
+const inheritsOf = (pag: Page, alias: string, canonico: string): Promise<boolean> =>
   pag.evaluate(([a, c]) => {
-    const claseAlias = customElements.get(a);
-    const claseCanonica = customElements.get(c);
-    return !!claseAlias && !!claseCanonica && claseAlias.prototype instanceof claseCanonica;
+    const classAlias = customElements.get(a);
+    const classCanonical = customElements.get(c);
+    return !!classAlias && !!classCanonical && classAlias.prototype instanceof classCanonical;
   }, [alias, canonico]);
 
 export default definirPruebas([
@@ -50,7 +50,7 @@ export default definirPruebas([
       expect('marca la pagina actual', (actual ?? '').trim() === '3', `actual: ${String(actual)}`);
       await numeros.nth(4).click();
       await pag.waitForTimeout(300);
-      const log = await logDe(pag);
+      const log = await logOf(pag);
       expect('emite iswc-page-change con la pagina 5', log.includes('iswc-page-change {"page":5}'), log);
       const pagina5 = await pag.locator('#pag-numeros').getAttribute('page');
       expect('el atributo page sigue al clic', pagina5 === '5', `page=${String(pagina5)}`);
@@ -66,7 +66,7 @@ export default definirPruebas([
       expect('el resumen dice el rango y el total', /1\D+30\D+106/.test(resumen), `resumen: ${resumen}`);
       const modo = await pag.locator('#pager-alias').getAttribute('mode');
       expect('el alias queda en prev-next', modo === 'prev-next', `mode=${String(modo)}`);
-      const herencia = await heredaDe(pag, 'iswc-pager', 'iswc-pagination');
+      const herencia = await inheritsOf(pag, 'iswc-pager', 'iswc-pagination');
       expect('el alias hereda de la pieza canonica', herencia, 'iswc-pager no hereda de iswc-pagination');
       const titulos = await pag.locator('#pager-alias .title').allTextContents();
       expect('el alias pinta los dos titulos', titulos.join('|') === 'Instalacion|Componentes', titulos.join('|'));
@@ -80,7 +80,7 @@ export default definirPruebas([
       const pag = pagina!;
       await pag.locator('#pag-hoja .side.next').click();
       await pag.waitForTimeout(300);
-      const log = await logDe(pag);
+      const log = await logOf(pag);
       expect('emite iswc-pager-navigate hacia next', log.includes('iswc-pager-navigate {"direction":"next","href":""}'), log);
     },
   },
@@ -102,7 +102,7 @@ export default definirPruebas([
       expect('el alias pinta la barra', alias?.oculto === false && alias.valor === '80', JSON.stringify(alias));
       const forma = await pag.locator('#prog-alias').getAttribute('shape');
       expect('el alias fija la forma bar', forma === 'bar', `shape=${String(forma)}`);
-      const herencia = await heredaDe(pag, 'iswc-progress-bar', 'iswc-progress-ring');
+      const herencia = await inheritsOf(pag, 'iswc-progress-bar', 'iswc-progress-ring');
       expect('el alias hereda de la pieza canonica', herencia, 'iswc-progress-bar no hereda de iswc-progress-ring');
     },
   },
@@ -114,11 +114,11 @@ export default definirPruebas([
       const pag = pagina!;
       const iniciales = await pag.locator('#avatar').evaluate((el) => el.shadowRoot?.querySelector('[part="initials"]')?.textContent ?? '');
       expect('el avatar pinta las iniciales del nombre', iniciales.trim() === 'AR', `iniciales: ${iniciales}`);
-      const interno = await pag.locator('#persona').evaluate((el) => {
+      const internal = await pag.locator('#persona').evaluate((el) => {
         const av = el.shadowRoot?.querySelector('iswc-avatar');
         return av ? (av.shadowRoot?.querySelector('[part="initials"]')?.textContent ?? '') : null;
       });
-      expect('la persona monta el avatar con las mismas iniciales', interno?.trim() === 'AR', `interno: ${String(interno)}`);
+      expect('la persona monta el avatar con las mismas iniciales', internal?.trim() === 'AR', `interno: ${String(internal)}`);
     },
   },
   {
@@ -164,19 +164,19 @@ export default definirPruebas([
 ], {
   antes: async () => {
     // Servidor PROPIO (puerto libre): el del gate puede ser el de otro agente en la misma maquina.
-    const espejo = await prepararEspejo();
+    const espejo = await prepareMirror();
     const ac = new AbortController();
-    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, servirParaLasPruebas(espejo, RAIZ.pathname));
+    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, serveForTheTests(espejo, Root.pathname));
     const base = `http://127.0.0.1:${srv.addr.port}/`;
     servidor = { base, apagar: async () => { ac.abort(); await srv.finished.catch(() => {}); } };
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     pagina = await navegador.newPage();
     if (espejo) await enrutarCdn(pagina, espejo, base);
-    const fallos: string[] = [];
-    pagina.on('pageerror', (e) => fallos.push(`pageerror: ${e.message}`));
+    const failures: string[] = [];
+    pagina.on('pageerror', (e) => failures.push(`pageerror: ${e.message}`));
     await pagina.goto(new URL(PAGINA, base).href, { waitUntil: 'load' });
     await pagina.waitForSelector('html[data-consolidaciones-listo]', { timeout: 30000 });
-    if (fallos.length) throw new Error(fallos.join(' | '));
+    if (failures.length) throw new Error(failures.join(' | '));
   },
   despues: async () => {
     await navegador?.close();

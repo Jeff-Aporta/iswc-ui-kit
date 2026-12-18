@@ -11,23 +11,23 @@
  */
 
 /** Los estados de conexion que el indicador entiende. */
-export const ESTADOS_CONEXION = ['online', 'offline', 'forced'] as const;
+export const STATES_CONNECTION = ['online', 'offline', 'forced'] as const;
 
 /** Un estado de conexion. */
-export type EstadoConexion = (typeof ESTADOS_CONEXION)[number];
+export type ConnectionState = (typeof STATES_CONNECTION)[number];
 
 /** Los estados en los que NO hay conexion (la caida y el modo avion). */
-export const ESTADOS_SIN_CONEXION: readonly EstadoConexion[] = ['offline', 'forced'];
+export const STATES_WITHOUT_CONNECTION: readonly ConnectionState[] = ['offline', 'forced'];
 
 /** El icono de cada estado (los iconos del set `mdi` que publica la app). */
-export const ICONOS_CONEXION: Record<EstadoConexion, string> = {
+export const ICONS_CONNECTION: Record<ConnectionState, string> = {
   online: 'mdi:check-circle-outline',
   offline: 'mdi:alert-circle-outline',
   forced: 'mdi:airplane',
 };
 
 /** Los alias en espanol que tambien se aceptan (la app y el catalogo los usan). */
-const ALIAS: Record<string, EstadoConexion> = {
+const ALIAS: Record<string, ConnectionState> = {
   online: 'online',
   'en linea': 'online',
   'en línea': 'online',
@@ -47,15 +47,15 @@ const ALIAS: Record<string, EstadoConexion> = {
 };
 
 /** El estado canonico de un valor (lo que no se conoce es `online`). */
-export function normalizarEstado(valor: unknown): EstadoConexion {
+export function normalizeState(valor: unknown): ConnectionState {
   const texto = String(valor ?? '').trim().toLowerCase();
   if (!texto) return 'online';
   return ALIAS[texto] ?? 'online';
 }
 
 /** `true` cuando el estado es uno de los que NO tienen conexion. */
-export function sinConexion(estado: EstadoConexion): boolean {
-  return ESTADOS_SIN_CONEXION.includes(estado);
+export function withoutConnection(estado: ConnectionState): boolean {
+  return STATES_WITHOUT_CONNECTION.includes(estado);
 }
 
 /**
@@ -64,13 +64,13 @@ export function sinConexion(estado: EstadoConexion): boolean {
  * Sin conexion pero sin nada pendiente NO hay riesgo (no se pierde nada); con el modo avion SIEMPRE hay
  * riesgo (la app no va a sincronizar sola).
  */
-export function hayRiesgo(estado: EstadoConexion, pendientes: number): boolean {
-  if (!sinConexion(estado)) return false;
+export function hasRisk(estado: ConnectionState, pendientes: number): boolean {
+  if (!withoutConnection(estado)) return false;
   if (estado === 'forced') return true;
   return pendientes > 0;
 }
 
 /** El icono de un estado (el que se pinta en la pastilla). */
-export function iconoDeEstado(estado: EstadoConexion): string {
-  return ICONOS_CONEXION[estado] ?? ICONOS_CONEXION.online;
+export function StateIcon(estado: ConnectionState): string {
+  return ICONS_CONNECTION[estado] ?? ICONS_CONNECTION.online;
 }

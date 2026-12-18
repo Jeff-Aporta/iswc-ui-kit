@@ -20,7 +20,7 @@ let bloqueos = 0;
 let overflowPrevio = '';
 
 /** Bloquea (o libera) el scroll del documento. Es un contador: el scroll vuelve al cerrar el último. */
-export function bloquearScroll(bloquear: boolean): void {
+export function blockScroll(bloquear: boolean): void {
   if (typeof document === 'undefined') return;
   if (bloquear) {
     if (bloqueos === 0) {

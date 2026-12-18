@@ -43,9 +43,9 @@ import css from 'iswc:css';
         + '<span part="divider" class="divider fin" aria-hidden="true" hidden></span>';
       const slot = shadow.querySelector('slot')!;
       slot.addEventListener('slotchange', () => {
-        const conTexto = slot.assignedNodes().some((n) => (n.textContent ?? '').trim());
-        shadow.querySelector<HTMLElement>('.rotulo')!.hidden = !conTexto;
-        shadow.querySelector<HTMLElement>('.fin')!.hidden = !conTexto;
+        const withText = slot.assignedNodes().some((n) => (n.textContent ?? '').trim());
+        shadow.querySelector<HTMLElement>('.rotulo')!.hidden = !withText;
+        shadow.querySelector<HTMLElement>('.fin')!.hidden = !withText;
       });
     }
 

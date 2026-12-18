@@ -2,7 +2,7 @@
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcDespachador } from './utils/dispatcher.js';
 import css from 'iswc:css';
-import { type FileViewEventos } from './schemas.ts';
+import { type FileViewEvents } from './schemas.ts';
 
 (() => {
   /**
@@ -14,7 +14,7 @@ import { type FileViewEventos } from './schemas.ts';
    */
   class IswcFileView extends IswcDespachador {
     static override tag = 'iswc-file-view';
-    declare static events: FileViewEventos;
+    declare static events: FileViewEvents;
     static override css = css;
     static override modo: 'view' | 'edit' = 'view';
   }

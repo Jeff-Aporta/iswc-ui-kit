@@ -66,7 +66,7 @@ async function totales(selector: string): Promise<{ subtotal: string; impuesto: 
 }
 
 /** El texto de una parte del shadow (por su clase). */
-async function textoDe(selector: string, clase: string): Promise<string> {
+async function textOf(selector: string, clase: string): Promise<string> {
   return pagina!.evaluate(([sel, cls]) => {
     const el = document.querySelector(sel as string) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     return el?.shadowRoot?.querySelector(cls as string)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
@@ -125,7 +125,7 @@ export default definirPruebas([
       const codigo = await qr('#principal');
       expect('el QR codifica el XML del documento', codigo.valor === 'https://ejemplo.test/xml/F-001.xml', `valor="${codigo.valor}"`);
       expect('el QR dibuja su SVG', codigo.svg === true, 'svg');
-      const caption = await textoDe('#principal', '.qr-caption');
+      const caption = await textOf('#principal', '.qr-caption');
       expect('el CUFE va escrito bajo el QR', caption.includes('CUFE-1234-ABCD-5678'), `caption="${caption}"`);
     },
   },
@@ -133,7 +133,7 @@ export default definirPruebas([
     nombre: 'W-FDVE-04 el boton de imprimir avisa (y el documento se puede reimprimir)',
     categoria: 'what',
     async correr({ expect }) {
-      const pulsar = async () => {
+      const press = async () => {
         await pagina!.evaluate(() => {
           const el = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
           const boton = el?.shadowRoot?.querySelector('.imprimir') as HTMLButtonElement | null;
@@ -141,10 +141,10 @@ export default definirPruebas([
         });
         await pagina!.waitForTimeout(300);
       };
-      await pulsar();
+      await press();
       let log = await registro();
       expect('el registro anota la impresion', log.some((linea) => linea.includes('imprime: F-001')), `log="${log.join(' | ')}"`);
-      await pulsar();
+      await press();
       log = await registro();
       expect('el documento se puede reimprimir', log.filter((linea) => linea.includes('imprime: F-001')).length === 2, `log="${log.join(' | ')}"`);
     },
@@ -156,9 +156,9 @@ export default definirPruebas([
       const anulado = await hoja('#anulado');
       expect('el folio es el del documento anulado', anulado.folio === 'F-002', `folio="${anulado.folio}"`);
       expect('el estado es anulado', anulado.estado === 'anulado', `estado="${anulado.estado}"`);
-      const aviso = await textoDe('#anulado', '.aviso');
+      const aviso = await textOf('#anulado', '.aviso');
       expect('el aviso dice que esta anulado', aviso.includes('anulado'), `aviso="${aviso}"`);
-      const vacio = await textoDe('#vacio', '.vacio');
+      const vacio = await textOf('#vacio', '.vacio');
       expect('el documento que no hay avisa', vacio.includes('No hay documento fiscal'), `vacio="${vacio}"`);
     },
   },

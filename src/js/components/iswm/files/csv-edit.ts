@@ -3,16 +3,16 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { loadText, resolveFileSource } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
+import { paintState, syncHeight } from './utils/file-state.js';
 import { parseCsv, toCsv } from './utils/csv-parse.js';
 import css from 'iswc:css';
-import { type CsvEditEventos } from './schemas.ts';
+import { type CsvEditEvents } from './schemas.ts';
 
 (() => {
   const OBSERVED = ['src', 'content', 'height'];
   class IswcCsvEdit extends IswcElement {
     static override tag = 'iswc-csv-edit';
-    declare static events: CsvEditEventos;
+    declare static events: CsvEditEvents;
     static override css = css;
     static override deps = ['iswc-button', 'iswc-icon'];
     static override observed = OBSERVED;
@@ -26,7 +26,7 @@ import { type CsvEditEventos } from './schemas.ts';
       shadow.innerHTML = `
         <div class="root" part="root">
           <div class="toolbar" part="toolbar">
-            <iswc-button part="add-row" data-accion="fila" variant="text" color="text"><iswc-icon slot="start" icon="mdi:table-row-plus-after" aria-hidden="true"></iswc-icon>Fila</iswc-button>
+            <iswc-button part="add-row" data-accion="fila" variant="text" color="text"><iswc-icon slot="start" icon="mdi:table-row-plus-after" aria-hidden="true"></iswc-icon>Row</iswc-button>
             <iswc-button part="add-column" data-accion="columna" variant="text" color="text"><iswc-icon slot="start" icon="mdi:table-column-plus-after" aria-hidden="true"></iswc-icon>Columna</iswc-button>
             <iswc-button part="remove-row" data-accion="quitar-fila" variant="text" color="text" aria-label="Quitar la última fila" title="Quitar la última fila"><iswc-icon slot="start" icon="mdi:table-row-remove" aria-hidden="true"></iswc-icon></iswc-button>
             <iswc-button part="remove-column" data-accion="quitar-columna" variant="text" color="text" aria-label="Quitar la última columna" title="Quitar la última columna"><iswc-icon slot="start" icon="mdi:table-column-remove" aria-hidden="true"></iswc-icon></iswc-button>
@@ -53,9 +53,9 @@ import { type CsvEditEventos } from './schemas.ts';
       });
     }
 
-    override onConnected() { sincronizarAlto(this); this.#reload(); }
+    override onConnected() { syncHeight(this); this.#reload(); }
     override onAttributeChanged(name: string) {
-      if (name === 'height') { sincronizarAlto(this); return; }
+      if (name === 'height') { syncHeight(this); return; }
       if (name === 'content' && this.content === (this.getAttribute('content') ?? '')) return;
       this.#reload();
     }
@@ -93,7 +93,7 @@ import { type CsvEditEventos } from './schemas.ts';
 
     #paint() {
       if (!this.#rows.length) {
-        pintarEstado(this.#stage, 'CSV vacío');
+        paintState(this.#stage, 'CSV vacío');
         return;
       }
       this.#stage.innerHTML = `<table class="csv" part="table"><tbody>${
@@ -122,7 +122,7 @@ import { type CsvEditEventos } from './schemas.ts';
         emit(this, 'iswc-load', { rows: this.#rows.length });
       } catch (e) {
         if (gen !== this.#gen) return;
-        pintarEstado(this.#stage, 'No se pudo cargar el CSV', 'error');
+        paintState(this.#stage, 'No se pudo cargar el CSV', 'error');
         emit(this, 'iswc-error', { reason: (e as { reason?: string })?.reason || 'fetch' });
       }
     }

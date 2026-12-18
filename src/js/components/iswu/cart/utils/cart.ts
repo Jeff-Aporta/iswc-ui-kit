@@ -5,7 +5,7 @@
  * Es la UNICA implementación de estas reglas: el componente las usa y las pruebas las comprueban
  * sin necesidad de un navegador.
  */
-import { type LineaCarrito, type TotalesCarrito } from '../schemas.ts';
+import { type CartLine, type CartTotals } from '../schemas.ts';
 
 /** Un número finito (o cero). */
 function numero(valor: unknown): number {
@@ -14,7 +14,7 @@ function numero(valor: unknown): number {
 }
 
 /** Una cantidad entera de una o más unidades. */
-function cantidadValida(valor: unknown): number {
+function quantityValid(valor: unknown): number {
   const n = Math.trunc(numero(valor));
   return n > 0 ? n : 1;
 }
@@ -23,7 +23,7 @@ function cantidadValida(valor: unknown): number {
  * Una línea con sus valores en forma: la que llega sucia (sin nombre, con la cantidad en cero o con el
  * precio en NaN) se limpia. Si no tiene nombre, la línea no vale (`null`).
  */
-export function normalizarLinea(linea: Partial<LineaCarrito> | null | undefined, indice = 0): LineaCarrito | null {
+export function normalizeLine(linea: Partial<CartLine> | null | undefined, indice = 0): CartLine | null {
   if (!linea || typeof linea !== 'object') return null;
   const nombre = String(linea.nombre ?? '').trim();
   if (!nombre) return null;
@@ -36,7 +36,7 @@ export function normalizarLinea(linea: Partial<LineaCarrito> | null | undefined,
     productoId: productoId || undefined,
     nombre,
     precio: Math.max(0, numero(linea.precio)),
-    cantidad: cantidadValida(linea.cantidad),
+    cantidad: quantityValid(linea.cantidad),
     nota: nota || undefined,
     descuento: descuento || undefined,
     moneda: moneda || undefined,
@@ -44,41 +44,41 @@ export function normalizarLinea(linea: Partial<LineaCarrito> | null | undefined,
 }
 
 /** Las líneas que llegan, ya en forma (las que no valen, fuera). */
-export function normalizarLineas(lineas: readonly Partial<LineaCarrito>[] | null | undefined): LineaCarrito[] {
+export function normalizeLines(lineas: readonly Partial<CartLine>[] | null | undefined): CartLine[] {
   const lista = Array.isArray(lineas) ? lineas : [];
-  const salida: LineaCarrito[] = [];
+  const salida: CartLine[] = [];
   for (const linea of lista) {
-    const limpia = normalizarLinea(linea, salida.length);
+    const limpia = normalizeLine(linea, salida.length);
     if (limpia) salida.push(limpia);
   }
   return salida;
 }
 
 /** El importe de una línea antes del descuento (el precio por la cantidad). */
-export function brutoLinea(linea: LineaCarrito): number {
-  return numero(linea.precio) * cantidadValida(linea.cantidad);
+export function grossLine(linea: CartLine): number {
+  return numero(linea.precio) * quantityValid(linea.cantidad);
 }
 
 /** El descuento de una línea, nunca mayor que el importe de la línea. */
-export function descuentoDeLinea(linea: LineaCarrito): number {
-  return Math.min(Math.max(0, numero(linea.descuento)), brutoLinea(linea));
+export function LineDiscount(linea: CartLine): number {
+  return Math.min(Math.max(0, numero(linea.descuento)), grossLine(linea));
 }
 
 /** El importe de una línea (el bruto menos su descuento). */
-export function importeDeLinea(linea: LineaCarrito): number {
-  return brutoLinea(linea) - descuentoDeLinea(linea);
+export function LineAmount(linea: CartLine): number {
+  return grossLine(linea) - LineDiscount(linea);
 }
 
 /** Los totales del carrito: el subtotal (antes de descuentos), el descuento y el total. */
-export function calcularTotales(lineas: readonly LineaCarrito[] | null | undefined): TotalesCarrito {
+export function calculateTotals(lineas: readonly CartLine[] | null | undefined): CartTotals {
   const lista = Array.isArray(lineas) ? lineas : [];
   let subtotal = 0;
   let descuento = 0;
   let articulos = 0;
   for (const linea of lista) {
-    subtotal += brutoLinea(linea);
-    descuento += descuentoDeLinea(linea);
-    articulos += cantidadValida(linea.cantidad);
+    subtotal += grossLine(linea);
+    descuento += LineDiscount(linea);
+    articulos += quantityValid(linea.cantidad);
   }
   return {
     subtotal,
@@ -93,7 +93,7 @@ export function calcularTotales(lineas: readonly LineaCarrito[] | null | undefin
  * Las líneas con una línea nueva dentro: si el producto ya está en el carrito, la cantidad se suma a
  * la línea que ya había (y se queda su nota); si no, la línea nueva entra al final.
  */
-export function unirLinea(lineas: readonly LineaCarrito[], nueva: LineaCarrito): LineaCarrito[] {
+export function joinLine(lineas: readonly CartLine[], nueva: CartLine): CartLine[] {
   const salida = lineas.map((linea) => ({ ...linea }));
   if (nueva.productoId) {
     const indice = salida.findIndex((linea) => linea.productoId === nueva.productoId);

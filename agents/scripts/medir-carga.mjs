@@ -21,9 +21,9 @@ import { writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
-import { esTexto, ficheroDelEspejo, prepararEspejo, reescribirCdn, tipoDe } from './gate/e2e/cdn-mirror.ts';
+import { isText, MirrorFile, prepareMirror, reescribirCdn, typeOf } from './gate/e2e/cdn-mirror.ts';
 
-const RAIZ = resolve(import.meta.dirname, '..', '..');
+const Root = resolve(import.meta.dirname, '..', '..');
 
 /** Opciones desde argv (`--clave=valor` o `--bandera`). */
 function opcionesDeArgv(argv) {
@@ -42,11 +42,11 @@ const esperas = Number(opc.espera ?? 3000);
 const corridas = Math.max(1, Number(opc.corridas ?? 1));
 
 /** Marca el instante en que la pagina dice «lista» (`data-app-ready` en el `<html>`). */
-const ESPIA_HITO = () => {
-  window.__hito = 0;
+const SPY_MILESTONE = () => {
+  window.__milestone = 0;
   const mirar = () => {
     if (document.documentElement && document.documentElement.hasAttribute('data-app-ready')) {
-      window.__hito = performance.now();
+      window.__milestone = performance.now();
       window.clearInterval(window.__ticker);
       return true;
     }
@@ -61,24 +61,24 @@ const ESPIA_HITO = () => {
  * Pages): sin eso, la visita «caliente» no seria el cache del navegador.
  */
 async function servir() {
-  const espejo = await prepararEspejo();
+  const espejo = await prepareMirror();
   if (espejo) console.log(`[medir] espejo local del CDN (${espejo.bases.length} bases)`);
   const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1');
-    const local = espejo ? ficheroDelEspejo(espejo, url.pathname) : null;
+    const local = espejo ? MirrorFile(espejo, url.pathname) : null;
     let cuerpo;
     let tipo;
     if (local) {
-      tipo = tipoDe(local);
-      cuerpo = esTexto(local) ? new TextEncoder().encode(reescribirCdn(await Deno.readTextFile(local))) : await Deno.readFile(local);
+      tipo = typeOf(local);
+      cuerpo = isText(local) ? new TextEncoder().encode(reescribirCdn(await Deno.readTextFile(local))) : await Deno.readFile(local);
     } else {
-      const ruta = join(RAIZ, decodeURIComponent(url.pathname));
+      const ruta = join(Root, decodeURIComponent(url.pathname));
       if (!existsSync(ruta) || !statSync(ruta).isFile) {
         res.writeHead(404, { 'content-type': 'text/plain' });
         res.end('no encontrado');
         return;
       }
-      tipo = tipoDe(ruta);
+      tipo = typeOf(ruta);
       cuerpo = /\.(html|mjs|js|css|json)$/.test(ruta)
         ? new TextEncoder().encode(reescribirCdn(await Deno.readTextFile(ruta)))
         : await Deno.readFile(ruta);
@@ -96,19 +96,19 @@ async function servir() {
 
 /** Una visita: mide la cascada de carga desde el hito de «lista». */
 async function medir(url, contexto, cache) {
-  const peticiones = [];
-  const fallos = [];
+  const requests = [];
+  const failures = [];
   const paginaPlay = await contexto.newPage();
-  await paginaPlay.addInitScript(ESPIA_HITO);
-  paginaPlay.on('request', (req) => peticiones.push({ url: req.url(), tipo: req.resourceType() }));
-  paginaPlay.on('requestfailed', (req) => fallos.push(req.url()));
+  await paginaPlay.addInitScript(SPY_MILESTONE);
+  paginaPlay.on('request', (req) => requests.push({ url: req.url(), tipo: req.resourceType() }));
+  paginaPlay.on('requestfailed', (req) => failures.push(req.url()));
   await paginaPlay.goto(url, { waitUntil: 'load' });
   await paginaPlay.waitForFunction(() => document.documentElement.hasAttribute('data-app-ready'), null, { timeout: 30_000 });
-  const hito = await paginaPlay.evaluate(() => {
+  const milestone = await paginaPlay.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0];
     const pintado = performance.getEntriesByType('paint').find((p) => p.name === 'first-contentful-paint');
     return {
-      hito: window.__hito || 0,
+      milestone: window.__milestone || 0,
       dcl: nav ? nav.domContentLoadedEventEnd : 0,
       fcp: pintado ? pintado.startTime : 0,
     };
@@ -133,25 +133,25 @@ async function medir(url, contexto, cache) {
       cls: Math.round(cls * 1000) / 1000,
     };
   }, esperas);
-  const recursos = await paginaPlay.evaluate(() => performance.getEntriesByType('resource').map((r) => ({
+  const resources = await paginaPlay.evaluate(() => performance.getEntriesByType('resource').map((r) => ({
     tipo: r.initiatorType,
     transferido: r.transferSize,
     decodificado: r.decodedBodySize,
   })));
-  const tipos = {};
-  for (const p of peticiones) tipos[p.tipo] = (tipos[p.tipo] ?? 0) + 1;
-  const transferido = recursos.reduce((a, r) => a + (r.transferido || 0), 0);
-  const decodificado = recursos.reduce((a, r) => a + (r.decodificado || 0), 0);
+  const types = {};
+  for (const p of requests) types[p.tipo] = (types[p.tipo] ?? 0) + 1;
+  const transferido = resources.reduce((a, r) => a + (r.transferido || 0), 0);
+  const decodificado = resources.reduce((a, r) => a + (r.decodificado || 0), 0);
   await paginaPlay.close();
   return {
     cache,
-    peticiones: peticiones.length,
-    recursos: recursos.length,
+    requests: requests.length,
+    resources: resources.length,
     transferido,
     decodificado,
-    fallos: fallos.length,
-    tipos,
-    ...hito,
+    failures: failures.length,
+    types,
+    ...milestone,
     ...vitals,
   };
 }
@@ -178,24 +178,24 @@ try {
 
 const linea = (r) => ({
   cache: r.cache,
-  peticiones: r.peticiones,
-  recursos: r.recursos,
+  requests: r.requests,
+  resources: r.resources,
   transferido: r.transferido,
   decodificado: r.decodificado,
-  fallos: r.fallos,
+  failures: r.failures,
   dcl: Math.round(r.dcl),
-  hito: Math.round(r.hito),
+  milestone: Math.round(r.milestone),
   fcp: Math.round(r.fcp),
   lcp: r.lcp,
   cls: r.cls,
   longTasks: r.longTasks,
   msLongTasks: r.msLongTasks,
-  tipos: r.tipos,
+  types: r.types,
 });
 const salida = resumen.map(linea);
 console.log(`[medir] ${pagina} (${base})`);
 for (const r of salida) {
-  console.log(`  ${r.cache.padEnd(8)} peticiones=${r.peticiones} recursos=${r.recursos} transferido=${(r.transferido / 1024).toFixed(1)}KB decodificado=${(r.decodificado / 1024).toFixed(1)}KB fallos=${r.fallos} dcl=${r.dcl}ms hito=${r.hito}ms fcp=${r.fcp}ms lcp=${r.lcp}ms cls=${r.cls} longTasks=${r.longTasks} (${r.msLongTasks}ms) tipos=${JSON.stringify(r.tipos)}`);
+  console.log(`  ${r.cache.padEnd(8)} peticiones=${r.requests} recursos=${r.resources} transferido=${(r.transferido / 1024).toFixed(1)}KB decodificado=${(r.decodificado / 1024).toFixed(1)}KB fallos=${r.failures} dcl=${r.dcl}ms hito=${r.milestone}ms fcp=${r.fcp}ms lcp=${r.lcp}ms cls=${r.cls} longTasks=${r.longTasks} (${r.msLongTasks}ms) tipos=${JSON.stringify(r.types)}`);
 }
 if (opc.json) {
   writeFileSync(String(opc.json), `${JSON.stringify({ pagina, url, salida }, null, 2)}\n`);

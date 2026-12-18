@@ -47,14 +47,14 @@ async function metodos(selector = '#principal'): Promise<{ id: string; nombre: s
 }
 
 /** Espera a que la hoja termine de pintarse. */
-async function esperarPintado(): Promise<void> {
+async function waitPainted(): Promise<void> {
   await pagina!.evaluate(() => (document.querySelector('#principal') as unknown as { actualizacionCompleta: Promise<boolean> }).actualizacionCompleta);
 }
 
 /** Vuelve a dejar la hoja como estaba (el principio de cada prueba). */
 async function reiniciar(): Promise<void> {
   await pagina!.evaluate(() => (globalThis as unknown as { reiniciarCobro: () => Promise<void> }).reiniciarCobro());
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Elige una forma de pago (pulsa su radio). */
@@ -64,19 +64,19 @@ async function elegirMetodo(id: string): Promise<void> {
     const radio = hoja?.shadowRoot?.querySelector(`.metodo-radio[value="${valor}"]`) as HTMLInputElement | null;
     radio?.click();
   }, id);
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Escribe el descuento en el campo de importe (como la persona). */
-async function aplicarDescuento(monto: string): Promise<void> {
+async function applyDiscount(monto: string): Promise<void> {
   await pagina!.locator('#principal iswc-money-input input').first().fill(monto);
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Elige el primer porcentaje que sugiere el campo de propina (10 %). */
 async function elegirPropina(): Promise<void> {
   await pagina!.locator('#principal iswc-tips-input .sugerencia').first().click();
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** Cobra (pulsa el botón de pagar). */
@@ -86,17 +86,17 @@ async function pagar(): Promise<void> {
     const boton = hoja?.shadowRoot?.querySelector('[part="pagar"]') as HTMLButtonElement | null;
     boton?.click();
   });
-  await esperarPintado();
+  await waitPainted();
 }
 
 /** El último cambio que avisó la hoja. */
-async function ultimoCambio(): Promise<{ accion: string; resumen: { total: number } } | null> {
-  return pagina!.evaluate(() => (window as unknown as { ultimoCambio?: { accion: string; resumen: { total: number } } }).ultimoCambio ?? null);
+async function lastChange(): Promise<{ accion: string; resumen: { total: number } } | null> {
+  return pagina!.evaluate(() => (window as unknown as { lastChange?: { accion: string; resumen: { total: number } } }).lastChange ?? null);
 }
 
 /** El último pago que avisó la hoja. */
-async function ultimoPago(): Promise<{ total: number; metodo: string; metodoNombre: string } | null> {
-  return pagina!.evaluate(() => (window as unknown as { ultimoPago?: { total: number; metodo: string; metodoNombre: string } }).ultimoPago ?? null);
+async function ultimoPago(): Promise<{ total: number; metodo: string; methodName: string } | null> {
+  return pagina!.evaluate(() => (window as unknown as { ultimoPago?: { total: number; metodo: string; methodName: string } }).ultimoPago ?? null);
 }
 
 /** `true` cuando el importe trae el numero (con o sin separador de miles). */
@@ -128,7 +128,7 @@ export default definirPruebas([
       const formas = await metodos();
       expect('la forma de pago elegida cambia', formas.find((m) => m.id === 'tarjeta')?.elegida === true, JSON.stringify(formas));
       expect('la anterior deja de estar elegida', formas.find((m) => m.id === 'efectivo')?.elegida === false, JSON.stringify(formas));
-      const cambio = await ultimoCambio();
+      const cambio = await lastChange();
       expect('la hoja avisa del cambio', cambio?.accion === 'metodo', `cambio=${JSON.stringify(cambio)}`);
       const guardada = await pagina!.evaluate(() => (globalThis as unknown as { leerCobro: () => Promise<Record<string, unknown>[]> }).leerCobro());
       expect('la forma de pago se guarda en la base de datos del navegador', guardada[0]?.['metodo'] === 'tarjeta', `fila=${JSON.stringify(guardada[0] ?? {})}`);
@@ -139,15 +139,15 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       await reiniciar();
-      await aplicarDescuento('10000');
-      const conDescuento = await resumen();
-      expect('el descuento se ve en el resumen', traeNumero(conDescuento.descuento, 10000), `descuento="${conDescuento.descuento}"`);
-      expect('el total baja en el descuento', traeNumero(conDescuento.total, 115000), `total="${conDescuento.total}"`);
+      await applyDiscount('10000');
+      const withDiscount = await resumen();
+      expect('el descuento se ve en el resumen', traeNumero(withDiscount.descuento, 10000), `descuento="${withDiscount.descuento}"`);
+      expect('el total baja en el descuento', traeNumero(withDiscount.total, 115000), `total="${withDiscount.total}"`);
       await elegirPropina();
       const conPropina = await resumen();
       expect('la propina por porcentaje se ve en el resumen', traeNumero(conPropina.propina, 11500), `propina="${conPropina.propina}"`);
       expect('el total sube en la propina', traeNumero(conPropina.total, 126500), `total="${conPropina.total}"`);
-      const cambio = await ultimoCambio();
+      const cambio = await lastChange();
       expect('la hoja avisa del cambio', cambio?.accion === 'propina', `cambio=${JSON.stringify(cambio)}`);
       expect('el aviso trae el total', cambio?.resumen.total === 126500, `cambio=${JSON.stringify(cambio)}`);
     },
@@ -163,7 +163,7 @@ export default definirPruebas([
       expect('cobrar avisa con el pago', cobro != null, 'no aviso');
       expect('el pago trae el total', cobro?.total === 125000, `pago=${JSON.stringify(cobro)}`);
       expect('el pago trae la forma de pago', cobro?.metodo === 'transferencia', `pago=${JSON.stringify(cobro)}`);
-      expect('el pago trae el nombre de la forma de pago', cobro?.metodoNombre === 'Transferencia', `pago=${JSON.stringify(cobro)}`);
+      expect('el pago trae el nombre de la forma de pago', cobro?.methodName === 'Transferencia', `pago=${JSON.stringify(cobro)}`);
 
       const soloLectura = await pagina!.evaluate(() => {
         const hoja = document.querySelector('#lectura') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
@@ -190,7 +190,7 @@ export default definirPruebas([
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await pagina.waitForFunction(() => document.documentElement.hasAttribute('data-checkout-sheet-ready'), null, { timeout: 20_000 });
     await pagina.waitForFunction(() => !!customElements.get('iswc-money-input') && !!customElements.get('iswc-tips-input'), null, { timeout: 20_000 });
-    await esperarPintado();
+    await waitPainted();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

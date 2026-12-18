@@ -13,16 +13,16 @@
  *
  * El motor se carga LAZILY (import dinámico): un QR de contenido libre no pide el DER.
  */
-import { motorDer, type MotorDer } from '../../../../base/der-browser.js';
+import { engineDer, type EngineDer } from '../../../../base/der-browser.js';
 
 /** La tabla donde vive cada modo del QR. */
 export type TablaQr = 'mesas' | 'cajas';
 
 /** Una fila de la base de datos del navegador: la mesa o la caja del QR. */
-export type RegistroQr = { id: string; etiqueta?: string; url?: string; caduca?: number; revocado?: number; };
+export type RegistryQr = { id: string; etiqueta?: string; url?: string; caduca?: number; revocado?: number; };
 
 /** Las columnas de la fila (las mismas en las dos tablas). */
-const COLUMNAS = {
+const Columns = {
   id: { type: 'string', pk: true, length: 40 },
   etiqueta: { type: 'string', length: 60 },
   url: { type: 'string', length: 200 },
@@ -31,29 +31,29 @@ const COLUMNAS = {
 };
 
 /** Las entidades DER de las mesas y de las cajas. */
-export const ENTIDADES = [
-  { plural: 'mesas', singular: 'mesa', schema: { columns: { ...COLUMNAS } } },
-  { plural: 'cajas', singular: 'caja', schema: { columns: { ...COLUMNAS } } },
+export const Entities = [
+  { plural: 'mesas', singular: 'mesa', schema: { columns: { ...Columns } } },
+  { plural: 'cajas', singular: 'caja', schema: { columns: { ...Columns } } },
 ];
 
 /** El motor de DER de una base de datos (lo abre la primera vez; el motor es el compartido del plugin). */
-export function motor(base: string): Promise<MotorDer> {
-  return motorDer(base || 'iswc-qrcode', ENTIDADES);
+export function motor(base: string): Promise<EngineDer> {
+  return engineDer(base || 'iswc-qrcode', Entities);
 }
 
 /** Lee la mesa o la caja del QR (`null` si no hay fila con ese código). */
-export async function leerRegistro(base: string, tabla: TablaQr, codigo: string): Promise<RegistroQr | null> {
+export async function readRegistry(base: string, tabla: TablaQr, codigo: string): Promise<RegistryQr | null> {
   if (!codigo) return null;
   const m = await motor(base);
   const fila = await m.obtener(tabla, codigo);
-  return (fila as RegistroQr | null) ?? null;
+  return (fila as RegistryQr | null) ?? null;
 }
 
 /**
  * Revoca (o restaura) el QR de una mesa o de una caja: deja la fila en la base de datos del navegador
  * con `revocado` a 1 (o a 0). Si la fila no existe, se crea con los datos que se le pasan.
  */
-export async function guardarRevocacion(
+export async function saveRevocation(
   base: string,
   tabla: TablaQr,
   codigo: string,

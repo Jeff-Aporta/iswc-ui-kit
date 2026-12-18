@@ -36,7 +36,7 @@ import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import './video.js';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
-import { type IswcVideo, type VideoList, type MediaObsBag, type ActivateOptions, type ApplyActiveOptions, type VideoPlaylistEventos } from './schemas.ts';
+import { type IswcVideo, type VideoList, type MediaObsBag, type ActivateOptions, type ApplyActiveOptions, type VideoPlaylistEvents } from './schemas.ts';
 import css from 'iswc:css';
 
 // Tipo mínimo del <iswc-video> hijo. Sólo accedemos a `media`, `play`, `pause`
@@ -178,7 +178,7 @@ import css from 'iswc:css';
 
   class IswcVideoPlaylist extends withStyleAttrs(IswcElement) {
     static override tag = 'iswc-video-playlist';
-    declare static events: VideoPlaylistEventos;
+    declare static events: VideoPlaylistEvents;
     static override css = css;
     static override deps = ['iswc-button'];
 

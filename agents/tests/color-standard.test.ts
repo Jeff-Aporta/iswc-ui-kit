@@ -9,11 +9,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const RAIZ = Deno.cwd();
-const leer = (rel: string) => readFileSync(join(RAIZ, rel), 'utf8');
+const Root = Deno.cwd();
+const leer = (rel: string) => readFileSync(join(Root, rel), 'utf8');
 
 /** Componentes con atributo `color`: cada uno valida su color contra el catálogo del núcleo. */
-const CON_COLOR: [string, string][] = [
+const WITH_COLOR: [string, string][] = [
   ['iswc-checkbox', 'forms/checkbox'],
   ['iswc-radio', 'forms/radio'],
   ['iswc-radio-group', 'forms/radio-group'],
@@ -60,7 +60,7 @@ const VISUALES: [string, string][] = [
 const EXCEPCIONES: Record<string, string> = { 'iswc-divider': 'text' };
 
 /** Ficheros de código y de ficha de un componente (para barrer usos heredados). */
-function ficherosDe(carpeta: string): string[] {
+function filesOf(carpeta: string): string[] {
   const salida: string[] = [];
   const visitar = (dir: string) => {
     let entradas: Deno.DirEntry[] = [];
@@ -76,7 +76,7 @@ function ficherosDe(carpeta: string): string[] {
       } else if (/\.(ts|scss|md|json|html)$/.test(entrada.name)) salida.push(ruta);
     }
   };
-  visitar(join(RAIZ, carpeta));
+  visitar(join(Root, carpeta));
   return salida;
 }
 
@@ -85,22 +85,22 @@ export default definirPruebas([
     nombre: 'W-COLOR-01 el color tiene una sola fuente: el catalogo del nucleo',
     categoria: 'what',
     correr({ expect }) {
-      const sinCatalogo: string[] = [];
-      for (const [tag, rel] of CON_COLOR) {
+      const withoutCatalog: string[] = [];
+      for (const [tag, rel] of WITH_COLOR) {
         const ts = leer(`src/js/components/iswu/${rel}.ts`);
-        const usaCatalogo = /core\/attrs\.min\.mjs/.test(ts) && /\b(INTENT|DEFAULT_INTENT|normalizeIntent)\b/.test(ts);
-        if (!usaCatalogo) sinCatalogo.push(`${tag} (${rel}.ts no usa INTENT/DEFAULT_INTENT del nucleo)`);
+        const usesCatalog = /core\/attrs\.min\.mjs/.test(ts) && /\b(INTENT|DEFAULT_INTENT|normalizeIntent)\b/.test(ts);
+        if (!usesCatalog) withoutCatalog.push(`${tag} (${rel}.ts no usa INTENT/DEFAULT_INTENT del nucleo)`);
       }
-      expect('todo componente con color usa el catalogo del nucleo', sinCatalogo.length === 0, sinCatalogo.join('; '));
+      expect('todo componente con color usa el catalogo del nucleo', withoutCatalog.length === 0, withoutCatalog.join('; '));
 
       const locales: string[] = [];
-      for (const f of ficherosDe('src/js/components')) {
+      for (const f of filesOf('src/js/components')) {
         const s = readFileSync(f, 'utf8');
         const re = /const\s+[A-Z_]*COLORS?[A-Z_]*\s*(?::[^=]+)?=\s*\[([^\]]*)\]/g;
         let m = re.exec(s);
         while (m) {
           if (/'(brand|neutral|text|success|warning|danger|info|error)'/.test(m[1] ?? '')) {
-            locales.push(`${f.slice(RAIZ.length + 1)} (${m[0].slice(0, 80)})`);
+            locales.push(`${f.slice(Root.length + 1)} (${m[0].slice(0, 80)})`);
           }
           m = re.exec(s);
         }
@@ -112,13 +112,13 @@ export default definirPruebas([
     nombre: 'W-COLOR-02 cada componente visual publica los tokens estandar',
     categoria: 'what',
     correr({ expect }) {
-      const sinTokens: string[] = [];
+      const withoutTokens: string[] = [];
       for (const [tag, rel] of VISUALES) {
         const scss = leer(`src/js/components/iswu/${rel}.scss`);
-        if (!/@use\s+'mixins'\s+as\s+\*/.test(scss)) sinTokens.push(`${tag} (falta @use 'mixins')`);
-        else if (!scss.includes(`@include variantes(${tag});`)) sinTokens.push(`${tag} (falta @include variantes)`);
+        if (!/@use\s+'mixins'\s+as\s+\*/.test(scss)) withoutTokens.push(`${tag} (falta @use 'mixins')`);
+        else if (!scss.includes(`@include variantes(${tag});`)) withoutTokens.push(`${tag} (falta @include variantes)`);
       }
-      expect('todo componente visual publica --iswc-<tag>-color/-color-text/-color-soft', sinTokens.length === 0, sinTokens.join('; '));
+      expect('todo componente visual publica --iswc-<tag>-color/-color-text/-color-soft', withoutTokens.length === 0, withoutTokens.join('; '));
     },
   },
   {
@@ -126,7 +126,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const literales: string[] = [];
-      for (const [tag, rel] of CON_COLOR) {
+      for (const [tag, rel] of WITH_COLOR) {
         const ts = leer(`src/js/components/iswu/${rel}.ts`);
         const m = ts.match(/if\s*\(\s*!this\.hasAttribute\('color'\)\s*\)\s*this\.setAttribute\('color',\s*([^)]+)\)/);
         if (!m) continue;
@@ -141,13 +141,13 @@ export default definirPruebas([
     nombre: 'W-COLOR-04 las colisiones de semantica estan resueltas',
     categoria: 'what',
     correr({ expect }) {
-      const ficheros = [...ficherosDe('src'), ...ficherosDe('view')];
+      const ficheros = [...filesOf('src'), ...filesOf('view')];
       const estilos: string[] = [];
       const roles: string[] = [];
       for (const f of ficheros) {
         const s = readFileSync(f, 'utf8');
         s.split(/\r?\n/).forEach((linea: string, i: number) => {
-          const donde = `${f.slice(RAIZ.length + 1)}:${i + 1}`;
+          const donde = `${f.slice(Root.length + 1)}:${i + 1}`;
           if (/color\s*=\s*\"?(numbered|simple|glass|default)\"?/.test(linea)) estilos.push(`${donde}: ${linea.trim()}`);
           if (/color\s*=\s*\"?(accent|border|text-soft|text-dim|control)\"?/.test(linea)) roles.push(`${donde}: ${linea.trim()}`);
         });

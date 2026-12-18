@@ -24,7 +24,7 @@ const { testCooldownFromEnv, formatMs } = await import("../../../src/vendor/iswc
 const IGNORAR = new Set(["node_modules", ".git", ".tmp", "dist", "coverage", ".cobertura"]);
 
 /** Huella de contenido de archivos y carpetas (rutas relativas a `raiz`). */
-export function huella(raiz, entradas) {
+export function fingerprint(raiz, entradas) {
   const h = createHash("sha1");
   const visitar = (abs) => {
     if (!existsSync(abs)) return;
@@ -43,30 +43,30 @@ export function huella(raiz, entradas) {
 }
 
 /**
- * `crearGate({ raiz, log, err })` -> `paso({ id, label, cmd, args, env, entradas, cooldown, capturar })`.
+ * `createGate({ raiz, log, err })` -> `paso({ id, label, cmd, args, env, entradas, cooldown, capturar })`.
  * Devuelve el exit code del paso (0 si verde o si se salto por cooldown).
  * `cooldown: false` para pasos que ya aplican cooldown por dentro (runners de tests).
- * `capturar: true` ademas guarda la salida del paso en `paso.ultimaSalida` y en
+ * `capturar: true` ademas guarda la salida del paso en `paso.lastOutput` y en
  * `.tmp/gate-<id>.log` (lo usa el trigger del gate: `deno task test:all --trigger`).
  */
-export function crearGate({ raiz, log, err }) {
+export function createGate({ raiz, log, err }) {
   const cd = testCooldownFromEnv();
-  const rutaHuellas = join(raiz, ".tmp", "gate-huellas.json");
-  const leer = () => { try { return JSON.parse(readFileSync(rutaHuellas, "utf8")); } catch { return {}; } };
-  const guardar = (o) => { mkdirSync(dirname(rutaHuellas), { recursive: true }); writeFileSync(rutaHuellas, JSON.stringify(o, null, 2) + "\n", "utf8"); };
+  const routeFingerprints = join(raiz, ".tmp", "gate-huellas.json");
+  const leer = () => { try { return JSON.parse(readFileSync(routeFingerprints, "utf8")); } catch { return {}; } };
+  const guardar = (o) => { mkdirSync(dirname(routeFingerprints), { recursive: true }); writeFileSync(routeFingerprints, JSON.stringify(o, null, 2) + "\n", "utf8"); };
 
   const paso = function ({ id, label, cmd, args, env = {}, entradas, cooldown = true, capturar = false }) {
     const clave = `gate::${id}`;
-    const h = entradas ? huella(raiz, entradas) : "";
+    const h = entradas ? fingerprint(raiz, entradas) : "";
     if (cooldown) {
       const c = cd.check(clave);
-      const huellaOk = (leer()[id] ?? "") === h;
-      if (c.skip && huellaOk) {
+      const fingerprintOk = (leer()[id] ?? "") === h;
+      if (c.skip && fingerprintOk) {
         log(`STEP ${label}: SKIP por cooldown (verde hace poco; vuelve a correr en ${formatMs(c.remainingMs)})`);
-        paso.ultimaSalida = "";
+        paso.lastOutput = "";
         return 0;
       }
-      if (c.skip && !huellaOk) log(`STEP ${label}: sus entradas cambiaron desde el ultimo verde; corre aunque este en cooldown`);
+      if (c.skip && !fingerprintOk) log(`STEP ${label}: sus entradas cambiaron desde el ultimo verde; corre aunque este en cooldown`);
     }
     log(`STEP ${label}: ${cmd} ${args.join(" ")}`);
     const t0 = Date.now();
@@ -84,7 +84,7 @@ export function crearGate({ raiz, log, err }) {
       mkdirSync(join(raiz, ".tmp"), { recursive: true });
       writeFileSync(join(raiz, ".tmp", `gate-${id}.log`), salida, "utf8");
     }
-    paso.ultimaSalida = capturar ? salida : "";
+    paso.lastOutput = capturar ? salida : "";
     const ms = Date.now() - t0;
     const code = r.status ?? 1;
     if (cooldown) {
@@ -95,6 +95,6 @@ export function crearGate({ raiz, log, err }) {
     else err(`STEP ${label} FALLO rc=${code} (${ms}ms)`);
     return code;
   };
-  paso.ultimaSalida = "";
+  paso.lastOutput = "";
   return paso;
 }

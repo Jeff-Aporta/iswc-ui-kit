@@ -18,30 +18,30 @@
 // marca del ultimo verde (`.tmp/ultimo-verde.json`). Sin `--trigger` el gate se comporta igual que
 // siempre: no escribe nada ni lanza nada.
 import process from 'node:process';
-import { crearGate } from './gate-cooldown.mjs';
+import { createGate } from './gate-cooldown.mjs';
 import {
-  contextoDsh,
-  datosGit,
-  escribirContexto,
-  juntarRojos,
-  leerReporte,
+  dshContext,
+  gitData,
+  writeContext,
+  joinReds,
+  readReport,
   llamarDshTrigger,
-  marcarUltimoVerde,
-  rojosDeSalida,
+  markLastGreen,
+  OutputReds,
 } from './trigger-dsh.mjs';
 
-const RAIZ = process.cwd();
+const Root = process.cwd();
 const halt = process.argv.includes('--halt');
 const TRIGGER = process.argv.includes('--trigger');
 const APP = 'iswc-ui-kit';
 const REPO = '__APP_REPO__';
 const banner = (s) => console.log(`\n${'='.repeat(72)}\n${s}\n${'='.repeat(72)}`);
-const paso = crearGate({ raiz: RAIZ, log: (m) => console.log(`[test:all] ${m}`), err: (m) => console.error(`[test:all] ${m}`) });
-const ENTRADAS = ['src', 'view', 'deno.json', 'agents/scripts/build'];
+const paso = createGate({ raiz: Root, log: (m) => console.log(`[test:all] ${m}`), err: (m) => console.error(`[test:all] ${m}`) });
+const Inputs = ['src', 'view', 'deno.json', 'agents/scripts/build'];
 
 const pasos = [
-  { id: 'build', label: 'build', cmd: 'deno', args: ['task', 'build'], entradas: ENTRADAS },
-  { id: 'check', label: 'check', cmd: 'deno', args: ['task', 'check'], entradas: [...ENTRADAS, 'agents/tests'] },
+  { id: 'build', label: 'build', cmd: 'deno', args: ['task', 'build'], entradas: Inputs },
+  { id: 'check', label: 'check', cmd: 'deno', args: ['task', 'check'], entradas: [...Inputs, 'agents/tests'] },
   { id: 'pin', label: 'pin', cmd: 'deno', args: ['task', 'pin'], entradas: ['index.html', 'src', 'view', 'deno.json'] },
   { id: 'test:health', label: 'test:health', cmd: 'deno', args: ['run', '-A', 'agents/scripts/gate/test-health.mjs'], cooldown: false },
   { id: 'test:e2e', label: 'test:e2e', cmd: 'deno', args: ['run', '-A', 'agents/scripts/gate/e2e/run.ts'], cooldown: false },
@@ -54,7 +54,7 @@ for (const p of pasos) {
   banner(`[test:all] ${p.label}`);
   const t0 = Date.now();
   const code = paso({ ...p, capturar: TRIGGER });
-  salidas.push(paso.ultimaSalida ?? '');
+  salidas.push(paso.lastOutput ?? '');
   resumen.push({ name: p.label, code, ms: Date.now() - t0 });
   if (code !== 0) {
     peor = Math.max(peor, code);
@@ -66,29 +66,29 @@ for (const s of resumen) console.log(`  ${s.name.padEnd(14)} ${(s.code === 0 ? '
 console.log(`\n[test:all] peor exit = ${peor}`);
 
 if (TRIGGER) {
-  const { rama, sha } = datosGit(RAIZ);
+  const { rama, sha } = gitData(Root);
   if (peor === 0) {
-    const marca = marcarUltimoVerde(RAIZ, { sha, rama });
+    const marca = markLastGreen(Root, { sha, rama });
     console.log(`[test:all] verde: ultimo verde marcado en .tmp/ultimo-verde.json (${marca.sha.slice(0, 8)})`);
   } else {
-    const { total, rojos, reporte } = leerReporte(RAIZ);
-    const md = contextoDsh({
-      raiz: RAIZ,
+    const { total, rojos, report } = readReport(Root);
+    const md = dshContext({
+      raiz: Root,
       app: APP,
       repo: REPO,
-      pruebasRojas: juntarRojos(rojos, rojosDeSalida(salidas.join('\n'))),
-      totalPruebas: total,
+      testsReds: joinReds(rojos, OutputReds(salidas.join('\n'))),
+      totalTests: total,
       rama,
       sha,
       extra: [
         `- App: \`${APP}\` (kit \`iswc-base\` pineado).`,
-        `- Reporte de pruebas: \`${reporte ?? '(sin reporte)'}\`. Logs por paso: \`.tmp/gate-<paso>.log\`.`,
+        `- Reporte de pruebas: \`${report ?? '(sin reporte)'}\`. Logs por paso: \`.tmp/gate-<paso>.log\`.`,
         '- Texto del triaje (paso 0): `specs/TRIAJE-REFACTOR.md`.',
       ].join('\n'),
     });
-    const ruta = escribirContexto(RAIZ, md);
+    const ruta = writeContext(Root, md);
     console.log(`[test:all] contexto del trigger: ${ruta}`);
-    const r = llamarDshTrigger({ raiz: RAIZ, repo: REPO, app: APP, sha, md });
+    const r = llamarDshTrigger({ raiz: Root, repo: REPO, app: APP, sha, md });
     if (r.error) console.error(`[test:all] dsh-trigger no se pudo lanzar (${r.error}). El contexto queda en ${ruta}.`);
     else console.log(`[test:all] dsh-trigger: ${r.comando} -> rc=${r.code}${r.salida ? ` · ${r.salida.split('\n')[0]}` : ''}`);
   }

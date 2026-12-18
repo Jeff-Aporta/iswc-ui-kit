@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
-import { type CarouselEventos } from './schemas.ts';
+import { type CarouselEvents } from './schemas.ts';
 
 /**
  * <iswc-carousel> + <iswc-carousel-item> — Web Components (vanilla, zero dependencies).
@@ -76,7 +76,7 @@ import { type CarouselEventos } from './schemas.ts';
 
   class IswcCarousel extends IswcReactive {
     static override tag = 'iswc-carousel';
-    declare static events: CarouselEventos;
+    declare static events: CarouselEvents;
     static override css = css;
 
 
@@ -286,8 +286,8 @@ import { type CarouselEventos } from './schemas.ts';
       });
       // El slot por defecto queda al final: los slides que lleguen mas tarde
       // (sin slot asignado) se siguen viendo.
-      const porDefecto = document.createElement('slot');
-      this.#track.replaceChildren(...slots, porDefecto);
+      const byDefault = document.createElement('slot');
+      this.#track.replaceChildren(...slots, byDefault);
       // Build indicators
       this.#indicators.innerHTML = '';
       this.#indicators.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');

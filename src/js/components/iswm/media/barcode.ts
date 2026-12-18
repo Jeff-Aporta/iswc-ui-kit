@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
 import css from 'iswc:css';
-import { type BarcodeEventos } from './schemas.ts';
+import { type BarcodeEvents } from './schemas.ts';
 
 /**
  * <iswc-barcode> — Generador de códigos de barras en SVG.
@@ -109,7 +109,7 @@ import { type BarcodeEventos } from './schemas.ts';
   // ── Componente ───────────────────────────────────────────────────────
   class IswcBarcode extends IswcElement {
     static override tag = 'iswc-barcode';
-    declare static events: BarcodeEventos;
+    declare static events: BarcodeEvents;
     static override css = css;
     static override observed = OBSERVED;
     #mounted = false;

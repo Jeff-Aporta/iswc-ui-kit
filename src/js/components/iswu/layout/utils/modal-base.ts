@@ -56,7 +56,7 @@ import { emit } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { abrirCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { cerrarCapaModal } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import type { ModalBaseCtor, ModalBaseEventos } from "../schemas.ts";
+import type { ModalBaseCtor, ModalBaseEvents } from "../schemas.ts";
 const BASE_OBSERVED: readonly string[] = ['open', 'label', 'without-header', 'light-dismiss', 'no-backdrop'];
 
 const SOPORTA_POPOVER = 'showPopover' in HTMLElement.prototype;
@@ -66,7 +66,7 @@ const SOPORTA_POPOVER = 'showPopover' in HTMLElement.prototype;
 // molde `IswcReactive` (shadow + plantilla + hojas; `t()` para el botón de cierre). Los hooks `onConnected`,
 // `onDisconnected` y `onAttributeChanged` son los del molde (no-op por defecto).
 export class ModalBase extends withStyleAttrs(IswcReactive) {
-  declare static events: ModalBaseEventos;
+  declare static events: ModalBaseEvents;
   static override observed = [...BASE_OBSERVED];
 
   // ── Subclass hooks ──────────────────────────────────────────────────
@@ -113,7 +113,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
 
     this.#closeBtn.addEventListener('click', () => this.#requestClose(this.#closeBtn));
     this.#backdrop.addEventListener('click', () => {
-      if (this.cierraConVelo()) this.#requestClose(this.#backdrop);
+      if (this.closesWithVeil()) this.#requestClose(this.#backdrop);
     });
     this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="label"]')
       ?.addEventListener('slotchange', () => this.#syncLabel());
@@ -142,8 +142,8 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
     if (this.open) {
       this.dataset.state = 'open';
       this.#modal.hidden = false;
-      this.#subirCapa();
-      this.#abrirCapa();
+      this.#uploadLayer();
+      this.#openLayer();
     } else {
       this.#modal.hidden = false;
     }
@@ -156,7 +156,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
 
   override disconnectedCallback(): void {
     cerrarCapaModal(this.#host);
-    this.#bajarCapa();
+    this.#downloadLayer();
     super.disconnectedCallback();
   }
 
@@ -190,7 +190,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
     this.toggleAttribute('no-backdrop', !!v);
   }
 
-  cierraConVelo(): boolean {
+  closesWithVeil(): boolean {
     if (this.noBackdrop) return false;
     const v = this.getAttribute('light-dismiss');
     if (v === null) return this.lightDismissPorDefecto;
@@ -226,7 +226,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
 
   get #host(): HTMLElement { return this as unknown as HTMLElement; }
 
-  #subirCapa(): void {
+  #uploadLayer(): void {
     const host = this.#host;
     if (!SOPORTA_POPOVER || !host.isConnected) return;
     if (getComputedStyle(host).getPropertyValue('--iswc-modal-capa').trim() === 'local') return;
@@ -234,7 +234,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
     if (!host.matches(':popover-open')) host.showPopover();
   }
 
-  #bajarCapa(): void {
+  #downloadLayer(): void {
     const host = this.#host;
     if (!host.hasAttribute('popover')) return;
     if (host.matches(':popover-open')) host.hidePopover();
@@ -242,7 +242,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
   }
 
   /** Entra en la pila de capas: `inert` alrededor, trampa de Tab, foco inicial y Escape (detail.source null). */
-  #abrirCapa(): void {
+  #openLayer(): void {
     if (!this.isConnected) return;
     abrirCapaModal(this.#host, { cerrar: () => this.#requestClose(null), contenedor: this.#modal });
   }
@@ -292,11 +292,11 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
       emit(this, 'iswc-show', {});
       this.dataset.state = 'opening';
       this.#modal.hidden = false;
-      this.#subirCapa();
+      this.#uploadLayer();
       // eslint-disable-next-line no-unused-expressions
       this.#modal.offsetHeight; // forzar reflow antes de la animación
       this.setAttribute('open', '');
-      this.#abrirCapa();
+      this.#openLayer();
       return this.animateOpen().then(() => {
         this.dataset.state = 'open';
         emit(this, 'iswc-after-show', {});
@@ -314,7 +314,7 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
     return this.animateClose().then(() => {
       this.#modal.hidden = false;
       delete this.dataset.state;
-      if (!this.open) this.#bajarCapa();
+      if (!this.open) this.#downloadLayer();
       emit(this, 'iswc-after-hide', {});
     });
   }
@@ -328,16 +328,16 @@ export class ModalBase extends withStyleAttrs(IswcReactive) {
   #syncLabel(): void {
     const slot = this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="label"]');
     // Lo asignado de verdad (aplanado, sin el contenido de reserva del propio slot).
-    const conSlot = (slot?.assignedNodes({ flatten: true }) ?? []).some((n) => n.parentNode !== slot);
+    const withSlot = (slot?.assignedNodes({ flatten: true }) ?? []).some((n) => n.parentNode !== slot);
     // `label` va como contenido de reserva del slot: escribir en el título borraría el propio <slot name="label">.
     const destino = slot ?? this.#title;
     if (destino.textContent !== this.label) destino.textContent = this.label;
-    if (this.label && !conSlot) {
+    if (this.label && !withSlot) {
       this.#modal.setAttribute('aria-label', this.label);
       this.#modal.removeAttribute('aria-labelledby');
     } else {
       this.#modal.removeAttribute('aria-label');
-      if (conSlot) this.#modal.setAttribute('aria-labelledby', this.#title.id);
+      if (withSlot) this.#modal.setAttribute('aria-labelledby', this.#title.id);
       else this.#modal.removeAttribute('aria-labelledby');
     }
   }

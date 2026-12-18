@@ -11,10 +11,10 @@
  */
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser, type Page } from 'playwright';
-import { lanzarNavegador } from './browser.ts';
-import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/cdn-mirror.ts';
+import { launchBrowser } from './browser.ts';
+import { enrutarCdn, prepareMirror, serveForTheTests } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
-const RAIZ = new URL('../../../', import.meta.url);
+const Root = new URL('../../../', import.meta.url);
 const PAGINA = 'view/date-range-picker/index.html';
 
 let navegador: Browser | null = null;
@@ -43,7 +43,7 @@ const encabezado = async (pag: Page, id: string): Promise<string> => pag.evaluat
 }, `#${id}`);
 
 /** Las barras de navegacion que quedan dentro de los meses (tienen que ser cero). */
-const barrasDeNavegacion = async (pag: Page, id: string): Promise<number> => pag.evaluate((selector: string) => {
+const NavigationBars = async (pag: Page, id: string): Promise<number> => pag.evaluate((selector: string) => {
   const el = document.querySelector(selector);
   const sr = el?.shadowRoot;
   if (!sr) return -1;
@@ -66,14 +66,14 @@ export default definirPruebas([
       const lista = await meses(pag, 'vertical');
       expect('hay meses en el recorrido', lista.length > 10, `meses=${lista.length}`);
       expect('el recorrido va en orden', lista.join(',') === [...lista].sort().join(','), lista.join(','));
-      const separadores = await pag.evaluate(() => {
+      const separators = await pag.evaluate(() => {
         const el = document.querySelector('#vertical');
         return el?.shadowRoot?.querySelectorAll('.year-sep').length ?? 0;
       });
-      expect('hay separadores de año', separadores >= 1, `separadores=${separadores}`);
+      expect('hay separadores de año', separators >= 1, `separadores=${separators}`);
       const cabeza = await encabezado(pag, 'vertical');
       expect('el encabezado dice el mes y el año', /[a-zá-ú]+\s*\d{4}/i.test(cabeza), `encabezado="${cabeza}"`);
-      const barras = await barrasDeNavegacion(pag, 'vertical');
+      const barras = await NavigationBars(pag, 'vertical');
       expect('los meses no traen barra de navegación', barras === 0, `barras=${barras}`);
       const scrolls = await pag.evaluate(() => {
         const el = document.querySelector('#vertical');
@@ -89,7 +89,7 @@ export default definirPruebas([
     async correr({ expect }) {
       const pag = pagina!;
       const antes = await encabezado(pag, 'vertical');
-      const avisosAntes = await pag.evaluate(() => document.querySelectorAll('#log li').length);
+      const noticesBefore = await pag.evaluate(() => document.querySelectorAll('#log li').length);
       await pag.evaluate(() => {
         const el = document.querySelector('#vertical');
         const scroll = el?.shadowRoot?.querySelector('.scroll');
@@ -98,8 +98,8 @@ export default definirPruebas([
       await pag.waitForTimeout(700);
       const despues = await encabezado(pag, 'vertical');
       expect('el mes a la vista cambia al desplazarse', despues !== '' && despues !== antes, `antes="${antes}" despues="${despues}"`);
-      const avisosDespues = await pag.evaluate(() => document.querySelectorAll('#log li').length);
-      expect('avisa del mes a la vista', avisosDespues > avisosAntes, `avisos=${avisosDespues}/${avisosAntes}`);
+      const noticesAfter = await pag.evaluate(() => document.querySelectorAll('#log li').length);
+      expect('avisa del mes a la vista', noticesAfter > noticesBefore, `avisos=${noticesAfter}/${noticesBefore}`);
     },
   },
   {
@@ -109,7 +109,7 @@ export default definirPruebas([
     async correr({ expect }) {
       const pag = pagina!;
       await pag.evaluate(() => document.querySelector('#cruza')?.removeAttribute('value'));
-      const clicEn = async (iso: string): Promise<void> => {
+      const clickIn = async (iso: string): Promise<void> => {
         await pag.evaluate((fecha: string) => {
           const el = document.querySelector('#cruza');
           (el as (HTMLElement & { scrollToMonth?: (iso: string) => void }) | null)?.scrollToMonth?.(fecha);
@@ -120,15 +120,15 @@ export default definirPruebas([
         await dia.click();
         await pag.waitForTimeout(250);
       };
-      await clicEn('2026-12-20');
-      await clicEn('2027-03-05');
+      await clickIn('2026-12-20');
+      await clickIn('2027-03-05');
       const valor = await pag.locator('#cruza').getAttribute('value');
       expect('el rango cruza el año', valor === '2026-12-20/2027-03-05', `value=${String(valor)}`);
-      const enRango = await pag.evaluate(() => {
+      const inRange = await pag.evaluate(() => {
         const el = document.querySelector('#cruza');
         return el?.shadowRoot?.querySelectorAll('[part="month"][data-in-range]').length ?? 0;
       });
-      expect('los meses del rango se pintan', enRango >= 2, `meses en rango=${enRango}`);
+      expect('los meses del rango se pintan', inRange >= 2, `meses en rango=${inRange}`);
     },
   },
   {
@@ -219,34 +219,34 @@ export default definirPruebas([
           fondo: base ? getComputedStyle(base).backgroundColor : '',
           dias: dias.length,
           banda: banda ? banda.backgroundColor : '',
-          separacion: banda ? banda.insetInlineStart : '',
+          separation: banda ? banda.insetInlineStart : '',
         };
       });
       expect('el mes completo en rango esta montado', info !== null, 'no hay mes');
       expect('el panel del mes no esta tintado', info!.panel === 'rgba(0, 0, 0, 0)', `fondo=${info!.panel}`);
       expect('el encabezado del mes no esta tintado', info!.cabecera === info!.fondo, `cabecera=${info!.cabecera} fondo=${info!.fondo}`);
       expect('los dias del rango llevan banda', info!.dias > 25 && info!.banda !== 'rgba(0, 0, 0, 0)', `dias=${info!.dias} banda=${info!.banda}`);
-      expect('la banda cruza la separacion entre dias', parseFloat(info!.separacion) < 0, `separacion=${info!.separacion}`);
+      expect('la banda cruza la separacion entre dias', parseFloat(info!.separation) < 0, `separacion=${info!.separation}`);
     },
   },
 ], {
   antes: async () => {
     // Servidor PROPIO (puerto libre): el del gate puede ser el de otro agente en la misma maquina.
-    const espejo = await prepararEspejo();
+    const espejo = await prepareMirror();
     const ac = new AbortController();
-    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, servirParaLasPruebas(espejo, RAIZ.pathname));
+    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, serveForTheTests(espejo, Root.pathname));
     const base = `http://127.0.0.1:${srv.addr.port}/`;
     servidor = { base, apagar: async () => { ac.abort(); await srv.finished.catch(() => {}); } };
-    navegador = await lanzarNavegador();
+    navegador = await launchBrowser();
     pagina = await navegador.newPage();
     // Sin red, el CDN se sirve con el espejo local del kit (el mismo SHA pineado).
     if (espejo) await enrutarCdn(pagina, espejo, base);
-    const fallos: string[] = [];
-    pagina.on('pageerror', (e) => fallos.push(`pageerror: ${e.message}`));
+    const failures: string[] = [];
+    pagina.on('pageerror', (e) => failures.push(`pageerror: ${e.message}`));
     await pagina.goto(new URL(PAGINA, base).href, { waitUntil: 'load' });
     await pagina.waitForSelector('html[data-date-range-picker-ready]', { timeout: 30000 });
     await pagina.waitForTimeout(500);
-    if (fallos.length) throw new Error(fallos.join(' | '));
+    if (failures.length) throw new Error(failures.join(' | '));
   },
   despues: async () => {
     await navegador?.close();

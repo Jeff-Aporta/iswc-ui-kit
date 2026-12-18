@@ -5,16 +5,16 @@
  *
  * Estas reglas viven aqui (y no en el componente) para que las pruebas las comprueben sin navegador.
  */
-import { type CanjeFila, type CouponFila, type CouponFiltros } from '../schemas.ts';
+import { type RedemptionRow, type CouponRow, type CouponFilter } from '../schemas.ts';
 
 /** Los estados que puede tener un cupon. */
-export const ESTADOS_CUPON = ['activo', 'programado', 'vencido', 'agotado', 'pausado', 'cancelado'] as const;
+export const STATES_COUPON = ['activo', 'programado', 'vencido', 'agotado', 'pausado', 'cancelado'] as const;
 
 /** Un estado de cupon. */
-export type EstadoCoupon = (typeof ESTADOS_CUPON)[number];
+export type CouponState = (typeof STATES_COUPON)[number];
 
 /** Los estados de un canje que NO cuentan (el canje se anulo). */
-export const CANJES_ANULADOS = ['anulado', 'anulada', 'cancelado', 'cancelada', 'reembolsado', 'reembolsada'] as const;
+export const REDEMPTIONS_VOIDED = ['anulado', 'anulada', 'cancelado', 'cancelada', 'reembolsado', 'reembolsada'] as const;
 
 /** Un texto limpio (sin los espacios de mas). */
 function str(value: unknown): string {
@@ -28,14 +28,14 @@ function num(value: unknown): number {
 }
 
 /** El dia de una fecha (los diez primeros caracteres: `2026-12-13` de `2026-12-13 18:40`). */
-export function diaDe(value: unknown): string {
+export function dayOf(value: unknown): string {
   const texto = str(value);
   return texto.length > 10 ? texto.slice(0, 10) : texto;
 }
 
 /** El dia de hoy (YYYY-MM-DD). */
-export function hoyDe(value: unknown, now = new Date()): string {
-  const texto = diaDe(value);
+export function todayOf(value: unknown, now = new Date()): string {
+  const texto = dayOf(value);
   if (texto) return texto;
   const mes = String(now.getMonth() + 1).padStart(2, '0');
   const dia = String(now.getDate()).padStart(2, '0');
@@ -43,15 +43,15 @@ export function hoyDe(value: unknown, now = new Date()): string {
 }
 
 /** El cupon de una fila de la base de datos. */
-export function cuponDeFila(fila: Record<string, unknown>): CouponFila {
+export function RowCoupon(fila: Record<string, unknown>): CouponRow {
   return {
     id: str(fila['id']),
     codigo: str(fila['codigo']),
     nombre: str(fila['nombre']),
     tipoDescuento: str(fila['tipoDescuento'] ?? fila['tipo_descuento']),
     valor: num(fila['valor']),
-    vigenciaDesde: diaDe(fila['vigenciaDesde'] ?? fila['vigencia_desde']),
-    vigenciaHasta: diaDe(fila['vigenciaHasta'] ?? fila['vigencia_hasta']),
+    vigenciaDesde: dayOf(fila['vigenciaDesde'] ?? fila['vigencia_desde']),
+    vigenciaHasta: dayOf(fila['vigenciaHasta'] ?? fila['vigencia_hasta']),
     maxUsos: num(fila['maxUsos'] ?? fila['max_usos']),
     usos: num(fila['usos']),
     estado: str(fila['estado']),
@@ -60,7 +60,7 @@ export function cuponDeFila(fila: Record<string, unknown>): CouponFila {
 }
 
 /** El canje de una fila de la base de datos. */
-export function canjeDeFila(fila: Record<string, unknown>): CanjeFila {
+export function redemptionOfRow(fila: Record<string, unknown>): RedemptionRow {
   return {
     id: str(fila['id']),
     cupon: str(fila['cupon']),
@@ -75,7 +75,7 @@ export function canjeDeFila(fila: Record<string, unknown>): CanjeFila {
  * Los cupones, limpios: vienen como un arreglo o como el texto JSON de un arreglo.
  * Un cupon sin codigo y sin id no existe y el que se repite conserva solo el primero.
  */
-export function normalizarCupones(raw: unknown): CouponFila[] {
+export function normalizeCoupons(raw: unknown): CouponRow[] {
   let lista = raw;
   if (typeof lista === 'string') {
     const texto = lista.trim();
@@ -87,12 +87,12 @@ export function normalizarCupones(raw: unknown): CouponFila[] {
     }
   }
   if (!Array.isArray(lista)) return [];
-  const out: CouponFila[] = [];
+  const out: CouponRow[] = [];
   const vistos = new Set<string>();
   for (const item of lista) {
     if (!item || typeof item !== 'object') continue;
     const fila = item as Record<string, unknown>;
-    const cupon = cuponDeFila(fila);
+    const cupon = RowCoupon(fila);
     if (!cupon.id && !cupon.codigo) continue;
     const clave = cupon.id || cupon.codigo;
     if (vistos.has(clave)) continue;
@@ -106,7 +106,7 @@ export function normalizarCupones(raw: unknown): CouponFila[] {
  * Los canjes, limpios: vienen como un arreglo o como el texto JSON de un arreglo.
  * Un canje sin id no existe y el que se repite conserva solo el primero.
  */
-export function normalizarCanjes(raw: unknown): CanjeFila[] {
+export function normalizeRedemptions(raw: unknown): RedemptionRow[] {
   let lista = raw;
   if (typeof lista === 'string') {
     const texto = lista.trim();
@@ -118,12 +118,12 @@ export function normalizarCanjes(raw: unknown): CanjeFila[] {
     }
   }
   if (!Array.isArray(lista)) return [];
-  const out: CanjeFila[] = [];
+  const out: RedemptionRow[] = [];
   const vistos = new Set<string>();
   for (const item of lista) {
     if (!item || typeof item !== 'object') continue;
     const fila = item as Record<string, unknown>;
-    const canje = canjeDeFila(fila);
+    const canje = redemptionOfRow(fila);
     if (!canje.id) continue;
     if (vistos.has(canje.id)) continue;
     vistos.add(canje.id);
@@ -133,15 +133,15 @@ export function normalizarCanjes(raw: unknown): CanjeFila[] {
 }
 
 /** `true` cuando el canje NO cuenta (se anulo o se cancelo). */
-export function canjeCuenta(estado: unknown): boolean {
-  return !CANJES_ANULADOS.includes(str(estado).toLowerCase() as (typeof CANJES_ANULADOS)[number]);
+export function redemptionAccount(estado: unknown): boolean {
+  return !REDEMPTIONS_VOIDED.includes(str(estado).toLowerCase() as (typeof REDEMPTIONS_VOIDED)[number]);
 }
 
 /**
  * Los canjes de un cupon (los que lo nombran por su codigo o por su id).
  * Del mas reciente al mas viejo (los que no tienen fecha se quedan al final).
  */
-export function canjesDe(cupon: CouponFila, canjes: readonly CanjeFila[]): CanjeFila[] {
+export function redemptionsOf(cupon: CouponRow, canjes: readonly RedemptionRow[]): RedemptionRow[] {
   const codigo = cupon.codigo;
   const id = cupon.id;
   if (!codigo && !id) return [];
@@ -158,33 +158,33 @@ export function canjesDe(cupon: CouponFila, canjes: readonly CanjeFila[]): Canje
  * Los usos de un cupon: los que declara la fila; si no declara ninguno, se cuentan los canjes que cuentan
  * (los anulados no).
  */
-export function usosDe(cupon: CouponFila, canjes: readonly CanjeFila[]): number {
+export function usesOf(cupon: CouponRow, canjes: readonly RedemptionRow[]): number {
   if (cupon.usos > 0) return cupon.usos;
-  return canjesDe(cupon, canjes).filter((canje) => canjeCuenta(canje.estado)).length;
+  return redemptionsOf(cupon, canjes).filter((canje) => redemptionAccount(canje.estado)).length;
 }
 
 /**
  * El estado de un cupon: el que declara la fila (pausado o cancelado) manda; si no, se deduce de la vigencia y
  * de los usos (vencido, agotado, programado o activo).
  */
-export function estadoDe(cupon: CouponFila, canjes: readonly CanjeFila[], hoy: string): EstadoCoupon {
+export function ofState(cupon: CouponRow, canjes: readonly RedemptionRow[], hoy: string): CouponState {
   const declarado = cupon.estado.toLowerCase();
   if (declarado.startsWith('paus') || declarado.startsWith('susp') || declarado.startsWith('inactiv')) return 'pausado';
   if (declarado.startsWith('cancel') || declarado.startsWith('anulad')) return 'cancelado';
-  const dia = hoyDe(hoy);
+  const dia = todayOf(hoy);
   if (cupon.vigenciaHasta && dia > cupon.vigenciaHasta) return 'vencido';
-  if (cupon.maxUsos > 0 && usosDe(cupon, canjes) >= cupon.maxUsos) return 'agotado';
+  if (cupon.maxUsos > 0 && usesOf(cupon, canjes) >= cupon.maxUsos) return 'agotado';
   if (cupon.vigenciaDesde && dia < cupon.vigenciaDesde) return 'programado';
   return 'activo';
 }
 
 /** La vigencia de un cupon (los dos dias; vacio cuando no tiene). */
-export function vigenciaDe(cupon: CouponFila): { desde: string; hasta: string } {
+export function validityOf(cupon: CouponRow): { desde: string; hasta: string } {
   return { desde: cupon.vigenciaDesde, hasta: cupon.vigenciaHasta };
 }
 
 /** Los filtros, limpios (el estado y la busqueda). */
-export function normalizarFiltros(raw: unknown): CouponFiltros {
+export function normalizeFilter(raw: unknown): CouponFilter {
   const fuente = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   return {
     estado: str(fuente['estado']),
@@ -193,7 +193,7 @@ export function normalizarFiltros(raw: unknown): CouponFiltros {
 }
 
 /** `true` cuando hay algún filtro puesto (el estado o la búsqueda). */
-export function filtrosActivos(filtros: CouponFiltros): boolean {
+export function filterActive(filtros: CouponFilter): boolean {
   return filtros.estado !== '' || filtros.busqueda !== '';
 }
 
@@ -201,16 +201,16 @@ export function filtrosActivos(filtros: CouponFiltros): boolean {
  * Los cupones que pasan los filtros: el estado es el calculado (no distingue mayúsculas) y la búsqueda mira en el
  * código y en el nombre.
  */
-export function filtrarCupones(
-  cupones: readonly CouponFila[],
-  canjes: readonly CanjeFila[],
-  filtros: CouponFiltros,
+export function filterCoupons(
+  cupones: readonly CouponRow[],
+  canjes: readonly RedemptionRow[],
+  filtros: CouponFilter,
   hoy: string,
-): CouponFila[] {
+): CouponRow[] {
   const estado = filtros.estado.toLowerCase();
   const busqueda = filtros.busqueda.toLowerCase();
   return cupones.filter((cupon) => {
-    if (estado && estadoDe(cupon, canjes, hoy) !== estado) return false;
+    if (estado && ofState(cupon, canjes, hoy) !== estado) return false;
     if (busqueda) {
       const coincide = cupon.codigo.toLowerCase().includes(busqueda) || cupon.nombre.toLowerCase().includes(busqueda);
       if (!coincide) return false;
@@ -220,7 +220,7 @@ export function filtrarCupones(
 }
 
 /** La lista va por código (de la A a la Z); los que no tienen código se quedan al final. */
-export function ordenarPorCodigo(cupones: readonly CouponFila[]): CouponFila[] {
+export function sortByCode(cupones: readonly CouponRow[]): CouponRow[] {
   return [...cupones].sort((a, b) => {
     if (!a.codigo && !b.codigo) return 0;
     if (!a.codigo) return 1;
@@ -230,8 +230,8 @@ export function ordenarPorCodigo(cupones: readonly CouponFila[]): CouponFila[] {
 }
 
 /** Los estados que hay en la lista (los del filtro). */
-export function estadosDe(cupones: readonly CouponFila[], canjes: readonly CanjeFila[], hoy: string): string[] {
+export function statesOf(cupones: readonly CouponRow[], canjes: readonly RedemptionRow[], hoy: string): string[] {
   const vistos = new Set<string>();
-  for (const cupon of cupones) vistos.add(estadoDe(cupon, canjes, hoy));
+  for (const cupon of cupones) vistos.add(ofState(cupon, canjes, hoy));
   return [...vistos].sort((a, b) => a.localeCompare(b));
 }
