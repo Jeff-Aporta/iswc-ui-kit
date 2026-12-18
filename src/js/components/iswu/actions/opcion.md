@@ -26,7 +26,7 @@ Dentro de `<iswc-opciones>`, para declarar una de las opciones que el usuario pu
 ## Importación
 
 ```js
-import './opciones.js';
+import './menus/opciones.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-opciones>`.

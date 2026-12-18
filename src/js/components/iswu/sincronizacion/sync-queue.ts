@@ -5,9 +5,9 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type SyncQueueEvents } from './schemas.ts';
-import '../actions/button.js';
-import '../feedback/empty-state.js';
-import '../feedback/tag.js';
+import '../actions/buttons/button.js';
+import '../feedback/status/empty-state.js';
+import '../feedback/status/tag.js';
 import { engineDer } from '../../../base/der-browser.js';
 import {
   applyRetry,

@@ -29,7 +29,7 @@ No duplicar validación, form association ni pickers shared.
 ## Importación
 
 ```js
-import './time-clock.js';
+import './pickers/time-clock.js';
 ```
 
 ## Ejemplo mínimo

@@ -86,12 +86,12 @@ export default definirPruebas([
     nombre: 'W-PAG-05 la pieza canonica tiene los tres modos y el alias fija el modo prev-next',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/navigation/pagination.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/navigation/lists/pagination.ts'));
       expect('la pieza declara el atributo mode', ts.includes("'mode'"), 'la pieza no tiene el atributo mode');
       expect('la pieza declara los tres modos', ts.includes("'numbers'") && ts.includes("'range'") && ts.includes("'prev-next'"), 'faltan los modos numbers|range|prev-next');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-pager'"), 'el modulo canonico no registra el alias');
       expect('el alias fija el modo prev-next', ts.includes("modeByDefault(): PaginationMode { return 'prev-next'; }"), 'el alias no fija el modo prev-next');
-      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/navigation/pagination.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/navigation/lists/pagination.md'));
       expect('los modos estan documentados', md.includes('mode="numbers"') && md.includes('mode="range"') && md.includes('mode="prev-next"'), 'la ficha no documenta los modos');
     },
   },

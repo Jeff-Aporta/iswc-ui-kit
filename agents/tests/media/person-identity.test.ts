@@ -13,6 +13,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
+import { SOURCES } from '../../../src/utils/sources.ts';
 
 const Root = Deno.cwd();
 
@@ -22,7 +23,7 @@ const Canonical = 'iswc-avatar';
 /** La persona: el avatar con el texto encima. */
 const Person = 'iswc-person';
 
-const MEDIOS = 'src/js/components/iswm/media';
+const MEDIOS = 'src/js/components/iswm/media/identity';
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {
@@ -90,7 +91,7 @@ export default definirPruebas([
       const duenos: string[] = [];
       for (const [tag, ruta] of Object.entries(ROUTES)) {
         if (!ruta.includes('/iswm/media/')) continue;
-        const modulo = readFileSync(join(Root, 'src', `${ruta}.ts`), 'utf8');
+        const modulo = readFileSync(join(Root, 'src', `${SOURCES[tag] ?? ruta}.ts`), 'utf8');
         if (modulo.includes(`'${Canonical}'`)) duenos.push(tag);
       }
       expect(`solo ${Canonical} registra el tag`, duenos.length === 1 && duenos[0] === Canonical, `la registrada mas de una vez: ${duenos.join(', ')}`);

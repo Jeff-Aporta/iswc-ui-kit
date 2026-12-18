@@ -17,7 +17,7 @@ Acción hija de `<iswc-speed-dial>`. No se usa sola: vive dentro del speed dial 
 ## Importación
 
 ```js
-import './speed-dial.js';
+import './fabs/speed-dial.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-speed-dial>`.

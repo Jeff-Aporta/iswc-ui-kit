@@ -13,6 +13,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
+import { SOURCES } from '../../../src/utils/sources.ts';
 
 const Root = Deno.cwd();
 const PLAYGROUND = 'view/demo';
@@ -137,7 +138,8 @@ export default definirPruebas([
         expect(`${tag} ruta`, !!ruta, 'sin ruta publicada');
         if (!ruta) continue;
         expect(`${tag} en src/js/components/`, ruta.startsWith('js/components/'), `la ruta no apunta a src/js/components/: ${ruta}`);
-        const base = join(Root, 'src', ruta);
+        // El modulo vive en la carpeta agrupada por dominio (`SOURCES`); lo publicado es la ruta de siempre.
+        const base = join(Root, 'src', SOURCES[tag] ?? ruta);
         expect(`${tag}.ts`, existsSync(`${base}.ts`), 'no existe');
         expect(`${tag}.md`, existsSync(`${base}.md`), 'no existe');
         expect(`${tag}.json`, existsSync(`${base}.json`), 'no existe');

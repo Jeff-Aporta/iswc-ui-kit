@@ -205,13 +205,6 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Elige la forma de pago (la que no está en la lista no cambia nada). */
-    /**
-     * @deprecated Renombrado a `setMethod` (migración de idioma, 11-dic-2026).
-     * Se retira tras la Ola 6: no usar en código nuevo.
-     */
-    get setMethod(): typeof this.setMethod {
-      return this.setMethod.bind(this);
-    }
 
     /**
      * @deprecated Renombrado a `setMethod` (migración de idioma, 11-dic-2026).
@@ -231,13 +224,6 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Aplica un descuento (un importe; nunca mayor que el consumo). */
-    /**
-     * @deprecated Renombrado a `applyDiscount` (migración de idioma, 11-dic-2026).
-     * Se retira tras la Ola 6: no usar en código nuevo.
-     */
-    get applyDiscount(): typeof this.applyDiscount {
-      return this.applyDiscount.bind(this);
-    }
 
     /**
      * @deprecated Renombrado a `applyDiscount` (migración de idioma, 11-dic-2026).
@@ -266,13 +252,6 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Pone la propina por importe (la porcentaje se quita). */
-    /**
-     * @deprecated Renombrado a `setTip` (migración de idioma, 11-dic-2026).
-     * Se retira tras la Ola 6: no usar en código nuevo.
-     */
-    get setTip(): typeof this.setTip {
-      return this.setTip.bind(this);
-    }
 
     /**
      * @deprecated Renombrado a `setTip` (migración de idioma, 11-dic-2026).
@@ -293,13 +272,6 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Pone la propina por porcentaje (cero deja la propina a medida, sin importe). */
-    /**
-     * @deprecated Renombrado a `setTipPercentage` (migración de idioma, 11-dic-2026).
-     * Se retira tras la Ola 6: no usar en código nuevo.
-     */
-    get setTipPercentage(): typeof this.setTipPercentage {
-      return this.setTipPercentage.bind(this);
-    }
 
     /**
      * @deprecated Renombrado a `setTipPercentage` (migración de idioma, 11-dic-2026).

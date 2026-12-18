@@ -17,7 +17,7 @@ Pestaña de `<iswc-tab-group>`. Elige el panel; no sustituye al grupo.
 ## Importación
 
 ```js
-import './tab-group.js';
+import './steps/tab-group.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-tab-group>`.

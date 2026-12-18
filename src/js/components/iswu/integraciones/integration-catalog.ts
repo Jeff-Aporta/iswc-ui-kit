@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type IntegrationCatalogEvents } from './schemas.ts';
-import '../layout/card.js';
+import '../layout/surfaces/card.js';
 import {
   categoriesPresent,
   CategoryLabel,

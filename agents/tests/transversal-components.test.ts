@@ -11,16 +11,17 @@
 //               enrutar un tag que no lleva el prefijo de la app (los tags NO se renombran).
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS as ALL, ROUTES } from '../../src/js/kit-tags.ts';
+import { SOURCES } from '../../src/utils/sources.ts';
 
 // Solo los tags que vinieron de iswc-medios (dominio iswm); el resto del kit lo cubren los guardianes comunes.
 const APP_TAGS = ALL.filter((t) => ROUTES[t]?.includes('/iswm/'));
 
-const raiz = new URL('../../', import.meta.url);
+const raiz = new URL('../..', import.meta.url);
 const leer = (url: URL): Promise<string | null> => Deno.readTextFile(url).catch(() => null);
 
 /** Base en el árbol fuente de un componente transversal: su ruta publicada (`js/…`) es `src/…` sin la extensión. */
 const baseOf = (tag: string): URL | null => {
-  const ruta = ROUTES[tag];
+  const ruta = SOURCES[tag] ?? ROUTES[tag];
   if (!ruta) return null;
   return new URL(`src/${ruta.replace(/\.js$/, '')}`, raiz);
 };

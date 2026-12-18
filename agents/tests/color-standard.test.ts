@@ -8,6 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { fuenteDe } from './rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (rel: string) => readFileSync(join(Root, rel), 'utf8');
@@ -87,7 +88,7 @@ export default definirPruebas([
     correr({ expect }) {
       const withoutCatalog: string[] = [];
       for (const [tag, rel] of WITH_COLOR) {
-        const ts = leer(`src/js/components/iswu/${rel}.ts`);
+        const ts = leer(`src/${fuenteDe(tag)}.ts`);
         const usesCatalog = /core\/attrs\.min\.mjs/.test(ts) && /\b(INTENT|DEFAULT_INTENT|normalizeIntent)\b/.test(ts);
         if (!usesCatalog) withoutCatalog.push(`${tag} (${rel}.ts no usa INTENT/DEFAULT_INTENT del nucleo)`);
       }
@@ -114,7 +115,7 @@ export default definirPruebas([
     correr({ expect }) {
       const withoutTokens: string[] = [];
       for (const [tag, rel] of VISUALES) {
-        const scss = leer(`src/js/components/iswu/${rel}.scss`);
+        const scss = leer(`src/${fuenteDe(tag)}.scss`);
         if (!/@use\s+'mixins'\s+as\s+\*/.test(scss)) withoutTokens.push(`${tag} (falta @use 'mixins')`);
         else if (!scss.includes(`@include variantes(${tag});`)) withoutTokens.push(`${tag} (falta @include variantes)`);
       }
@@ -127,7 +128,7 @@ export default definirPruebas([
     correr({ expect }) {
       const literales: string[] = [];
       for (const [tag, rel] of WITH_COLOR) {
-        const ts = leer(`src/js/components/iswu/${rel}.ts`);
+        const ts = leer(`src/${fuenteDe(tag)}.ts`);
         const m = ts.match(/if\s*\(\s*!this\.hasAttribute\('color'\)\s*\)\s*this\.setAttribute\('color',\s*([^)]+)\)/);
         if (!m) continue;
         const valor = (m[1] ?? '').trim().replace(/^['\"]|['\"]$/g, '');
@@ -155,8 +156,8 @@ export default definirPruebas([
       expect('el ESTILO del escalon vive en `style`, no en `color`', estilos.length === 0, estilos.slice(0, 6).join('; '));
       expect('los ROLES del divisor viven en `color-role`, no en `color`', roles.length === 0, roles.slice(0, 6).join('; '));
 
-      const stepper = leer('src/js/components/iswu/navigation/stepper.ts');
-      const divisor = leer('src/js/components/iswu/layout/divider.ts');
+      const stepper = leer('src/js/components/iswu/navigation/steps/stepper.ts');
+      const divisor = leer('src/js/components/iswu/layout/surfaces/divider.ts');
       expect('el escalon observa `style` y `color`', /'style'/.test(stepper) && /'color'/.test(stepper), 'stepper.ts no observa style/color');
       expect('el divisor observa `color-role`', /'color-role'/.test(divisor), 'divider.ts no observa color-role');
     },

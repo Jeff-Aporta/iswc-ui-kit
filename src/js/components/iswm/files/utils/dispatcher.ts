@@ -23,12 +23,12 @@ const MODOS: Record<'view' | 'edit', { noSoportado: string; eventos: readonly st
 
 /** Las hojas internas del despachador: se cargan solo cuando el tipo del archivo las pide. */
 const Sheets: Record<string, () => Promise<unknown>> = {
-  'iswc-txt-view': () => import('../txt-view.js'),
-  'iswc-txt-edit': () => import('../txt-edit.js'),
-  'iswc-csv-view': () => import('../csv-view.js'),
-  'iswc-csv-edit': () => import('../csv-edit.js'),
-  'iswc-docx-view': () => import('../docx-view.js'),
-  'iswc-pptx-view': () => import('../pptx-view.js'),
+  'iswc-txt-view': () => import('../views/txt-view.js'),
+  'iswc-txt-edit': () => import('../editors/txt-edit.js'),
+  'iswc-csv-view': () => import('../views/csv-view.js'),
+  'iswc-csv-edit': () => import('../editors/csv-edit.js'),
+  'iswc-docx-view': () => import('../views/docx-view.js'),
+  'iswc-pptx-view': () => import('../views/pptx-view.js'),
   'iswc-pdf-viewer': () => import('../../overlays/pdf-viewer.js'),
 };
 

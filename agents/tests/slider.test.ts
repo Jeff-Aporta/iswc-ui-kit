@@ -12,7 +12,7 @@
 //   W-SLIDER-03  la ficha (.md) y la ficha de la galería (.json) documentan el API nuevo.
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const raiz = new URL('../../', import.meta.url);
+const raiz = new URL('../..', import.meta.url);
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(new URL(ruta, raiz)).catch(() => null);
 
 export default definirPruebas([
@@ -20,9 +20,9 @@ export default definirPruebas([
     nombre: 'W-SLIDER-04 mangos independientes: se cruzan sin reordenarse; la flecha con borde y el alto del círculo',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/forms/slider.ts')) ?? '';
-      const scss = (await leer('src/js/components/iswu/forms/slider.scss')) ?? '';
-      const md = (await leer('src/js/components/iswu/forms/slider.md')) ?? '';
+      const ts = (await leer('src/js/components/iswu/forms/controls/slider.ts')) ?? '';
+      const scss = (await leer('src/js/components/iswu/forms/controls/slider.scss')) ?? '';
+      const md = (await leer('src/js/components/iswu/forms/controls/slider.md')) ?? '';
       expect('prop independent', /accessor independent\b/.test(ts), 'no declara independent');
       expect('sin reordenar al normalizar', ts.includes('!this.independent ? arr.slice().sort'), 'independent sigue ordenando');
       expect('sin limitar entre mangos', ts.includes('!this.independent && (this.disableSwap'), 'independent sigue limitando');
@@ -35,8 +35,8 @@ export default definirPruebas([
     nombre: 'W-SLIDER-01 la forma del mango se configura por thumb (thumb-start-shape / thumb-end-shape)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/forms/slider.ts')) ?? '';
-      const scss = (await leer('src/js/components/iswu/forms/slider.scss')) ?? '';
+      const ts = (await leer('src/js/components/iswu/forms/controls/slider.ts')) ?? '';
+      const scss = (await leer('src/js/components/iswu/forms/controls/slider.scss')) ?? '';
       expect('módulo', ts !== '', 'no se lee slider.ts');
       expect('observa thumb-start-shape', ts.includes("'thumb-start-shape'"), 'no observa el atributo');
       expect('observa thumb-end-shape', ts.includes("'thumb-end-shape'"), 'no observa el atributo');
@@ -51,8 +51,8 @@ export default definirPruebas([
     nombre: 'W-SLIDER-02 value-label="hover-thumb" muestra la burbuja solo sobre el mango',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/forms/slider.ts')) ?? '';
-      const scss = (await leer('src/js/components/iswu/forms/slider.scss')) ?? '';
+      const ts = (await leer('src/js/components/iswu/forms/controls/slider.ts')) ?? '';
+      const scss = (await leer('src/js/components/iswu/forms/controls/slider.scss')) ?? '';
       expect('modo hover-thumb', /VALUE_LABELS\s*=\s*\[[^\]]*'hover-thumb'[^\]]*\]/.test(ts), 'no declara el modo hover-thumb');
       expect('burbuja con hover del mango', scss.includes('.thumb:hover .value-label'), 'no muestra la burbuja al pasar por el mango');
       expect('burbuja con foco del mango', scss.includes('.thumb:focus-visible .value-label'), 'no muestra la burbuja al enfocar el mango');
@@ -70,8 +70,8 @@ export default definirPruebas([
     nombre: 'W-SLIDER-03 la ficha y la galería documentan el API nuevo',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswu/forms/slider.md')) ?? '';
-      const json = (await leer('src/js/components/iswu/forms/slider.json')) ?? '';
+      const md = (await leer('src/js/components/iswu/forms/controls/slider.md')) ?? '';
+      const json = (await leer('src/js/components/iswu/forms/controls/slider.json')) ?? '';
       expect('ficha', md !== '', 'no se lee slider.md');
       for (const token of ['thumb-start-shape', 'thumb-end-shape', 'hover-thumb', 'arrow-down', 'thumb-start', 'thumb-end']) {
         expect(`ficha documenta ${token}`, md.includes(token), 'no lo documenta');

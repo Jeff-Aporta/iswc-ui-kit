@@ -17,7 +17,7 @@ Paso de `<iswc-stepper>`. Marca una etapa; el stepper lleva el estado activo.
 ## Importación
 
 ```js
-import './stepper.js';
+import './steps/stepper.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-stepper>`.

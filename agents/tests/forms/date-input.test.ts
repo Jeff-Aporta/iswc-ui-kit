@@ -99,15 +99,15 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const modulos: [string, string][] = [
-        ['src/js/components/iswu/forms/date-input.ts', 'iswc-date-time-input'],
-        ['src/js/components/iswu/forms/date-field.ts', 'iswc-date-time-field'],
+        ['src/js/components/iswu/forms/inputs/date-input.ts', 'iswc-date-time-input'],
+        ['src/js/components/iswu/forms/inputs/date-field.ts', 'iswc-date-time-field'],
       ];
       for (const [ruta, alias] of modulos) {
         const ts = Deno.readTextFileSync(join(Root, ruta));
         expect(`${alias} lo registra ${ruta}`, ts.includes(alias), 'el modulo canonico no registra el alias');
         expect(`${alias} fija el tipo datetime`, ts.includes(`'${alias}'`) && ts.includes("'datetime'"), 'el alias no fija el tipo');
       }
-      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/date-input.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/inputs/date-input.md'));
       expect('el tipo esta documentado', md.includes('type="datetime"'), 'la ficha no documenta el atributo type');
     },
   },

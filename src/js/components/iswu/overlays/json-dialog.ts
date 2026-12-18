@@ -3,7 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { atributosDe, PropsElement } from '@jeff-aporta/iswc-base/core/props-element.min.mjs';
 import { JsonDialogPropsSchema, JsonValidationSchema, type JsonButton, type JsonDialogoEl, type JsonDialogProps, type JsonEditorEl, type JsonValidation, type JsonDialogEvents } from './schemas.ts';
-import '../layout/dialog.ts';
+import '../layout/plans/dialog.ts';
 import '../code/code.ts';
 import css from 'iswc:css';
 

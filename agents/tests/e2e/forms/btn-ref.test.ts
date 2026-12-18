@@ -1,0 +1,109 @@
+// @contexto INDICE.md · agents/skills/README.md
+/**
+ * btn-ref.test.ts — e2e del modo `picker` de `<iswc-btn-ref>` (Chromium headless).
+ *
+ * Abre la pagina de testing del componente (`view/btn-ref/index.html`, con los datos sembrados por el
+ * motor DER del navegador) y comprueba el GOAL: busca por texto, muestra resultados, elige uno y emite
+ * `iswc-btn-ref-pick`; con `allow-create` da de alta el texto tecleado y lo elige.
+ *
+ * El CDN se resuelve con el espejo local del gate (`scripts/gate/e2e/cdn-mirror.ts`): en una maquina
+ * sin salida, el kit y el motor DER salen del checkout local, no de la red.
+ */
+import { definirPruebas } from '../../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { type Browser, type Page } from 'playwright';
+import { launchBrowser } from '../browser.ts';
+import { enrutarCdn, prepareMirror, serveForTheTests } from '../../../scripts/gate/e2e/cdn-mirror.ts';
+
+const Root = new URL('../../../..', import.meta.url);
+const PAGINA = 'view/btn-ref/index.html';
+
+let navegador: Browser | null = null;
+let servidor: { base: string; apagar: () => Promise<void> } | null = null;
+let pagina: Page | null = null;
+
+/** Espera a que el campo tenga resultados (la busqueda es asincrona). */
+async function waitResults(pag: Page, id: string): Promise<void> {
+  await pag.locator(`#${id} .option, #${id} .create`).first().waitFor({ state: 'attached', timeout: 15000 });
+}
+
+/** El texto del log de eventos de la pagina. */
+const logOf = async (pag: Page): Promise<string> => (await pag.locator('#log').textContent()) ?? '';
+
+export default definirPruebas([
+  {
+    nombre: 'W-BTN-E2E-01 el picker busca por texto, muestra resultados y elige uno (iswc-btn-ref-pick)',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      await pag.locator('#br input').fill('Ram');
+      await waitResults(pag, 'br');
+      const opciones = await pag.locator('#br .option').allTextContents();
+      expect('hay resultados', opciones.length > 0, 'la lista no mostro resultados');
+      expect('el resultado buscado', opciones.some((t) => t.includes('Ana Ramírez')), `opciones: ${opciones.join(' | ')}`);
+      await pag.locator('#br .option', { hasText: 'Ana Ramírez' }).first().click();
+      await pag.waitForTimeout(300);
+      const log = await logOf(pag);
+      expect('emite iswc-btn-ref-pick', log.includes('iswc-btn-ref-pick'), log);
+      expect('el valor es la clave', log.includes('"value":"c1"'), log);
+      const valor = await pag.locator('#br').getAttribute('value');
+      expect('el campo guarda la clave', valor === 'c1', `value=${String(valor)}`);
+      const pintado = await pag.locator('#br input').inputValue();
+      expect('el campo pinta la etiqueta', pintado.includes('Ana Ramírez'), pintado);
+    },
+  },
+  {
+    nombre: 'W-BTN-E2E-02 el alta rapida crea la fila y la elige (iswc-btn-ref-create)',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      await pag.locator('#br input').fill('Cliente Nuevo');
+      await waitResults(pag, 'br');
+      const hasNew = await pag.locator('#br .create').count();
+      expect('ofrece el alta rapida', hasNew > 0, 'no aparecio la fila de alta rapida');
+      await pag.locator('#br .create').first().click();
+      await pag.waitForTimeout(500);
+      const log = await logOf(pag);
+      expect('emite iswc-btn-ref-create', log.includes('iswc-btn-ref-create'), log);
+      expect('emite iswc-btn-ref-pick', log.includes('iswc-btn-ref-pick'), log);
+      expect('la etiqueta es la nueva', log.includes('Cliente Nuevo'), log);
+    },
+  },
+  {
+    nombre: 'W-BTN-E2E-03 el campo obligatorio avisa y el de solo lectura no abre el picker',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      const invalido = await pag.locator('#br-requerido').evaluate((el) => (el as HTMLElement & { checkValidity(): boolean }).checkValidity());
+      expect('el campo vacio es invalido', invalido === false, 'checkValidity dio true sin valor');
+      await pag.locator('#br-lectura input').click();
+      await pag.waitForTimeout(300);
+      const abierto = await pag.locator('#br-lectura').getAttribute('aria-expanded');
+      expect('el de solo lectura no abre', abierto !== 'true', `aria-expanded=${String(abierto)}`);
+    },
+  },
+], {
+  antes: async () => {
+    // Servidor PROPIO (puerto libre): el del gate puede ser el de otro agente en la misma maquina.
+    const espejo = await prepareMirror();
+    const ac = new AbortController();
+    const srv = Deno.serve({ port: 0, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, serveForTheTests(espejo, Root.pathname));
+    const base = `http://127.0.0.1:${srv.addr.port}/`;
+    servidor = { base, apagar: async () => { ac.abort(); await srv.finished.catch(() => {}); } };
+    navegador = await launchBrowser();
+    pagina = await navegador.newPage();
+    // Sin red, el CDN se sirve con el espejo local del kit (el mismo SHA pineado).
+    if (espejo) await enrutarCdn(pagina, espejo, base);
+    const failures: string[] = [];
+    pagina.on('pageerror', (e) => failures.push(`pageerror: ${e.message}`));
+    await pagina.goto(new URL(PAGINA, base).href, { waitUntil: 'load' });
+    await pagina.waitForSelector('html[data-btn-ref-listo]', { timeout: 30000 });
+    if (failures.length) throw new Error(failures.join(' | '));
+  },
+  despues: async () => {
+    await navegador?.close();
+    await servidor?.apagar();
+  },
+});

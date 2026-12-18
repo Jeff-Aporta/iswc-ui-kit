@@ -82,12 +82,12 @@ export default definirPruebas([
     nombre: 'W-TIME-05 el reloj es una sola pieza con mode y el alias fija el modo digital',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/time-clock.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/pickers/time-clock.ts'));
       expect('el reloj declara el atributo mode', ts.includes("'mode'"), 'el reloj no tiene el atributo mode');
       expect('el reloj declara los dos modos', ts.includes("'analog'") && ts.includes("'digital'"), 'faltan los modos analog|digital');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-digital-clock'"), 'el modulo del reloj no registra el alias');
       expect('el alias fija el modo digital', ts.includes("modeByDefault(): 'analog' | 'digital' { return 'digital'; }"), 'el alias no fija el modo digital');
-      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/time-clock.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/pickers/time-clock.md'));
       expect('el modo esta documentado', md.includes('mode="analog"') && md.includes('mode="digital"'), 'la ficha no documenta los modos');
     },
   },

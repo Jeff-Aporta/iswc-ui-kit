@@ -11,11 +11,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
+import { SOURCES } from '../../../src/utils/sources.ts';
+import { fuenteDe, e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const Folder = join(Root, 'src', 'js', 'components', 'iswm', 'media');
+// La carpeta del componente: la del fuente agrupado por dominio (`SOURCES`).
+const Folder = join(Root, 'src', (SOURCES['iswc-ai-chat-panel'] ?? 'js/components/iswm/media/ai-chat-panel').split('/').slice(0, -1).join('/'));
 
 /** El codigo del componente (para leer como se construye). */
 const codigo = (): string => readFileSync(join(Folder, 'ai-chat-panel.ts'), 'utf8');
@@ -38,7 +41,7 @@ export default definirPruebas([
       expect('el tag tiene ruta publicada', ROUTES['iswc-ai-chat-panel'] === 'js/components/iswm/media/ai-chat-panel', `ruta="${ROUTES['iswc-ai-chat-panel'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-ai-chat-panel');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
-      expect('la ficha apunta al archivo del componente', ficha?.file.includes('media/ai-chat-panel.json') ?? false, `ficha="${ficha?.file ?? ''}"`);
+      expect('la ficha apunta al archivo del componente', ficha?.file.includes(`${fuenteDe('iswc-ai-chat-panel')}.json`) ?? false, `ficha="${ficha?.file ?? ''}"`);
       const build = readFileSync(join(Root, 'src', 'utils', 'build.ts'), 'utf8');
       expect('la pagina de prueba esta en el build', build.includes("view/ai-chat-panel/index.html"), 'falta la pagina en el build');
     },
@@ -69,11 +72,11 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const fuente = codigo();
-      expect('el panel lee la conversacion compartida', fuente.includes("from './utils/ai-conversation.js'") && fuente.includes('listMessages'), 'no usa la conversacion compartida');
-      expect('el panel pinta el grafico con el motor del kit', fuente.includes("from './utils/ai-chart.js'") && fuente.includes('graficoDe'), 'no usa el grafico compartido');
+      expect('el panel lee la conversacion compartida', /from '(\.\.\/)+utils\/ai-conversation\.js'/.test(fuente) && fuente.includes('listMessages'), 'no usa la conversacion compartida');
+      expect('el panel pinta el grafico con el motor del kit', /from '(\.\.\/)+utils\/ai-chart\.js'/.test(fuente) && fuente.includes('graficoDe'), 'no usa el grafico compartido');
       expect('el panel no dibuja el grafico por su cuenta', !fuente.includes('createElementNS') && !fuente.includes('svgEl('), 'dibuja el grafico por su cuenta');
       expect('el panel no define su propia entidad', !fuente.includes('plural:') && !fuente.includes('schema:'), 'define su propia entidad');
-      expect('los tipos del panel son los de la IA', fuente.includes("from './schemas.ts'"), 'no reusa los tipos compartidos');
+      expect('los tipos del panel son los de la IA', /from '(\.\.\/)+schemas\.ts'/.test(fuente), 'no reusa los tipos compartidos');
       expect('el panel usa el molde reactivo del kit', fuente.includes('IswcReactive') && fuente.includes('render()'), 'no usa el molde reactivo');
     },
   },
@@ -103,7 +106,7 @@ export default definirPruebas([
       expect('la pagina responde con el dato y la serie', pagina.includes('answer(') && pagina.includes('series'), 'no responde');
       const indice = readFileSync(join(Root, 'view', 'index.html'), 'utf8');
       expect('el indice enlaza la pagina', indice.includes('ai-chat-panel/'), 'el indice no enlaza la pagina');
-      expect('la e2e existe', existsSync(join(Root, 'agents', 'tests', 'e2e', 'ai-chat-panel.test.ts')), 'no existe la e2e');
+      expect('la e2e existe', existsSync(e2eDe('ai-chat-panel')), 'no existe la e2e');
     },
   },
 ]);

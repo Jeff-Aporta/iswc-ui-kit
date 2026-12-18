@@ -12,9 +12,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
+import { carpetaDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
-const BASE = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
+const BASE = carpetaDe('iswc-btn-ref');
 const leer = (rel: string): string => {
   try {
     return readFileSync(join(Root, rel), 'utf8');
@@ -46,12 +47,12 @@ export default definirPruebas([
       const types = leer('src/js/components/iswu/forms/schemas.ts');
       expect('el tipo declara iswc-btn-ref-pick', types.includes("'iswc-btn-ref-pick'"), 'no esta en el tipo de eventos');
       expect('el tipo declara iswc-btn-ref-create', types.includes("'iswc-btn-ref-create'"), 'no esta en el tipo de eventos');
-      const fuente = leer('src/js/components/iswu/forms/btn-ref.ts');
+      const fuente = leer('src/js/components/iswu/forms/misc/btn-ref.ts');
       expect('el componente emite iswc-btn-ref-pick', fuente.includes("emit(this, 'iswc-btn-ref-pick'"), 'no lo emite');
       expect('el componente emite iswc-btn-ref-create', fuente.includes("emit(this, 'iswc-btn-ref-create'"), 'no lo emite');
-      const ficha = leer('src/js/components/iswu/forms/btn-ref.md');
+      const ficha = leer('src/js/components/iswu/forms/misc/btn-ref.md');
       expect('la ficha documenta iswc-btn-ref-pick', ficha.includes('iswc-btn-ref-pick'), 'no lo documenta');
-      const preview = leer('src/js/components/iswu/forms/btn-ref.json');
+      const preview = leer('src/js/components/iswu/forms/misc/btn-ref.json');
       expect('la ficha de la demo declara el evento', preview.includes('iswc-btn-ref-pick'), 'no lo declara');
     },
   },
@@ -59,17 +60,17 @@ export default definirPruebas([
     nombre: 'W-BTN-03 el componente NO depende del CRUD',
     categoria: 'what',
     correr({ expect }) {
-      const fuente = leer('src/js/components/iswu/forms/btn-ref.ts');
+      const fuente = leer('src/js/components/iswu/forms/misc/btn-ref.ts');
       expect('no usa el catalogo (CRUD)', !fuente.includes('iswc-catalogo-gen'), 'todavia usa el catalogo');
       expect('no usa un controller de CRUD', !fuente.includes('controller'), 'todavia depende de un controller');
-      expect('la ficha lo dice', leer('src/js/components/iswu/forms/btn-ref.md').includes('NO depende del CRUD'), 'la ficha no lo dice');
+      expect('la ficha lo dice', leer('src/js/components/iswu/forms/misc/btn-ref.md').includes('NO depende del CRUD'), 'la ficha no lo dice');
     },
   },
   {
     nombre: 'W-BTN-04 los datos van por DER de navegador (CDN con pin SHA de 40 hex)',
     categoria: 'what',
     correr({ expect }) {
-      const fuente = leer('src/js/components/iswu/forms/btn-ref.ts');
+      const fuente = leer('src/js/components/iswu/forms/misc/btn-ref.ts');
       expect('el componente importa el motor de DER', fuente.includes("import('@der/navegador')"), 'no importa @der/navegador');
       const alias = denoJson().imports?.['@der/navegador'] ?? '';
       expect('deno.json declara el alias @der/navegador', !!alias, 'falta el alias');

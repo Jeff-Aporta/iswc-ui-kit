@@ -7,7 +7,7 @@ import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type CatalogGridEvents, type ProductCatalog } from './schemas.ts';
 import { formatCurrency } from '../forms/utils/money.js';
 import { categoriesOf, filterProducts } from './utils/catalog.js';
-import '../forms/input.js';
+import '../forms/inputs/input.js';
 import css from 'iswc:css';
 
 /**

@@ -12,7 +12,7 @@ import {
 import { mockAdminJson } from '../../../views/demo/mock-admin.mjs';
 import { enrutarCdn, prepareMirror, serveForTheTests } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
-const Root = new URL('../../../', import.meta.url);
+const Root = new URL('../../..', import.meta.url);
 const TEMPLATE = await Deno.readTextFile(new URL('views/admin-agentes.template.html', Root));
 
 const HTML_BASE = new Set([

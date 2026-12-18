@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(Root, ruta)).catch(() => null);
@@ -18,7 +19,7 @@ export default definirPruebas([
     nombre: 'W-IA-A1 el componente expone el API del panel de conversación',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswm/media/ai-tool.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswm/media/ai/ai-tool.ts')) ?? '';
       expect('el componente existe', ts !== '', 'no se lee ai-tool.ts');
       expect('prop panel', ts.includes('panel: false'), 'no declara la prop panel');
       expect('prop titulo', ts.includes('titulo:'), 'no declara la prop titulo');
@@ -70,7 +71,7 @@ export default definirPruebas([
     nombre: 'W-IA-A3 la ficha del componente y la de la galería documentan el panel',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswm/media/ai-tool.md')) ?? '';
+      const md = (await leer('src/js/components/iswm/media/ai/ai-tool.md')) ?? '';
       expect('la ficha explica el panel', md.includes('panel de conversación'), 'no explica el panel');
       expect('la ficha documenta el atributo panel', md.includes('| `panel` |'), 'no documenta el atributo panel');
       expect('la ficha documenta el atributo grafico', md.includes('| `grafico` |'), 'no documenta el atributo grafico');
@@ -78,7 +79,7 @@ export default definirPruebas([
       expect('la ficha documenta el evento de la pregunta', md.includes('iswc-ai-pregunta'), 'no documenta el evento');
       expect('la ficha documenta el evento de la respuesta', md.includes('iswc-ai-answer'), 'no documenta el evento');
       expect('la ficha documenta el método responder', md.includes('answer({ texto, series })'), 'no documenta el método');
-      const json = (await leer('src/js/components/iswm/media/ai-tool.json')) ?? '';
+      const json = (await leer('src/js/components/iswm/media/ai/ai-tool.json')) ?? '';
       expect('la ficha de la galería declara los eventos', json.includes('iswc-ai-pregunta') && json.includes('iswc-ai-answer'), 'no declara los eventos');
       expect('la ficha de la galería tiene el control del panel', json.includes('props:panel'), 'no tiene el control del panel');
     },
@@ -95,7 +96,7 @@ export default definirPruebas([
       expect('la página responde a la pregunta', pagina.includes("'iswc-ai-pregunta'"), 'no escucha la pregunta');
       const indice = (await leer('view/index.html')) ?? '';
       expect('el índice enlaza la página', indice.includes('ai-tool/'), 'el índice no enlaza la página');
-      expect('la e2e existe', existsSync(join(Root, 'agents/tests/e2e/ai-tool-panel.test.ts')), 'no existe la e2e');
+      expect('la e2e existe', existsSync(e2eDe('ai-tool-panel')), 'no existe la e2e');
     },
   },
 ], {

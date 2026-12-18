@@ -81,15 +81,15 @@ export default definirPruebas([
     nombre: 'W-PROG-05 la pieza es una sola con su forma y su rango; el alias fija la barra',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/progress-ring.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/status/progress-ring.ts'));
       expect('la pieza declara el atributo shape', ts.includes("'shape'"), 'la pieza no tiene el atributo shape');
       expect('la pieza declara las dos formas', ts.includes("'ring'") && ts.includes("'bar'"), 'faltan las formas ring|bar');
       expect('la pieza declara el rango', ts.includes("'min'") && ts.includes("'max'"), 'la pieza no tiene min|max');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-progress-bar'"), 'el modulo canonico no registra el alias');
       expect('el alias fija la forma de barra', ts.includes("defaultShape(): 'ring' | 'bar' { return 'bar'; }"), 'el alias no fija la forma de barra');
-      const scss = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/progress-ring.scss'));
+      const scss = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/status/progress-ring.scss'));
       expect('la hoja tiene las dos formas', scss.includes("[shape='bar']") && scss.includes("shape='bar'"), 'la hoja no tiene la forma de barra');
-      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/progress-ring.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/status/progress-ring.md'));
       expect('la forma esta documentada', md.includes('shape="bar"'), 'la ficha no documenta la forma de barra');
     },
   },

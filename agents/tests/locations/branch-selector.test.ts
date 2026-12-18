@@ -19,6 +19,7 @@ import {
   ScopeTone,
 } from '../../../src/js/components/iswu/locales/utils/branch-selector.ts';
 import { type LocalBranch } from '../../../src/js/components/iswu/locales/schemas.ts';
+import { e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 
@@ -123,7 +124,7 @@ export default definirPruebas([
       expect('la pagina enlaza la base de datos', pagina.includes("selector.setAttribute('base', BASE)"), 'no pasa la base de datos');
       const indice = Deno.readTextFileSync(join(Root, 'view', 'index.html'));
       expect('el indice enlaza la pagina', indice.includes('branch-selector/'), 'el indice no enlaza la pagina');
-      expect('la e2e existe', existsSync(join(Root, 'agents', 'tests', 'e2e', 'branch-selector.test.ts')), 'no existe la e2e');
+      expect('la e2e existe', existsSync(e2eDe('branch-selector')), 'no existe la e2e');
     },
   },
 ], {

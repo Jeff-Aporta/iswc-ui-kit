@@ -33,7 +33,7 @@ artículo o de un paso de tutorial, en lugar de armar el par de botones a mano.
 ## Importación
 
 ```js
-import './pagination.js';
+import './lists/pagination.js';
 ```
 
 ## Ejemplo mínimo

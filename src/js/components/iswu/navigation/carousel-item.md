@@ -17,7 +17,7 @@ Lámina de `<iswc-carousel>`. Un paso del carrusel; el grupo controla el avance.
 ## Importación
 
 ```js
-import './carousel.js';
+import './lists/carousel.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-carousel>`.

@@ -192,13 +192,6 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Pone el importe de una persona (en modo monto). */
-    /**
-     * @deprecated Renombrado a `setAmount` (migración de idioma, 11-dic-2026).
-     * Se retira tras la Ola 6: no usar en código nuevo.
-     */
-    get setAmount(): typeof this.setAmount {
-      return this.setAmount.bind(this);
-    }
 
     /**
      * @deprecated Renombrado a `setAmount` (migración de idioma, 11-dic-2026).

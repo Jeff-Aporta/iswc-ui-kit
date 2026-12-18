@@ -91,12 +91,12 @@ export default definirPruebas([
     nombre: 'W-LOAD-05 el spinner es una sola pieza con etiqueta y modo capa',
     categoria: 'what',
     correr({ expect }) {
-      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/spinner.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/status/spinner.ts'));
       expect('el spinner declara la etiqueta', ts.includes('accessor label'), 'el spinner no tiene la etiqueta');
       expect('el spinner declara el modo capa', ts.includes('accessor overlay'), 'el spinner no tiene el modo capa');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-loading'"), 'el modulo del spinner no registra el alias');
       expect('el alias traduce el texto viejo', ts.includes("getAttribute('texto')"), 'el alias no traduce el texto viejo');
-      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/spinner.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/feedback/status/spinner.md'));
       expect('la etiqueta esta documentada', md.includes('`label`'), 'la ficha no documenta la etiqueta');
       expect('el modo capa esta documentado', md.includes('`overlay`'), 'la ficha no documenta el modo capa');
     },

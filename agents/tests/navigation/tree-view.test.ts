@@ -9,9 +9,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
+import { carpetaDe, fuenteDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
-const Folder = join(Root, 'src/js/components/iswu/navigation');
+const Folder = carpetaDe('iswc-tree-view');
 const leer = (ruta: string): string => {
   try {
     return Deno.readTextFileSync(ruta);
@@ -41,7 +42,7 @@ export default definirPruebas([
       expect('ruta publicada', ROUTES['iswc-tree-view'] === 'js/components/iswu/navigation/tree-view', `ruta: ${ROUTES['iswc-tree-view']}`);
       const inCatalog = catalogo().filter((e) => e.tag === 'iswc-tree-view');
       expect('una sola vez en el catalogo de la demo', inCatalog.length === 1, `entradas: ${inCatalog.length}`);
-      expect('la ficha de la demo es la del componente', (inCatalog[0]?.file ?? '').includes('navigation/tree-view.json'), `ficha: ${inCatalog[0]?.file}`);
+      expect('la ficha de la demo es la del componente', (inCatalog[0]?.file ?? '').includes(`${fuenteDe('iswc-tree-view')}.json`), `ficha: ${inCatalog[0]?.file}`);
     },
   },
   {

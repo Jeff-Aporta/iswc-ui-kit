@@ -27,7 +27,7 @@ Solo por compatibilidad con el nombre viejo: use `iswc-session-menu` con `mode="
 ## Importación
 
 ```js
-import './session-menu.js';
+import './chrome/session-menu.js';
 ```
 
 ## Ejemplo mínimo

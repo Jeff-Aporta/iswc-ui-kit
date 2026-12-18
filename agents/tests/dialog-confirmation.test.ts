@@ -10,13 +10,13 @@
 //                `iswc-dialog-cancel`) y el alias traduce los nombres viejos.
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 
-const raiz = new URL('../../', import.meta.url);
+const raiz = new URL('../..', import.meta.url);
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(new URL(ruta, raiz)).catch(() => null);
 
-const DIALOGO = 'src/js/components/iswu/layout/dialog.ts';
+const DIALOGO = 'src/js/components/iswu/layout/plans/dialog.ts';
 const ALIAS: Record<string, string> = {
-  'iswc-confirm-modal': 'src/js/components/iswu/feedback/confirm-modal.ts',
-  'iswc-popconfirm': 'src/js/components/iswu/feedback/popconfirm.ts',
+  'iswc-confirm-modal': 'src/js/components/iswu/feedback/overlays/confirm-modal.ts',
+  'iswc-popconfirm': 'src/js/components/iswu/feedback/overlays/popconfirm.ts',
 };
 
 export default definirPruebas([
@@ -44,11 +44,11 @@ export default definirPruebas([
         const ts = (await leer(ruta)) ?? '';
         expect(`${tag} modulo`, ts !== '', `no se lee ${ruta}`);
         expect(`${tag} extiende el diálogo`, /extends IswcDialog/.test(ts), 'no extiende la clase del diálogo');
-        expect(`${tag} importa el diálogo`, ts.includes("from '../layout/dialog.js'"), 'no importa el diálogo');
+        expect(`${tag} importa el diálogo`, /from '(\.\.\/)+layout\/(plans\/)?dialog\.js'/.test(ts), 'no importa el diálogo');
         expect(`${tag} sin molde propio`, !/const TEMPLATE/.test(ts), 'trae su propio molde (implementación duplicada)');
         expect(`${tag} sin logica propia`, !/showPopover|computePosition|createPopupDismiss/.test(ts), 'trae lógica de popup propia');
         const scss = (await leer(ruta.replace(/\.ts$/, '.scss'))) ?? '';
-        expect(`${tag} hoja del diálogo`, scss.includes("@use '../layout/dialog'"), 'no usa la hoja del diálogo');
+        expect(`${tag} hoja del diálogo`, /@use '(\.\.\/)+layout\/(plans\/)?dialo/.test(scss), 'no usa la hoja del diálogo');
       }
     },
   },

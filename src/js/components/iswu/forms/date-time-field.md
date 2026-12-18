@@ -29,7 +29,7 @@ No duplicar validación, form association ni pickers shared.
 ## Importación
 
 ```js
-import './date-field.js';
+import './inputs/date-field.js';
 ```
 
 ## Ejemplo mínimo

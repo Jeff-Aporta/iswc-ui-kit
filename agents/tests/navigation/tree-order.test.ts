@@ -10,6 +10,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(Root, ruta)).catch(() => null);
@@ -19,7 +20,7 @@ export default definirPruebas([
     nombre: 'W-TREE-A1 el árbol expone el reordenado y avisa de cada movimiento',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/navigation/tree.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/navigation/trees/tree.ts')) ?? '';
       expect('el componente existe', ts !== '', 'no se lee tree.ts');
       expect('prop reorderable', /@prop\(\{ type: 'bool' \}\) accessor reorderable/.test(ts), 'no declara reorderable');
       expect('prop storeKey', /@prop\(\) accessor storeKey/.test(ts), 'no declara storeKey');
@@ -54,8 +55,8 @@ export default definirPruebas([
     nombre: 'W-TREE-A3 la ficha y la galería documentan el API nuevo',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswu/navigation/tree.md')) ?? '';
-      const json = (await leer('src/js/components/iswu/navigation/tree.json')) ?? '';
+      const md = (await leer('src/js/components/iswu/navigation/trees/tree.md')) ?? '';
+      const json = (await leer('src/js/components/iswu/navigation/trees/tree.json')) ?? '';
       expect('la ficha documenta reorderable', md.includes('`reorderable`'), 'la ficha no documenta reorderable');
       expect('la ficha documenta store-key', md.includes('`store-key`'), 'la ficha no documenta store-key');
       expect('la ficha documenta allow-nesting', md.includes('`allow-nesting`'), 'la ficha no documenta allow-nesting');
@@ -75,7 +76,7 @@ export default definirPruebas([
       expect('la página está en el índice de prueba', existsSync(join(Root, 'view/index.html')), 'falta view/index.html');
       const indice = (await leer('view/index.html')) ?? '';
       expect('el índice enlaza la página del árbol', indice.includes('tree/'), 'el índice no enlaza la página del árbol');
-      expect('el e2e existe', existsSync(join(Root, 'agents/tests/e2e/tree-order.test.ts')), 'falta el e2e del árbol');
+      expect('el e2e existe', existsSync(e2eDe('tree-order')), 'falta el e2e del árbol');
     },
   },
 ]);

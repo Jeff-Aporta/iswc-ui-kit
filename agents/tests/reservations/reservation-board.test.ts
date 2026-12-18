@@ -21,6 +21,7 @@ import {
   shiftsPresent,
 } from '../../../src/js/components/iswu/reservas/utils/reservation-board.ts';
 import { type Reservation } from '../../../src/js/components/iswu/forms/schemas.ts';
+import { e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 
@@ -121,7 +122,7 @@ export default definirPruebas([
       expect('la pagina enlaza la base de datos', pagina.includes("agenda.setAttribute('base', BASE)"), 'no pasa la base de datos');
       const indice = Deno.readTextFileSync(join(Root, 'view', 'index.html'));
       expect('el indice enlaza la pagina', indice.includes('reservation-board/'), 'el indice no enlaza la pagina');
-      expect('la e2e existe', existsSync(join(Root, 'agents', 'tests', 'e2e', 'reservation-board.test.ts')), 'no existe la e2e');
+      expect('la e2e existe', existsSync(e2eDe('reservation-board')), 'no existe la e2e');
     },
   },
 ], {

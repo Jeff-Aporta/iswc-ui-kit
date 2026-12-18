@@ -52,11 +52,11 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('iswc-block-layout apunta al modulo del flexible', ROUTES['iswc-block-layout'] === ROUTES['iswc-flex-layout'], `ruta distinta: ${ROUTES['iswc-block-layout']}`);
-      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.ts'));
+      const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/plans/flex-layout.ts'));
       expect('el flexible declara el atributo display', ts.includes("'display'"), 'el flexible no tiene el atributo display');
       expect('el flexible declara el modo block', ts.includes("'block'"), 'el flexible no declara el modo block');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-block-layout'"), 'el modulo del flexible no registra el alias');
-      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.md'));
+      const md = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/plans/flex-layout.md'));
       expect('el modo esta documentado', md.includes('display="block"'), 'la ficha no documenta el modo bloque');
     },
   },
@@ -93,8 +93,8 @@ export default definirPruebas([
     correr({ expect }) {
       const motor = join(Root, 'src/js/components/iswu/layout/utils/breakpoint-host.ts');
       expect('el motor compartido existe', existsSync(motor), 'falta el motor de breakpoints');
-      const flex = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.ts'));
-      const grid = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/grid-layout.ts'));
+      const flex = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/plans/flex-layout.ts'));
+      const grid = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/plans/grid-layout.ts'));
       expect('el flexible usa el motor compartido', flex.includes('breakpoint-host.js'), 'el flexible no hereda el motor compartido');
       expect('la rejilla usa el motor compartido', grid.includes('breakpoint-host.js'), 'la rejilla no hereda el motor compartido');
     },

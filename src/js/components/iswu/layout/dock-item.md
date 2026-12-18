@@ -17,7 +17,7 @@ preview: ./dock-item.json
 ## Importación
 
 ```js
-import './dock.js';
+import './frames/dock.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-dock>`.

@@ -6,17 +6,20 @@
  * (contrato `iswc-plugin/v1` de `iswcLoader.loadPlugin`). Las páginas (`view/`, el playground incluido) solo se reescriben.
  * Guía: skills/iswc-foundation/references/02-deno-y-build.md del kit.
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/build/construir-app.ts';
 import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/build/asset-url.ts';
 import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/build/hash.ts';
-import { APP_TAGS, mapRoutes, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsStartup, VIEW_TAGS } from '../js/kit-tags.ts';
+import { APP_TAGS, mapRoutes, PREFIJO, ROUTES, SHELL_CRITICO, TAGS_ALIAS, tagsStartup, VIEW_TAGS } from '../js/kit-tags.ts';
+import { SOURCES } from './sources.ts';
 
-// La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
+// La ruta publicada de un tag (en `ROUTES`) no lleva extensión: aquí se pasa a su fuente `.ts`.
 const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.ts`;
+// La fuente de un tag: la agrupada por dominio (`SOURCES`) o la de siempre (la ruta publicada).
+const fuenteDe = (tag: string, rel: string) => fuente(SOURCES[tag] ?? rel);
 // El módulo que el HTML importa al arrancar (`import('./dist/cdn/js/kit-tags.min.mjs')`).
 const MODULE_STARTUP = 'src/js/kit-tags.ts';
 // La vista «estudio» (absorbida de iswc-medios): los tags del kit que usa y los del plugin que pinta.
@@ -42,7 +45,7 @@ const opts = {
   raiz,
   prefijo: PREFIJO,
   planos: ['src/js/boot.ts'],
-  tags: Object.fromEntries(Object.entries(mapRoutes()).map(([t, r]) => [t, fuente(r)])),
+  tags: Object.fromEntries(Object.entries(mapRoutes()).map(([t, r]) => [t, fuenteDe(t, r)])),
   html: [
     // La demo del plugin es `view/demo/` (el playground): el shell compartido del kit (iswc-doc-demo + montarGaleria).
     { archivo: 'view/demo/index.html', kit: [...SHELL_CRITICO], app: [...tagsStartup(), MODULE_STARTUP] },
@@ -264,6 +267,122 @@ function resources(): void {
 }
 
 /**
+ * La ruta PUBLICADA de cada modulo no cambia: el fuente puede estar agrupado por dominio (`SOURCES`), pero el
+ * modulo se publica donde lo consumian los consumidores (la carpeta plana de `ROUTES`). Este paso:
+ *
+ *   1. copia el artefacto del fuente agrupado a la ruta publicada (y ajusta sus imports a los chunks);
+ *   2. deja el `asset-hashes.json` con la ruta de siempre (y su sello);
+ *   3. reescribe TODAS las referencias (el registrador, los chunks, el manifiesto del plugin, las deps y las
+ *      paginas) para que apunten a la ruta publicada, con el sello de esa ruta.
+ *
+ * Agrupar las carpetas no rompe a nadie: lo publicado sigue siendo lo de siempre.
+ */
+function publicarRutasPublicadas(): void {
+  const cdn = join(raiz, 'dist', 'cdn');
+  const niveles = (rel: string): number => rel.split('/').length - 1;
+  // La ruta publicada de cada fuente agrupado (el inverso de `SOURCES`).
+  const publicadoDe = new Map<string, string>();
+  for (const [tag, nueva] of Object.entries(SOURCES)) {
+    const viejo = ROUTES[tag];
+    if (viejo && viejo !== nueva) publicadoDe.set(nueva, viejo);
+  }
+  // 1. Los artefactos: el modulo y su CSS, en la ruta publicada de siempre.
+  const hashes = JSON.parse(readFileSync(join(cdn, 'asset-hashes.json'), 'utf8')) as { files?: Record<string, string> };
+  const archivos = hashes.files ?? {};
+  /** El sello (`?v=`) de cada ruta publicada. */
+  const sellos = new Map<string, string>();
+  for (const [nueva, viejo] of publicadoDe) {
+    for (const sufijo of ['.min.mjs', '.css']) {
+      const origen = join(cdn, `${nueva}${sufijo}`);
+      const destino = join(cdn, `${viejo}${sufijo}`);
+      if (!existsSync(origen)) continue;
+      let texto = readFileSync(origen, 'utf8');
+      if (sufijo === '.min.mjs') {
+        // El modulo publicado esta un nivel mas arriba: sus imports a los chunks suben un nivel.
+        const nivelesDestino = niveles(viejo);
+        texto = texto.replace(/(\.\.\/)+_chunks\//g, `${'../'.repeat(nivelesDestino)}_chunks/`);
+      }
+      mkdirSync(dirname(destino), { recursive: true });
+      writeFileSync(destino, texto);
+      // Un modulo sin sello (lo importa otro por ruta relativa) se queda sin sello: una sola URL para todos.
+      if (archivos[`${nueva}${sufijo}`]) {
+        const sello = hashPorRuta(`${viejo}${sufijo}`, texto);
+        sellos.set(`${viejo}${sufijo}`, sello);
+        archivos[`${viejo}${sufijo}`] = sello;
+      }
+      // El modulo se publica SOLO en la ruta de siempre: la carpeta agrupada del fuente no se publica.
+      rmSync(origen);
+      delete archivos[`${nueva}${sufijo}`];
+    }
+  }
+  hashes.files = archivos;
+  writeFileSync(join(cdn, 'asset-hashes.json'), JSON.stringify(hashes));
+  // 2. Las referencias: la ruta agrupada del fuente no se publica; la de siempre, con su sello.
+  const escapar = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pares = [...publicadoDe.entries()].sort((a, b) => b[0].length - a[0].length);
+  /** La ruta publicada de una ruta agrupada (la mas larga que encaja). */
+  const publicadoDeRuta = (ruta: string): string | null => {
+    for (const [nueva, viejo] of pares) if (ruta.startsWith(nueva)) return viejo + ruta.slice(nueva.length);
+    return null;
+  };
+  const reescribir = (texto: string): string => {
+    let salida = texto;
+    for (const [nueva, viejo] of pares) {
+      const patron = new RegExp(`${escapar(nueva)}(\\.min\\.mjs|\\.css|\\.json)(\\?v=[0-9a-z]+)?`, 'g');
+      salida = salida.replace(patron, (todo, extension: string, sello: string | undefined) => {
+        // Sin sello no se inventa uno: la referencia queda como estaba (solo cambia la ruta).
+        if (!sello) return `${viejo}${extension}`;
+        // La ficha (`.json`) se sella con el hash de su contenido: no cambia al cambiar de ruta.
+        const nuevo = extension === '.json'
+          ? sello
+          : sellos.has(`${viejo}${extension}`)
+          ? `?v=${sellos.get(`${viejo}${extension}`)}`
+          : '';
+        return `${viejo}${extension}${nuevo ?? ''}`;
+      });
+    }
+    return salida;
+  };
+  /** Los ficheros de texto que pueden citar la ruta publicada. */
+  const textos: string[] = [];
+  const recorrer = (dir: string, excluir: string[] = []): void => {
+    if (!existsSync(dir)) return;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) recorrer(p, excluir);
+      else if (/\.(mjs|js|json|css|html)$/.test(e.name) && !excluir.includes(p.replace(/\\/g, '/'))) textos.push(p);
+    }
+  };
+  recorrer(cdn);
+  // El manifiesto de la demo cita las fichas EN EL FUENTE (no lo publicado): sus rutas no se tocan.
+  recorrer(join(raiz, 'view'), [`${raiz}/view/demo/manifest.json`]);
+  if (existsSync(join(raiz, 'index.html'))) textos.push(join(raiz, 'index.html'));
+  let reescritos = 0;
+  for (const archivo of textos) {
+    const texto = readFileSync(archivo, 'utf8');
+    const salida = reescribir(texto);
+    if (salida === texto) continue;
+    writeFileSync(archivo, salida);
+    reescritos++;
+  }
+  // 3. El manifiesto del plugin: sus `hashes` (la ruta y su sello) son los de la ruta publicada.
+  const manifiestoPlugin = join(cdn, 'plugin.json');
+  if (existsSync(manifiestoPlugin)) {
+    const datos = JSON.parse(readFileSync(manifiestoPlugin, 'utf8')) as { hashes?: Record<string, string> };
+    if (datos.hashes) {
+      const nuevos: Record<string, string> = {};
+      for (const [ruta, sello] of Object.entries(datos.hashes)) {
+        // La ruta publicada tiene su propio sello (el del fichero copiado a esa ruta).
+        nuevos[ruta] = sellos.get(ruta) ?? sello;
+      }
+      datos.hashes = nuevos;
+    }
+    writeFileSync(manifiestoPlugin, `${JSON.stringify(datos, null, 2)}\n`);
+  }
+  if (reescritos) console.log(`[build] ${reescritos} ficheros con la ruta publicada de siempre`);
+}
+
+/**
  * Convención del kit «con `?v=` si el origen es mutable»: cada `file` de `view/demo/manifest.json` lleva el hash corto de su
  * contenido, así un JSON de vista cambiado nunca se sirve desde la caché del navegador.
  */
@@ -444,19 +563,23 @@ function TagsAlias(): void {
   for (const md of recorrer(base)) {
     const cabecera = Deno.readTextFileSync(md).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
     if (!/^status:\s*alias\s*$/m.test(cabecera)) continue;
-    const fuente = cabecera.match(/^source:\s*\.\/([\w-]+)\.ts\s*$/m)?.[1];
+    const fuente = cabecera.match(/^source:\s*\.\/([\w\-/]+)\.ts\s*$/m)?.[1];
     if (!fuente) continue;
     const propio = md.replace(/\.md$/, '').split(/[\\/]/).pop()!;
-    if (propio === fuente) continue;
+    if (propio === fuente.split('/').pop()) continue;
+    // El modulo real se publica en la ruta PUBLICA (la carpeta plana del dominio): el `source` puede apuntar a
+    // la subcarpeta del dominio agrupado, pero el puente importa el modulo de donde se publica.
+    const modulo = fuente.split('/').pop()!;
     const dirDist = join(raiz, 'dist/cdn', md.slice(join(raiz, 'src').length + 1).replace(/\\/g, '/').replace(/\/[^/]+$/, ''));
-    if (!existsSync(join(dirDist, `${fuente}.min.mjs`)) || existsSync(join(dirDist, `${propio}.min.mjs`))) continue;
-    writeFileSync(join(dirDist, `${propio}.min.mjs`), `import "./${fuente}.min.mjs";${'\n'}`);
+    if (!existsSync(join(dirDist, `${modulo}.min.mjs`)) || existsSync(join(dirDist, `${propio}.min.mjs`))) continue;
+    writeFileSync(join(dirDist, `${propio}.min.mjs`), `import "./${modulo}.min.mjs";${'\n'}`);
   }
 }
 
 sellarManifiesto();
 await construirApp(opciones);
 resources();
+publicarRutasPublicadas();
 aliasLoaders();
 TagsAlias();
 zodByUrlAbsolute();
@@ -467,6 +590,7 @@ if (Deno.args.includes('--watch')) {
   await vigilarApp(opciones, async () => {
     const r = await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output();
     resources();
+    publicarRutasPublicadas();
     aliasLoaders();
     TagsAlias();
     zodByUrlAbsolute();

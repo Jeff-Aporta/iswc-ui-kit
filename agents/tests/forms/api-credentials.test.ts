@@ -10,11 +10,12 @@ import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import { colaMascarada, canSave } from '../../../src/js/components/iswu/forms/utils/credentials.ts';
+import { carpetaDe, fuenteDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
+const Folder = carpetaDe('iswc-api-credentials');
 
 /** El catalogo de la demo (la lista de fichas que la galeria pinta). */
 const catalogo = (): { tag: string; file: string }[] => {
@@ -34,7 +35,7 @@ export default definirPruebas([
       expect('el tag tiene ruta publicada', ROUTES['iswc-api-credentials'] === 'js/components/iswu/forms/api-credentials', `ruta="${ROUTES['iswc-api-credentials'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-api-credentials');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
-      expect('la ficha apunta al archivo del componente', ficha?.file.includes('forms/api-credentials.json') ?? false, `ficha="${ficha?.file ?? ''}"`);
+      expect('la ficha apunta al archivo del componente', ficha?.file.includes(`${fuenteDe('iswc-api-credentials')}.json`) ?? false, `ficha="${ficha?.file ?? ''}"`);
     },
   },
   {

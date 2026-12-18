@@ -30,7 +30,7 @@ Este módulo registra `<iswc-loading>`.
 ## Importación
 
 ```js
-import './spinner.js';
+import './status/spinner.js';
 ```
 
 ## Ejemplo mínimo

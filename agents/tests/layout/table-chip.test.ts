@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
+import { ficheroDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(Root, rel)).catch(() => null);
@@ -23,7 +24,7 @@ export default definirPruebas([
       expect('el tag está en APP_TAGS', APP_TAGS.includes('iswc-table-chip'), 'no está en APP_TAGS');
       expect('el tag tiene ruta publicada', ROUTES['iswc-table-chip'] === 'js/components/iswu/layout/table-chip', `ruta=${ROUTES['iswc-table-chip']}`);
       for (const ext of ['ts', 'scss', 'md', 'json']) {
-        expect(`table-chip.${ext}`, existsSync(join(Root, 'src/js/components/iswu/layout', `table-chip.${ext}`)), 'no existe');
+        expect(`table-chip.${ext}`, existsSync(ficheroDe('iswc-table-chip', ext)), 'no existe');
       }
       const catalogo = await leer('view/demo/manifest.json');
       expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-table-chip'), 'falta en view/demo/manifest.json');
@@ -33,7 +34,7 @@ export default definirPruebas([
     nombre: 'W-TC-F2 la pastilla dice el número, la capacidad, el sector y el estado',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/layout/table-chip.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/layout/chrome/table-chip.ts')) ?? '';
       expect('el módulo existe', ts !== '', 'no se lee table-chip.ts');
       expect('el número tiene su parte', ts.includes('part="numero"'), 'no hay parte del número');
       expect('la capacidad tiene su parte', ts.includes('part="capacidad"'), 'no hay parte de la capacidad');
@@ -49,7 +50,7 @@ export default definirPruebas([
     nombre: 'W-TC-F3 la pastilla es un botón accesible y avisa de la mesa elegida',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/layout/table-chip.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/layout/chrome/table-chip.ts')) ?? '';
       expect('la pastilla es un botón (focuseable)', ts.includes('type="button"'), 'la pastilla no es un botón');
       expect('tiene etiqueta para el lector de pantalla', ts.includes('aria-label='), 'no tiene aria-label');
       expect('avisa de la mesa elegida', ts.includes("'iswc-table-chip-select'"), 'no avisa de la mesa elegida');
@@ -61,7 +62,7 @@ export default definirPruebas([
     nombre: 'W-TC-F4 los datos van por el motor de DER del navegador (por CDN con el alias del import map)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/layout/table-chip.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/layout/chrome/table-chip.ts')) ?? '';
       expect('el motor se pide por el alias del import map', ts.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la entidad son las mesas', ts.includes("plural: 'mesas'"), 'no declara la entidad de las mesas');
       expect('lee la mesa por su id', ts.includes('motor.listar(ENTITY_TABLES.plural'), 'no lee las mesas');
@@ -72,8 +73,8 @@ export default definirPruebas([
     nombre: 'W-TC-F5 la ficha y la galería documentan el API',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswu/layout/table-chip.md')) ?? '';
-      const json = (await leer('src/js/components/iswu/layout/table-chip.json')) ?? '';
+      const md = (await leer('src/js/components/iswu/layout/chrome/table-chip.md')) ?? '';
+      const json = (await leer('src/js/components/iswu/layout/chrome/table-chip.json')) ?? '';
       expect('la ficha existe', md !== '', 'no se lee table-chip.md');
       for (const token of ['numero', 'capacidad', 'comensales', 'sector', 'estado', 'base', 'mesa', 'iswc-table-chip-select']) {
         expect(`la ficha documenta ${token}`, md.includes(token), 'no lo documenta');

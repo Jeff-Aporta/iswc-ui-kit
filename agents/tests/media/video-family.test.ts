@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { SOURCES } from '../../../src/utils/sources.ts';
 
 const Root = Deno.cwd();
 
@@ -23,7 +24,8 @@ const PUBLICA = 'iswc-video-playlist';
 /** El nucleo del reproductor (pieza interna). */
 const NUCLEO = 'iswc-video';
 
-const Folder = join(Root, 'src/js/components/iswm/media');
+// La carpeta del componente: la del fuente agrupado por dominio (`SOURCES`).
+const Folder = join(Root, 'src', (SOURCES['iswc-video-playlist'] ?? 'js/components/iswm/media/video-playlist').split('/').slice(0, -1).join('/'));
 
 const catalogo = (): { tag: string; file: string }[] => {
   try {

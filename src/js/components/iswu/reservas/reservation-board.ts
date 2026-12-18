@@ -211,13 +211,6 @@ import css from 'iswc:css';
     }
 
     /** Cambia el estado de una reserva (y lo guarda en la base de datos del navegador). */
-    /**
-     * @deprecated Renombrado a `changeState` (migración de idioma, 11-dic-2026).
-     * Se retira tras la Ola 6: no usar en código nuevo.
-     */
-    get changeState(): typeof this.changeState {
-      return this.changeState.bind(this);
-    }
 
     /**
      * @deprecated Renombrado a `changeState` (migración de idioma, 11-dic-2026).

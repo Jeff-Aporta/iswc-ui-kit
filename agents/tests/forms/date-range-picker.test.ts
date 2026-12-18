@@ -10,11 +10,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { limitLower, limitUpper, monthAnchor, RangeMonths } from '../../../src/js/components/iswu/forms/utils/month-range.ts';
+import { SOURCES } from '../../../src/utils/sources.ts';
 
 const Root = Deno.cwd();
 
 /** La carpeta del componente (los cuatro archivos y la ficha). */
-const Folder = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
+// La carpeta del componente: la del fuente agrupado por dominio (`SOURCES`).
+const Folder = join(Root, 'src', (SOURCES['iswc-date-range-picker'] ?? 'js/components/iswu/forms/date-range-picker').split('/').slice(0, -1).join('/'));
 
 const fuente = (nombre: string): string => readFileSync(join(Folder, nombre), 'utf8');
 
@@ -122,7 +124,7 @@ export default definirPruebas([
       expect('la barra es fina', scss.includes('scrollbar-width: thin'), 'la barra no es fina');
       expect('el separador de año tiene linea y año', scss.includes('year-sep-line') && scss.includes('year-sep-label'), 'falta el separador de año');
       expect('el año queda centrado', /grid-template-columns:\s*1fr auto 1fr/.test(scss), 'el año no queda centrado');
-      const picker = readFileSync(join(Folder, 'utils', 'picker-element.ts'), 'utf8');
+      const picker = readFileSync(join(Root, 'src/js/components/iswu/forms/utils/picker-element.ts'), 'utf8');
       expect('el picker no reenvia el atributo calendars', !/['"]calendars['"]/.test(picker), 'el atributo calendars sigue vivo');
     },
   },

@@ -17,7 +17,7 @@ Nodo de `<iswc-tree>`. Puede tener hijos y se expande dentro del árbol.
 ## Importación
 
 ```js
-import './tree.js';
+import './trees/tree.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-tree>`.

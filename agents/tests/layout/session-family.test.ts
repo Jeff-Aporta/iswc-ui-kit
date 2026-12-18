@@ -48,12 +48,12 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('iswc-login-dropdown apunta al modulo de la sesion', ROUTES['iswc-login-dropdown'] === ROUTES[PUBLICA], `ruta distinta: ${ROUTES['iswc-login-dropdown']}`);
-      const ts = readFileSync(join(Root, 'src/js/components/iswu/layout/session-menu.ts'), 'utf8');
+      const ts = readFileSync(join(Root, 'src/js/components/iswu/layout/chrome/session-menu.ts'), 'utf8');
       expect('la pieza declara el atributo mode', ts.includes("'mode'"), 'la pieza no tiene el atributo mode');
       expect('la pieza declara los dos modos', ts.includes("'login'") && ts.includes("'session'"), 'faltan los modos login|session');
       expect('el modulo canonico registra el alias', ts.includes("'iswc-login-dropdown'"), 'el modulo canonico no registra el alias');
       expect('el alias fija el modo login', ts.includes("this.setAttribute('mode', 'login')"), 'el alias no fija el modo login');
-      const md = readFileSync(join(Root, 'src/js/components/iswu/layout/session-menu.md'), 'utf8');
+      const md = readFileSync(join(Root, 'src/js/components/iswu/layout/chrome/session-menu.md'), 'utf8');
       expect('los modos estan documentados', md.includes('mode="login"') && md.includes('mode="session"'), 'la ficha no documenta los modos');
     },
   },
@@ -85,7 +85,7 @@ export default definirPruebas([
       }
       const schemas = join(carpeta, 'schemas', 'login-dropdown.schemas.ts');
       expect('no queda el modulo de esquemas del alias', !existsSync(schemas), `sigue el modulo duplicado: ${schemas}`);
-      const ts = readFileSync(join(carpeta, 'session-menu.ts'), 'utf8');
+      const ts = readFileSync(join(Root, 'src/js/components/iswu/layout/chrome/session-menu.ts'), 'utf8');
       expect('nadie importa el modulo borrado', !ts.includes("login-dropdown.js"), 'el canonico importa el modulo del alias');
     },
   },

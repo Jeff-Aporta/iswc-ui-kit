@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(Root, ruta)).catch(() => null);
@@ -18,7 +19,7 @@ export default definirPruebas([
     nombre: 'W-QR-A1 el QR expone el API de mesa y de caja',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswm/media/qrcode.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswm/media/identity/qrcode.ts')) ?? '';
       expect('el componente existe', ts !== '', 'no se lee qrcode.ts');
       expect('prop modo', /@prop\(\{ enum: MODOS \}\) accessor modo/.test(ts), 'no declara modo');
       expect('prop codigo', /@prop\(\) accessor codigo/.test(ts), 'no declara codigo');
@@ -67,8 +68,8 @@ export default definirPruebas([
     nombre: 'W-QR-A3 la ficha y la galería documentan el API nuevo',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswm/media/qrcode.md')) ?? '';
-      const json = (await leer('src/js/components/iswm/media/qrcode.json')) ?? '';
+      const md = (await leer('src/js/components/iswm/media/identity/qrcode.md')) ?? '';
+      const json = (await leer('src/js/components/iswm/media/identity/qrcode.json')) ?? '';
       for (const atributo of ['`modo`', '`codigo`', '`url`', '`caduca`', '`revocado`', '`base`', '`etiqueta`']) {
         expect(`la ficha documenta ${atributo}`, md.includes(atributo), `la ficha no documenta ${atributo}`);
       }
@@ -91,7 +92,7 @@ export default definirPruebas([
       expect('la página está en el índice de prueba', existsSync(join(Root, 'view/index.html')), 'falta view/index.html');
       const indice = (await leer('view/index.html')) ?? '';
       expect('el índice enlaza la página del QR', indice.includes('qrcode/'), 'el índice no enlaza la página del QR');
-      expect('el e2e existe', existsSync(join(Root, 'agents/tests/e2e/qrcode-tables.test.ts')), 'falta el e2e del QR');
+      expect('el e2e existe', existsSync(e2eDe('qrcode-tables')), 'falta el e2e del QR');
     },
   },
 ]);

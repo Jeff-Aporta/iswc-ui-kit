@@ -13,6 +13,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { SOURCES } from '../../../src/utils/sources.ts';
 
 const Root = Deno.cwd();
 
@@ -46,7 +47,8 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect(`${ALIAS} apunta al modulo del shell`, ROUTES[ALIAS] === ROUTES[Canonical], `ruta distinta: ${ROUTES[ALIAS]}`);
-      const modulo = join(Root, `src/${ROUTES[Canonical]}.ts`);
+      // El modulo canonico vive en la carpeta agrupada del fuente (`SOURCES`); lo publicado es la ruta de siempre.
+      const modulo = join(Root, `src/${SOURCES[Canonical] ?? ROUTES[Canonical]}.ts`);
       expect('el modulo canonico existe', existsSync(modulo), `falta el modulo: ${modulo}`);
       const ts = Deno.readTextFileSync(modulo);
       expect('el modulo canonico registra el shell', ts.includes(`'${Canonical}'`), 'el modulo no registra el shell');

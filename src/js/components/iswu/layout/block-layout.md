@@ -26,7 +26,7 @@ Solo por compatibilidad con el nombre viejo: use `iswc-flex-layout` con `display
 ## Importación
 
 ```js
-import './flex-layout.js';
+import './plans/flex-layout.js';
 ```
 
 ## Ejemplo mínimo

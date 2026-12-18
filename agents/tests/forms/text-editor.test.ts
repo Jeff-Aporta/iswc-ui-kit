@@ -25,8 +25,8 @@ export default definirPruebas([
     nombre: 'W-TXT-01 los dos tags usan la misma fabrica (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      const inline = readFileSync(join(Root, 'src/js/components/iswu/forms/inline-edit.ts'), 'utf8');
-      const txt = readFileSync(join(Root, 'src/js/components/iswm/files/txt-edit.ts'), 'utf8');
+      const inline = readFileSync(join(Root, 'src/js/components/iswu/forms/editors/inline-edit.ts'), 'utf8');
+      const txt = readFileSync(join(Root, 'src/js/components/iswm/files/editors/txt-edit.ts'), 'utf8');
       expect('iswc-inline-edit usa la fabrica', inline.includes('defineTextEditor'), 'no usa la fabrica del editor');
       expect('iswc-txt-edit usa la fabrica', txt.includes('defineTextEditor'), 'no usa la fabrica del editor');
       expect('el contexto en linea es el parametro', inline.includes("context: 'inline'"), 'el contexto no es el parametro');
@@ -51,7 +51,7 @@ export default definirPruebas([
       const nucleo = readFileSync(join(Root, NUCLEO), 'utf8');
       expect('la fabrica declara los dos contextos', nucleo.includes("'inline'") && nucleo.includes("'file'"), 'faltan los contextos');
       expect('la fabrica tiene la logica del editor', nucleo.includes('iswc-save') && nucleo.includes('iswc-change'), 'la logica no esta en la fabrica');
-      for (const modulo of ['src/js/components/iswu/forms/inline-edit.ts', 'src/js/components/iswm/files/txt-edit.ts']) {
+      for (const modulo of ['src/js/components/iswu/forms/editors/inline-edit.ts', 'src/js/components/iswm/files/editors/txt-edit.ts']) {
         const texto = readFileSync(join(Root, modulo), 'utf8');
         expect(`${modulo} no emite los eventos del editor`, !texto.includes("emit(this, 'iswc-save'") && !texto.includes("emit(this, 'iswc-cancel'"), 'el modulo copia la logica del editor');
       }
@@ -61,8 +61,8 @@ export default definirPruebas([
     nombre: 'W-TXT-04 la pieza y sus contextos estan documentados',
     categoria: 'what',
     correr({ expect }) {
-      const inline = readFileSync(join(Root, 'src/js/components/iswu/forms/inline-edit.md'), 'utf8');
-      const txt = readFileSync(join(Root, 'src/js/components/iswm/files/txt-edit.md'), 'utf8');
+      const inline = readFileSync(join(Root, 'src/js/components/iswu/forms/editors/inline-edit.md'), 'utf8');
+      const txt = readFileSync(join(Root, 'src/js/components/iswm/files/editors/txt-edit.md'), 'utf8');
       expect('el contexto en linea esta documentado', inline.includes('en linea') || inline.includes('en línea'), 'falta el contexto');
       expect('el contexto de fichero esta documentado', txt.includes('fichero'), 'falta el contexto');
       expect('la pieza compartida esta documentada', inline.includes('text-editor-core.ts'), 'falta la referencia al nucleo');

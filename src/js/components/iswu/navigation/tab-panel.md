@@ -17,7 +17,7 @@ Panel de `<iswc-tab-group>`. El contenido que se muestra al activar su `<iswc-ta
 ## Importación
 
 ```js
-import './tab-group.js';
+import './steps/tab-group.js';
 ```
 
 Ese módulo registra este tag junto con `<iswc-tab-group>`.

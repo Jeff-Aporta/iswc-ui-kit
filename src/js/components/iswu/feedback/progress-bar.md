@@ -29,7 +29,7 @@ No saturar interfaz con señales redundantes o alertas sin acción.
 ## Importación
 
 ```js
-import './progress-ring.js';
+import './status/progress-ring.js';
 ```
 
 ## Ejemplo mínimo

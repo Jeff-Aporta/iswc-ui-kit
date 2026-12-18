@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
+import { ficheroDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(Root, rel)).catch(() => null);
@@ -23,7 +24,7 @@ export default definirPruebas([
       expect('el tag está en APP_TAGS', APP_TAGS.includes('iswc-floor-plan'), 'no está en APP_TAGS');
       expect('el tag tiene ruta publicada', ROUTES['iswc-floor-plan'] === 'js/components/iswu/layout/floor-plan', `ruta=${ROUTES['iswc-floor-plan']}`);
       for (const ext of ['ts', 'scss', 'md', 'json']) {
-        expect(`floor-plan.${ext}`, existsSync(join(Root, 'src/js/components/iswu/layout', `floor-plan.${ext}`)), 'no existe');
+        expect(`floor-plan.${ext}`, existsSync(ficheroDe('iswc-floor-plan', ext)), 'no existe');
       }
       const catalogo = await leer('view/demo/manifest.json');
       expect('el catálogo de la galería lo lista', (catalogo ?? '').includes('iswc-floor-plan'), 'falta en view/demo/manifest.json');
@@ -33,7 +34,7 @@ export default definirPruebas([
     nombre: 'W-FP-F2 el plano arrastra las mesas y el teclado las mueve',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/layout/floor-plan.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/layout/plans/floor-plan.ts')) ?? '';
       expect('el módulo existe', ts !== '', 'no se lee floor-plan.ts');
       expect('arrastra con el puntero', ts.includes('pointerdown') && ts.includes('pointermove'), 'no hay arrastre con el puntero');
       expect('el arrastre mueve la mesa', ts.includes('this.#origen.x + dx'), 'el arrastre no mueve la mesa');
@@ -48,7 +49,7 @@ export default definirPruebas([
     nombre: 'W-FP-F3 el filtro por sector deja ver un sector o todos, y avisa',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/layout/floor-plan.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/layout/plans/floor-plan.ts')) ?? '';
       expect('el filtro filtra por sector', ts.includes('m.sector === this.filterSector'), 'el filtro no filtra por sector');
       expect('el filtro avisa', ts.includes("'iswc-floor-plan-filter'"), 'no avisa del filtro');
       expect('el resumen lo dice (aria-live)', ts.includes('aria-live="polite"'), 'el resumen no lo dice');
@@ -58,7 +59,7 @@ export default definirPruebas([
     nombre: 'W-FP-F4 los datos van por el motor de DER del navegador (por CDN con el alias del import map)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/layout/floor-plan.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/layout/plans/floor-plan.ts')) ?? '';
       expect('el motor se pide por el alias del import map', ts.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la entidad son las mesas', ts.includes("plural: 'mesas'"), 'no declara la entidad de las mesas');
       expect('guarda la posición y el estado', ts.includes('actualizar(ENTITY_TABLES.plural'), 'no guarda la posición');
@@ -69,8 +70,8 @@ export default definirPruebas([
     nombre: 'W-FP-F5 la ficha y la galería documentan el API',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswu/layout/floor-plan.md')) ?? '';
-      const json = (await leer('src/js/components/iswu/layout/floor-plan.json')) ?? '';
+      const md = (await leer('src/js/components/iswu/layout/plans/floor-plan.md')) ?? '';
+      const json = (await leer('src/js/components/iswu/layout/plans/floor-plan.json')) ?? '';
       expect('la ficha existe', md !== '', 'no se lee floor-plan.md');
       for (const token of ['base', 'filtro-sector', 'paso', 'arrastrable', 'iswc-floor-plan-move', 'iswc-floor-plan-state', 'iswc-floor-plan-filter']) {
         expect(`la ficha documenta ${token}`, md.includes(token), 'no lo documenta');

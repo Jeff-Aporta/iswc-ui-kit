@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { e2eDe } from '../rutas.ts';
 
 const Root = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(Root, ruta)).catch(() => null);
@@ -18,7 +19,7 @@ export default definirPruebas([
     nombre: 'W-CAL-A1 el calendario expone el API de las reservas (ficha, «R» y mesas reservadas)',
     categoria: 'what',
     async correr({ expect }) {
-      const ts = (await leer('src/js/components/iswu/forms/full-calendar.ts')) ?? '';
+      const ts = (await leer('src/js/components/iswu/forms/pickers/full-calendar.ts')) ?? '';
       expect('el componente existe', ts !== '', 'no se lee full-calendar.ts');
       expect('la ficha de la reserva', ts.includes('part="ficha"'), 'no pinta la ficha');
       expect('la ficha es un diálogo', ts.includes('role="dialog"'), 'la ficha no es un dialog');
@@ -60,13 +61,13 @@ export default definirPruebas([
     nombre: 'W-CAL-A3 la ficha del componente y la de la galería documentan el API de las reservas',
     categoria: 'what',
     async correr({ expect }) {
-      const md = (await leer('src/js/components/iswu/forms/full-calendar.md')) ?? '';
+      const md = (await leer('src/js/components/iswu/forms/pickers/full-calendar.md')) ?? '';
       expect('la ficha explica la ficha de la reserva', md.includes('su ficha'), 'no explica la ficha de la reserva');
       expect('la ficha explica la «R»', md.includes('«R»'), 'no explica la «R»');
       expect('la ficha documenta el atributo base', md.includes('| `base` |'), 'no documenta el atributo base');
       expect('la ficha documenta el evento de la reserva', md.includes('iswc-reserva-click'), 'no documenta el evento');
       expect('la ficha documenta las mesas reservadas', md.includes('mesasReservadas'), 'no documenta las mesas reservadas');
-      const json = (await leer('src/js/components/iswu/forms/full-calendar.json')) ?? '';
+      const json = (await leer('src/js/components/iswu/forms/pickers/full-calendar.json')) ?? '';
       expect('la ficha de la galería declara el evento', json.includes('iswc-reserva-click'), 'no declara el evento');
       expect('la ficha de la galería tiene su sección', json.includes('"id": "reservas"'), 'no tiene la sección de reservas');
     },
@@ -82,7 +83,7 @@ export default definirPruebas([
       expect('la página enlaza la base de datos', pagina.includes('base: BASE'), 'no pasa la base de datos');
       const indice = (await leer('view/index.html')) ?? '';
       expect('el índice enlaza la página', indice.includes('full-calendar/'), 'el índice no enlaza la página');
-      expect('la e2e existe', existsSync(join(Root, 'agents/tests/e2e/full-calendar-reservations.test.ts')), 'no existe la e2e');
+      expect('la e2e existe', existsSync(e2eDe('full-calendar-reservations')), 'no existe la e2e');
     },
   },
 ], {
