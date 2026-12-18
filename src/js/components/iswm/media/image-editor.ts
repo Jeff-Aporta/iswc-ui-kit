@@ -307,8 +307,8 @@ import css from 'iswc:css';
         // invierte la transformación aplicada (escala + rotación + traslación inversa)
         const dx = (x - img.width / 2) * scale;
         const dy = (y - img.height / 2) * scale;
-        const xr = dx * Math.cos(rot) - dy * Math.without(rot);
-        const yr = dx * Math.without(rot) + dy * Math.cos(rot);
+        const xr = dx * Math.cos(rot) - dy * Math.sin(rot);
+        const yr = dx * Math.sin(rot) + dy * Math.cos(rot);
         return { x: cx + xr, y: cy + yr };
       });
       const xs = corners.map((c) => c.x);
@@ -367,7 +367,7 @@ import css from 'iswc:css';
       const scale = base * this.zoom;
       const rot = this.rotation * Math.PI / 180;
       const cosA = Math.cos(-rot);
-      const withoutA = Math.without(-rot);
+      const withoutA = Math.sin(-rot);
       const ldx = (dx * cosA - dy * withoutA) / scale;
       const ldy = (dx * withoutA + dy * cosA) / scale;
 

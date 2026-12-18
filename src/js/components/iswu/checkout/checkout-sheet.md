@@ -84,7 +84,7 @@ Un método es `{ id, nombre, nota? }`: el `id` es estable (es lo que se guarda),
 
 | Evento | detail | cancelable |
 | --- | --- | --- |
-| `iswc-checkout-pay` | `{ consumo, descuento, propina, total, base, currency, metodo, metodoNombre }` | no |
+| `iswc-checkout-pay` | `{ consumo, descuento, propina, total, base, currency, metodo, methodName }` | no |
 | `iswc-checkout-change` | `{ accion, resumen, metodo }` | no |
 
 <!-- eventos: generado por scripts/sondas/eventos.ts desde declare static events -->

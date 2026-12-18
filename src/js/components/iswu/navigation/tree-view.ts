@@ -128,6 +128,14 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
      * @deprecated Renombrado a `ofState` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
      */
+    get ofState(): typeof this.ofState {
+      return this.ofState.bind(this);
+    }
+
+    /**
+     * @deprecated Renombrado a `ofState` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
     get estadoDe(): typeof this.ofState {
       return this.ofState.bind(this);
     }
@@ -170,7 +178,7 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
       try {
         const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_NODES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_NODES] });
         await motor.abrir();
         return motor;
       } catch {

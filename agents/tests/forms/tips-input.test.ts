@@ -8,7 +8,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   analyzePercentage,
   limitPercentage,
@@ -38,7 +38,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-tips-input'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-tips-input'] === 'js/components/iswu/forms/tips-input', `ruta="${RUTAS['iswc-tips-input'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-tips-input'] === 'js/components/iswu/forms/tips-input', `ruta="${ROUTES['iswc-tips-input'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-tips-input');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('forms/tips-input.json') ?? false, `ficha="${ficha?.file ?? ''}"`);

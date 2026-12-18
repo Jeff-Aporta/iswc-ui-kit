@@ -43,7 +43,7 @@ import css from 'iswc:css';
   };
   const polar = (min: number, r: number): [number, number] => {
     const a = (min / Day) * 2 * Math.PI;
-    return [C + r * Math.without(a), C - r * Math.cos(a)];
+    return [C + r * Math.sin(a), C - r * Math.cos(a)];
   };
   const tramo = (a: number, b: number): number => ((b - a) % Day + Day) % Day;
 

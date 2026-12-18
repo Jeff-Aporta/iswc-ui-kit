@@ -11,7 +11,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -60,10 +60,10 @@ export default definirPruebas([
         ['iswc-date-time-field', 'iswc-date-field'],
       ];
       for (const [alias, canonical] of pares) {
-        expect(`${alias} apunta a ${canonical}`, RUTAS[alias] === RUTAS[canonical], `ruta distinta: ${RUTAS[alias]}`);
+        expect(`${alias} apunta a ${canonical}`, ROUTES[alias] === ROUTES[canonical], `ruta distinta: ${ROUTES[alias]}`);
       }
       for (const tag of ALIAS) {
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
     },
   },
@@ -88,7 +88,7 @@ export default definirPruebas([
         ['iswc-date-time-field', 'date-time-field'],
       ];
       for (const [tag, modulo] of copias) {
-        const ruta = RUTAS[tag] ?? '';
+        const ruta = ROUTES[tag] ?? '';
         const propio = join(Root, 'src', `${ruta.split('/').slice(0, -1).join('/')}/${modulo}.ts`);
         expect(`${tag} no tiene copia`, !existsSync(propio), `sigue el modulo duplicado: ${propio}`);
       }

@@ -104,7 +104,7 @@ el gráfico que ya usa `<iswc-ai-tool>`).
    `src/js/components/iswu/<dominio>/`, con el tipo de los eventos en `schemas/<tag>.schemas.ts`.
 2. **Una sola implementación**: antes de crear, se mira `view/demo/manifest.json` y el dominio; si algo existe
    parcial, se MEJORA (nunca un duplicado, ni una copia con otro nombre).
-3. **El registro es en la LIB**: `APP_TAGS` + `RUTAS` de `src/js/kit-tags.ts` y la ficha en `view/demo/manifest.json`
+3. **El registro es en la LIB**: `APP_TAGS` + `ROUTES` de `src/js/kit-tags.ts` y la ficha en `view/demo/manifest.json`
    (si no, la prueba `W-VD-04` sale en rojo: el catálogo tiene que cubrir los tags registrados).
 4. **El `dist/` se commitea**: `deno task build` lo rehace y el dist va en el commit (es lo que se sirve).
 5. **Nada en rojo**: el gate completo (`build`, `check`, `pin`, `test:health`, `test:e2e`) antes del push.
@@ -157,7 +157,7 @@ ls src/js/components/iswu/<dominio>/
 
 ### Paso 5 — El registro en la LIB
 
-- `src/js/kit-tags.ts`: el tag en `APP_TAGS` y su ruta en `RUTAS` (`js/components/iswu/<dominio>/<tag>`).
+- `src/js/kit-tags.ts`: el tag en `APP_TAGS` y su ruta en `ROUTES` (`js/components/iswu/<dominio>/<tag>`).
 - `view/demo/manifest.json`: la entrada del tag con su ficha (`file: "../src/js/components/iswu/<dominio>/<tag>.json?v=…"`;
   el `?v=` lo pone el build).
 - `src/utils/build.ts`: si el componente tiene página de prueba, su línea en `html` (con sus tags).
@@ -184,7 +184,7 @@ entre las marcas `<!-- iswc:precarga:inicio -->` y `<!-- iswc:precarga:fin -->`;
 
 ### Paso 7 — Las pruebas (WHAT) y el gate
 
-- `agents/tests/<dominio>/<tag>.test.ts` (salud, sin navegador): el registro (tag en `APP_TAGS`/`RUTAS`, ficha
+- `agents/tests/<dominio>/<tag>.test.ts` (salud, sin navegador): el registro (tag en `APP_TAGS`/`ROUTES`, ficha
   en el catálogo), los cuatro archivos y la lógica pura del componente.
 - `agents/tests/e2e/<tag>.test.ts` (navegador): el comportamiento que se ve — el GOAL del componente.
 
@@ -213,7 +213,7 @@ Si el push choca, `git pull --rebase` y se repite.
 
 ### Paso 8 bis — El rebase con otro componente en el mismo repo
 
-Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RUTAS`), `view/demo/manifest.json`,
+Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `ROUTES`), `view/demo/manifest.json`,
 `src/utils/build.ts` y `view/index.html` a la vez: el rebase choca en esos cuatro ficheros.
 
 1. **El commit del `dist` se tira y se rehace**: en el rebase, `git rebase --skip` (o quitar la línea del `dist`
@@ -221,7 +221,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    `dist` es el commit que se sube. Nunca se resuelven a mano los `_chunks` (los nombres dependen del build).
 2. **`kit-tags.ts`: se combinan las dos listas**, no se elige una. `APP_TAGS` es UNA sola línea: se deja la de
    `origin/main` y se le añade el tag nuevo; si se pegan las dos líneas, el build falla con
-   `Identifier 'APP_TAGS' has already been declared`. Lo mismo en `RUTAS` (una entrada por tag) y en las
+   `Identifier 'APP_TAGS' has already been declared`. Lo mismo en `ROUTES` (una entrada por tag) y en las
    listas de `view/index.html` y de `src/utils/build.ts` (una entrada por página de prueba: las de los dos).
 3. **El `push` va sin proxy**: en el nodo con el proxy en modo lista blanca, `github.com` no sale: el build y
    las e2e necesitan `no_proxy='*' NO_PROXY='*'` (el `vendor:scss` baja del CDN), y el `fetch`/`push` de git
@@ -376,7 +376,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    `git rebase --abort`, `git reset --soft origin/main` (el commit se rehace encima de la base nueva) y se
    reaplican SOLO los ficheros de FUENTE a mano (`git checkout` de la base para lo generado y `deno task build`
    para rehacer el `dist/`). Después, `git reset --soft origin/main` otra vez para dejar UN commit limpio.
-   **Cuidado**: `APP_TAGS` y `RUTAS` (en `src/js/kit-tags.ts`) también cambian en `origin/main` (cada agente
+   **Cuidado**: `APP_TAGS` y `ROUTES` (en `src/js/kit-tags.ts`) también cambian en `origin/main` (cada agente
    añade su tag): al reaplicar hay que mirar qué tags tiene la base que no tiene la versión propia, y añadirlos
    (si no, el `build` se cae con «el tag X no empieza por iswu- (ni está en «registra»)»).
 2. **El botón de una e2e se busca por su `data-estado`, no por su clase**: la e2e de la línea de comanda
@@ -447,7 +447,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    pruebas verdes recientes, asi que la que venia despues se queda sin el estado que dejo la otra (el boton de
    «quitar» sale deshabilitado, el panel de la IA sigue cerrado). Cada prueba tiene que ser INDEPENDIENTE: si el
    estado no esta, lo pone (abrir el panel, aplicar el descuento, preguntar).
-4. **Al unir los dos lados de un rebase en `kit-tags.ts` hay que dejar UNA sola declaracion**: `APP_TAGS` y `RUTAS`
+4. **Al unir los dos lados de un rebase en `kit-tags.ts` hay que dejar UNA sola declaracion**: `APP_TAGS` y `ROUTES`
    se declaran una vez; el union automatico deja DOS lineas de `APP_TAGS` (una de cada rama) y el build se cae con
    «Identifier 'APP_TAGS' has already been declared». Se deja la linea que tenga los tags de las dos ramas y se
    borra la otra. Lo mismo con los `view/*/index.html`: la precarga es del build, se deja la de `origin/main` y se
@@ -518,7 +518,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    Si el `.cache/iswc-base/scss/` se copió de otro repo con OTRO pin, no vale (la cabecera lleva el SHA): se
    regenera con red o se deja el `.cache` del pin que dice `deno.json`.
 2. **El rebase con otro componente rompe los CUATRO ficheros compartidos**: `src/js/kit-tags.ts` (`APP_TAGS` y
-   `RUTAS`), `view/demo/manifest.json`, `src/utils/build.ts` (la lista de páginas de prueba) y `view/index.html` (el
+   `ROUTES`), `view/demo/manifest.json`, `src/utils/build.ts` (la lista de páginas de prueba) y `view/index.html` (el
    índice de prueba). Se resuelven como UNIÓN (las dos partes), NUNCA con «lo mío». Ojo al comentario de
    `TAGS_ALIAS`: al fusionar se puede perder el `/**` que lo abre y el `kit-tags.ts` deja de compilar
    (`Expected ';', '}' or <eof>`); se comprueba que el bloque empieza por `/**`.
@@ -611,7 +611,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    escribia en otra base). Para «sin base de datos» (solo avisos) va `@prop({ vacio: true })`.
 3. **Dos agentes pueden crear a la vez la CARPETA del DOMINIO** (aquí `reservas`): el `README.md` del dominio entra
    en conflicto ADD/ADD y se resuelve por UNION (las filas de los dos componentes en la tabla y las reglas de los
-   dos). Lo mismo con `view/demo/manifest.json`, `src/js/kit-tags.ts` (`APP_TAGS` y `RUTAS`) y `view/index.html`: union
+   dos). Lo mismo con `view/demo/manifest.json`, `src/js/kit-tags.ts` (`APP_TAGS` y `ROUTES`) y `view/index.html`: union
    de las dos partes, nunca «lo mio».
 4. **Si el dominio ya tiene la entidad, se REUSA (no hay tabla paralela)**: la reserva ya vivia en la tabla
    `reservas` del calendario (`forms/utils/full-calendar-reservations.ts`), asi que la pieza nueva (el formulario) no

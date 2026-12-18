@@ -10,7 +10,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 const leer = (rel: string): Promise<string | null> => Deno.readTextFile(join(Root, rel)).catch(() => null);
@@ -21,7 +21,7 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       expect('el tag está en APP_TAGS', APP_TAGS.includes('iswc-seat-panel'), 'no está en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-seat-panel'] === 'js/components/iswu/layout/seat-panel', `ruta=${RUTAS['iswc-seat-panel']}`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-seat-panel'] === 'js/components/iswu/layout/seat-panel', `ruta=${ROUTES['iswc-seat-panel']}`);
       for (const ext of ['ts', 'scss', 'md', 'json']) {
         expect(`seat-panel.${ext}`, existsSync(join(Root, 'src/js/components/iswu/layout', `seat-panel.${ext}`)), 'no existe');
       }

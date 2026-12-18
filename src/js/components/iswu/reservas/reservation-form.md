@@ -54,7 +54,7 @@ import './reservation-form.js';
 | `reserva` | JSON | La reserva que se edita: `id`, `fecha`, `hora`, `mesa`, `turno`, `cliente`, `estado`, `personas` y `notas`. Vacía = alta. |
 | `reserva-id` | string | El código de la reserva que se edita (se lee de la base de datos). |
 | `mesas` | JSON | Las mesas que se pueden elegir: `id`, `numero`, `sector` y `capacidad`. |
-| `turnos` | JSON | Los turnos que se pueden elegir: `id` y `nombre`. |
+| `shifts` | JSON | Los turnos que se pueden elegir: `id` y `nombre`. |
 | `clientes` | JSON | Los clientes que se pueden elegir: `id`, `nombre` y `telefono`. |
 | `estado` | string | El estado de la reserva nueva. Por defecto `pendiente`. |
 | `guardar` | boolean | Si el envío guarda la reserva en la base de datos. Por defecto, sí. |
@@ -68,7 +68,7 @@ import './reservation-form.js';
 | `reserva` | lectura/escritura | La reserva que se edita. |
 | `reservaId` | lectura/escritura | El código de la reserva que se edita (el atributo es `reserva-id`). |
 | `mesas` | lectura/escritura | Las mesas que se pueden elegir. |
-| `turnos` | lectura/escritura | Los turnos que se pueden elegir. |
+| `shifts` | lectura/escritura | Los turnos que se pueden elegir. |
 | `clientes` | lectura/escritura | Los clientes que se pueden elegir. |
 | `estadoReserva` | lectura/escritura | El estado de la reserva nueva (el atributo es `estado`). |
 | `guardar` | lectura/escritura | Si el envío guarda la reserva. |

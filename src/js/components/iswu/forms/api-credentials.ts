@@ -248,7 +248,7 @@ type Engine = { abrir(): Promise<void>; obtener(plural: string, pk: string): Pro
       try {
         const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (!mod.crearMotorNavegador) return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_CREDENTIALS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_CREDENTIALS] });
         await motor.abrir();
         this.#motor = motor;
         return motor;

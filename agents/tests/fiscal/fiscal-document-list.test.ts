@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   dayOf,
   statesOf,
@@ -55,7 +55,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-fiscal-document-list'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-fiscal-document-list'] === 'js/components/iswu/fiscal/fiscal-document-list', `ruta="${RUTAS['iswc-fiscal-document-list'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-fiscal-document-list'] === 'js/components/iswu/fiscal/fiscal-document-list', `ruta="${ROUTES['iswc-fiscal-document-list'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-fiscal-document-list');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('fiscal/fiscal-document-list.json') ?? false, `ficha="${ficha?.file ?? ''}"`);

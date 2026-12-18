@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -48,9 +48,9 @@ export default definirPruebas([
     nombre: 'W-PROG-02 los tags legacy resuelven a la misma pieza (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect('iswc-progress-bar apunta al modulo del anillo', RUTAS['iswc-progress-bar'] === RUTAS['iswc-progress-ring'], `ruta distinta: ${RUTAS['iswc-progress-bar']}`);
+      expect('iswc-progress-bar apunta al modulo del anillo', ROUTES['iswc-progress-bar'] === ROUTES['iswc-progress-ring'], `ruta distinta: ${ROUTES['iswc-progress-bar']}`);
       for (const tag of ALIAS) {
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
     },
   },

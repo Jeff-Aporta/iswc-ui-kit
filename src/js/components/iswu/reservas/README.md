@@ -26,7 +26,7 @@ Reservas: la agenda del día (las reservas, su estado, el filtro y la ficha de l
 - La entidad de la reserva (la tabla `reservas` del motor de DER) es la del calendario (`forms/utils/full-calendar-reservations.ts`): una sola definicion para las dos piezas.
 - La reserva se lee y se escribe por el motor de DER (`@der/navegador`, con el SHA pinado): sin base de datos, el componente solo avisa.
 - Los campos obligatorios son cinco: la fecha, la hora, la mesa, el turno y el cliente. Los comensales y las notas son opcionales.
-- Las mesas, los turnos y los clientes NO los trae el componente: los pasa la app por las propiedades (`mesas`, `turnos`, `clientes`); si no hay lista, el campo se teclea.
+- Las mesas, los turnos y los clientes NO los trae el componente: los pasa la app por las propiedades (`mesas`, `shifts`, `clientes`); si no hay lista, el campo se teclea.
 - `estado` es un metodo de los custom states: la propiedad del estado de la reserva se llama `estadoReserva`.
 - El componente no borra ni cancela reservas: solo guarda la que se envia.
 

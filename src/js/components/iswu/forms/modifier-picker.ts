@@ -379,7 +379,7 @@ class IswcModifierPicker extends IswcReactive {
     try {
       const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
-      const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_EXTRAS, ENTITY_SELECTION] });
+      const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_EXTRAS, ENTITY_SELECTION] });
       await motor.abrir();
       return motor;
     } catch {

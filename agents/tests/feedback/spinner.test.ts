@@ -14,7 +14,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -55,9 +55,9 @@ export default definirPruebas([
     nombre: 'W-LOAD-02 el alias resuelve a la misma pieza (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect('iswc-loading apunta al modulo del spinner', RUTAS['iswc-loading'] === RUTAS['iswc-spinner'], `ruta distinta: ${RUTAS['iswc-loading']}`);
+      expect('iswc-loading apunta al modulo del spinner', ROUTES['iswc-loading'] === ROUTES['iswc-spinner'], `ruta distinta: ${ROUTES['iswc-loading']}`);
       for (const tag of ALIAS) {
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
     },
   },

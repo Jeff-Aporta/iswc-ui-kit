@@ -14,7 +14,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -39,7 +39,7 @@ export default definirPruebas([
     correr({ expect }) {
       for (const tag of PUBLICAS) {
         expect(`${tag} es un componente publico`, APP_TAGS.includes(tag), 'no esta en APP_TAGS');
-        expect(`${tag} tiene ruta publicada`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta publicada`, !!ROUTES[tag], 'sin ruta publicada');
       }
       const familia = APP_TAGS.filter((t) => /layout$/.test(t) && /^(iswc-flex-layout|iswc-grid-layout|iswc-block-layout|iswc-float-card)$/.test(t));
       for (const tag of familia) {
@@ -51,7 +51,7 @@ export default definirPruebas([
     nombre: 'W-CTRL-02 el layout en bloque es el MODO del flexible (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect('iswc-block-layout apunta al modulo del flexible', RUTAS['iswc-block-layout'] === RUTAS['iswc-flex-layout'], `ruta distinta: ${RUTAS['iswc-block-layout']}`);
+      expect('iswc-block-layout apunta al modulo del flexible', ROUTES['iswc-block-layout'] === ROUTES['iswc-flex-layout'], `ruta distinta: ${ROUTES['iswc-block-layout']}`);
       const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/layout/flex-layout.ts'));
       expect('el flexible declara el atributo display', ts.includes("'display'"), 'el flexible no tiene el atributo display');
       expect('el flexible declara el modo block', ts.includes("'block'"), 'el flexible no declara el modo block');

@@ -46,3 +46,21 @@ export function installWatchdogAttributes(prefijo: string): void {
     }
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
 }
+
+/**
+ * @deprecated Renombrado a `notifyUnknownProps` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const avisarPropsNoIdentificadas = notifyUnknownProps;
+
+/**
+ * @deprecated Renombrado a `keysOf` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const clavesDe = keysOf;
+
+/**
+ * @deprecated Renombrado a `installWatchdogAttributes` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const instalarVigilanciaAtributos = installWatchdogAttributes;

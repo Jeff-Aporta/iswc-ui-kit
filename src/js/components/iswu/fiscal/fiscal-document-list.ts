@@ -350,11 +350,11 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Vuelve a pintar el historial con los filtros puestos. */
-    #recalculate(avisar: boolean): void {
+    #recalculate(notify: boolean): void {
       const filtros = this.#filterCurrent();
       this.#visibles = filterDocuments(this.#filas, filtros);
       this.solicitarRender();
-      if (!avisar) return;
+      if (!notify) return;
       this.emit('iswc-fiscal-document-filter', {
         desde: filtros.desde,
         hasta: filtros.hasta,
@@ -454,7 +454,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_DOCUMENTS_FISCAL] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_DOCUMENTS_FISCAL] });
         await motor.abrir();
         return motor;
       } catch {

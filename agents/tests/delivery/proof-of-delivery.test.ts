@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   CODE_LENGTH,
   codeIsComplete,
@@ -43,7 +43,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-proof-of-delivery'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-proof-of-delivery'] === 'js/components/iswu/delivery/proof-of-delivery', `ruta="${RUTAS['iswc-proof-of-delivery'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-proof-of-delivery'] === 'js/components/iswu/delivery/proof-of-delivery', `ruta="${ROUTES['iswc-proof-of-delivery'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-proof-of-delivery');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('delivery/proof-of-delivery.json') ?? false, `ficha="${ficha?.file ?? ''}"`);

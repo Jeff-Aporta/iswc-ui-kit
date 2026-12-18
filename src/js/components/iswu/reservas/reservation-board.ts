@@ -215,6 +215,14 @@ import css from 'iswc:css';
      * @deprecated Renombrado a `changeState` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
      */
+    get changeState(): typeof this.changeState {
+      return this.changeState.bind(this);
+    }
+
+    /**
+     * @deprecated Renombrado a `changeState` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
     get cambiarEstado(): typeof this.changeState {
       return this.changeState.bind(this);
     }

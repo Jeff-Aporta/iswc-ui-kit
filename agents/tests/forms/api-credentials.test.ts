@@ -8,7 +8,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import { colaMascarada, canSave } from '../../../src/js/components/iswu/forms/utils/credentials.ts';
 
 const Root = Deno.cwd();
@@ -31,7 +31,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-api-credentials'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-api-credentials'] === 'js/components/iswu/forms/api-credentials', `ruta="${RUTAS['iswc-api-credentials'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-api-credentials'] === 'js/components/iswu/forms/api-credentials', `ruta="${ROUTES['iswc-api-credentials'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-api-credentials');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('forms/api-credentials.json') ?? false, `ficha="${ficha?.file ?? ''}"`);

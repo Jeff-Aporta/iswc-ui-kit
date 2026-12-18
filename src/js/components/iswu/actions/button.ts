@@ -576,7 +576,7 @@ import { type ButtonEvents } from './schemas.ts';
       if (lang.startsWith('es')) return;
       localize ??= import('@jeff-aporta/iswc-base/core/localize.min.mjs');
       localize.then(async (m) => {
-        await m.loadLanguage(lang);
+        await m.cargarIdioma(lang);
         if (sr.textContent === Texts[clave]) sr.textContent = m.termino(lang, clave);
       }, () => {});
     }

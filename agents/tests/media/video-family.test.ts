@@ -13,7 +13,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -41,7 +41,7 @@ export default definirPruebas([
       expect(`${PUBLICA} es un componente publico`, APP_TAGS.includes(PUBLICA), 'no esta en APP_TAGS');
       expect(`${NUCLEO} no es un componente publico`, !APP_TAGS.includes(NUCLEO), 'sigue en APP_TAGS');
       for (const tag of [PUBLICA, NUCLEO]) {
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
     },
   },

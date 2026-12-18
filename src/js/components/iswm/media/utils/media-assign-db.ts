@@ -17,8 +17,8 @@ import { type MediaAssignment } from '../schemas.ts';
 
 /** Las columnas de la fila de una asignación. */
 const Columns = {
-  objective_id: { type: 'string', pk: true, length: 80 },
-  image_id: { type: 'string', length: 80 },
+  objetivo_id: { type: 'string', pk: true, length: 80 },
+  imagen_id: { type: 'string', length: 80 },
   modo: { type: 'string', length: 20 },
   guardado: { type: 'int' },
 };
@@ -39,8 +39,8 @@ export async function readAssignments(base: string): Promise<MediaAssignment[]> 
   const filas = await m.listar('asignaciones');
   const out: MediaAssignment[] = [];
   for (const fila of filas) {
-    const objetivo = String(fila.objective_id ?? '');
-    const imagen = String(fila.image_id ?? '');
+    const objetivo = String(fila['objetivo_id'] ?? '');
+    const imagen = String(fila['imagen_id'] ?? '');
     if (!objetivo || !imagen) continue;
     const modo = fila.modo === 'jerarquia' ? 'jerarquia' : 'producto';
     out.push({ objetivo, imagen, modo });
@@ -52,13 +52,13 @@ export async function readAssignments(base: string): Promise<MediaAssignment[]> 
 export async function saveAssignment(base: string, objetivo: string, imagen: string, modo: string): Promise<void> {
   if (!objetivo || !imagen) return;
   const m = await motor(base);
-  const cambios = { image_id: imagen, modo, guardado: Date.now() };
+  const cambios = { imagen_id: imagen, modo, guardado: Date.now() };
   const fila = await m.obtener('asignaciones', objetivo);
   if (fila) {
     await m.actualizar('asignaciones', objetivo, cambios);
     return;
   }
-  await m.insertar('asignaciones', { objective_id: objetivo, ...cambios });
+  await m.insertar('asignaciones', { objetivo_id: objetivo, ...cambios });
 }
 
 /** Quita la asignación de un objetivo (si la hay). */

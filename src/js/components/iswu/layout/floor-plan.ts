@@ -93,6 +93,17 @@ class IswcFloorPlan extends IswcReactive {
   @prop({ type: 'json', attr: false }) accessor mesas: Mesa[] = [];
 
   /** Los sectores del salón (los del filtro). */
+  /**
+   * @deprecated Renombrado a `sectors` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
+  get sectores(): Sector[] {
+    return this.sectors;
+  }
+  set sectores(v: Sector[]) {
+    this.sectors = v;
+  }
+
   @prop({ type: 'json', attr: false }) accessor sectors: Sector[] = [];
 
   /** El sector del filtro (vacío = todos). */
@@ -162,6 +173,14 @@ class IswcFloorPlan extends IswcReactive {
   }
 
   /** El estado de una mesa (null si no está). */
+  /**
+   * @deprecated Renombrado a `ofState` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
+  get ofState(): typeof this.ofState {
+    return this.ofState.bind(this);
+  }
+
   /**
    * @deprecated Renombrado a `ofState` (migración de idioma, 11-dic-2026).
    * Se retira tras la Ola 6: no usar en código nuevo.
@@ -264,7 +283,7 @@ class IswcFloorPlan extends IswcReactive {
     try {
       const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
-      const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_TABLES] });
+      const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_TABLES] });
       await motor.abrir();
       return motor;
     } catch {

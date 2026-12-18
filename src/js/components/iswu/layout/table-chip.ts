@@ -203,7 +203,7 @@ class IswcTableChip extends IswcReactive {
     try {
       const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
       if (typeof mod.crearMotorNavegador !== 'function') return null;
-      const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_TABLES] });
+      const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_TABLES] });
       await motor.abrir();
       return motor;
     } catch {

@@ -11,7 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 const BASE = join(Root, 'src', 'js', 'components', 'iswu', 'forms');
@@ -31,7 +31,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('iswc-btn-ref en APP_TAGS', APP_TAGS.includes('iswc-btn-ref'), 'no esta en APP_TAGS');
-      expect('iswc-btn-ref con ruta', RUTAS['iswc-btn-ref'] === 'js/components/iswu/forms/btn-ref', `ruta: ${String(RUTAS['iswc-btn-ref'])}`);
+      expect('iswc-btn-ref con ruta', ROUTES['iswc-btn-ref'] === 'js/components/iswu/forms/btn-ref', `ruta: ${String(ROUTES['iswc-btn-ref'])}`);
       for (const ext of ['.ts', '.scss', '.md', '.json']) {
         expect(`btn-ref${ext}`, existsSync(`${BASE}/btn-ref${ext}`), 'falta el fichero');
       }

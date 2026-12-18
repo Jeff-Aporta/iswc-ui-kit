@@ -39,7 +39,7 @@ import './floor-plan.js';
 <iswc-floor-plan id="plano" base="salon"></iswc-floor-plan>
 ```
 
-Las mesas y los sectores llegan por propiedades (`mesas` y `sectores`); si la base de datos del navegador está
+Las mesas y los sectores llegan por propiedades (`mesas` y `sectors`); si la base de datos del navegador está
 vacía, se siembran con ellas.
 
 ```js
@@ -63,7 +63,7 @@ plano.addEventListener('iswc-floor-plan-move', (e) => console.log(e.detail));
 | `paso` | number | `2` | El paso del movimiento con el teclado (en % del plano). |
 | `arrastrable` | boolean | sí | Si las mesas se pueden arrastrar. |
 | `mesas` | `Mesa[]` | `[]` | Las mesas del plano (la semilla cuando la base está vacía). Sin atributo: es una propiedad. |
-| `sectores` | `Sector[]` | `[]` | Los sectores del salón (los del filtro). Sin atributo: es una propiedad. |
+| `sectors` | `Sector[]` | `[]` | Los sectores del salón (los del filtro). Sin atributo: es una propiedad. |
 | `mesasDelPlano` | `Mesa[]` (lectura) | — | Las mesas del modelo en memoria. |
 | `sectoresDelPlano` | `Sector[]` (lectura) | — | Los sectores del filtro (los declarados o los que usan las mesas). |
 | `ofState(id)` | método | — | El estado de una mesa (`null` si no está). |

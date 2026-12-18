@@ -14,7 +14,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   redemptionAccount,
   redemptionsOf,
@@ -70,7 +70,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-coupon-list'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-coupon-list'] === 'js/components/iswu/crm/coupon-list', `ruta="${RUTAS['iswc-coupon-list'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-coupon-list'] === 'js/components/iswu/crm/coupon-list', `ruta="${ROUTES['iswc-coupon-list'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-coupon-list');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al archivo del componente', ficha?.file.includes('crm/coupon-list.json') ?? false, `ficha="${ficha?.file ?? ''}"`);

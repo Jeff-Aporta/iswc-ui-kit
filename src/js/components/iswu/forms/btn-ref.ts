@@ -330,7 +330,7 @@ import type {
       };
       const motor = mod.crearMotorNavegador({
         base: this.getAttribute('base') || 'iswc-btn-ref',
-        entities: [this.esquema],
+        entidades: [this.esquema],
       });
       await motor.abrir();
       this.motor = motor;

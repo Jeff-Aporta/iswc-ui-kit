@@ -76,14 +76,20 @@ export const VIEW_TAGS: Record<string, readonly string[]> = {
 };
 
 export type AppTag = string;
-export type Vista = string;
+export type ViewTag = string;
+
+/**
+ * @deprecated Renombrado a `ViewTag` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type Vista = ViewTag;
 
 /**
  * Rutas publicadas de los tags propios (relativas a `dist/cdn/`, sin extensión): `js/components/<prefijo>/…`
  * para todos, también los de vista (los componentes de una vista ya no viven en `view/`: la vista es
  * solo su página). Lo escribe `migrar-a-plugin`.
  */
-export const RUTAS: Record<string, string> = {
+export const ROUTES: Record<string, string> = {
   'iswc-button-group': 'js/components/iswu/actions/button-group',
   'iswc-button': 'js/components/iswu/actions/button',
   'iswc-check-icon-button': 'js/components/iswu/actions/check-icon-button',
@@ -275,18 +281,42 @@ export const RUTAS: Record<string, string> = {
   'iswc-sync-queue': 'js/components/iswu/sincronizacion/sync-queue',
 };
 
+/**
+ * @deprecated Renombrado a `ROUTES` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const RUTAS = ROUTES;
+
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es del plugin. */
 export function routeComponent(tag: string): string | null {
-  if (RUTAS[tag]) return RUTAS[tag]!;
+  if (ROUTES[tag]) return ROUTES[tag]!;
   return null;
 }
 
 /** tag → ruta del módulo relativa a `dist/cdn/` (sin extensión: el build la pone). */
 export function mapRoutes(): Record<string, string> {
   const mapa: Record<string, string> = {};
-  for (const [tag, ruta] of Object.entries(RUTAS)) mapa[tag] = ruta;
+  for (const [tag, ruta] of Object.entries(ROUTES)) mapa[tag] = ruta;
   return mapa;
 }
 
 /** Tags que el plugin pide al arrancar (transversales + todas las vistas). */
 export const tagsStartup = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];
+
+/**
+ * @deprecated Renombrado a `routeComponent` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const rutaComponente = routeComponent;
+
+/**
+ * @deprecated Renombrado a `mapRoutes` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const mapaRutas = mapRoutes;
+
+/**
+ * @deprecated Renombrado a `tagsStartup` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const tagsArranque = tagsStartup;

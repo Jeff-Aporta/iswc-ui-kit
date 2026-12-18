@@ -13,7 +13,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -49,9 +49,9 @@ export default definirPruebas([
     nombre: 'W-TIME-02 los tags legacy resuelven a la misma pieza (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect('iswc-digital-clock apunta al modulo del reloj', RUTAS['iswc-digital-clock'] === RUTAS['iswc-time-clock'], `ruta distinta: ${RUTAS['iswc-digital-clock']}`);
+      expect('iswc-digital-clock apunta al modulo del reloj', ROUTES['iswc-digital-clock'] === ROUTES['iswc-time-clock'], `ruta distinta: ${ROUTES['iswc-digital-clock']}`);
       for (const tag of ALIAS) {
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
     },
   },

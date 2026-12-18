@@ -508,7 +508,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: Entities });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: Entities });
         await motor.abrir();
         return motor;
       } catch {

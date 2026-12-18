@@ -60,7 +60,7 @@ import './sync-queue.js';
 | `pendientes` | lectura/escritura | Los pendientes (la semilla). |
 | `pendientesVisibles` | solo lectura | La cola, en orden de salida. |
 | `total` | solo lectura | Cuántos pendientes hay. |
-| `reintentables` | solo lectura | Cuántos pendientes fallaron. |
+| `retriable` | solo lectura | Cuántos pendientes fallaron. |
 | `siguiente` | solo lectura | El pendiente que sale ahora (`null` si no hay cola). |
 
 ### Slots
@@ -74,7 +74,7 @@ import './sync-queue.js';
 
 | Evento | Detalle | Cuando |
 | --- | --- | --- |
-| `iswc-sync-load` | `{ total, reintentables }` | Se cargaron los pendientes. |
+| `iswc-sync-load` | `{ total, retriable }` | Se cargaron los pendientes. |
 | `iswc-sync-retry` | `{ pendiente, total }` | Se reintentó un pendiente (vuelve al final de la cola). |
 
 ### Métodos y propiedades públicas

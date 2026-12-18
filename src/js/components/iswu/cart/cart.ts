@@ -154,6 +154,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     // ---- API pública ------------------------------------------------------
 
     /** Las líneas del carrito (una copia: el que la lee no toca el modelo). */
+    /**
+     * @deprecated Renombrado a `cartLines` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get lineasDelCarrito(): CartLine[] {
+      return this.cartLines;
+    }
+
     get cartLines(): CartLine[] {
       return this.#modelo.map((linea) => ({ ...linea }));
     }
@@ -439,7 +447,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_LINES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_LINES] });
         await motor.abrir();
         return motor;
       } catch {

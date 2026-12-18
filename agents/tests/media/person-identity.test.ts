@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -38,10 +38,10 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect(`${Canonical} es un componente publico`, APP_TAGS.includes(Canonical), 'no esta en APP_TAGS');
-      expect(`${Canonical} tiene ruta publicada`, !!RUTAS[Canonical], 'sin ruta publicada');
+      expect(`${Canonical} tiene ruta publicada`, !!ROUTES[Canonical], 'sin ruta publicada');
       expect(`${Person} es un componente publico`, APP_TAGS.includes(Person), 'no esta en APP_TAGS');
-      expect(`${Person} tiene ruta publicada`, !!RUTAS[Person], 'sin ruta publicada');
-      expect(`${Person} se apoya en ${Canonical}`, RUTAS[Person] !== RUTAS[Canonical], 'la persona comparte el modulo del avatar');
+      expect(`${Person} tiene ruta publicada`, !!ROUTES[Person], 'sin ruta publicada');
+      expect(`${Person} se apoya en ${Canonical}`, ROUTES[Person] !== ROUTES[Canonical], 'la persona comparte el modulo del avatar');
     },
   },
   {
@@ -88,7 +88,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const duenos: string[] = [];
-      for (const [tag, ruta] of Object.entries(RUTAS)) {
+      for (const [tag, ruta] of Object.entries(ROUTES)) {
         if (!ruta.includes('/iswm/media/')) continue;
         const modulo = readFileSync(join(Root, 'src', `${ruta}.ts`), 'utf8');
         if (modulo.includes(`'${Canonical}'`)) duenos.push(tag);

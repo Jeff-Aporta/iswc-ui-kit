@@ -325,7 +325,7 @@ import { type SpeedDialEvents } from './schemas.ts';
       for (let i = 0; i <= steps; i += 1) {
         const a = (startDeg + (arcDeg * i) / steps) * DEG;
         const ux = Math.cos(a);
-        const uy = Math.without(a);
+        const uy = Math.sin(a);
         // Distancia hasta el borde en la direccion (ux, uy), menos el radio del item.
         const dx = ux > 0 ? (bounds.right - cx) : (ux < 0 ? (cx - bounds.left) : Infinity);
         const dy = uy > 0 ? (bounds.bottom - cy) : (uy < 0 ? (cy - bounds.top) : Infinity);
@@ -492,7 +492,7 @@ import { type SpeedDialEvents } from './schemas.ts';
         for (let k = 0; k < ring.count; k += 1) {
           const angle = (ring.start + offset + dir * step * k) * DEG;
           const x = Math.cos(angle) * ring.radius;
-          const y = Math.without(angle) * ring.radius;
+          const y = Math.sin(angle) * ring.radius;
           const el = actions[index++] as HTMLElement | undefined;
           if (!el) return;
           el.setAttribute('data-radial', '');

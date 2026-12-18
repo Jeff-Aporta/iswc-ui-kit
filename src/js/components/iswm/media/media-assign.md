@@ -65,7 +65,7 @@ el.jerarquia = [{ id: 'c1', nombre: 'Entrantes' }];
 
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
-| `imagenes` | lectura/escritura | Las imágenes de la galería (`MediaImagen[]`). No es un atributo: es JSON. |
+| `images` | lectura/escritura | Las imágenes de la galería (`MediaImagen[]`). No es un atributo: es JSON. |
 | `productos` | lectura/escritura | Los productos y su categoría (`MediaProducto[]`). No es un atributo: es JSON. |
 | `jerarquia` | lectura/escritura | Los nodos de la jerarquía y su padre (`MediaNodo[]`). No es un atributo: es JSON. |
 | `asignaciones` | lectura | Las asignaciones guardadas (las leídas de la base de datos del navegador). |
@@ -199,7 +199,7 @@ el.addEventListener('iswc-media-assign-change', (e) => {
 
 ## Errores comunes
 
-- Poner las imágenes en el atributo: son JSON y van como propiedad (`el.imagenes = [...]`).
+- Poner las imágenes en el atributo: son JSON y van como propiedad (`el.images = [...]`).
 - Guardar la asignación a un producto en vez de a su categoría: en el modo `jerarquia` el objetivo es
   un nodo, y sus descendientes heredan.
 - Esperar que la imagen heredada se pueda quitar desde el producto: solo se quita la propia.

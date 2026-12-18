@@ -25,3 +25,9 @@ export function revisarProps(tag: string, valor: unknown): void {
 }
 
 if (typeof document !== 'undefined') installWatchdogAttributes('iswu');
+
+/**
+ * @deprecated Renombrado a `registerKeys` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const registrarClaves = registerKeys;

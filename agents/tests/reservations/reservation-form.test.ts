@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   fieldsWithError,
   clientsOptions,
@@ -58,7 +58,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-reservation-form'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-reservation-form'] === 'js/components/iswu/reservas/reservation-form', `ruta="${RUTAS['iswc-reservation-form'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-reservation-form'] === 'js/components/iswu/reservas/reservation-form', `ruta="${ROUTES['iswc-reservation-form'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-reservation-form');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al componente', (ficha?.file ?? '').includes('reservas/reservation-form.json'), `ficha="${ficha?.file ?? ''}"`);

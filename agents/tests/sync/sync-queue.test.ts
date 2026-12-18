@@ -11,7 +11,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   applyRetry,
   normalizePending,
@@ -48,7 +48,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-sync-queue'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-sync-queue'] === 'js/components/iswu/sincronizacion/sync-queue', `ruta="${RUTAS['iswc-sync-queue'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-sync-queue'] === 'js/components/iswu/sincronizacion/sync-queue', `ruta="${ROUTES['iswc-sync-queue'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-sync-queue');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al componente', (ficha?.file ?? '').includes('sincronizacion/sync-queue.json'), `ficha="${ficha?.file ?? ''}"`);

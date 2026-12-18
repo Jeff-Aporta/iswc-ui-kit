@@ -8,7 +8,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 const Folder = join(Root, 'src/js/components/iswu/navigation');
@@ -38,7 +38,7 @@ export default definirPruebas([
       }
       expect('iswc-tree-view en APP_TAGS', APP_TAGS.includes('iswc-tree-view'), 'no esta en APP_TAGS');
       expect('una sola vez en APP_TAGS', APP_TAGS.filter((t) => t === 'iswc-tree-view').length === 1, 'esta repetido');
-      expect('ruta publicada', RUTAS['iswc-tree-view'] === 'js/components/iswu/navigation/tree-view', `ruta: ${RUTAS['iswc-tree-view']}`);
+      expect('ruta publicada', ROUTES['iswc-tree-view'] === 'js/components/iswu/navigation/tree-view', `ruta: ${ROUTES['iswc-tree-view']}`);
       const inCatalog = catalogo().filter((e) => e.tag === 'iswc-tree-view');
       expect('una sola vez en el catalogo de la demo', inCatalog.length === 1, `entradas: ${inCatalog.length}`);
       expect('la ficha de la demo es la del componente', (inCatalog[0]?.file ?? '').includes('navigation/tree-view.json'), `ficha: ${inCatalog[0]?.file}`);

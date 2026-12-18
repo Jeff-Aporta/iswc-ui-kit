@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -36,7 +36,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect(`${PUBLICA} es un componente publico`, APP_TAGS.includes(PUBLICA), 'no esta en APP_TAGS');
-      expect(`${PUBLICA} tiene ruta publicada`, !!RUTAS[PUBLICA], 'sin ruta publicada');
+      expect(`${PUBLICA} tiene ruta publicada`, !!ROUTES[PUBLICA], 'sin ruta publicada');
       const familia = APP_TAGS.filter((t) => t === 'iswc-session-menu' || t === 'iswc-login-dropdown');
       for (const tag of familia) {
         expect(`${tag} es una entrada publica`, tag === PUBLICA, `la familia de la barra tiene mas de una entrada publica: ${tag}`);
@@ -47,7 +47,7 @@ export default definirPruebas([
     nombre: 'W-SES-02 el acceso es el MODO login de la misma pieza (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect('iswc-login-dropdown apunta al modulo de la sesion', RUTAS['iswc-login-dropdown'] === RUTAS[PUBLICA], `ruta distinta: ${RUTAS['iswc-login-dropdown']}`);
+      expect('iswc-login-dropdown apunta al modulo de la sesion', ROUTES['iswc-login-dropdown'] === ROUTES[PUBLICA], `ruta distinta: ${ROUTES['iswc-login-dropdown']}`);
       const ts = readFileSync(join(Root, 'src/js/components/iswu/layout/session-menu.ts'), 'utf8');
       expect('la pieza declara el atributo mode', ts.includes("'mode'"), 'la pieza no tiene el atributo mode');
       expect('la pieza declara los dos modos', ts.includes("'login'") && ts.includes("'session'"), 'faltan los modos login|session');

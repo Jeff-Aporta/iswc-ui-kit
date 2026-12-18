@@ -125,11 +125,11 @@ define(IswcDateTimeInput, true);
 del alias (`date-time-input.ts`) ya no existe.
 **Si falla**: si la clase base no expone `static tag`, se usa `defineElement(tag, clase)` del kit.
 
-### Paso 6 — El registro: `APP_TAGS`, `TAGS_ALIAS` y `RUTAS`
+### Paso 6 — El registro: `APP_TAGS`, `TAGS_ALIAS` y `ROUTES`
 
 - `APP_TAGS`: **solo** las entradas públicas (las canónicas).
 - `TAGS_ALIAS` (nuevo en `kit-tags.ts`): los tags que ya no son componentes pero se siguen enrutando.
-- `RUTAS`: el alias apunta a la ruta del módulo canónico (misma carpeta publicada).
+- `ROUTES`: el alias apunta a la ruta del módulo canónico (misma carpeta publicada).
 - `src/utils/build.ts`: `plugin.registra` = `APP_TAGS` + vistas + `TAGS_ALIAS` (si no, el build falla: todo tag
   sin prefijo de la app debe estar declarado).
 
@@ -202,7 +202,7 @@ reclama ningun grupo. Se quedan publicas (con su tarjeta propia), aunque el desp
 2. **El modo lo fija el tag**: `static override modo: 'view' | 'edit' = 'view';` (con el tipo explicito: sin el,
    TypeScript lo ensancha a `string` y la clase no compila).
 3. **La hoja interna conserva su modulo y su ruta publicada**: el despachador la carga con `import()` dinamico y
-   el build reescribe ese import a la ruta publicada del modulo. Si la hoja saliera de `RUTAS`, el import
+   el build reescribe ese import a la ruta publicada del modulo. Si la hoja saliera de `ROUTES`, el import
    dinamico apuntaria a un `.min.mjs` que no existe: la puerta se quedaria en blanco.
 4. **La hoja interna no es un componente publico**: sale de `APP_TAGS` y pasa a `TAGS_ALIAS` (sigue enrutando y
    conserva su ficha y su demo: el puente de los nombres viejos, con fecha de retirada en la ficha y en el
@@ -336,7 +336,7 @@ retira del registro el 12-dic-2027.
    alias sale de `APP_TAGS` y entra en `TAGS_ALIAS` (el puente minimo, con fecha).
 2. **El alias vive en el modulo canonico**: la clase de la caja se registra en `doc-demo.ts` y el
    `.ts` del alias se borra (con su fichero de schemas: los tipos van a los schemas de la pieza
-   canonica). `RUTAS` apunta el tag del alias al modulo canonico (una sola implementacion).
+   canonica). `ROUTES` apunta el tag del alias al modulo canonico (una sola implementacion).
 3. **El motor de la demo NO se copia**: el host, el boot y la galeria son del nucleo
    (`is-webcomponents`, `previews/doc-demo/*`) y se consumen por CDN con pin SHA. Si el plugin tiene
    una copia de esos modulos en `layout/utils/`, es codigo muerto: se borra (no lo importa nadie y

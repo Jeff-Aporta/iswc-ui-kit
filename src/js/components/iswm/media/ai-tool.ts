@@ -321,6 +321,14 @@ class IswcAiTool extends PropsElement<AiToolProps> {
    * @deprecated Renombrado a `answer` (migración de idioma, 11-dic-2026).
    * Se retira tras la Ola 6: no usar en código nuevo.
    */
+  get answer(): typeof this.answer {
+    return this.answer.bind(this);
+  }
+
+  /**
+   * @deprecated Renombrado a `answer` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
   get responder(): typeof this.answer {
     return this.answer.bind(this);
   }

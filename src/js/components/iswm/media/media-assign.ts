@@ -118,6 +118,17 @@ class IswcMediaAssign extends IswcReactive {
   @prop() accessor labelPreview = '';
 
   /** Las imágenes de la galería. */
+  /**
+   * @deprecated Renombrado a `images` (migración de idioma, 11-dic-2026).
+   * Se retira tras la Ola 6: no usar en código nuevo.
+   */
+  get imagenes(): MediaImage[] {
+    return this.images;
+  }
+  set imagenes(v: MediaImage[]) {
+    this.images = v;
+  }
+
   @prop({ type: 'json', attr: false }) accessor images: MediaImage[] = [];
 
   /** Los productos (con su categoría: de ella heredan la imagen). */

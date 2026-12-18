@@ -196,6 +196,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
      * @deprecated Renombrado a `setAmount` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
      */
+    get setAmount(): typeof this.setAmount {
+      return this.setAmount.bind(this);
+    }
+
+    /**
+     * @deprecated Renombrado a `setAmount` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
     get setMonto(): typeof this.setAmount {
       return this.setAmount.bind(this);
     }
@@ -442,7 +450,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_DISTRIBUTIONS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_DISTRIBUTIONS] });
         await motor.abrir();
         return motor;
       } catch {

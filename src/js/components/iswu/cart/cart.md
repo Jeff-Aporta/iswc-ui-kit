@@ -62,7 +62,7 @@ import './cart.js';
 
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
-| `lineasDelCarrito` | solo lectura | Las líneas del carrito (`LineaCarrito[]`). |
+| `cartLines` | solo lectura | Las líneas del carrito (`LineaCarrito[]`). |
 | `totales` | solo lectura | El subtotal, el descuento y el total (`TotalesCarrito`). |
 | `vacio` | solo lectura | `true` cuando el carrito no tiene líneas. |
 

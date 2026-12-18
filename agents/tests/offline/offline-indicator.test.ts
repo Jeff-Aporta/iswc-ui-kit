@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES } from '../../../src/js/kit-tags.ts';
 import {
   STATES_CONNECTION,
   hasRisk,
@@ -42,7 +42,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('el tag esta en APP_TAGS', APP_TAGS.includes('iswc-offline-indicator'), 'no esta en APP_TAGS');
-      expect('el tag tiene ruta publicada', RUTAS['iswc-offline-indicator'] === 'js/components/iswu/offline/offline-indicator', `ruta="${RUTAS['iswc-offline-indicator'] ?? ''}"`);
+      expect('el tag tiene ruta publicada', ROUTES['iswc-offline-indicator'] === 'js/components/iswu/offline/offline-indicator', `ruta="${ROUTES['iswc-offline-indicator'] ?? ''}"`);
       const ficha = catalogo().find((item) => item.tag === 'iswc-offline-indicator');
       expect('el tag esta en el catalogo de la demo', ficha != null, 'falta en view/demo/manifest.json');
       expect('la ficha apunta al componente', (ficha?.file ?? '').includes('offline/offline-indicator.json'), `ficha="${ficha?.file ?? ''}"`);

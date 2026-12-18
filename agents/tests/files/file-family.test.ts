@@ -15,7 +15,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 import { resolveDispatch } from '../../../src/js/components/iswm/files/utils/mime-map.ts';
 
 const Root = Deno.cwd();
@@ -44,7 +44,7 @@ export default definirPruebas([
     correr({ expect }) {
       for (const tag of PUBLICAS) {
         expect(`${tag} es un componente publico`, APP_TAGS.includes(tag), 'no esta en APP_TAGS');
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
       const familia = APP_TAGS.filter((t) => /^iswc-(txt|csv|docx|pptx)-view$/.test(t));
       expect('ninguna hoja de vista es una entrada publica', familia.length === 0, `hojas publicas de mas: ${familia.join(', ')}`);
@@ -73,7 +73,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const tag of Sheets) {
-        expect(`${tag} tiene ruta`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta`, !!ROUTES[tag], 'sin ruta publicada');
       }
       expect('la puerta tiene su modulo', existsSync(join(Root, 'src/js/components/iswm/files/file-view.ts')), 'falta el modulo de la puerta');
     },

@@ -27,7 +27,7 @@
  */
 import { IswcElement } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { revisarProps } from './props-registry.js';
-import { type Atributos, type Children } from '../consts/schemas.ts';
+import { type Attributes, type Children } from '../consts/schemas.ts';
 
 /* ── Plantillas ─────────────────────────────────────────────── */
 
@@ -88,7 +88,7 @@ export const html = (strings: TemplateStringsArray, ...values: unknown[]): Docum
 };
 
 /** Elemento suelto (cuando una plantilla es demasiado). */
-export function el(tag: string, attrs: Atributos = {}, hijos: Children = []): HTMLElement {
+export function el(tag: string, attrs: Attributes = {}, hijos: Children = []): HTMLElement {
   const nodo = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v === false || v == null) continue;
@@ -183,9 +183,21 @@ export class Component<P extends object = Record<string, never>> extends IswcEle
 }
 
 /** Notificación con el toaster del kit (`<iswc-toast>`); si no está montado, no hace nada. */
-export function avisar(mensaje: string, color: 'brand' | 'success' | 'warning' | 'danger' = 'brand'): void {
+export function notify(mensaje: string, color: 'brand' | 'success' | 'warning' | 'danger' = 'brand'): void {
   const t = document.querySelector('iswc-toast') as (HTMLElement & { create?(m: string, o?: object): unknown }) | null;
   void t?.create?.(mensaje, { color });
 }
 
+/**
+ * @deprecated Renombrado a `notify` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const avisar = notify;
+
 // Aquí NO van formateadores de fecha/número/bytes: el kit trae iswc-format-date/-number/-bytes.
+
+/**
+ * @deprecated Renombrado a `Component` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const Componente = Component;

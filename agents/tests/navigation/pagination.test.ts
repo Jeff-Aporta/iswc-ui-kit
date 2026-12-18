@@ -15,7 +15,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -43,15 +43,15 @@ export default definirPruebas([
     correr({ expect }) {
       expect(`${PUBLICA} es un componente publico`, APP_TAGS.includes(PUBLICA), 'no esta en APP_TAGS');
       expect(`${ALIAS} no es un componente publico`, !APP_TAGS.includes(ALIAS), 'esta todavia en APP_TAGS');
-      expect(`${PUBLICA} tiene ruta`, !!RUTAS[PUBLICA], 'sin ruta publicada');
+      expect(`${PUBLICA} tiene ruta`, !!ROUTES[PUBLICA], 'sin ruta publicada');
     },
   },
   {
     nombre: 'W-PAG-02 el alias resuelve a la misma pieza (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect('iswc-pager apunta al modulo de la paginacion', RUTAS[ALIAS] === RUTAS[PUBLICA], `ruta distinta: ${RUTAS[ALIAS]}`);
-      expect(`${ALIAS} tiene ruta`, !!RUTAS[ALIAS], 'sin ruta publicada');
+      expect('iswc-pager apunta al modulo de la paginacion', ROUTES[ALIAS] === ROUTES[PUBLICA], `ruta distinta: ${ROUTES[ALIAS]}`);
+      expect(`${ALIAS} tiene ruta`, !!ROUTES[ALIAS], 'sin ruta publicada');
     },
   },
   {

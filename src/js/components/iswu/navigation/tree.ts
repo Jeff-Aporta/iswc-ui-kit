@@ -451,6 +451,14 @@ import { applyOrder, saveOrder, idOf, readOrder, orderCurrent, sincronizarSlots,
      * @deprecated Renombrado a `deleteOrderSaved` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
      */
+    get deleteOrderSaved(): typeof this.deleteOrderSaved {
+      return this.deleteOrderSaved.bind(this);
+    }
+
+    /**
+     * @deprecated Renombrado a `deleteOrderSaved` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
     get borrarOrdenGuardado(): typeof this.deleteOrderSaved {
       return this.deleteOrderSaved.bind(this);
     }

@@ -343,7 +343,7 @@ class IswcSeatPanel extends IswcReactive {
       if (typeof mod.crearMotorNavegador !== 'function') return null;
       const motor = mod.crearMotorNavegador({
         base: this.base,
-        entities: [ENTITY_TABLES, ENTITY_DINERS, ENTITY_ACCOUNTS, ENTITY_WAITERS],
+        entidades: [ENTITY_TABLES, ENTITY_DINERS, ENTITY_ACCOUNTS, ENTITY_WAITERS],
       });
       await motor.abrir();
       return motor;

@@ -12,7 +12,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 const PLAYGROUND = 'view/demo';
@@ -133,7 +133,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       for (const tag of [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()]) {
-        const ruta = RUTAS[tag];
+        const ruta = ROUTES[tag];
         expect(`${tag} ruta`, !!ruta, 'sin ruta publicada');
         if (!ruta) continue;
         expect(`${tag} en src/js/components/`, ruta.startsWith('js/components/'), `la ruta no apunta a src/js/components/: ${ruta}`);

@@ -103,8 +103,8 @@ export default definirPruebas([
       const registro = await pagina!.evaluate(() => document.querySelector('#log')?.textContent ?? '');
       expect('el evento avisa del objetivo y de la imagen', registro.includes('p2: i3 (propia)'), `registro="${registro}"`);
       const filas = await pagina!.evaluate(async () => await (globalThis as unknown as { leerAsignacionesMedia: () => Promise<unknown[]> }).leerAsignacionesMedia());
-      const fila = (filas as { objective_id?: string; image_id?: string }[]).find((f) => f.objective_id === 'p2');
-      expect('la asignación queda guardada en la base de datos del navegador', fila?.image_id === 'i3', `fila=${JSON.stringify(fila)}`);
+      const fila = (filas as { objetivo_id?: string; imagen_id?: string }[]).find((f) => f.objetivo_id === 'p2');
+      expect('la asignación queda guardada en la base de datos del navegador', fila?.imagen_id === 'i3', `fila=${JSON.stringify(fila)}`);
     },
   },
   {

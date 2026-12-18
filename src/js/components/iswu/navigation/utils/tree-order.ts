@@ -88,7 +88,7 @@ export function sincronizarSlots(raiz: Element): void {
 /** El motor de DER del navegador (una sola vez por página). */
 type Engine = { abrir(): Promise<void>; obtener(tabla: string, pk: string): Promise<{ orden?: unknown } | null>; actualizar(tabla: string, pk: string, cambios: Record<string, unknown>): Promise<unknown>; insertar(tabla: string, fila: Record<string, unknown>): Promise<unknown>; eliminar(tabla: string, pk: string): Promise<boolean>; };
 
-type ModuleDer = { crearMotorNavegador(cfg: { base: string; entities: unknown[] }): Engine; };
+type ModuleDer = { crearMotorNavegador(cfg: { base: string; entidades: unknown[] }): Engine; };
 
 /** La entidad DER del orden de los árboles: una fila por árbol. */
 export const Entities = [
@@ -111,7 +111,7 @@ let engineP: Promise<Engine> | null = null;
 async function motor(): Promise<Engine> {
   engineP ??= (async (): Promise<Engine> => {
     const mod = (await import('@der/navegador')) as ModuleDer;
-    const m = mod.crearMotorNavegador({ base: 'iswc-tree', entities: Entities });
+    const m = mod.crearMotorNavegador({ base: 'iswc-tree', entidades: Entities });
     await m.abrir();
     return m;
   })();

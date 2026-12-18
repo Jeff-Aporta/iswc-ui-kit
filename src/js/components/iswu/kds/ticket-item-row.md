@@ -69,7 +69,7 @@ import './ticket-item-row.js';
 | `nota` | lectura/escritura | La nota de cocción. |
 | `estadoItem` | lectura/escritura | El estado de preparación (el atributo es `estado`). |
 | `editable` | lectura/escritura | Si la línea deja cambiar el estado. |
-| `lineaActual` | solo lectura | La línea tal como se ve. |
+| `lineCurrent` | solo lectura | La línea tal como se ve. |
 
 ### Slots
 
@@ -89,7 +89,7 @@ import './ticket-item-row.js';
 
 | Método | Notas |
 | --- | --- |
-| `lineaActual` | La línea que se ve (una copia). |
+| `lineCurrent` | La línea que se ve (una copia). |
 
 ### CSS parts
 

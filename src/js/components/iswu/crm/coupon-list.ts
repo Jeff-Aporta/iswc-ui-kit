@@ -410,11 +410,11 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Vuelve a pintar la lista con los filtros puestos. */
-    #recalculate(avisar: boolean): void {
+    #recalculate(notify: boolean): void {
       const filtros = this.#filterCurrent();
       this.#visibles = filterCoupons(this.#filas, this.#canjes, filtros, this.#ReferenceDay());
       this.solicitarRender();
-      if (!avisar) return;
+      if (!notify) return;
       this.emit('iswc-coupon-list-filter', {
         estado: filtros.estado,
         busqueda: filtros.busqueda,
@@ -503,7 +503,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(DER_SPECIFIER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTIDAD_CUPONES, ENTIDAD_CANJES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTIDAD_CUPONES, ENTIDAD_CANJES] });
         await motor.abrir();
         return motor;
       } catch {

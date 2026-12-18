@@ -54,7 +54,7 @@ Los datos van por atributos o por `el.props = { … }` (se mezcla con lo anterio
 | `activa` | string \| number \| null | `null` | Id activo; sin él, la primera opción. |
 | `icono` | string | `mdi:domain` | Ícono del select. |
 | `etiqueta` | string | `Cliente activo` | `aria-label`. |
-| `sin-opciones` | string | `Sin opciones` | Texto cuando no hay opciones (`sinOpciones` en `props`). |
+| `sin-opciones` | string | `Sin opciones` | Texto cuando no hay opciones (`withoutOptions` en `props`). |
 | `jerarquia` | `auto` \| `visible` \| `oculta` | `auto` | `auto` muestra el camino solo si las opciones tienen `padreId`. |
 | `alcance` | `auto` \| `visible` \| `oculta` | `auto` | `auto` muestra el alcance solo si la opción activa lo declara. |
 | `titulo-jerarquia` | string | `Jerarquía` | Título del camino (`tituloJerarquia` en `props`); vacío = el texto del idioma. |

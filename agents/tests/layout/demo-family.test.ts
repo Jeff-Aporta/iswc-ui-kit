@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -36,7 +36,7 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect(`${Canonical} es un componente publico`, APP_TAGS.includes(Canonical), 'no esta en APP_TAGS');
-      expect(`${Canonical} tiene ruta publicada`, !!RUTAS[Canonical], 'sin ruta publicada');
+      expect(`${Canonical} tiene ruta publicada`, !!ROUTES[Canonical], 'sin ruta publicada');
       expect(`${ALIAS} no es un componente publico`, !APP_TAGS.includes(ALIAS), 'esta todavia en APP_TAGS');
       expect(`${ALIAS} es un alias`, TAGS_ALIAS.includes(ALIAS), 'no esta en TAGS_ALIAS');
     },
@@ -45,8 +45,8 @@ export default definirPruebas([
     nombre: 'W-DEMO-12 la caja de ejemplo es el alias del shell (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect(`${ALIAS} apunta al modulo del shell`, RUTAS[ALIAS] === RUTAS[Canonical], `ruta distinta: ${RUTAS[ALIAS]}`);
-      const modulo = join(Root, `src/${RUTAS[Canonical]}.ts`);
+      expect(`${ALIAS} apunta al modulo del shell`, ROUTES[ALIAS] === ROUTES[Canonical], `ruta distinta: ${ROUTES[ALIAS]}`);
+      const modulo = join(Root, `src/${ROUTES[Canonical]}.ts`);
       expect('el modulo canonico existe', existsSync(modulo), `falta el modulo: ${modulo}`);
       const ts = Deno.readTextFileSync(modulo);
       expect('el modulo canonico registra el shell', ts.includes(`'${Canonical}'`), 'el modulo no registra el shell');
@@ -89,7 +89,7 @@ export default definirPruebas([
     correr({ expect }) {
       for (const tag of ['iswc-preview-component', 'iswc-preview-controls']) {
         expect(`${tag} sigue siendo un componente publico`, APP_TAGS.includes(tag), `${tag} no esta en APP_TAGS`);
-        expect(`${tag} tiene ruta publicada`, !!RUTAS[tag], 'sin ruta publicada');
+        expect(`${tag} tiene ruta publicada`, !!ROUTES[tag], 'sin ruta publicada');
       }
     },
   },

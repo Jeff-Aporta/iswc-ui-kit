@@ -132,6 +132,17 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** La línea que se ve (la de la base de datos si la hay). */
+    /**
+     * @deprecated Renombrado a `lineCurrent` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get lineaActual(): LineOrder | null {
+      return this.lineCurrent;
+    }
+    set lineaActual(v: LineOrder | null) {
+      this.lineCurrent = v;
+    }
+
     get lineCurrent(): LineOrder | null {
       return this.#linea ? { ...this.#linea } : null;
     }
@@ -213,7 +224,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_ORDER_ITEMS] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_ORDER_ITEMS] });
         await motor.abrir();
         return motor;
       } catch {

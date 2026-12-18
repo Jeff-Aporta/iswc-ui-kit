@@ -86,6 +86,15 @@ import css from 'iswc:css';
     reservaSummary: (campos: string): string => `Faltan ${campos} para guardar la reserva`,
   });
 
+/** El termino de i18n de cada codigo de error (el codigo es el dato; el termino, el texto). */
+const TERMINO_ERROR: Record<string, string> = {
+  obligatorio: 'reservationErrorRequired',
+  fecha: 'reservationErrorDate',
+  hora: 'reservationErrorTime',
+  personas: 'reservationErrorPeople',
+  notas: 'reservationErrorNotes',
+};
+
   class IswcReservationForm extends IswcReactive {
     static override tag = 'iswc-reservation-form';
     declare static events: ReservationFormEvents;
@@ -105,6 +114,17 @@ import css from 'iswc:css';
     @prop({ type: 'json', reflect: false }) accessor mesas: Record<string, unknown>[] = [];
 
     /** Los turnos que se pueden elegir. */
+    /**
+     * @deprecated Renombrado a `shifts` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get turnos(): Record<string, unknown>[] {
+      return this.shifts;
+    }
+    set turnos(v: Record<string, unknown>[]) {
+      this.shifts = v;
+    }
+
     @prop({ type: 'json', reflect: false }) accessor shifts: Record<string, unknown>[] = [];
 
     /** Los clientes que se pueden elegir. */
@@ -327,7 +347,7 @@ import css from 'iswc:css';
     #campo(campo: FieldReservation, etiqueta: string, control: Resultado, error: string): Resultado {
       const id = `campo-${campo}`;
       const errorId = `error-${campo}`;
-      const mensaje = error ? this.t(`reservaError${error.charAt(0).toUpperCase()}${error.slice(1)}`) : '';
+      const mensaje = error ? this.t(TERMINO_ERROR[error] ?? 'reservationErrorRequired') : '';
       return html`
         <div class="campo" part="campo" data-campo=${campo}>
           <label class="etiqueta" part="etiqueta" for=${id}>${etiqueta}</label>

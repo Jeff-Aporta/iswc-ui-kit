@@ -369,7 +369,7 @@ class IswcOpciones extends IswcReactive {
     this.emit('iswc-abrir', { modo: this.modeEffective });
   }
 
-  #cerrar(avisar = true): void {
+  #cerrar(notify = true): void {
     if (!this.#abierto) return;
     this.#abierto = false;
     this.dataset.state = 'closing';
@@ -377,7 +377,7 @@ class IswcOpciones extends IswcReactive {
     this.#releaseLayer();
     this.actualizarAhora();
     delete this.dataset.state;
-    if (avisar) this.emit('iswc-cerrar', { modo: this.modeEffective });
+    if (notify) this.emit('iswc-cerrar', { modo: this.modeEffective });
   }
 
   /** Deja la superficie lista: velo, foco, capa modal y scroll bloqueado. */

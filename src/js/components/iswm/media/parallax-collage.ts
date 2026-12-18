@@ -35,13 +35,13 @@ import css from 'iswc:css';
   type Seguidor = (x: number, y: number) => void;
   const seguidores = new Set<Seguidor>();
 
-  const avisar = (x: number, y: number): void => {
+  const notify = (x: number, y: number): void => {
     for (const s of seguidores) s(x, y);
   };
   const alMover = (ev: PointerEvent): void => {
-    if (ev.pointerType === 'mouse') avisar((ev.clientX / innerWidth) * 2 - 1, (ev.clientY / innerHeight) * 2 - 1);
+    if (ev.pointerType === 'mouse') notify((ev.clientX / innerWidth) * 2 - 1, (ev.clientY / innerHeight) * 2 - 1);
   };
-  const onExit = (): void => avisar(0, 0);
+  const onExit = (): void => notify(0, 0);
 
   /** Un solo oyente por página, sea cual sea el número de collages. */
   function follow(s: Seguidor): void {

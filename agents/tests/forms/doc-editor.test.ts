@@ -14,7 +14,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, RUTAS, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, ROUTES, TAGS_ALIAS } from '../../../src/js/kit-tags.ts';
 
 const Root = Deno.cwd();
 
@@ -49,8 +49,8 @@ export default definirPruebas([
     nombre: 'W-DOC-02 el alias resuelve a la misma pieza (una sola implementacion)',
     categoria: 'what',
     correr({ expect }) {
-      expect(`${ALIAS} apunta al modulo del editor`, RUTAS[ALIAS] === RUTAS[PUBLICA], `ruta distinta: ${RUTAS[ALIAS]}`);
-      expect(`${ALIAS} tiene ruta publicada`, !!RUTAS[ALIAS], 'sin ruta publicada');
+      expect(`${ALIAS} apunta al modulo del editor`, ROUTES[ALIAS] === ROUTES[PUBLICA], `ruta distinta: ${ROUTES[ALIAS]}`);
+      expect(`${ALIAS} tiene ruta publicada`, !!ROUTES[ALIAS], 'sin ruta publicada');
       const ts = Deno.readTextFileSync(join(Root, 'src/js/components/iswu/forms/doc-editor.ts'));
       expect('el modulo canonico registra el alias', ts.includes(`'${ALIAS}'`), 'el modulo del editor no registra el alias');
       expect('el alias fija el modo markdown', ts.includes("setAttribute('mode', 'markdown')"), 'el alias no fija el modo');

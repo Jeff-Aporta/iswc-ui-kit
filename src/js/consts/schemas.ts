@@ -42,7 +42,13 @@ export const StartStepSchema = z.object({ comando: z.string().min(1), para: z.st
 export type StartStep = z.infer<typeof StartStepSchema>;
 
 /** Base (`component.ts`): atributos e hijos del helper `el()`. */
-export type Atributos = Record<string, unknown>;
+export type Attributes = Record<string, unknown>;
+
+/**
+ * @deprecated Renombrado a `Attributes` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type Atributos = Attributes;
 export type Children = Array<Node | string | null | undefined> | Node | string | null | undefined;
 
 /**
@@ -120,3 +126,45 @@ export const LoaderAppSchema = z.object({
   load: fn<(...tags: string[]) => Promise<unknown>>(),
 }).passthrough();
 export type LoaderApp = z.infer<typeof LoaderAppSchema>;
+
+/**
+ * @deprecated Renombrado a `Children` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type Hijos = Children;
+
+/**
+ * @deprecated Renombrado a `StartStepSchema` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const PasoInicioSchema = StartStepSchema;
+
+/**
+ * @deprecated Renombrado a `StartStep` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type PasoInicio = StartStep;
+
+/**
+ * @deprecated Renombrado a `BlockDemoSchema` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export const BloqueDemoSchema = BlockDemoSchema;
+
+/**
+ * @deprecated Renombrado a `BlockDemo` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type BloqueDemo = BlockDemo;
+
+/**
+ * @deprecated Renombrado a `LoaderGallery` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type LoaderGaleria = LoaderGallery;
+
+/**
+ * @deprecated Renombrado a `WithProps` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 6: no usar en código nuevo.
+ */
+export type ConProps = WithProps;

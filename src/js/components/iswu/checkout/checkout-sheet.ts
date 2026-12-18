@@ -209,6 +209,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
      * @deprecated Renombrado a `setMethod` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
      */
+    get setMethod(): typeof this.setMethod {
+      return this.setMethod.bind(this);
+    }
+
+    /**
+     * @deprecated Renombrado a `setMethod` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
     get setMetodo(): typeof this.setMethod {
       return this.setMethod.bind(this);
     }
@@ -223,6 +231,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Aplica un descuento (un importe; nunca mayor que el consumo). */
+    /**
+     * @deprecated Renombrado a `applyDiscount` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get applyDiscount(): typeof this.applyDiscount {
+      return this.applyDiscount.bind(this);
+    }
+
     /**
      * @deprecated Renombrado a `applyDiscount` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
@@ -254,6 +270,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
      * @deprecated Renombrado a `setTip` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
      */
+    get setTip(): typeof this.setTip {
+      return this.setTip.bind(this);
+    }
+
+    /**
+     * @deprecated Renombrado a `setTip` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
     get setPropina(): typeof this.setTip {
       return this.setTip.bind(this);
     }
@@ -269,6 +293,14 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
     }
 
     /** Pone la propina por porcentaje (cero deja la propina a medida, sin importe). */
+    /**
+     * @deprecated Renombrado a `setTipPercentage` (migración de idioma, 11-dic-2026).
+     * Se retira tras la Ola 6: no usar en código nuevo.
+     */
+    get setTipPercentage(): typeof this.setTipPercentage {
+      return this.setTipPercentage.bind(this);
+    }
+
     /**
      * @deprecated Renombrado a `setTipPercentage` (migración de idioma, 11-dic-2026).
      * Se retira tras la Ola 6: no usar en código nuevo.
@@ -512,7 +544,7 @@ type Engine = { abrir(): Promise<void>; listar(plural: string): Promise<Record<s
       try {
         const mod = (await import(SPECIFIER_DER)) as { crearMotorNavegador?: (opciones: unknown) => Engine };
         if (typeof mod.crearMotorNavegador !== 'function') return null;
-        const motor = mod.crearMotorNavegador({ base: this.base, entities: [ENTITY_CHARGES] });
+        const motor = mod.crearMotorNavegador({ base: this.base, entidades: [ENTITY_CHARGES] });
         await motor.abrir();
         return motor;
       } catch {
