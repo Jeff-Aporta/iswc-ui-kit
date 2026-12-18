@@ -220,7 +220,7 @@ function pieEnPaginas(paginas: string[]): void {
       '    <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>',
       '    <iswc-theme-toggle scope="root"></iswc-theme-toggle>',
       '  </footer>',
-      `  <script type="module" src="${sub}dist/cdn/js/base/pie.min.mjs${sello('js/base/pie.min.mjs')}"></script>`,
+      `  <script type="module" src="${sub}dist/cdn/js/base/footer.min.mjs${sello('js/base/footer.min.mjs')}"></script>`,
       `  ${MARCA_PIE_FIN}`,
     ].join('\n');
     const html = readFileSync(ruta, 'utf8');
