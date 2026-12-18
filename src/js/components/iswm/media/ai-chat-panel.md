@@ -145,14 +145,14 @@ No participa en formularios.
 - La pregunta se manda con <kbd>Enter</kbd> en el campo o con el botón «Preguntar». El campo se vacía al preguntar.
 - Al preguntar, el panel pinta la pregunta y el estado «pensando» (mientras espera la respuesta de la app).
 - `responder({ texto, series })` pinta la respuesta: el texto (el dato) y, si trae serie, el gráfico que lo respalda.
-- El gráfico es el MISMO que el de `<iswc-ai-tool>` (el motor de gráficas del kit, `utils/ai-grafico.ts`): de barras (`grafico="barras"`, el defecto) o de líneas (`grafico="linea"`).
+- El gráfico es el MISMO que el de `<iswc-ai-tool>` (el motor de gráficas del kit, `utils/ai-chart.ts`): de barras (`grafico="barras"`, el defecto) o de líneas (`grafico="linea"`).
 - El resumen de la cabecera dice cuántos mensajes hay; el hilo es una región viva (se avisa sin sacar el foco).
 
 ## Dependencias y componentes relacionados
 
 Usa `iswc-input` (el campo de la pregunta) e `iswc-button` (el botón de preguntar).
 
-La conversación la guarda y lee el motor de DER del navegador (`src/js/base/der-navegador.ts`, el mismo que usan el QR, el calendario y `<iswc-ai-tool>`); el gráfico lo pinta el motor de gráficas del kit (`core/svg-chart-engine`), a través de `utils/ai-grafico.ts`.
+La conversación la guarda y lee el motor de DER del navegador (`src/js/base/der-browser.ts`, el mismo que usan el QR, el calendario y `<iswc-ai-tool>`); el gráfico lo pinta el motor de gráficas del kit (`core/svg-chart-engine`), a través de `utils/ai-chart.ts`.
 
 ## Accesibilidad
 
@@ -173,8 +173,8 @@ El hilo es una región viva (`role="log"` con `aria-live="polite"`) y el resumen
 
 ## Errores comunes
 
-- Pintar el gráfico a mano: la serie la pinta `utils/ai-grafico.ts` con el motor de gráficas del kit.
-- Guardar la conversación desde aquí: el panel es de solo lectura; la escribe `utils/ai-conversacion.ts` (la usa `<iswc-ai-tool>`).
+- Pintar el gráfico a mano: la serie la pinta `utils/ai-chart.ts` con el motor de gráficas del kit.
+- Guardar la conversación desde aquí: el panel es de solo lectura; la escribe `utils/ai-conversation.ts` (la usa `<iswc-ai-tool>`).
 - Duplicar la serie o el mensaje: los tipos se reusan de `schemas/ai-tool.schemas.ts`.
 
 ## Reglas para LLM

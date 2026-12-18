@@ -135,7 +135,7 @@ export default definirPruebas([
       const fuente = codigo();
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la pieza declara sus entidades', fuente.includes("plural: 'cliente'") && fuente.includes("plural: 'orden'"), 'no declara las entidades');
-      expect('los canjes se reusan (una sola entidad, la compartida con la lista de cupones)', fuente.includes('ENTIDAD_CANJES') && fuente.includes("from './utils/cupones.js'"), 'no reusa la entidad de los canjes');
+      expect('los canjes se reusan (una sola entidad, la compartida con la lista de cupones)', fuente.includes('ENTIDAD_CANJES') && fuente.includes("from './utils/coupons.js'"), 'no reusa la entidad de los canjes');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'customer-profile', 'index.html')), 'falta view/customer-profile/index.html');
       const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
       expect('la pagina de prueba esta en el indice', indice.includes('customer-profile/'), 'falta el enlace en view/index.html');

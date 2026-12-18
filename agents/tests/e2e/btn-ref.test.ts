@@ -6,13 +6,13 @@
  * motor DER del navegador) y comprueba el GOAL: busca por texto, muestra resultados, elige uno y emite
  * `iswc-btn-ref-pick`; con `allow-create` da de alta el texto tecleado y lo elige.
  *
- * El CDN se resuelve con el espejo local del gate (`scripts/gate/e2e/espejo-cdn.ts`): en una maquina
+ * El CDN se resuelve con el espejo local del gate (`scripts/gate/e2e/cdn-mirror.ts`): en una maquina
  * sin salida, el kit y el motor DER salen del checkout local, no de la red.
  */
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser, type Page } from 'playwright';
-import { lanzarNavegador } from './navegador.ts';
-import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/espejo-cdn.ts';
+import { lanzarNavegador } from './browser.ts';
+import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
 const RAIZ = new URL('../../../', import.meta.url);
 const PAGINA = 'view/btn-ref/index.html';

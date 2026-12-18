@@ -4,7 +4,7 @@ import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.mi
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import css from 'iswc:css';
 import { type QrcodeEstado, type QrcodeEventos, type QRInstance, type QRLib } from './schemas.ts';
-import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from './utils/qrcode-mesas.js';
+import { guardarRevocacion, leerRegistro, type RegistroQr, type TablaQr } from './utils/qrcode-tables.js';
 
 /**
  * <iswc-qrcode> — QR en SVG, con su enlace y su caducidad.

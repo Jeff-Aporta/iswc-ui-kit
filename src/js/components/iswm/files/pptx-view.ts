@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { loadArrayBuffer, resolveFileSource, JSZIP_CDN, loadCdnScript, PPTX_PREVIEW_CDN } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-estado.js';
+import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
 import { type ZipLike, type PptxViewEventos } from './schemas.ts';
 import css from 'iswc:css';
 

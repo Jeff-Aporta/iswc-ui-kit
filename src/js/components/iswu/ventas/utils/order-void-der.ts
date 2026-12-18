@@ -11,7 +11,7 @@
  *
  * La entidad vive UNA sola vez aqui: la usan el componente y su pagina de prueba.
  */
-import { motorDer } from '../../../../base/der-navegador.js';
+import { motorDer } from '../../../../base/der-browser.js';
 import { normalizarPagos } from './order-void.js';
 import { type Anulacion, type Pago } from '../schemas.ts';
 

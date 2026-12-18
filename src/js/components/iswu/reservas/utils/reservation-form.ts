@@ -7,7 +7,7 @@
  * necesidad de un navegador.
  *
  * La entidad de la reserva (la tabla `reservas` del motor de DER) NO vive aqui: es la que ya usa el
- * calendario (`forms/utils/full-calendar-reservas.ts`). Una sola definicion para las dos piezas.
+ * calendario (`forms/utils/full-calendar-reservations.ts`). Una sola definicion para las dos piezas.
  */
 import { type Reserva } from '../../forms/schemas.ts';
 

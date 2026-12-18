@@ -6,7 +6,7 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type Reserva } from '../forms/schemas.ts';
 import { type ReservationBoardEventos } from './schemas.ts';
-import { guardarEstadoReserva, leerReservas } from '../forms/utils/full-calendar-reservas.js';
+import { guardarEstadoReserva, leerReservas } from '../forms/utils/full-calendar-reservations.js';
 import {
   conEstado,
   estadosPresentes,

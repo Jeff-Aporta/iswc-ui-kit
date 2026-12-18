@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { loadText, resolveFileSource } from './utils/file-source.js';
-import { pintarEstado, sincronizarAlto } from './utils/file-estado.js';
+import { pintarEstado, sincronizarAlto } from './utils/file-state.js';
 import css from 'iswc:css';
 import { type TxtViewEventos } from './schemas.ts';
 

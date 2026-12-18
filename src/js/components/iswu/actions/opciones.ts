@@ -10,7 +10,7 @@ import {
   computePosition,
   createPopupDismiss,
 } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import { bloquearScroll } from '../layout/utils/scroll-lock';
+import { bloquearScroll } from '../layout/utils/scroll-lock.ts';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type ModoOpciones, type OpcionOpciones, type OpcionesConfirmar, type OpcionesEventos } from './schemas.ts';
 import css from 'iswc:css';

@@ -55,8 +55,8 @@ del registro el 12-dic-2027), pero no es un componente publico.
 - El `.ts` lleva la cabecera `// @contexto INDICE.md · <md del dominio>`.
 
 La familia de IA tiene UNA conversación y UN gráfico: los usa `<iswc-ai-tool>` (que escribe) y `<iswc-ai-chat-panel>`
-(que solo lee). El panel no dibuja su propio gráfico ni define su propia entidad: las toma de `utils/ai-grafico.ts` y de
-`utils/ai-conversacion.ts`.
+(que solo lee). El panel no dibuja su propio gráfico ni define su propia entidad: las toma de `utils/ai-chart.ts` y de
+`utils/ai-conversation.ts`.
 
 ## Guardianes
 

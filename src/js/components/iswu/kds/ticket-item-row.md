@@ -173,13 +173,13 @@ import './ticket-item-row.js';
 ## Reglas para LLM
 
 - Los datos vienen de la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado); la base manda sobre los atributos.
-- La línea se guarda en `comanda_items`: la MISMA tabla que usa `<iswc-kds-board>` (el esquema vive en `utils/comanda.ts`).
+- La línea se guarda en `comanda_items`: la MISMA tabla que usa `<iswc-kds-board>` (el esquema vive en `utils/order.ts`).
 - Los tres estados son `pendiente`, `preparando` y `listo` (el tablero guarda `listo`).
 - La nota de cocción va en rojo (`--iswc-danger-text`).
 
 ## Fuentes
 
 - [JavaScript](./ticket-item-row.ts)
-- [Reglas de la comanda](./utils/comanda.ts)
+- [Reglas de la comanda](./utils/order.ts)
 - [CSS](./ticket-item-row.scss)
 - [Preview](./ticket-item-row.json)

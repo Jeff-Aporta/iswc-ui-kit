@@ -23,9 +23,9 @@ import './drawer.js';
 import './scrollspy.js';
 import './main.js';
 import './preview-component.js';
-import '../feedback/theme-toggle';
-import '../feedback/palette-selector';
-import '../code/code';
+import '../feedback/theme-toggle.ts';
+import '../feedback/palette-selector.ts';
+import '../code/code.ts';
 import { type LoaderLike, type DemoEventos, type DocDemoEventos } from './schemas.ts';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 

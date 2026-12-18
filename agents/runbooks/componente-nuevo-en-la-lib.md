@@ -195,7 +195,7 @@ E2E_FILES=<tag> deno task test:e2e
 deno task test:all
 ```
 **Verifica**: el gate entero en verde (`peor exit = 0`).
-**Si falla**: la e2e usa el **espejo local del CDN** (`agents/scripts/gate/e2e/espejo-cdn.ts`), que sirve el kit
+**Si falla**: la e2e usa el **espejo local del CDN** (`agents/scripts/gate/e2e/cdn-mirror.ts`), que sirve el kit
 del repo local al SHA pinado: las e2e funcionan sin red. Si la e2e falla por el kit, es que el pin del `deno.json`
 no está en el repo local del kit.
 
@@ -361,7 +361,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
 ### Paso 8 nonies — Dos trampas más (13-dic-2026, `componente-delivery-board`)
 
 1. **`export { x } from '...'` NO crea el vinculo local**: al mover una funcion a un modulo compartido
-   (`_shared/tiempo.ts`) y dejar `export { sentAt } from '...';` en el fichero que la USA, el modulo se
+   (`_shared/time.ts`) y dejar `export { sentAt } from '...';` en el fichero que la USA, el modulo se
    queda sin el nombre (`ReferenceError: sentAt is not defined` en el navegador y en el typecheck). Se
    importa primero y se reexporta despues: `import { sentAt } from '...'; export { sentAt };`.
    Asi las pruebas que importan el nombre viejo siguen en verde.
@@ -597,7 +597,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    aviso antes de que llegara (carrera) y el rojo era intermitente. El aviso va CON el cambio (antes del guardado) y
    el guardado sigue en segundo plano.
 5. **La entidad y el motor se reusan, no se copian**: la agenda de reservas lee la MISMA entidad `reservas` y el
-   MISMO motor de DER del navegador que el calendario (`src/js/components/iswu/forms/utils/full-calendar-reservas.ts`),
+   MISMO motor de DER del navegador que el calendario (`src/js/components/iswu/forms/utils/full-calendar-reservations.ts`),
    así que el tipo de la reserva es el del calendario (`Reserva`) y no hay tabla ni tipo paralelos.
 
 ### Paso 8 nonages — Cuatro trampas del formulario de reservas (13-dic-2026, `componente-reservation-form`)
@@ -614,7 +614,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    dos). Lo mismo con `view/demo/manifest.json`, `src/js/kit-tags.ts` (`APP_TAGS` y `RUTAS`) y `view/index.html`: union
    de las dos partes, nunca «lo mio».
 4. **Si el dominio ya tiene la entidad, se REUSA (no hay tabla paralela)**: la reserva ya vivia en la tabla
-   `reservas` del calendario (`forms/utils/full-calendar-reservas.ts`), asi que la pieza nueva (el formulario) no
+   `reservas` del calendario (`forms/utils/full-calendar-reservations.ts`), asi que la pieza nueva (el formulario) no
    declara entidad: anade solo la operacion que faltaba (`guardarReserva`) en el modulo comun. Dos componentes
    del mismo dominio comparten la entidad y el tipo `Reserva` de schemas.
 
@@ -633,7 +633,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    `deno task test:all` (build, check, pin, test:health y test:e2e).
 
 Ademas, cuando el componente nuevo comparte dominio con otro ya publicado (el selector de local y el selector de
-cliente), la logica comun (la jerarquia con padre) va a UN modulo compartido (`_shared/jerarquia.ts`) y los dos lo
+cliente), la logica comun (la jerarquia con padre) va a UN modulo compartido (`_shared/hierarchy.ts`) y los dos lo
 consumen: la union, no la copia.
 
 ### Paso 8 veintitrees — Cuatro trampas de la lista de cupones (13-dic-2026, `componente-coupon-list`)
@@ -643,13 +643,13 @@ consumen: la union, no la copia.
    foco antes de pintar (`render()`) y lo devuelve en `actualizado()` (con el cursor al final). Sin eso, escribir en
    el buscador es imposible: la primera tecla se pierde.
 2. **Una entidad compartida se mueve a un modulo y se ajusta la prueba que la miraba**: la entidad `canje` la usaban
-   la ficha del cliente y la lista de cupones; se movió a `utils/cupones.ts` (UNA sola definición) y la ficha del
+   la ficha del cliente y la lista de cupones; se movió a `utils/coupons.ts` (UNA sola definición) y la ficha del
    cliente pasó a importarla. La prueba de la ficha del cliente (`W-CP-05`) miraba el literal `plural: 'canje'`
    dentro del componente: se ajusta para que mire el modulo compartido (no se borra la prueba: cambia lo que
    comprueba).
 3. **El componente y su pagina de prueba declaran LAS MISMAS entidades en la MISMA base**: si las declaran distintas,
    la segunda conexión del motor de DER se queda bloqueada (trampa 9 de más arriba). La pagina declara `cupon` y
-   `canje` con el mismo shape que `utils/cupones.ts`, y la pieza usa ese mismo modulo (nunca una copia).
+   `canje` con el mismo shape que `utils/coupons.ts`, y la pieza usa ese mismo modulo (nunca una copia).
 4. **El `git rebase --onto` con el rango equivocado NO hace nada y se pierde el trabajo**: `git rebase --onto
    origin/main <commit-dist> <commit-fuentes>` deja el rango VACÍO (el commit de las fuentes es el padre del del
    `dist`), el rebase termina sin aplicar nada y el `HEAD` se queda en `origin/main` (parece que el rebase fue bien,

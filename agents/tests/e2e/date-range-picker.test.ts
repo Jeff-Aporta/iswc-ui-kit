@@ -6,13 +6,13 @@
  * los meses del rango van en UN scroll continuo (vertical u horizontal), el encabezado del mes queda fijo,
  * aparece el separador de año y el rango se elige entre meses distintos (incluso cruzando el año).
  *
- * El CDN se resuelve con el espejo local del gate (`agents/scripts/gate/e2e/espejo-cdn.ts`): en una maquina
+ * El CDN se resuelve con el espejo local del gate (`agents/scripts/gate/e2e/cdn-mirror.ts`): en una maquina
  * sin salida, el kit sale del checkout local, no de la red.
  */
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser, type Page } from 'playwright';
-import { lanzarNavegador } from './navegador.ts';
-import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/espejo-cdn.ts';
+import { lanzarNavegador } from './browser.ts';
+import { enrutarCdn, prepararEspejo, servirParaLasPruebas } from '../../scripts/gate/e2e/cdn-mirror.ts';
 
 const RAIZ = new URL('../../../', import.meta.url);
 const PAGINA = 'view/date-range-picker/index.html';

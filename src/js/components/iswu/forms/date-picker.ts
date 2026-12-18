@@ -17,7 +17,7 @@ import {
   toISO,
   weekdayLabels,
 } from './utils/date-utils.js';
-import '../actions/dropdown';
+import '../actions/dropdown.ts';
 import './month-calendar.js';
 import './year-calendar.js';
 import css from 'iswc:css';

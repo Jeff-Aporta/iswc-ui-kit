@@ -11,7 +11,7 @@ import {
   startOfMonth,
   toISO,
 } from './utils/date-utils.js';
-import { limiteInferior, limiteSuperior, mesAncla, mesesDelRango } from './utils/rango-meses.js';
+import { limiteInferior, limiteSuperior, mesAncla, mesesDelRango } from './utils/month-range.js';
 import './date-picker.js';
 import css from 'iswc:css';
 import { type DateRangePickerEventos } from './schemas.ts';

@@ -6,7 +6,7 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type CustomerData, type CustomerOrder, type CustomerProfileEventos, type CustomerRedemption } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
-import { ENTIDAD_CANJES } from './utils/cupones.js';
+import { ENTIDAD_CANJES } from './utils/coupons.js';
 import {
   accumulatedValue,
   customerOfRow,

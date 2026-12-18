@@ -2,10 +2,10 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import '../forms/checkbox';
+import '../forms/checkbox.ts';
 import css from 'iswc:css';
 import { type TreeEventos } from './schemas.ts';
-import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSlots, itemsDe } from './utils/tree-orden.js';
+import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSlots, itemsDe } from './utils/tree-order.js';
 
 /**
  * <iswc-tree> + <iswc-tree-item> — Web Components (vanilla, zero dependencies).

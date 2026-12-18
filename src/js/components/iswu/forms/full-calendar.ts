@@ -11,7 +11,7 @@ import {
   mesasReservadasDe,
   reservaAEvento,
   reservaPorId,
-} from "./utils/full-calendar-reservas.js";
+} from "./utils/full-calendar-reservations.js";
 import css from 'iswc:css';
 
 /**

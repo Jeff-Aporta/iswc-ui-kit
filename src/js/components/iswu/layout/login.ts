@@ -1,13 +1,13 @@
 // @contexto INDICE.md · src/components/layout/login.md
 import { upgradeProperties, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 
-import '../forms/input';
-import '../forms/select';
-import '../forms/checkbox';
-import '../forms/option';
-import './dialog';
-import '../feedback/toast';
-import '../feedback/tooltip';
+import '../forms/input.ts';
+import '../forms/select.ts';
+import '../forms/checkbox.ts';
+import '../forms/option.ts';
+import './dialog.ts';
+import '../feedback/toast.ts';
+import '../feedback/tooltip.ts';
 import { type LoginAccount, type LoginSession, type LoginEventos } from './schemas.ts';
 import css from 'iswc:css';
 

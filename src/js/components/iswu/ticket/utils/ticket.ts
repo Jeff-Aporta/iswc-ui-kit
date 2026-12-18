@@ -5,7 +5,7 @@
  * Los totales del ticket se calculan con los del carrito (la UNICA implementacion de la aritmetica de
  * las lineas): aqui solo se aniaden la propina y el descuento del ticket entero.
  */
-import { calcularTotales } from '../../cart/utils/carrito.js';
+import { calcularTotales } from '../../cart/utils/cart.js';
 import { type EncabezadoTicket, type ItemTicket, type TotalesTicket } from '../schemas.ts';
 
 /** Un numero finito (o cero). */

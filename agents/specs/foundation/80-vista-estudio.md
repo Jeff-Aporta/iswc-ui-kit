@@ -47,7 +47,7 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
   shell y los tags que la vista pinta.
 - [HS-ESTUDIO-03] El shell tiene los cuatro archivos (`iswm-estudio-medios.ts`, `.scss`, `.md`,
   `.json`) y su prop `titulo` con su schema Zod en `src/js/consts/schemas.ts`
-  y su registro en `src/js/base/props-registro.ts`.
+  y su registro en `src/js/base/props-registry.ts`.
 
 ## 5. Casos borde y errores
 
@@ -59,16 +59,16 @@ galería se ven una por una (con su playground); aquí se ven en la misma pantal
 ## 6. Pruebas (WHAT / HOW WEAK)
 
 - [W-VIEW-02] La vista tiene su `index.html` y su `README.md`, y sus componentes viven fuera de
-  `view/` (`agents/tests/vistas/vistas-y-demo.test.ts`).
+  `view/` (`agents/tests/views/vistas-y-demo.test.ts`).
 - [W-VIEW-03] El shell está en `VIEW_TAGS` y en el catálogo de la galería
-  (`agents/tests/vistas/vistas-y-demo.test.ts`).
+  (`agents/tests/views/vistas-y-demo.test.ts`).
 - [W-VIEW-04] Las dos páginas (`view/estudio/index.html` y `view/demo/estudio/index.html`) llevan las marcas
-  de precarga (`agents/tests/vistas/vistas-y-demo.test.ts`).
+  de precarga (`agents/tests/views/vistas-y-demo.test.ts`).
 - [W-COMP-08] El shell tiene sus cuatro archivos, su ficha con las seis secciones y su demo con
-  playground en la galería (`agents/tests/vistas/vistas-y-demo.test.ts`).
+  playground en la galería (`agents/tests/views/vistas-y-demo.test.ts`).
 
 ## 7. Notas
 
-- La vista se comprueba con pruebas de estructura (`agents/tests/vistas/vistas-y-demo.test.ts`) y con los
+- La vista se comprueba con pruebas de estructura (`agents/tests/views/vistas-y-demo.test.ts`) y con los
   guardianes del kit; esta LIB no tiene todavía e2e de navegador (`agents/scripts/gate/e2e/run.ts` corre
   sin casos: `agents/tests/e2e/` está vacío).

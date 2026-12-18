@@ -189,6 +189,6 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 ## Fuentes
 
 - [JavaScript](./cart.ts)
-- [Reglas del carrito (sin DOM)](./utils/carrito.ts)
+- [Reglas del carrito (sin DOM)](./utils/cart.ts)
 - [CSS](./cart.scss)
 - [Preview](./cart.json)

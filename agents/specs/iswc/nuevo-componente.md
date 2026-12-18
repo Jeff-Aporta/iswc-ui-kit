@@ -16,7 +16,7 @@ Referencia viva: `<iswu-hola>` (`view/hola/components/`). Copia su forma.
 
 ## 2. Los cuatro archivos hermanos (mismo nombre base, misma carpeta)
 
-Los exige `agents/tests/vistas/contrato-componentes.test.ts`: un tag de `kit-tags.ts` sin alguno de ellos deja el gate en rojo.
+Los exige `agents/tests/views/contrato-componentes.test.ts`: un tag de `kit-tags.ts` sin alguno de ellos deja el gate en rojo.
 
 | Archivo | Contenido |
 | --- | --- |
@@ -34,7 +34,7 @@ sueltos con `@prop`) o `IswcElement` (estático).
 ```ts
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../src/js/base/componente.js';
+import { Componente, html } from '../../../src/js/base/component.js';
 import type { IswuXProps } from '../../../src/js/consts/schemas.ts';
 
 class IswuX extends Componente<IswuXProps> {
@@ -57,7 +57,7 @@ define(IswuX);
 
 - `static tag` es exactamente el nombre del archivo; `define(Clase)` lo lee de ahí (idempotente).
 - `import css from 'iswc:css'`: el build incrusta el `.css` compilado de su `.scss` hermano y el molde lo adopta (una
-  hoja por clase). En Deno (`deno task check`) resuelve a `''` (`deno.json` → `src/utils/iswc-css-vacio.ts`).
+  hoja por clase). En Deno (`deno task check`) resuelve a `''` (`deno.json` → `src/utils/iswc-css-empty.ts`).
 - `static observed`: atributos observados (`onAttributeChanged(nombre, viejo, nuevo)`); nada de
   `static get observedAttributes`. `static deps`: tags del kit que pinta; el molde los pide al loader al conectar.
 - Eventos `iswu-<dominio>-<acción>` con `this.emit(nombre, detail)` (bubbles + composed), `detail` mínimo.
@@ -77,7 +77,7 @@ define(IswuX);
 ## 4. Props con Zod
 
 1. Schema en `src/js/consts/schemas.ts`: `export const IswuXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
-2. Registro en `src/js/base/props-registro.ts`: `registrarClaves('iswu-x', IswuXPropsSchema)`.
+2. Registro en `src/js/base/props-registry.ts`: `registrarClaves('iswu-x', IswuXPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 
 ## 5. Registro (una vez)
@@ -90,5 +90,5 @@ define(IswuX);
 
 ## 6. Cierre
 
-Pruebas WHAT de su comportamiento (`agents/tests/componentes/` o `agents/tests/vistas/`, formato común) y
+Pruebas WHAT de su comportamiento (`agents/tests/componentes/` o `agents/tests/views/`, formato común) y
 `deno task test:all` en verde. Actualiza la spec (`W2H.md`).

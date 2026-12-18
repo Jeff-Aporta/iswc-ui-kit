@@ -9,7 +9,7 @@
  * Uso en `tests/e2e/<NN>.<tema>.test.ts`:
  *
  *   import { definirPruebas } from '../../../../src/vendor/iswc-base/tools/pruebas.ts';
- *   import { abrir, enSombra } from '../../../scripts/gate/e2e/harness.ts';
+ *   import { abrir, enSombra } from './harness.ts';
  *   let s: Awaited<ReturnType<typeof abrir>>;
  *   export default definirPruebas([
  *     { nombre: 'bienvenida W-CAT-02 título', categoria: 'what', async correr({ expect }) {

@@ -9,7 +9,7 @@ import {
   ENTIDAD_COMANDA_ITEMS,
   ENTIDAD_COMANDAS,
   ENTIDAD_ESTACIONES,
-} from './utils/comanda.js';
+} from './utils/order.js';
 import {
   DEFAULT_WARNING_MINUTES,
   elapsedMinutes,

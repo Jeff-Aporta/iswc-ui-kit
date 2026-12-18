@@ -157,7 +157,7 @@ pendientes), salvo que la base ya tenga fila (entonces manda ella).
 ## Dependencias y componentes relacionados
 
 - [`../_shared/`](_shared/) — los ayudantes compartidos del dominio.
-- [Base de datos del navegador](../../base/der-navegador.ts) — el motor de DER del navegador.
+- [Base de datos del navegador](../../base/der-browser.ts) — el motor de DER del navegador.
 
 Tags del módulo: `<iswc-offline-indicator>`.
 

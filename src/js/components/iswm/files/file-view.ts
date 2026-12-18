@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/files/file-view.md
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { IswcDespachador } from './utils/despachador.js';
+import { IswcDespachador } from './utils/dispatcher.js';
 import css from 'iswc:css';
 import { type FileViewEventos } from './schemas.ts';
 

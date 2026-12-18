@@ -21,7 +21,7 @@ import { writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
-import { esTexto, ficheroDelEspejo, prepararEspejo, reescribirCdn, tipoDe } from './gate/e2e/espejo-cdn.ts';
+import { esTexto, ficheroDelEspejo, prepararEspejo, reescribirCdn, tipoDe } from './gate/e2e/cdn-mirror.ts';
 
 const RAIZ = resolve(import.meta.dirname, '..', '..');
 

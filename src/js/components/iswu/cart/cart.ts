@@ -6,7 +6,7 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type AccionCarrito, type CartEventos, type LineaCarrito, type TotalesCarrito } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
-import { calcularTotales, importeDeLinea, normalizarLinea, normalizarLineas, unirLinea } from './utils/carrito.js';
+import { calcularTotales, importeDeLinea, normalizarLinea, normalizarLineas, unirLinea } from './utils/cart.js';
 import css from 'iswc:css';
 
 /**

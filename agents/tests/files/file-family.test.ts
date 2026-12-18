@@ -1,7 +1,7 @@
 // @contexto INDICE.md · agents/skills/README.md
 // file-family.test.ts — ver y editar ficheros tiene UNA puerta (grupo 15 del plan del ecosistema).
 // `iswc-file-view` (ver) e `iswc-file-edit` (editar) son las unicas entradas publicas de la familia:
-// las dos son la MISMA pieza con distinto modo (el motor comun vive en `utils/despachador.ts`). Las hojas
+// las dos son la MISMA pieza con distinto modo (el motor comun vive en `utils/dispatcher.ts`). Las hojas
 // por tipo (`iswc-txt-view`, `iswc-txt-edit`, `iswc-csv-view`, `iswc-csv-edit`, `iswc-docx-view`,
 // `iswc-pptx-view`) son PIEZAS INTERNAS del despachador: su tag sigue enrutando (el puente minimo de los
 // nombres viejos) y conserva su ficha y su demo, pero ya no son componentes publicos.
@@ -84,11 +84,11 @@ export default definirPruebas([
     correr({ expect }) {
       for (const puerta of ['file-view', 'file-edit']) {
         const ts = readFileSync(join(RAIZ, `src/js/components/iswm/files/${puerta}.ts`), 'utf8');
-        expect(`${puerta}.ts usa el motor comun`, ts.includes("from './utils/despachador.js'"), 'no importa el motor comun');
+        expect(`${puerta}.ts usa el motor comun`, ts.includes("from './utils/dispatcher.js'"), 'no importa el motor comun');
         expect(`${puerta}.ts no lleva copia del despacho`, !ts.includes('resolveDispatch('), 'tiene su propia copia del despacho');
         expect(`${puerta}.ts no lleva copia del mapa de hojas`, !ts.includes('import('), 'tiene su propia tabla de hojas');
       }
-      expect('el motor comun existe', existsSync(join(RAIZ, 'src/js/components/iswm/files/utils/despachador.ts')), 'falta el motor comun');
+      expect('el motor comun existe', existsSync(join(RAIZ, 'src/js/components/iswm/files/utils/dispatcher.ts')), 'falta el motor comun');
     },
   },
   {

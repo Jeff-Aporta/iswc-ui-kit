@@ -8,7 +8,7 @@ import { type SyncQueueEventos } from './schemas.ts';
 import '../actions/button.js';
 import '../feedback/empty-state.js';
 import '../feedback/tag.js';
-import { motorDer } from '../../../base/der-navegador.js';
+import { motorDer } from '../../../base/der-browser.js';
 import {
   aplicarReintento,
   ENTIDAD_SINCRONIZACION,

@@ -8,7 +8,7 @@
 //   W-IAC-E3  el panel es de solo lectura: preguntar no escribe en la base de datos del navegador.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
-import { lanzarNavegador } from './navegador.ts';
+import { lanzarNavegador } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/ai-chat-panel/index.html', BASE).href;

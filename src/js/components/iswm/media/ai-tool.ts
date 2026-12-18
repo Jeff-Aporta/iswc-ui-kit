@@ -9,17 +9,17 @@ import { ejecutar } from '@jeff-aporta/iswc-base/lib/ai/motores.min.mjs';
 import type { Caja, Entrada, Herramienta, Opcion, Opciones, Salida } from '@iswc/ai-schemas';
 import { AiToolPropsSchema, type AiCampo, type AiMensaje, type AiSerie, type AiToolErrorDetalle, type AiToolPreguntaDetalle, type AiToolProps, type AiToolResultadoDetalle, type AiToolRespuestaDetalle, type AiZona, type AiToolEventos } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
-import '../../iswu/feedback/progress-ring';
-import '../../iswu/forms/dropzone';
-import '../../iswu/forms/input';
-import '../../iswu/forms/option';
-import '../../iswu/forms/select';
-import '../../iswu/forms/textarea';
+import '../../iswu/feedback/progress-ring.ts';
+import '../../iswu/forms/dropzone.ts';
+import '../../iswu/forms/input.ts';
+import '../../iswu/forms/option.ts';
+import '../../iswu/forms/select.ts';
+import '../../iswu/forms/textarea.ts';
 import '../../iswu/layout/drawer.js';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
 import './media-recorder.js';
-import { guardarMensaje, listarMensajes } from './utils/ai-conversacion.js';
-import { graficoDe } from './utils/ai-grafico.js';
+import { guardarMensaje, listarMensajes } from './utils/ai-conversation.js';
+import { graficoDe } from './utils/ai-chart.js';
 import css from 'iswc:css';
 
 registrarTerminos('es', {

@@ -1,7 +1,7 @@
 // @contexto INDICE.md · skills/iswc-foundation/SKILL.md
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../base/componente.js';
+import { Componente, html } from '../../../base/component.js';
 import { type IswmEstudioMediosProps } from '../../../consts/schemas.ts';
 import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
 
@@ -12,7 +12,7 @@ import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
  * Los datos de muestra están en `src/js/components/iswm/estudio/muestras.ts` (dominio sin DOM): el componente
  * solo pinta. La única prop es `titulo` (el encabezado de la página); si la vista necesita más
  * datos, se añaden props con su schema Zod (`src/js/consts/schemas.ts`) y su
- * registro en `src/js/base/props-registro.ts`.
+ * registro en `src/js/base/props-registry.ts`.
  *
  * Attributes
  *   titulo  texto del encabezado de la vista (por defecto «Estudio de medios»)

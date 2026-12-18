@@ -467,8 +467,8 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
         const loader = (globalThis as { iswcLoader?: { ensure?(t: string): Promise<unknown> | undefined } }).iswcLoader;
         (loader?.ensure?.(tag) ?? cargar()).catch?.(() => false);
       };
-      if (this.clearable) pedir('iswc-button', () => import('../actions/button'));
-      if (this.passwordToggle) pedir('iswc-check-icon-button', () => import('../actions/check-icon-button'));
+      if (this.clearable) pedir('iswc-button', () => import('../actions/button.ts'));
+      if (this.passwordToggle) pedir('iswc-check-icon-button', () => import('../actions/check-icon-button.ts'));
     }
 
     #update() {

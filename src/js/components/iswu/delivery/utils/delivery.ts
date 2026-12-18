@@ -5,7 +5,7 @@
  *
  * These rules live here (and not in the component) so the tests can check them without a browser.
  */
-import { sentAt } from '../../_shared/tiempo.js';
+import { sentAt } from '../../_shared/time.js';
 import { type AcceptMode, type DeliveryItem, type DeliveryOrder, type DeliveryState } from '../schemas.ts';
 
 /** The states of a delivery order, in the order of the columns. */

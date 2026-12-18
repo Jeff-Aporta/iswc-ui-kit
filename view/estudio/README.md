@@ -24,7 +24,7 @@ view/demo/estudio/index.html           ← la vista en el playground (la página
 - **Registro**: `VIEW_TAGS.estudio` en `src/js/kit-tags.ts` (el registro único de tags) y su ruta
   publicada en `RUTAS` (`js/components/iswm/estudio/iswm-estudio-medios`).
 - **Catálogo**: su línea en `view/demo/manifest.json` (el guardián de demos falla si falta).
-- **Pruebas**: en `agents/tests/vistas/` (la regla de vistas y demo, sin navegador).
+- **Pruebas**: en `agents/tests/views/` (la regla de vistas y demo, sin navegador).
 - Una vista no importa componentes de otra; lo compartido sube a `src/js/components/iswm/`.
 
 ## Contrato

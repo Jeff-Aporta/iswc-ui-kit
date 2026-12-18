@@ -52,7 +52,7 @@ siguen siendo componentes publicos (con su tarjeta propia).
 - El `.json` es el contrato que leen la galeria, el audit y el constructor de apps.
 - El SCSS entra por `@use 'iswc:css'` (el alias) o por el modulo compartido `kit`.
 - El `.ts` lleva la cabecera `// @contexto INDICE.md · <md del dominio>`.
-- El motor del despacho vive UNA vez en `utils/despachador.ts`: las dos puertas solo fijan su modo.
+- El motor del despacho vive UNA vez en `utils/dispatcher.ts`: las dos puertas solo fijan su modo.
 
 ## Guardianes
 

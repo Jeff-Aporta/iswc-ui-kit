@@ -2,7 +2,7 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import './drawer.js';
-import '../feedback/toast';
+import '../feedback/toast.ts';
 import css from 'iswc:css';
 import { type AppShellEventos } from './schemas.ts';
 

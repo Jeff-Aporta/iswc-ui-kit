@@ -48,15 +48,15 @@ export default definirPruebas([
     nombre: 'W-IA-A2 la conversación es del motor de DER y el gráfico del motor del kit',
     categoria: 'what',
     async correr({ expect }) {
-      const datos = (await leer('src/js/components/iswm/media/utils/ai-conversacion.ts')) ?? '';
+      const datos = (await leer('src/js/components/iswm/media/utils/ai-conversation.ts')) ?? '';
       expect('el módulo de la conversación existe', datos !== '', 'no se lee ai-conversacion.ts');
       expect('el motor de DER es el compartido', datos.includes('motorDer('), 'no usa el motor compartido');
       expect('la entidad es «mensajes»', datos.includes("plural: 'mensajes'"), 'no declara la entidad mensajes');
       expect('lee la conversación', datos.includes('export async function listarMensajes'), 'no lee la conversación');
       expect('guarda el mensaje', datos.includes('export async function guardarMensaje'), 'no guarda el mensaje');
-      const motor = (await leer('src/js/base/der-navegador.ts')) ?? '';
+      const motor = (await leer('src/js/base/der-browser.ts')) ?? '';
       expect('el motor compartido abre el DER por CDN', motor.includes("import('@der/navegador')"), 'no importa el motor de DER');
-      const grafico = (await leer('src/js/components/iswm/media/utils/ai-grafico.ts')) ?? '';
+      const grafico = (await leer('src/js/components/iswm/media/utils/ai-chart.ts')) ?? '';
       expect('el módulo del gráfico existe', grafico !== '', 'no se lee ai-grafico.ts');
       expect('el gráfico usa el motor del kit', grafico.includes('core/svg-chart-engine.min.mjs'), 'no usa el motor de gráficas del kit');
       expect('el gráfico se lee con su aria-label', grafico.includes("'aria-label'"), 'el gráfico no tiene aria-label');

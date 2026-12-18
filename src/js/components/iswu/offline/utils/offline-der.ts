@@ -10,7 +10,7 @@
  *
  * La entidad vive UNA sola vez aquí: la usan el indicador y su pagina de prueba.
  */
-import { motorDer } from '../../../../base/der-navegador.js';
+import { motorDer } from '../../../../base/der-browser.js';
 import { normalizarEstado } from './offline-indicator.js';
 import type { EstadoConexion } from './offline-indicator.js';
 

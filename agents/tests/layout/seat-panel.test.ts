@@ -66,7 +66,7 @@ export default definirPruebas([
       expect('cada comensal tiene su parte', ts.includes('part="comensal"'), 'no hay parte del comensal');
       expect('la cuenta tiene su parte', ts.includes('part="cuenta"'), 'no hay parte de la cuenta');
       expect('el total tiene su parte', ts.includes('part="total"'), 'no hay parte del total');
-      expect('la suma de la cuenta es la del carrito (no una copia)', ts.includes("from '../cart/utils/carrito.js'"), 'no reusa las reglas del carrito');
+      expect('la suma de la cuenta es la del carrito (no una copia)', ts.includes("from '../cart/utils/cart.js'"), 'no reusa las reglas del carrito');
       expect('la cuenta se calcula con las reglas del carrito', ts.includes('importeDeLinea(') && ts.includes('calcularTotales('), 'no usa las reglas del carrito');
       expect('el importe se formatea con la moneda', ts.includes("from '../forms/utils/money.js'"), 'no formatea el importe con el campo del kit');
     },

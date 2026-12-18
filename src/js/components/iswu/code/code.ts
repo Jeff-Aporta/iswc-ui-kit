@@ -41,7 +41,7 @@ import {
   code2json, json2code, parseCodeDocument, normalizeMark, rebaseMarks,
 } from './utils/code-model.js';
 import { tokenizeCode, lineToHtml, tokenClass, escapeHtml, tokensToText } from '@jeff-aporta/iswc-base/core/code-highlight.min.mjs';
-import '../feedback/tooltip';
+import '../feedback/tooltip.ts';
 import css from 'iswc:css';
 
 // Tipos locales (los _shared sólo los declaran vía JSDoc; replicamos forma).

@@ -6,10 +6,10 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type AiMensaje, type AiSerie, type AiChatEventos } from './schemas.ts';
 // Los componentes de la LIB viven aquí (no en el núcleo): se piden por su ruta RELATIVA (el kit ya no los publica).
-import '../../iswu/actions/button';
-import '../../iswu/forms/input';
-import { listarMensajes } from './utils/ai-conversacion.js';
-import { graficoDe } from './utils/ai-grafico.js';
+import '../../iswu/actions/button.ts';
+import '../../iswu/forms/input.ts';
+import { listarMensajes } from './utils/ai-conversation.js';
+import { graficoDe } from './utils/ai-chart.js';
 import css from 'iswc:css';
 
 registrarTerminos('es', {

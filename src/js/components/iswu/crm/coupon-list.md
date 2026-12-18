@@ -230,7 +230,7 @@ import './coupon-list.js';
 ## Reglas para LLM
 
 - Los cupones salen de la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado): las entidades son `cupon` (id, codigo, nombre, tipo_descuento, valor, vigencia_desde, vigencia_hasta, max_usos, usos, estado, cliente_id) y `canje` (id, clienteId, cupon, fecha, valor, estado).
-- Las entidades viven en `utils/cupones.ts`: las usa también la ficha del cliente (`<iswc-customer-profile>`), así que NO se copian.
+- Las entidades viven en `utils/coupons.ts`: las usa también la ficha del cliente (`<iswc-customer-profile>`), así que NO se copian.
 - En la base los campos van con guion bajo (`vigencia_desde`); en las propiedades, en camelCase (`vigenciaDesde`).
 - La base manda SOLO si tiene cupones; si está vacía, se ven los de la propiedad `coupons`.
 - El componente NO escribe: solo avisa (`iswc-coupon-list-filter` y `iswc-coupon-select`).
@@ -242,6 +242,6 @@ import './coupon-list.js';
 
 - [JavaScript](./coupon-list.ts)
 - [Reglas de los cupones](./utils/coupon-list.ts)
-- [Entidades de los cupones](./utils/cupones.ts)
+- [Entidades de los cupones](./utils/coupons.ts)
 - [CSS](./coupon-list.scss)
 - [Preview](./coupon-list.json)

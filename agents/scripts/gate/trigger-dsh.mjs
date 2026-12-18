@@ -19,7 +19,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { plantillaTestsDsh } from './plantilla-tests-dsh.ts';
+import { plantillaTestsDsh } from './test-template-dsh.ts';
 
 /** Dónde queda el contexto que se le pasa al agente. */
 export const RUTA_CONTEXTO = '.tmp/trigger-tests.md';

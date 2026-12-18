@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/forms/color-picker.md
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import './input';
+import './input.ts';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type WindowWithEyeDropper, type ColorPickerEventos } from './schemas.ts';

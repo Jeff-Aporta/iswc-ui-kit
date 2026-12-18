@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { INTENT, getNumberAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationModo, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos, type PagerDirection, type PagerNavigateDetail } from './schemas.ts';
-import '../forms/select';
+import '../forms/select.ts';
 import css from 'iswc:css';
 
 /**

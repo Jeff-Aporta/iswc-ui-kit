@@ -5,7 +5,7 @@ import {
   blobUrlFromBuffer,
   loadArrayBuffer,
   resolveFileSource,
-} from '../files/utils/file-source';
+} from '../files/utils/file-source.ts';
 import css from 'iswc:css';
 import type { PdfViewerEventos } from './pdf-viewer.schemas.js';
 

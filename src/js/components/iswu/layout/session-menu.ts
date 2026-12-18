@@ -1,8 +1,8 @@
 // @contexto INDICE.md · src/components/layout/session-menu.md
 import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import '../actions/dropdown';
-import '../actions/dropdown-item';
+import '../actions/dropdown.ts';
+import '../actions/dropdown-item.ts';
 import './login.js';
 import { type LoginChoice, type LoginDropdownSubmit, type LoginMode, type SessionMenuEventos } from './schemas.ts';
 import css from 'iswc:css';

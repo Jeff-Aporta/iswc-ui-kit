@@ -22,7 +22,7 @@ Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de r
 - El tablero lee (y marca) en la base de datos del navegador (motor de DER, `@der/navegador`, con el SHA pinado): las estaciones, las comandas y sus items. Sin base de datos, los datos llegan por las propiedades `stations`, `orders` e `items`.
 - Una columna por estacion: en cada una sale la comanda que tiene items pendientes de esa estacion.
 - El «listo» se marca por comanda y estacion, y se guarda en la base de datos.
-- La linea de comanda (`iswc-ticket-item-row`) habla de la MISMA tabla `comanda_items`: el esquema y el modelo de la linea viven en `utils/comanda.ts` (una sola definicion).
+- La linea de comanda (`iswc-ticket-item-row`) habla de la MISMA tabla `comanda_items`: el esquema y el modelo de la linea viven en `utils/order.ts` (una sola definicion).
 - El checklist de preparacion lee la receta del plato (las tablas `recetas` y `receta_puntos` del motor de DER) y marca los puntos ya hechos: el marcado se guarda en la fila del punto (la columna `hecho`). Sin base de datos, los puntos llegan por la propiedad `points`.
 
 ## Documentos relacionados

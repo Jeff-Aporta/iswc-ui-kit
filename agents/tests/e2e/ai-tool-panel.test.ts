@@ -8,7 +8,7 @@
 //   W-AI-03  tras recargar, la conversación sigue ahí (con su gráfico).
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
-import { lanzarNavegador } from './navegador.ts';
+import { lanzarNavegador } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/ai-tool/index.html', BASE).href;

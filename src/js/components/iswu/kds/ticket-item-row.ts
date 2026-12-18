@@ -5,7 +5,7 @@ import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs'
 import { html } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type EstadoItem, type LineaComanda, type TicketItemRowEventos } from './schemas.ts';
-import { ESTADOS_LINEA, ENTIDAD_COMANDA_ITEMS, estadoDeLinea, lineaDeFila, normalizarLinea } from './utils/comanda.js';
+import { ESTADOS_LINEA, ENTIDAD_COMANDA_ITEMS, estadoDeLinea, lineaDeFila, normalizarLinea } from './utils/order.js';
 import css from 'iswc:css';
 
 /**

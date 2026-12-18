@@ -13,7 +13,7 @@
  *   documentacion  el enlace a la documentación.
  *   secret_ref     la REFERENCIA de la credencial (nunca el secreto).
  */
-import { motorDer } from '../../../../base/der-navegador.js';
+import { motorDer } from '../../../../base/der-browser.js';
 import type { Integracion } from './integration-catalog.js';
 import { normalizarIntegracion } from './integration-catalog.js';
 

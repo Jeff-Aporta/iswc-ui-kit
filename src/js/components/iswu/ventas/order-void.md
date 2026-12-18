@@ -177,7 +177,7 @@ ya estaba anulada, la pieza lo muestra así (y avisa con `iswc-order-void-load`)
 ## Dependencias y componentes relacionados
 
 - [`../forms/utils/money.ts`](../forms/utils/money.ts) — el formato de los importes.
-- [Base de datos del navegador](../../base/der-navegador.ts) — el motor de DER del navegador.
+- [Base de datos del navegador](../../base/der-browser.ts) — el motor de DER del navegador.
 - [`../checkout/checkout-sheet.md`](../checkout/checkout-sheet.md) — la hoja de cobro (la que hace los pagos).
 - [`../feedback/confirm-modal.md`](../feedback/confirm-modal.md) — la confirmación sin motivo.
 

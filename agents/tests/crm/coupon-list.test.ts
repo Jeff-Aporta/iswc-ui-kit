@@ -29,7 +29,7 @@ import {
   ordenarPorCodigo,
   usosDe,
 } from '../../../src/js/components/iswu/crm/utils/coupon-list.ts';
-import { ENTIDAD_CANJES, ENTIDAD_CUPONES } from '../../../src/js/components/iswu/crm/utils/cupones.ts';
+import { ENTIDAD_CANJES, ENTIDAD_CUPONES } from '../../../src/js/components/iswu/crm/utils/coupons.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -198,7 +198,7 @@ export default definirPruebas([
     correr({ expect }) {
       const fuente = codigo();
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
-      expect('la pieza usa las entidades compartidas', fuente.includes("from './utils/cupones.js'") && fuente.includes('ENTIDAD_CUPONES') && fuente.includes('ENTIDAD_CANJES'), 'no usa las entidades compartidas');
+      expect('la pieza usa las entidades compartidas', fuente.includes("from './utils/coupons.js'") && fuente.includes('ENTIDAD_CUPONES') && fuente.includes('ENTIDAD_CANJES'), 'no usa las entidades compartidas');
       expect('las entidades del canje son las del modulo compartido', ENTIDAD_CANJES.plural === 'canje', `plural="${ENTIDAD_CANJES.plural}"`);
       expect('la entidad del cupon declara la vigencia y los usos', 'vigencia_desde' in ENTIDAD_CUPONES.schema.columns && 'max_usos' in ENTIDAD_CUPONES.schema.columns, 'faltan columnas');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'coupon-list', 'index.html')), 'falta view/coupon-list/index.html');

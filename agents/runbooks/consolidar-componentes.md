@@ -197,7 +197,7 @@ reclama ningun grupo. Se quedan publicas (con su tarjeta propia), aunque el desp
 ### Las reglas que salen de ese caso
 
 1. **El motor del despacho vive una vez**: las dos puertas son una clase base comun
-   (`utils/despachador.ts`) y cada puerta es una linea: su tag, su modo y su CSS. La copia (dos despachadores
+   (`utils/dispatcher.ts`) y cada puerta es una linea: su tag, su modo y su CSS. La copia (dos despachadores
    con el mismo codigo) se elimina.
 2. **El modo lo fija el tag**: `static override modo: 'view' | 'edit' = 'view';` (con el tipo explicito: sin el,
    TypeScript lo ensancha a `string` y la clase no compila).
@@ -453,7 +453,7 @@ el `name` y le añade el texto del nombre y el detalle).
    iniciales. La prueba mira que la persona no vuelve a calcularlas.
 3. **Composición ≠ duplicado**: los dos tags siguen siendo públicos, cada uno con sus cuatro ficheros y su demo;
    no hay alias ni puente porque no hay dos implementaciones.
-4. **Una prueba WHAT mínima** (`agents/tests/medios/identidad-persona.test.ts`): una sola pieza publica de la
+4. **Una prueba WHAT mínima** (`agents/tests/media/person-identity.test.ts`): una sola pieza publica de la
    identidad, la regla en la canónica, la persona encima, los cuatro ficheros y la demo de los dos, y ninguna
    segunda pieza que registre el tag del avatar.
 5. **Lo que NO entra en el grupo**: el avatar de la sesión (`iswc-session-menu`) y el del login no son la
@@ -543,7 +543,7 @@ cat > .tmp/iswc-import-map-local.json <<'JSON'
 {
   "imports": {
     "@jeff-aporta/iswc-base/": "file:///tmp/kernel-pin/dist/cdn/",
-    "iswc:css": "file:///<repo>/src/utils/iswc-css-vacio.ts",
+    "iswc:css": "file:///<repo>/src/utils/iswc-css-empty.ts",
     "esbuild": "npm:esbuild@0.28.1",
     "zod": "npm:zod@4.4.3",
     "sass": "npm:sass@1.105.1",

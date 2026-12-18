@@ -70,7 +70,7 @@ const opts = {
     // La página de prueba del select (la opción marcada con el realce, el panel y el icono en medio del texto).
     { archivo: 'view/select/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
     // La página de prueba de los paneles flotantes (un panel pegado a cada borde de la ventana).
-    { archivo: 'view/paneles-viewport/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
+    { archivo: 'view/panels-viewport/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
     // La página de prueba de la credencial (enmascarada, copiada y guardada en la base de datos del navegador).
     { archivo: 'view/api-credentials/index.html', kit: VISTA_KIT, app: ['iswc-api-credentials', MODULO_ARRANQUE] },
     // La página de prueba del plano del salón (las mesas arrastrables, su estado y el filtro por sector).
@@ -146,7 +146,7 @@ const opts = {
     // La pagina de testing del calendario de rango (los meses del rango en un scroll continuo).
     { archivo: 'view/date-range-picker/index.html', kit: [...SHELL_CRITICO], app: ['iswc-date-range-picker', 'iswc-palette-selector', 'iswc-theme-toggle', MODULO_ARRANQUE] },
     // La pagina de prueba de las piezas consolidadas (la paginacion, el progreso y la identidad con sus alias).
-    { archivo: 'view/consolidaciones/index.html', kit: [...SHELL_CRITICO], app: ['iswc-pagination', 'iswc-pager', 'iswc-progress-ring', 'iswc-progress-bar', 'iswc-avatar', 'iswc-person', MODULO_ARRANQUE] },
+    { archivo: 'view/consolidations/index.html', kit: [...SHELL_CRITICO], app: ['iswc-pagination', 'iswc-pager', 'iswc-progress-ring', 'iswc-progress-bar', 'iswc-avatar', 'iswc-person', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo
@@ -211,7 +211,7 @@ function pieEnPaginas(paginas: string[]): void {
     const sub = '../'.repeat(pagina.split('/').length - 1) || './';
     const estilo = [
       `  ${MARCA_PIE_ESTILO}`,
-      `  <link rel="stylesheet" href="${sub}dist/cdn/styles/pie.css${sello('styles/pie.css')}">`,
+      `  <link rel="stylesheet" href="${sub}dist/cdn/styles/footer.css${sello('styles/footer.css')}">`,
       `  ${MARCA_PIE_ESTILO_FIN}`,
     ].join('\n');
     const pie = [

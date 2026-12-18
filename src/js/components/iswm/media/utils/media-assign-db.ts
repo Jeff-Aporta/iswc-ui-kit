@@ -10,9 +10,9 @@
  *   modo         `producto` o `jerarquia` (el modo en el que se hizo la asignación).
  *   guardado     la fecha del guardado (epoch en milisegundos).
  *
- * El motor se carga LAZILY (import dinámico) y se comparte con el resto del plugin (ver `base/der-navegador.ts`).
+ * El motor se carga LAZILY (import dinámico) y se comparte con el resto del plugin (ver `base/der-browser.ts`).
  */
-import { motorDer, type MotorDer } from '../../../../base/der-navegador.js';
+import { motorDer, type MotorDer } from '../../../../base/der-browser.js';
 import { type MediaAsignacion } from '../schemas.ts';
 
 /** Las columnas de la fila de una asignación. */

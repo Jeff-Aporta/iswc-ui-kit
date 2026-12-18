@@ -69,8 +69,8 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       const fuente = codigo();
-      expect('el panel lee la conversacion compartida', fuente.includes("from './utils/ai-conversacion.js'") && fuente.includes('listarMensajes'), 'no usa la conversacion compartida');
-      expect('el panel pinta el grafico con el motor del kit', fuente.includes("from './utils/ai-grafico.js'") && fuente.includes('graficoDe'), 'no usa el grafico compartido');
+      expect('el panel lee la conversacion compartida', fuente.includes("from './utils/ai-conversation.js'") && fuente.includes('listarMensajes'), 'no usa la conversacion compartida');
+      expect('el panel pinta el grafico con el motor del kit', fuente.includes("from './utils/ai-chart.js'") && fuente.includes('graficoDe'), 'no usa el grafico compartido');
       expect('el panel no dibuja el grafico por su cuenta', !fuente.includes('createElementNS') && !fuente.includes('svgEl('), 'dibuja el grafico por su cuenta');
       expect('el panel no define su propia entidad', !fuente.includes('plural:') && !fuente.includes('schema:'), 'define su propia entidad');
       expect('los tipos del panel son los de la IA', fuente.includes("from './schemas.ts'"), 'no reusa los tipos compartidos');

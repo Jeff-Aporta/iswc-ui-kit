@@ -200,7 +200,7 @@ import './reservation-form.js';
 
 ## Reglas para LLM
 
-- La entidad de la reserva (la tabla `reservas`) es la del calendario (`forms/utils/full-calendar-reservas.ts`): una sola definición para las dos piezas.
+- La entidad de la reserva (la tabla `reservas`) es la del calendario (`forms/utils/full-calendar-reservations.ts`): una sola definición para las dos piezas.
 - La reserva se lee y se escribe por el motor de DER (`@der/navegador`, con el SHA pinado): sin base de datos, el componente solo avisa.
 - Los campos del formulario son cinco obligatorios (fecha, hora, mesa, turno y cliente); las notas y los comensales son opcionales.
 - `estado` es un método de los custom states: la propiedad del estado de la reserva se llama `estadoReserva`.

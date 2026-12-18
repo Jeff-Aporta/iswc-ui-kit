@@ -16,7 +16,7 @@ import {
   estadoDeLinea,
   lineaDeFila,
   normalizarLinea,
-} from '../../../src/js/components/iswu/kds/utils/comanda.ts';
+} from '../../../src/js/components/iswu/kds/utils/order.ts';
 
 const RAIZ = Deno.cwd();
 

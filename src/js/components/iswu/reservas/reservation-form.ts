@@ -6,7 +6,7 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type Reserva } from '../forms/schemas.ts';
 import { type ModoReserva, type ReservationFormEventos } from './schemas.ts';
-import { guardarReserva, leerReservas, reservaPorId } from '../forms/utils/full-calendar-reservas.js';
+import { guardarReserva, leerReservas, reservaPorId } from '../forms/utils/full-calendar-reservations.js';
 import type { CampoReserva } from './utils/reservation-form.js';
 import {
   RESERVA_VACIA,

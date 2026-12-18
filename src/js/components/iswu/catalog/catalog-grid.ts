@@ -6,7 +6,7 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type CatalogGridEventos, type ProductoCatalogo } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
-import { categoriasDe, filtrarProductos } from './utils/catalogo.js';
+import { categoriasDe, filtrarProductos } from './utils/catalog.js';
 import '../forms/input.js';
 import css from 'iswc:css';
 

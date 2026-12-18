@@ -5,7 +5,7 @@ import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type ComensalPanel, type CuentaComensal, type EstadoMesaPanel, type Garzon, type LineaCuenta, type MesaPanel, type SeatPanelEventos } from './schemas.ts';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
-import { calcularTotales, importeDeLinea } from '../cart/utils/carrito.js';
+import { calcularTotales, importeDeLinea } from '../cart/utils/cart.js';
 import { formatoMoneda } from '../forms/utils/money.js';
 import css from 'iswc:css';
 

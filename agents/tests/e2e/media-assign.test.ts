@@ -9,7 +9,7 @@
 //   W-MA-04  en modo jerarquía los objetivos son las secciones y la imagen la heredan sus descendientes.
 //   W-MA-05  las variantes sin imágenes y sin objetivos avisan.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { lanzarNavegador } from './navegador.ts';
+import { lanzarNavegador } from './browser.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
 const PAGINA = new URL('view/media-assign/index.html', BASE).href;

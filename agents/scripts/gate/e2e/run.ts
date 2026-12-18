@@ -9,7 +9,7 @@
  */
 import { join } from 'node:path';
 import { archivosDePrueba, codigoSalida, correrPruebas, opcionesDeArgv, resumirReporte } from '../../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { asegurarServidor } from './servidor.ts';
+import { asegurarServidor } from './server.ts';
 
 const raiz = Deno.cwd();
 // El navegador va DIRECTO: el proxy del entorno (HTTP_PROXY) no puede tunelizar el CDN del kit y las

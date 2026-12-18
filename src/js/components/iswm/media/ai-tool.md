@@ -164,7 +164,7 @@ Con `panel`:
 
 Usa `iswc-button`, `iswc-copy-button`, `iswc-progress-ring`, `iswc-tag`, `iswc-dropzone`, `iswc-input`, `iswc-select`, `iswc-textarea`, `iswc-callout`, `iswc-icon`, `iswc-drawer` e `iswc-media-recorder`. Los modelos van en `lib/ai/motores/`, fuera del bundle del tag: pesa lo mismo con una herramienta que con trece.
 
-La conversación la guarda el motor de DER del navegador (`src/js/base/der-navegador.ts`, el mismo que usan el QR y el calendario) y el gráfico lo pinta el motor de gráficas del kit (`core/svg-chart-engine`).
+La conversación la guarda el motor de DER del navegador (`src/js/base/der-browser.ts`, el mismo que usan el QR y el calendario) y el gráfico lo pinta el motor de gráficas del kit (`core/svg-chart-engine`).
 
 ## Accesibilidad
 
@@ -198,8 +198,8 @@ El panel de conversación (la app contesta con su serie):
 
 - Meter un motor en un bundle propio: se importa `lib/ai/motores.min.mjs`, nunca `runonweb`.
 - Usar el modelo por defecto de `runonweb/embed`: en español devuelve ruido. El estándar es `MODELO_LOCAL`.
-- Pintar el gráfico a mano en el panel: la serie la pinta `utils/ai-grafico.ts` con el motor de gráficas del kit.
-- Guardar la conversación en otro sitio: los datos del panel van al motor de DER del navegador (`utils/ai-conversacion.ts`).
+- Pintar el gráfico a mano en el panel: la serie la pinta `utils/ai-chart.ts` con el motor de gráficas del kit.
+- Guardar la conversación en otro sitio: los datos del panel van al motor de DER del navegador (`utils/ai-conversation.ts`).
 
 ## Reglas para LLM
 

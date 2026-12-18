@@ -17,8 +17,8 @@
  * Aquí vive también la lógica pura (la que se prueba sin navegador): la jerarquía, el orden, la
  * búsqueda y el texto del alcance.
  */
-import { motorDer } from '../../../../base/der-navegador.js';
-import { jerarquiaDe } from '../../_shared/jerarquia.js';
+import { motorDer } from '../../../../base/der-browser.js';
+import { jerarquiaDe } from '../../_shared/hierarchy.js';
 import { type Local } from '../schemas.ts';
 
 /** Las columnas de la fila de un nodo (cadena, zona o local). */

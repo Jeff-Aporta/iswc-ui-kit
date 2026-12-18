@@ -3,7 +3,7 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 // El componente vive en esta LIB (no en el núcleo): se pide por su ruta RELATIVA.
-import '../../iswu/actions/check-icon-button';
+import '../../iswu/actions/check-icon-button.ts';
 import '@jeff-aporta/iswc-base/media/icon.min.mjs';
 import { type IswcCheckIconButton, type VideoEventos } from './schemas.ts';
 import css from 'iswc:css';

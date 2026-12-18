@@ -186,6 +186,6 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 ## Fuentes
 
 - [JavaScript](./catalog-grid.ts)
-- [Reglas del catálogo (sin DOM)](./utils/catalogo.ts)
+- [Reglas del catálogo (sin DOM)](./utils/catalog.ts)
 - [CSS](./catalog-grid.scss)
 - [Preview](./catalog-grid.json)

@@ -4,7 +4,7 @@ import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs'
 import { prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import './tree.js';
-import '../feedback/tag';
+import '../feedback/tag.ts';
 import css from 'iswc:css';
 import { type TreeViewEventos } from './schemas.ts';
 
