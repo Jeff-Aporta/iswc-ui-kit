@@ -1,1 +1,1 @@
-function e(r,n){let t=String(r??"");return n||t.length<=4?"":`\u2022\u2022\u2022\u2022${t.slice(-4)}`}function i(r,n){return!!String(r??"").trim()&&!!String(n??"").trim()}export{e as colaMascarada,i as puedeGuardar};
+function e(n,r){let t=String(n??"");return r||t.length<=4?"":`\u2022\u2022\u2022\u2022${t.slice(-4)}`}function i(n,r){return!!String(n??"").trim()&&!!String(r??"").trim()}export{i as canSave,e as colaMascarada};

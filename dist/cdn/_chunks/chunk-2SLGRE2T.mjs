@@ -1,0 +1,1 @@
+var a=new Map;function g(s,n){let e=s||"iswc",o=`${e}|${n.map(i=>i.plural??"").join(",")}`,r=a.get(o);return r||(r=(async()=>{let t=(await import("@der/navegador")).crearMotorNavegador({base:e,entities:n});return await t.abrir(),t})(),a.set(o,r)),r}export{g as a};

@@ -1,1 +1,1 @@
-var i=new Map;function l(s,o){let t=s||"iswc",e=`${t}|${o.map(n=>n.plural??"").join(",")}`,r=i.get(e);return r||(r=(async()=>{let a=(await import("@der/navegador")).crearMotorNavegador({base:t,entidades:o});return await a.abrir(),a})(),i.set(e,r)),r}export{l as motorDer};
+var a=new Map;function g(s,n){let e=s||"iswc",o=`${e}|${n.map(i=>i.plural??"").join(",")}`,r=a.get(o);return r||(r=(async()=>{let t=(await import("@der/navegador")).crearMotorNavegador({base:e,entities:n});return await t.abrir(),t})(),a.set(o,r)),r}export{g as engineDer};
