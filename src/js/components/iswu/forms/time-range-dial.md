@@ -40,3 +40,10 @@ más espacio: las piezas aparecen según el tamaño (container queries):
 - Arrastrar una manija mueve ese extremo; arrastrar el ARCO mueve la franja entera sin cambiar su duración.
 - Teclado en cada manija (role `slider`): flechas = `step`, PageUp/PageDown = 1 h, Home/End.
 - Tooltip con la hora de la manija al pasar, enfocar o arrastrar; `title` con la franja completa.
+
+## El globo y el tema
+El globo de la manija va **invertido respecto al tema** (como el del `<iswc-tooltip>`): el fondo es
+`--iswc-tooltip-bg` (que cae en `--iswc-text`) y el texto es `--iswc-tooltip-fg` (que cae en
+`--iswc-bg-elev`). Asi el globo se lee igual en oscuro y en claro y con cualquier paleta: nunca se
+queda un recuadro oscuro fijo en modo claro. Si el consumidor quiere otro globo, sobreescribe
+`--iswc-tooltip-bg` y `--iswc-tooltip-fg` (no pongas un color fijo).

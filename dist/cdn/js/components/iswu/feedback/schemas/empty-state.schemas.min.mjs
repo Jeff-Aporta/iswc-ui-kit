@@ -1,0 +1,1 @@
+import{z as t}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6973a7c6f048958a37ceabf1d66f5ec584834efc/dist/cdn/lib/zod.min.mjs";var a=t.enum(["vacio","cargando","error"]),e=t.enum(["caja","tarjeta"]),r=t.object({icono:t.string(),titulo:t.string(),texto:t.string(),estado:a,variante:e,textoCargando:t.string()});export{r as EmptyStatePropsSchema};
