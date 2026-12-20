@@ -9,8 +9,10 @@
  * Muestras: cada opción (y el trigger) recibe las semillas de SU paleta como
  * --sw-* (h/s/b, contraste, tintes) y aquí se derivan con las mismas recetas
  * que palette-build.ts (SURFACE_LIGHT / SURFACE_DARK): fondo, papel, main,
- * contraste y texto. `data-set="sl|sd"` (lo pone el componente según el tema
- * y Panda del target) elige el juego claro u oscuro.
+ * contraste y texto. `data-set="sl|sd"` (el TEMA del target) elige el juego del
+ * papel, el texto y el trigger; `data-page="sl|sd"` (tema + Panda) elige solo el
+ * del fondo de página: con Panda la franja de página sale invertida y la de
+ * tarjeta con el tema normal, igual que en la página real.
  */
 
 :host { display: inline-flex; position: relative; font-family: var(--iswc-font-family); font-size: inherit; color: inherit; }
@@ -30,13 +32,27 @@
   --sw-main: hsl(calc(var(--sw-h) * 1deg) var(--sw-s) var(--sw-b));
   --sw-contrast-c: hsl(calc(var(--sw-ch) * 1deg) var(--sw-cs) var(--sw-cl));
   --sw-bright: hsl(calc(var(--sw-h) * 1deg) min(100%, calc(var(--sw-s) * 1.6)) 70%);
-  --sw-bg: color-mix(in srgb, var(--sw-bright) calc(var(--sw-tint) * 10%), #ffffff);
-  --sw-paper: color-mix(in srgb, var(--sw-bright) calc(var(--sw-tint) * 5%), #ffffff);
-  --sw-font: color-mix(in srgb, var(--sw-main) calc(var(--sw-font-tint) * 14%), #1f2328);
+  /* Los dos juegos, para poder mezclar: página de uno, papel y texto del otro (Panda). */
+  --sw-bg-sl: color-mix(in srgb, var(--sw-bright) calc(var(--sw-tint) * 10%), #ffffff);
+  --sw-paper-sl: color-mix(in srgb, var(--sw-bright) calc(var(--sw-tint) * 5%), #ffffff);
+  --sw-font-sl: color-mix(in srgb, var(--sw-main) calc(var(--sw-font-tint) * 14%), #1f2328);
+  --sw-bg-sd: color-mix(in srgb, var(--sw-main) calc(var(--sw-tint) * 12%), #07090c);
+  --sw-paper-sd: color-mix(in srgb, var(--sw-main) calc(var(--sw-tint) * 18%), #151a20);
+  --sw-font-sd: color-mix(in srgb, var(--sw-bright) calc(var(--sw-font-tint) * 10%), #eceef1);
+  --sw-bg: var(--sw-bg-sl);
+  --sw-paper: var(--sw-paper-sl);
+  --sw-font: var(--sw-font-sl);
 }
 
+/* Papel y texto: el tema. */
 [data-set="sd"] [role="option"],
-.trigger[data-set="sd"] { --sw-bg: color-mix(in srgb, var(--sw-main) calc(var(--sw-tint) * 12%), #07090c); --sw-paper: color-mix(in srgb, var(--sw-main) calc(var(--sw-tint) * 18%), #151a20); --sw-font: color-mix(in srgb, var(--sw-bright) calc(var(--sw-font-tint) * 10%), #eceef1); }
+.trigger[data-set="sd"] { --sw-paper: var(--sw-paper-sd); --sw-font: var(--sw-font-sd); }
+
+/* Fondo de página: tema + Panda. */
+[data-page="sl"] [role="option"],
+.trigger[data-page="sl"] { --sw-bg: var(--sw-bg-sl); }
+[data-page="sd"] [role="option"],
+.trigger[data-page="sd"] { --sw-bg: var(--sw-bg-sd); }
 
 /* ----- Trigger interno (solo si el slot está vacío) -------------------- */
 

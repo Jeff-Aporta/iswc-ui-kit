@@ -85,6 +85,42 @@ import './palette-selector.js';
 Default: `delfin` (en `:root`). Cada paleta declara solo semillas (`h/s/b`
 del main, tono del contraste, `tint`, `fontTint`); el CSS deriva todo lo demás.
 
+## Extensión por plugins
+
+Las paletas de otras apps llegan por el sistema de plugins y el selector las
+lista solo, sin configurar nada:
+
+- **Alta.** `iswcLoader.cargarPlugin({ usuario, repo, sha, tipo: 'paletas' })`
+  baja `palettes/<nombre>.json` de cada entrada de `plugin.json → paletas` y las
+  pasa a `registrarPaletas(origen, lista)` (`styles/palette-registry`). También
+  se puede llamar a `registrarPaletas` directo. El selector escucha las altas
+  (`escucharPaletas`) y se redibuja; si `<html>` ya apuntaba a una de ellas, la
+  sigue. Con `palettes` propio hace falta `con-plugins` para sumarlas.
+- **Grupo** (`family`). Cada paleta va en el grupo de su `family`. Si es una
+  familia del kit (`rojos`, `verdes`, `azules`…) se mezcla con esas y toma su
+  etiqueta; cualquier otro texto abre un grupo propio con ese texto de título
+  (p. ej. `"Fratelli Motos"`). Sin `family` en el JSON, el loader pone el
+  `titulo` del `plugin.json` (o su `app`), así que las paletas de un plugin
+  salen juntas. Orden: primero las familias del kit; después los grupos nuevos
+  en orden de alta.
+- **Etiquetas.** `label` es el nombre de la opción (sin él, `value`); `origin`
+  y `mood` forman la línea de abajo y entran en el buscador junto con el grupo.
+- **Vista previa.** Se deriva de las semillas (`h`, `s`, `b`, `contrastH/S/L`,
+  `tint`, `fontTint`) con las mismas recetas que `palettes.min.css`: fondo de
+  página, papel, main, contraste y texto. Con Panda la franja de página sale
+  invertida y las de papel y texto siguen el tema, como en la página real. Una
+  paleta sin semillas puede traer `accent` (un color) para el chip.
+- **Estilo.** Cada grupo lleva `data-family` y los parts `group`,
+  `group-title`, `option` y `swatches`, para marcar los grupos de un plugin
+  desde fuera (`iswc-palette-selector::part(group-title)`).
+
+```json
+// palettes/fratelli-noche.json (dentro del plugin)
+{ "value": "fratelli-noche", "label": "Fratelli noche", "family": "Fratelli Motos",
+  "origin": "verde de marca #2e9e3e", "mood": "Superficies verde petróleo.",
+  "h": 127, "s": "55%", "b": "40%", "tint": 0.35 }
+```
+
 ## API
 
 ### Atributos y propiedades
@@ -144,8 +180,10 @@ del main, tono del contraste, `tint`, `fontTint`); el CSS deriva todo lo demás.
 | `search` | Buscador. |
 | `panda` | Interruptor Panda (`role="switch"`). |
 | `menu` | Lista (`role="listbox"`). |
-| `group` | Grupo por familia de tono. |
+| `group` | Grupo por familia (lleva `data-family`). |
+| `group-title` | Título del grupo. |
 | `option` | Opción de paleta. |
+| `swatches` | Las cinco muestras de la opción. |
 
 ### Custom states
 
@@ -174,8 +212,8 @@ muestras, íconos, interruptor); solo los hairlines usan `1px`. Un
 - Paleta inicial: la guardada en `iswc:app-cfg` (solo target `<html>`), si no
   el `data-palette` del target, si no `value`, si no la primera del catálogo.
 - Panda inicial: el guardado, si no el atributo `panda` o el `data-panda` del target.
-- Las muestras usan el juego claro u oscuro que realmente pinta el target
-  (tema + Panda).
+- Las muestras usan los juegos que realmente pinta el target: papel y texto
+  los del tema; el fondo de página, el del tema + Panda (con Panda, el contrario).
 - Teclado: el buscador recibe el foco al abrir; ↓ pasa a la lista, ↑/↓
   navegan, Enter/Espacio eligen, Escape cierra. Enter en el buscador elige la
   primera coincidencia.
@@ -223,7 +261,8 @@ claro/oscuro/Panda (contrato `palettes-contrast`).
 - Reusar componente y dependencias antes de implementación paralela.
 - Mantener nombres exactos de tags y API.
 - Booleano se activa por presencia; no usar `attr="false"`.
-- Paletas nuevas: editar `src/styles/palettes.json` y correr `scripts/gen-palettes.mjs`.
+- Paletas nuevas del kit: editar `src/styles/palettes.json` y correr `scripts/gen-palettes.mjs`.
+- Paletas de una app: publicarlas como plugin (`plugin.json → paletas`) con su `family`; no tocar el selector.
 
 ## Fuentes
 

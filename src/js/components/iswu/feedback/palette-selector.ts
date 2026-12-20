@@ -382,14 +382,20 @@ import css from 'iswc:css';
       this.#pandaBtn.setAttribute('aria-checked', this.panda ? 'true' : 'false');
     }
 
-    /** Juego de superficies que pinta el target: sl (claras) o sd (oscuras). */
+    /**
+     * Juegos de superficies de la vista previa: `data-set` = el del tema (papel, texto) y `data-page` = el del fondo de
+     * página, que con Panda es el contrario. sl = claras, sd = oscuras.
+     */
     #syncSet(): void {
       const target = this.#scopeTarget();
       const themed = target.closest('[data-theme]') as HTMLElement | null;
       const dark = (themed?.dataset.theme || 'dark') === 'dark';
-      const set = dark !== this.panda ? 'sd' : 'sl';
-      this.#menu.dataset.set = set;
-      this.#trigger.dataset.set = set;
+      const set = dark ? 'sd' : 'sl';
+      const page = dark !== this.panda ? 'sd' : 'sl';
+      for (const el of [this.#menu, this.#trigger]) {
+        el.dataset.set = set;
+        el.dataset.page = page;
+      }
     }
 
     #onTriggerSlotChange = (): void => {
@@ -424,28 +430,33 @@ import css from 'iswc:css';
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key)!.push(p);
       }
+      // Grupos: primero las familias del kit en su orden; luego las demás (las de plugins) en orden de alta.
       const keys = [...groups.keys()].sort((a, b) => {
         const ia = FAMILY_ORDER.indexOf(a), ib = FAMILY_ORDER.indexOf(b);
         return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
       });
       const frag = document.createDocumentFragment();
-      for (const key of keys) {
+      keys.forEach((key, i) => {
         const group = document.createElement('div');
         group.className = 'group';
         group.setAttribute('role', 'group');
         group.setAttribute('part', 'group');
+        group.dataset.family = key;
+        // Familia del kit → su etiqueta; cualquier otra (p. ej. la de un plugin) se muestra tal cual.
         const title = FAMILY_LABEL.get(key) || key;
         if (title) {
           const h = document.createElement('div');
           h.className = 'group__title';
-          h.id = `g-${key}`;
+          h.setAttribute('part', 'group-title');
+          // id sin espacios: aria-labelledby es una lista de ids separada por espacios ("Fratelli Motos" serían dos).
+          h.id = `g-${i}-${norm(key).replace(/[^a-z0-9-]+/g, '-')}`;
           h.textContent = title;
           group.setAttribute('aria-labelledby', h.id);
           group.appendChild(h);
         }
         for (const p of groups.get(key)!) group.appendChild(this.#buildOption(p, current));
         frag.appendChild(group);
-      }
+      });
       this.#menu.replaceChildren(frag);
       this.#filter(this.#search.value);
     }
@@ -463,6 +474,7 @@ import css from 'iswc:css';
 
       const swatches = document.createElement('span');
       swatches.className = 'swatches';
+      swatches.setAttribute('part', 'swatches');
       swatches.setAttribute('aria-hidden', 'true');
       for (const k of ['bg', 'paper', 'main', 'contrast', 'font']) {
         const s = document.createElement('span');

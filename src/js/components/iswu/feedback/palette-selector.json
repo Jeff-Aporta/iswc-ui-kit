@@ -161,6 +161,22 @@
       ]
     },
     {
+      "id": "plugins",
+      "title": "Paletas de plugins",
+      "lede": "Las paletas que otras apps publican como plugin (<code class=\"code\">iswcLoader.cargarPlugin</code> → <code class=\"code\">registrarPaletas</code>) aparecen solas, en el grupo de su <code class=\"code\">family</code>.",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<ul><li><strong>Grupo</strong>: <code>family</code>. Una familia del kit se mezcla con esas; otro texto abre un grupo con ese título. Sin <code>family</code>, el loader pone el <code>titulo</code> del <code>plugin.json</code>. Los grupos nuevos van después de los del kit, en orden de alta.</li><li><strong>Etiquetas</strong>: <code>label</code> (nombre), <code>origin</code> y <code>mood</code> (línea de abajo y buscador).</li><li><strong>Vista previa</strong>: de las semillas <code>h/s/b</code>, <code>contrastH/S/L</code>, <code>tint</code>, <code>fontTint</code>; con Panda la franja de página sale invertida y papel y texto siguen el tema. Sin semillas, <code>accent</code>.</li><li><strong>Estilo</strong>: <code>data-family</code> en cada grupo y los parts <code>group</code>, <code>group-title</code>, <code>option</code>, <code>swatches</code>.</li></ul>"
+        },
+        {
+          "kind": "code",
+          "lang": "js",
+          "code": "import { registrarPaletas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';\nregistrarPaletas('mi-org/mi-app', [\n  { value: 'mi-app', label: 'Mi app', family: 'Mi app', origin: 'marca', mood: 'Sobria', h: 210, s: '80%', b: '45%' },\n]);"
+        }
+      ]
+    },
+    {
       "id": "reference",
       "title": "Referencia",
       "blocks": [
