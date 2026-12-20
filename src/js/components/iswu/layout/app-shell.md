@@ -149,7 +149,7 @@ Ninguna además de los atributos.
 | --- | --- |
 | `--iswc-shell-height` | `100dvh` |
 | `--iswc-shell-font` | `--iswc-sans` (lo heredan barra, slots y vista) |
-| `--iswc-shell-bg`, `--iswc-shell-text` | `--iswc-bg`, `--iswc-text` |
+| `--iswc-shell-bg`, `--iswc-shell-text` | `--iswc-bg-page`; el texto sale de ese fondo (`--iswc-surface-text`) |
 | `--iswc-shell-bar-bg`, `--iswc-shell-bar-border`, `--iswc-shell-bar-shadow` | fondo, borde y sombra tenue de la barra |
 | `--iswc-shell-bar-z` | `20` |
 | `--iswc-shell-bar-gap`, `--iswc-shell-bar-min-height` | `0.5rem`, `2.6rem` |
@@ -163,6 +163,9 @@ Ninguna además de los atributos.
   `env(safe-area-inset-bottom)` (usa `viewport-fit=cover` en la app móvil).
 - Marca: Ctrl/Cmd/clic medio sobre `brand-href` abren como cualquier enlace.
 - < 40rem: con `logo` el texto de la marca se oculta; la barra lateral pasa al cajón.
+- Superficies: la vista y el pie van sobre la página (`--iswc-shell-bg`) y la barra sobre
+  `--iswc-shell-bar-bg`; cada una deriva su color de letra con `bg2font` (`@include superficie`
+  del kit), así que lo que va en sus slots contrasta en dark, light y panda sin CSS de la app.
 
 ## Dependencias y componentes relacionados
 
@@ -206,6 +209,8 @@ Ninguna además de los atributos.
 - La navegación es de la app: escucha `iswc-brand-home` y `iswc-nav-select`; el shell no enruta.
 - No meter fetch, tokens ni marca de un producto dentro del shell: van en slots y atributos.
 - Booleano por presencia; `toast` lleva como valor el placement.
+- No remapear `--iswc-text*` en los slots para ganar contraste: si cambias el fondo de la barra,
+  cambia `--iswc-shell-bar-bg` y el texto se recalcula solo.
 
 ## Fuentes
 

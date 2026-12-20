@@ -1,10 +1,14 @@
 @use 'kit' as *;
+@use 'mixins' as m;
 /* iswc-app-shell — barra fija arriba, vista con scroll propio debajo. */
 
 :host {
+  /* Superficies: la vista va sobre la página, la barra sobre su fondo y el pie sobre la página;
+     cada una deriva su color de letra (bg2font) y lo hereda lo que va en sus slots. */
+  @include m.superficie(var(--iswc-shell-bg));
   --iswc-shell-height: 100dvh;
   --iswc-shell-bg: var(--iswc-bg-page, var(--iswc-bg, #0c1118));
-  --iswc-shell-text: var(--iswc-text-page, var(--iswc-text, inherit));
+  --iswc-shell-text: var(--iswc-surface-text);
   --iswc-shell-bar-bg: var(--iswc-bg, #0c1118);
   --iswc-shell-bar-border: var(--iswc-border, rgb(127 127 127 / 25%));
   --iswc-shell-bar-shadow: 0 .375em 1.125em -.75em rgb(0 0 0 / 45%);
@@ -30,7 +34,7 @@
 
 :host * { box-sizing: border-box; }
 [hidden] { @include oculto; }
-.bar { position: sticky; top: 0; z-index: var(--iswc-shell-bar-z); flex: none; background: var(--iswc-shell-bar-bg); color: var(--iswc-text, inherit); border-bottom: 1px solid var(--iswc-shell-bar-border); box-shadow: var(--iswc-shell-bar-shadow); padding-top: env(safe-area-inset-top, 0); }
+.bar { @include m.superficie(var(--iswc-shell-bar-bg)); position: sticky; top: 0; z-index: var(--iswc-shell-bar-z); flex: none; background: var(--iswc-shell-bar-bg); border-bottom: 1px solid var(--iswc-shell-bar-border); box-shadow: var(--iswc-shell-bar-shadow); padding-top: env(safe-area-inset-top, 0); }
 .line { display: flex; align-items: center; gap: var(--iswc-shell-bar-gap); min-height: var(--iswc-shell-bar-min-height); padding-block: 0.28em; padding-inline: max(var(--iswc-shell-pad-inline), env(safe-area-inset-left, 0em)) max(var(--iswc-shell-pad-inline), env(safe-area-inset-right, 0em)); }
 .menu-button { flex: none; }
 
@@ -68,7 +72,7 @@
   box-sizing: border-box;
 }
 
-.footer { flex: none; }
+.footer { @include m.superficie(var(--iswc-shell-bg)); flex: none; }
 
 @media (max-width: 40rem) {
   :host([logo]) .brand-text { display: none; }
