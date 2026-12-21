@@ -140,14 +140,17 @@
 
 /* ── 3. Appearance → consume roles (no conoce nombres de color) ─────────
    filled = default (sin variant) o variant="filled". */
+/* Relleno: este botón PINTA su fondo, así que su letra se calcula sobre ese fondo con la regla
+   común `relleno` (AA siempre: si la letra va blanca, el tono se oscurece lo justo). */
 :host(:is([color]:not([variant]), [color][variant=""], [color][variant="compact"], [color][variant~="filled"])) {
-  --_bg: var(--_tone-strong);
-  --_bg-hover: var(--_tone-stronger);
-  --_bg-active: var(--_tone-strongest, var(--_tone-stronger));
-  --_border: var(--_tone-strong);
-  --_text: var(--_tone-on);
-  --_text-hover: var(--_tone-on);
-  --_border-hover: var(--_tone-stronger);
+  @include relleno(var(--_tone-strong));
+  --_bg: var(--iswc-fill-bg);
+  --_bg-hover: var(--iswc-fill-bg-hover);
+  --_bg-active: var(--iswc-fill-bg-active);
+  --_border: var(--iswc-fill-bg);
+  --_text: var(--iswc-fill-text);
+  --_text-hover: var(--iswc-fill-text);
+  --_border-hover: var(--iswc-fill-bg-hover);
 }
 
 :host([color][variant~="outlined"]) {
@@ -181,13 +184,14 @@
  * --_tone-on = --iswc-on-brand en :host([color="neutral"])).
  * Sin color: usamos los tokens equivalentes del control base. */
 :host([color][variant~="ghost"]) {
+  @include relleno(var(--_tone-strong));
   --_bg: transparent;
   --_border: var(--_tone);
   --_text: var(--_tone-text);
-  --_bg-hover: var(--_tone-strong);
-  --_bg-active: var(--_tone-stronger);
-  --_border-hover: var(--_tone-strong);
-  --_text-hover: var(--_tone-on);
+  --_bg-hover: var(--iswc-fill-bg);
+  --_bg-active: var(--iswc-fill-bg-hover);
+  --_border-hover: var(--iswc-fill-bg);
+  --_text-hover: var(--iswc-fill-text);
 }
 :host([variant~="ghost"]:not([color])) {
   --_bg: transparent;
