@@ -44,6 +44,7 @@ textarea { resize: vertical; min-block-size: var(--iswc-inline-edit-min-h, 4em);
 /* feedback visual al guardar / cancelar */
 :host(:state(saved))     { .root { animation: ie-saved 280ms ease; } }
 :host(:state(cancelled)) { .root { animation: ie-cancelled 280ms ease; } }
+@media (prefers-reduced-motion: reduce) { :host .root { animation: none !important; } }
 
 @keyframes ie-saved {
   from { background: color-mix(in srgb, var(--iswc-color-success) 18%, transparent); }

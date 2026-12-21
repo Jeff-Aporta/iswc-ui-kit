@@ -94,6 +94,8 @@
         width: 1.1em;
         height: 1.1em;
         animation: iswc-button-spin 720ms linear infinite;
+        // Indicador de estado: con reducción de movimiento sigue, pero lento (specs/diseno.md §4).
+        @media (prefers-reduced-motion: reduce) { animation-duration: 2.4s; }
       }
     }
     .btn__caret {
