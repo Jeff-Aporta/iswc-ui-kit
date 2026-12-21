@@ -27,7 +27,7 @@ iswc-preview-component {
     inset-inline-end: .625em;
     z-index: 30;
     /* El look lo trae iswc-button (plain + brand + pill); aquí solo anclaje. */
-    box-shadow: 0 .375em 1.125em rgb(0 0 0 / 18%);
+    box-shadow: 0 .375em 1.125em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
     backdrop-filter: blur(.625em) saturate(120%);
     -webkit-backdrop-filter: blur(.625em) saturate(120%);
 

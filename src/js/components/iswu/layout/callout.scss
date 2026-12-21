@@ -81,7 +81,7 @@
    un recuadro de tema claro. */
 :host([color="brand"]) {
   --iswc-callout-accent: var(--iswc-color-brand);
-  --iswc-callout-bg: var(--iswc-brand-soft, rgb(51 154 240 / 18%));
+  --iswc-callout-bg: var(--iswc-brand-soft, oklch(from var(--iswc-color-neutral) 0.6689 0.1575 248.3 / 18%));
   --iswc-callout-border: var(--iswc-color-brand);
   --iswc-callout-text: var(--iswc-brand-text);
 }

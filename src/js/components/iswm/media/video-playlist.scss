@@ -67,7 +67,7 @@
 
 /* ── Player ─────────────────────────────────────────────── */
 .player { position: relative; min-inline-size: 0; min-block-size: 0; }
-.stage { position: relative; inline-size: 100%; block-size: 100%; background: black; display: grid; place-items: stretch; & > slot { display: contents; }; }
+.stage { position: relative; inline-size: 100%; block-size: 100%; background: oklch(from var(--iswc-color-neutral) 0 0 0); display: grid; place-items: stretch; & > slot { display: contents; }; }
 
 /* ── Header sobre el player ─────────────────────────────── */
 .player-header {
@@ -76,20 +76,20 @@
   inset-block-start: 0; inset-inline-start: 0; inset-inline-end: 0;
   display: flex; align-items: flex-start; gap: .55em;
   padding: .75em .9em;
-  background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, transparent 100%);
-  color: #fff;
+  background: linear-gradient(180deg, oklch(from var(--iswc-color-neutral) 0 0 0 / 55%) 0%, transparent 100%);
+  color: oklch(from var(--iswc-color-neutral) 1 0 0);
   pointer-events: none;
 
   & > * { pointer-events: auto; }
 }
 
 .player-header__text { flex: 1 1 auto; min-inline-size: 0; }
-.player-title { margin: 0; font-size: 1em; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player-channel { margin: .1282em 0 0; font-size: .78em; color: rgba(255,255,255,.78); text-transform: uppercase; letter-spacing: .04em; &[hidden] { display: none; }; }
-.player-header__actions { display: inline-flex; align-items: center; gap: .35em; & slot { display: contents; } &::slotted(*) { color: #fff; }; }
+.player-title { margin: 0; font-size: 1em; font-weight: 600; color: oklch(from var(--iswc-color-neutral) 1 0 0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-channel { margin: .1282em 0 0; font-size: .78em; color: oklch(from var(--iswc-color-neutral) 1 0 0 / 78%); text-transform: uppercase; letter-spacing: .04em; &[hidden] { display: none; }; }
+.player-header__actions { display: inline-flex; align-items: center; gap: .35em; & slot { display: contents; } &::slotted(*) { color: oklch(from var(--iswc-color-neutral) 1 0 0); }; }
 
 /* ── Herramientas de la cabecera ─────────────────────────── */
-.player-toolbar { display: inline-flex; align-items: center; gap: .35em; color: #fff; }
+.player-toolbar { display: inline-flex; align-items: center; gap: .35em; color: oklch(from var(--iswc-color-neutral) 1 0 0); }
 
 .tools {
   display: inline-flex; align-items: center; gap: .25em;
@@ -103,7 +103,7 @@
     inline-size: 2em; block-size: 2em;
     border: 0; border-radius: 999em;
     background: transparent;
-    color: rgba(255,255,255,.85);
+    color: oklch(from var(--iswc-color-neutral) 1 0 0 / 85%);
     cursor: pointer;
     font: inherit;
   }
@@ -111,8 +111,8 @@
   /* Los tools por defecto son <iswc-button variant="text">: pintan su propio
      hover dentro de su shadow, así que aquí solo va el estado presionado. */
   &::slotted(button:hover) {
-    background: rgba(255,255,255,.16);
-    color: #fff;
+    background: oklch(from var(--iswc-color-neutral) 1 0 0 / 16%);
+    color: oklch(from var(--iswc-color-neutral) 1 0 0);
   }
 
   &::slotted([aria-pressed="true"]) {
@@ -184,7 +184,7 @@
 .playlist-item-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--iswc-radius-sm); overflow: hidden; background: var(--iswc-video-playlist-thumb-bg); display: grid; place-items: center; }
 .playlist-thumbnail { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
 .playlist-thumbnail-placeholder { inline-size: 100%; block-size: 100%; display: grid; place-items: center; color: var(--iswc-text-soft); font-size: 1.25em; }
-.playlist-item-duration { position: absolute; inset-inline-end: .2206em; inset-block-end: .2206em; padding: 0 .3676em; border-radius: .3676em; background: rgb(0 0 0 / 78%); color: #fff; font-size: .68em; font-variant-numeric: tabular-nums; font-weight: 600; }
+.playlist-item-duration { position: absolute; inset-inline-end: .2206em; inset-block-end: .2206em; padding: 0 .3676em; border-radius: .3676em; background: oklch(from var(--iswc-color-neutral) 0 0 0 / 78%); color: oklch(from var(--iswc-color-neutral) 1 0 0); font-size: .68em; font-variant-numeric: tabular-nums; font-weight: 600; }
 .playlist-item-content { min-inline-size: 0; }
 .playlist-item-title { font-weight: 600; font-size: .85em; color: var(--iswc-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .playlist-item-channel { font-size: .72em; color: var(--iswc-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -17,5 +17,5 @@
 .title { font-weight: 600; font-size: .9em; display: inline-flex; align-items: center; }
 .spacer { flex: 1 1 auto; }
 .btn { font-size: .82em; &[hidden] { display: none; }; }
-.frame { display: block; inline-size: 100%; border: 0; background: white; &[hidden] { display: none; }; }
+.frame { display: block; inline-size: 100%; border: 0; background: oklch(from var(--iswc-color-neutral) 1 0 0); &[hidden] { display: none; }; }
 .vacio { margin: 1em; &[hidden] { display: none; }; }

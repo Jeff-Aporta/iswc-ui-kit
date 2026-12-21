@@ -4,7 +4,7 @@
   --_fondo: var(--iswc-bg-elev);
   --_texto: var(--iswc-text);
   --_tenue: var(--iswc-text-soft);
-  --_peligro: var(--iswc-danger, #f87171);
+  --_peligro: var(--iswc-danger, oklch(from var(--iswc-color-neutral) 0.7106 0.1661 22.2));
   --_radio: var(--iswc-radius);
   --_tam: var(--iswc-qrcode-size, 10em);
   display: inline-block;

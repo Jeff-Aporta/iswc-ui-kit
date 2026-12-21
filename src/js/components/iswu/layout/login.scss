@@ -2,13 +2,13 @@
 @use 'mixins' as *;
 :host {
   @include papel;
-  --iswc-login-surface: var(--iswc-surface, var(--iswc-control-bg, #fff));
-  --iswc-login-border: var(--iswc-border, var(--iswc-control-border, #d0d5dd));
-  --iswc-login-muted: var(--iswc-text-muted, #667085);
+  --iswc-login-surface: var(--iswc-surface, var(--iswc-control-bg, oklch(from var(--iswc-color-neutral) 1 0 0)));
+  --iswc-login-border: var(--iswc-border, var(--iswc-control-border, oklch(from var(--iswc-color-neutral) 0.8715 0.0123 259.8)));
+  --iswc-login-muted: var(--iswc-text-muted, oklch(from var(--iswc-color-neutral) 0.5444 0.035 265.1));
   --iswc-login-radius: var(--iswc-radius-l, .875em);
   --iswc-login-gap: var(--iswc-space-m, 0.75em);
   --iswc-login-pad: calc(var(--iswc-space-l, 1em) * 1.35);
-  --iswc-login-accent: var(--iswc-accent, var(--iswc-color-brand, #2f6fed));
+  --iswc-login-accent: var(--iswc-accent, var(--iswc-color-brand, oklch(from var(--iswc-color-neutral) 0.5741 0.2015 262)));
 
   display: block;
   inline-size: min(100%, 26em);
@@ -27,7 +27,7 @@
   background: var(--iswc-login-surface);
   border: 1px solid var(--iswc-login-border);
   border-radius: var(--iswc-login-radius);
-  box-shadow: var(--iswc-shadow-m, 0 .625em 1.875em rgba(16, 24, 40, 0.08));
+  box-shadow: var(--iswc-shadow-m, 0 .625em 1.875em oklch(from var(--iswc-color-neutral) 0.2099 0.0341 263.4 / 8%));
 }
 
 .header { display: flex; align-items: center; gap: 0.75em; }
@@ -64,7 +64,7 @@
 .account-text { display: flex; flex-direction: column; min-inline-size: 0; }
 .account-name { font-size: 0.9em; font-weight: 550; @include truncar; }
 .account-sub { font-size: 0.76em; color: var(--iswc-login-muted); @include truncar; }
-.account-active { margin-inline-start: auto; padding: .1471em .6618em; border-radius: 999em; font-size: 0.68em; background: var(--iswc-login-accent); color: var(--iswc-on-brand, #fff); }
+.account-active { margin-inline-start: auto; padding: .1471em .6618em; border-radius: 999em; font-size: 0.68em; background: var(--iswc-login-accent); color: var(--iswc-on-brand, oklch(from var(--iswc-color-neutral) 1 0 0)); }
 .dialog-body { display: flex; flex-direction: column; gap: 0.7em; min-inline-size: min(78vw, 22em); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5em; padding-top: 0.2em; }
 .hint { margin: 0; font-size: 0.76em; color: var(--iswc-login-muted); }
@@ -90,7 +90,7 @@
 
 .session-text { display: flex; flex-direction: column; gap: 0.15em; min-inline-size: 0; flex: 1 1 auto; }
 .session-title { display: flex; align-items: center; gap: .4651em; font-size: 0.86em; font-weight: 550; }
-.pill { padding: .0694em .5556em; border-radius: 999em; font-size: 0.66em; font-weight: 600; background: var(--iswc-login-accent); color: var(--iswc-on-brand, #fff); }
+.pill { padding: .0694em .5556em; border-radius: 999em; font-size: 0.66em; font-weight: 600; background: var(--iswc-login-accent); color: var(--iswc-on-brand, oklch(from var(--iswc-color-neutral) 1 0 0)); }
 .session-meta { display: flex; flex-wrap: wrap; gap: .3472em; font-size: 0.72em; color: var(--iswc-login-muted); }
 .dot { opacity: 0.5; }
 

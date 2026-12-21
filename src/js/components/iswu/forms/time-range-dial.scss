@@ -25,7 +25,7 @@
 .svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 
 .face { fill: var(--iswc-bg-elev, transparent); stroke: var(--iswc-border); stroke-width: 1.2; }
-.track { fill: none; stroke: var(--iswc-control-bg-hover, rgb(127 127 127 / 20%)); stroke-width: 5; }
+.track { fill: none; stroke: var(--iswc-control-bg-hover, oklch(from var(--iswc-color-neutral) 0.5965 0 0 / 20%)); stroke-width: 5; }
 .range { fill: none; stroke: var(--iswc-dial-range); stroke-width: 5; stroke-linecap: round; pointer-events: none; }
 .range-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: grab; }
 :host([data-arrastrando]) .range-hit { cursor: grabbing; }
@@ -40,7 +40,7 @@
 .lab-6 { font-weight: 700; fill: var(--iswc-text, currentColor); }
 
 .handle { cursor: grab; outline: none; }
-.handle .dot { fill: var(--iswc-bg, #fff); stroke: var(--iswc-dial-range); stroke-width: 2.5; transition: r .12s; }
+.handle .dot { fill: var(--iswc-bg, oklch(from var(--iswc-color-neutral) 1 0 0)); stroke: var(--iswc-dial-range); stroke-width: 2.5; transition: r .12s; }
 .handle:hover .dot, .handle:focus-visible .dot, :host([data-arrastrando]) .handle .dot { r: 7; }
 .handle .halo { fill: var(--iswc-dial-range); opacity: 0; transition: opacity .12s; }
 .handle:hover .halo, .handle:focus-visible .halo { opacity: 0.25; }
@@ -86,7 +86,7 @@
      texto, el fondo elevado. Asi el globo se lee igual en oscuro y en claro. */
   background: var(--iswc-tooltip-bg, var(--iswc-text)); color: var(--iswc-tooltip-fg, var(--iswc-bg-elev));
   font-size: max(0.75rem, 0.75em); font-weight: 600; white-space: nowrap; pointer-events: none;
-  box-shadow: var(--iswc-shadow, 0 .3em 1em rgb(0 0 0 / 30%));
+  box-shadow: var(--iswc-shadow, 0 .3em 1em oklch(from var(--iswc-color-neutral) 0 0 0 / 30%));
   &[data-lado="abajo"] { translate: -50% 0.9em; }
 }
 

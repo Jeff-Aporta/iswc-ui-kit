@@ -1,6 +1,9 @@
+@use 'mixins' as *;
 /* <iswc-details> — disclosure colapsable. */
 
 :host {
+  /* Papel: el panel va en el contexto del tema real (con panda, oscuro como las cards). */
+  @include papel;
   --iswc-details-spacing: var(--iswc-space-m, 0.75em);
   --iswc-details-show-duration: 180ms;
   --iswc-details-hide-duration: 160ms;

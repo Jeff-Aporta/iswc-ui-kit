@@ -101,7 +101,7 @@
   padding: .25em;
   display: flex; flex-direction: column;
   min-width: 10em;
-  box-shadow: 0 1.125em 2.75em rgba(0,0,0,.26);
+  box-shadow: 0 1.125em 2.75em oklch(from var(--iswc-color-neutral) 0 0 0 / 26%);
 
   .opt {
     font: inherit;

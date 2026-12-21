@@ -93,7 +93,7 @@
 }
 
 :host([variant="accent"]) {
-  background: linear-gradient(var(--iswc-accent-bg, rgb(30 144 255 / 12%)) 0 0), var(--iswc-paper-fill, transparent);
+  background: linear-gradient(var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.652 0.1901 253.2 / 12%)) 0 0), var(--iswc-paper-fill, transparent);
   border: 0;
   box-shadow: inset .1875em 0 0 var(--iswc-accent);
 }

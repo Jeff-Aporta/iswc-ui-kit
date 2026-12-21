@@ -54,7 +54,7 @@
 
 /* La seleccionada se marca con el realce (fondo y texto), no con un icono. */
 :host([selected]) {
-.option { background: var(--iswc-accent-bg, rgb(224 49 49 / 12%)); color: var(--iswc-brand-text, var(--iswc-color-brand-stronger)); }
+.option { background: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%)); color: var(--iswc-brand-text, var(--iswc-color-brand-stronger)); }
 .description { color: inherit; opacity: 0.75; }
 }
 

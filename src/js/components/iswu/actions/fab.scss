@@ -55,13 +55,13 @@
   font-weight: 500;
   line-height: 1;
   overflow: hidden;
-  --iswc-fab-shadow: 0 .25em .5em rgb(0 0 0 / 0.18), 0 .5em 1.5em rgb(0 0 0 / 0.12);
+  --iswc-fab-shadow: 0 .25em .5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%), 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 12%);
   box-shadow: var(--iswc-fab-shadow);
   transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
 }
 .fab:hover::part(button) {
   transform: translateY(-.125em);
-  box-shadow: 0 .375em .75em rgba(0, 0, 0, 0.22), 0 .75em 2em rgba(0, 0, 0, 0.16);
+  box-shadow: 0 .375em .75em oklch(from var(--iswc-color-neutral) 0 0 0 / 22%), 0 .75em 2em oklch(from var(--iswc-color-neutral) 0 0 0 / 16%);
 }
 .fab:active::part(button) {
   transform: translateY(0);

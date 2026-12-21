@@ -7,7 +7,7 @@
   @include papel;
   /* La paleta usa un radio mayor y una sombra más difusa que el popover base. */
   --iswc-popover-radius: var(--iswc-radius);
-  --iswc-popover-shadow: 0 1.875em 5em rgba(0, 0, 0, .42);
+  --iswc-popover-shadow: 0 1.875em 5em oklch(from var(--iswc-color-neutral) 0 0 0 / 42%);
   display: contents;
 }
 

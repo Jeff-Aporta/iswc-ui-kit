@@ -10,7 +10,7 @@
   /* Tope del ancho del panel (15.625em = 250px con la letra del kit). */
   --iswc-select-panel-max-width: 15.625em;
   /* Realce de la opción seleccionada (sin icono: el icono ocupaba sitio y cortaba el texto). */
-  --iswc-select-selected-bg: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+  --iswc-select-selected-bg: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
   --iswc-select-selected-text: var(--iswc-brand-text, var(--iswc-accent, inherit));
   /* Realce de la opción que tiene el foco del teclado (distinto del de la seleccionada). */
   --iswc-select-active-ring: var(--iswc-select-focus);
@@ -174,7 +174,7 @@
     background: var(--iswc-bg-elev);
     border: 1px solid var(--iswc-border);
     border-radius: var(--iswc-radius);
-    box-shadow: var(--iswc-shadow, 0 .5em 1.5em rgb(0 0 0 / 12%));
+    box-shadow: var(--iswc-shadow, 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 12%));
     color: var(--iswc-text, inherit);
   }
 

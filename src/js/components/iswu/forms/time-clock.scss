@@ -63,7 +63,7 @@
     padding: 0.1em 0.35em;
     border-radius: 999em;
     /* Fondo activo específico del meridiano (lo unit ya tienen el suyo vía :hover). */
-    &[data-active] { background: var(--iswc-accent-bg, rgb(224 49 49 / 12%)); }
+    &[data-active] { background: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%)); }
   }
 }
 

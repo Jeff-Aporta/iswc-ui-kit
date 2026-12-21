@@ -14,7 +14,7 @@
   padding: 0.35em;
   min-width: 12em;
   max-width: 22em;
-  box-shadow: var(--iswc-popover-shadow, var(--iswc-shadow, 0 1.125em 2.75em rgba(0, 0, 0, 0.26))), 0 0 0 .0625em color-mix(in srgb, var(--iswc-text) 4%, transparent) inset;
+  box-shadow: var(--iswc-popover-shadow, var(--iswc-shadow, 0 1.125em 2.75em oklch(from var(--iswc-color-neutral) 0 0 0 / 26%))), 0 0 0 .0625em color-mix(in srgb, var(--iswc-text) 4%, transparent) inset;
   /* El UA aplica a <dialog>: position:absolute, inset-inline 0, width:fit-content
      y margin:auto. Con solo `left`/`top` desde JS, el `right:0` heredado y el
      margin auto RE-CENTRAN el panel y nunca aparece en el cursor. Hay que

@@ -138,7 +138,7 @@
      segun el fondo caia justo en el borde y dejaba el texto en 1.78:1, asi que
      ahora es un negro estable: sobre cualquier acento de la paleta (L >= 0.19)
      da mas de 4.5:1. */
-  color: oklch(0.1 0 0);
+  color: oklch(from var(--iswc-color-neutral) 0.1 0 0);
   background: var(--iswc-cash-accent);
   border: 0.0625em solid var(--iswc-cash-accent);
   border-radius: var(--iswc-cash-radius);
@@ -163,11 +163,11 @@
 :host(:state(difference)) .aviso {
   // En claro el aviso va sobre el fondo de pagina: el tono puro se queda en 2:1,
   // asi que se oscurece (en oscuro el tono puro ya da 9:1).
-  color: light-dark(color-mix(in srgb, var(--iswc-cash-warn) 55%, black), var(--iswc-cash-warn));
+  color: light-dark(color-mix(in srgb, var(--iswc-cash-warn) 55%, oklch(from var(--iswc-color-neutral) 0 0 0)), var(--iswc-cash-warn));
 }
 
 :host(:state(closed)) .aviso {
-  color: light-dark(color-mix(in srgb, var(--iswc-cash-ok) 55%, black), var(--iswc-cash-ok));
+  color: light-dark(color-mix(in srgb, var(--iswc-cash-ok) 55%, oklch(from var(--iswc-color-neutral) 0 0 0)), var(--iswc-cash-ok));
 }
 
 :host(:state(closed)) .base {

@@ -9,8 +9,8 @@
   --iswc-fiscal-radius: var(--iswc-radius-sm);
   --iswc-fiscal-accent: var(--iswc-accent);
   --iswc-fiscal-danger: var(--iswc-danger-text, var(--iswc-text));
-  --iswc-fiscal-print-bg: var(--iswc-bg, #ffffff);
-  --iswc-fiscal-print-text: var(--iswc-text, #101010);
+  --iswc-fiscal-print-bg: var(--iswc-bg, oklch(from var(--iswc-color-neutral) 1 0 0));
+  --iswc-fiscal-print-text: var(--iswc-text, oklch(from var(--iswc-color-neutral) 0.173 0 0));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;

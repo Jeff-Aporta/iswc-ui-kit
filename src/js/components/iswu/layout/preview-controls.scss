@@ -129,7 +129,7 @@
 /* Opción placeholder (Phase W30): gris neutral, indica que el componente
    no quema default. Aplica tanto dentro del iswc-select como en chips
    auxiliares que dibujemos en el shadow. */
-.opt-placeholder { color: #888; font-style: italic; opacity: 0.85; }
+.opt-placeholder { color: oklch(from var(--iswc-color-neutral) 0.6268 0 0); font-style: italic; opacity: 0.85; }
 .fila .control-wrap iswc-switch { --iswc-switch-height: 0.9em; --iswc-switch-width: calc(0.9em * 1.75); min-inline-size: .875em; min-block-size: .875em; }
 /* Alto en el part(base); el host no clippea el borde inferior. */
 .fila iswc-input,

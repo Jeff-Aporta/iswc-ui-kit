@@ -1,6 +1,6 @@
 /* <iswc-tab-group>, <iswc-tab>, <iswc-tab-panel>. */
 
-:host { --iswc-tab-group-track-color: var(--iswc-border, rgba(255, 255, 255, 0.2)); --iswc-tab-group-indicator-color: var(--iswc-color-brand); --iswc-tab-group-track-width: 2px; display: block; font-family: var(--iswc-font-family, inherit); }
+:host { --iswc-tab-group-track-color: var(--iswc-border, oklch(from var(--iswc-color-neutral) 1 0 0 / 20%)); --iswc-tab-group-indicator-color: var(--iswc-color-brand); --iswc-tab-group-track-width: 2px; display: block; font-family: var(--iswc-font-family, inherit); }
 .tg { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--iswc-tab-group-gap, 0.5em); }
 
 :host([size="sm"]) {
@@ -105,7 +105,7 @@
     opacity: 0.6;
     transition: opacity 120ms ease, background 120ms ease;
 
-    &:hover { opacity: 1; background: var(--iswc-bg-elev, rgba(255, 255, 255, 0.1)); }
+    &:hover { opacity: 1; background: var(--iswc-bg-elev, oklch(from var(--iswc-color-neutral) 1 0 0 / 10%)); }
     &[hidden] { display: none; }
   }
 }

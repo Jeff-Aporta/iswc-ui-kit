@@ -27,7 +27,7 @@
       color-mix(in srgb, var(--iswc-bg-elev) 96%, transparent),
       color-mix(in srgb, var(--iswc-bg-elev) 80%, transparent));
   backdrop-filter: blur(1em);
-  box-shadow: 0 1.125em 3.125em rgba(0,0,0,.32);
+  box-shadow: 0 1.125em 3.125em oklch(from var(--iswc-color-neutral) 0 0 0 / 32%);
 }
 
 :host(iswc-dock[position="top"]) .root { align-items: start; }
@@ -63,7 +63,7 @@
     border: 1px solid var(--iswc-border);
     color: var(--iswc-text);
     font-size: 1.15em;
-    box-shadow: 0 .2174em .7609em rgba(0,0,0,.18);
+    box-shadow: 0 .2174em .7609em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
     transition: background-color 120ms ease, color 120ms ease;
   }
 

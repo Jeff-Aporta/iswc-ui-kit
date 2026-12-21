@@ -5,6 +5,8 @@
 //   W-COLOR-02  cada componente visual publica los tokens estándar (el mixin `variantes` del núcleo)
 //   W-COLOR-03  el color por defecto sale del catálogo (brand), con la excepción documentada del divisor
 //   W-COLOR-04  las colisiones de semántica están resueltas: el escalón usa `style`, el divisor `color-role`
+//   W-COLOR-05  ningún color quemado en el SCSS: todo es variación `oklch(from …)` de la paleta (estándar del kit,
+//               agents/scripts/colores-derivados.mjs en is-webcomponents; `--fix` convierte al mismo color)
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
@@ -80,7 +82,42 @@ function ficherosDe(carpeta: string): string[] {
   return salida;
 }
 
+/** Literales quemados de un SCSS (espejo de `quemados()` de colores-derivados.mjs del kit). */
+function quemados(texto: string): string[] {
+  const limpio = texto.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' ')).replace(/(^|[^:])\/\/[^\n]*/g, (m, p) => p + ' '.repeat(m.length - p.length));
+  const nombres = 'white|black|red|green|blue|gray|grey|yellow|orange|purple|pink|silver|navy|teal|maroon|olive|lime|aqua|fuchsia';
+  const literal = new RegExp(String.raw`#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!\s*from\b)[^()]*\)|(?<![-\w$@.'"=])(?:${nombres})(?![-\w(])`, 'g');
+  const out: string[] = [];
+  limpio.split('\n').forEach((linea, i) => {
+    if (/^\s*--iswc-color-(success|warning|danger|info|error|neutral)\s*:/.test(linea)) return;
+    if (/(^|[\s;{])(-webkit-)?mask(-image|-border|-box-image)?\s*:/.test(linea) || /^\s*@supports\b/.test(linea)) return;
+    for (const m of linea.matchAll(literal)) {
+      if (m[0].startsWith('#') && ![4, 5, 7, 9].includes(m[0].length)) continue;
+      out.push(`${i + 1}: ${m[0]}`);
+    }
+  });
+  return out;
+}
+
 export default definirPruebas([
+  {
+    nombre: 'W-COLOR-05 ningun color quemado en el SCSS: todo sale de la paleta con oklch(from …)',
+    categoria: 'how',
+    correr({ expect }) {
+      const malos: string[] = [];
+      const visitar = (dir: string) => {
+        for (const e of Deno.readDirSync(dir)) {
+          const ruta = join(dir, e.name);
+          if (e.isDirectory) { if (!/^(node_modules|vendor|\.cache)$/.test(e.name)) visitar(ruta); }
+          else if (e.name.endsWith('.scss')) for (const q of quemados(readFileSync(ruta, 'utf8'))) malos.push(`${ruta.slice(RAIZ.length + 1)}:${q}`);
+        }
+      };
+      visitar(join(RAIZ, 'src'));
+      expect('el SCSS no tiene hex, rgb() ni white/black fijos', malos.length === 0, malos.slice(0, 8).join('; '));
+      expect('el guardian detecta un quemado', quemados('a { color: #fff; box-shadow: 0 0 1px rgb(0 0 0 / 5%); }').length === 2, 'no detecta');
+      expect('el guardian respeta mascaras y relativos', quemados('a { mask: linear-gradient(black, transparent); color: rgb(from var(--x) r g b / 5%); }').length === 0, 'falso positivo');
+    },
+  },
   {
     nombre: 'W-COLOR-01 el color tiene una sola fuente: el catalogo del nucleo',
     categoria: 'what',

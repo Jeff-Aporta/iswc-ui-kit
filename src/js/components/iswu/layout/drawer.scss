@@ -9,7 +9,7 @@
   --iswc-drawer-spacing: var(--iswc-space-l, 1em);
   /* modal-chrome.css lee --spacing; sin alias el chrome interno queda sin padding. */
   --spacing: var(--iswc-drawer-spacing);
-  --iswc-drawer-backdrop-color: var(--iswc-backdrop-color, rgb(0 0 0 / 55%));
+  --iswc-drawer-backdrop-color: var(--iswc-backdrop-color, oklch(from var(--iswc-color-neutral) 0 0 0 / 55%));
   --iswc-drawer-backdrop-blur: var(--iswc-backdrop-blur, 0.25em);
   --iswc-drawer-show-duration: 220ms;
   --iswc-drawer-hide-duration: 180ms;
@@ -18,7 +18,7 @@
 
   /* Esquinas rectas por defecto: el cajón es una hoja que toca el borde; `--iswc-drawer-radius` las redondea si una app lo pide. */
   --_radius: var(--iswc-drawer-radius, 0);
-  --_shadow: 0 -.5em 1.5em rgba(0, 0, 0, 0.18), .5em 0 1.5em rgba(0, 0, 0, 0.18);
+  --_shadow: 0 -.5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%), .5em 0 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
 
   position: fixed;
   inset: 0;
@@ -55,13 +55,13 @@
 }
 
 :host([placement="start"]) {
-  --_shadow: .5em 0 1.5em rgba(0, 0, 0, 0.18);
+  --_shadow: .5em 0 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
 
 .drawer { inset-inline-start: 0; inset-inline-end: auto; border-start-end-radius: var(--_radius); border-end-end-radius: var(--_radius); }
 }
 
 :host([placement="end"]) {
-  --_shadow: -.5em 0 1.5em rgba(0, 0, 0, 0.18);
+  --_shadow: -.5em 0 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
 
 .drawer { inset-inline-end: 0; inset-inline-start: auto; border-start-start-radius: var(--_radius); border-end-start-radius: var(--_radius); }
 }
@@ -73,13 +73,13 @@
 }
 
 :host([placement="top"]) {
-  --_shadow: 0 .5em 1.5em rgba(0, 0, 0, 0.18);
+  --_shadow: 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
 
 .drawer { inset-block-start: 0; inset-block-end: auto; border-end-start-radius: var(--_radius); border-end-end-radius: var(--_radius); }
 }
 
 :host([placement="bottom"]) {
-  --_shadow: 0 -.5em 1.5em rgba(0, 0, 0, 0.18);
+  --_shadow: 0 -.5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%);
 
 .drawer { inset-block-end: 0; inset-block-start: auto; border-start-start-radius: var(--_radius); border-start-end-radius: var(--_radius); }
 }
@@ -115,7 +115,7 @@
 .resize-handle[hidden] { display: none; }
 
 .resize-handle:hover,
-:host([data-resizing]) .resize-handle { background: var(--iswc-brand-soft, rgb(0 0 0 / 8%)); }
+:host([data-resizing]) .resize-handle { background: var(--iswc-brand-soft, oklch(from var(--iswc-color-neutral) 0 0 0 / 8%)); }
 
 .resize-handle:focus-visible {
   outline: 0.15em solid var(--iswc-focus, var(--iswc-color-contrast, currentColor));

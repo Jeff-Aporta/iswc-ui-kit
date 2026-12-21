@@ -33,7 +33,7 @@
 }
 
 :host([paper]) .img::part(image) {
-  background: var(--iswc-figure-paper, #fff);
+  background: var(--iswc-figure-paper, oklch(from var(--iswc-color-neutral) 1 0 0));
 }
 
 .caption { font-size: 0.82em; line-height: 1.45; color: var(--iswc-text-dim); text-align: center; overflow-wrap: anywhere; }

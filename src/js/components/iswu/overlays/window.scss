@@ -8,7 +8,7 @@
   /* La sombra propia de la ventana: más profunda que la del popover base. */
   --iswc-popover-shadow:
     0 0 0 .0625em color-mix(in srgb, var(--iswc-text) 4%, transparent) inset,
-    0 1.625em 3.75em rgba(0, 0, 0, .36);
+    0 1.625em 3.75em oklch(from var(--iswc-color-neutral) 0 0 0 / 36%);
   position: absolute;
   inset-inline-start: 50%;
   inset-block-start: 12%;

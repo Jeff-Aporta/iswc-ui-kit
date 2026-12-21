@@ -3,7 +3,7 @@
 :host {
   @include variantes(iswc-badge);
   --iswc-badge-pulse-color: var(--iswc-accent);
-  --_bg: var(--iswc-brand-soft, rgb(224 49 49 / 18%));
+  --_bg: var(--iswc-brand-soft, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 18%));
   --_border: var(--iswc-accent);
   --_text: var(--iswc-brand-text);
   --_on: #{bg2font(var(--_border))};
@@ -47,7 +47,7 @@
 }
 
 :host([color="brand"]) {
-  --_bg: var(--iswc-brand-soft, rgb(224 49 49 / 18%));
+  --_bg: var(--iswc-brand-soft, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 18%));
   --_border: var(--iswc-accent);
   --_text: var(--iswc-brand-text);
   --iswc-badge-pulse-color: var(--iswc-accent);
@@ -75,14 +75,14 @@
 }
 
 :host([color="success"]) {
-  --_bg: var(--iswc-success-soft, rgb(64 192 87 / 18%));
+  --_bg: var(--iswc-success-soft, oklch(from var(--iswc-color-neutral) 0.7146 0.1835 146.4 / 18%));
   --_border: var(--iswc-color-success);
   --_text: var(--iswc-success-text);
   --iswc-badge-pulse-color: var(--iswc-color-success);
 }
 
 :host([color="warning"]) {
-  --_bg: var(--iswc-warning-soft, rgb(245 159 0 / 18%));
+  --_bg: var(--iswc-warning-soft, oklch(from var(--iswc-color-neutral) 0.7702 0.1658 71 / 18%));
   --_border: var(--iswc-color-warning);
   --_text: var(--iswc-warning-text);
   --iswc-badge-pulse-color: var(--iswc-color-warning);
@@ -90,7 +90,7 @@
 
 :host([color="danger"]),
 :host([color="error"]) {
-  --_bg: var(--iswc-danger-soft, rgb(250 82 82 / 28%));
+  --_bg: var(--iswc-danger-soft, oklch(from var(--iswc-color-neutral) 0.6706 0.2045 24.5 / 28%));
   --_border: var(--iswc-color-danger);
   --_text: var(--iswc-danger-text);
   --iswc-badge-pulse-color: var(--iswc-color-danger);

@@ -9,8 +9,8 @@
   --iswc-ticket-muted: var(--iswc-text-soft);
   --iswc-ticket-radius: var(--iswc-radius-sm);
   --iswc-ticket-accent: var(--iswc-accent);
-  --iswc-ticket-print-bg: var(--iswc-ticket-paper-bg, #ffffff);
-  --iswc-ticket-print-text: var(--iswc-ticket-paper-text, #000000);
+  --iswc-ticket-print-bg: var(--iswc-ticket-paper-bg, oklch(from var(--iswc-color-neutral) 1 0 0));
+  --iswc-ticket-print-text: var(--iswc-ticket-paper-text, oklch(from var(--iswc-color-neutral) 0 0 0));
   display: block;
   inline-size: 100%;
   max-inline-size: 32em;

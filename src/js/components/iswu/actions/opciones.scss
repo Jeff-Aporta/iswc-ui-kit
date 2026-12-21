@@ -13,12 +13,12 @@
   --iswc-opciones-option-padding: 0.5em 0.75em;
   --iswc-opciones-option-gap: 0.75em;
   --iswc-opciones-option-hover: var(--iswc-control-bg-hover);
-  --iswc-opciones-backdrop-color: var(--iswc-backdrop-color, rgb(0 0 0 / 55%));
+  --iswc-opciones-backdrop-color: var(--iswc-backdrop-color, oklch(from var(--iswc-color-neutral) 0 0 0 / 55%));
   --iswc-opciones-backdrop-blur: var(--iswc-backdrop-blur, 0.25em);
   --_bg: var(--iswc-bg, Canvas);
   --_text: var(--iswc-text, CanvasText);
   --_border: var(--iswc-border, color-mix(in srgb, currentColor 14%, transparent));
-  --_shadow: var(--iswc-shadow, 0 0.5em 1.5em rgb(0 0 0 / 25%));
+  --_shadow: var(--iswc-shadow, 0 0.5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 25%));
 
   display: inline-block;
   font-family: var(--iswc-font-family, inherit);

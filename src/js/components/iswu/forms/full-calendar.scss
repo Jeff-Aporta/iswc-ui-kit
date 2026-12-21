@@ -63,7 +63,7 @@
     text-align: left;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     background: var(--c, var(--iswc-accent));
-    color: white;
+    color: oklch(from var(--iswc-color-neutral) 1 0 0);
     border: 0;
     cursor: pointer;
 
@@ -109,7 +109,7 @@
 /* Pastilla de evento: misma forma en month (inline) y week/day (bloque). */
 :is(.ev, .ev-block) {
   background: var(--c, var(--iswc-accent));
-  color: white;
+  color: oklch(from var(--iswc-color-neutral) 1 0 0);
   border: 0;
   font-family: inherit;
   text-align: left;

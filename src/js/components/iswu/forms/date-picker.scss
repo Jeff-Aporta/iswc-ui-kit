@@ -162,7 +162,7 @@
      * seleccionar. El extremo móvil redondea su lado y lleva anillo. */
     &[data-in-range],
     &[data-in-preview] {
-      background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+      background: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
       border-radius: 0;
     }
 
@@ -230,7 +230,7 @@
         top: 50%;
         translate: 0 -50%;
         block-size: min(var(--iswc-dp-band-h), 62%);
-        background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+        background: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
         z-index: -1;
       }
     }

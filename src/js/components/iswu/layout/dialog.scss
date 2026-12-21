@@ -10,13 +10,13 @@
   /* modal-chrome.css lee --spacing; sin este alias header/body/footer quedan sin padding. */
   --spacing: var(--iswc-dialog-spacing);
   /* Por defecto todo modal lleva velo: oscuro + blur (basic). */
-  --iswc-dialog-backdrop-color: var(--iswc-backdrop-color, rgb(0 0 0 / 55%));
+  --iswc-dialog-backdrop-color: var(--iswc-backdrop-color, oklch(from var(--iswc-color-neutral) 0 0 0 / 55%));
   --iswc-dialog-backdrop-blur: var(--iswc-backdrop-blur, 0.25em);
   --iswc-dialog-show-duration: 200ms;
   --iswc-dialog-hide-duration: 160ms;
 
   --_radius: calc(var(--iswc-radius));
-  --_shadow: 0 1.5em 3.5em -1em rgba(0, 0, 0, 0.4), 0 .25em .875em rgba(0, 0, 0, 0.12);
+  --_shadow: 0 1.5em 3.5em -1em oklch(from var(--iswc-color-neutral) 0 0 0 / 40%), 0 .25em .875em oklch(from var(--iswc-color-neutral) 0 0 0 / 12%);
 
   position: fixed;
   inset: 0;

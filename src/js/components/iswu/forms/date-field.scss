@@ -67,7 +67,7 @@
 
     /* :focus cubre el caso programático (selection), :focus-visible el del teclado. */
     &:is(:focus, :focus-visible) {
-      background: var(--iswc-accent-bg, rgb(224 49 49 / 12%));
+      background: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
       color: var(--iswc-accent);
     }
 

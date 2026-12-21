@@ -38,7 +38,7 @@
   background: var(--iswc-bg-elev);
   color: var(--iswc-text);
   border: 1px solid var(--iswc-border);
-  box-shadow: var(--iswc-popover-shadow, var(--iswc-shadow, 0 .5em 1.5em rgba(0, 0, 0, 0.3)));
+  box-shadow: var(--iswc-popover-shadow, var(--iswc-shadow, 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 30%)));
   box-sizing: border-box;
 }
 .menu ::slotted(:is(h1, h2, h3, h4, h5, h6)) {

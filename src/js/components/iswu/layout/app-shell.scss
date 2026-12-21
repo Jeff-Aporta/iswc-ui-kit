@@ -7,17 +7,17 @@
      cada una deriva su color de letra (bg2font) y lo hereda lo que va en sus slots. */
   @include m.superficie(var(--iswc-shell-bg));
   --iswc-shell-height: 100dvh;
-  --iswc-shell-bg: var(--iswc-bg-page, var(--iswc-bg, #0c1118));
+  --iswc-shell-bg: var(--iswc-bg-page, var(--iswc-bg, oklch(from var(--iswc-color-neutral) 0.1759 0.0166 256.8)));
   --iswc-shell-text: var(--iswc-surface-text);
-  --iswc-shell-bar-bg: var(--iswc-bg, #0c1118);
-  --iswc-shell-bar-border: var(--iswc-border, rgb(127 127 127 / 25%));
-  --iswc-shell-bar-shadow: 0 .375em 1.125em -.75em rgb(0 0 0 / 45%);
+  --iswc-shell-bar-bg: var(--iswc-bg, oklch(from var(--iswc-color-neutral) 0.1759 0.0166 256.8));
+  --iswc-shell-bar-border: var(--iswc-border, oklch(from var(--iswc-color-neutral) 0.5965 0 0 / 25%));
+  --iswc-shell-bar-shadow: 0 .375em 1.125em -.75em oklch(from var(--iswc-color-neutral) 0 0 0 / 45%);
   --iswc-shell-bar-z: 20;
   --iswc-shell-bar-gap: 0.5em;
   --iswc-shell-bar-min-height: 2.6em;
   --iswc-shell-pad-inline: clamp(0.6em, 2vw, 1.15em);
   --iswc-shell-sidebar-width: 16em;
-  --iswc-shell-sidebar-border: var(--iswc-border, rgb(127 127 127 / 25%));
+  --iswc-shell-sidebar-border: var(--iswc-border, oklch(from var(--iswc-color-neutral) 0.5965 0 0 / 25%));
   --iswc-shell-font: var(--iswc-sans, inherit);
 
   display: flex;

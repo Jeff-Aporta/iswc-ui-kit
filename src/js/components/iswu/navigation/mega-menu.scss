@@ -35,7 +35,7 @@ iswc-button.trigger {
   background: var(--iswc-bg-elev);
   padding: 1.25em 1.5em;
   margin: 0;
-  box-shadow: 0 1.875em 5em rgb(0 0 0 / 42%), 0 0 0 .0625em color-mix(in srgb, var(--iswc-text) 4%, transparent) inset;
+  box-shadow: 0 1.875em 5em oklch(from var(--iswc-color-neutral) 0 0 0 / 42%), 0 0 0 .0625em color-mix(in srgb, var(--iswc-text) 4%, transparent) inset;
   color: var(--iswc-text);
   /* El ancho y el alto que fija el motor del kit (el panel se recorta a lo que cabe en la ventana
      y hace scroll interno). `box-sizing: border-box` para que el ancho pedido incluya el padding:

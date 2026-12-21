@@ -55,7 +55,7 @@
   block-size: var(--iswc-slider-thumb-size);
   border-radius: 999em;
   background: var(--iswc-slider-thumb-bg);
-  box-shadow: 0 0 0 .125em var(--iswc-bg-elev), 0 .0625em .1875em rgb(0 0 0 / 25%);
+  box-shadow: 0 0 0 .125em var(--iswc-bg-elev), 0 .0625em .1875em oklch(from var(--iswc-color-neutral) 0 0 0 / 25%);
   cursor: grab;
   outline: none;
   transition: box-shadow 120ms ease;
@@ -98,7 +98,7 @@
   &::after {
     inset: -.125em -.2em -.06em;
     background: var(--iswc-bg-elev);
-    filter: drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%));
+    filter: drop-shadow(0 .0625em .1875em oklch(from var(--iswc-color-neutral) 0 0 0 / 25%));
   }
   &::before {
     inset: 0;
@@ -108,13 +108,13 @@
 
   &:hover::before {
     filter:
-      drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%))
+      drop-shadow(0 .0625em .1875em oklch(from var(--iswc-color-neutral) 0 0 0 / 25%))
       drop-shadow(0 0 .45em color-mix(in srgb, var(--iswc-slider-fill) 22%, transparent));
   }
 
   &:focus-visible::before {
     filter:
-      drop-shadow(0 .0625em .1875em rgb(0 0 0 / 25%))
+      drop-shadow(0 .0625em .1875em oklch(from var(--iswc-color-neutral) 0 0 0 / 25%))
       drop-shadow(0 0 .45em color-mix(in srgb, var(--iswc-slider-focus) 32%, transparent));
   }
 }
