@@ -8,7 +8,7 @@
 .display {
   cursor: text;
   border: 1px dashed transparent;
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition: none;
 
   &:hover:not(:focus-within) {
     border-color: var(--iswc-border);

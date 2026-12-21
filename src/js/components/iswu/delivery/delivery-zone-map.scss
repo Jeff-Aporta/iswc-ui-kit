@@ -47,7 +47,7 @@
   stroke: var(--iswc-zone-border);
   stroke-width: 0.125em;
   vector-effect: non-scaling-stroke;
-  transition: fill 120ms ease-in-out;
+  transition: none;
 
   &:hover {
     fill: var(--iswc-zone-accent);

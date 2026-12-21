@@ -58,8 +58,9 @@ slot { display: none; }
   color: oklch(from var(--iswc-color-neutral) 1 0 0);
   font-size: inherit;
   cursor: pointer;
-  transition: transform 220ms cubic-bezier(.2,.7,.3,1), opacity 220ms ease,
-              background-color 160ms ease;
+  transition: 
+      transform 220ms cubic-bezier(.2,.7,.3,1),
+      opacity 220ms ease;
 
   & iswc-icon { font-size: 2em; }
 
@@ -173,7 +174,7 @@ slot { display: none; }
   font-size: 1.15em;
   cursor: pointer;
   opacity: 0.92;
-  transition: opacity 120ms ease, background-color 120ms ease;
+  transition: opacity 120ms ease;
 
   &:hover { opacity: 1; background: oklch(from var(--iswc-color-neutral) 1 0 0 / 12%); }
   &:focus-visible { @include foco-visible(oklch(from var(--iswc-color-neutral) 1 0 0), 2px, 2px); }

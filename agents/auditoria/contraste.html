@@ -42,7 +42,8 @@ await new Promise((ok, ko) => { const s = document.createElement('script'); s.sr
 const H = document.documentElement, res = {};
 for (const pal of paletas) for (const [t, p] of [['dark', 0], ['light', 0], ['dark', 1], ['light', 1]]) {
   H.dataset.palette = pal; H.dataset.theme = t; p ? H.setAttribute('data-panda', '') : H.removeAttribute('data-panda');
-  await new Promise((r) => setTimeout(r, 500));
+  // Las letras tienen transición de color: medir tras asentarse (con 500 ms se medía el color del modo anterior).
+  await new Promise((r) => setTimeout(r, 1500));
   const r = await axe.run({ include: [main], exclude: [['[inert]']] }, { runOnly: ['color-contrast'], resultTypes: ['violations'] });
   for (const n of r.violations[0]?.nodes ?? []) {
     const nodo = document.querySelector(n.target[0]) ?? null;

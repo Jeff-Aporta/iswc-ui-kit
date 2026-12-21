@@ -39,7 +39,7 @@
     padding: 0;
     background: var(--iswc-carousel-indicator);
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    transition: transform 0.2s;
 
     &[aria-selected="true"] {
       background: var(--iswc-carousel-indicator-active);
@@ -63,7 +63,7 @@
   align-items: center;
   justify-content: center;
   z-index: 2;
-  transition: background 0.2s, transform 0.2s;
+  transition: transform 0.2s;
 
   &:hover {
     background: color-mix(in srgb, var(--iswc-carousel-control-bg) 70%, var(--iswc-carousel-control-text) 30%);

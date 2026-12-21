@@ -15,7 +15,7 @@
   border-radius: 0.875em;
   background: var(--iswc-bg-elev);
   box-shadow: var(--_sombra);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: box-shadow 0.25s ease;
 
   &.con-avatar { padding-inline-start: 3.125em; }
 
@@ -107,7 +107,7 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  transition: none;
 }
 
 .punto { width: 0.375em; height: 0.375em; border-radius: 50%; background: currentColor; }

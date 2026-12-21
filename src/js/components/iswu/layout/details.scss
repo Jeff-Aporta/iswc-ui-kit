@@ -39,7 +39,7 @@
   cursor: pointer;
   box-sizing: border-box;
   border-radius: inherit;
-  transition: background 140ms ease;
+  transition: none;
 
   &:hover:not([disabled]) { background: var(--_header-bg-hover); }
 

@@ -63,7 +63,7 @@
   @include reset-boton;
   inline-size: 100%; padding: 0; border: 0; border-radius: 0.25em; background: transparent;
   color: var(--iswc-text-dim, inherit); font-size: 0.7em; line-height: 1.1; cursor: pointer; opacity: 0.35;
-  transition: opacity .12s, background-color .12s;
+  transition: opacity .12s;
   &:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
   &:active { background: color-mix(in srgb, currentColor 22%, transparent); }
 }

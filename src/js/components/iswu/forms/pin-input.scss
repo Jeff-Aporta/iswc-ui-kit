@@ -43,7 +43,7 @@
   border: 1px solid var(--iswc-pin-border);
   border-radius: var(--iswc-radius-sm);
   outline: none;
-  transition: border-color 0.15s;
+  transition: none;
   caret-color: transparent;
 
   &:focus {

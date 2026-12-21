@@ -37,7 +37,7 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: none;
 
   &:hover { color: var(--iswc-app-nav-tab-hover); }
 

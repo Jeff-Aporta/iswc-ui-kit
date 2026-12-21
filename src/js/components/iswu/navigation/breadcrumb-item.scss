@@ -18,7 +18,7 @@ a.label {
   color: var(--iswc-link, inherit);
   text-decoration: none;
   border-radius: calc(var(--iswc-radius));
-  transition: color 120ms ease;
+  transition: none;
 
   &:hover { color: var(--iswc-link-hover, inherit); text-decoration: underline; }
   &:focus-visible {

@@ -63,7 +63,7 @@
   font-size: .875em;
   text-align: start;
   cursor: pointer;
-  transition: background .12s ease, border-color .12s ease;
+  transition: none;
 }
 
 .objetivo:hover {
@@ -105,7 +105,7 @@
   font-size: .75em;
   text-align: center;
   cursor: pointer;
-  transition: border-color .12s ease, background .12s ease;
+  transition: none;
 }
 
 .imagen:hover {

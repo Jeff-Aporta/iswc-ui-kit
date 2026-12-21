@@ -10,7 +10,7 @@
   border: 1px solid var(--iswc-border);
   border-radius: .75em;
   background: var(--iswc-bg-soft);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: box-shadow 0.15s;
 }
 
 :host(:not([variant='plain'])[data-linked]) .frame:hover,

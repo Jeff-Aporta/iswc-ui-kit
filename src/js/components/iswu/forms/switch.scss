@@ -55,7 +55,7 @@
     background: var(--iswc-switch-bg);
     border: 0.0625em solid var(--iswc-switch-border);
     border-radius: 999em;
-    transition: background-color 140ms ease, border-color 140ms ease;
+    transition: none;
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
@@ -76,7 +76,7 @@
     background: var(--iswc-switch-border);
     color: var(--iswc-switch-icon);
     transform: translate(0, -50%);
-    transition: transform 140ms ease, background-color 140ms ease, box-shadow 120ms ease;
+    transition: transform 140ms ease, box-shadow 120ms ease;
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;

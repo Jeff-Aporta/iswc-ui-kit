@@ -28,7 +28,7 @@
   min-width: 0;
   aspect-ratio: 1;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: none;
 }
 :host .trigger iswc-button.button::part(button):focus-visible {
   @include foco-visible(var(--iswc-focus, var(--iswc-focus-fallback)), 2px, var(--iswc-focus-offset));

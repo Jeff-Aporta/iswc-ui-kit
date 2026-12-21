@@ -59,8 +59,8 @@
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease,
-              color 160ms ease, transform 120ms ease;
+  transition: 
+      transform 120ms ease;
 
   /* el foco lo pone .iswc-focus-ring (core/focus-ring.scss) */
   &:hover {

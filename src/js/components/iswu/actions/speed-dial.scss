@@ -41,7 +41,7 @@ iswc-check-icon-button.trigger::part(button) {
   place-items: center;
   cursor: pointer;
   padding: 0;
-  transition: background 180ms ease, box-shadow 180ms ease;
+  transition: box-shadow 180ms ease;
 }
 
 .actions { @include columna-flex(.4em); position: relative; align-items: center; pointer-events: none; }

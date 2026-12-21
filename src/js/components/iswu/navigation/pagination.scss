@@ -82,7 +82,7 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: transform 0.15s;
 }
 
 .side[hidden] { display: none; }

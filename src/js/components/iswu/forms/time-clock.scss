@@ -251,7 +251,7 @@
     border-radius: var(--iswc-radius-sm);
     scroll-snap-align: center;
     color: var(--iswc-text-dim, inherit);
-    transition: background-color .12s, color .12s;
+    transition: none;
     @include reset-boton;
     font-variant-numeric: tabular-nums;
     text-align: center;

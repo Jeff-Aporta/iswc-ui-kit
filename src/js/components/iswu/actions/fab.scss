@@ -57,7 +57,7 @@
   overflow: hidden;
   --iswc-fab-shadow: 0 .25em .5em oklch(from var(--iswc-color-neutral) 0 0 0 / 18%), 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 12%);
   box-shadow: var(--iswc-fab-shadow);
-  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  transition: transform 0.15s, box-shadow 0.2s;
 }
 .fab:hover::part(button) {
   transform: translateY(-.125em);

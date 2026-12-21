@@ -21,7 +21,7 @@
       transparent .375em .75em);
   cursor: pointer;
   outline: 0;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: none;
 
   /* Estado "encima" se aplica desde JS con la clase .iswc-over (drag/drop),
    * :focus-visible lo aplica el navegador. Misma pinta para los dos. */

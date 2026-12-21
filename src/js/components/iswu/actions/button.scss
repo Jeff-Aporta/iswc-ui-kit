@@ -71,9 +71,6 @@
     -webkit-user-select: none;
     position: relative;
     transition:
-      background-color var(--iswc-button-transition-duration) ease,
-      border-color var(--iswc-button-transition-duration) ease,
-      color var(--iswc-button-transition-duration) ease,
       transform 60ms ease,
       box-shadow var(--iswc-button-transition-duration) ease;
     &:hover {
