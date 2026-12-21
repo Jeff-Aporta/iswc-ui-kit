@@ -3,18 +3,15 @@
 :host {
   --iswc-integration-catalog-bg: var(--iswc-bg);
   --iswc-integration-catalog-surface: var(--iswc-bg-elev);
-  --iswc-integration-catalog-text: var(--iswc-text);
-  --iswc-integration-catalog-muted: var(--iswc-text-soft);
   --iswc-integration-catalog-border: var(--iswc-control-border);
   --iswc-integration-catalog-control-bg: var(--iswc-control-bg);
-  --iswc-integration-catalog-control-text: var(--iswc-control-text);
   --iswc-integration-catalog-radius: var(--iswc-radius-sm);
   --iswc-integration-catalog-accent: var(--iswc-focus, var(--iswc-accent));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-integration-catalog-text);
+  color: var(--iswc-integration-catalog-text, var(--iswc-text));
 }
 
 .base {
@@ -38,7 +35,7 @@
 
 .conteo {
   font-size: 0.8125em;
-  color: var(--iswc-integration-catalog-muted);
+  color: var(--iswc-integration-catalog-muted, var(--iswc-text-soft));
 }
 
 .filtros {
@@ -58,7 +55,7 @@
 .filtro-etiqueta {
   font-size: 0.8125em;
   font-weight: 500;
-  color: var(--iswc-integration-catalog-muted);
+  color: var(--iswc-integration-catalog-muted, var(--iswc-text-soft));
 }
 
 .filtro-control {
@@ -67,7 +64,7 @@
   min-block-size: var(--iswc-control-height);
   padding: 0 0.5em;
   font: inherit;
-  color: var(--iswc-integration-catalog-control-text);
+  color: var(--iswc-integration-catalog-control-text, var(--iswc-control-text));
   background: var(--iswc-integration-catalog-control-bg);
   border: 0.0625em solid var(--iswc-integration-catalog-border);
   border-radius: var(--iswc-integration-catalog-radius);
@@ -84,7 +81,7 @@
   font: inherit;
   min-block-size: var(--iswc-control-height);
   padding: 0 0.75em;
-  color: var(--iswc-integration-catalog-text);
+  color: var(--iswc-integration-catalog-text, var(--iswc-text));
   background: transparent;
   border: 0.0625em solid var(--iswc-integration-catalog-border);
   border-radius: var(--iswc-integration-catalog-radius);
@@ -123,7 +120,7 @@
   padding: 0.15em 0.5em;
   border: 0.0625em solid var(--iswc-integration-catalog-border);
   border-radius: var(--iswc-integration-catalog-radius);
-  color: var(--iswc-integration-catalog-muted);
+  color: var(--iswc-integration-catalog-muted, var(--iswc-text-soft));
   white-space: nowrap;
 }
 
@@ -145,7 +142,7 @@
 .descripcion {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-integration-catalog-muted);
+  color: var(--iswc-integration-catalog-muted, var(--iswc-text-soft));
 }
 
 .datos {
@@ -161,7 +158,7 @@
 }
 
 .dato-etiqueta {
-  color: var(--iswc-integration-catalog-muted);
+  color: var(--iswc-integration-catalog-muted, var(--iswc-text-soft));
 }
 
 .dato-valor {
@@ -172,5 +169,5 @@
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-integration-catalog-muted);
+  color: var(--iswc-integration-catalog-muted, var(--iswc-text-soft));
 }

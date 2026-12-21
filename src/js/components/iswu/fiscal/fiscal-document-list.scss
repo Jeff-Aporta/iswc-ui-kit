@@ -3,17 +3,14 @@
 :host {
   --iswc-fiscal-list-bg: var(--iswc-bg);
   --iswc-fiscal-list-surface: var(--iswc-bg-elev);
-  --iswc-fiscal-list-text: var(--iswc-text);
-  --iswc-fiscal-list-muted: var(--iswc-text-soft);
   --iswc-fiscal-list-border: var(--iswc-border);
   --iswc-fiscal-list-radius: var(--iswc-radius-sm);
   --iswc-fiscal-list-accent: var(--iswc-accent);
-  --iswc-fiscal-list-danger: var(--iswc-danger-text, var(--iswc-text));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-fiscal-list-text);
+  color: var(--iswc-fiscal-list-text, var(--iswc-text));
 }
 
 .base {
@@ -43,7 +40,7 @@
 .resumen {
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-fiscal-list-muted);
+  color: var(--iswc-fiscal-list-muted, var(--iswc-text-soft));
 }
 
 .filtros {
@@ -65,7 +62,7 @@
 }
 
 .filtro-etiqueta {
-  color: var(--iswc-fiscal-list-muted);
+  color: var(--iswc-fiscal-list-muted, var(--iswc-text-soft));
 }
 
 .filtro-control {
@@ -73,7 +70,7 @@
   border: 0.0625em solid var(--iswc-fiscal-list-border);
   border-radius: var(--iswc-fiscal-list-radius);
   background: var(--iswc-fiscal-list-bg);
-  color: var(--iswc-fiscal-list-text);
+  color: var(--iswc-fiscal-list-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
 
@@ -88,7 +85,7 @@
   border: 0.0625em solid var(--iswc-fiscal-list-border);
   border-radius: var(--iswc-fiscal-list-radius);
   background: var(--iswc-fiscal-list-bg);
-  color: var(--iswc-fiscal-list-text);
+  color: var(--iswc-fiscal-list-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
   cursor: pointer;
@@ -116,7 +113,7 @@
 
   th {
     font-weight: 600;
-    color: var(--iswc-fiscal-list-muted);
+    color: var(--iswc-fiscal-list-muted, var(--iswc-text-soft));
   }
 }
 
@@ -155,8 +152,8 @@
 
 .pastilla[data-estado='anulado'],
 .pastilla[data-estado='cancelado'] {
-  border-color: var(--iswc-fiscal-list-danger);
-  color: var(--iswc-fiscal-list-danger);
+  border-color: var(--iswc-fiscal-list-danger, var(--iswc-danger-text, var(--iswc-text)));
+  color: var(--iswc-fiscal-list-danger, var(--iswc-danger-text, var(--iswc-text)));
 }
 
 .pie {
@@ -175,7 +172,7 @@
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-fiscal-list-muted);
+  color: var(--iswc-fiscal-list-muted, var(--iswc-text-soft));
   text-align: center;
 
   &[hidden] { @include oculto; }

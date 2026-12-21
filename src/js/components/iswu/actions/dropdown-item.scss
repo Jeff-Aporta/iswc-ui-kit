@@ -8,7 +8,6 @@
   --iswc-dropdown-item-radius: var(--iswc-radius-sm);
   --iswc-dropdown-item-padding: 0.45em 0.75em;
   --iswc-dropdown-item-gap: 0.5em;
-  --iswc-dropdown-item-text: var(--iswc-text);
   --iswc-dropdown-item-bg-hover: var(--iswc-control-bg-hover);
   --iswc-dropdown-item-danger: var(--iswc-color-danger);
   display: block;
@@ -30,7 +29,7 @@
   border: 0;
   border-radius: var(--iswc-dropdown-item-radius);
   background: transparent;
-  color: var(--iswc-dropdown-item-text);
+  color: var(--iswc-dropdown-item-text, var(--iswc-text));
   font: inherit;
   text-align: start;
   cursor: pointer;

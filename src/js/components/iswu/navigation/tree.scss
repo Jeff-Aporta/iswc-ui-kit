@@ -6,7 +6,6 @@
   --iswc-tree-row-padding-x: .5em;
   --iswc-tree-row-hover: color-mix(in srgb, var(--iswc-color-brand) 8%, transparent);
   --iswc-tree-row-selected-bg: color-mix(in srgb, var(--iswc-color-brand) 18%, transparent);
-  --iswc-tree-row-selected-text: var(--iswc-text);
   /* La guía de la jerarquía (la línea de los niveles) y el texto del árbol llevan la marca de la
      paleta: el árbol cambia con ella (como cualquier otra superficie de la página). */
   --iswc-tree-guide: color-mix(in srgb, var(--iswc-color-brand) 24%, transparent);
@@ -87,5 +86,5 @@
 
 :host([selected]) .row {
   background: var(--iswc-tree-row-selected-bg);
-  color: var(--iswc-tree-row-selected-text);
+  color: var(--iswc-tree-row-selected-text, var(--iswc-text));
 }

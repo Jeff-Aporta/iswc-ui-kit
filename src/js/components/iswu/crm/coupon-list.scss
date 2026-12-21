@@ -3,18 +3,14 @@
 :host {
   --iswc-coupon-list-bg: var(--iswc-bg);
   --iswc-coupon-list-surface: var(--iswc-bg-elev);
-  --iswc-coupon-list-text: var(--iswc-text);
-  --iswc-coupon-list-muted: var(--iswc-text-soft);
   --iswc-coupon-list-border: var(--iswc-border);
   --iswc-coupon-list-radius: var(--iswc-radius-sm);
   --iswc-coupon-list-accent: var(--iswc-accent);
-  --iswc-coupon-list-danger: var(--iswc-danger-text, var(--iswc-text));
-  --iswc-coupon-list-ok: var(--iswc-color-success, var(--iswc-text));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-coupon-list-text);
+  color: var(--iswc-coupon-list-text, var(--iswc-text));
 }
 
 .base {
@@ -44,7 +40,7 @@
 .resumen {
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
 }
 
 .filtros {
@@ -66,7 +62,7 @@
 }
 
 .filtro-etiqueta {
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
 }
 
 .filtro-control {
@@ -74,7 +70,7 @@
   border: 0.0625em solid var(--iswc-coupon-list-border);
   border-radius: var(--iswc-coupon-list-radius);
   background: var(--iswc-coupon-list-bg);
-  color: var(--iswc-coupon-list-text);
+  color: var(--iswc-coupon-list-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
 
@@ -89,7 +85,7 @@
   border: 0.0625em solid var(--iswc-coupon-list-border);
   border-radius: var(--iswc-coupon-list-radius);
   background: var(--iswc-coupon-list-bg);
-  color: var(--iswc-coupon-list-text);
+  color: var(--iswc-coupon-list-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
   cursor: pointer;
@@ -147,7 +143,7 @@
 
 .nombre {
   font-size: 0.875em;
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
 }
 
 .pastilla {
@@ -160,15 +156,15 @@
 }
 
 .pastilla[data-estado='activo'] {
-  border-color: var(--iswc-coupon-list-ok);
-  color: var(--iswc-coupon-list-ok);
+  border-color: var(--iswc-coupon-list-ok, var(--iswc-color-success, var(--iswc-text)));
+  color: var(--iswc-coupon-list-ok, var(--iswc-color-success, var(--iswc-text)));
 }
 
 .pastilla[data-estado='vencido'],
 .pastilla[data-estado='agotado'],
 .pastilla[data-estado='cancelado'] {
-  border-color: var(--iswc-coupon-list-danger);
-  color: var(--iswc-coupon-list-danger);
+  border-color: var(--iswc-coupon-list-danger, var(--iswc-danger-text, var(--iswc-text)));
+  color: var(--iswc-coupon-list-danger, var(--iswc-danger-text, var(--iswc-text)));
 }
 
 .datos {
@@ -185,7 +181,7 @@
 }
 
 .dato-etiqueta {
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
 }
 
 .dato-valor {
@@ -199,7 +195,7 @@
 }
 
 .canjes-titulo {
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
   cursor: pointer;
 }
 
@@ -220,18 +216,18 @@
 }
 
 .canje-estado {
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
 }
 
 .canjes-vacias {
   margin: 0.35em 0 0;
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
 }
 
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-coupon-list-muted);
+  color: var(--iswc-coupon-list-muted, var(--iswc-text-soft));
   text-align: center;
 
   &[hidden] { @include oculto; }

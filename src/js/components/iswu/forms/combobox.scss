@@ -4,7 +4,6 @@
   --iswc-combobox-border-radius: var(--iswc-radius-sm);
   --iswc-combobox-border: var(--iswc-control-border);
   --iswc-combobox-bg: var(--iswc-control-bg);
-  --iswc-combobox-text: var(--iswc-control-text);
   --iswc-combobox-focus: var(--iswc-focus, var(--iswc-color-brand));
   /* Tope del ancho del panel (15.625em = 250px con la letra del kit). */
   --iswc-combobox-panel-max-width: 15.625em;
@@ -56,7 +55,7 @@
     background: var(--iswc-combobox-bg);
     border: 1px solid var(--iswc-combobox-border);
     border-radius: var(--iswc-combobox-border-radius);
-    color: var(--iswc-combobox-text);
+    color: var(--iswc-combobox-text, var(--iswc-control-text));
     &:focus-within {
       outline: 2px solid var(--iswc-combobox-focus);
       outline-offset: 1px;

@@ -3,8 +3,6 @@
 :host {
   --iswc-kds-bg: var(--iswc-bg);
   --iswc-kds-surface: var(--iswc-bg-elev);
-  --iswc-kds-text: var(--iswc-text);
-  --iswc-kds-muted: var(--iswc-text-soft);
   --iswc-kds-border: var(--iswc-border);
   --iswc-kds-radius: var(--iswc-radius-sm);
   --iswc-kds-accent: var(--iswc-accent);
@@ -14,7 +12,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-kds-text);
+  color: var(--iswc-kds-text, var(--iswc-text));
 }
 
 .base {
@@ -72,7 +70,7 @@
   padding: 0.1em 0.4em;
   border-radius: 999em;
   background: var(--iswc-control-bg);
-  color: var(--iswc-kds-muted);
+  color: var(--iswc-kds-muted, var(--iswc-text-soft));
   font-size: 0.8em;
   font-variant-numeric: tabular-nums;
 }
@@ -83,7 +81,7 @@
   border: 0.0625em solid var(--iswc-kds-border);
   border-radius: var(--iswc-kds-radius);
   background: var(--iswc-control-bg);
-  color: var(--iswc-kds-text);
+  color: var(--iswc-kds-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.8em;
   cursor: pointer;
@@ -128,7 +126,7 @@
 .channel,
 .guest {
   font-size: 0.8em;
-  color: var(--iswc-kds-muted);
+  color: var(--iswc-kds-muted, var(--iswc-text-soft));
 }
 
 .stopwatch {
@@ -141,7 +139,7 @@
   padding: 0.05em 0.4em;
   border-radius: 999em;
   background: var(--iswc-warning-soft, var(--iswc-control-bg));
-  color: var(--iswc-warning-text, var(--iswc-kds-text));
+  color: var(--iswc-warning-text, var(--iswc-kds-text, var(--iswc-text)));
   font-size: 0.75em;
 }
 
@@ -170,7 +168,7 @@
 
 .item-quantity {
   font-variant-numeric: tabular-nums;
-  color: var(--iswc-kds-muted);
+  color: var(--iswc-kds-muted, var(--iswc-text-soft));
 }
 
 .item-name {
@@ -181,7 +179,7 @@
   flex: 1 0 100%;
   font-size: 0.85em;
   font-style: italic;
-  color: var(--iswc-kds-muted);
+  color: var(--iswc-kds-muted, var(--iswc-text-soft));
 }
 
 .actions {
@@ -195,7 +193,7 @@
   border: 0.0625em solid var(--iswc-kds-success);
   border-radius: var(--iswc-kds-radius);
   background: var(--iswc-control-bg);
-  color: var(--iswc-kds-text);
+  color: var(--iswc-kds-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -207,7 +205,7 @@
 
 .empty {
   font-size: 0.875em;
-  color: var(--iswc-kds-muted);
+  color: var(--iswc-kds-muted, var(--iswc-text-soft));
   text-align: center;
 
   &[hidden] { @include oculto; }

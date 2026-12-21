@@ -3,8 +3,6 @@
 :host {
   --iswc-customer-bg: var(--iswc-bg);
   --iswc-customer-surface: var(--iswc-bg-elev);
-  --iswc-customer-text: var(--iswc-text);
-  --iswc-customer-muted: var(--iswc-text-soft);
   --iswc-customer-border: var(--iswc-border);
   --iswc-customer-radius: var(--iswc-radius-sm);
   --iswc-customer-accent: var(--iswc-accent);
@@ -13,7 +11,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-customer-text);
+  color: var(--iswc-customer-text, var(--iswc-text));
 }
 
 .base {
@@ -39,7 +37,7 @@
 
 .document {
   font-size: 0.875em;
-  color: var(--iswc-customer-muted);
+  color: var(--iswc-customer-muted, var(--iswc-text-soft));
 }
 
 .contact {
@@ -51,7 +49,7 @@
 
 .fact-label {
   font-size: 0.8125em;
-  color: var(--iswc-customer-muted);
+  color: var(--iswc-customer-muted, var(--iswc-text-soft));
 }
 
 .fact-value {
@@ -71,7 +69,7 @@
 
 .total-label {
   font-size: 0.8125em;
-  color: var(--iswc-customer-muted);
+  color: var(--iswc-customer-muted, var(--iswc-text-soft));
 }
 
 .total-value {
@@ -85,7 +83,7 @@
   margin: 0 0 0.375em;
   font-size: 0.875em;
   font-weight: 600;
-  color: var(--iswc-customer-muted);
+  color: var(--iswc-customer-muted, var(--iswc-text-soft));
 }
 
 .purchases,
@@ -153,7 +151,7 @@
 
 .redemption-date {
   font-size: 0.8125em;
-  color: var(--iswc-customer-muted);
+  color: var(--iswc-customer-muted, var(--iswc-text-soft));
 }
 
 .redemption-value {
@@ -164,5 +162,5 @@
 .empty {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-customer-muted);
+  color: var(--iswc-customer-muted, var(--iswc-text-soft));
 }

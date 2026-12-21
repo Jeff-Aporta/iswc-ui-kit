@@ -3,8 +3,6 @@
 :host {
   --iswc-cash-bg: var(--iswc-bg);
   --iswc-cash-surface: var(--iswc-bg-elev);
-  --iswc-cash-text: var(--iswc-text);
-  --iswc-cash-muted: var(--iswc-text-soft);
   --iswc-cash-border: var(--iswc-border);
   --iswc-cash-radius: var(--iswc-radius-sm);
   --iswc-cash-accent: var(--iswc-accent);
@@ -14,7 +12,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-cash-text);
+  color: var(--iswc-cash-text, var(--iswc-text));
 }
 
 .base {
@@ -44,7 +42,7 @@
 .turno,
 .caja {
   font-size: 0.85em;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 .estado {
@@ -64,7 +62,7 @@
 .estado[data-estado='closedX'],
 .estado[data-estado='closedZ'] {
   background: var(--iswc-control-bg-hover);
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 .apertura,
@@ -87,7 +85,7 @@
   border: 0.0625em solid var(--iswc-cash-border);
   border-radius: var(--iswc-cash-radius);
   background: var(--iswc-control-bg);
-  color: var(--iswc-cash-text);
+  color: var(--iswc-cash-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -153,7 +151,7 @@
 }
 
 .movimiento-nota {
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 .totales {
@@ -173,7 +171,7 @@
 }
 
 .total-etiqueta {
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
   font-size: 0.75em;
 }
 
@@ -190,7 +188,7 @@
 .diferencia {
   margin: 0;
   font-size: 0.85em;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 :host(:state(difference)) .diferencia {
@@ -206,7 +204,7 @@
 .vacio {
   margin: 0;
   font-size: 0.85em;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 .acciones {

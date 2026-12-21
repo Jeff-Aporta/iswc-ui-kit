@@ -14,7 +14,6 @@
   --iswc-switch-accent: var(--iswc-accent, var(--iswc-color-brand));
   --iswc-switch-thumb: var(--iswc-on-brand);
   --iswc-switch-focus: var(--iswc-focus, var(--iswc-accent));
-  --iswc-switch-icon: var(--iswc-control-text);
   --iswc-switch-icon-checked: var(--iswc-switch-accent);
   --iswc-switch-halo: 0.4em;
   display: inline-flex;
@@ -74,7 +73,7 @@
     block-size: calc(var(--iswc-switch-height) - 0.15em);
     border-radius: 50%;
     background: var(--iswc-switch-border);
-    color: var(--iswc-switch-icon);
+    color: var(--iswc-switch-icon, var(--iswc-control-text));
     transform: translate(0, -50%);
     transition: transform 140ms ease, box-shadow 120ms ease;
 

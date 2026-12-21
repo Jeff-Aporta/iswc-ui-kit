@@ -4,7 +4,6 @@
   --iswc-picker-radius: var(--iswc-radius-sm);
   --iswc-picker-border: var(--iswc-control-border);
   --iswc-picker-bg: var(--iswc-control-bg);
-  --iswc-picker-text: var(--iswc-control-text);
   --iswc-picker-focus: var(--iswc-focus, var(--iswc-accent));
   display: block;
   position: relative;
@@ -58,7 +57,7 @@
     background: var(--iswc-picker-bg);
     border: 1px solid var(--iswc-picker-border);
     border-radius: var(--iswc-picker-radius);
-    color: var(--iswc-picker-text);
+    color: var(--iswc-picker-text, var(--iswc-control-text));
     font: inherit;
     cursor: pointer;
     box-sizing: border-box;

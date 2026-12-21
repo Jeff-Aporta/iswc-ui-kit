@@ -3,8 +3,6 @@
 :host {
   --iswc-sync-queue-bg: var(--iswc-bg);
   --iswc-sync-queue-surface: var(--iswc-bg-elev);
-  --iswc-sync-queue-text: var(--iswc-text);
-  --iswc-sync-queue-muted: var(--iswc-text-soft);
   --iswc-sync-queue-border: var(--iswc-control-border);
   --iswc-sync-queue-radius: var(--iswc-radius-sm);
   --iswc-sync-queue-accent: var(--iswc-focus, var(--iswc-accent));
@@ -12,7 +10,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-sync-queue-text);
+  color: var(--iswc-sync-queue-text, var(--iswc-text));
 }
 
 .base {
@@ -36,7 +34,7 @@
 
 .conteo {
   font-size: 0.8125em;
-  color: var(--iswc-sync-queue-muted);
+  color: var(--iswc-sync-queue-muted, var(--iswc-text-soft));
 }
 
 .cola {
@@ -71,7 +69,7 @@
   block-size: 1.75em;
   font-size: 0.8125em;
   font-weight: 600;
-  color: var(--iswc-sync-queue-muted);
+  color: var(--iswc-sync-queue-muted, var(--iswc-text-soft));
   border: 0.0625em solid var(--iswc-sync-queue-border);
   border-radius: 50%;
 }
@@ -92,13 +90,13 @@
 
 .destino {
   font-size: 0.8125em;
-  color: var(--iswc-sync-queue-muted);
+  color: var(--iswc-sync-queue-muted, var(--iswc-text-soft));
   overflow-wrap: anywhere;
 }
 
 .intentos {
   font-size: 0.75em;
-  color: var(--iswc-sync-queue-muted);
+  color: var(--iswc-sync-queue-muted, var(--iswc-text-soft));
 }
 
 .estado {

@@ -3,7 +3,6 @@
 :host {
   --iswc-tips-border: var(--iswc-control-border);
   --iswc-tips-bg: var(--iswc-control-bg);
-  --iswc-tips-text: var(--iswc-control-text);
   --iswc-tips-focus: var(--iswc-focus, var(--iswc-accent));
   --iswc-tips-accent: var(--iswc-accent);
   --iswc-tips-radius: var(--iswc-radius-sm);
@@ -58,7 +57,7 @@
 
     &[aria-checked="true"] {
       background: var(--iswc-tips-bg);
-      color: var(--iswc-tips-text);
+      color: var(--iswc-tips-text, var(--iswc-control-text));
       box-shadow: var(--iswc-shadow);
     }
 
@@ -115,7 +114,7 @@
     background: var(--iswc-tips-bg);
     border: 0.0625em solid var(--iswc-tips-border);
     border-radius: var(--iswc-tips-radius);
-    color: var(--iswc-tips-text);
+    color: var(--iswc-tips-text, var(--iswc-control-text));
 
     &:focus-within {
       outline: 0.125em solid var(--iswc-tips-focus);

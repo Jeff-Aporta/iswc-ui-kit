@@ -1,7 +1,6 @@
 :host {
   /* Base soft; sheen = brillo fantasma (bajo contraste), no metal */
   --iswc-skeleton-color: var(--iswc-control-bg);
-  --iswc-skeleton-sheen: color-mix(in srgb, var(--iswc-text) 11%, transparent);
   display: block;
   position: relative;
   height: 1em;
@@ -23,7 +22,7 @@
       105deg,
       transparent 0%,
       transparent 42%,
-      var(--iswc-skeleton-sheen) 50%,
+      var(--iswc-skeleton-sheen, color-mix(in srgb, var(--iswc-text) 11%, transparent)) 50%,
       transparent 58%,
       transparent 100%
     );

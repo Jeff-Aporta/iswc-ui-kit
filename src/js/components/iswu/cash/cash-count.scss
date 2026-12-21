@@ -3,8 +3,6 @@
 :host {
   --iswc-cash-bg: var(--iswc-bg);
   --iswc-cash-surface: var(--iswc-bg-elev);
-  --iswc-cash-text: var(--iswc-text);
-  --iswc-cash-muted: var(--iswc-text-soft);
   --iswc-cash-border: var(--iswc-border);
   --iswc-cash-radius: var(--iswc-radius-sm);
   --iswc-cash-accent: var(--iswc-accent);
@@ -15,7 +13,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-cash-text);
+  color: var(--iswc-cash-text, var(--iswc-text));
 }
 
 .base {
@@ -35,7 +33,7 @@
 .tabla-titulo {
   text-align: start;
   font-weight: 600;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
   padding-block-end: 0.5em;
 }
 
@@ -49,7 +47,7 @@
 
 .tabla thead th {
   font-weight: 500;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 .columna-denominacion,
@@ -69,7 +67,7 @@
   display: block;
   font-weight: 400;
   font-size: 0.875em;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 .contado {
@@ -157,7 +155,7 @@
 .aviso {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-cash-muted);
+  color: var(--iswc-cash-muted, var(--iswc-text-soft));
 }
 
 :host(:state(difference)) .aviso {

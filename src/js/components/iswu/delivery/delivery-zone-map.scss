@@ -3,8 +3,6 @@
 :host {
   --iswc-zone-bg: var(--iswc-bg);
   --iswc-zone-surface: var(--iswc-bg-elev);
-  --iswc-zone-text: var(--iswc-text);
-  --iswc-zone-muted: var(--iswc-text-soft);
   --iswc-zone-border: var(--iswc-border);
   --iswc-zone-radius: var(--iswc-radius-sm);
   --iswc-zone-accent: var(--iswc-accent);
@@ -14,7 +12,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-zone-text);
+  color: var(--iswc-zone-text, var(--iswc-text));
 }
 
 .base {
@@ -61,7 +59,7 @@
 }
 
 .etiqueta {
-  fill: var(--iswc-zone-text);
+  fill: var(--iswc-zone-text, var(--iswc-text));
   font-size: 0.75em;
   font-weight: 600;
   pointer-events: none;
@@ -85,7 +83,7 @@
   min-block-size: 1.25em;
   font-size: 0.875em;
   font-weight: 600;
-  color: var(--iswc-zone-muted);
+  color: var(--iswc-zone-muted, var(--iswc-text-soft));
 }
 
 .titulo {
@@ -119,7 +117,7 @@
   border: 0.0625em solid var(--iswc-zone-border);
   border-radius: var(--iswc-zone-radius);
   background: var(--iswc-zone-bg);
-  color: var(--iswc-zone-text);
+  color: var(--iswc-zone-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
   text-align: start;
@@ -142,13 +140,13 @@
 .tarifa {
   font-size: 0.85em;
   font-variant-numeric: tabular-nums;
-  color: var(--iswc-zone-muted);
+  color: var(--iswc-zone-muted, var(--iswc-text-soft));
 }
 
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-zone-muted);
+  color: var(--iswc-zone-muted, var(--iswc-text-soft));
   text-align: center;
 
   &[hidden] { @include oculto; }

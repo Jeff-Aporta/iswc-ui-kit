@@ -3,8 +3,6 @@
 :host {
   --iswc-reservation-bg: var(--iswc-bg);
   --iswc-reservation-surface: var(--iswc-bg-elev);
-  --iswc-reservation-text: var(--iswc-text);
-  --iswc-reservation-muted: var(--iswc-text-soft);
   --iswc-reservation-border: var(--iswc-border);
   --iswc-reservation-radius: var(--iswc-radius-sm);
   --iswc-reservation-accent: var(--iswc-color-brand);
@@ -15,7 +13,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-reservation-text);
+  color: var(--iswc-reservation-text, var(--iswc-text));
 }
 
 .base {
@@ -42,7 +40,7 @@
 
 .conteo {
   font-size: 0.8125em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .filtros {
@@ -57,12 +55,12 @@
   align-items: center;
   gap: 0.375em;
   font-size: 0.8125em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .filtro-control {
   font: inherit;
-  color: var(--iswc-reservation-text);
+  color: var(--iswc-reservation-text, var(--iswc-text));
   background: var(--iswc-reservation-surface);
   border: 0.0625em solid var(--iswc-reservation-border);
   border-radius: var(--iswc-reservation-radius);
@@ -76,7 +74,7 @@
 .fecha {
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .lista {
@@ -119,7 +117,7 @@
 .fila-mesa,
 .fila-personas {
   font-size: 0.8125em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .fila-estado {
@@ -128,7 +126,7 @@
   padding: 0.125em 0.5em;
   border-radius: 999em;
   border: 0.0625em solid var(--iswc-reservation-border);
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 
   &[data-estado='confirmada'] {
     color: var(--iswc-reservation-ok);
@@ -150,7 +148,7 @@
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .ficha {
@@ -200,7 +198,7 @@
 
 .ficha-etiqueta {
   font-size: 0.75em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .ficha-valor {
@@ -210,7 +208,7 @@
 .ficha-notas {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-reservation-muted);
+  color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 }
 
 .ficha-acciones {

@@ -3,19 +3,15 @@
 :host {
   --iswc-fiscal-bg: var(--iswc-bg);
   --iswc-fiscal-surface: var(--iswc-bg-elev);
-  --iswc-fiscal-text: var(--iswc-text);
-  --iswc-fiscal-muted: var(--iswc-text-soft);
   --iswc-fiscal-border: var(--iswc-border);
   --iswc-fiscal-radius: var(--iswc-radius-sm);
   --iswc-fiscal-accent: var(--iswc-accent);
-  --iswc-fiscal-danger: var(--iswc-danger-text, var(--iswc-text));
   --iswc-fiscal-print-bg: var(--iswc-bg, oklch(from var(--iswc-color-neutral) 1 0 0));
-  --iswc-fiscal-print-text: var(--iswc-text, oklch(from var(--iswc-color-neutral) 0.173 0 0));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-fiscal-text);
+  color: var(--iswc-fiscal-text, var(--iswc-text));
 }
 
 .base {
@@ -62,7 +58,7 @@
   gap: 0.35em;
 
   dt {
-    color: var(--iswc-fiscal-muted);
+    color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
   }
 
   dd {
@@ -93,7 +89,7 @@
   font-size: 0.8125em;
 
   .etiqueta {
-    color: var(--iswc-fiscal-muted);
+    color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
   }
 
   .valor {
@@ -112,8 +108,8 @@
 }
 
 :host(:state(anulado)) .estado {
-  border-color: var(--iswc-fiscal-danger);
-  color: var(--iswc-fiscal-danger);
+  border-color: var(--iswc-fiscal-danger, var(--iswc-danger-text, var(--iswc-text)));
+  color: var(--iswc-fiscal-danger, var(--iswc-danger-text, var(--iswc-text)));
 }
 
 .receptor {
@@ -128,7 +124,7 @@
   margin: 0;
   font-size: 0.8125em;
   font-weight: 600;
-  color: var(--iswc-fiscal-muted);
+  color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
 }
 
 .items {
@@ -145,7 +141,7 @@
 
   th {
     font-weight: 600;
-    color: var(--iswc-fiscal-muted);
+    color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
   }
 }
 
@@ -169,7 +165,7 @@
   gap: 1em;
 
   .total-etiqueta {
-    color: var(--iswc-fiscal-muted);
+    color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
   }
 
   .total-valor {
@@ -195,7 +191,7 @@
 .qr-caption {
   margin: 0;
   font-size: 0.75em;
-  color: var(--iswc-fiscal-muted);
+  color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
   word-break: break-all;
   text-align: center;
 }
@@ -204,7 +200,7 @@
   margin: 0;
   font-size: 0.8125em;
   font-weight: 600;
-  color: var(--iswc-fiscal-danger);
+  color: var(--iswc-fiscal-danger, var(--iswc-danger-text, var(--iswc-text)));
 }
 
 .acciones {
@@ -222,7 +218,7 @@
   border: 0.0625em solid var(--iswc-fiscal-border);
   border-radius: var(--iswc-fiscal-radius);
   background: var(--iswc-fiscal-surface);
-  color: var(--iswc-fiscal-text);
+  color: var(--iswc-fiscal-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
   cursor: pointer;
@@ -235,7 +231,7 @@
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-fiscal-muted);
+  color: var(--iswc-fiscal-muted, var(--iswc-text-soft));
   text-align: center;
 
   &[hidden] { @include oculto; }
@@ -243,13 +239,13 @@
 
 @media print {
   :host {
-    color: var(--iswc-fiscal-print-text);
+    color: var(--iswc-fiscal-print-text, var(--iswc-text, oklch(from var(--iswc-color-neutral) 0.173 0 0)));
   }
 
   .base {
     padding: 0;
     background: var(--iswc-fiscal-print-bg);
-    color: var(--iswc-fiscal-print-text);
+    color: var(--iswc-fiscal-print-text, var(--iswc-text, oklch(from var(--iswc-color-neutral) 0.173 0 0)));
     border: 0;
   }
 

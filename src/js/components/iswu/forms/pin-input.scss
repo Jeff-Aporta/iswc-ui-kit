@@ -4,7 +4,6 @@
   --iswc-pin-cell-size: var(--iswc-control-height);
   --iswc-pin-gap: 0.5em;
   --iswc-pin-bg: var(--iswc-control-bg);
-  --iswc-pin-text: var(--iswc-control-text, var(--iswc-text));
   --iswc-pin-border: var(--iswc-control-border);
   --iswc-pin-focus: var(--iswc-focus, var(--iswc-accent));
   --iswc-pin-danger: var(--iswc-color-danger);
@@ -39,7 +38,7 @@
   font-size: 1.25em;
   font-weight: 500;
   background: var(--iswc-pin-bg);
-  color: var(--iswc-pin-text);
+  color: var(--iswc-pin-text, var(--iswc-control-text, var(--iswc-text)));
   border: 1px solid var(--iswc-pin-border);
   border-radius: var(--iswc-radius-sm);
   outline: none;

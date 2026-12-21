@@ -3,8 +3,6 @@
 :host {
   --iswc-segment-bg: var(--iswc-bg);
   --iswc-segment-surface: var(--iswc-bg-elev);
-  --iswc-segment-text: var(--iswc-text);
-  --iswc-segment-muted: var(--iswc-text-soft);
   --iswc-segment-border: var(--iswc-border);
   --iswc-segment-radius: var(--iswc-radius-sm);
   --iswc-segment-accent: var(--iswc-accent);
@@ -12,7 +10,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-segment-text);
+  color: var(--iswc-segment-text, var(--iswc-text));
 }
 
 .base {
@@ -36,7 +34,7 @@
   padding: 0;
   font-size: 0.875em;
   font-weight: 600;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
 }
 
 .criterion-option {
@@ -69,14 +67,14 @@
 .selection {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
 }
 
 .note {
   margin: 0;
   padding: 0.5em;
   font-size: 0.875em;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
   background: var(--iswc-segment-surface);
   border-radius: var(--iswc-segment-radius);
 }
@@ -87,7 +85,7 @@
 
 .search-label {
   font-size: 0.8125em;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
 }
 
 .search {
@@ -136,16 +134,16 @@
 
 .option-detail {
   font-size: 0.8125em;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
 }
 
 .option-criterion {
   font-size: 0.8125em;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
 }
 
 .empty {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-segment-muted);
+  color: var(--iswc-segment-muted, var(--iswc-text-soft));
 }

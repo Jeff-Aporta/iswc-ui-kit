@@ -4,15 +4,12 @@
   --iswc-select-border-radius: var(--iswc-radius-sm);
   --iswc-select-border: var(--iswc-control-border);
   --iswc-select-bg: var(--iswc-control-bg);
-  --iswc-select-text: var(--iswc-control-text);
   --iswc-select-focus: var(--iswc-focus, var(--iswc-accent));
   --iswc-select-danger: var(--iswc-color-danger);
-  --iswc-select-danger-text: var(--iswc-danger-text, var(--iswc-color-danger-strong));
   /* Tope del ancho del panel (15.625em = 250px con la letra del kit). */
   --iswc-select-panel-max-width: 15.625em;
   /* Realce de la opción seleccionada (sin icono: el icono ocupaba sitio y cortaba el texto). */
   --iswc-select-selected-bg: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
-  --iswc-select-selected-text: var(--iswc-brand-text, var(--iswc-accent, inherit));
   /* Realce de la opción que tiene el foco del teclado (distinto del de la seleccionada). */
   --iswc-select-active-ring: var(--iswc-select-focus);
   display: block;
@@ -48,7 +45,7 @@
 
   .error-text {
     font-size: 0.8em;
-    color: var(--iswc-select-danger-text);
+    color: var(--iswc-select-danger-text, var(--iswc-danger-text, var(--iswc-color-danger-strong)));
     &:not([hidden]) { margin-block-start: 0.35em; }
   }
 
@@ -64,7 +61,7 @@
     background: var(--iswc-select-bg);
     border: 0.0625em solid var(--iswc-select-border);
     border-radius: var(--iswc-select-border-radius);
-    color: var(--iswc-select-text);
+    color: var(--iswc-select-text, var(--iswc-control-text));
     cursor: pointer;
     &:focus-within {
       outline: 2px solid var(--iswc-select-focus);
@@ -223,7 +220,7 @@
     /* La seleccionada se marca con el realce (fondo y texto), nunca con un icono. */
     &[data-selected] {
       background: var(--iswc-select-selected-bg);
-      color: var(--iswc-select-selected-text);
+      color: var(--iswc-select-selected-text, var(--iswc-brand-text, var(--iswc-accent, inherit)));
       font-weight: 500;
       .option-desc { color: inherit; opacity: 0.75; }
     }
@@ -302,7 +299,7 @@
   --iswc-select-border: var(--iswc-select-danger);
   --iswc-select-focus: var(--iswc-select-danger);
 
-.label { color: var(--iswc-select-danger-text); }
+.label { color: var(--iswc-select-danger-text, var(--iswc-danger-text, var(--iswc-color-danger-strong))); }
 }
 
 /* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5) = 2.75em; el escritorio no cambia. */

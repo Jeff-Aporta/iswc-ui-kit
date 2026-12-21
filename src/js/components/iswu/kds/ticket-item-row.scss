@@ -2,18 +2,13 @@
 
 :host {
   --iswc-ticket-item-bg: var(--iswc-bg-elev);
-  --iswc-ticket-item-text: var(--iswc-text);
-  --iswc-ticket-item-muted: var(--iswc-text-soft);
   --iswc-ticket-item-border: var(--iswc-border);
   --iswc-ticket-item-radius: var(--iswc-radius-sm);
-  --iswc-ticket-item-danger: var(--iswc-danger-text);
-  --iswc-ticket-item-success: var(--iswc-success-text);
-  --iswc-ticket-item-warning: var(--iswc-warning-text);
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-ticket-item-text);
+  color: var(--iswc-ticket-item-text, var(--iswc-text));
 }
 
 .fila {
@@ -24,7 +19,7 @@
   padding: 0.5em 0.75em;
   background: var(--iswc-ticket-item-bg);
   border: 0.0625em solid var(--iswc-ticket-item-border);
-  border-inline-start: 0.25em solid var(--iswc-ticket-item-muted);
+  border-inline-start: 0.25em solid var(--iswc-ticket-item-muted, var(--iswc-text-soft));
   border-radius: var(--iswc-ticket-item-radius);
 }
 
@@ -34,7 +29,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: end;
-  color: var(--iswc-ticket-item-muted);
+  color: var(--iswc-ticket-item-muted, var(--iswc-text-soft));
 }
 
 .plato {
@@ -47,7 +42,7 @@
   flex: 1 1 100%;
   font-size: 0.9em;
   font-weight: 600;
-  color: var(--iswc-ticket-item-danger);
+  color: var(--iswc-ticket-item-danger, var(--iswc-danger-text));
 
   &[hidden] { @include oculto; }
 }
@@ -76,7 +71,7 @@
   border: 0.0625em solid var(--iswc-ticket-item-border);
   border-radius: var(--iswc-ticket-item-radius);
   background: var(--iswc-control-bg);
-  color: var(--iswc-ticket-item-text);
+  color: var(--iswc-ticket-item-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.8em;
   cursor: pointer;
@@ -92,26 +87,26 @@
 }
 
 .boton-listo {
-  border-color: var(--iswc-ticket-item-success);
-  color: var(--iswc-ticket-item-success);
+  border-color: var(--iswc-ticket-item-success, var(--iswc-success-text));
+  color: var(--iswc-ticket-item-success, var(--iswc-success-text));
 }
 
 .boton-volver {
-  border-color: var(--iswc-ticket-item-warning);
-  color: var(--iswc-ticket-item-warning);
+  border-color: var(--iswc-ticket-item-warning, var(--iswc-warning-text));
+  color: var(--iswc-ticket-item-warning, var(--iswc-warning-text));
 }
 
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-ticket-item-muted);
+  color: var(--iswc-ticket-item-muted, var(--iswc-text-soft));
 }
 
 /* El estado marca la fila con su color. */
 .fila[data-estado="preparando"] {
-  border-inline-start-color: var(--iswc-ticket-item-warning);
+  border-inline-start-color: var(--iswc-ticket-item-warning, var(--iswc-warning-text));
 }
 
 .fila[data-estado="listo"] {
-  border-inline-start-color: var(--iswc-ticket-item-success);
+  border-inline-start-color: var(--iswc-ticket-item-success, var(--iswc-success-text));
 }

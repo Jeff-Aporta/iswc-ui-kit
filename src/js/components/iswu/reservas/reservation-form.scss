@@ -3,20 +3,16 @@
 :host {
   --iswc-reservation-form-bg: var(--iswc-bg);
   --iswc-reservation-form-surface: var(--iswc-bg-elev);
-  --iswc-reservation-form-text: var(--iswc-text);
-  --iswc-reservation-form-muted: var(--iswc-text-soft);
   --iswc-reservation-form-border: var(--iswc-control-border);
   --iswc-reservation-form-control-bg: var(--iswc-control-bg);
-  --iswc-reservation-form-control-text: var(--iswc-control-text);
   --iswc-reservation-form-radius: var(--iswc-radius-sm);
   --iswc-reservation-form-accent: var(--iswc-focus, var(--iswc-accent));
   --iswc-reservation-form-danger: var(--iswc-color-danger);
-  --iswc-reservation-form-danger-text: var(--iswc-danger-text, var(--iswc-color-danger-stronger));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-reservation-form-text);
+  color: var(--iswc-reservation-form-text, var(--iswc-text));
 }
 
 .form {
@@ -43,14 +39,14 @@
   padding: 0;
   font-size: 1em;
   font-weight: 600;
-  color: var(--iswc-reservation-form-text);
+  color: var(--iswc-reservation-form-text, var(--iswc-text));
 }
 
 .resumen {
   grid-column: 1 / -1;
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-reservation-form-danger-text);
+  color: var(--iswc-reservation-form-danger-text, var(--iswc-danger-text, var(--iswc-color-danger-stronger)));
 }
 
 .campo {
@@ -63,7 +59,7 @@
 .etiqueta {
   font-size: 0.875em;
   font-weight: 500;
-  color: var(--iswc-reservation-form-muted);
+  color: var(--iswc-reservation-form-muted, var(--iswc-text-soft));
   inline-size: fit-content;
 }
 
@@ -73,7 +69,7 @@
   min-block-size: var(--iswc-control-height);
   padding: 0 0.75em;
   font: inherit;
-  color: var(--iswc-reservation-form-control-text);
+  color: var(--iswc-reservation-form-control-text, var(--iswc-control-text));
   background: var(--iswc-reservation-form-control-bg);
   border: 0.0625em solid var(--iswc-reservation-form-border);
   border-radius: var(--iswc-reservation-form-radius);
@@ -97,7 +93,7 @@ textarea.control {
 .error {
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-reservation-form-danger-text);
+  color: var(--iswc-reservation-form-danger-text, var(--iswc-danger-text, var(--iswc-color-danger-stronger)));
 }
 
 .acciones {
@@ -116,13 +112,13 @@ textarea.control {
 }
 
 .guardar {
-  color: var(--iswc-reservation-form-text);
+  color: var(--iswc-reservation-form-text, var(--iswc-text));
   background: var(--iswc-accent, var(--iswc-reservation-form-accent));
   border: 0.0625em solid transparent;
 }
 
 .cancelar {
-  color: var(--iswc-reservation-form-text);
+  color: var(--iswc-reservation-form-text, var(--iswc-text));
   background: transparent;
   border: 0.0625em solid var(--iswc-reservation-form-border);
 }

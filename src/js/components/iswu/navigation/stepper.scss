@@ -4,12 +4,9 @@
   display: block;
   --iswc-stepper-accent: var(--iswc-stepper-color, var(--iswc-color-brand));
   --iswc-stepper-on-accent: var(--iswc-on-brand);
-  --iswc-stepper-text: var(--iswc-text);
-  --iswc-stepper-muted: color-mix(in srgb, var(--iswc-stepper-text) 65%, transparent);
   --iswc-stepper-border: var(--iswc-border);
   --iswc-stepper-success: var(--iswc-success);
   --iswc-stepper-danger: var(--iswc-danger);
-  --iswc-stepper-bg-pending: color-mix(in srgb, var(--iswc-stepper-text) 8%, transparent);
 }
 
 .stepper {
@@ -57,8 +54,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--iswc-stepper-bg-pending);
-  color: var(--iswc-stepper-muted);
+  background: var(--iswc-stepper-bg-pending, color-mix(in srgb, var(--iswc-stepper-text, var(--iswc-text)) 8%, transparent));
+  color: var(--iswc-stepper-muted, color-mix(in srgb, var(--iswc-stepper-text, var(--iswc-text)) 65%, transparent));
   font-weight: 600;
   border: 2px solid var(--iswc-stepper-border);
   transition: none;
@@ -69,8 +66,8 @@
 .num { font-size: .875em; }
 .line { inline-size: 100%; flex: 1 1 auto; min-block-size: 1.5em; background: var(--iswc-stepper-border); border: 0; transition: none; }
 .meta { display: flex; flex-direction: column; gap: 0.125em; min-inline-size: 0; }
-.label { font-weight: 500; color: var(--iswc-stepper-text); font-size: 0.95em; }
-.description { font-size: 0.85em; color: var(--iswc-stepper-muted); }
+.label { font-weight: 500; color: var(--iswc-stepper-text, var(--iswc-text)); font-size: 0.95em; }
+.description { font-size: 0.85em; color: var(--iswc-stepper-muted, color-mix(in srgb, var(--iswc-stepper-text, var(--iswc-text)) 65%, transparent)); }
 
 /* Estados heredados del dataset.state en el host */
 :host([data-state="done"]) .dot {

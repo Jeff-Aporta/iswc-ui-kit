@@ -3,18 +3,15 @@
 :host {
   --iswc-shift-bg: var(--iswc-bg);
   --iswc-shift-surface: var(--iswc-bg-elev);
-  --iswc-shift-text: var(--iswc-text);
-  --iswc-shift-muted: var(--iswc-text-soft);
   --iswc-shift-border: var(--iswc-border);
   --iswc-shift-radius: var(--iswc-radius-sm);
   --iswc-shift-accent: var(--iswc-accent);
-  --iswc-shift-warning: var(--iswc-warning-text, var(--iswc-color-warning, var(--iswc-text)));
   --iswc-shift-warning-soft: var(--iswc-warning-soft, var(--iswc-control-bg));
   display: block;
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-shift-text);
+  color: var(--iswc-shift-text, var(--iswc-text));
 }
 
 .base {
@@ -41,7 +38,7 @@
   margin: 0;
   min-block-size: 1.25em;
   font-size: 0.85em;
-  color: var(--iswc-shift-muted);
+  color: var(--iswc-shift-muted, var(--iswc-text-soft));
 }
 
 .lista {
@@ -68,7 +65,7 @@
   border: 0.0625em solid var(--iswc-shift-border);
   border-radius: var(--iswc-shift-radius);
   background: var(--iswc-shift-bg);
-  color: var(--iswc-shift-text);
+  color: var(--iswc-shift-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.875em;
   text-align: start;
@@ -93,7 +90,7 @@
 .estado,
 .solape {
   font-size: 0.85em;
-  color: var(--iswc-shift-muted);
+  color: var(--iswc-shift-muted, var(--iswc-text-soft));
 }
 
 .valor {
@@ -102,10 +99,10 @@
 
 .solape {
   padding: 0.05em 0.4em;
-  border: 0.0625em solid var(--iswc-shift-warning);
+  border: 0.0625em solid var(--iswc-shift-warning, var(--iswc-warning-text, var(--iswc-color-warning, var(--iswc-text))));
   border-radius: var(--iswc-shift-radius);
   background: var(--iswc-shift-warning-soft);
-  color: var(--iswc-shift-warning);
+  color: var(--iswc-shift-warning, var(--iswc-warning-text, var(--iswc-color-warning, var(--iswc-text))));
   font-weight: 600;
 }
 
@@ -128,7 +125,7 @@
   gap: 0.5em;
 
   dt {
-    color: var(--iswc-shift-muted);
+    color: var(--iswc-shift-muted, var(--iswc-text-soft));
   }
 
   dd {
@@ -148,7 +145,7 @@
   border: 0.0625em solid var(--iswc-shift-border);
   border-radius: var(--iswc-shift-radius);
   background: var(--iswc-shift-bg);
-  color: var(--iswc-shift-text);
+  color: var(--iswc-shift-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -165,7 +162,7 @@
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-shift-muted);
+  color: var(--iswc-shift-muted, var(--iswc-text-soft));
   text-align: center;
 
   &[hidden] { @include oculto; }

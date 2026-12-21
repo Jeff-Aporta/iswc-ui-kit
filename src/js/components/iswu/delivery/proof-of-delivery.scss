@@ -3,8 +3,6 @@
 :host {
   --iswc-proof-bg: var(--iswc-bg);
   --iswc-proof-surface: var(--iswc-bg-elev);
-  --iswc-proof-text: var(--iswc-text);
-  --iswc-proof-muted: var(--iswc-text-soft);
   --iswc-proof-border: var(--iswc-border);
   --iswc-proof-radius: var(--iswc-radius-sm);
   --iswc-proof-accent: var(--iswc-accent);
@@ -15,7 +13,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-proof-text);
+  color: var(--iswc-proof-text, var(--iswc-text));
 }
 
 .base {
@@ -46,7 +44,7 @@
 .status {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-proof-muted);
+  color: var(--iswc-proof-muted, var(--iswc-text-soft));
 
   &[data-status='verified'] { color: var(--iswc-proof-ok); }
   &[data-status='rejected'] { color: var(--iswc-proof-ko); }

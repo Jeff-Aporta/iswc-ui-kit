@@ -3,8 +3,6 @@
 :host {
   --iswc-branch-bg: var(--iswc-bg);
   --iswc-branch-surface: var(--iswc-bg-elev);
-  --iswc-branch-text: var(--iswc-text);
-  --iswc-branch-muted: var(--iswc-text-soft);
   --iswc-branch-border: var(--iswc-border);
   --iswc-branch-radius: var(--iswc-radius-sm);
   --iswc-branch-accent: var(--iswc-color-brand);
@@ -13,7 +11,7 @@
   inline-size: 100%;
   box-sizing: border-box;
   font-family: var(--iswc-sans, inherit);
-  color: var(--iswc-branch-text);
+  color: var(--iswc-branch-text, var(--iswc-text));
 }
 
 .base {
@@ -40,7 +38,7 @@
 
 .ruta {
   font-size: 0.8125em;
-  color: var(--iswc-branch-muted);
+  color: var(--iswc-branch-muted, var(--iswc-text-soft));
 }
 
 .filtro {
@@ -48,12 +46,12 @@
   align-items: center;
   gap: 0.375em;
   font-size: 0.8125em;
-  color: var(--iswc-branch-muted);
+  color: var(--iswc-branch-muted, var(--iswc-text-soft));
 }
 
 .filtro-control {
   font: inherit;
-  color: var(--iswc-branch-text);
+  color: var(--iswc-branch-text, var(--iswc-text));
   background: var(--iswc-branch-surface);
   border: 0.0625em solid var(--iswc-branch-border);
   border-radius: var(--iswc-branch-radius);
@@ -100,7 +98,7 @@
 
 .opcion-codigo {
   font-size: 0.8125em;
-  color: var(--iswc-branch-muted);
+  color: var(--iswc-branch-muted, var(--iswc-text-soft));
 }
 
 .opcion[data-tipo='cadena'] .opcion-nombre {
@@ -114,7 +112,7 @@
 .vacio {
   margin: 0;
   font-size: 0.875em;
-  color: var(--iswc-branch-muted);
+  color: var(--iswc-branch-muted, var(--iswc-text-soft));
 }
 
 .alcance {
@@ -138,5 +136,5 @@
 }
 
 .alcance-texto {
-  color: var(--iswc-branch-muted);
+  color: var(--iswc-branch-muted, var(--iswc-text-soft));
 }
