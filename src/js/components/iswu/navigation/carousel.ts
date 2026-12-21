@@ -322,6 +322,7 @@ import { type CarouselEventos } from './schemas.ts';
       if (idx !== this.active && idx >= 0 && idx < items.length) {
         this.active = idx;
         this.#updateIndicators();
+        this.#precargar(idx);
       }
     }
 
@@ -345,8 +346,29 @@ import { type CarouselEventos } from './schemas.ts';
       const from = this.active;
       this.setAttribute('active', String(clamped));
       this.#updateIndicators();
+      this.#precargar(clamped);
       if (!silent && from !== clamped) {
         emit(this, 'iswc-carousel-change', { from, to: clamped, item });
+      }
+    }
+
+/**
+     * Las láminas visibles y sus vecinas (una antes, una después; con `loop`, en círculo)
+     * cargan sus imágenes ya: `loading="lazy"` dentro del viewport con scroll solo pide la foto
+     * cuando la lámina entra, y entraría vacía. Toca `iswc-figure`, `iswc-theme-img` e `<img>`.
+     */
+    #precargar(desde: number) {
+      const items = this.#items();
+      const n = items.length;
+      if (n === 0) return;
+      const per = this.slidesPerPage;
+      for (let k = desde - 1; k <= desde + per; k++) {
+        const i = this.loop ? ((k % n) + n) % n : k;
+        const item = items[i];
+        if (!item) continue;
+        for (const el of item.querySelectorAll('iswc-figure[loading="lazy"], iswc-theme-img[loading="lazy"], img[loading="lazy"]')) {
+          el.setAttribute('loading', 'eager');
+        }
       }
     }
 

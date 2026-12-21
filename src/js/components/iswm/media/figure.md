@@ -56,6 +56,7 @@ pinta por cada imagen, en lugar de armar `<figure><a><img><figcaption>` a mano.
 | `link-label` | `linkLabel` | string | «Abrir en una pestaña nueva» | Título y nombre accesible del enlace. |
 | `fit` | `fit` | `contain` \| `cover` | `contain` | Ajuste de la imagen. |
 | `loading` | — | `lazy` \| `eager` | — | Como `<img loading>`. |
+| `ratio` | — | `16/9` \| `4/3` \| número | — | Reserva el alto de la imagen mientras carga (se pasa a `iswc-theme-img`). |
 | `variant` | `variant` | `framed` \| `plain` | `framed` | `framed`: borde, fondo suave y realce al pasar el puntero; `plain`: solo imagen y pie. |
 | `paper` | `paper` | boolean | `false` | Fondo claro fijo bajo la imagen (diagramas con trazo oscuro legibles en tema oscuro). |
 

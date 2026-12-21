@@ -8,6 +8,11 @@
 :host([shape='rounded']) .img { border-radius: 0.22em; }
 :host([shape='square'])  .img { border-radius: 0; }
 
+/* Caja reservada: con `ratio` (o la proporción de la última carga) la imagen no mide 0 mientras
+   carga. Solo actúa donde el alto es automático (figure, carrusel); la caja 1em × 1em no cambia. */
+.img { aspect-ratio: var(--_ratio, var(--_ratio-real, auto)); }
+:host([data-loading]) .img { aspect-ratio: var(--_ratio, var(--_ratio-real, var(--iswc-theme-img-ratio-carga, 16 / 9))); }
+
 /* F0.3 g12 [media/loading]: skeleton accesible mientras aria-busy=true. */
 :host([data-loading]) .img {
   opacity: 0.4;

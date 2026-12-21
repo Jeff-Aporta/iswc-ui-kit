@@ -158,6 +158,8 @@ No declara integración form-associated propia en este módulo.
 
 ## Comportamiento
 
+**Precarga.** Las láminas visibles y sus vecinas (una antes y una después; con `loop`, en círculo) pasan sus `iswc-figure`, `iswc-theme-img` e `<img>` con `loading="lazy"` a `eager`, así una lámina no entra vacía. Usa `ratio` en la figura para que su alto no salte mientras carga.
+
 Documentación de cabecera preservada desde fuente:
 
 > <iswc-carousel> + <iswc-carousel-item> — Web Components (vanilla, zero dependencies).

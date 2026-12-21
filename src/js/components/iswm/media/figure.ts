@@ -20,6 +20,7 @@ import css from 'iswc:css';
  *   link-label            título/aria del enlace (default «Abrir en una pestaña nueva»)
  *   fit                   contain | cover (default contain)
  *   loading               lazy | eager
+ *   ratio                 proporción de la imagen (`16/9`): reserva su alto mientras carga
  *   variant               framed | plain (default framed: borde, fondo y hover)
  *   paper                 booleano: fondo claro fijo bajo la imagen (diagramas con trazo oscuro)
  *
@@ -31,7 +32,7 @@ import css from 'iswc:css';
  */
 
 const LINK_LABEL = 'Abrir en una pestaña nueva';
-const OBSERVED = ['src', 'src-dark', 'src-light', 'alt', 'caption', 'link', 'href', 'link-label', 'fit', 'loading', 'variant', 'paper'] as const;
+const OBSERVED = ['src', 'src-dark', 'src-light', 'alt', 'caption', 'link', 'href', 'link-label', 'fit', 'loading', 'ratio', 'variant', 'paper'] as const;
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
@@ -142,6 +143,7 @@ class IswcFigure extends IswcElement {
     setStringAttr(this.#img, 'alt', this.alt);
     setStringAttr(this.#img, 'fit', this.fit);
     const loading = this.getAttribute('loading');
+    setStringAttr(this.#img, 'ratio', this.getAttribute('ratio'));
     setStringAttr(this.#img, 'loading', loading === 'lazy' || loading === 'eager' ? loading : null);
 
     const href = this.linkHref;

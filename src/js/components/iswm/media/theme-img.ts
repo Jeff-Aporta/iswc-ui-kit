@@ -25,6 +25,8 @@ import css from 'iswc:css';
  *   fit                   contain | cover (default contain → CSS var)
  *   theme                 dark | light — forzado; si falta, lee el contenedor
  *   loading               lazy | eager
+ *   ratio                 proporción de la imagen (`16/9`, `4/3`, `1`): reserva su alto mientras
+ *                         carga. Sin él, se recuerda la proporción real de la última carga.
  *
  * Estados accesibles (F0.3 g12 [media/loading]):
  *   aria-busy="true" mientras se carga el src activo
@@ -41,7 +43,7 @@ import css from 'iswc:css';
     <img class="img" part="image" alt="" decoding="async" draggable="false" />
   `;
 
-  const OBSERVED = ['src-dark', 'src-light', 'alt', 'shape', 'fit', 'theme', 'loading'];
+  const OBSERVED = ['src-dark', 'src-light', 'alt', 'shape', 'fit', 'theme', 'loading', 'ratio'];
   const VALID_SHAPE = new Set<string>(MEDIA_SHAPE);
   const VALID_FIT = new Set(['contain', 'cover']);
   type Shape = MediaShape;
@@ -85,6 +87,9 @@ import css from 'iswc:css';
 
     /** La imagen ya cargó: quita las marcas de carga. */
     #onLoad = (): void => {
+      // Recuerda la proporción real: un cambio de tema o de src no vuelve a dejar la caja en 0.
+      const { naturalWidth: w, naturalHeight: h } = this.#img;
+      if (w > 0 && h > 0) this.style.setProperty('--_ratio-real', `${w} / ${h}`);
       this.removeAttribute('aria-busy');
       this.removeAttribute('data-loading');
     };
@@ -171,6 +176,10 @@ import css from 'iswc:css';
       }
       // Forzar src: getAttribute vs .src (absoluto) puede no coincidir.
       if (src) this.#img.src = src;
+
+      const ratio = (this.getAttribute('ratio') ?? '').trim();
+      if (/^\d+(\.\d+)?(\s*\/\s*\d+(\.\d+)?)?$/.test(ratio)) this.style.setProperty('--_ratio', ratio);
+      else this.style.removeProperty('--_ratio');
 
       this.#img.alt = this.alt;
       const loading = this.getAttribute('loading');
