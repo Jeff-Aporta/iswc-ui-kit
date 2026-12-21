@@ -863,6 +863,18 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
       }
     }
 
+    /** Cerrado: pasa a la opción habilitada anterior o siguiente y la confirma (sin abrir). */
+    #paso(dir: number): void {
+      const n = this.#options.length;
+      if (!n) return;
+      let i = this.#options.findIndex((o) => this.#values.includes(o.value));
+      for (let step = 0; step < n; step++) {
+        i = i < 0 ? (dir > 0 ? 0 : n - 1) : i + dir;
+        if (i < 0 || i >= n) return;
+        if (!this.#options[i].disabled) { this.#commit([this.#options[i].value]); return; }
+      }
+    }
+
     /** Typeahead ARIA: repetir la misma letra cicla entre las coincidencias. */
     #typeahead(ch: string): void {
       if (this.#typeTimer != null) clearTimeout(this.#typeTimer);
@@ -885,7 +897,8 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
       switch (e.key) {
         case 'ArrowDown':
           e.preventDefault();
-          if (!this.open) { this.open = true; return; }
+          // Como el select nativo: cerrado, ↓ pasa a la opción siguiente sin abrir; Alt+↓ abre.
+          if (!this.open) { if (e.altKey || this.multiple) this.open = true; else this.#paso(1); return; }
           this.#move(1);
           return;
         case 'ArrowUp':
@@ -894,7 +907,7 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
             if (this.open) { this.open = false; this.#focusTrigger(); }
             return;
           }
-          if (!this.open) { this.open = true; return; }
+          if (!this.open) { if (this.multiple) this.open = true; else this.#paso(-1); return; }
           this.#move(-1);
           return;
         case 'Home':
@@ -934,6 +947,14 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
         default:
           if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
           e.preventDefault();
+          // Cerrado y simple: la letra elige la opción que empieza así, sin abrir (como el nativo).
+          if (!this.open && !this.multiple) {
+            this.#activeIndex = this.#options.findIndex((o) => this.#values.includes(o.value));
+            this.#typeahead(e.key);
+            const o = this.#options[this.#activeIndex];
+            if (o && !this.#values.includes(o.value)) this.#commit([o.value]);
+            return;
+          }
           if (!this.open) this.open = true;
           this.#typeahead(e.key);
       }

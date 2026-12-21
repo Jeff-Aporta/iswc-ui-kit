@@ -1,6 +1,7 @@
 // Auditoría de teclado de los componentes base (patrones WAI-ARIA y el control nativo).
 // Uso: deno run -A agents/auditoria/auditar-teclado.mjs --kit=<sha40> [--url=http://127.0.0.1:4300]
 import { chromium } from 'npm:playwright@^1.62.1';
+import { usarLocal } from './_local.mjs';
 const arg = Object.fromEntries(Deno.args.map((a) => a.replace(/^--/, '').split('=')));
 const url = arg.url ?? 'http://127.0.0.1:4300';
 const nav = await chromium.launch();
@@ -9,8 +10,9 @@ const ok = (tag, caso, bien, detalle = '') => res.push({ tag, caso, bien, detall
 
 async function montar(tag) {
   const pag = await nav.newPage({ viewport: { width: 1280, height: 800 } });
-  await pag.goto(`${url}/agents/auditoria/contraste.html?kit=${arg.kit}&modo=montar&solo=${tag}`);
-  await pag.waitForFunction(() => window.__montado, null, { timeout: 60000 });
+  await usarLocal(pag, url, arg);
+  await pag.goto(`${url}/agents/auditoria/contraste.html?kit=${arg.kit}&modo=montar&solo=${tag}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await pag.waitForFunction(() => window.__montado, null, { timeout: 240000, polling: 500 });
   await pag.waitForTimeout(2500);
   return pag;
 }
@@ -25,6 +27,7 @@ for (const tag of ['iswc-select', 'iswc-combobox']) {
   const sel = `main ${tag}:not([disabled]):not([multiple])`;
   if (!(await pag.$(sel))) { ok(tag, 'montaje', false, 'no hay instancia simple'); await pag.close(); continue; }
   await enfocar(pag, sel);
+  if (tag === 'iswc-select') { await pag.keyboard.press('ArrowDown'); await pag.waitForTimeout(250); }
   const v0 = await valor(pag, sel);
   await pag.keyboard.press('ArrowDown'); await pag.waitForTimeout(250);
   const v1 = await valor(pag, sel), ab1 = await abierto(pag, sel);

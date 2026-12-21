@@ -99,6 +99,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
     #filter = '';
     #wasOpen = false;
     #ignoreFocusOpen = false;
+    #cerradoEn = 0;
 
     constructor() {
       super();
@@ -328,7 +329,8 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       } else {
         this.#activeIndex = -1;
         this.#syncActiveDescendant();
-        if (this.#dialog.open) this.#dialog.close();
+        // Al cerrar, el dialog devuelve el foco al input: ese foco no debe reabrir la lista.
+        if (this.#dialog.open) { this.#cerradoEn = performance.now(); this.#dialog.close(); }
         this.#capa.detach();
         if (this.#wasOpen) emit(this, 'iswc-hide', {});
       }
@@ -440,6 +442,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
 
     #onInputFocus = (): void => {
       if (this.disabled || this.#ignoreFocusOpen) return;
+      if (performance.now() - this.#cerradoEn < 400) return;
       this.open = true;
     };
 
@@ -556,6 +559,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       e.preventDefault();
       this.open = false;
       this.#syncValueToInput(false);
+      this.#input.focus();
     };
 
     #onClear = (e: Event): void => {

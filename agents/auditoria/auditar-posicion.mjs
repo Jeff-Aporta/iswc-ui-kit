@@ -2,6 +2,7 @@
 // tooltips, popconfirm…): se abren con un clic real y se mide el panel contra su disparador.
 // Uso: deno run -A agents/auditoria/auditar-posicion.mjs --kit=<sha40> [--url=http://127.0.0.1:4300]
 import { chromium } from 'npm:playwright@^1.62.1';
+import { usarLocal } from './_local.mjs';
 const arg = Object.fromEntries(Deno.args.map((a) => a.replace(/^--/, '').split('=')));
 const url = arg.url ?? 'http://127.0.0.1:4300';
 const TAGS = (arg.tags ?? 'iswc-dropdown,iswc-select,iswc-combobox,iswc-context-menu,iswc-mega-menu,iswc-speed-dial,iswc-color-picker,iswc-date-input,iswc-date-picker,iswc-time-field,iswc-btn-ref,iswc-palette-selector,iswc-popconfirm,iswc-tooltip,iswc-opciones,iswc-mention').split(',');
@@ -10,6 +11,7 @@ const informe = [];
 for (const [vista, vp] of [['escritorio', { width: 1280, height: 800 }], ['movil', { width: 375, height: 740 }]]) {
   for (const tag of TAGS) {
     const pag = await nav.newPage({ viewport: vp });
+    await usarLocal(pag, url, arg);
     await pag.goto(`${url}/agents/auditoria/contraste.html?kit=${arg.kit}&modo=montar&solo=${tag}`);
     try { await pag.waitForFunction(() => window.__montado, null, { timeout: 60000 }); } catch { informe.push({ vista, tag, error: 'no montó' }); await pag.close(); continue; }
     await pag.waitForTimeout(2500);

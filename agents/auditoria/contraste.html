@@ -28,6 +28,8 @@ for (const ent of (solo ? lista.filter((e) => solo.includes(e.tag)) : lista.slic
   sec.querySelectorAll('script').forEach((s) => s.remove());
   main.append(sec);
   tags.add(ent.tag); (d.loads ?? []).forEach((t) => tags.add(t));
+  // Todo iswc-* que la demo usa se carga (no solo los que declara en loads): si no, un botón sin definir falsea la prueba.
+  sec.querySelectorAll('*').forEach((n) => { if (n.localName.startsWith('iswc-')) tags.add(n.localName); });
 }
 await Promise.allSettled([...tags].map((t) => L.load(t)));
 await new Promise((r) => setTimeout(r, 2500));

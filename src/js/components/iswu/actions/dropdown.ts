@@ -101,7 +101,10 @@ import css from 'iswc:css';
       this.#mounted = false;
       this.#unbindTrigger();
       this.#dismiss.detach();
+      // Si el foco estaba en el menú, vuelve al disparador (nunca se pierde en el body).
+      const focoDentro = this.matches(':focus-within') || this.#dialog.matches(':focus-within');
       if (this.#dialog.open) this.#dialog.close();
+      if (focoDentro || document.activeElement === document.body) this.#triggerEl?.focus?.();
     }
 
     override attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void {
@@ -136,6 +139,7 @@ import css from 'iswc:css';
       this.#triggerEl = (els[0] as HTMLElement | undefined) ?? null;
       if (!this.#triggerEl) return;
       this.#triggerEl.addEventListener('click', this.#onTriggerClick);
+      this.#triggerEl.addEventListener('keydown', this.#onTriggerKey);
       this.#triggerEl.setAttribute('aria-haspopup', 'menu');
       this.#triggerEl.setAttribute('aria-expanded', String(this.open));
       // aria-controls: el trigger debe apuntar al panel por su id estable.
@@ -167,6 +171,7 @@ import css from 'iswc:css';
     #unbindTrigger() {
       if (!this.#triggerEl) return;
       this.#triggerEl.removeEventListener('click', this.#onTriggerClick);
+      this.#triggerEl.removeEventListener('keydown', this.#onTriggerKey);
       this.#triggerEl = null;
     }
 
@@ -174,6 +179,13 @@ import css from 'iswc:css';
       e.preventDefault();
       e.stopPropagation();
       this.open = !this.open;
+    };
+
+    /** Patrón menu button: ↓/↑ desde el disparador abre el menú (Enter y Espacio llegan como clic). */
+    #onTriggerKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      if (!this.open) this.open = true;
     };
 
     #syncCheckboxPad() {
