@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 
 /* iswc-split-bill: la división de la cuenta (los modos, las personas, el reparto y el resumen). */
@@ -115,6 +116,7 @@
 }
 
 .parte {
+  @include papel;
   display: flex;
   align-items: center;
   justify-content: space-between;

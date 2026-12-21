@@ -1,7 +1,9 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-image-editor */
 :host { @include texto-base(); }
-.root { display: flex; flex-direction: column; gap: .5em; padding: .5em; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
+.root {
+  @include papel; display: flex; flex-direction: column; gap: .5em; padding: .5em; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
 
 .viewport {
   position: relative;

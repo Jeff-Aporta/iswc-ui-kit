@@ -1,8 +1,10 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-barcode-scanner> — preview + botón de escaneo. */
 
 :host { display: grid; gap: 0.5em; font: inherit; max-inline-size: 22em; }
-.preview { inline-size: 100%; aspect-ratio: 4 / 3; background: var(--iswc-bg-elev); border-radius: var(--iswc-radius); object-fit: cover; }
+.preview {
+  @include papel; inline-size: 100%; aspect-ratio: 4 / 3; background: var(--iswc-bg-elev); border-radius: var(--iswc-radius); object-fit: cover; }
 .hint { margin: 0; font-size: 0.8em; color: var(--iswc-text-soft, inherit); min-block-size: 1em; &:empty { display: none; }; }
 
 /* F0.3 g12 [a11y/focus]: foco visible solo con teclado */

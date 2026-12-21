@@ -71,6 +71,7 @@
 
 /* El resumen: el importe, el descuento y el total. */
 .summary {
+  @include papel;
   display: grid;
   gap: 0.15em;
   margin: 0;

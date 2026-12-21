@@ -55,6 +55,7 @@
 
 /* El lienzo del plano: las mesas se colocan por porcentaje. */
 .plano {
+  @include papel;
   position: relative;
   /* Todo el ancho del contenedor y con la altura que toca (la proporción manda; el mínimo, el suelo). */
   inline-size: 100%;

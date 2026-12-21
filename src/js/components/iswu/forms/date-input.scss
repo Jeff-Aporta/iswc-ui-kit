@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* Hoja compartida por iswc-date-input, iswc-time-input, iswc-date-time-input e
  * iswc-date-range-input: todos son "campo + panel flotante". */
@@ -81,6 +82,7 @@
   }
 
   .panel {
+    @include papel;
     position: fixed;
     width: max-content;
     max-width: min(96vw, 46em);

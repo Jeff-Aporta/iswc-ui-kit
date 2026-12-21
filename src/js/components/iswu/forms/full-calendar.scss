@@ -1,7 +1,9 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-full-calendar */
 :host { @include texto-base(); --_row-h: 4em; }
-.root { position: relative; display: flex; flex-direction: column; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); overflow: hidden; }
+.root {
+  @include papel; position: relative; display: flex; flex-direction: column; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); overflow: hidden; }
 .toolbar { display: flex; align-items: center; gap: .35em; padding: .5em .75em; border-bottom: 1px solid var(--iswc-border-soft); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
 
 /* Botones de la barra: <iswc-button>. La apariencia (incluida la del botón de
@@ -143,6 +145,7 @@
 
 /* La ficha de la reserva: un panel sobre la rejilla. */
 .ficha {
+  @include papel;
   position: absolute;
   inset: 0;
   z-index: 2;

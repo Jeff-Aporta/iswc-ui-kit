@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 @use 'focus-ring';
 /* iswc-speed-dial */
@@ -68,6 +69,7 @@ iswc-check-icon-button.trigger::part(button) {
 
 /* iswc-speed-dial-action */
 .action {
+  @include papel;
   display: inline-flex;
   align-items: center;
   gap: .6098em;

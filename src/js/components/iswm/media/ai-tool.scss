@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-ai-tool> — una herramienta: entrada, opciones, acción y resultado en una columna. */
 :host { display: block; min-width: 0; font-family: var(--iswc-sans); color: var(--iswc-text); }
@@ -66,7 +67,8 @@ audio { width: 100%; }
 .panel { display: block; }
 .abrir { margin: 0; }
 .hilos { display: grid; gap: 0.75em; align-content: start; min-block-size: 10em; max-block-size: 60vh; overflow: auto; }
-.mensaje { display: grid; gap: 0.4em; padding: 0.6em 0.8em; border: 0.0625em solid var(--iswc-border-soft); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
+.mensaje {
+  @include papel; display: grid; gap: 0.4em; padding: 0.6em 0.8em; border: 0.0625em solid var(--iswc-border-soft); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
 .mensaje[data-rol='persona'] { justify-self: end; max-inline-size: 85%; background: var(--iswc-bg-soft); }
 .frase { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .vacio, .esperando { margin: 0; font-size: 0.9em; color: var(--iswc-text-dim); }
