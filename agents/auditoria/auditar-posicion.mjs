@@ -259,6 +259,11 @@ for (const [vista, vp] of [['escritorio', { width: 1280, height: 800 }], ['movil
         informe.push({ vista, tag, i, omitido: 'deshabilitado' });
         continue;
       }
+      // Un original que un playground oculta (p. ej. dentro de iswc-slots-pg, que pinta su copia) no se ve: no se mide.
+      if (await host.evaluate((el) => { const r = el.getBoundingClientRect(); return r.width === 0 && r.height === 0; }).catch(() => false)) {
+        informe.push({ vista, tag, i, omitido: 'oculto' });
+        continue;
+      }
       for (const lugar of ['arriba', 'abajo']) {
         const r = await medir(pag, tag, i, host, lugar, vp.height);
         informe.push({ vista, tag, i, lugar, ...r });
