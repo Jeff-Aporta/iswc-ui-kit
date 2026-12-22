@@ -130,15 +130,9 @@
       nombre: 'Dormidos',
       criterio: 'Sin comprar en más de 90 días',
     });
-    // Ahora sí, el componente (lee la base que ya está sembrada).
-    const L = globalThis.iswcLoader;
-    if (L?.load) {
-    await L.cargarDeclarativos();
-      await L.load('iswc-segment-picker');
-      await L.observar();
-    }
-    await customElements.whenDefined('iswc-segment-picker');
     // El registro: lo que ve la persona (la carga y el cambio de audiencia).
+    // Los oyentes se PONEN ANTES de cargar el componente: al definirlo, la pieza lee la
+    // base y avisa de la carga; si se escuchara despues, ese aviso ya se habria perdido.
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -153,6 +147,14 @@
         anotar(`audiencia: ${e.detail.type} · ${e.detail.name || e.detail.id || 'sin elegir'} · ${e.detail.criterion}`);
       });
     }
+    // Ahora sí, el componente (lee la base que ya está sembrada).
+    const L = globalThis.iswcLoader;
+    if (L?.load) {
+    await L.cargarDeclarativos();
+      await L.load('iswc-segment-picker');
+      await L.observar();
+    }
+    await customElements.whenDefined('iswc-segment-picker');
     // Lo que leen la e2e y quien usa la página.
     globalThis.baseSegmentos = BASE;
     globalThis.leerGrupos = async () => await motor.listar('grupo_cliente');
