@@ -2,7 +2,8 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import { computePosition, PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 import './dropdown-item.js';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type DropdownItemEl, type DropdownEventos } from './schemas.ts';
@@ -298,14 +299,12 @@ import css from 'iswc:css';
       const anchor = this.#triggerEl;
       if (!anchor || !this.#dialog.open) return;
 
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor,
         popupEl: this.#menu,
         placement: this.placement,
         distance: this.distance,
         skidding: this.skidding,
-        flip: true,
-        shift: true,
         strategy: 'fixed',
         boundary: 'viewport',
       });

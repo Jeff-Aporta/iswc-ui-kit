@@ -1,5 +1,4 @@
 // @contexto INDICE.md · src/components/forms/select.md
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './option.js';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
@@ -9,6 +8,7 @@ import css from 'iswc:css';
 import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 /**
  * <iswc-select> — Select form-associated con listbox en <dialog modal> (top layer),
  * así el desplegable nunca se pierde por overflow/clipping de ancestros.
@@ -735,15 +735,12 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
       // La altura disponible se mide desde el disparador: es el hueco que queda hacia el borde
       // de la ventana en el lado en el que el panel se abre.
       const rect = this.#base.getBoundingClientRect();
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor: this.#base,
         popupEl: this.#listbox,
         placement: 'bottom-start',
         distance: 0.25 * em,
-        flip: true,
-        shift: true,
-        flipPadding: margin,
-        shiftPadding: margin,
+        margin,
         strategy: 'fixed',
         boundary: 'viewport',
       });

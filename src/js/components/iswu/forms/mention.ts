@@ -3,7 +3,8 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import './input.js';
 import css from 'iswc:css';
-import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 import { type MentionEventos } from './schemas.ts';
 
 /**
@@ -248,13 +249,11 @@ import { type MentionEventos } from './schemas.ts';
     #positionPopup(): void {
       const box = this.#input.parentElement!;
       const em = parseFloat(getComputedStyle(this).fontSize) || 16;
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor: box,
         popupEl: this.#popup,
         placement: 'bottom-start',
         distance: 0.25 * em,
-        flip: true,
-        shift: true,
         strategy: 'absolute',
         boundary: 'viewport',
       });

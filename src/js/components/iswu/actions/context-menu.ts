@@ -1,6 +1,7 @@
 // @contexto INDICE.md · src/components/actions/context-menu.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 import css from 'iswc:css';
 import { type ContextMenuEventos } from './schemas.ts';
 
@@ -125,13 +126,11 @@ import { type ContextMenuEventos } from './schemas.ts';
         getBoundingClientRect: () =>
           new DOMRect(x, y, 0, 0),
       };
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor: ancla,
         popupEl: panel,
         placement: 'bottom-start',
         distance: 0,
-        flip: true,
-        shift: true,
         strategy: 'fixed',
         boundary: 'viewport',
       });

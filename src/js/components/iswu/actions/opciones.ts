@@ -7,9 +7,9 @@ import {
   PLACEMENTS_AUTO,
   abrirCapaModal,
   cerrarCapaModal,
-  computePosition,
   createPopupDismiss,
 } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 import { bloquearScroll } from '../layout/utils/scroll-lock';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type ModoOpciones, type OpcionOpciones, type OpcionesConfirmar, type OpcionesEventos } from './schemas.ts';
@@ -552,12 +552,10 @@ class IswcOpciones extends IswcReactive {
     const ancla = this.#triggerEl;
     const panel = this.#panel;
     if (!ancla || !panel) return;
-    const r = computePosition({
+    const r = ubicarPanel({
       anchor: ancla,
       popupEl: panel,
       placement: this.placement,
-      flip: true,
-      shift: true,
       strategy: 'fixed',
       boundary: 'viewport',
     });

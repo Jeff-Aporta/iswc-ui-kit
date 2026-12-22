@@ -1,7 +1,8 @@
 // @contexto INDICE.md · src/components/navigation/mega-menu.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 import { type MegaMenuEventos } from './schemas.ts';
 
 /**
@@ -437,13 +438,11 @@ import { type MegaMenuEventos } from './schemas.ts';
       this.#panel.style.maxWidth = `${maxW}px`;
       // El motor del kit coloca el panel: se voltea o se desplaza para quedar COMPLETO dentro de la
       // ventana, con un margen. Nada de matematicas propias aqui.
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor: this.#trigger,
         popupEl: this.#panel,
         placement,
         distance: 0.5 * em,
-        flip: true,
-        shift: true,
         strategy: 'fixed',
         boundary: 'viewport',
       });

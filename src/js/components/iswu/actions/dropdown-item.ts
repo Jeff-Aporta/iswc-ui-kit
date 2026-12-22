@@ -2,7 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { INTENT, setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
 import css from 'iswc:css';
 import { type DropdownItemEventos } from './schemas.ts';
 
@@ -192,13 +192,11 @@ import { type DropdownItemEventos } from './schemas.ts';
     }
 
     #positionSubmenu() {
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor: this.#row,
         popupEl: this.#submenu,
         placement: 'right-start',
         distance: 2,
-        flip: true,
-        shift: true,
         strategy: 'fixed',
         boundary: 'viewport',
       });

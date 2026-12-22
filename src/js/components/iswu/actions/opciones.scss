@@ -41,7 +41,8 @@
   visibility: hidden;
 }
 
-:host(:is([data-modo="modal"], [data-modo="drawer"]))[data-state] {
+:host([data-modo="modal"][data-state]),
+:host([data-modo="drawer"][data-state]) {
   visibility: visible;
 }
 
