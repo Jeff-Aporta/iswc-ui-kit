@@ -10,7 +10,11 @@
      marca el fallo en window.__resultado y deja window.__errorAuditoria con el motivo. -->
 <script type="module">
 const q = new URLSearchParams(location.search);
-const kit = q.get('kit');
+// El SHA del kit: el que pida la query o, si no, el que lleva el build local (dist/cdn/build-stamp.json).
+// Así la pagina usa la MISMA copia del kit que los componentes locales: dos copias del motor de
+// posicion no comparten estado y las mediciones salen falsas.
+let kit = q.get('kit');
+if (!kit) { try { kit = (await (await fetch('../../dist/cdn/build-stamp.json')).json()).kit; } catch { kit = null; } }
 const base = `https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${kit}/dist/cdn/`;
 const main = document.querySelector('main');
 const tags = new Set();
