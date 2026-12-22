@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 /* <iswc-order-void> — la anulacion de una orden cerrada: la cabecera con la orden, sus pagos, el aviso,
  * el motivo (obligatorio) y el boton de anular.
  *
@@ -113,10 +114,12 @@
 }
 
 .anular {
-  @include reset-boton(0.5em 0.9em, 0.0625em solid var(--iswc-order-void-accent));
+  /* El boton PINTA el acento: la letra sale de la regla comun `relleno`. */
+  @include relleno(var(--iswc-order-void-accent));
+  @include reset-boton(0.5em 0.9em, 0.0625em solid var(--iswc-fill-bg));
   align-self: start;
-  background: var(--iswc-order-void-accent);
-  color: var(--iswc-on-brand);
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
   border-radius: var(--iswc-order-void-radius);
   font-weight: 600;
   cursor: pointer;

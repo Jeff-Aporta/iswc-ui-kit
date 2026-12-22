@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
   --iswc-cash-bg: var(--iswc-bg);
@@ -55,8 +56,10 @@
 }
 
 .estado[data-estado='open'] {
-  background: var(--iswc-cash-success);
-  color: var(--iswc-bg);
+  /* El estado abierto PINTA su fondo: la letra sale de la regla comun `relleno`. */
+  @include relleno(var(--iswc-cash-success));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
 }
 
 .estado[data-estado='closedX'],
@@ -106,8 +109,14 @@
 
 .boton-abrir,
 .boton-z {
-  background: var(--iswc-cash-accent);
-  color: var(--iswc-bg);
+  /* Boton de marca: pinta su fondo, asi que su letra la calcula `relleno`. */
+  @include relleno(var(--iswc-cash-accent));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
+  border-color: var(--iswc-fill-bg);
+
+  &:hover { background: var(--iswc-fill-bg-hover); }
+  &:active { background: var(--iswc-fill-bg-active); }
 }
 
 .movimientos {

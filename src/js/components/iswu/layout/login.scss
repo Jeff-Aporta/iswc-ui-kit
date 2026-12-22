@@ -63,7 +63,7 @@
 .account-text { display: flex; flex-direction: column; min-inline-size: 0; }
 .account-name { font-size: 0.9em; font-weight: 550; @include truncar; }
 .account-sub { font-size: 0.76em; color: var(--iswc-login-muted, var(--iswc-text-muted, oklch(from var(--iswc-color-neutral) 0.5444 0.035 265.1))); @include truncar; }
-.account-active { margin-inline-start: auto; padding: .1471em .6618em; border-radius: 999em; font-size: 0.68em; background: var(--iswc-login-accent); color: var(--iswc-on-brand, oklch(from var(--iswc-color-neutral) 1 0 0)); }
+.account-active { margin-inline-start: auto; padding: .1471em .6618em; border-radius: 999em; font-size: 0.68em; @include relleno(var(--iswc-login-accent)); background: var(--iswc-fill-bg); color: var(--iswc-fill-text); }
 .dialog-body { display: flex; flex-direction: column; gap: 0.7em; min-inline-size: min(78vw, 22em); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5em; padding-top: 0.2em; }
 .hint { margin: 0; font-size: 0.76em; color: var(--iswc-login-muted, var(--iswc-text-muted, oklch(from var(--iswc-color-neutral) 0.5444 0.035 265.1))); }
@@ -89,7 +89,7 @@
 
 .session-text { display: flex; flex-direction: column; gap: 0.15em; min-inline-size: 0; flex: 1 1 auto; }
 .session-title { display: flex; align-items: center; gap: .4651em; font-size: 0.86em; font-weight: 550; }
-.pill { padding: .0694em .5556em; border-radius: 999em; font-size: 0.66em; font-weight: 600; background: var(--iswc-login-accent); color: var(--iswc-on-brand, oklch(from var(--iswc-color-neutral) 1 0 0)); }
+.pill { padding: .0694em .5556em; border-radius: 999em; font-size: 0.66em; font-weight: 600; @include relleno(var(--iswc-login-accent)); background: var(--iswc-fill-bg); color: var(--iswc-fill-text); }
 .session-meta { display: flex; flex-wrap: wrap; gap: .3472em; font-size: 0.72em; color: var(--iswc-login-muted, var(--iswc-text-muted, oklch(from var(--iswc-color-neutral) 0.5444 0.035 265.1))); }
 .dot { opacity: 0.5; }
 

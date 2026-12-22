@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 /* iswc-checkout-sheet: la hoja de cobro (la forma de pago, el descuento, la propina y el resumen). */
 :host {
@@ -108,16 +109,19 @@
 
 .boton-pagar {
   padding-inline: 1.25em;
-  background: var(--_acento);
+  /* El boton de cobro PINTA el acento: su letra sale de la regla comun `relleno`. */
+  @include relleno(var(--_acento));
+  background: var(--iswc-fill-bg);
   border-color: transparent;
-  color: var(--iswc-bg);
+  color: var(--iswc-fill-text);
   font-size: .875em;
   font-weight: 600;
 
   &:hover {
-    background: var(--_acento);
-    filter: brightness(1.1);
+    background: var(--iswc-fill-bg-hover);
   }
+
+  &:active { background: var(--iswc-fill-bg-active); }
 }
 
 /* El resumen del cobro (el consumo, el descuento, la propina y el total). */

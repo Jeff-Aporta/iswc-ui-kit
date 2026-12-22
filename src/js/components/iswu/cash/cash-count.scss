@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
   --iswc-cash-bg: var(--iswc-bg);
@@ -132,13 +133,12 @@
 .cerrar {
   padding: 0.5em 0.875em;
   font: inherit;
-  /* El texto del boton va sobre el acento. El helper que elegia blanco o negro
-     segun el fondo caia justo en el borde y dejaba el texto en 1.78:1, asi que
-     ahora es un negro estable: sobre cualquier acento de la paleta (L >= 0.19)
-     da mas de 4.5:1. */
-  color: oklch(from var(--iswc-color-neutral) 0.1 0 0);
-  background: var(--iswc-cash-accent);
-  border: 0.0625em solid var(--iswc-cash-accent);
+  /* El boton PINTA el acento: la letra la decide la regla comun `relleno`
+     (si va blanca, el fondo baja a L <= 0.5; si va negra, el fondo no cambia). */
+  @include relleno(var(--iswc-cash-accent));
+  color: var(--iswc-fill-text);
+  background: var(--iswc-fill-bg);
+  border: 0.0625em solid var(--iswc-fill-bg);
   border-radius: var(--iswc-cash-radius);
   cursor: pointer;
 

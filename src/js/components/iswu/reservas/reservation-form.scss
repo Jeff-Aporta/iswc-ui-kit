@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
   --iswc-reservation-form-bg: var(--iswc-bg);
@@ -112,9 +113,14 @@ textarea.control {
 }
 
 .guardar {
-  color: var(--iswc-reservation-form-text, var(--iswc-text));
-  background: var(--iswc-accent, var(--iswc-reservation-form-accent));
+  /* El boton de guardar PINTA el acento: la letra la decide la regla comun `relleno`. */
+  @include relleno(var(--iswc-accent, var(--iswc-reservation-form-accent)));
+  color: var(--iswc-fill-text);
+  background: var(--iswc-fill-bg);
   border: 0.0625em solid transparent;
+
+  &:hover { background: var(--iswc-fill-bg-hover); }
+  &:active { background: var(--iswc-fill-bg-active); }
 }
 
 .cancelar {

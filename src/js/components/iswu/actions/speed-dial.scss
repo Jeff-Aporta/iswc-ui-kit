@@ -34,8 +34,10 @@ iswc-check-icon-button.trigger::part(button) {
   height: 3em;
   border: 0;
   border-radius: var(--iswc-speed-dial-radius);
-  background: var(--iswc-accent);
-  color: var(--iswc-on-brand);
+  /* El FAB PINTA el acento: la letra sale de la regla comun `relleno`. */
+  @include relleno(var(--iswc-accent));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
   box-shadow: 0 0 0 .0625em color-mix(in srgb, var(--iswc-accent) 70%, transparent), 0 .5em 1.375em color-mix(in srgb, var(--iswc-accent) 35%, transparent);
   display: grid;
   place-items: center;
