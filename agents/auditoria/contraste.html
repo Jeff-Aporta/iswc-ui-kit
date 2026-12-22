@@ -5,54 +5,73 @@
 <title>Auditoría de contraste · iswc-ui-kit</title>
 <!-- Monta las demos de cada componente (view/demo/manifest.json) y corre axe color-contrast
      en oscuro, claro, oscuro+panda y claro+panda con varias paletas. Uso:
-     ?kit=<sha is-webcomponents>&desde=0&cuantos=40&paletas=delfin,luna  → window.__resultado -->
+     ?kit=<sha is-webcomponents>&desde=0&cuantos=40&paletas=delfin,luna  → window.__resultado
+     Si algo falla (red caída, axe-core que no carga), la página NO se queda colgada esperando:
+     marca el fallo en window.__resultado y deja window.__errorAuditoria con el motivo. -->
 <script type="module">
 const q = new URLSearchParams(location.search);
 const kit = q.get('kit');
 const base = `https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${kit}/dist/cdn/`;
-await import(base + 'core/loader.min.mjs');
-const L = globalThis.iswcLoader;
-for (const h of ['is-base.min.css', 'palettes.min.css']) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + h; document.head.append(l); }
-const lista = await (await fetch('../../view/demo/manifest.json')).json();
-const desde = +(q.get('desde') ?? 0), cuantos = +(q.get('cuantos') ?? 40);
-const paletas = (q.get('paletas') ?? 'delfin,luna,citrino').split(',');
 const main = document.querySelector('main');
 const tags = new Set();
-const solo = q.get('solo')?.split(',');
-for (const ent of (solo ? lista.filter((e) => solo.includes(e.tag)) : lista.slice(desde, desde + cuantos))) {
-  const d = await (await fetch('../../view/demo/' + ent.file)).json();
-  const sec = document.createElement('section');
-  sec.dataset.tag = ent.tag;
-  const html = (d.sections ?? []).flatMap((s) => (s.blocks ?? []).filter((b) => b.kind === 'demo').map((b) => [].concat(b.html).join('\n')));
-  sec.innerHTML = `<h3>${ent.tag}</h3>` + html.join('\n');
-  sec.querySelectorAll('script').forEach((s) => s.remove());
-  main.append(sec);
-  tags.add(ent.tag); (d.loads ?? []).forEach((t) => tags.add(t));
-  // Todo iswc-* que la demo usa se carga (no solo los que declara en loads): si no, un botón sin definir falsea la prueba.
-  sec.querySelectorAll('*').forEach((n) => { if (n.localName.startsWith('iswc-')) tags.add(n.localName); });
-}
-await Promise.allSettled([...tags].map((t) => L.load(t)));
-await new Promise((r) => setTimeout(r, 2500));
-// Abre lo que se pueda abrir (paneles flotantes, menús, desplegables) para auditarlo también.
-if (q.get('modo') === 'montar') { window.__montado = true; throw new Error('solo montar'); }
-const abribles = /^iswc-(select|combobox|dropdown|context-menu|mega-menu|speed-dial|color-picker|date-input|date-picker|time-field|mention|btn-ref|palette-selector|details|accordion)/;
-if (q.get('abrir') !== '0') for (const el of main.querySelectorAll('*')) { const t = el.tagName.toLowerCase(); try { if (abribles.test(t) && 'open' in el && !el.open) el.open = true; } catch {} }
-await new Promise((r) => setTimeout(r, 1200));
-await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/axe-core@4.10.3/axe.min.js'; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const H = document.documentElement, res = {};
-for (const pal of paletas) for (const [t, p] of [['dark', 0], ['light', 0], ['dark', 1], ['light', 1]]) {
-  H.dataset.palette = pal; H.dataset.theme = t; p ? H.setAttribute('data-panda', '') : H.removeAttribute('data-panda');
-  // Las letras tienen transición de color: medir tras asentarse (con 500 ms se medía el color del modo anterior).
-  await new Promise((r) => setTimeout(r, 1500));
-  const r = await axe.run({ include: [main], exclude: [['[inert]']] }, { runOnly: ['color-contrast'], resultTypes: ['violations'] });
-  for (const n of r.violations[0]?.nodes ?? []) {
-    const nodo = document.querySelector(n.target[0]) ?? null;
-    const tag = nodo?.closest?.('section')?.dataset.tag ?? n.target[0].split(/[ >]/)[0];
-    const clave = `${tag} :: ${n.target.join(' ').slice(-60)}`;
-    (res[clave] ??= []).push(`${pal}/${t}${p ? '+panda' : ''}=${n.any[0]?.data?.contrastRatio}`);
+const res = {};
+// Fallo de la auditoría (no del componente): se reporta como falla de cada tag, nunca como cuelgue.
+const fallo = (motivo) => {
+  window.__errorAuditoria = motivo;
+  for (const t of tags) res[`${t} :: auditoria no ejecutada`] = [motivo];
+  window.__resultado = res;
+  document.title = 'ERROR ' + motivo;
+};
+try {
+  await import(base + 'core/loader.min.mjs');
+  const L = globalThis.iswcLoader;
+  for (const h of ['is-base.min.css', 'palettes.min.css']) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + h; document.head.append(l); }
+  const lista = await (await fetch('../../view/demo/manifest.json')).json();
+  const desde = +(q.get('desde') ?? 0), cuantos = +(q.get('cuantos') ?? 40);
+  const paletas = (q.get('paletas') ?? 'delfin,luna,citrino').split(',');
+  const solo = q.get('solo')?.split(',');
+  for (const ent of (solo ? lista.filter((e) => solo.includes(e.tag)) : lista.slice(desde, desde + cuantos))) {
+    const d = await (await fetch('../../view/demo/' + ent.file)).json();
+    const sec = document.createElement('section');
+    sec.dataset.tag = ent.tag;
+    const html = (d.sections ?? []).flatMap((s) => (s.blocks ?? []).filter((b) => b.kind === 'demo').map((b) => [].concat(b.html).join('\n')));
+    sec.innerHTML = `<h3>${ent.tag}</h3>` + html.join('\n');
+    sec.querySelectorAll('script').forEach((s) => s.remove());
+    main.append(sec);
+    tags.add(ent.tag); (d.loads ?? []).forEach((t) => tags.add(t));
+    // Todo iswc-* que la demo usa se carga (no solo los que declara en loads): si no, un botón sin definir falsea la prueba.
+    sec.querySelectorAll('*').forEach((n) => { if (n.localName.startsWith('iswc-')) tags.add(n.localName); });
   }
+  await Promise.allSettled([...tags].map((t) => L.load(t)));
+  await new Promise((r) => setTimeout(r, 2500));
+  // Abre lo que se pueda abrir (paneles flotantes, menús, desplegables) para auditarlo también.
+  if (q.get('modo') === 'montar') { window.__montado = true; throw new Error('solo montar'); }
+  const abribles = /^iswc-(select|combobox|dropdown|context-menu|mega-menu|speed-dial|color-picker|date-input|date-picker|time-field|mention|btn-ref|palette-selector|details|accordion)/;
+  if (q.get('abrir') !== '0') for (const el of main.querySelectorAll('*')) { const t = el.tagName.toLowerCase(); try { if (abribles.test(t) && 'open' in el && !el.open) el.open = true; } catch {} }
+  await new Promise((r) => setTimeout(r, 1200));
+  // axe-core puede no cargar (red caída): con tope de tiempo, para que la página no se quede
+  // esperando el onload para siempre. Si no carga, se reporta el fallo de cada tag.
+  await Promise.race([
+    new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/axe-core@4.10.3/axe.min.js'; s.onload = ok; s.onerror = () => ko(new Error('axe-core no se pudo cargar (red)')); document.head.append(s); }),
+    new Promise((_, ko) => setTimeout(() => ko(new Error('axe-core: se agotaron los 45 s esperando')), 45000)),
+  ]);
+  const H = document.documentElement;
+  for (const pal of paletas) for (const [t, p] of [['dark', 0], ['light', 0], ['dark', 1], ['light', 1]]) {
+    H.dataset.palette = pal; H.dataset.theme = t; p ? H.setAttribute('data-panda', '') : H.removeAttribute('data-panda');
+    // Las letras tienen transición de color: medir tras asentarse (con 500 ms se medía el color del modo anterior).
+    await new Promise((r) => setTimeout(r, 1500));
+    const r = await axe.run({ include: [main], exclude: [['[inert]']] }, { runOnly: ['color-contrast'], resultTypes: ['violations'] });
+    for (const n of r.violations[0]?.nodes ?? []) {
+      const nodo = document.querySelector(n.target[0]) ?? null;
+      const tag = nodo?.closest?.('section')?.dataset.tag ?? n.target[0].split(/[ >]/)[0];
+      const clave = `${tag} :: ${n.target.join(' ').slice(-60)}`;
+      (res[clave] ??= []).push(`${pal}/${t}${p ? '+panda' : ''}=${n.any[0]?.data?.contrastRatio}`);
+    }
+  }
+  window.__resultado = res; document.title = 'LISTO ' + Object.keys(res).length;
+} catch (e) {
+  if (String(e?.message) !== 'solo montar') fallo(String(e?.message ?? e));
 }
-window.__resultado = res; document.title = 'LISTO ' + Object.keys(res).length;
 </script>
 <style>main { display: grid; gap: 1em; padding: 1em; } section { padding: .5em; }</style>
 </head>
