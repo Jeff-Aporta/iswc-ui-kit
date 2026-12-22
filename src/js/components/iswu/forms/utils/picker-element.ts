@@ -1,12 +1,12 @@
 // @contexto INDICE.md · src/components/forms/README.md
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../../_shared/posicion.js';
 import { formatDate, formatTime, splitDateTime, todayISO, toTime } from './date-utils.js';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos, resolverLocale } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import type { PickerPanelDef, PickerField, DefinePickerInputOpts, PickerInputEventos } from "../schemas.ts";
-import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 
 /**
  * Fábrica de los pickers "campo + panel": iswc-date-input, iswc-time-input,
@@ -451,13 +451,11 @@ export function definePickerInput({
       if (!this.#open || this.variant === 'mobile') return;
       cancelAnimationFrame(this.#raf);
       this.#raf = requestAnimationFrame(() => {
-        const result = computePosition({
+        const result = ubicarPanel({
           anchor: this.#base,
           popupEl: this.#panel,
           placement: this.getAttribute('placement') || 'auto',
           distance: 6,
-          flip: true,
-          shift: true,
           strategy: 'fixed',
           boundary: 'viewport',
         });

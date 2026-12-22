@@ -3,6 +3,8 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 
 import '@jeff-aporta/iswc-base/helpers/floating.min.mjs';
+import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
+import { placementOpuesto } from '../_shared/posicion.js';
 import css from 'iswc:css';
 import { type TooltipEventos } from './schemas.ts';
 
@@ -116,7 +118,9 @@ type PopupRef = HTMLElement & { placement: string; distance: number; skidding: n
     get trigger() { return this.getAttribute('trigger') || 'hover focus'; }
     set trigger(v) { this.setAttribute('trigger', v); }
 
-    get distance() { return Number(this.getAttribute('distance') ?? 8); }
+    // La flecha del tip ocupa 8 px: la separacion visible entre el tip y el disparador es la
+    // distancia MENOS la flecha. Con 4 px el tip queda pegado al disparador sin invadirlo.
+    get distance() { return Number(this.getAttribute('distance') ?? 4); }
     set distance(v) { this.setAttribute('distance', String(v)); }
 
     get skidding() { return Number(this.getAttribute('skidding')) || 0; }
@@ -144,6 +148,10 @@ type PopupRef = HTMLElement & { placement: string; distance: number; skidding: n
       this.#popup.skidding = this.skidding;
       this.#popup.arrow = !this.withoutArrow;
       this.#popup.hoverBridge = true;
+      // El tip se queda en el EJE pedido (arriba/abajo o a un lado) y solo salta al lado
+      // contrario cuando no cabe: nunca se abre de costado, que lo despega del disparador.
+      const contrario = placementOpuesto(this.placement as Placement);
+      (this.#popup as HTMLElement).setAttribute('flip-fallback-placements', contrario);
     }
 
     #bindTarget() {

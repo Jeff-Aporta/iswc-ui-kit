@@ -27,7 +27,8 @@
   bottom: auto;
   margin: 0;
   width: max-content;
-  max-height: min(70vh, 32em);
+  /* El recorte del motor (el hueco que queda en el lado elegido) manda sobre el tope propio. */
+  max-height: var(--iswc-floating-max-block-size, min(70vh, 32em));
   overflow-y: auto;
   z-index: 1000;
 }

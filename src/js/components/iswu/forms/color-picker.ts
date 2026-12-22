@@ -4,9 +4,9 @@ import './input';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type WindowWithEyeDropper, type ColorPickerEventos } from './schemas.ts';
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
-import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { ubicarPanel } from '../_shared/posicion.js';
+import css from 'iswc:css';
 /**
  * <iswc-color-picker> — Selector de color form-associated.
  *
@@ -345,15 +345,12 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       this.#panel.style.width = `${panelW}px`;
       this.#panel.style.maxWidth = `${maxW}px`;
 
-      const result = computePosition({
+      const result = ubicarPanel({
         anchor: this.#trigger,
         popupEl: this.#panel,
         placement: 'auto',
         distance: 0.375 * em,
-        flip: true,
-        shift: true,
-        shiftPadding: margin,
-        flipPadding: margin,
+        margin,
         strategy: 'fixed',
         boundary: 'viewport',
       });

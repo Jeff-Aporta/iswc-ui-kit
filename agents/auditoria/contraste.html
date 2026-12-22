@@ -8,10 +8,18 @@
      ?kit=<sha is-webcomponents>&desde=0&cuantos=40&paletas=delfin,luna  → window.__resultado -->
 <script type="module">
 const q = new URLSearchParams(location.search);
-const kit = q.get('kit');
+// El SHA del kit: el que pida la query o, si no, el que lleva el build local (dist/cdn/build-stamp.json).
+// Así la pagina usa la MISMA copia del kit que los componentes locales: dos copias del motor de
+// posicion (una del loader de la pagina y otra de la que importan los componentes) no comparten
+// estado y las mediciones salen false.
+let kit = q.get('kit');
+if (!kit) { try { kit = (await (await fetch('../../dist/cdn/build-stamp.json')).json()).kit; } catch { kit = null; } }
 const base = `https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${kit}/dist/cdn/`;
 await import(base + 'core/loader.min.mjs');
 const L = globalThis.iswcLoader;
+// El registrador LOCAL del plugin: los componentes se auditan desde este worktree, no desde el
+// plugin publicado. Si el build no existe, se sigue con el loader (que trae la version publicada).
+try { await import('../../dist/cdn/iswuLoader.min.mjs'); } catch (e) { console.warn('registrador local no disponible', e); }
 for (const h of ['is-base.min.css', 'palettes.min.css']) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + h; document.head.append(l); }
 const lista = await (await fetch('../../view/demo/manifest.json')).json();
 const desde = +(q.get('desde') ?? 0), cuantos = +(q.get('cuantos') ?? 40);
@@ -29,7 +37,7 @@ for (const ent of (solo ? lista.filter((e) => solo.includes(e.tag)) : lista.slic
   main.append(sec);
   tags.add(ent.tag); (d.loads ?? []).forEach((t) => tags.add(t));
 }
-await Promise.allSettled([...tags].map((t) => L.load(t)));
+await Promise.allSettled([...tags].map((t) => (customElements.get(t) ? Promise.resolve() : L.load(t))));
 await new Promise((r) => setTimeout(r, 2500));
 // Abre lo que se pueda abrir (paneles flotantes, menús, desplegables) para auditarlo también.
 if (q.get('modo') === 'montar') { window.__montado = true; throw new Error('solo montar'); }
