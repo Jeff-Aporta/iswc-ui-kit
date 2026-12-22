@@ -28,7 +28,8 @@ for (const [vista, vp] of [['escritorio', { width: 1280, height: 800 }], ['movil
           // Coloca el disparador cerca del borde para forzar (o no) el volteo.
           const rr = disp.getBoundingClientRect();
           const objetivo = lugar === 'arriba' ? 80 : innerHeight - rr.height - 40;
-          scrollBy(0, rr.top - objetivo); await espera(250);
+          scrollBy(0, rr.top - objetivo);
+          await espera(250);
           if (t === 'iswc-tooltip') { disp.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true })); disp.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true })); disp.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); }
           else if (t === 'iswc-context-menu') { const z = host.querySelector(':not([slot])') ?? host; const b = z.getBoundingClientRect(); z.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: b.left + 10, clientY: b.top + 10 })); }
           else disp.click();
@@ -36,7 +37,8 @@ for (const [vista, vp] of [['escritorio', { width: 1280, height: 800 }], ['movil
           // Panel: lo visible más grande dentro del shadow (o en el top layer) que no sea el disparador.
           const cand = [];
           const recorrer = (raiz) => { for (const e of raiz.querySelectorAll('*')) { if (e.shadowRoot) recorrer(e.shadowRoot); const sel = e.matches('[role=listbox],[role=menu],[role=dialog],[role=tooltip],[part~=panel],[part~=listbox],[part~=popup],[part~=menu],[part~=body],dialog[open],[popover]'); if (sel) cand.push(e); } };
-          if (sr) recorrer(sr); recorrer(host);
+          if (sr) recorrer(sr);
+          recorrer(host);
           const vis = cand.map((e) => ({ e, b: e.getBoundingClientRect() })).filter(({ e, b }) => b.width > 4 && b.height > 4 && getComputedStyle(e).visibility !== 'hidden' && !e.contains(disp) && !(disp.contains?.(e)));
           vis.sort((a, b) => b.b.width * b.b.height - a.b.width * a.b.height);
           const d = disp.getBoundingClientRect();
@@ -47,7 +49,9 @@ for (const [vista, vp] of [['escritorio', { width: 1280, height: 800 }], ['movil
           const alinea = Math.min(Math.abs(p.left - d.left), Math.abs(p.right - d.right), Math.abs((p.left + p.right) / 2 - (d.left + d.right) / 2));
           const fuera = { izq: Math.round(-p.left), der: Math.round(p.right - innerWidth), arr: Math.round(-p.top), aba: Math.round(p.bottom - innerHeight) };
           // Sigue al disparador al hacer scroll.
-          const antes = { p: p.top, d: d.top }; scrollBy(0, 40); await espera(350);
+          const antes = { p: p.top, d: d.top };
+          scrollBy(0, 40);
+          await espera(350);
           const p2 = vis[0].e.getBoundingClientRect(), d2 = disp.getBoundingClientRect();
           const sigue = Math.abs((p2.top - antes.p) - (d2.top - antes.d)) < 3 || p2.width === 0;
           scrollBy(0, -40);
@@ -63,7 +67,8 @@ for (const [vista, vp] of [['escritorio', { width: 1280, height: 800 }], ['movil
           if (!r.sigue) malo.push('no sigue al scroll');
         }
         informe.push({ vista, tag, i, lugar, ...r, malo });
-        await pag.keyboard.press('Escape'); await pag.waitForTimeout(200);
+        await pag.keyboard.press('Escape');
+        await pag.waitForTimeout(200);
       }
     }
     await pag.close();

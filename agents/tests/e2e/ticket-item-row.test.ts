@@ -106,19 +106,39 @@ export default definirPruebas([
     },
   },
   {
+    // Re-sembrada (13-dic-2026): el color de la nota se calcula en oklch (el token del
+    // contexto) y la prueba lo leia como si fuera rgb. Ahora el navegador lo pinta en un
+    // lienzo de 1x1 y se leen sus canales RGB: da igual en que espacio se escriba el color.
     nombre: 'W-TIRE-02 la nota de coccion va en rojo',
     categoria: 'what',
     async correr({ expect }) {
       const l = await linea('#principal');
-      const rojo = await pagina!.evaluate(() => {
+      expect('la nota tiene color', l.notaColor !== '', `color="${l.notaColor}"`);
+      // El CSS del componente llega despues de la sombra: hasta que carga, el color de
+      // la nota es el heredado (no el rojo de la nota de coccion).
+      await pagina!.waitForFunction(() => {
+        const fila = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+        const sombra = fila?.shadowRoot;
+        if (!sombra) return false;
+        const hojas = [...sombra.querySelectorAll('link')].filter((hoja) => (hoja as HTMLLinkElement).rel === 'stylesheet');
+        if (!hojas.length) return true;
+        return hojas.every((hoja) => (hoja as HTMLLinkElement).sheet !== null);
+      }, null, { timeout: ESPERA });
+      const canales = await pagina!.evaluate(() => {
         const fila = document.querySelector('#principal') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
         const nota = fila?.shadowRoot?.querySelector('.nota') as HTMLElement | null;
         if (!nota) return { r: 0, g: 0, b: 0 };
-        const color = getComputedStyle(nota).color.match(/[\d.]+/g) ?? ['0', '0', '0'];
-        return { r: Number(color[0]), g: Number(color[1]), b: Number(color[2]) };
+        const lienzo = document.createElement('canvas');
+        lienzo.width = 1;
+        lienzo.height = 1;
+        const ctx = lienzo.getContext('2d');
+        if (!ctx) return { r: 0, g: 0, b: 0 };
+        ctx.fillStyle = getComputedStyle(nota).color;
+        ctx.fillRect(0, 0, 1, 1);
+        const pixeles = ctx.getImageData(0, 0, 1, 1).data;
+        return { r: pixeles[0], g: pixeles[1], b: pixeles[2] };
       });
-      expect('la nota tiene color', l.notaColor !== '', `color="${l.notaColor}"`);
-      expect('el rojo de la nota es el mayor', rojo.r > rojo.g && rojo.r > rojo.b, `rgb=${rojo.r},${rojo.g},${rojo.b}`);
+      expect('el rojo de la nota es el mayor', canales.r > canales.g && canales.r > canales.b, `rgb=${canales.r},${canales.g},${canales.b}`);
     },
   },
   {

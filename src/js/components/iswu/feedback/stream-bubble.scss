@@ -38,7 +38,7 @@
     border-color: var(--iswc-color-success);
     box-shadow: 0 0 0 0.0625em color-mix(in srgb, var(--iswc-color-success) 18%, transparent), var(--_sombra);
 
-    .avatar { background: var(--iswc-color-success); }
+    .avatar { @include relleno(var(--iswc-color-success)); background: var(--iswc-fill-bg); color: var(--iswc-fill-text); }
 
     .estado {
       border-color: var(--iswc-color-success);
@@ -53,7 +53,7 @@
     background: color-mix(in srgb, var(--iswc-color-danger) 5%, var(--iswc-bg-elev));
     box-shadow: 0 0 0 0.0625em color-mix(in srgb, var(--iswc-color-danger) 20%, transparent), var(--_sombra);
 
-    .avatar { background: var(--iswc-color-danger); }
+    .avatar { @include relleno(var(--iswc-color-danger)); background: var(--iswc-fill-bg); color: var(--iswc-fill-text); }
 
     .estado {
       border-color: var(--iswc-color-danger);
@@ -82,9 +82,11 @@
   height: 1.75em;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--iswc-accent);
+  /* El avatar PINTA el acento: la letra sale de la regla comun `relleno`. */
+  @include relleno(var(--iswc-accent));
+  background: var(--iswc-fill-bg);
   box-shadow: 0 0.125em 0.375em color-mix(in srgb, var(--iswc-accent) 35%, transparent);
-  color: var(--iswc-on-brand);
+  color: var(--iswc-fill-text);
   font-size: 0.875em;
   font-weight: 700;
 

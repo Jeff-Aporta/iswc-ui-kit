@@ -134,10 +134,12 @@
 }
 
 :host([variant="filled"]) .callout {
-  background: var(--iswc-callout-border);
-  color: var(--iswc-on-brand);
-  --iswc-callout-text: var(--iswc-on-brand);
-  --iswc-callout-accent: var(--iswc-on-brand);
+  /* La variante filled PINTA el color: la letra sale de la regla comun `relleno`. */
+  @include relleno(var(--iswc-callout-border));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
+  --iswc-callout-text: var(--iswc-fill-text);
+  --iswc-callout-accent: var(--iswc-fill-text);
   border: 0;
 }
 

@@ -451,6 +451,10 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
         this.#input.disabled = disabled;
         this.#input.readOnly = readonly;
       }
+      // El campo deshabilitado se marca con `aria-disabled`: un control inactivo no
+      // tiene requisito de contraste (WCAG 1.4.3, excepcion "incidental"), y sin la
+      // marca la auditoria lo cuenta como texto normal.
+      this.setAttribute('aria-disabled', String(disabled));
       this.#clearBtn?.toggleAttribute('disabled', disabled);
       this.#toggleBtn?.toggleAttribute('disabled', disabled);
       this.estado('disabled', disabled);

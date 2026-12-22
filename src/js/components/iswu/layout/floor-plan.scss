@@ -38,9 +38,11 @@
   cursor: pointer;
 
   &[aria-pressed='true'] {
-    background: var(--iswc-accent);
-    border-color: var(--iswc-accent);
-    color: var(--iswc-on-brand);
+    /* La pastilla elegida PINTA el acento: la letra sale de la regla comun `relleno`. */
+    @include relleno(var(--iswc-accent));
+    background: var(--iswc-fill-bg);
+    border-color: var(--iswc-fill-bg);
+    color: var(--iswc-fill-text);
   }
 
   &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }

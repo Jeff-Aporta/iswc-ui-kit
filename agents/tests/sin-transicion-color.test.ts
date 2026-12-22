@@ -17,9 +17,11 @@ const scss = (dir: string, out: string[] = []): string[] => {
   return out;
 };
 const partes = (v: string): string[] => {
-  const out: string[] = []; let d = 0, cur = '';
+  const out: string[] = [];
+  let d = 0, cur = '';
   for (const ch of v) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && d === 0) { out.push(cur); cur = ''; } else cur += ch; }
-  out.push(cur); return out.map((x) => x.trim()).filter(Boolean);
+  out.push(cur);
+  return out.map((x) => x.trim()).filter(Boolean);
 };
 
 export default definirPruebas([

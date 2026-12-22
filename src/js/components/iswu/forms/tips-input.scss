@@ -34,7 +34,8 @@
     &[hidden] { @include oculto; }
   }
 
-  .error-text { color: var(--iswc-color-danger); }
+  /* El texto de color sale del CONTEXTO (la superficie de debajo), no del tono crudo. */
+  .error-text { color: var(--iswc-danger-text, var(--iswc-color-danger)); }
 
   /* Los dos modos (porcentaje o monto) */
   .modos {
@@ -91,7 +92,9 @@
 
     &[aria-pressed="true"] {
       border-color: var(--iswc-tips-accent);
-      color: var(--iswc-tips-accent);
+      /* La sugerencia elegida NO pinta fondo propio (solo el borde): su letra es
+         texto de color, asi que sale del contexto con `--iswc-brand-text`. */
+      color: var(--iswc-brand-text, var(--iswc-color-brand-stronger));
     }
 
     &:focus-visible {

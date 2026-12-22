@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 /* iswc-catalog-grid: la grilla del catálogo (productos por categoría, con precio y disponibilidad). */
 :host {
@@ -11,8 +12,11 @@
   --_marca: var(--iswc-color-brand);
   --_marca-suave: var(--iswc-brand-soft);
   --_marca-texto: var(--iswc-brand-text);
-  --_peligro-suave: var(--iswc-danger-soft);
-  --_peligro-texto: var(--iswc-danger-text);
+  /* La pastilla de agotado PINTA su fondo: la letra sale del patron del kit
+     (`tag-roles`): el tono mezclado con la letra del contexto. */
+  @include tag-roles(danger);
+  --_peligro-suave: var(--_bg);
+  --_peligro-texto: var(--_text);
   display: block;
   color: var(--_texto);
   font-family: var(--iswc-sans, inherit);
@@ -141,16 +145,20 @@
 }
 
 .item-action {
-  @include reset-boton(.375em .75em, .0625em solid var(--_marca));
+  @include reset-boton(.375em .75em, .0625em solid var(--iswc-fill-bg));
   border-radius: var(--iswc-radius-sm);
-  background: var(--_marca);
-  color: var(--iswc-on-brand);
+  /* El boton PINTA la marca: su letra sale de la regla comun `relleno`. */
+  @include relleno(var(--_marca));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
   cursor: pointer;
   font-size: .875em;
 
   &:hover {
-    background: var(--iswc-color-brand-stronger);
+    background: var(--iswc-fill-bg-hover);
   }
+
+  &:active { background: var(--iswc-fill-bg-active); }
 
   &:focus-visible {
     @include foco-visible(var(--iswc-accent));

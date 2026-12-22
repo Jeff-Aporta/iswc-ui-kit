@@ -33,8 +33,10 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; }
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: var(--iswc-on-brand);
-    background: var(--iswc-color-brand-strong);
+    /* La etiqueta PINTA la marca: la letra sale de la regla comun `relleno`. */
+    @include relleno(var(--iswc-color-brand-strong));
+    color: var(--iswc-fill-text);
+    background: var(--iswc-fill-bg);
   }
 }
 

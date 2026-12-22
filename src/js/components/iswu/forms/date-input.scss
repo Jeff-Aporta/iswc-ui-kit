@@ -169,10 +169,12 @@
     &:hover { background: var(--iswc-control-bg-hover); }
 
     &.primary {
-      background: var(--iswc-color-brand-strong);
-      color: var(--iswc-on-brand-strong);
+      /* El disparador principal PINTA la marca: la letra sale de la regla comun `relleno`. */
+      @include relleno(var(--iswc-color-brand-strong));
+      background: var(--iswc-fill-bg);
+      color: var(--iswc-fill-text);
       font-weight: 600;
-      &:hover { background: var(--iswc-color-brand-stronger); }
+      &:hover { background: var(--iswc-fill-bg-hover); }
     }
   }
 

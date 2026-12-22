@@ -16,6 +16,9 @@
   --iswc-switch-focus: var(--iswc-focus, var(--iswc-accent));
   --iswc-switch-icon-checked: var(--iswc-switch-accent);
   --iswc-switch-halo: 0.4em;
+  /* La pista encendida PINTA el acento: la letra (el rotulo ON) la decide la
+     regla comun `relleno`, como en el resto de superficies con color propio. */
+  @include relleno(var(--iswc-switch-accent));
   display: inline-flex;
   align-items: center;
   min-block-size: calc(var(--iswc-switch-height) / 0.85);
@@ -104,7 +107,7 @@
     &.on {
       justify-content: flex-start;
       padding-inline-start: 0.9em;
-      color: var(--iswc-on-brand);
+      color: var(--iswc-fill-text);
     }
 
     &.off {
@@ -193,7 +196,7 @@
 }
 
 :host(:is([checked], :state(checked))) {
-.control { background: var(--iswc-switch-accent); border-color: var(--iswc-switch-accent); }
+.control { background: var(--iswc-fill-bg); border-color: var(--iswc-fill-bg); }
 .thumb { background: var(--iswc-switch-thumb); color: var(--iswc-switch-icon-checked); transform: translate(calc(var(--iswc-switch-width) - var(--iswc-switch-height) + 0.05em), -50%); }
   .track-label.on  { opacity: 1; }
   .track-label.off { opacity: 0; }

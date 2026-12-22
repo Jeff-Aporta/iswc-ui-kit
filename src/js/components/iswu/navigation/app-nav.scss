@@ -55,7 +55,9 @@
 }
 
 .row--secondary .tab { min-height: calc(var(--iswc-app-nav-tab-height) * 0.85); }
-.tab--active { color: var(--iswc-app-nav-active); border-bottom-color: var(--iswc-app-nav-active); }
+/* La pestaña activa NO pinta fondo propio (solo el subrayado): su letra es
+   texto de color, asi que sale del contexto con `--iswc-brand-text`. */
+.tab--active { color: var(--iswc-brand-text, var(--iswc-color-brand-stronger)); border-bottom-color: var(--iswc-app-nav-active); }
 
 /* Pantalla estrecha: la fila primaria queda en iconos (el nombre sigue en title/aria). */
 @media (max-width: 40rem) {
