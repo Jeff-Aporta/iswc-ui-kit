@@ -16,7 +16,10 @@ for (let desde = 0; desde < total; desde += lote) {
     const r = await pag.evaluate(() => window.__resultado);
     Object.assign(todo, r);
     console.log(`lote ${desde}-${desde + lote}: ${Object.keys(r).length} fallas`);
-  } catch (e) { console.log(`lote ${desde}: ERROR ${e.message.split('\n')[0]}`); todo[`lote ${desde}`] = ['error: ' + e.message.split('\n')[0]]; }
+  } catch (e) {
+    console.log(`lote ${desde}: ERROR ${e.message.split('\n')[0]}`);
+    todo[`lote ${desde}`] = ['error: ' + e.message.split('\n')[0]];
+  }
   await pag.close();
 }
 await nav.close();
