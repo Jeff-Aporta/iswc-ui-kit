@@ -4,16 +4,26 @@
 //
 //   W-PAL-01  el componente no importa ni arma la lista del kit (sin PALETTES / paletteSeeds / DEFAULT_PALETTES)
 //   W-PAL-02  sin `palettes` propio la lista es solo la de los plugins (`paletasExternas()`)
-//   W-PAL-03  el plugin publica las 25 paletas del kit (`src/palettes/<value>.json`, una por paleta, value = nombre)
+//   W-PAL-03  `src/palettes.json` es un array con las 25 del kit, copia exacta del `palettes.json` del kit al pin
+//   W-PAL-05  tras el build, `dist/cdn/palettes.json` existe y `plugin.json` trae su hash y no la clave `paletas`
 //   W-PAL-04  la ficha .md dice que no hay paletas quemadas y muestra la entrada declarativa con `paletas`
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 
 const RAIZ = Deno.cwd();
 const TS = join(RAIZ, 'src/js/components/iswu/feedback/palette-selector.ts');
 const MD = join(RAIZ, 'src/js/components/iswu/feedback/palette-selector.md');
-const PALETAS = join(RAIZ, 'src/palettes');
+const PALETAS = join(RAIZ, 'src/palettes.json');
+const DIST = join(RAIZ, 'dist/cdn');
+
+/** SHA del kit al que apunta el pin de deno.json. */
+function pinDelKit(): string {
+  const deno = JSON.parse(readFileSync(join(RAIZ, 'deno.json'), 'utf8')) as { imports: Record<string, string> };
+  const m = /is-webcomponents@([0-9a-f]{40})\//.exec(deno.imports['@jeff-aporta/iswc-base/'] ?? '');
+  if (!m) throw new Error('deno.json sin pin de 40 hex en @jeff-aporta/iswc-base/');
+  return m[1]!;
+}
 
 export default definirPruebas([
   {
@@ -35,18 +45,24 @@ export default definirPruebas([
     },
   },
   {
-    nombre: 'W-PAL-03 el plugin publica las 25 paletas del kit',
+    nombre: 'W-PAL-03 src/palettes.json es un array con las 25 del kit, copia exacta del kit al pin',
     categoria: 'what',
-    correr({ expect }) {
-      expect('existe src/palettes/', existsSync(PALETAS), 'falta src/palettes/ (deno task vendor:paletas)');
-      const archivos = existsSync(PALETAS) ? readdirSync(PALETAS).filter((f) => f.endsWith('.json')) : [];
-      expect('25 paletas', archivos.length === 25, `hay ${archivos.length}`);
-      const malas = archivos.filter((f) => {
-        const p = JSON.parse(readFileSync(join(PALETAS, f), 'utf8')) as { value?: string; h?: unknown; s?: unknown; b?: unknown };
-        return p.value !== f.replace(/\.json$/, '') || typeof p.h !== 'number' || typeof p.s !== 'string' || typeof p.b !== 'string';
-      });
-      expect('value = nombre y semillas h/s/b', malas.length === 0, `mal formadas: ${malas.join(', ')}`);
-      expect('delfin está', archivos.includes('delfin.json'), 'falta delfin.json');
+    async correr({ expect }) {
+      expect('existe src/palettes.json', existsSync(PALETAS), 'falta src/palettes.json (deno task vendor:paletas)');
+      expect('no queda src/palettes/', !existsSync(join(RAIZ, 'src/palettes')), 'sobra la carpeta src/palettes/ del formato viejo');
+      const propias = JSON.parse(readFileSync(PALETAS, 'utf8')) as { value?: string; h?: unknown; s?: unknown; b?: unknown }[];
+      expect('es un array de 25', Array.isArray(propias) && propias.length === 25, `hay ${Array.isArray(propias) ? propias.length : 'un valor que no es array'}`);
+      const malas = propias.filter((p) => typeof p.value !== 'string' || typeof p.h !== 'number' || typeof p.s !== 'string' || typeof p.b !== 'string');
+      expect('value y semillas h/s/b', malas.length === 0, `mal formadas: ${malas.map((p) => p.value).join(', ')}`);
+      expect('delfin está', propias.some((p) => p.value === 'delfin'), 'falta delfin');
+      const sha = pinDelKit();
+      let kit: unknown = null;
+      try {
+        const r = await fetch(`https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${sha}/src/styles/palettes.json`);
+        if (r.ok) kit = await r.json();
+      } catch { /* sin red */ }
+      expect('el kit al pin responde', kit !== null, `no se pudo traer src/styles/palettes.json del kit @${sha.slice(0, 8)}`);
+      expect('copia exacta del kit, mismo orden', JSON.stringify(propias) === JSON.stringify(kit), 'src/palettes.json difiere del kit al pin (deno task vendor:paletas)');
     },
   },
   {
@@ -57,6 +73,16 @@ export default definirPruebas([
       expect('dice que no trae paletas propias', md.includes('No trae paletas propias'), 'la ficha no lo dice');
       expect('muestra la entrada con paletas', /data-iswc-plugin[\s\S]*"paletas": \[/.test(md), 'la ficha no muestra "paletas" en la entrada declarativa');
       expect('ya no promete las 25 por defecto', !md.includes('Default: las 25 del kit'), 'la ficha sigue diciendo que trae las 25');
+    },
+  },
+  {
+    nombre: 'W-PAL-05 el build publica dist/cdn/palettes.json con su hash y sin la clave paletas',
+    categoria: 'what',
+    correr({ expect }) {
+      expect('existe dist/cdn/palettes.json', existsSync(join(DIST, 'palettes.json')), 'falta dist/cdn/palettes.json (deno task build)');
+      const plugin = JSON.parse(readFileSync(join(DIST, 'plugin.json'), 'utf8')) as { hashes?: Record<string, string>; paletas?: unknown };
+      expect('plugin.json trae hashes["palettes.json"]', typeof plugin.hashes?.['palettes.json'] === 'string', 'falta el hash de palettes.json');
+      expect('plugin.json no trae la clave "paletas"', !('paletas' in plugin), 'plugin.json sigue listando paletas');
     },
   },
 ]);

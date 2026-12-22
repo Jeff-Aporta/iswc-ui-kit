@@ -1,10 +1,11 @@
 // @contexto INDICE.md · agents/skills/README.md
 // vendor-paletas.mjs — publica las 25 paletas del kit como paletas de ESTE plugin: trae `src/styles/palettes.json`
-// del kit AL PIN de deno.json y escribe una `src/palettes/<value>.json` por paleta (copia exacta: el registro del kit
-// solo acepta republicar una paleta suya con sus mismas semillas). `construirApp` las copia a `dist/cdn/palettes/` y las
-// declara en `plugin.json → paletas`; la página elige cuáles registra en su entrada declarativa (`"paletas": [...]`).
+// del kit AL PIN de deno.json y las escribe, en el orden del kit, en `src/palettes.json` (un array; copia exacta: el
+// registro del kit solo acepta republicar una paleta suya con sus mismas semillas). `construirApp` lo copia a
+// `dist/cdn/palettes.json` (con su hash en `plugin.json → hashes`); la página elige cuáles registra en su entrada
+// declarativa (`"paletas": [...]`).
 // `deno task vendor:paletas` (corre dentro de `deno task build`).
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const raiz = join(import.meta.dirname, '..', '..', '..');
@@ -41,9 +42,7 @@ async function paletasDelKit(sha) {
 const sha = pinDelKit();
 const paletas = await paletasDelKit(sha);
 if (!Array.isArray(paletas) || !paletas.length) throw new Error('vendor-paletas: palettes.json del kit vacío');
-const carpeta = join(raiz, 'src', 'palettes');
-mkdirSync(carpeta, { recursive: true });
-// Sin restos: una paleta que el kit quitó deja de publicarse.
-for (const f of readdirSync(carpeta)) if (f.endsWith('.json')) rmSync(join(carpeta, f));
-for (const p of paletas) writeFileSync(join(carpeta, `${p.value}.json`), `${JSON.stringify(p, null, 2)}\n`);
-console.log(`vendor-paletas: ${paletas.length} paletas del kit @${sha.slice(0, 8)} → src/palettes/`);
+writeFileSync(join(raiz, 'src', 'palettes.json'), `${JSON.stringify(paletas, null, 2)}\n`);
+// Sin restos del formato viejo (un archivo por paleta).
+rmSync(join(raiz, 'src', 'palettes'), { recursive: true, force: true });
+console.log(`vendor-paletas: ${paletas.length} paletas del kit @${sha.slice(0, 8)} → src/palettes.json`);
