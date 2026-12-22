@@ -135,9 +135,10 @@ No es un control de formulario: no aporta `name` ni `value` al `<form>`.
 - El descuento en cero no se muestra (la fila entera se oculta).
 - El subtotal es la suma de las líneas antes de los descuentos; el descuento es la suma de los descuentos de las líneas; el total es el subtotal menos el descuento.
 - El descuento de una línea nunca puede ser mayor que el importe de esa línea.
-- Cada cambio avisa con `iswc-cart-change` (las líneas, los totales y qué pasó: `anadida`, `cantidad`, `nota`, `eliminada`, `limpiado` o `carga`).
+- Cada cambio avisa con `iswc-cart-change` (las líneas, los totales y qué pasó: `anadida`, `cantidad`, `nota`, `eliminada`, `limpiado`, `remota` o `carga`).
 - `anadir()` suma la cantidad a la línea que ya tenía el producto, si la había.
 - Las líneas se guardan en la base de datos del navegador (motor de DER, por CDN con el SHA pinado): al volver, el carrito está como estaba. Con `base=""` no se guarda nada.
+- Modo conectado a DER: `await carrito.conectar(conector)` con el controller de cliente del plugin de carrito (`listar`, `insertar`, `actualizar`, `eliminar` y, para el tiempo real, `suscribir(alCambiar) => baja`). Las líneas pasan a ser las del servidor, cada cambio local se escribe por el conector y cada aviso de tiempo real reemplaza las líneas y emite `iswc-cart-change` con `accion: 'remota'`. Con `conectar(null)` vuelve al modo local. La baja se hace al salir del DOM. `conectado` dice en qué modo está.
 - Con `read-only` los controles quedan deshabilitados y el carrito solo se lee.
 
 ## Dependencias y componentes relacionados
