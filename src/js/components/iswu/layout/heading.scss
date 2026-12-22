@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 /* <iswc-heading> — títulos h1..h6 con tinte de marca (port de ISP H1..H6).
    Índice de --vars:
      --iswc-heading-color   : color base (semántico / currentColor / CSS libre).
@@ -22,8 +23,13 @@
   initial-value: 15%;
 }
 
-:host { --iswc-heading-color: var(--iswc-accent, var(--iswc-color-brand, var(--iswc-text))); --iswc-heading-mix: 15%; --iswc-heading-mix-with: var(--iswc-text); --iswc-heading-size: 2em; display: block; min-inline-size: 0; max-inline-size: 100%; }
+:host { --iswc-heading-color: var(--iswc-brand-text, var(--iswc-accent, var(--iswc-color-brand, var(--iswc-text)))); --iswc-heading-mix: 15%; --iswc-heading-mix-with: var(--iswc-text); --iswc-heading-size: 2em; display: block; min-inline-size: 0; max-inline-size: 100%; }
 :host([hidden]) { display: none; }
+
+/* Un color explícito del autor (color="oklch(...)" y compañía) se acerca a la letra del
+   contexto (texto-tono): si no, un color elegido a mano puede quedar por debajo de AA en
+   cualquier modo. El JS marca el caso con data-color-kind="css". */
+:host([data-color-kind="css"]) { --_base: #{texto-tono(var(--iswc-heading-color))}; }
 
 .heading {
   margin: 0;
@@ -35,8 +41,8 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   /* Fallback plano: sin color-mix el título usa el color base. */
-  color: var(--iswc-heading-color);
-  color: color-mix(in srgb, var(--iswc-heading-color), var(--iswc-heading-mix-with) var(--iswc-heading-mix));
+  color: var(--_base, var(--iswc-heading-color));
+  color: color-mix(in srgb, var(--_base, var(--iswc-heading-color)), var(--iswc-heading-mix-with) var(--iswc-heading-mix));
 }
 
 /* Escala ISP: a menor nivel, más mezcla hacia el texto del tema. */
@@ -60,7 +66,7 @@
 :host([color="current"]) { --iswc-heading-color: currentColor; }
 
 /* Variantes: solid es el default. El tono sale de --iswc-heading-color, así `color` y `mix` siguen mandando. */
-:host { --_tinta: color-mix(in srgb, var(--iswc-heading-color), var(--iswc-heading-mix-with) var(--iswc-heading-mix)); }
+:host { --_tinta: color-mix(in srgb, var(--_base, var(--iswc-heading-color)), var(--iswc-heading-mix-with) var(--iswc-heading-mix)); }
 
 :host([variant="gradient"]) .heading,
 :host([variant="pattern"]) .heading {

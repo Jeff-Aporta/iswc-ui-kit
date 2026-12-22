@@ -157,7 +157,8 @@
 
 .pastilla[data-estado='activo'] {
   border-color: var(--iswc-coupon-list-ok, var(--iswc-color-success, var(--iswc-text)));
-  color: var(--iswc-coupon-list-ok, var(--iswc-color-success, var(--iswc-text)));
+  /* La pastilla no pinta fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-coupon-list-ok, var(--iswc-success-text, var(--iswc-color-success, var(--iswc-text))));
 }
 
 .pastilla[data-estado='vencido'],

@@ -1,7 +1,12 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 /* iswc-checkout-sheet: la hoja de cobro (la forma de pago, el descuento, la propina y el resumen). */
 :host {
+  /* La hoja de cobro pinta su propia caja: su letra sale de ESE fondo (con `data-panda` la pagina
+     se invierte y la hoja conserva el tema real). */
+  @include papel;
+
   --_borde: var(--iswc-border);
   --_borde-suave: var(--iswc-border-soft);
   --_fondo: var(--iswc-bg-elev);
@@ -107,16 +112,20 @@
 }
 
 .boton-pagar {
+  /* Boton con fondo de color: la letra se calcula sobre ese fondo (regla comun `relleno`). */
+  @include relleno(var(--_acento));
   padding-inline: 1.25em;
-  background: var(--_acento);
+  background: var(--iswc-fill-bg);
   border-color: transparent;
-  color: var(--iswc-bg);
+  color: var(--iswc-fill-text);
   font-size: .875em;
   font-weight: 600;
 
   &:hover {
-    background: var(--_acento);
-    filter: brightness(1.1);
+    background: var(--iswc-fill-bg-hover);
+  }
+  &:active {
+    background: var(--iswc-fill-bg-active);
   }
 }
 

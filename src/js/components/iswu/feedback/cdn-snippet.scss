@@ -1,4 +1,5 @@
 @use 'focus-ring';
+@use 'mixins' as *;
 
 :host { --iswc-focus-fallback: currentColor; display: block; margin: clamp(1.5em, 3vw, 2.5em) 0 0; font-family: var(--iswc-sans); }
 
@@ -72,7 +73,7 @@
   &.iswc-copied {
     background: color-mix(in srgb, var(--iswc-cdn-snippet-success) 18%, transparent);
     border-color: color-mix(in srgb, var(--iswc-cdn-snippet-success) 55%, transparent);
-    color: var(--iswc-cdn-snippet-success);
+    color: var(--iswc-success-text, var(--iswc-cdn-snippet-success));
   }
 }
 
@@ -92,7 +93,7 @@
    Accent warning + borde inline distinto para diferenciarlas de las filas
    de bundles propios. */
 .cdn__row--dep { border-inline-start: 1px solid color-mix(in srgb, var(--iswc-color-warning) 60%, transparent); padding-inline-start: 0.75em; background: color-mix(in srgb, var(--iswc-color-warning) 6%, transparent); }
-.cdn__dep-name { code { color: var(--iswc-color-warning-stronger); }; }
+.cdn__dep-name { code { color: var(--iswc-warning-text, var(--iswc-color-warning-stronger)); }; }
 .cdn__dep-note { margin: 0.4em 0 0; font-size: 0.78em; line-height: 1.45; color: var(--iswc-cdn-snippet-text-dim); }
 
 /* Skill simple (Paty): enlaces + ojo, sin visor MD. */
@@ -110,17 +111,20 @@
   border-radius: 0.6em;
   background: color-mix(in srgb, var(--iswc-bg-elev, var(--iswc-bg)) 88%, transparent);
   font-size: 0.88em;
+  /* El panel pinta fondo: su letra (y la del enlace) sale de ESE fondo, no del de la pagina. */
+  @include superficie(var(--iswc-bg-elev, var(--iswc-bg)));
 
   &[hidden] { display: none; }
 }
 
 .cdn__skill-item { display: inline-flex; align-items: center; gap: 0.35em; }
 .cdn__skill-sep { color: var(--iswc-cdn-snippet-text-dim, var(--iswc-text-dim)); user-select: none; }
-.cdn__skill-link { color: var(--iswc-accent); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
+/* Texto de color (enlace): la letra de marca por CONTEXTO, no el tono crudo. */
+.cdn__skill-link { color: var(--iswc-brand-text, var(--iswc-accent)); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
 .cdn__skill iswc-button[data-ver-md] { flex: none; font-size: 1.1932em; --_height: 2em; min-width: 1.9048em; }
 
 /* Modal del md: el ancho lo da el diálogo (nunca más que la ventana) y el texto se desplaza dentro. */
 .cdn__md-dialog { --width: min(56em, 92vw); }
 .cdn__md { display: block; max-block-size: 68vh; overflow: auto; padding-inline-end: 0.5em; line-height: 1.55; }
 .cdn__md-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75em; inline-size: 100%; }
-.cdn__md-enlace { color: var(--iswc-accent); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
+.cdn__md-enlace { color: var(--iswc-brand-text, var(--iswc-accent)); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }

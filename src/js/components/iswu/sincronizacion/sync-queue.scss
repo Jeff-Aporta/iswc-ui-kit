@@ -108,7 +108,8 @@
   grid-area: error;
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-color-danger-text, var(--iswc-color-danger-strong));
+  /* El error no pinta fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-danger-text, var(--iswc-color-danger-strong));
   overflow-wrap: anywhere;
 }
 

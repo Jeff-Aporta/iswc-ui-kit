@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 /* <iswc-offline-indicator> — el estado de conexion y el aviso del riesgo de perder informacion.
  *
  * Los tres estados (en linea, caida y forzado) se distinguen por el color del texto y del icono:
@@ -6,6 +7,10 @@
  */
 
 :host {
+  /* El indicador pinta su propia caja (fondo elevado): su letra sale de ESE fondo, no del de la
+     pagina. Con `data-panda` la pagina se invierte y el indicador conserva el tema real. */
+  @include papel;
+
   --iswc-offline-color: var(--iswc-text-soft);
   --iswc-offline-bg: var(--iswc-bg-elev);
   --iswc-offline-border: var(--iswc-border);
@@ -30,7 +35,8 @@
   border: 0.0625em solid var(--iswc-offline-border);
   border-radius: var(--_radius);
   background: var(--iswc-offline-bg);
-  color: var(--iswc-offline-color);
+  /* El texto del estado (etiqueta, pendientes, boton) usa la letra de tono del CONTEXTO. */
+  color: var(--iswc-offline-text, var(--iswc-text));
   line-height: 1.35;
   box-sizing: border-box;
 }
@@ -96,21 +102,24 @@
   ::slotted(*) { margin: 0; }
 }
 
-/* Los tres estados: cada uno con su color. */
+/* Los tres estados: cada uno con su color.
+   El fondo suave es OPACO (tono sobre la superficie del componente): si fuera transparente,
+   el texto de tono se mediria contra el fondo de la pagina, que con `data-panda` es el
+   invertido, y el aviso se quedaria sin contraste. */
 :host(:state(online)) {
   --iswc-offline-color: var(--iswc-color-success);
-  --iswc-offline-bg-soft: var(--iswc-success-soft, color-mix(in srgb, var(--iswc-color-success) 18%, transparent));
-  --iswc-offline-text: var(--iswc-success-text, var(--iswc-text));
+  --iswc-offline-bg-soft: color-mix(in srgb, var(--iswc-color-success) 18%, var(--iswc-surface-bg));
+  --iswc-offline-text: var(--iswc-success-text, var(--iswc-text-soft));
 }
 
 :host(:state(offline)) {
   --iswc-offline-color: var(--iswc-color-warning);
-  --iswc-offline-bg-soft: var(--iswc-warning-soft, color-mix(in srgb, var(--iswc-color-warning) 18%, transparent));
-  --iswc-offline-text: var(--iswc-warning-text, var(--iswc-text));
+  --iswc-offline-bg-soft: color-mix(in srgb, var(--iswc-color-warning) 18%, var(--iswc-surface-bg));
+  --iswc-offline-text: var(--iswc-warning-text, var(--iswc-text-soft));
 }
 
 :host(:state(forced)) {
   --iswc-offline-color: var(--iswc-color-danger);
-  --iswc-offline-bg-soft: var(--iswc-danger-soft, color-mix(in srgb, var(--iswc-color-danger) 18%, transparent));
-  --iswc-offline-text: var(--iswc-danger-text, var(--iswc-text));
+  --iswc-offline-bg-soft: color-mix(in srgb, var(--iswc-color-danger) 18%, var(--iswc-surface-bg));
+  --iswc-offline-text: var(--iswc-danger-text, var(--iswc-text-soft));
 }

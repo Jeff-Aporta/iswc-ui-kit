@@ -93,9 +93,9 @@ iswc-check-icon-button.trigger::part(button) {
 }
 .action[data-color=neutral] .ico { background: color-mix(in srgb, var(--iswc-text) 10%, transparent); color: var(--iswc-text); }
 .action[data-color=text] .ico { background: color-mix(in srgb, var(--iswc-text) 12%, transparent); color: var(--iswc-text); }
-.action[data-color=success] .ico { background: color-mix(in srgb, var(--iswc-success) 18%, transparent); color: var(--iswc-success); }
-.action[data-color=warning] .ico { background: color-mix(in srgb, var(--iswc-warning) 18%, transparent); color: var(--iswc-warning); }
-.action[data-color=danger] .ico { background: color-mix(in srgb, var(--iswc-danger) 18%, transparent); color: var(--iswc-danger); }
+.action[data-color=success] .ico { background: color-mix(in srgb, var(--iswc-success) 18%, transparent); color: var(--iswc-success-text, var(--iswc-success)); }
+.action[data-color=warning] .ico { background: color-mix(in srgb, var(--iswc-warning) 18%, transparent); color: var(--iswc-warning-text, var(--iswc-warning)); }
+.action[data-color=danger] .ico { background: color-mix(in srgb, var(--iswc-danger) 18%, transparent); color: var(--iswc-danger-text, var(--iswc-danger)); }
 
 /* ── direction="radial" ────────────────────────────────────────────────
    El JS calcula --sd-x / --sd-y por accion (coordenadas polares respecto

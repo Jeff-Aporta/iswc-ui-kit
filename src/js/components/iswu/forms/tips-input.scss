@@ -34,7 +34,8 @@
     &[hidden] { @include oculto; }
   }
 
-  .error-text { color: var(--iswc-color-danger); }
+  /* El mensaje de error no pinta fondo propio: usa la letra de tono por CONTEXTO. */
+  .error-text { color: var(--iswc-danger-text, var(--iswc-color-danger)); }
 
   /* Los dos modos (porcentaje o monto) */
   .modos {
@@ -91,7 +92,8 @@
 
     &[aria-pressed="true"] {
       border-color: var(--iswc-tips-accent);
-      color: var(--iswc-tips-accent);
+      /* La sugerencia elegida se marca con la letra de marca del contexto (no el tono crudo). */
+      color: var(--iswc-brand-text, var(--iswc-tips-accent));
     }
 
     &:focus-visible {

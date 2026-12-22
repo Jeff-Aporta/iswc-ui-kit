@@ -2,7 +2,7 @@
 /* <iswc-speech> — barra de botones + salida de transcripción. */
 
 :host { display: grid; gap: 0.35em; font: inherit; color: inherit; }
-:host([listening]) .listen { color: var(--iswc-color-danger); }
+:host([listening]) .listen { color: var(--iswc-danger-text, var(--iswc-color-danger)); }
 
 .bar {
   display: flex;

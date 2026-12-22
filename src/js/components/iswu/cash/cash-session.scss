@@ -1,6 +1,10 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  /* La sesion NO pinta fondo propio: su texto sigue el de la pagina (con `data-panda` la pagina
+     se invierte y la sesion se invierte con ella). Los recuadros que SI pintan fondo declaran
+     su superficie (supficie) para que su letra salga de ese fondo. */
   --iswc-cash-bg: var(--iswc-bg);
   --iswc-cash-surface: var(--iswc-bg-elev);
   --iswc-cash-border: var(--iswc-border);
@@ -52,11 +56,15 @@
   background: var(--iswc-control-bg);
   font-size: 0.75em;
   font-weight: 600;
+  /* Pastilla con fondo opaco: su letra sale de ESE fondo (va al final: su `color` manda). */
+  @include superficie(var(--iswc-control-bg));
 }
 
 .estado[data-estado='open'] {
-  background: var(--iswc-cash-success);
-  color: var(--iswc-bg);
+  /* Pastilla con fondo de color: la letra se calcula sobre ese fondo (regla comun `relleno`). */
+  @include relleno(var(--iswc-cash-success));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
 }
 
 .estado[data-estado='closedX'],
@@ -85,10 +93,11 @@
   border: 0.0625em solid var(--iswc-cash-border);
   border-radius: var(--iswc-cash-radius);
   background: var(--iswc-control-bg);
-  color: var(--iswc-cash-text, var(--iswc-text));
   font-family: inherit;
   font-size: 0.85em;
   cursor: pointer;
+  /* Boton con fondo opaco: su letra sale de ESE fondo (va al final: su `color` manda). */
+  @include superficie(var(--iswc-control-bg));
 
   &:hover {
     background: var(--iswc-control-bg-hover);
@@ -106,8 +115,13 @@
 
 .boton-abrir,
 .boton-z {
-  background: var(--iswc-cash-accent);
-  color: var(--iswc-bg);
+  /* Boton con fondo de color: la letra se calcula sobre ese fondo (regla comun `relleno`). */
+  @include relleno(var(--iswc-cash-accent));
+  background: var(--iswc-fill-bg);
+  color: var(--iswc-fill-text);
+
+  &:hover { background: var(--iswc-fill-bg-hover); }
+  &:active { background: var(--iswc-fill-bg-active); }
 }
 
 .movimientos {
@@ -140,6 +154,8 @@
   border-radius: var(--iswc-cash-radius);
   background: var(--iswc-cash-surface);
   font-size: 0.85em;
+  /* Recuadro con fondo opaco: su letra sale de ESE fondo (va al final: su `color` manda). */
+  @include superficie(var(--iswc-cash-surface));
 }
 
 .movimiento-tipo {
@@ -168,6 +184,8 @@
   padding: 0.35em 0.5em;
   border-radius: var(--iswc-cash-radius);
   background: var(--iswc-cash-surface);
+  /* Recuadro con fondo opaco: su letra sale de ESE fondo (va al final: su `color` manda). */
+  @include superficie(var(--iswc-cash-surface));
 }
 
 .total-etiqueta {
@@ -192,12 +210,13 @@
 }
 
 :host(:state(difference)) .diferencia {
-  color: var(--iswc-cash-danger);
+  /* Sin fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-danger-text, var(--iswc-cash-danger));
   font-weight: 600;
 }
 
 :host(:state(balanced)) .diferencia {
-  color: var(--iswc-cash-success);
+  color: var(--iswc-success-text, var(--iswc-cash-success));
   font-weight: 600;
 }
 

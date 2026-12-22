@@ -46,9 +46,10 @@
   font-size: 0.875em;
   color: var(--iswc-proof-muted, var(--iswc-text-soft));
 
-  &[data-status='verified'] { color: var(--iswc-proof-ok); }
-  &[data-status='rejected'] { color: var(--iswc-proof-ko); }
-  &[data-status='waiting-photo'] { color: var(--iswc-proof-warn); }
+  /* El estado no pinta fondo propio: letra de tono por CONTEXTO. */
+  &[data-status='verified'] { color: var(--iswc-success-text, var(--iswc-proof-ok)); }
+  &[data-status='rejected'] { color: var(--iswc-danger-text, var(--iswc-proof-ko)); }
+  &[data-status='waiting-photo'] { color: var(--iswc-warning-text, var(--iswc-proof-warn)); }
 }
 
 :host(:state(verified)) .base {

@@ -67,4 +67,4 @@
   @include papel; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.65em; padding: 0.45em 0.65em; border: 1px solid var(--iswc-control-border); border-radius: 0.4em; background: var(--iswc-bg-elev); font-size: 0.9em; }
 .file-name { @include truncar; min-width: 0; }
 .file-size { color: var(--iswc-text-soft); font-size: 0.9em; white-space: nowrap; }
-.remove { flex: none; line-height: 0; font-size: 1.1em; opacity: 0.65; color: inherit; &:hover { opacity: 1; color: var(--iswc-color-danger); }; }
+.remove { flex: none; line-height: 0; font-size: 1.1em; opacity: 0.65; color: inherit; &:hover { opacity: 1; color: var(--iswc-danger-text, var(--iswc-color-danger)); }; }

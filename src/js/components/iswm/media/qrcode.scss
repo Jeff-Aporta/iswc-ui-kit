@@ -1,5 +1,11 @@
 /* iswc-qrcode */
+@use 'mixins' as *;
+
 :host {
+  /* El codigo pinta su propia caja: su letra sale de ESE fondo (con `data-panda` la pagina se
+     invierte y el codigo conserva el tema real). */
+  @include papel;
+
   --_borde: var(--iswc-border);
   --_fondo: var(--iswc-bg-elev);
   --_texto: var(--iswc-text);
@@ -48,7 +54,8 @@
   margin: 0;
   font-size: .8em;
   font-weight: 600;
-  color: var(--_peligro);
+  /* El aviso no pinta fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-danger-text, var(--_peligro));
   text-align: center;
 }
 

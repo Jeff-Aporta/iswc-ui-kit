@@ -60,7 +60,8 @@
 
 .cerrar {
   border-color: var(--iswc-color-danger);
-  color: var(--iswc-color-danger);
+  /* Sin fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-danger-text, var(--iswc-color-danger));
 }
 
 /* Los garzones: uno por botón (el que atiende la mesa va marcado). */
