@@ -148,6 +148,8 @@ const opts = {
     // La pagina de prueba de las piezas consolidadas (la paginacion, el progreso y la identidad con sus alias).
     { archivo: 'view/consolidaciones/index.html', kit: [...SHELL_CRITICO], app: ['iswc-pagination', 'iswc-pager', 'iswc-progress-ring', 'iswc-progress-bar', 'iswc-avatar', 'iswc-person', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
+    // La pagina de prueba del shell en modo dev (el pie con la fila de herramientas).
+    { archivo: 'view/app-shell-dev/index.html', kit: [...SHELL_CRITICO], app: ['iswc-app-shell', MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo
   // queda EXTERNO (lo resuelve el import map de la página) y la página lo declara en su import map.

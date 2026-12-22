@@ -18,3 +18,4 @@ Los **runbooks** describen el CÓMO: los encargos repetibles ya resueltos, con p
 |---|---|
 | [consolidar-componentes.md](consolidar-componentes.md) | Consolidar un grupo de componentes redundantes en UNA entrada pública (una sola implementación) y dejar los nombres viejos como alias (puente). |
 | [componente-nuevo-en-la-lib.md](componente-nuevo-en-la-lib.md) | Crear un componente NUEVO en la LIB: los cuatro archivos, el registro, la página de prueba con DER, la e2e y el dist. |
+| [modo-dev-en-el-shell.md](modo-dev-en-el-shell.md) | Poner las herramientas de DESARROLLO en el armazón de una app (el botón que borra la memoria guardada) sin que la app haga nada: una sola función que decide el modo dev, una fila en el pie y la carga perezosa del tag. |

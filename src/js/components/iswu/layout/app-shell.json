@@ -53,6 +53,17 @@
           ]
         }
       ]
+    },
+    {
+      "id": "modo-dev",
+      "title": "Modo dev",
+      "lede": "Servida en local (o con <code>data-dev</code> en <code>&lt;html&gt;</code>), el pie trae la fila <code>dev-tools</code>: el boton que borra la memoria guardada de la app. La app no hace nada: el shell lo pone solo y lo quita al salir de dev. Fuera de dev, la fila no existe.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-app-shell brand=\"Demo dev\" style=\"--iswc-shell-height: 260px\"><section style=\"padding:1rem\">La vista (sin slot <code>footer</code>): el pie aparece solo con la fila del modo dev.</section></iswc-app-shell>"
+        }
+      ]
     }
   ]
 }
