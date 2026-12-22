@@ -3,6 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import './drawer.js';
 import '../feedback/toast';
+import { esModoDev } from '../_shared/modo-dev.js';
 import css from 'iswc:css';
 import { type AppShellEventos } from './schemas.ts';
 
@@ -20,6 +21,11 @@ import { type AppShellEventos } from './schemas.ts';
  *   sidebar-label   título del cajón móvil de la barra lateral (default "Menú")
  *   toast           placement del <iswc-toast> interno (top-end, bottom-end…); sin él no hay toast
  *   no-default-palette  boolean — no cargar la paleta por defecto (ver abajo)
+ *
+ * Modo dev
+ *   En modo dev (ver `../_shared/modo-dev.ts`) el pie trae una fila de herramientas (`part="dev-tools"`)
+ *   con el <iswc-prefs-clear> (el botón que borra la memoria guardada de la app). La app no tiene que
+ *   hacer nada: el shell lo pone y lo quita solo. Fuera de dev, la fila no existe.
  *
  * Paleta por defecto
  *   Al conectarse, si la página no tiene paleta (ni `--iswc-brand-h` ni `--iswc-color-brand`
@@ -43,7 +49,7 @@ import { type AppShellEventos } from './schemas.ts';
  *   toast(message, options?)  delega en el <iswc-toast> interno (requiere atributo toast)
  *   openSidebar() / closeSidebar()
  *
- * Parts: bar, brand, logo, brand-text, nav, actions, menu-button, body, sidebar, main, footer, drawer
+ * Parts: bar, brand, logo, brand-text, nav, actions, menu-button, body, sidebar, main, footer, dev-tools, drawer
  * Custom states: mobile, has-sidebar
  */
 
@@ -107,7 +113,10 @@ const HTML_TEMPLATE = `
   <aside class="sidebar" part="sidebar" hidden><slot name="sidebar"></slot></aside>
   <main class="main" part="main" tabindex="0">
     <slot></slot>
-    <footer class="footer" part="footer"><slot name="footer"></slot></footer>
+    <footer class="footer" part="footer">
+      <slot name="footer"></slot>
+      <div class="dev-tools" part="dev-tools" hidden></div>
+    </footer>
   </main>
 </div>
 <iswc-drawer class="drawer" part="drawer" placement="start" light-dismiss></iswc-drawer>`;
@@ -131,6 +140,7 @@ class IswcAppShell extends IswcReactive {
   #sidebarSlot!: HTMLSlotElement;
   #footer!: HTMLElement;
   #footerSlot!: HTMLSlotElement;
+  #devTools!: HTMLElement;
   #toast: (HTMLElement & { create?: (m: string, o?: Record<string, unknown>) => Promise<HTMLElement> }) | null = null;
   #media: MediaQueryList | null = null;
 
@@ -149,6 +159,7 @@ class IswcAppShell extends IswcReactive {
     this.#sidebarSlot = $<HTMLSlotElement>('slot[name="sidebar"]');
     this.#footer = $<HTMLElement>('.footer');
     this.#footerSlot = $<HTMLSlotElement>('slot[name="footer"]');
+    this.#devTools = $<HTMLElement>('.dev-tools');
 
     this.#brand.addEventListener('click', this.#onBrandClick);
     this.#brand.addEventListener('keydown', this.#onBrandKey);
@@ -166,6 +177,7 @@ class IswcAppShell extends IswcReactive {
     this.#syncBrand();
     this.#syncToast();
     this.#syncSidebar();
+    this.#syncDevTools();
     this.#syncFooter();
   }
 
@@ -278,7 +290,56 @@ class IswcAppShell extends IswcReactive {
   }
 
   #syncFooter(): void {
-    this.#footer.hidden = this.#footerSlot.assignedNodes({ flatten: true }).length === 0;
+    const hayPie = this.#footerSlot.assignedNodes({ flatten: true }).length > 0;
+    const hayDev = !!this.#devTools && !this.#devTools.hidden;
+    this.#footer.hidden = !hayPie && !hayDev;
+  }
+
+  /**
+   * La fila de herramientas del modo dev: el <iswc-prefs-clear> (el botón que borra la memoria
+   * guardada de la app). La app no hace nada: el shell lo pone al conectar y lo quita al salir de dev.
+   * El tag se pide perezoso (al loader, si está; si no, con `import()`), para no arrastrarlo siempre.
+   */
+  #syncDevTools(): void {
+    const fila = this.#devTools;
+    if (!fila) return;
+    if (!esModoDev()) {
+      fila.hidden = true;
+      fila.replaceChildren();
+      return;
+    }
+    fila.hidden = false;
+    if (fila.firstElementChild) return;
+    const limpiar = document.createElement('iswc-prefs-clear');
+    limpiar.setAttribute('confirm', 'false');
+    limpiar.setAttribute('title', 'Modo dev: borra la memoria guardada de la app');
+    fila.appendChild(limpiar);
+    this.#pedirPrefsClear();
+  }
+
+  /** Pide el tag del botón al loader del kit (si no lo trae, se importa el módulo hermano). */
+  #pedirPrefsClear(): void {
+    if (customElements.get('iswc-prefs-clear')) return;
+    const loader = (globalThis as { iswcLoader?: { ensure?(tag: string): Promise<unknown> | undefined } }).iswcLoader;
+    const pedido = loader?.ensure?.('iswc-prefs-clear');
+    if (pedido) {
+      void pedido.then((traido) => {
+        if (traido === false) void this.#importarPrefsClear();
+      }).catch(() => {
+        void this.#importarPrefsClear();
+      });
+      return;
+    }
+    void this.#importarPrefsClear();
+  }
+
+  /** El módulo hermano (cuando la página no tiene loader). */
+  async #importarPrefsClear(): Promise<void> {
+    try {
+      await import('../feedback/prefs-clear');
+    } catch {
+      /* sin el botón, el pie se queda igual */
+    }
   }
 }
 

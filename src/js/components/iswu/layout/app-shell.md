@@ -134,7 +134,30 @@ Ninguna además de los atributos.
 | `nav`, `actions` | Zonas de la barra. |
 | `menu-button` | Botón de la barra lateral en móvil. |
 | `body`, `sidebar`, `main`, `footer` | Cuerpo, barra lateral, vista con scroll y pie. |
+| `dev-tools` | Fila de herramientas del modo dev (solo existe en modo dev). |
 | `drawer` | Cajón móvil. |
+
+### Modo dev (la fila `dev-tools`)
+
+En modo dev, el shell pone al final del pie una fila con el `<iswc-prefs-clear>` (el botón que
+borra la memoria guardada de la app). **La app no tiene que hacer nada**: el shell lo pone al
+conectar y lo quita al salir de modo dev. Fuera de dev, la fila no existe (y el pie se oculta
+si la app no trae slot `footer`).
+
+El tag se pide perezoso (al loader del kit si está; si no, importando el módulo hermano), así
+que fuera de dev no se carga nada.
+
+Qué es modo dev (una sola función: [`src/js/components/iswu/_shared/modo-dev.ts`](../_shared/modo-dev.ts),
+`esModoDev()`), por orden:
+
+1. `?dev=0` (o `?dev=off`): NO es modo dev (manda sobre el host y borra la memoria de la sesión).
+2. `?dev=1`: es modo dev, y se recuerda en `sessionStorage['iswc:dev']` (dura la sesión).
+3. `<html data-dev>`: es modo dev (salvo que el valor sea `0`, `false` u `off`).
+4. la sesión recuerda `iswc:dev=1`: es modo dev.
+5. el host es de desarrollo: `localhost`, `127.0.0.1`, `[::1]`, o acaba en `.localhost` o `.test`.
+
+La fila no fija colores: hereda el color de letra del pie (el que ya deriva del fondo con
+`superficie`), así que contrasta en dark, light y panda sin CSS de la app.
 
 ### Custom states
 

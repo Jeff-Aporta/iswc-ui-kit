@@ -24,6 +24,15 @@ Este módulo registra `<iswc-prefs-clear>`.
 
 Auditoría UX/UI, demos, o un control de “restablecer paneles” en herramientas internas.
 
+### En modo dev, el shell lo pone solo
+
+`<iswc-app-shell>` lo coloca al final de su pie (en la fila `part="dev-tools"`) cuando la página
+está en **modo dev** (localhost, `?dev=1`, `<html data-dev>`…; la regla completa está en
+[`src/js/components/iswu/_shared/modo-dev.ts`](../_shared/modo-dev.ts)). La app no tiene que
+añadirlo ni pedirlo: el shell lo pone y lo quita solo, y el tag se carga perezoso.
+
+Ahí el botón va sin confirmación (`confirm="false"`): en desarrollo no hay nada que perder.
+
 ## Cuándo no usarlo
 
 No lo pongas como acción cotidiana del usuario final si no entiende que perderá

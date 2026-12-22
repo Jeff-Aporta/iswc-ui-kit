@@ -74,6 +74,17 @@
 
 .footer { @include m.superficie(var(--iswc-shell-bg)); flex: none; }
 
+/* La fila de herramientas del modo dev (solo aparece en modo dev). No fija colores: hereda el
+   color de letra del pie (el que ya deriva del fondo con `superficie`). */
+.dev-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-block: 0.35em;
+  padding-inline: var(--iswc-shell-pad-inline);
+  color: inherit;
+}
+
 @media (max-width: 40rem) {
   :host([logo]) .brand-text { display: none; }
 }
