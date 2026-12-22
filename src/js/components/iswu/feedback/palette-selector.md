@@ -14,8 +14,8 @@ preview: ./palette-selector.json
 
 Selector de paletas más el modificador **Panda**. **No trae paletas propias**:
 lista solo las que registran los plugins declarados en la página
-(`iswcLoader.cargarPlugin` / `cargarDeclarativos`, cada uno con los
-`palettes/<nombre>.json` de su `plugin.json`). Las 25 del kit las publica este
+(`iswcLoader.cargarPlugin` / `cargarDeclarativos`, cada uno con el
+`palettes.json` que publica junto a su `plugin.json`). Las 25 del kit las publica este
 mismo plugin (`iswc-ui-kit`) y la página elige cuáles registra. Cada opción muestra la identidad de su paleta en el
 tema activo —fondo, papel, main, contraste y texto—, su nombre y su
 origen/ánimo; las opciones van agrupadas por familia de tono (rojos, naranjas
@@ -75,10 +75,21 @@ llegue la primera.
 
 ## Paletas del kit (las publica este plugin)
 
-`iswc-ui-kit` publica las 25 paletas del kit como `palettes/<value>.json` en su
-`plugin.json` (copia exacta de `src/styles/palettes.json` del kit, la genera
-`deno task vendor:paletas`). El registro acepta republicarlas porque traen las
-mismas semillas. La página registra solo las que lista en `paletas`.
+`iswc-ui-kit` publica las 25 paletas del kit en `dist/cdn/palettes.json` (con su hash en `plugin.json → hashes`; el
+`plugin.json` ya no lista paletas). Su fuente es `src/palettes.json`, un array con copia exacta de `src/styles/palettes.json`
+del kit, en el orden del kit; lo genera `deno task vendor:paletas` y no se edita a mano. El registro acepta republicarlas
+porque traen las mismas semillas.
+
+Las paletas se piden en la entrada declarativa del plugin con `paletas`:
+
+| `paletas` | Efecto |
+| --- | --- |
+| omitido o `[]` | ninguna; ni se baja `palettes.json` |
+| `["*"]` | todas las del plugin (modo dev, para revisarlas) |
+| `["a", "b"]` | solo esas; un nombre inexistente falla con `no publica la paleta X` |
+
+`null` no es un valor válido. Contra colisiones, el `value` de una paleta de un plugin empieza por su prefijo
+(`crm-peligro`); la excepción son las 25 del kit, que se republican sin prefijo (`delfin`…) con sus mismas semillas.
 
 | `value` | Nombre | Familia | Origen | Ánimo |
 | --- | --- | --- | --- | --- |
