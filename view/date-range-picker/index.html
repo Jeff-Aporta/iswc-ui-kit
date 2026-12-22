@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iswc-date-range-picker · rango continuo (QA)</title>
 <meta name="robots" content="noindex">
-<!-- Página de testing del calendario de rango: los meses del rango (min/max) van en UN scroll continuo. -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -60,9 +58,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de testing del calendario de rango: pinta el componente en sus estados
-  // (vertical, horizontal, rango que cruza año, min/max corto) y anota los cambios.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
@@ -114,9 +111,9 @@
   #error { color: var(--iswc-danger, #f87171); }
   footer { display: flex; gap: .75em; align-items: center; }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -158,12 +155,12 @@
     <iswc-palette-selector aria-label="Paleta"></iswc-palette-selector>
     <iswc-theme-toggle aria-label="Cambiar tema claro/oscuro"></iswc-theme-toggle>
   </footer>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

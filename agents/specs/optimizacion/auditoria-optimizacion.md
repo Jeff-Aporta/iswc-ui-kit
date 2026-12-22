@@ -48,7 +48,7 @@ Mecanismos que **el kit NO define** (no son deuda de los plugins, son propuestas
 | M2 | SI | `src/utils/build.ts` (el bloque `kit`/`app` por HTML), `view/*/index.html` |
 | M3 | SI | `src/utils/build.ts:13` (`construirApp` del kit), `dist/cdn/_chunks/` |
 | M4 | SI | `dist/cdn/asset-hashes.json`, los `?v=` de los HTML y de `plugin.json` |
-| M5 | SI | el bloque `<!-- iswc:precarga -->` de las 50 páginas |
+| M5 | SI | el bloque `<template data-iswc="precarga"></template>` de las 50 páginas |
 | M6 | SI | `src/js/base/componente.ts` (el molde `IswcElement` adopta `static css` y las hojas base del kit) |
 | M7 | **PARCIAL** | 81 módulos usan `IswcReactive` y 35 la plantilla con diff del kit; el molde local de `props` (`src/js/base/componente.ts`) repintaba aunque el valor no cambiara (CORREGIDO en este encargo, §3) |
 | M8 | N/A | la LIB no lee de una API remota: sus datos salen del motor de DER del navegador (`src/js/base/der-navegador.ts`) |

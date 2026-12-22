@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La ficha de la reserva y la «R» de mesa reservada · iswc-full-calendar</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba del calendario: las reservas se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -49,10 +47,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba del calendario: siembra las reservas en la base de datos del navegador
-  // (motor de DER por CDN, con el SHA pinado) y pinta el calendario de reservas (mes y semana).
-  // Al pinchar una reserva se abre su ficha; la mesa reservada queda marcada con la «R».
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
@@ -61,7 +57,6 @@
     if (L?.load) await L.load('iswc-full-calendar');
     await L.observar();
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de las reservas (las filas: id, fecha, hora, mesa, cliente, estado...).
     const BASE = 'iswc-demo-reservas';
     const COLUMNAS = {
       id: { type: 'string', pk: true, length: 40 },
@@ -79,7 +74,6 @@
     ];
     const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
     await motor.abrir();
-    // Las fechas de la demo: hoy y mañana (el calendario se abre en hoy).
     const pad = (n) => String(n).padStart(2, '0');
     const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const hoy = new Date();
@@ -87,7 +81,6 @@
     manana.setDate(hoy.getDate() + 1);
     const HOY = ymd(hoy);
     const MANANA = ymd(manana);
-    // Siembra (siempre): la e2e cambia el estado de una reserva, así que la página deja la base como estaba.
     await motor.limpiar('reservas');
     const FILAS = [
       { id: 'r-1', fecha: HOY, hora: '19:30', mesa: 'Mesa 7', cliente: 'Ana Ruiz', estado: 'confirmada', turno: 'cena', personas: 4, notas: 'Mesa junto a la ventana' },
@@ -95,7 +88,6 @@
       { id: 'r-3', fecha: MANANA, hora: '13:00', mesa: 'Mesa 5', cliente: 'Sara Gómez', estado: 'cancelada', turno: 'comida', personas: 6, notas: 'Cancelada por el cliente' },
     ];
     for (const fila of FILAS) await motor.insertar('reservas', { ...fila });
-    // Los calendarios: el mes (la agenda) y la semana (las franjas horarias).
     const crear = (id, atributos) => {
       const el = document.createElement('iswc-full-calendar');
       el.setAttribute('id', id);
@@ -104,7 +96,6 @@
     };
     const calMes = crear('cal-mes', { base: BASE, date: HOY, view: 'month', 'first-day': 1, 'hours-start': 8, 'hours-end': 23 });
     const calSemana = crear('cal-semana', { base: BASE, date: HOY, view: 'week', 'first-day': 1, 'hours-start': 8, 'hours-end': 23 });
-    // El registro (lo que ve el usuario: qué reserva se abrió y cómo cambió su estado).
     const log = document.getElementById('log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -127,7 +118,6 @@
     }
     document.getElementById('mes').append(calMes);
     document.getElementById('semana').append(calSemana);
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseReservas = BASE;
     globalThis.calMes = calMes;
     globalThis.calSemana = calSemana;
@@ -157,9 +147,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -182,12 +172,12 @@
     <ul id="log"></ul>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La división de la cuenta · iswc-split-bill</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba de la división de la cuenta: los comensales y las cuentas de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -61,10 +59,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba de la división de la cuenta: siembra los comensales y las cuentas de ejemplo en la
-  // base de datos del navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus
-  // estados y variantes.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
@@ -73,9 +69,7 @@
     if (L?.load) await L.load('iswc-split-bill');
     await L.observar();
     await customElements.whenDefined('iswc-split-bill');
-    // La base de datos del navegador de la página: los comensales y las cuentas de ejemplo (los datos de la app).
     const BASE_DATOS = 'iswc-demo-split-bill';
-    // La base de datos donde el componente guarda el estado del reparto (la que usa por defecto).
     const BASE_ESTADO = 'iswc-split-bill';
     const COLUMNAS_COMENSAL = {
       id: { type: 'string', pk: true, length: 40 },
@@ -89,7 +83,6 @@
       decimales: { type: 'number', length: 4 },
       personas: { type: 'number', length: 6 },
     };
-    // El estado del reparto (las mismas columnas que usa el componente).
     const COLUMNAS_REPARTO = {
       id: { type: 'string', pk: true, length: 40 },
       modo: { type: 'string', length: 20 },
@@ -105,8 +98,6 @@
       ],
     });
     await motor.abrir();
-    // El motor del estado del reparto: se abre LA PRIMERA VEZ que se lee (el componente ya ha abierto
-    // su base al conectar; si los dos la abrieran a la vez, una esperaría a la otra).
     let motorEstado = null;
     const estado = async () => {
       if (!motorEstado) {
@@ -129,7 +120,6 @@
       { id: 'c2', etiqueta: 'Mesa de dos (consumo medio)', total: 85000, moneda: 'COP', decimales: 0, personas: 2 },
       { id: 'c3', etiqueta: 'Pedido para llevar (en dólares)', total: 42.5, moneda: 'USD', decimales: 2, personas: 3 },
     ];
-    // Siembra (una sola vez): si la tabla está vacía, se siembran los comensales y las cuentas.
     const yaSembradas = await motor.listar('cuentas');
     if (!yaSembradas.length) {
       for (const fila of COMENSALES) await motor.insertar('comensales', { ...fila });
@@ -138,7 +128,6 @@
     const comensales = await motor.listar('comensales');
     const cuentas = await motor.listar('cuentas');
     const nombres = comensales.map((fila) => String(fila['nombre'] ?? '')).filter(Boolean).join(',');
-    // El componente principal: la primera cuenta sembrada, con los nombres de los comensales.
     const casa = cuentas[0] ?? CUENTAS[0];
     const principal = document.querySelector('#principal');
     principal.setAttribute('total', String(casa.total));
@@ -146,7 +135,6 @@
     principal.setAttribute('decimals', String(casa.decimales));
     principal.setAttribute('people', String(casa.personas));
     principal.setAttribute('names', nombres);
-    // Los ejemplos: uno por cuenta sembrada (con su moneda, sus decimales y sus personas).
     const ejemplos = document.querySelector('#ejemplos');
     for (const fila of cuentas) {
       const caja = document.createElement('div');
@@ -163,7 +151,6 @@
       caja.appendChild(campo);
       ejemplos.appendChild(caja);
     }
-    // El registro: lo que ve la persona (el reparto, lo asignado y lo que falta).
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -176,13 +163,11 @@
         anotar(`${detalle.mode} · ${detalle.reparto.map((p) => `${p.nombre}:${p.monto}`).join(' / ')} · falta ${detalle.pendiente}`);
       });
     }
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseSplit = BASE_DATOS;
     globalThis.cuentasSplit = cuentas;
     globalThis.comensalesSplit = comensales;
     globalThis.leerCuentasSplit = async () => await motor.listar('cuentas');
     globalThis.leerRepartosSplit = async () => await (await estado()).listar('repartos');
-    // El reinicio (lo usa la e2e): cada cuenta vuelve a como estaba.
     const iniciales = new Map();
     for (const campo of document.querySelectorAll('iswc-split-bill')) {
       iniciales.set(campo, {
@@ -229,9 +214,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -288,12 +273,12 @@
     <h2>Registro</h2>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

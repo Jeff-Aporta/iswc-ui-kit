@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El selector de local · iswc-branch-selector</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba del selector de local: los locales se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -56,9 +54,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba del selector de local: siembra la cadena, sus zonas y sus locales en la base de datos del
-  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el selector con su jerarquía, su búsqueda y su aviso.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
@@ -67,7 +64,6 @@
     if (L?.load) await L.load('iswc-branch-selector');
     await L.observar();
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de los locales (las filas: id, nombre, tipo, padre_id, codigo, estado...).
     const BASE = 'iswc-demo-locales';
     const COLUMNAS = {
       id: { type: 'string', pk: true, length: 40 },
@@ -95,7 +91,6 @@
     ];
     const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
     await motor.abrir();
-    // Siembra (siempre): la e2e elige un local, así que la página deja la base como estaba.
     await motor.limpiar('locales');
     await motor.limpiar('selecciones_local');
     const FILAS = [
@@ -107,11 +102,9 @@
       { id: 'l-3', nombre: 'Local Estación', tipo: 'local', padre_id: 'z-2', codigo: 'SUC-07', estado: 'inactivo', alcance: 'solo este local', datos: 'ventas y delivery' },
     ];
     for (const fila of FILAS) await motor.insertar('locales', { ...fila });
-    // El selector con la base de datos (la cadena, sus zonas y sus locales).
     const selector = document.createElement('iswc-branch-selector');
     selector.setAttribute('id', 'selector');
     selector.setAttribute('base', BASE);
-    // Un selector SIN base de datos: los locales llegan por la propiedad.
     const semilla = document.createElement('iswc-branch-selector');
     semilla.setAttribute('id', 'semilla');
     semilla.setAttribute('base', '');
@@ -121,12 +114,10 @@
       { id: 'z-9', nombre: 'Zona Sur', tipo: 'zona', padreId: 'c-9', alcance: 'los locales de la zona', datos: '3 locales' },
       { id: 'l-9', nombre: 'Local Rio', tipo: 'local', padreId: 'z-9', codigo: 'SUC-11', alcance: 'solo este local', datos: 'ventas y caja' },
     ]));
-    // Un selector SIN locales (el aviso de que no hay nada que mostrar).
     const vacio = document.createElement('iswc-branch-selector');
     vacio.setAttribute('id', 'vacio');
     vacio.setAttribute('base', '');
     vacio.setAttribute('locales', '[]');
-    // El registro (lo que ve el usuario: qué local se eligió y con qué alcance).
     const log = document.getElementById('log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -146,7 +137,6 @@
     document.getElementById('selector-caja').append(selector);
     document.getElementById('semilla-caja').append(semilla);
     document.getElementById('vacio-caja').append(vacio);
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseLocales = BASE;
     globalThis.eventosLocales = eventos;
     globalThis.leerSeleccionDemo = async () => await motor.listar('selecciones_local');
@@ -174,9 +164,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -204,12 +194,12 @@
     <ul id="log"></ul>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

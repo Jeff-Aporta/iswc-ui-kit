@@ -10,6 +10,8 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 
 > **Diseño:** todo cambio visual cumple los lineamientos canónicos del kit: [agents/specs/diseno.md](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/agents/specs/diseno.md) (color solo derivado de la paleta, texto por superficie con `bg2font`, Panda, `prefers-reduced-motion`, `ratio` en imágenes, paletas como plugin, 375 px y OG).
 
+- **HTML sin comentarios y con JS/CSS inline mínimo** (regla del autor, 22-dic-2026): ningún HTML fuente lleva `<!-- -->`, ni `/* */` en su `<style>`, ni comentarios en su `<script>`; la documentación va en .md o en comentarios del .ts/.scss. Las anclas del build son elementos (`<template data-iswc="precarga:inicio">`), no comentarios. La lógica o el estilo de peso (más de ~15 líneas) vive en un componente del kit o en su hoja y el HTML queda declarativo. Lo vigila `html-sin-comentarios.test.ts`.
+
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
 ## Runbooks
 

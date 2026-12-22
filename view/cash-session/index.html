@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El turno y la caja · iswc-cash-session</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba del turno y la caja: la sesión y los movimientos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -60,16 +58,12 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba del turno y la caja: siembra la sesión y los movimientos del turno en la base de datos del
-  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados y variantes.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
-    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de la página (la sesión del turno y sus movimientos). Las mismas entidades
-    // que usa el componente.
     const BASE = 'iswc-demo-cash';
     const ENTIDADES = [
       {
@@ -112,11 +106,9 @@
       { id: 'm5', turnoId: 'T-1', tipo: 'out', importe: 15000, nota: 'Proveedor' },
       { id: 'm6', turnoId: 'T-2', tipo: 'sale', importe: 60000, nota: 'Barra' },
     ];
-    // Siembra: la base se deja como estaba (la página es de prueba: cada carga arranca con el turno cerrado).
     await motor.limpiar('movimiento_caja');
     await motor.limpiar('sesion_caja');
     for (const fila of MOVIMIENTOS) await motor.insertar('movimiento_caja', { ...fila });
-    // Ahora sí, el componente (lee la base que ya está sembrada) y el campo del catálogo que usa.
     const L = globalThis.iswcLoader;
     await L.cargarDeclarativos();
     if (L?.load) await L.load('iswc-cash-session');
@@ -124,7 +116,6 @@
     if (L?.load) await L.load('iswc-money-input');
     await customElements.whenDefined('iswc-cash-session');
     await customElements.whenDefined('iswc-money-input');
-    // El turno principal: el primero sembrado. La lectura es asíncrona: se espera.
     const principal = document.querySelector('#principal');
     const esperar = async (turno, ms) => {
       const limite = Date.now() + ms;
@@ -135,7 +126,6 @@
       return false;
     };
     await esperar(principal, 8000);
-    // El registro: lo que ve la persona (el turno que se abrió y el cierre).
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -159,12 +149,10 @@
         anotar(`bloqueado: ${e.detail.reason}`);
       });
     }
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseCaja = BASE;
     globalThis.movimientosCaja = MOVIMIENTOS;
     globalThis.leerSesionesCaja = async () => await motor.listar('sesion_caja');
     globalThis.leerMovimientosCaja = async () => await motor.listar('movimiento_caja');
-    // El reinicio (lo usa la e2e): el turno vuelve a como estaba (cerrado y con sus movimientos).
     globalThis.reiniciarCaja = async () => {
       await motor.limpiar('movimiento_caja');
       await motor.limpiar('sesion_caja');
@@ -200,9 +188,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -239,12 +227,12 @@
     <p id="error"></p>
     <ul id="log"></ul>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

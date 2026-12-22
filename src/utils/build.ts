@@ -33,10 +33,10 @@ const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as {
 // lo inyecta IGUAL en todas las páginas (`view/**`, el playground `view/demo/**` incluido): una sola implementación.
 const PIE_TAGS = ['iswc-palette-selector', 'iswc-theme-toggle'];
 // Las marcas del bloque inyectado (con el comentario entero: el build las sustituye exactas).
-const MARCA_PIE_ESTILO = '<!-- iswc:pie:estilo:inicio -->';
-const MARCA_PIE_ESTILO_FIN = '<!-- iswc:pie:estilo:fin -->';
-const MARCA_PIE = '<!-- iswc:pie:inicio -->';
-const MARCA_PIE_FIN = '<!-- iswc:pie:fin -->';
+const MARCA_PIE_ESTILO = '<template data-iswc="pie:estilo:inicio"></template>';
+const MARCA_PIE_ESTILO_FIN = '<template data-iswc="pie:estilo:fin"></template>';
+const MARCA_PIE = '<template data-iswc="pie:inicio"></template>';
+const MARCA_PIE_FIN = '<template data-iswc="pie:fin"></template>';
 
 const opts = {
   raiz,
@@ -324,8 +324,8 @@ function zodPorUrlAbsoluta(): void {
  * la misma fuente que usa el loader.
  */
 function limpiarPrecargasYSellar(): void {
-  const MARCA_INICIO = '<!-- iswc:precarga:inicio -->';
-  const MARCA_FIN = '<!-- iswc:precarga:fin -->';
+  const MARCA_INICIO = '<template data-iswc="precarga:inicio"></template>';
+  const MARCA_FIN = '<template data-iswc="precarga:fin"></template>';
   /** Los modulos que la pagina carga con `<script>` FUERA del bloque de precarga llegan tarde (un nivel de red de
    *  mas): se precargan desde el bloque. El bloque lo escribe el conversor del kit; aqui solo se le anaden las
    *  precargas que faltan (el pie de las paginas, por ejemplo). */

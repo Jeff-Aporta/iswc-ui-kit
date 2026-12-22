@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudio de medios · demo</title>
 <meta name="robots" content="noindex">
-<!-- Demo de la vista: cada pieza del shell, aislada, con los datos de muestra. -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6973a7c6f048958a37ceabf1d66f5ec584834efc/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6973a7c6f048958a37ceabf1d66f5ec584834efc/dist/cdn/lib/zod.min.mjs"}}</script>
 <meta name="iswc-precargado" content="6973a7c6f048958a37ceabf1d66f5ec584834efc">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6973a7c6f048958a37ceabf1d66f5ec584834efc/dist/cdn/_chunks/chunk-2GHB5Y6L.mjs">
@@ -47,9 +45,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6973a7c6f048958a37ceabf1d66f5ec584834efc/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6973a7c6f048958a37ceabf1d66f5ec584834efc/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=9jeytj"></script>
-<!-- iswc:precarga:fin -->
+<template data-iswc="precarga:fin"></template>
 <script type="module">
-  // Mismo arranque que la vista: marca `data-app-ready` al terminar (watchdog de 6 s).
   const L = globalThis.iswcLoader;
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 6000);

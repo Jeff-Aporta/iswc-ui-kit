@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El panel de conversación con gráficas · iswc-ai-tool</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba de la IA: el botón abre el panel de conversación y cada respuesta trae su gráfico. -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -59,9 +57,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba de la IA: siembra la conversación en la base de datos del navegador (motor de DER
-  // por CDN, con el SHA pinado) y pinta el botón de IA, que abre el panel con la respuesta y su gráfico.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 6000);
   try {
@@ -70,7 +67,6 @@
     if (L?.load) await L.load('iswc-icon', 'iswc-button', 'iswc-input', 'iswc-ai-tool');
     await L.observar();
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La conversación: las mismas columnas que usa el panel (una fila por mensaje).
     const ENTIDADES = [{
       plural: 'mensajes',
       singular: 'mensaje',
@@ -87,7 +83,6 @@
     }];
     const motor = crearMotorNavegador({ base: 'iswc-ia', entidades: ENTIDADES });
     await motor.abrir();
-    // Siembra (una sola vez): la conversación de las ventas de la semana.
     const CONVERSACION = [
       { id: 'm-1', clave: 'principal', rol: 'persona', texto: '¿Cómo fueron las ventas de la semana?', series: '[]', fecha: 1 },
       {
@@ -109,7 +104,6 @@
     if (!sembradas.length) {
       for (const m of CONVERSACION) await motor.insertar('mensajes', { ...m });
     }
-    // La app responde: escucha la pregunta y contesta con su texto y su serie (el gráfico).
     const RESPUESTAS = [
       {
         texto: 'Hoy se sirvieron 42 platos; el más pedido fue el Bandeja Paisa.',
@@ -138,14 +132,12 @@
     ia.addEventListener('iswc-ai-error', (e) => {
       anotar(`error: ${e.detail.mensaje}`);
     });
-    // El log de eventos (lo que ve la persona).
     const log = document.getElementById('log');
     function anotar(texto) {
       const li = document.createElement('li');
       li.textContent = texto;
       log.prepend(li);
     }
-    // Lectura de la conversación guardada (la tabla del panel), para la prueba e2e y para el botón.
     globalThis.leerConversacion = async (clave = 'principal') => {
       const filas = await motor.listar('mensajes');
       return filas.filter((f) => f.clave === clave).map((f) => ({ rol: f.rol, texto: f.texto, series: f.series }));
@@ -181,9 +173,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -212,12 +204,12 @@
     <ul id="log"></ul>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

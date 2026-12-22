@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El mapa de zonas de despacho · iswc-delivery-zone-map</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba del mapa de zonas: las zonas de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -54,15 +52,12 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba del mapa de zonas: siembra las zonas de ejemplo en la base de datos del navegador
-  // (motor de DER por CDN, con el SHA pinado) y pinta el mapa con todos sus estados y variantes.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
-    // El orden importa: primero la base de datos sembrada, DESPUÉS el componente (si no, lee la base vacía).
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de la página (las zonas de despacho).
     const BASE = 'iswc-demo-zonas';
     const ENTIDADES = [
       {
@@ -80,23 +75,19 @@
     ];
     const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
     await motor.abrir();
-    // Las zonas de ejemplo: cada una con su polígono (en las coordenadas del mapa) y su tarifa.
     const ZONAS = [
       { id: 'Z-NORTE', nombre: 'Norte', tarifa: 4500, poligono: '[[10,10],[45,10],[45,40],[10,40]]' },
       { id: 'Z-CENTRO', nombre: 'Centro', tarifa: 5500, poligono: '[[50,10],[85,10],[85,40],[50,40]]' },
       { id: 'Z-SUR', nombre: 'Sur', tarifa: 7000, poligono: '[[10,45],[45,45],[45,75],[10,75]]' },
       { id: 'Z-ESTE', nombre: 'Este', tarifa: 8000, poligono: '[[50,45],[85,45],[85,75],[50,75]]' },
     ];
-    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la página es de prueba).
     await motor.limpiar('zona_despacho');
     for (const fila of ZONAS) await motor.insertar('zona_despacho', { ...fila });
-    // Ahora sí, el componente (lee la base que ya está sembrada).
     const L = globalThis.iswcLoader;
     await L.cargarDeclarativos();
     if (L?.load) await L.load('iswc-delivery-zone-map');
     await L.observar();
     await customElements.whenDefined('iswc-delivery-zone-map');
-    // El mapa principal: el de la casa (lee las zonas sembradas). La lectura es asíncrona: se espera.
     const principal = document.querySelector('#principal');
     const esperarZonas = async (mapa, cantidad, ms) => {
       const limite = Date.now() + ms;
@@ -108,14 +99,12 @@
     };
     await esperarZonas(principal, 4, 8000);
     await principal.actualizacionCompleta;
-    // El mapa que solo vive en la propiedad (sin base de datos).
     const props = document.querySelector('#props');
     props.zones = [
       { id: 'Z-OESTE', name: 'Oeste', tariff: 4000, points: [{ x: 10, y: 10 }, { x: 45, y: 10 }, { x: 45, y: 40 }, { x: 10, y: 40 }] },
       { id: 'Z-LLANO', name: 'Llano', tariff: 2500, points: [{ x: 50, y: 10 }, { x: 85, y: 10 }, { x: 85, y: 40 }, { x: 50, y: 40 }] },
     ];
     await props.actualizacionCompleta;
-    // El registro: lo que ve la persona (la carga y la elección de una zona).
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -130,7 +119,6 @@
         anotar(`zona: ${e.detail.zone} · ${e.detail.name} · tarifa ${e.detail.tariff}`);
       });
     }
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseZonas = BASE;
     globalThis.leerZonasDespacho = async () => await motor.listar('zona_despacho');
     document.documentElement.dataset.deliveryZoneMapReady = '1';
@@ -158,9 +146,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -190,12 +178,12 @@
     <h2>Registro</h2>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

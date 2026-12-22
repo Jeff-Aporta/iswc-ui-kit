@@ -1,10 +1,4 @@
 <!DOCTYPE html>
-<!--
-  admin-agentes.template.html — panel del agente ADMINISTRADOR de UNA app (y de su vigilante).
-  Variables entre llaves dobles (texto y atributos): app_nombre, app_id, api_base, titulo. Contrato: ver README.md.
-  Solo componentes iswc-* y HTML base; kit por CDN con SHA pineado. Los valores de las variables viajan en
-  atributos data-* (el navegador los des-escapa solos): el script nunca interpola variables.
--->
 <html lang="es" data-theme="dark" data-palette="delfin">
 <head>
   <meta charset="utf-8">
@@ -47,10 +41,8 @@
     </header>
     <iswc-callout id="banner" color="danger" variant="outlined" icon="mdi:alert-circle-outline" role="alert" hidden></iswc-callout>
     <main id="area">
-      <!-- vertical: arriba lo principal, abajo la franja de errores sin atender -->
       <iswc-split-panel id="sp-vertical" orientation="vertical" position="74" storage-key="admin-agentes-v">
         <div slot="start" style="height:100%;min-height:0">
-          <!-- horizontal: izquierda chat del admin; derecha (estado arriba + chat del vigilante abajo) -->
           <iswc-split-panel id="sp-horizontal" position="48" storage-key="admin-agentes-h">
             <section slot="start" class="panel" aria-label="Chat del administrador de {{app_nombre}} (48 h)">
               <h2>Administrador de {{app_nombre}} · chat 48 h</h2>
@@ -106,14 +98,11 @@
     const API = (raiz.dataset.apiBase ?? '').replace(/\/+$/, '');
     const REFRESCO_MS = 10000;
     const $ = (id) => document.getElementById(id);
-    // El kit por CDN: el loader resuelve cada tag a su plugin (ui, datos) por el registro del kit pineado.
     const L = globalThis.iswcLoader;
-    await L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos();   // is-base.min.css lo pone el propio loader
-    // Cada grupo por separado: si el grid no carga, el resto de la vista sigue viva (y los errores caen a una tabla HTML).
+    await L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos();
     await L.load('iswc-split-panel', 'iswc-progress-bar', 'iswc-empty-state', 'iswc-callout', 'iswc-tag', 'iswc-stream-bubble', 'iswc-theme-toggle')
       .catch((e) => console.warn('[admin-agentes] componentes base', e));
       await L.observar();
-    // El grid carga aparte y sin bloquear los datos: mientras llega, los errores esperan; si falla, tabla HTML de respaldo.
     let gridListo = 'pendiente';
     let erroresUltimos = [];
     Promise.race([
@@ -124,14 +113,13 @@
       huella.err = '';
       pintarErrores(erroresUltimos);
     });
-    /* ─────────── sesión: JWT desde sessionStorage/localStorage (patrón del kit `iswc:<nombre>`) o cookie ─────────── */
     function textoAToken(crudo) {
       if (!crudo) return null;
       try {
         const o = JSON.parse(crudo);
         if (typeof o === 'string' && o) return o;
         if (o && typeof o.token === 'string' && o.token) return o.token;
-      } catch { /* no era JSON: token a pelo */ }
+      } catch { }
       return crudo.split('.').length === 3 ? crudo : null;
     }
     function leerToken() {
@@ -139,7 +127,7 @@
       for (const almacen of ['sessionStorage', 'localStorage']) {
         for (const k of claves) {
           let crudo = null;
-          try { crudo = globalThis[almacen].getItem(k); } catch { /* sin storage */ }
+          try { crudo = globalThis[almacen].getItem(k); } catch { }
           const t = textoAToken(crudo);
           if (t) return t;
         }
@@ -153,7 +141,6 @@
       }
       return null;
     }
-    /* ─────────── utilidades de texto ─────────── */
     const hora = (t) => (t ? new Date(t).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '—');
     const fechaHora = (t) => (t ? new Date(t).toLocaleString('es', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
     function duracion(ms) {
@@ -167,13 +154,11 @@
     const lista = (v) => (Array.isArray(v) ? v.filter(esObj) : []);
     const num = (v, def = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : def);
     const txt = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
-    /* ─────────── banner de error ─────────── */
     function banner(mensaje) {
       const b = $('banner');
       b.textContent = mensaje ?? '';
       b.hidden = !mensaje;
     }
-    /* ─────────── chats (solo se repintan si cambian; no roban el scroll si el usuario subió) ─────────── */
     const huella = { admin: '', vig: '', err: '' };
     function pintarChat(caja, vacio, claveHuella, filas, crear) {
       const h = filas.length + ':' + (filas.at(-1)?.t ?? 0) + ':' + txt(filas.at(-1)?.x ?? filas.at(-1)?.texto).length;
@@ -212,7 +197,6 @@
     function filaVigilante(p) {
       return burbuja('Vigilante · ' + fechaHora(num(p.t)) + (p.nodo ? ' · ' + txt(p.nodo) : ''), 'V', txt(p.texto), p.ok === false ? 'error' : 'end');
     }
-    /* ─────────── estado + cuenta atrás ─────────── */
     let vig = null;
     function pintarCuenta() {
       const barra = $('vig-barra'), cuenta = $('vig-cuenta'), tag = $('vig-tag');
@@ -258,7 +242,6 @@
       $('vacio-estado').hidden = true;
       pintarCuenta();
     }
-    /* ─────────── errores sin atender ─────────── */
     function pintarErrores(errs) {
       $('errores-n').textContent = String(errs.length);
       $('vacio-errores').hidden = errs.length > 0;
@@ -280,7 +263,6 @@
         g.rows = filas;
         return;
       }
-      // Respaldo si el grid no cargó por CDN: tabla HTML simple con el mismo contenido.
       g.hidden = true;
       let t = $('errores-respaldo');
       if (!t) {
@@ -304,7 +286,6 @@
         return tr;
       }));
     }
-    /* ─────────── ciclo de datos ─────────── */
     const IDS_VACIOS = ['vacio-admin', 'vacio-vig', 'vacio-errores'];
     const porDefecto = Object.fromEntries(IDS_VACIOS.map((id) => [id, { titulo: $(id).getAttribute('titulo') ?? '', texto: $(id).getAttribute('texto') ?? '' }]));
     function vaciosAEstado(estado, titulo, texto) {
@@ -330,7 +311,6 @@
         if (!r.ok) throw new Error('El servidor respondió ' + r.status + '.');
         const d = await r.json();
         if (!esObj(d)) throw new Error('La respuesta no tiene la forma esperada (admin.json).');
-        // SOLO el administrador de esta app: si el EP devolviera otro, se descarta (nunca se lista a otros).
         if (d.app && d.app !== APP && d.etiqueta !== NOMBRE) throw new Error('El EP devolvió datos de otra app (' + txt(d.app) + '): se descartan.');
         ultimoOk = Date.now();
         banner('');

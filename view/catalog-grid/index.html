@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El catálogo de productos con precio y disponibilidad · iswc-catalog-grid</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba de la grilla del catálogo: las categorías y los productos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -59,9 +57,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba de la grilla del catálogo: siembra las categorías y los productos de ejemplo en la base de datos
-  // del navegador (motor de DER por CDN, con el SHA pinado) y pinta la grilla con todos sus estados y variantes.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
@@ -71,7 +68,6 @@
     await L.observar();
     await customElements.whenDefined('iswc-catalog-grid');
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de la página (las categorías y los productos de ejemplo).
     const BASE = 'iswc-demo-catalog-grid';
     const COLUMNAS = {
       id: { type: 'string', pk: true, length: 40 },
@@ -100,7 +96,6 @@
       { id: 'p5', nombre: 'Arroz con pollo', categoria: 'Platos', precio: 22000, disponible: 1, descripcion: 'Porción personal' },
       { id: 'p6', nombre: 'Limonada de la casa', categoria: 'Bebidas', precio: 8000, disponible: 1, descripcion: 'Botella de 500 ml' },
     ];
-    // Siembra (una sola vez): si la tabla está vacía, se siembran las categorías y los productos.
     const sembradas = await motor.listar('productos');
     if (!sembradas.length) {
       for (const fila of CATEGORIAS) {
@@ -112,7 +107,6 @@
     }
     const categorias = await motor.listar('categorias');
     const productos = await motor.listar('productos');
-    // Los productos, en la forma que entiende la grilla.
     const paraGrilla = (filas) => filas.map((f) => ({
       id: f.id,
       nombre: f.nombre,
@@ -121,17 +115,13 @@
       disponible: Number(f.disponible ?? 0) !== 0,
       descripcion: f.descripcion ?? '',
     }));
-    // La grilla principal: todos los productos de la base de datos.
     const principal = document.querySelector('#principal');
     principal.productos = paraGrilla(productos);
-    // La grilla del agotado: solo un producto, sin existencias.
     const agotado = document.querySelector('#agotado');
     agotado.productos = paraGrilla(productos.filter((f) => Number(f.disponible ?? 0) === 0));
-    // La grilla sin coincidencias: el filtro no deja nada.
     const vacio = document.querySelector('#vacio');
     vacio.productos = paraGrilla(productos);
     vacio.setAttribute('search', 'zzzz');
-    // El registro: lo que ve la persona (el filtro y lo que elige).
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -146,7 +136,6 @@
         anotar(`elegido: ${e.detail.producto.nombre}`);
       });
     }
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseCatalogo = BASE;
     globalThis.productosCatalogo = productos;
     globalThis.categoriasCatalogo = categorias;
@@ -176,9 +165,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -208,12 +197,12 @@
     <h2>Registro</h2>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

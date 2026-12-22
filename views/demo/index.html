@@ -5,11 +5,6 @@
   <title>Demo local — admin-agentes</title>
 </head>
 <body style="margin:0">
-  <!--
-    Demo local: sustituye las {{variables}} con valores de prueba, escapadas para HTML (como hace DER) y
-    sirve un mock de `<api_base>/admin.json?app=<app_id>`. Escenarios: ?escenario=ok|vacio|error|sin-sesion|retrasado|sin-admin
-    Variables por query: ?app_id=&app_nombre=&titulo=
-  -->
   <iframe id="vista" title="vista admin-agentes" style="border:0;width:100vw;height:100vh;display:block"></iframe>
   <script type="module">
     import { mockAdminJson } from './mock-admin.mjs';

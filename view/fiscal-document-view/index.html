@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El documento fiscal · iswc-fiscal-document-view</title>
 <meta name="robots" content="noindex">
-<!-- Pagina de prueba del documento fiscal: los documentos de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -58,15 +56,12 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La pagina de prueba del documento fiscal: siembra los documentos de ejemplo en la base de datos del
-  // navegador (motor de DER por CDN, con el SHA pinado) y pinta el componente con todos sus estados.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
-    // El orden importa: primero la base de datos sembrada, DESPUES el componente (si no, lee la base vacia).
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de la pagina (los documentos fiscales).
     const BASE = 'iswc-demo-fiscal';
     const ENTIDADES = [
       {
@@ -88,7 +83,6 @@
     ];
     const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
     await motor.abrir();
-    // Los documentos de ejemplo: uno emitido y otro anulado.
     const DOCUMENTOS = [
       {
         id: 'DOC-1',
@@ -111,10 +105,8 @@
         emitida_en: '2026-12-12 19:10',
       },
     ];
-    // Siembra: la base se limpia y se vuelve a sembrar en cada carga (la pagina es de prueba).
     await motor.limpiar('documento_fiscal');
     for (const fila of DOCUMENTOS) await motor.insertar('documento_fiscal', { ...fila });
-    // El documento de ejemplo (el emisor, el receptor y las lineas; los campos fiscales salen de la base).
     const DOCUMENTO = {
       id: 'DOC-1',
       tipo: 'Factura electronica',
@@ -136,8 +128,6 @@
         { id: 'I-2', descripcion: 'Postre', cantidad: 1, valorUnitario: 8000, impuesto: 6080 },
       ],
     };
-    // El registro: lo que ve la persona (la carga y la impresion).
-    // Los escuchas se ponen ANTES de cargar el componente: si no, la carga se pierde.
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -152,7 +142,6 @@
         anotar(`imprime: ${e.detail.folio} · ${e.detail.cufe}`);
       });
     }
-    // Ahora si, el componente (lee la base que ya esta sembrada).
     const L = globalThis.iswcLoader;
     if (L?.load) {
     await L.cargarDeclarativos();
@@ -161,19 +150,15 @@
       await L.load('iswc-fiscal-document-view');
     }
     await customElements.whenDefined('iswc-fiscal-document-view');
-    // El componente principal: el de la casa (lee los campos fiscales de la base sembrada).
     const principal = document.querySelector('#principal');
     principal.document = { ...DOCUMENTO };
     await principal.actualizacionCompleta;
-    // El componente que solo vive en la propiedad (sin base de datos).
     const props = document.querySelector('#props');
     props.document = { ...DOCUMENTO, folio: 'F-900', cufe: 'CUFE-9000-ZZZZ' };
     await props.actualizacionCompleta;
-    // El documento anulado (el estado sale de la base).
     const anulado = document.querySelector('#anulado');
     anulado.document = { ...DOCUMENTO, id: 'DOC-2' };
     await anulado.actualizacionCompleta;
-    // Lo que leen la e2e y quien usa la pagina.
     globalThis.baseFiscal = BASE;
     globalThis.leerDocumentosFiscales = async () => await motor.listar('documento_fiscal');
     document.documentElement.dataset.fiscalDocumentViewReady = '1';
@@ -201,9 +186,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger-text, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -236,12 +221,12 @@
     <h2>Registro</h2>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

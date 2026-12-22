@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La pastilla de mesa: número, capacidad, sector y estado · iswc-table-chip</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba de la pastilla de mesa: las mesas se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -54,7 +52,7 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
+<template data-iswc="precarga:fin"></template>
 <style>
   body {
     margin: 0;
@@ -73,9 +71,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -112,13 +110,11 @@
     <p id="error"></p>
   </section>
 
-<script type="module">  // La página de prueba de la pastilla: siembra las mesas del salón en la base de datos del navegador (motor de DER
-  // por CDN, con el SHA pinado) y pinta una pastilla por mesa.
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de la pastilla (las mesas del salón).
     const BASE = 'iswc-demo-table-chip';
     const COLUMNAS = {
       id: { type: 'string', pk: true, length: 40 },
@@ -131,7 +127,6 @@
     const ENTIDADES = [{ plural: 'mesas', singular: 'mesa', schema: { columns: { ...COLUMNAS } } }];
     const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
     await motor.abrir();
-    // Las mesas del salón: dos sectores y los tres estados (con la reservada del «R»).
     const MESAS = [
       { id: 'm1', numero: '1', capacidad: 2, comensales: 0, sector: 'terraza', estado: 'libre' },
       { id: 'm2', numero: '2', capacidad: 4, comensales: 3, sector: 'terraza', estado: 'ocupada' },
@@ -140,26 +135,22 @@
       { id: 'm5', numero: '5', capacidad: 6, comensales: 2, sector: 'barra', estado: 'ocupada' },
       { id: 'm6', numero: '6', capacidad: 8, comensales: 0, sector: 'barra', estado: 'reservada' },
     ];
-    // Siembra (una sola vez): si la tabla está vacía, se siembran las mesas del salón.
     const sembradas = await motor.listar('mesas');
     if (!sembradas.length) {
       for (const mesa of MESAS) {
         await motor.insertar('mesas', { ...mesa });
       }
     }
-    // El log (lo que ve la persona: la mesa elegida).
     const log = document.getElementById('log');
     const anotar = (texto) => {
       const li = document.createElement('li');
       li.textContent = texto;
       log.prepend(li);
     };
-    // El componente se carga DESPUÉS de la siembra: así la pastilla lee la mesa de la base de datos.
     const L = globalThis.iswcLoader;
     await L.cargarDeclarativos();
     if (L?.load) await L.load('iswc-table-chip');
     await L.observar();
-    // Una pastilla por mesa del salón (cada una lee su mesa de la base de datos).
     const salon = document.querySelector('#mesas');
     for (const mesa of MESAS) {
       const chip = document.createElement('iswc-table-chip');
@@ -171,11 +162,9 @@
       });
       salon.appendChild(chip);
     }
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseTableChip = BASE;
     globalThis.mesasTableChip = MESAS;
     globalThis.leerMesasTableChip = async () => await motor.listar('mesas');
-    // Las pastillas se leen de la base de datos al conectar: se espera a que todas tengan su número.
     const esperarPastillas = async () => {
       for (let intento = 0; intento < 100; intento += 1) {
         const chips = Array.from(document.querySelectorAll('#mesas iswc-table-chip'));
@@ -198,12 +187,12 @@
   } finally {
     clearTimeout(watchdog);
   }</script>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Los descuentos y las promociones: lista, aplica y calcula · iswc-discount-control</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba del control de descuentos: los descuentos se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -55,7 +53,7 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
+<template data-iswc="precarga:fin"></template>
 <style>
   body {
     margin: 0;
@@ -73,9 +71,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -110,13 +108,11 @@
     <p id="error"></p>
   </section>
 
-<script type="module">  // La página de prueba del control de descuentos: siembra los descuentos y las promociones en la base de datos
-  // del navegador (motor de DER por CDN, con el SHA pinado) y pinta el control con sus estados.
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador del control (los descuentos y las promociones).
     const BASE = 'iswc-demo-descuentos';
     const COLUMNAS = {
       id: { type: 'string', pk: true, length: 40 },
@@ -130,14 +126,12 @@
     const ENTIDADES = [{ plural: 'discounts', singular: 'discount', schema: { columns: { ...COLUMNAS } } }];
     const motor = crearMotorNavegador({ base: BASE, entidades: ENTIDADES });
     await motor.abrir();
-    // Los descuentos y las promociones: uno por porcentaje, uno por monto, uno con importe mínimo y uno cerrado.
     const DESCUENTOS = [
       { id: 'promo-casa', name: 'Promo de la casa', type: 'percent', value: 10 },
       { id: 'quince', name: 'Quince de delivery', type: 'amount', value: 15000 },
       { id: 'bienvenida', name: 'Bienvenida', type: 'percent', value: 20, minAmount: 200000 },
       { id: 'cerrada', name: 'Promo cerrada', type: 'percent', value: 50, active: 0 },
     ];
-    // Siembra (una sola vez): si la tabla está vacía, se siembran los descuentos.
     const sembrados = await motor.listar('discounts');
     if (!sembrados.length) {
       for (const descuento of DESCUENTOS) {
@@ -152,7 +146,6 @@
         });
       }
     }
-    // La misma siembra en la variante sin importe (para que también tenga descuentos que ver).
     const BASE_SIN_IMPORTE = 'iswc-demo-descuentos-sin-importe';
     const motorSin = crearMotorNavegador({ base: BASE_SIN_IMPORTE, entidades: ENTIDADES });
     await motorSin.abrir();
@@ -170,15 +163,12 @@
         });
       }
     }
-    // El log (lo que ve la persona: el descuento aplicado y el quitado).
     const log = document.getElementById('log');
     const anotar = (texto) => {
       const li = document.createElement('li');
       li.textContent = texto;
       log.prepend(li);
     };
-    // El control principal: el de la app. El componente se carga DESPUÉS de la siembra: así lee los
-    // descuentos de la base de datos (la base manda sobre la semilla).
     const L = globalThis.iswcLoader;
     await L.cargarDeclarativos();
     if (L?.load) await L.load('iswc-discount-control');
@@ -190,7 +180,6 @@
     control.addEventListener('iswc-discount-remove', (e) => {
       anotar(`quitado · total=${e.detail.total}`);
     });
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseDescuentos = BASE;
     globalThis.controlDescuentos = control;
     globalThis.descuentosDemo = DESCUENTOS;
@@ -203,12 +192,12 @@
   } finally {
     clearTimeout(watchdog);
   }</script>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El importe con su moneda y sus decimales · iswc-money-input</title>
 <meta name="robots" content="noindex">
-<!-- Página de prueba del campo de importe: las preferencias y los importes de ejemplo se siembran en la base de datos del navegador (motor de DER). -->
 <script src="../../dist/cdn/boot.js?v=ww0618"></script>
-<!-- La precarga (import map, modulepreload y el registrador) la escribe `deno task build` entre las marcas: no editar a mano. -->
-<!-- iswc:precarga:inicio -->
+<template data-iswc="precarga:inicio"></template>
   <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
 <script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
 <meta name="iswc-precargado" content="222fa7fc1960da733a0d1ab3a25bbad1db729506">
@@ -59,9 +57,8 @@
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@222fa7fc1960da733a0d1ab3a25bbad1db729506/dist/cdn/core/loader.min.mjs"></script>
 <script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=6f3trk"></script>
-<!-- iswc:precarga:fin -->
-<script type="module">  // La página de prueba del campo de importe: siembra las preferencias y los importes de ejemplo en la base de datos
-  // del navegador (motor de DER por CDN, con el SHA pinado) y pinta el campo con todos sus estados y variantes.
+<template data-iswc="precarga:fin"></template>
+<script type="module">
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 8000);
   try {
@@ -71,7 +68,6 @@
     await L.observar();
     await customElements.whenDefined('iswc-money-input');
     const { crearMotorNavegador } = await import('@der/navegador');
-    // La base de datos del navegador de la página (las preferencias de la demo y los importes de ejemplo).
     const BASE = 'iswc-demo-money-input';
     const COLUMNAS = {
       id: { type: 'string', pk: true, length: 40 },
@@ -95,7 +91,6 @@
       { id: 'i2', etiqueta: 'Pago recibido', valor: 12500.5, moneda: 'USD', decimales: 2, locale: 'es-CO' },
       { id: 'i3', etiqueta: 'Propina', valor: 12.345, moneda: 'USD', decimales: 3, locale: 'es-CO' },
     ];
-    // Siembra (una sola vez): si la tabla está vacía, se siembran las preferencias y los importes.
     const sembradas = await motor.listar('preferencias');
     if (!sembradas.length) {
       for (const fila of PREFERENCIAS) {
@@ -108,13 +103,11 @@
     const preferencias = await motor.listar('preferencias');
     const importes = await motor.listar('importes');
     const base = preferencias[0] ?? PREFERENCIAS[0];
-    // El campo principal: el de la casa (con la moneda y los decimales de las preferencias).
     const principal = document.querySelector('#principal');
     principal.setAttribute('currency', base.moneda);
     principal.setAttribute('decimals', String(base.decimales));
     principal.setAttribute('value', String(base.valor));
     principal.setAttribute('label', 'Importe');
-    // Los ejemplos: uno por importe sembrado (con su moneda y sus decimales).
     const ejemplos = document.querySelector('#ejemplos');
     for (const fila of importes) {
       const caja = document.createElement('div');
@@ -130,7 +123,6 @@
       caja.appendChild(campo);
       ejemplos.appendChild(caja);
     }
-    // El registro: lo que ve la persona (el importe normalizado y su formato).
     const log = document.querySelector('#log');
     const anotar = (texto) => {
       const li = document.createElement('li');
@@ -142,7 +134,6 @@
         anotar(`${e.detail.value} · ${e.detail.formatted} · ${e.detail.currency} (${e.detail.decimals})`);
       });
     }
-    // Lo que leen la e2e y quien usa la página.
     globalThis.baseMoney = BASE;
     globalThis.importesMoney = importes;
     globalThis.leerImportesMoney = async () => await motor.listar('importes');
@@ -173,9 +164,9 @@
   ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
   #error { color: var(--iswc-danger, #f87171); }
 </style>
-  <!-- iswc:pie:estilo:inicio -->
+  <template data-iswc="pie:estilo:inicio"></template>
   <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
-  <!-- iswc:pie:estilo:fin -->
+  <template data-iswc="pie:estilo:fin"></template>
 </head>
 <body>
   <header>
@@ -230,12 +221,12 @@
     <h2>Registro</h2>
     <p id="error"></p>
   </section>
-  <!-- iswc:pie:inicio -->
+  <template data-iswc="pie:inicio"></template>
   <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
   <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
   <iswc-theme-toggle scope="root"></iswc-theme-toggle>
   </footer>
   <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
-  <!-- iswc:pie:fin -->
+  <template data-iswc="pie:fin"></template>
 </body>
 </html>

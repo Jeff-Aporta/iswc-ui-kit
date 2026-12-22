@@ -56,8 +56,6 @@ import css from 'iswc:css';
             <span class="dropzone-text"></span>
           </span>
         </slot>
-        <!-- El input nativo esta oculto: dentro de un control interactivo no puede
-             haber nada enfocable (ni con tabindex="-1"): axe:nested-interactive. -->
         <input part="input" class="native" type="file" hidden aria-hidden="true" />
       </div>
       <ul part="file-list" class="file-list" hidden></ul>
@@ -160,6 +158,7 @@ import css from 'iswc:css';
 
     get multiple(): boolean { return this.hasAttribute('multiple'); }
     set multiple(v: boolean) { this.toggleAttribute('multiple', !!v); }
+// El input nativo (hidden) no puede estar dentro de un control interactivo (axe:nested-interactive), ni con tabindex -1.
 
     /** El `<fieldset disabled>` (o el formulario) deshabilita el control. */
     override formDisabledCallback(disabled: boolean): void {
