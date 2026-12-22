@@ -219,6 +219,10 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
     #sync(): void {
       const disabled = this.inhabilitado;
       this.#base.setAttribute('aria-disabled', String(disabled));
+      // El host también: la etiqueta del grupo queda fuera de #base y un control inactivo
+      // no tiene requisito de contraste (WCAG 1.4.3), igual que input, slider y money-input.
+      if (disabled) this.setAttribute('aria-disabled', 'true');
+      else this.removeAttribute('aria-disabled');
       this.#base.setAttribute('aria-orientation', this.orientation);
       this.#base.setAttribute('aria-required', String(this.required));
       this.#base.setAttribute('aria-readonly', String(this.readonly));

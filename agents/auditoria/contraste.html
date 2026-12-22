@@ -80,7 +80,8 @@ try {
   if (String(e?.message) !== 'solo montar') fallo(String(e?.message ?? e));
 }
 </script>
-<style>main { display: grid; gap: 1em; padding: 1em; } section { padding: .5em; }</style>
+<style>/* Bloque y no grid: dentro de un grid la sección se estira y los componentes con block-size: 100% (scroller) la desbordan y tapan la demo siguiente. */
+main { display: block; padding: 1em; } section { padding: .5em; margin-block-end: 1em; }</style>
 </head>
 <body><main></main></body>
 </html>
