@@ -8,6 +8,10 @@
  * y se avisa si el loader no está.
  *
  * Con `scope="root"` la paleta y el modo se escriben en `<html>`: cambia la página entera.
+ *
+ * El selector no trae paletas quemadas: en las páginas de la LIB lista las que publica ESTE plugin
+ * (`dist/cdn/plugin.json → paletas`, las 25 del kit republicadas por `deno task vendor:paletas`). Se las pasa como
+ * catálogo (`palettes`) a cada selector de la página que no traiga uno propio.
  */
 
 const TAGS_PIE = ['iswc-palette-selector', 'iswc-theme-toggle'];
@@ -22,8 +26,25 @@ const loader = (): LoaderLike | null => {
 
 const L = loader();
 
+/** Las paletas que publica este plugin: `plugin.json` junto a `js/` (este módulo es `js/base/pie.min.mjs`). */
+async function paletasDelPlugin(): Promise<unknown[]> {
+  const raiz = new URL('../../', import.meta.url);
+  const r = await fetch(new URL('plugin.json', raiz));
+  if (!r.ok) throw new Error(`plugin.json HTTP ${r.status}`);
+  const { paletas = [] } = (await r.json()) as { paletas?: { nombre: string; ruta: string }[] };
+  return Promise.all(paletas.map(async ({ ruta }) => (await fetch(new URL(ruta, raiz))).json()));
+}
+
+async function darPaletas(): Promise<void> {
+  const selectores = [...document.querySelectorAll('iswc-palette-selector:not([palettes])')];
+  if (!selectores.length) return;
+  const lista = JSON.stringify(await paletasDelPlugin());
+  for (const el of selectores) el.setAttribute('palettes', lista);
+}
+
 if (L?.load) {
   await L.load(...TAGS_PIE);
+  await darPaletas().catch((e: unknown) => console.warn('[pie] paletas del plugin:', e));
 } else {
   console.warn('[pie] no hay loader del kit: los controles del pie no se cargan');
 }

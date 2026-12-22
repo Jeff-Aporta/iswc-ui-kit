@@ -12,8 +12,11 @@ preview: ./palette-selector.json
 
 ## Propósito
 
-Selector de las 25 paletas generales del kit (`src/styles/palettes.json`) más
-el modificador **Panda**. Cada opción muestra la identidad de su paleta en el
+Selector de paletas más el modificador **Panda**. **No trae paletas propias**:
+lista solo las que registran los plugins declarados en la página
+(`iswcLoader.cargarPlugin` / `cargarDeclarativos`, cada uno con los
+`palettes/<nombre>.json` de su `plugin.json`). Las 25 del kit las publica este
+mismo plugin (`iswc-ui-kit`) y la página elige cuáles registra. Cada opción muestra la identidad de su paleta en el
 tema activo —fondo, papel, main, contraste y texto—, su nombre y su
 origen/ánimo; las opciones van agrupadas por familia de tono (rojos, naranjas
 y amarillos, verdes, azules y cianes, violetas y rosas, neutros) y se filtran
@@ -45,14 +48,37 @@ import './palette-selector.js';
 
 ## Ejemplo mínimo
 
+La página declara el plugin con sus paletas (forma declarativa del loader,
+`src/cdn/loader.md` § «Paletas en la entrada» del kit) y el selector lista esas:
+
 ```html
 <html data-theme="dark" data-palette="turquesa">
   …
   <iswc-palette-selector></iswc-palette-selector>
+  <script type="application/json" data-iswc-plugin>
+    [
+      {
+        "usuario": "Jeff-Aporta",
+        "repo": "iswc-ui-kit",
+        "sha": "<commit de 40 hex>",
+        "tags": ["iswc-palette-selector"],
+        "paletas": ["turquesa", "delfin", "cardenal"]
+      }
+    ]
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha>/dist/cdn/core/loader.min.mjs"></script>
 </html>
 ```
 
-## Paletas
+Sin plugins con paletas el menú queda vacío y el trigger inactivo hasta que
+llegue la primera.
+
+## Paletas del kit (las publica este plugin)
+
+`iswc-ui-kit` publica las 25 paletas del kit como `palettes/<value>.json` en su
+`plugin.json` (copia exacta de `src/styles/palettes.json` del kit, la genera
+`deno task vendor:paletas`). El registro acepta republicarlas porque traen las
+mismas semillas. La página registra solo las que lista en `paletas`.
 
 | `value` | Nombre | Familia | Origen | Ánimo |
 | --- | --- | --- | --- | --- |
@@ -82,7 +108,7 @@ import './palette-selector.js';
 | `olivino` | Olivino | Verdes | olive rgb(128,150,0) | Verde oliva, mediterráneo y sereno. |
 | `ambar` | Ámbar | Naranjas y amarillos | amber rgb(255,191,0) | Ámbar dorado y cálido. |
 
-Default: `delfin` (en `:root`). Cada paleta declara solo semillas (`h/s/b`
+Default del CSS: `delfin` (en `:root` de `palettes.min.css`). Cada paleta declara solo semillas (`h/s/b`
 del main, tono del contraste, `tint`, `fontTint`); el CSS deriva todo lo demás.
 
 ## Extensión por plugins
@@ -129,7 +155,7 @@ lista solo, sin configurar nada:
 
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
-| `palettes` | string JSON | Catálogo propio: `[{ value, label, h, s, b, family?, origin?, mood?, contrastH?, contrastS?, contrastL?, tint?, fontTint?, accent?, css? }]`. Default: las 25 del kit. `accent` (hex) solo si no hay `h/s/b`. |
+| `palettes` | string JSON | Catálogo propio: `[{ value, label, h, s, b, family?, origin?, mood?, contrastH?, contrastS?, contrastL?, tint?, fontTint?, accent?, css? }]`. Sin él: solo las que registraron los plugins (no hay lista quemada). `accent` (hex) solo si no hay `h/s/b`. |
 | `value` | string | Paleta activa; se refleja en `data-palette` del target. |
 | `panda` | booleano | Modificador Panda; se refleja en `data-panda` del target. |
 | `hide-panda` | booleano | Oculta el interruptor Panda. |
@@ -252,6 +278,8 @@ claro/oscuro/Panda (contrato `palettes-contrast`).
 ## Errores comunes
 
 - Usar tag sin importar módulo primero.
+- Esperar paletas sin declararlas: el selector no trae ninguna; cada plugin las
+  lista en su entrada (`"paletas": [...]`).
 - Poner `data-panda` en un nodo sin `data-theme`: Panda va junto al tema.
 - Escribir colores fijos por paleta: una paleta = semillas en `palettes.json`.
 - Usar px/rem en estilos del selector: todo en `em`.

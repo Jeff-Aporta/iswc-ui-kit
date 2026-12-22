@@ -2,7 +2,7 @@
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { PALETTES, PALETTE_FAMILIES, paletteSeeds } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
+import { PALETTE_FAMILIES } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
 import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
 import { type Palette, type PaletteCruda, type PaletteSelectorEventos } from './schemas.ts';
 import css from 'iswc:css';
@@ -10,15 +10,17 @@ import css from 'iswc:css';
 /**
  * <iswc-palette-selector> — Web Component (vanilla).
  *
- * Selector de las 25 paletas del kit (src/styles/palettes.json) + interruptor
- * Panda. Cada opción muestra la identidad de la paleta (fondo, papel, main,
- * contraste y texto en el tema activo), su nombre y su origen/ánimo; las
- * opciones van agrupadas por familia de tono y se filtran con el buscador.
+ * Selector de paletas + interruptor Panda. NO trae paletas propias: lista las
+ * que registran los plugins declarados (`iswcLoader.cargarPlugin` /
+ * `cargarDeclarativos`, cada uno con sus `palettes/<nombre>.json`). Cada opción
+ * muestra la identidad de la paleta (fondo, papel, main, contraste y texto en
+ * el tema activo), su nombre y su origen/ánimo; las opciones van agrupadas por
+ * familia de tono y se filtran con el buscador.
  *
  * Atributos
  *   palettes      JSON con un catálogo propio: [{ value, label, h, s, b,
  *                 family?, origin?, mood?, contrastH?, contrastS?, contrastL?,
- *                 tint?, fontTint?, accent?, css? }]. Default = palettes.json.
+ *                 tint?, fontTint?, accent?, css? }]. Sin él = las de los plugins.
  *   value         paleta activa. La escribe (data-palette) en el target del scope.
  *   panda         booleano: modificador Panda activo (data-panda en el target).
  *   hide-panda    oculta el interruptor Panda.
@@ -46,27 +48,6 @@ import css from 'iswc:css';
 (() => {
   const FAMILY_LABEL = new Map(PALETTE_FAMILIES.map((f) => [f.value as string, f.label]));
   const FAMILY_ORDER = PALETTE_FAMILIES.map((f) => f.value as string);
-
-  const DEFAULT_PALETTES: Palette[] = PALETTES.map((p) => {
-    const s = paletteSeeds(p);
-    return {
-      value: p.value,
-      label: p.label,
-      family: p.family,
-      origin: p.origin,
-      mood: p.mood,
-      accent: '',
-      css: '',
-      h: s.h,
-      s: s.s,
-      b: s.b,
-      contrastH: s.contrastH,
-      contrastS: s.contrastS,
-      contrastL: s.contrastL,
-      tint: s.tint,
-      fontTint: s.fontTint,
-    };
-  });
 
   const SEARCH_MIN = 8;
 
@@ -247,7 +228,8 @@ import css from 'iswc:css';
 
     #parsePalettes(): void {
       const raw = this.getAttribute('palettes');
-      let list: PaletteCruda[] = DEFAULT_PALETTES;
+      // Sin paletas quemadas: o el catálogo propio (`palettes`) o las que registraron los plugins.
+      let list: PaletteCruda[] = [];
       if (raw) {
         try {
           const parsed: unknown = JSON.parse(raw);
@@ -256,7 +238,7 @@ import css from 'iswc:css';
           console.warn('[iswc-palette-selector] palettes no es JSON válido:', err);
         }
       }
-      // Paletas de plugins (`iswcLoader.cargarPlugin`): van con la lista del kit; en una lista propia, solo con `con-plugins`.
+      // Paletas de plugins (`iswcLoader.cargarPlugin`): sin lista propia son TODA la lista; con ella, solo con `con-plugins`.
       if (!raw || this.hasAttribute('con-plugins')) list = [...list, ...paletasExternas()];
       this.#palettes = list.map((p): Palette => ({
         value: str(p.value),
@@ -418,7 +400,12 @@ import css from 'iswc:css';
 
     #render(): void {
       const current = this.#current();
-      if (!current) return;
+      // Sin paletas (aún no las registró ningún plugin): menú vacío y trigger inactivo hasta que lleguen.
+      this.#trigger.disabled = !current;
+      if (!current) {
+        this.#menu.replaceChildren();
+        return;
+      }
       this.#paintTrigger();
       this.#syncSet();
       this.#syncPandaSwitch();
