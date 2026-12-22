@@ -82,7 +82,7 @@
           "kind": "demo",
           "html": [
             "<div class=\"hd-pg\" id=\"hdPlayground\">",
-            "            <div class=\"hd-stage\" style=\"color:#339af0\">",
+            "            <div class=\"hd-stage\" style=\"color:var(--iswc-info-text)\">",
             "              <iswc-heading id=\"hdLive\" level=\"2\">Título de ejemplo</iswc-heading>",
             "            </div>",
             "            <div class=\"hd-controls\">",
@@ -283,7 +283,7 @@
           "kind": "demo",
           "html": [
             "<div class=\"hd-stack\">",
-            "            <div class=\"hd-ex\" style=\"color:#339af0\">",
+            "            <div class=\"hd-ex\" style=\"color:var(--iswc-info-text)\">",
             "              <iswc-heading level=\"3\" color=\"current\">current (hereda azul del padre)</iswc-heading>",
             "              <p class=\"hd-caption\"><code>color=\"current\"</code></p>",
             "            </div>",
@@ -414,7 +414,7 @@
         "content": [
           "```html",
           "<div class=\"hd-pg\" id=\"hdPlayground\">",
-          "            <div class=\"hd-stage\" style=\"color:#339af0\">",
+          "            <div class=\"hd-stage\" style=\"color:var(--iswc-info-text)\">",
           "              <iswc-heading id=\"hdLive\" level=\"2\">Título de ejemplo</iswc-heading>",
           "            </div>",
           "            <div class=\"hd-controls\">",

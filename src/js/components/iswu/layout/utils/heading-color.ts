@@ -12,7 +12,8 @@
  *
  * `mix` (%): `color-mix` del color base hacia `mix-with` (default: texto del
  * tema). Sirve para atenuar, acercar al texto, o —con `mix-with`— hacia
- * transparent / white / black / otro color.
+ * transparent / white / black / otro color. `transparent` se resuelve contra
+ * la letra del contexto: el titulo nunca queda translucido.
  */
 
 /** Colores semanticos que el CSS resuelve a tokens `--iswc-*`. */
@@ -41,6 +42,9 @@ export function normalizeMix(raw: unknown) {
  * Interpreta el valor de `mix-with`.
  * Atajos: text | transparent | white | black | current
  * Cualquier otra cosa se usa como color CSS.
+ *
+ * `transparent` no deja el titulo translucido (quedaria por debajo de AA): la mezcla se
+ * hace hacia la letra del CONTEXTO, que es lo que el autor quiere decir con "desvanecido".
  * @param {unknown} raw
  * @returns {string | null}
  */
@@ -50,7 +54,7 @@ export function resolveMixWith(raw: unknown) {
   if (!s) return null;
   const lower = s.toLowerCase();
   if (lower === 'text') return 'var(--iswc-text, currentColor)';
-  if (lower === 'transparent') return 'transparent';
+  if (lower === 'transparent') return 'var(--iswc-text, currentColor)';
   if (lower === 'white') return '#fff';
   if (lower === 'black') return '#000';
   if (lower === 'current') return 'currentColor';

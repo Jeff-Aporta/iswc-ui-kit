@@ -3,6 +3,10 @@
 
 /* iswc-split-bill: la división de la cuenta (los modos, las personas, el reparto y el resumen). */
 :host {
+  /* La hoja de reparto pinta su propia caja: su letra sale de ESE fondo (con `data-panda` la
+     pagina se invierte y la hoja conserva el tema real). */
+  @include papel;
+
   --_borde: var(--iswc-border);
   --_borde-suave: var(--iswc-border-soft);
   --_fondo: var(--iswc-bg-elev);
@@ -157,7 +161,8 @@
 }
 
 .resumen-pendiente {
-  color: var(--_aviso);
+  /* Aviso sin fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-warning-text, var(--_aviso));
 }
 
 /* El botón de completar el reparto. */
@@ -169,7 +174,8 @@
   border-radius: var(--iswc-radius-sm);
   font-size: .875em;
   font-family: inherit;
-  color: var(--_acento);
+  /* Boton con texto y borde (sin relleno): la letra es la de marca por CONTEXTO. */
+  color: var(--iswc-brand-text, var(--_acento));
   cursor: pointer;
 
   &:focus-visible {

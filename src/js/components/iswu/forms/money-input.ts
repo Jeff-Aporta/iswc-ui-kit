@@ -122,6 +122,12 @@ import { analizarImporte, formatoMoneda, limitarDecimales, separadorDecimal, sim
         return;
       }
       if (REENVIADOS.includes(name)) this.#reenviar(name);
+      if (name === 'disabled') {
+        // El host es el campo que ve el usuario: se marca como deshabilitado (aria-disabled)
+        // para que el texto atenuado de la ayuda y los adornos quede exento de contraste.
+        if (newVal != null) this.setAttribute('aria-disabled', 'true');
+        else this.removeAttribute('aria-disabled');
+      }
       if (name === 'label' || name === 'placeholder') this.#configurar();
     }
 

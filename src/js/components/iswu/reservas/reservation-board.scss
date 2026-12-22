@@ -1,6 +1,11 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  /* El tablero pinta su propia caja: su letra sale de ESE fondo (con `data-panda` la pagina se
+     invierte y el tablero conserva el tema real). */
+  @include papel;
+
   --iswc-reservation-bg: var(--iswc-bg);
   --iswc-reservation-surface: var(--iswc-bg-elev);
   --iswc-reservation-border: var(--iswc-border);
@@ -128,19 +133,21 @@
   border: 0.0625em solid var(--iswc-reservation-border);
   color: var(--iswc-reservation-muted, var(--iswc-text-soft));
 
+  /* La etiqueta de estado no pinta fondo propio: su letra es la del tono por CONTEXTO
+     (--iswc-*-text), no el tono crudo. El borde si lleva el tono. */
   &[data-estado='confirmada'] {
-    color: var(--iswc-reservation-ok);
+    color: var(--iswc-success-text, var(--iswc-reservation-ok));
     border-color: var(--iswc-reservation-ok);
   }
 
   &[data-estado='pendiente'] {
-    color: var(--iswc-reservation-warn);
+    color: var(--iswc-warning-text, var(--iswc-reservation-warn));
     border-color: var(--iswc-reservation-warn);
   }
 
   &[data-estado='cancelada'],
   &[data-estado='anulada'] {
-    color: var(--iswc-reservation-ko);
+    color: var(--iswc-danger-text, var(--iswc-reservation-ko));
     border-color: var(--iswc-reservation-ko);
   }
 }

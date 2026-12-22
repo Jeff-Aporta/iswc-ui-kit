@@ -125,17 +125,18 @@
 }
 
 .estado[data-estado='activa'] {
-  color: var(--iswc-color-success-strong);
+  /* La etiqueta de estado no pinta fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-success-text, var(--iswc-color-success-strong));
   border-color: var(--iswc-color-success);
 }
 
 .estado[data-estado='pendiente'] {
-  color: var(--iswc-color-info-strong);
+  color: var(--iswc-info-text, var(--iswc-color-info-strong));
   border-color: var(--iswc-color-info);
 }
 
 .estado[data-estado='error'] {
-  color: var(--iswc-color-danger-strong);
+  color: var(--iswc-danger-text, var(--iswc-color-danger-strong));
   border-color: var(--iswc-color-danger);
 }
 

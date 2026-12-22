@@ -28,7 +28,7 @@
 :host([color="error"])   { --iswc-slider-fill: var(--iswc-color-error); }
 .form-control { display: flex; flex-direction: column; gap: 0.35em; }
 .label { font-size: 0.875em; font-weight: 500; color: var(--iswc-text-soft, inherit); inline-size: fit-content; &[hidden] { @include oculto; }; }
-.hint { font-size: 0.8em; color: var(--iswc-text-dim); &[hidden] { @include oculto; }; }
+.hint { font-size: 0.8em; color: var(--iswc-text-soft); &[hidden] { @include oculto; }; }
 
 /* ---- pista ------------------------------------------------------------ */
 
@@ -123,6 +123,8 @@
 }
 
 .value-label {
+  /* La burbuja pinta fondo de color: su letra se calcula sobre ese fondo (regla comun `relleno`). */
+  @include relleno(var(--iswc-slider-fill));
   position: absolute;
   padding: 0.15em 0.45em;
   border-radius: var(--iswc-radius-sm);

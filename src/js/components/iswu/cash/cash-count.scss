@@ -165,7 +165,7 @@
 }
 
 :host(:state(closed)) .aviso {
-  color: light-dark(color-mix(in srgb, var(--iswc-cash-ok) 55%, oklch(from var(--iswc-color-neutral) 0 0 0)), var(--iswc-cash-ok));
+  color: light-dark(color-mix(in srgb, var(--iswc-cash-ok) 55%, oklch(from var(--iswc-color-neutral) 0 0 0)), var(--iswc-success-text, var(--iswc-cash-ok)));
 }
 
 :host(:state(closed)) .base {

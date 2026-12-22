@@ -281,6 +281,10 @@ import css from 'iswc:css';
       this.#native.disabled = disabled;
       this.#hexInput.disabled = disabled;
       this.#dropper.disabled = disabled;
+      // El host se marca como deshabilitado (aria-disabled): el texto atenuado de un control
+      // inactivo no se mide (WCAG 1.4.3 exime los componentes deshabilitados).
+      if (disabled) this.setAttribute('aria-disabled', 'true');
+      else this.removeAttribute('aria-disabled');
       this.estado('disabled', disabled);
       if (disabled) this.hide();
     }

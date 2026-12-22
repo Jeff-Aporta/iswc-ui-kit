@@ -64,9 +64,9 @@ import './heading.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `level` | `1`…`6` | Default `1`, reflejado. Un valor inválido se corrige a `1`. |
-| `color` | semántico · `current` · color CSS | Semánticos → tokens. `current` → `currentColor`. Otro string → color CSS tal cual. Default acento vía `--h-clr`. |
+| `color` | semántico · `current` · color CSS | Semánticos → tokens. `current` → `currentColor`. Otro string → color CSS, aproximado a la letra del contexto (`texto-tono`) para que nunca quede por debajo de AA. Default acento vía `--h-clr`. |
 | `mix` | string (`0%`…`100%`) | Override de `--h-mix`. Ausente = default del nivel. |
-| `mix-with` | `text` · `transparent` · `white` · `black` · `current` · CSS | Destino del `color-mix` (default: texto del tema). |
+| `mix-with` | `text` · `transparent` · `white` · `black` · `current` · CSS | Destino del `color-mix` (default: texto del tema). `transparent` se resuelve contra la letra del contexto: el título nunca queda translúcido (quedaría por debajo de AA). |
 | `size` | string CSS | Override de `--h-size`. Ausente = default del nivel. |
 
 #### Propiedades públicas

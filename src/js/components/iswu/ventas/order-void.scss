@@ -8,6 +8,11 @@
  */
 
 :host {
+  /* La hoja pinta su propia caja: su letra sale de ESE fondo (con `data-panda` la pagina se
+     invierte y la hoja conserva el tema real). Asi el aviso de estado (tono sobre fondo suave)
+     se lee contra el papel que tiene debajo, no contra la pagina invertida. */
+  @include papel;
+
   --iswc-order-void-bg: var(--iswc-bg);
   --iswc-order-void-surface: var(--iswc-bg-elev);
   --iswc-order-void-text: var(--iswc-text);
@@ -97,7 +102,8 @@
 }
 
 .pago[data-pagado] .pago-estado {
-  color: var(--iswc-order-void-success);
+  /* Sin fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-success-text, var(--iswc-order-void-success));
 }
 
 .aviso {

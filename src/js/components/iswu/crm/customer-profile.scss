@@ -1,6 +1,11 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  /* La ficha pinta su propia caja: su letra sale de ESE fondo (con `data-panda` la pagina se
+     invierte y la ficha conserva el tema real). */
+  @include papel;
+
   --iswc-customer-bg: var(--iswc-bg);
   --iswc-customer-surface: var(--iswc-bg-elev);
   --iswc-customer-border: var(--iswc-border);
@@ -131,7 +136,8 @@
 
 .purchase-state {
   font-size: 0.8125em;
-  color: var(--iswc-customer-ko);
+  /* El estado de la compra no pinta fondo propio: letra de tono por CONTEXTO. */
+  color: var(--iswc-danger-text, var(--iswc-customer-ko));
 }
 
 .redemption {

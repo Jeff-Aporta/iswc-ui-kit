@@ -457,6 +457,11 @@ import { prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
       this.setAttribute('aria-disabled', String(disabled));
       this.#clearBtn?.toggleAttribute('disabled', disabled);
       this.#toggleBtn?.toggleAttribute('disabled', disabled);
+      // Un control compuesto deshabilitado se marca con aria-disabled: el atributo `disabled`
+      // en un custom element no lo declara (WCAG exime los controles inactivos y la
+      // auditoria de contraste necesita saberlo para no medir texto atenuado).
+      if (disabled) this.setAttribute('aria-disabled', 'true');
+      else this.removeAttribute('aria-disabled');
       this.estado('disabled', disabled);
       this.estado('readonly', readonly);
     }

@@ -506,9 +506,10 @@ import { INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
       const disabled = this.inhabilitado;
       this.estado('disabled', disabled);
       this.estado('readonly', this.readonly);
-      // El control deshabilitado se marca tambien con `aria-disabled`: un control
-      // inactivo no tiene requisito de contraste (WCAG 1.4.3, excepcion "incidental").
-      this.setAttribute('aria-disabled', String(this.disabled));
+      // El host se marca como deshabilitado (aria-disabled): un control inactivo no se mide
+      // (WCAG 1.4.3 exime los componentes deshabilitados).
+      if (disabled) this.setAttribute('aria-disabled', 'true');
+      else this.removeAttribute('aria-disabled');
       if (disabled) this.#endDrag();
     }
 

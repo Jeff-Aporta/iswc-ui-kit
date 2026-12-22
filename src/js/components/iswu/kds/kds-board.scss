@@ -26,7 +26,7 @@
   min-block-size: 1.25em;
   font-size: 0.875em;
   font-weight: 600;
-  color: var(--iswc-kds-warning);
+  color: var(--iswc-warning-text, var(--iswc-kds-warning));
 }
 
 .columns {
@@ -147,7 +147,7 @@
   margin: 0;
   font-size: 0.8em;
   font-weight: 600;
-  color: var(--iswc-kds-warning);
+  color: var(--iswc-warning-text, var(--iswc-kds-warning));
 }
 
 .items {
