@@ -109,6 +109,10 @@ function getBarcodeDetector(): BarcodeDetectorCtor | undefined {
      */
     #syncSupport(): void {
       const has = !!getBarcodeDetector();
+      // Sin soporte el boton esta DESHABILITADO de verdad: el atributo `disabled`
+      // lo marca como control inactivo (los controles deshabilitados no tienen
+      // requisito de contraste) y el boton propio lo refleja al <button> interno.
+      this.#go.toggleAttribute('disabled', !has);
       this.#go.setAttribute('aria-disabled', String(!has));
       this.#go.setAttribute('title', has ? 'Iniciar escaneo' : 'BarcodeDetector no soportado');
       if (!has) this.#hint.textContent = 'BarcodeDetector no está en este navegador';
