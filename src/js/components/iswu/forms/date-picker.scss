@@ -8,9 +8,6 @@
 }
 
 :host {
-  --iswc-datepicker-border: var(--iswc-border);
-  --iswc-datepicker-bg: var(--iswc-bg-elev);
-  --iswc-datepicker-radius: var(--iswc-radius);
   /* Separación entre las celdas de día: la banda del rango la cruza. */
   --iswc-dp-gap: 0.15em;
   /* Alto de la banda del rango y radio de sus extremos. */
@@ -25,9 +22,11 @@
     --iswc-dp-cols: repeat(7, 1fr);
     width: min(18.5em, 100%);
     padding: 0.85em;
-    background: var(--iswc-datepicker-bg);
-    border: 1px solid var(--iswc-datepicker-border);
-    border-radius: var(--iswc-datepicker-radius);
+    /* Los alias se resuelven en el punto de uso (no en :host): en :host se
+     * congelarían con la página, que en panda está invertida. */
+    background: var(--iswc-datepicker-bg, var(--iswc-bg-elev));
+    border: 1px solid var(--iswc-datepicker-border, var(--iswc-border));
+    border-radius: var(--iswc-datepicker-radius, var(--iswc-radius));
     box-shadow: var(--iswc-shadow);
   }
 
@@ -122,7 +121,7 @@
     font-size: 0.7em;
     font-variant-numeric: tabular-nums;
     color: var(--iswc-text-dim);
-    border-inline-end: 1px solid var(--iswc-datepicker-border);
+    border-inline-end: 1px solid var(--iswc-datepicker-border, var(--iswc-border));
     margin-inline-end: 0.15em;
   }
 
@@ -149,8 +148,9 @@
     /* Días del mes vecino: presentes para no romper la retícula, atenuados para
      * que el mes en curso siga leyéndose de un vistazo. */
     &[data-outside] {
-      color: var(--iswc-text-dim);
-      opacity: 0.65;
+      /* Se pueden elegir, así que no les exime el contraste: letra suave pero
+       * legible (AA), sin bajar la opacidad de todo el texto. */
+      color: var(--iswc-text-soft);
     }
 
     &[data-today] {
@@ -280,6 +280,15 @@
 /* Sin marco: para meter varios calendarios dentro de una sola tarjeta. */
 :host([frameless]) {
 .base { width: auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
+}
+
+/* El panel CON MARCO es PAPEL: en panda la página está invertida y el papel
+ * restaura el tema, de modo que fondo y letra del panel siguen de acuerdo.
+ * El variante sin marco (dentro del date-range-picker o del date-input) NO
+ * pinta fondo: hereda la letra del panel que lo contiene. */
+:host(:not([frameless])) .base {
+  @include papel;
+  color: var(--iswc-text);
 }
 
 /* Sin barra de navegacion: ni flechas ni selects de mes y ano (el encabezado lo
