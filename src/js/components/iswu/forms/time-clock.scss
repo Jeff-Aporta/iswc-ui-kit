@@ -10,7 +10,6 @@
 :host {
   --iswc-clock-size: 14em;
   --iswc-clock-height: 14em;
-  --iswc-clock-face: var(--iswc-control-bg);
   display: inline-block;
   font-family: var(--iswc-sans, inherit);
   color: var(--iswc-text, inherit);
@@ -35,7 +34,8 @@
     &:hover { background: var(--iswc-control-bg-hover); }
 
     &[data-active] {
-      color: var(--iswc-accent);
+      /* Letra de color: la deriva el nucleo segun la superficie de debajo. */
+      color: var(--iswc-brand-text);
       font-weight: 600;
     }
   }
@@ -92,7 +92,9 @@
     position: relative;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--iswc-clock-face);
+    /* La cara del disco se resuelve AQUI (dentro del papel), no en :host: en :host
+     * el alias se congelaria con la pagina (y en panda la pagina esta invertida). */
+    background: var(--iswc-clock-face, var(--iswc-control-bg));
     touch-action: none;
     cursor: pointer;
 
@@ -153,7 +155,10 @@
 
     &[data-disabled] {
       .lbl {
-        opacity: 0.3;
+        /* Numero que no se puede elegir: letra atenuada pero LEGIBLE (>= AA).
+         * Antes era opacidad 0.3 sobre la letra del disco: el resultado no
+         * llegaba a 4.5:1 y la auditoria lo senalaba. */
+        color: var(--iswc-text-dim);
       }
     }
   }
