@@ -74,10 +74,14 @@ export default definirPruebas([
     nombre: 'W-TV-02 la base de datos del navegador recuerda el cambio',
     categoria: 'what',
     async correr({ expect }) {
-      // El guardado del motor es asincrono (`#guardar` no se espera): se le da un respiro antes de recargar.
-      await pagina!.waitForTimeout(800);
+      await pagina!.waitForTimeout(500);
       await pagina!.reload({ waitUntil: 'load' });
       await esperarArbol();
+      // El arbol nace del HTML del autor y el motor pinta lo guardado un poco despues: se espera a que lo guardado llegue.
+      await pagina!.waitForFunction(() => {
+        const arbol = document.querySelector('iswc-tree-view')?.shadowRoot?.querySelector('iswc-tree');
+        return arbol?.querySelector('iswc-tree-item#m1')?.parentElement?.getAttribute('id') === 'barra';
+      }, null, { timeout: 10_000 }).catch(() => null);
       const estadoTras = await estado();
       expect('la mesa 1 sigue en la barra tras recargar', estadoTras['m1']?.padre === 'barra', `padre: ${estadoTras['m1']?.padre}`);
       expect('la mesa 1 sigue ocupada tras recargar', estadoTras['m1']?.estado === 'ocupada', `estado: ${estadoTras['m1']?.estado}`);
@@ -90,6 +94,8 @@ export default definirPruebas([
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await esperarArbol();
+    // El motor guarda el arbol del autor tras pintarlo: se espera a que termine antes de arrastrar (si no, ese guardado pisa el arrastre).
+    await pagina.waitForTimeout(2500);
   },
   despues: async () => {
     await navegador?.close().catch(() => {});
