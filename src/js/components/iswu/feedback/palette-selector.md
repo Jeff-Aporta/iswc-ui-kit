@@ -133,6 +133,10 @@ lista solo, sin configurar nada:
   se puede llamar a `registrarPaletas` directo. El selector escucha las altas
   (`escucharPaletas`) y se redibuja; si `<html>` ya apuntaba a una de ellas, la
   sigue. Con `palettes` propio hace falta `con-plugins` para sumarlas.
+- **Configuración única.** El catálogo (kit + plugins), la paleta por defecto y la elección
+  guardada viven en un solo singleton (`styles/palette-registry`, estado en `globalThis`),
+  compartido por todos los bundles. La elección de una paleta de plugin que aún no se registró
+  no se borra: se restaura al registrarse. Ficha: `paletas-cfg.md` del núcleo.
 - **Grupo** (`family`). Cada paleta va en el grupo de su `family`. Si es una
   familia del kit (`rojos`, `verdes`, `azules`…) se mezcla con esas y toma su
   etiqueta; cualquier otro texto abre un grupo propio con ese texto de título
