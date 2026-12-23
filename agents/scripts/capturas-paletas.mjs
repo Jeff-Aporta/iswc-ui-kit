@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'fs';
-const OUT='capturas/paletas'; mkdirSync(OUT,{recursive:true});
+const OUT='agents/evidencias/paletas'; mkdirSync(OUT,{recursive:true});
 const b = await chromium.launch({headless:true}); const p = await b.newPage({viewport:{width:720,height:420}});
 const errs=[]; p.on('pageerror', e => errs.push(e.message.slice(0,200)));
 await p.goto('http://127.0.0.1:8861/view/segment-picker/index.html', {waitUntil:'load'});
