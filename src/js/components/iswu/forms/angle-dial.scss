@@ -44,7 +44,7 @@
   margin: calc(var(--iswc-angle-dial-handle) / -2);
   border-radius: 50%;
   background: var(--iswc-brand, var(--iswc-accent));
-  border: 2px solid var(--iswc-bg, #fff);
+  border: 2px solid var(--iswc-bg);
   box-sizing: border-box;
   transform: rotate(var(--iswc-angle-dial-angle)) translateY(calc(var(--iswc-angle-dial-size) / -2 + var(--iswc-angle-dial-ring) / 2));
 }
