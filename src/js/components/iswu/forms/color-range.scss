@@ -38,10 +38,10 @@
   block-size: var(--iswc-color-range-thumb);
   margin: calc(var(--iswc-color-range-thumb) / -2);
   border-radius: 50%;
-  background: var(--iswc-bg, #fff);
+  background: var(--iswc-bg);
   border: 2px solid var(--iswc-brand, var(--iswc-accent));
   box-sizing: border-box;
-  box-shadow: 0 0 0 1px var(--iswc-bg, #fff);
+  box-shadow: 0 0 0 1px var(--iswc-bg);
 }
 
 .range:focus-visible { outline: 2px solid var(--iswc-focus, var(--iswc-accent)); }
