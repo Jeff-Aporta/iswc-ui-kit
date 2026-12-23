@@ -23,6 +23,7 @@ Respuesta: avisos, estados vacios, progreso y confirmaciones.
 | `iswc-stream-bubble` | Stream Bubble | [stream-bubble.md](stream-bubble.md) |
 | `iswc-status-pill` | Status Pill | [status-pill.md](status-pill.md) |
 | `iswc-empty-state` | Empty State | [empty-state.md](empty-state.md) |
+| `iswc-palette-adjust` | Palette Adjust | [palette-adjust.md](palette-adjust.md) |
 | `iswc-palette-selector` | Palette Selector | [palette-selector.md](palette-selector.md) |
 <!-- /generado:componentes -->
 

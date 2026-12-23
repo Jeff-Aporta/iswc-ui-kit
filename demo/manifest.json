@@ -68,6 +68,10 @@
     "file": "../src/js/components/iswu/feedback/loading.json?v=1b2553d7"
   },
   {
+    "tag": "iswc-palette-adjust",
+    "file": "../src/js/components/iswu/feedback/palette-adjust.json?v=pal12a"
+  },
+  {
     "tag": "iswc-palette-selector",
     "file": "../src/js/components/iswu/feedback/palette-selector.json?v=90a64250"
   },

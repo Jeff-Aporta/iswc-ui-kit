@@ -1,0 +1,36 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-palette-adjust",
+  "category": "feedback",
+  "title": "&lt;iswc-palette-adjust&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-iswc-palette-adjust",
+  "hasBehavior": true,
+  "events": [
+    {
+      "name": "iswc-adjust-change",
+      "detail": "{ value: string; perfil: Record<string, unknown> }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-adjust-reset",
+      "detail": "{ value: string }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": "Editor del perfil de una paleta con vista previa en vivo.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-palette-adjust value=\"delfin\" h=\"210\" s=\"100%\" b=\"56%\"></iswc-palette-adjust>"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -154,6 +154,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [confirm-modal](src/js/components/iswu/feedback/confirm-modal.md) — tag: iswc-confirm-modal
 - [empty-state](src/js/components/iswu/feedback/empty-state.md) — tag: iswc-empty-state
 - [loading](src/js/components/iswu/feedback/loading.md) — tag: iswc-loading
+- [palette-adjust](src/js/components/iswu/feedback/palette-adjust.md) — tag: iswc-palette-adjust
 - [palette-selector](src/js/components/iswu/feedback/palette-selector.md) — tag: iswc-palette-selector
 - [popconfirm](src/js/components/iswu/feedback/popconfirm.md) — tag: iswc-popconfirm
 - [prefs-clear](src/js/components/iswu/feedback/prefs-clear.md) — tag: iswc-prefs-clear

@@ -5,7 +5,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../../src/js/components/iswu/actions/button.json?v=259d7c60"
+    "file": "../../src/js/components/iswu/actions/button.json?v=9221c9f1"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -66,6 +66,10 @@
   {
     "tag": "iswc-loading",
     "file": "../../src/js/components/iswu/feedback/loading.json?v=0898bc4b"
+  },
+  {
+    "tag": "iswc-palette-adjust",
+    "file": "../../src/js/components/iswu/feedback/palette-adjust.json?v=93b7cc66"
   },
   {
     "tag": "iswc-palette-selector",
@@ -165,11 +169,11 @@
   },
   {
     "tag": "iswc-angle-dial",
-    "file": "../../src/js/components/iswu/forms/angle-dial.json?v=pal11a"
+    "file": "../../src/js/components/iswu/forms/angle-dial.json?v=182d1751"
   },
   {
     "tag": "iswc-color-range",
-    "file": "../../src/js/components/iswu/forms/color-range.json?v=pal11b"
+    "file": "../../src/js/components/iswu/forms/color-range.json?v=6d6e89c7"
   },
   {
     "tag": "iswc-duration-picker",
@@ -589,7 +593,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../../src/js/components/iswm/media/theme-img.json?v=f8619c35"
+    "file": "../../src/js/components/iswm/media/theme-img.json?v=1a4b286a"
   },
   {
     "tag": "iswc-video-playlist",
