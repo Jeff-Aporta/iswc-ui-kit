@@ -127,3 +127,7 @@ export type TreeViewEventos = { 'iswc-tree-view-move': { id: string; etiqueta: s
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type TreeEventos = { 'iswc-tree-toggle': { item: HTMLElement; expanded: boolean }; 'iswc-tree-select': { item: HTMLElement; selected: boolean; selectedItems: HTMLElement[] }; 'iswc-tree-reorder': { item: HTMLElement; parent: HTMLElement | null; order: string[] }; 'iswc-tree-saved': { key: string; order: string[] }; 'iswc-tree-restored': { key: string; order: string[] }; };
+
+/** Modo efectivo de `<iswc-adaptive-menu>`: `pointer` (ratón sin pantalla táctil) o `touch`. */
+export type AdaptiveMenuModo = 'pointer' | 'touch';
+export type AdaptiveMenuEventos = { 'iswc-adaptive-mode': { mode: AdaptiveMenuModo } };

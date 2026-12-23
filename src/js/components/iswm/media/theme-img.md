@@ -56,6 +56,8 @@ import './theme-img.js';
 | `fit` | `contain` \| `cover` | Default `contain`. |
 | `theme` | `dark` \| `light` | Fuerza variante; si falta, lee el contenedor. |
 | `loading` | `eager` \| `lazy` | Como `<img>`. |
+| `srcset` / `sizes` | lista / medida | Variantes por ancho; solo se aplican si ambos temas usan la misma imagen. Se fijan antes que el `src`. |
+| `fetchpriority` | `high` \| `low` \| `auto` | Prioridad de la descarga (la del LCP va `high`). |
 | `ratio` | `16/9` \| `4/3` \| número | Reserva el alto mientras carga donde el alto es automático (figure, carrusel). Sin él se recuerda la proporción de la última carga y, en la primera, se usa `--iswc-theme-img-ratio-carga` (16/9). |
 
 Propiedades camelCase espejo: `srcDark`, `srcLight`, `activeTheme`, `themeContainer`.

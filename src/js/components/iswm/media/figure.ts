@@ -20,6 +20,8 @@ import css from 'iswc:css';
  *   link-label            título/aria del enlace (default «Abrir en una pestaña nueva»)
  *   fit                   contain | cover (default contain)
  *   loading               lazy | eager
+ *   srcset / sizes        variantes por ancho (se pasan a `iswc-theme-img`)
+ *   fetchpriority         high | low | auto (la del LCP va `high`)
  *   ratio                 proporción de la imagen (`16/9`): reserva su alto mientras carga
  *   variant               framed | plain (default framed: borde, fondo y hover)
  *   paper                 booleano: fondo claro fijo bajo la imagen (diagramas con trazo oscuro)
@@ -32,7 +34,7 @@ import css from 'iswc:css';
  */
 
 const LINK_LABEL = 'Abrir en una pestaña nueva';
-const OBSERVED = ['src', 'src-dark', 'src-light', 'alt', 'caption', 'link', 'href', 'link-label', 'fit', 'loading', 'ratio', 'variant', 'paper'] as const;
+const OBSERVED = ['src', 'src-dark', 'src-light', 'alt', 'caption', 'link', 'href', 'link-label', 'fit', 'loading', 'ratio', 'variant', 'paper', 'srcset', 'sizes', 'fetchpriority'] as const;
 
 const TEMPLATE = document.createElement('template');
 TEMPLATE.innerHTML = /* html */ `
@@ -138,13 +140,17 @@ class IswcFigure extends IswcElement {
     const base = this.src;
     const dark = this.srcDark || base;
     const light = this.srcLight || base;
+    // Primero lo que decide CÓMO se carga (loading, prioridad, variantes); luego el src.
+    const loadingPre = this.getAttribute('loading');
+    setStringAttr(this.#img, 'loading', loadingPre === 'lazy' || loadingPre === 'eager' ? loadingPre : null);
+    setStringAttr(this.#img, 'fetchpriority', this.getAttribute('fetchpriority'));
+    setStringAttr(this.#img, 'sizes', this.getAttribute('sizes'));
+    setStringAttr(this.#img, 'srcset', this.getAttribute('srcset'));
     setStringAttr(this.#img, 'src-dark', dark);
     setStringAttr(this.#img, 'src-light', light);
     setStringAttr(this.#img, 'alt', this.alt);
     setStringAttr(this.#img, 'fit', this.fit);
-    const loading = this.getAttribute('loading');
     setStringAttr(this.#img, 'ratio', this.getAttribute('ratio'));
-    setStringAttr(this.#img, 'loading', loading === 'lazy' || loading === 'eager' ? loading : null);
 
     const href = this.linkHref;
     if (href) {

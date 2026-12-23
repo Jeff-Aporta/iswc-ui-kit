@@ -25,6 +25,8 @@ import css from 'iswc:css';
  *   fit                   contain | cover (default contain → CSS var)
  *   theme                 dark | light — forzado; si falta, lee el contenedor
  *   loading               lazy | eager
+ *   srcset / sizes        variantes por ancho (solo si ambos temas usan la misma imagen)
+ *   fetchpriority         high | low | auto (la imagen del LCP va `high`)
  *   ratio                 proporción de la imagen (`16/9`, `4/3`, `1`): reserva su alto mientras
  *                         carga. Sin él, se recuerda la proporción real de la última carga.
  *
@@ -43,7 +45,7 @@ import css from 'iswc:css';
     <img class="img" part="image" alt="" decoding="async" draggable="false" />
   `;
 
-  const OBSERVED = ['src-dark', 'src-light', 'alt', 'shape', 'fit', 'theme', 'loading', 'ratio'];
+  const OBSERVED = ['src-dark', 'src-light', 'alt', 'shape', 'fit', 'theme', 'loading', 'ratio', 'srcset', 'sizes', 'fetchpriority'];
   const VALID_SHAPE = new Set<string>(MEDIA_SHAPE);
   const VALID_FIT = new Set(['contain', 'cover']);
   type Shape = MediaShape;
@@ -174,6 +176,21 @@ import css from 'iswc:css';
         this.setAttribute('data-loading', '');
         this.removeAttribute('data-error');
       }
+      // Antes del src: loading, prioridad y variantes (si no, el navegador pide la grande o la pide ya).
+      const loading = this.getAttribute('loading');
+      if (loading === 'lazy' || loading === 'eager') this.#img.loading = loading;
+      else this.#img.removeAttribute('loading');
+      const prioridad = this.getAttribute('fetchpriority');
+      if (prioridad === 'high' || prioridad === 'low' || prioridad === 'auto') this.#img.setAttribute('fetchpriority', prioridad);
+      else this.#img.removeAttribute('fetchpriority');
+      const srcset = (this.getAttribute('srcset') ?? '').trim();
+      if (srcset && (!dark || !light || dark === light)) {
+        this.#img.sizes = this.getAttribute('sizes') ?? '100vw';
+        this.#img.srcset = srcset;
+      } else {
+        this.#img.removeAttribute('srcset');
+        this.#img.removeAttribute('sizes');
+      }
       // Forzar src: getAttribute vs .src (absoluto) puede no coincidir.
       if (src) this.#img.src = src;
 
@@ -182,9 +199,6 @@ import css from 'iswc:css';
       else this.style.removeProperty('--_ratio');
 
       this.#img.alt = this.alt;
-      const loading = this.getAttribute('loading');
-      if (loading === 'lazy' || loading === 'eager') this.#img.loading = loading;
-      else this.#img.removeAttribute('loading');
     }
   }
 
