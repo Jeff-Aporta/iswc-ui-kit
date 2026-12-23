@@ -135,6 +135,8 @@ const opts = {
     // La página de prueba del documento fiscal (el QR, el folio, el CUFE, los datos del emisor y el botón de imprimir).
     { archivo: 'view/fiscal-document-view/index.html', kit: VISTA_KIT, app: ['iswc-fiscal-document-view', 'iswc-qrcode', MODULO_ARRANQUE] },
     // La página de prueba del selector de audiencia (el grupo, el segmento con su criterio y la audiencia que no incluye a nadie).
+    // La página de prueba de los controles polares y de rango (el dial de ángulo y el rango coloreado).
+    { archivo: 'view/controles-polares/index.html', kit: VISTA_KIT, app: ['iswc-angle-dial', 'iswc-color-range', MODULO_ARRANQUE] },
     { archivo: 'view/segment-picker/index.html', kit: VISTA_KIT, app: ['iswc-segment-picker', MODULO_ARRANQUE] },
     // La página de prueba del historial de documentos (la lista, los filtros por fecha, por tipo y por estado).
     { archivo: 'view/fiscal-document-list/index.html', kit: VISTA_KIT, app: ['iswc-fiscal-document-list', MODULO_ARRANQUE] },

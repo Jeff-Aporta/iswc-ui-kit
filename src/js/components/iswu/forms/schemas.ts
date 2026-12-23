@@ -643,3 +643,9 @@ export type TipsInputEventos = { 'iswc-tips-change': { mode: 'percent' | 'amount
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type YearCalendarEventos = { 'iswc-change': { value: string; year: number } };
+
+/** Eventos de `<iswc-angle-dial>` (HOW-6): `declare static events` en la clase. */
+export type AngleDialEventos = { 'iswc-input': { value: number }; 'iswc-change': { value: number } };
+
+/** Eventos de `<iswc-color-range>` (HOW-6): `declare static events` en la clase. */
+export type ColorRangeEventos = { 'iswc-input': { value: number }; 'iswc-change': { value: number } };

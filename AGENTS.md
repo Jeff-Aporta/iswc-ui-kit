@@ -188,6 +188,8 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [discount-control](src/js/components/iswu/forms/discount-control.md) — tag: iswc-discount-control
 - [doc-editor](src/js/components/iswu/forms/doc-editor.md) — tag: iswc-doc-editor
 - [dropzone](src/js/components/iswu/forms/dropzone.md) — tag: iswc-dropzone
+- [angle-dial](src/js/components/iswu/forms/angle-dial.md) — tag: iswc-angle-dial
+- [color-range](src/js/components/iswu/forms/color-range.md) — tag: iswc-color-range
 - [duration-picker](src/js/components/iswu/forms/duration-picker.md) — tag: iswc-duration-picker
 - [file-input](src/js/components/iswu/forms/file-input.md) — tag: iswc-file-input
 - [full-calendar](src/js/components/iswu/forms/full-calendar.md) — tag: iswc-full-calendar

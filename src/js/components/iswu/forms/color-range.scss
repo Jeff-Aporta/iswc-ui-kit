@@ -1,0 +1,47 @@
+@use 'kit' as *;
+/* iswc-color-range */
+:host {
+  --iswc-color-range-height: 1.4em;
+  --iswc-color-range-thumb: 1.1em;
+  display: block;
+  min-inline-size: 8em;
+  font: inherit;
+  color: var(--iswc-text);
+}
+
+.range {
+  position: relative;
+  block-size: var(--iswc-color-range-height);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  outline-offset: 0.2em;
+}
+
+:host(:state(disabled)) .range { opacity: 0.5; cursor: not-allowed; }
+:host(:state(readonly)) .range { cursor: default; }
+
+.track {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--iswc-color-range-height) / 2);
+  background: var(--iswc-control-bg, var(--iswc-bg-soft));
+  border: 1px solid var(--iswc-control-border, var(--iswc-border));
+  box-sizing: border-box;
+}
+
+.thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--iswc-color-range-pos);
+  inline-size: var(--iswc-color-range-thumb);
+  block-size: var(--iswc-color-range-thumb);
+  margin: calc(var(--iswc-color-range-thumb) / -2);
+  border-radius: 50%;
+  background: var(--iswc-bg, #fff);
+  border: 2px solid var(--iswc-brand, var(--iswc-accent));
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px var(--iswc-bg, #fff);
+}
+
+.range:focus-visible { outline: 2px solid var(--iswc-focus, var(--iswc-accent)); }

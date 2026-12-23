@@ -1,0 +1,59 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-color-range",
+  "category": "forms",
+  "title": "&lt;iswc-color-range&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-iswc-color-range",
+  "hasBehavior": true,
+  "events": [
+    {
+      "name": "iswc-input",
+      "detail": "{ value: number }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-change",
+      "detail": "{ value: number }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": "Control genérico con puntero, tacto y teclado.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-color-range value=\"0\" label=\"Luminosidad\" from=\"#000\" to=\"#fff\" style=\"width:16rem\"></iswc-color-range>"
+          ],
+          "controls": [
+            {
+              "control": "number",
+              "prop": "attr:value",
+              "label": "value",
+              "min": -100,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "control": "number",
+              "prop": "attr:step",
+              "label": "step",
+              "min": 1,
+              "max": 20,
+              "step": 1
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:invert",
+              "label": "invert"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

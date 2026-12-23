@@ -17,6 +17,8 @@ Formularios: campos, selectores, fechas, mascaras y subida de archivos.
 | `iswc-tips-input` | Tips Input | [tips-input.md](tips-input.md) |
 | `iswc-textarea` | Textarea | [textarea.md](textarea.md) |
 | `iswc-slider` | Slider | [slider.md](slider.md) |
+| `iswc-angle-dial` | Angle Dial | [angle-dial.md](angle-dial.md) |
+| `iswc-color-range` | Color Range | [color-range.md](color-range.md) |
 | `iswc-rating` | Rating | [rating.md](rating.md) |
 | `iswc-select` | Select | [select.md](select.md) |
 | `iswc-color-picker` | Color Picker | [color-picker.md](color-picker.md) |
