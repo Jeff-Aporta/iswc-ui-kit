@@ -96,6 +96,16 @@ caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
           // El plugin que trae el grid se llama `iswc-data-kit` (antes `iswc-datos`): se cortan las peticiones
           // de los dos nombres, que es lo que hace CAER el grid (si el patrón no encaja, la caída no ocurre).
           if (caso.gridCaido) await pagina.route(/iswc-(data-kit|datos)[@/]/, (ruta) => ruta.abort());
+          // Los íconos salen del repo (src/assets/iconify), nunca de la API de Iconify: la prueba no depende de un servicio externo.
+          await pagina.route(/^https:\/\/api\.iconify\.design\/([^/]+)\/([^/?]+)\.svg/, async (ruta) => {
+            const [, conjunto, nombre] = ruta.request().url().match(/design\/([^/]+)\/([^/?]+)\.svg/) ?? [];
+            try {
+              const svg = await Deno.readTextFile(new URL(`src/assets/iconify/${conjunto}/${nombre}.svg`, RAIZ));
+              await ruta.fulfill({ status: 200, contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: svg });
+            } catch {
+              await ruta.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: '' });
+            }
+          });
           const fallos: string[] = [];
           pagina.on('pageerror', (e) => fallos.push('pageerror: ' + e.message));
           pagina.on('console', (m) => {
