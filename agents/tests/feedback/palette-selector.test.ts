@@ -4,7 +4,7 @@
 //
 //   W-PAL-01  el componente no importa ni arma la lista del kit (sin PALETTES / paletteSeeds / DEFAULT_PALETTES)
 //   W-PAL-02  sin `palettes` propio la lista es solo la de los plugins (`paletasExternas()`)
-//   W-PAL-03  `src/palettes.json` es un array con las 25 del kit, copia exacta del `palettes.json` del kit al pin
+//   W-PAL-03  `src/palettes.json` = las 25 del kit (copia exacta, mismo orden, al pin) + las propias de `src/palettes-uikit.json`
 //   W-PAL-05  tras el build, `dist/cdn/palettes.json` existe y `plugin.json` trae su hash y no la clave `paletas`
 //   W-PAL-04  la ficha .md dice que no hay paletas quemadas y muestra la entrada declarativa con `paletas`
 import { existsSync, readFileSync } from 'node:fs';
@@ -45,14 +45,16 @@ export default definirPruebas([
     },
   },
   {
-    nombre: 'W-PAL-03 src/palettes.json es un array con las 25 del kit, copia exacta del kit al pin',
+    nombre: 'W-PAL-03 src/palettes.json son las 25 del kit (copia exacta) mas las propias',
     categoria: 'what',
     async correr({ expect }) {
       expect('existe src/palettes.json', existsSync(PALETAS), 'falta src/palettes.json (deno task vendor:paletas)');
       expect('no queda src/palettes/', !existsSync(join(RAIZ, 'src/palettes')), 'sobra la carpeta src/palettes/ del formato viejo');
-      const propias = JSON.parse(readFileSync(PALETAS, 'utf8')) as { value?: string; h?: unknown; s?: unknown; b?: unknown }[];
-      expect('es un array de 25', Array.isArray(propias) && propias.length === 25, `hay ${Array.isArray(propias) ? propias.length : 'un valor que no es array'}`);
-      const malas = propias.filter((p) => typeof p.value !== 'string' || typeof p.h !== 'number' || typeof p.s !== 'string' || typeof p.b !== 'string');
+      const todas = JSON.parse(readFileSync(PALETAS, 'utf8')) as { value?: string; h?: unknown; s?: unknown; b?: unknown }[];
+      const suyas = JSON.parse(readFileSync(join(RAIZ, 'src/palettes-uikit.json'), 'utf8')) as unknown[];
+      expect('es un array de 25 + las propias', Array.isArray(todas) && todas.length === 25 + suyas.length, `hay ${Array.isArray(todas) ? todas.length : 'un valor que no es array'}`);
+      const propias = Array.isArray(todas) ? todas.slice(0, 25) : todas;
+      const malas = todas.filter((p) => typeof p.value !== 'string' || typeof p.h !== 'number' || typeof p.s !== 'string' || typeof p.b !== 'string');
       expect('value y semillas h/s/b', malas.length === 0, `mal formadas: ${malas.map((p) => p.value).join(', ')}`);
       expect('delfin está', propias.some((p) => p.value === 'delfin'), 'falta delfin');
       const sha = pinDelKit();

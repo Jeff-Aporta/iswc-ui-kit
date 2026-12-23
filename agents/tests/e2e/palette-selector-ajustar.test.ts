@@ -113,7 +113,7 @@ export default definirPruebas([
       await p.reload({ waitUntil: 'load' });
       await esperarSelector(p);
       await p.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
-      await p.waitForTimeout(300);
+      await p.waitForSelector('style[data-iswc-perfil-usuario]', { state: 'attached', timeout: 8000 }).catch(() => null);
       expect('tras recargar el ajuste sigue aplicado', await p.evaluate(() => !!document.head.querySelector('style[data-iswc-perfil-usuario]')), 'sin la hoja del ajuste');
       await abrirAjustar(p);
       await p.evaluate(() => {
