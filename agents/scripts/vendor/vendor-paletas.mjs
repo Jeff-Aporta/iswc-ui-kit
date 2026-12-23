@@ -1,7 +1,8 @@
 // @contexto INDICE.md · agents/skills/README.md
 // vendor-paletas.mjs — publica las 25 paletas del kit como paletas de ESTE plugin: trae `src/styles/palettes.json`
 // del kit AL PIN de deno.json y las escribe, en el orden del kit, en `src/palettes.json` (un array; copia exacta: el
-// registro del kit solo acepta republicar una paleta suya con sus mismas semillas). `construirApp` lo copia a
+// registro del kit solo acepta republicar una paleta suya con sus mismas semillas) y a continuación las propias de
+// `src/palettes-uikit.json`. `construirApp` lo copia a
 // `dist/cdn/palettes.json` (con su hash en `plugin.json → hashes`); la página elige cuáles registra en su entrada
 // declarativa (`"paletas": [...]`).
 // `deno task vendor:paletas` (corre dentro de `deno task build`).
@@ -42,7 +43,12 @@ async function paletasDelKit(sha) {
 const sha = pinDelKit();
 const paletas = await paletasDelKit(sha);
 if (!Array.isArray(paletas) || !paletas.length) throw new Error('vendor-paletas: palettes.json del kit vacío');
-writeFileSync(join(raiz, 'src', 'palettes.json'), `${JSON.stringify(paletas, null, 2)}\n`);
+// Las paletas PROPIAS del plugin (prefijo `uikit-`, con su `init` y sus variantes) van tras las 25 del kit.
+let propias = [];
+try {
+  propias = JSON.parse(readFileSync(join(raiz, 'src', 'palettes-uikit.json'), 'utf8'));
+} catch { /* sin paletas propias */ }
+writeFileSync(join(raiz, 'src', 'palettes.json'), `${JSON.stringify([...paletas, ...propias], null, 2)}\n`);
 // Sin restos del formato viejo (un archivo por paleta).
 rmSync(join(raiz, 'src', 'palettes'), { recursive: true, force: true });
-console.log(`vendor-paletas: ${paletas.length} paletas del kit @${sha.slice(0, 8)} → src/palettes.json`);
+console.log(`vendor-paletas: ${paletas.length} paletas del kit @${sha.slice(0, 8)} + ${propias.length} propias → src/palettes.json`);
