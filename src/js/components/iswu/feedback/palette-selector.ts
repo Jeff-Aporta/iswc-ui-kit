@@ -12,7 +12,7 @@ import css from 'iswc:css';
  *
  * Selector de paletas + interruptor Panda. NO trae paletas propias: lista las
  * que registran los plugins declarados (`iswcLoader.cargarPlugin` /
- * `cargarDeclarativos`, cada uno con sus `palettes/<nombre>.json`). Cada opción
+ * `cargarDeclarativos`, cada uno con su `palettes.json`). Cada opción
  * muestra la identidad de la paleta (fondo, papel, main, contraste y texto en
  * el tema activo), su nombre y su origen/ánimo; las opciones van agrupadas por
  * familia de tono y se filtran con el buscador.

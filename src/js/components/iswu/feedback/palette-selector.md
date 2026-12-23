@@ -127,8 +127,8 @@ del main, tono del contraste, `tint`, `fontTint`); el CSS deriva todo lo demás.
 Las paletas de otras apps llegan por el sistema de plugins y el selector las
 lista solo, sin configurar nada:
 
-- **Alta.** `iswcLoader.cargarPlugin({ usuario, repo, sha, tipo: 'paletas' })`
-  baja `palettes/<nombre>.json` de cada entrada de `plugin.json → paletas` y las
+- **Alta.** `iswcLoader.cargarPlugin({ usuario, repo, sha, paletas: ["*"] })`
+  baja el `palettes.json` del plugin (un solo archivo junto a `plugin.json`) y las
   pasa a `registrarPaletas(origen, lista)` (`styles/palette-registry`). También
   se puede llamar a `registrarPaletas` directo. El selector escucha las altas
   (`escucharPaletas`) y se redibuja; si `<html>` ya apuntaba a una de ellas, la
