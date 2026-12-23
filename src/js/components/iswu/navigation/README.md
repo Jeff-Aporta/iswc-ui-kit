@@ -7,6 +7,7 @@ Navegacion: menus, migas, pestañas, paginacion y arboles.
 <!-- generado:componentes -->
 | Tag | Título | Documento |
 |---|---|---|
+| `iswc-adaptive-menu` | Adaptive Menu | [adaptive-menu.md](adaptive-menu.md) |
 | `iswc-breadcrumb` | Breadcrumb | [breadcrumb.md](breadcrumb.md) |
 | `iswc-breadcrumb-item` | Breadcrumb Item | [breadcrumb-item.md](breadcrumb-item.md) |
 | `iswc-app-nav` | App Nav | [app-nav.md](app-nav.md) |

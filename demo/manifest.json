@@ -448,6 +448,10 @@
     "file": "../src/js/components/iswu/navigation/scroller.json?v=0d1d4f6e"
   },
   {
+    "tag": "iswc-adaptive-menu",
+    "file": "../src/js/components/iswu/navigation/adaptive-menu.json?v=d0d00559"
+  },
+  {
     "tag": "iswc-stepper",
     "file": "../src/js/components/iswu/navigation/stepper.json?v=cb885871"
   },

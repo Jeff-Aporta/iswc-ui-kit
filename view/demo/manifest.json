@@ -69,7 +69,7 @@
   },
   {
     "tag": "iswc-palette-adjust",
-    "file": "../../src/js/components/iswu/feedback/palette-adjust.json?v=93b7cc66"
+    "file": "../../src/js/components/iswu/feedback/palette-adjust.json?v=61c3234d"
   },
   {
     "tag": "iswc-palette-selector",
@@ -446,6 +446,10 @@
   {
     "tag": "iswc-scroller",
     "file": "../../src/js/components/iswu/navigation/scroller.json?v=0d1d4f6e"
+  },
+  {
+    "tag": "iswc-adaptive-menu",
+    "file": "../../src/js/components/iswu/navigation/adaptive-menu.json?v=d0d00559"
   },
   {
     "tag": "iswc-stepper",
