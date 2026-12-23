@@ -164,6 +164,14 @@
     "file": "../../src/js/components/iswu/forms/dropzone.json?v=91775ce2"
   },
   {
+    "tag": "iswc-angle-dial",
+    "file": "../../src/js/components/iswu/forms/angle-dial.json?v=pal11a"
+  },
+  {
+    "tag": "iswc-color-range",
+    "file": "../../src/js/components/iswu/forms/color-range.json?v=pal11b"
+  },
+  {
     "tag": "iswc-duration-picker",
     "file": "../../src/js/components/iswu/forms/duration-picker.json?v=4d8fb996"
   },
