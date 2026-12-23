@@ -17,7 +17,21 @@ export type LineaCarrito = { /** Identificador estable de la línea (la lista lo
 export type TotalesCarrito = { /** La suma de las líneas, antes de los descuentos. */ subtotal: number; /** La suma de los descuentos de las líneas. */ descuento: number; /** Lo que hay que cobrar (el subtotal menos el descuento). */ total: number; /** Las unidades que hay en el carrito. */ articulos: number; /** Cuántas líneas tiene el carrito. */ lineas: number; };
 
 /** Por qué cambió el carrito (lo dice el evento). */
-export type AccionCarrito = | 'carga' | 'anadida' | 'cantidad' | 'nota' | 'descuento' | 'eliminada' | 'limpiado';
+export type AccionCarrito = | 'carga' | 'anadida' | 'cantidad' | 'nota' | 'descuento' | 'eliminada' | 'limpiado' | 'remota';
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type CartEventos = { /** El carrito cambió (una línea, su cantidad, su nota o los totales). */ 'iswc-cart-change': { lineas: LineaCarrito[]; totales: TotalesCarrito; accion: AccionCarrito }; };
+
+/** El contrato mínimo del controller de cliente del carrito de DER (listar, insertar, actualizar, eliminar y, si hay tiempo real, suscribir). */
+export type ConectorCarrito = {
+  /** Las líneas que hay ahora en el servidor. */
+  listar: () => Promise<LineaCarrito[]>;
+  /** Crea una línea. */
+  insertar: (linea: LineaCarrito) => Promise<unknown>;
+  /** Cambia una línea. */
+  actualizar: (id: string, linea: LineaCarrito) => Promise<unknown>;
+  /** Quita una línea. */
+  eliminar: (id: string) => Promise<unknown>;
+  /** Tiempo real: avisa con las líneas completas cada vez que otro cliente cambia el carrito; devuelve la baja. */
+  suscribir?: (alCambiar: (lineas: LineaCarrito[]) => void) => () => void;
+};

@@ -197,6 +197,49 @@ export default definirPruebas([
       expect('el carrito vacio avisa', vacio.oculto === false && vacio.aviso.length > 0, `aviso="${vacio.aviso}"`);
     },
   },
+  {
+    nombre: 'W-CT-10 conectado a DER: carga las lineas del servidor, escribe los cambios y recibe los del tiempo real',
+    categoria: 'what',
+    async correr({ expect }) {
+      const r = await pagina!.evaluate(async () => {
+        type L = { id: string; nombre: string; precio: number; cantidad: number };
+        let servidor: L[] = [{ id: 's1', nombre: 'Cafe', precio: 5000, cantidad: 1 }];
+        const llamadas: string[] = [];
+        let empujar: ((l: L[]) => void) | null = null;
+        const conector = {
+          listar: async () => servidor.map((l) => ({ ...l })),
+          insertar: async (l: L) => { llamadas.push('insertar:' + l.id); servidor = [...servidor, { ...l }]; },
+          actualizar: async (id: string, l: L) => { llamadas.push('actualizar:' + id); servidor = servidor.map((x) => (x.id === id ? { ...l } : x)); },
+          eliminar: async (id: string) => { llamadas.push('eliminar:' + id); servidor = servidor.filter((x) => x.id !== id); },
+          suscribir: (cb: (l: L[]) => void) => { empujar = cb; return () => { empujar = null; }; },
+        };
+        const carrito = document.createElement('iswc-cart') as HTMLElement & { conectar: (c: unknown) => Promise<void>; setCantidad: (id: string, n: number) => Promise<void>; anadir: (l: unknown) => unknown; quitar: (id: string) => Promise<void>; totales: { total: number }; lineasDelCarrito: L[]; actualizacionCompleta: Promise<boolean>; conectado: boolean };
+        carrito.setAttribute('base', '');
+        document.body.append(carrito);
+        const acciones: string[] = [];
+        carrito.addEventListener('iswc-cart-change', (e) => acciones.push((e as CustomEvent).detail.accion));
+        await carrito.conectar(conector);
+        const cargadas = carrito.lineasDelCarrito.length;
+        await carrito.setCantidad('s1', 3);
+        carrito.anadir({ id: 's2', nombre: 'Pan', precio: 2000 });
+        await new Promise((ok) => setTimeout(ok, 50));
+        const totalLocal = carrito.totales.total;
+        const enServidor = servidor.map((x) => x.id + 'x' + x.cantidad).join(',');
+        empujar!([{ id: 's9', nombre: 'Te', precio: 1000, cantidad: 2 }]);
+        await carrito.actualizacionCompleta;
+        const tras = carrito.lineasDelCarrito.map((l) => l.id).join(',');
+        const total = carrito.totales.total;
+        const conectado = carrito.conectado;
+        carrito.remove();
+        return { cargadas, totalLocal, enServidor, llamadas, tras, total, acciones, conectado, bajaHecha: empujar === null };
+      });
+      expect('cargo la linea del servidor y esta conectado', r.cargadas === 1 && r.conectado, JSON.stringify(r));
+      expect('el total sale de las lineas (3x5000 + 2000)', r.totalLocal === 17000, String(r.totalLocal));
+      expect('los cambios llegaron al servidor', r.enServidor === 's1x3,s2x1' && r.llamadas.includes('actualizar:s1') && r.llamadas.includes('insertar:s2'), JSON.stringify(r.llamadas));
+      expect('el tiempo real reemplaza las lineas y avisa', r.tras === 's9' && r.total === 2000 && r.acciones.includes('remota'), JSON.stringify(r));
+      expect('al salir del DOM se da de baja', r.bajaHecha, JSON.stringify(r));
+    },
+  },
 ], {
   antes: async () => {
     navegador = await chromium.launch({ headless: true });
