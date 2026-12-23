@@ -1,0 +1,312 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-adaptive-menu",
+  "category": "navigation",
+  "title": "&lt;iswc-adaptive-menu&gt;",
+  "titleHtml": false,
+  "description": "Menú de navegación que se adapta al tipo de puntero: con ratón, los enlaces que no caben pasan al desplegable «Más ▾»; con pantalla táctil, la fila se desplaza con el dedo.",
+  "storageKey": "docs-iswc-adaptive-menu",
+  "events": [
+    {
+      "name": "iswc-adaptive-mode",
+      "detail": "{ mode: AdaptiveMenuModo }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "uso",
+      "title": "Uso",
+      "lede": [
+        "El menú decide por el TIPO DE PUNTERO, no por el ancho de la ventana.",
+        "Con ratón, los enlaces que no caben pasan al desplegable «Más ▾»;",
+        "con pantalla táctil, la fila se desplaza con el dedo."
+      ],
+      "blocks": [
+        {
+          "kind": "demo",
+          "target": "#menu",
+          "html": [
+            "<iswc-adaptive-menu id=\"menu\" label=\"Principal\">",
+            "            <a href=\"#inicio\">Inicio</a>",
+            "            <a href=\"#catalogo\">Catálogo</a>",
+            "            <a href=\"#pedidos\">Pedidos</a>",
+            "            <a href=\"#clientes\">Clientes</a>",
+            "            <a href=\"#facturas\">Facturas</a>",
+            "            <a href=\"#reportes\">Reportes</a>",
+            "            <a href=\"#ajustes\">Ajustes</a>",
+            "            <a href=\"#ayuda\">Ayuda</a>",
+            "            <a href=\"#novedades\">Novedades</a>",
+            "            <a href=\"#soporte\">Soporte</a>",
+            "            <a href=\"#legal\">Legal</a>",
+            "            <a href=\"#contacto\">Contacto</a>",
+            "          </iswc-adaptive-menu>"
+          ],
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:mode",
+              "label": "mode",
+              "options": [
+                "auto",
+                "pointer",
+                "touch"
+              ]
+            },
+            {
+              "control": "text",
+              "prop": "attr:label",
+              "label": "label"
+            },
+            {
+              "control": "text",
+              "prop": "attr:more-label",
+              "label": "more-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teclado",
+      "title": "Teclado",
+      "lede": "En el botón «Más»: `Enter`, `Espacio` o `ArrowDown` abren el desplegable y enfocan el primer elemento; `ArrowUp` abre y enfoca el último. Dentro del desplegable, `ArrowDown` y `ArrowUp` mueven el foco, `Home` va al primero y `End` al último. `Escape` cierra el desplegable y devuelve el foco al botón «Más».",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<ul><li><code>Enter</code> / <code>Espacio</code> / <code>ArrowDown</code>: abrir y enfocar el primero.</li><li><code>ArrowUp</code>: abrir y enfocar el último.</li><li><code>ArrowDown</code> / <code>ArrowUp</code>: mover el foco dentro de «Más».</li><li><code>Home</code> / <code>End</code>: primer y último elemento.</li><li><code>Escape</code>: cerrar y devolver el foco al botón «Más».</li><li><code>Tab</code>: cerrar el desplegable.</li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "referencia",
+      "title": "Referencia",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<h3><code class=\"code\">&lt;iswc-adaptive-menu&gt;</code></h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Atributo",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>label</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Texto accesible del <code>nav</code>. Por defecto «Navegación»."
+            ],
+            [
+              "<code>more-label</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "Texto del botón «Más». Por defecto «Más»."
+            ],
+            [
+              "<code>mode</code> <span class=\"iswc-default-marker\" aria-hidden=\"true\">★</span>",
+              "<code>auto</code> (defecto), <code>pointer</code> o <code>touch</code>."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Propiedades</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Propiedad",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>modoActual</code>",
+              "Modo efectivo ya decidido: <code>pointer</code> o <code>touch</code>."
+            ],
+            [
+              "<code>items</code>",
+              "Los hijos directos del host, estén en la fila o dentro de «Más»."
+            ],
+            [
+              "<code>desbordados</code>",
+              "Los elementos que están ahora dentro de «Más»."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Slots</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Slot",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "(default)",
+              "Los enlaces o botones del menú."
+            ],
+            [
+              "<code>mas</code>",
+              "Lo usa el propio componente; no asignarlo a mano."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Eventos</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Evento",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>iswc-adaptive-mode</code>",
+              "El modo efectivo se decide o cambia. <code>detail.mode</code>."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>CSS parts</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Part",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>base</code>",
+              "El <code>nav</code> que envuelve la fila y el desplegable."
+            ],
+            [
+              "<code>list</code>",
+              "La fila de la lista; se desplaza con el dedo en modo táctil."
+            ],
+            [
+              "<code>more</code>",
+              "El contenedor del desplegable «Más»."
+            ],
+            [
+              "<code>more-button</code>",
+              "El botón que abre y cierra «Más»."
+            ],
+            [
+              "<code>menu</code>",
+              "El panel desplegable con los elementos que no caben."
+            ]
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<h3>Custom states</h3>"
+        },
+        {
+          "kind": "table",
+          "columns": [
+            "Estado",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "<code>pointer</code>",
+              "El modo efectivo es <code>pointer</code>."
+            ],
+            [
+              "<code>touch</code>",
+              "El modo efectivo es <code>touch</code>."
+            ],
+            [
+              "<code>overflowing</code>",
+              "Hay elementos que no caben y se han movido a «Más»."
+            ],
+            [
+              "<code>open</code>",
+              "El desplegable «Más» está abierto."
+            ],
+            [
+              "<code>more-active</code>",
+              "Algún elemento dentro de «Más» está marcado como actual."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": [
+          "Menú de navegación que se adapta al TIPO DE PUNTERO del dispositivo, no al ancho de la ventana:",
+          "con ratón muestra una fila de enlaces y lleva los que no caben al desplegable «Más ▾»;"
+        ]
+      },
+      "atributos": {
+        "table": [
+          {
+            "name": "<code>label</code>",
+            "type": "string",
+            "default": "(texto accesible)",
+            "desc": "Texto accesible del nav; por defecto «Navegación»."
+          },
+          {
+            "name": "<code>more-label</code>",
+            "type": "string",
+            "default": "(texto del botón)",
+            "desc": "Texto del botón «Más»; por defecto «Más»."
+          },
+          {
+            "name": "<code>mode</code>",
+            "type": "auto | pointer | touch",
+            "default": "auto",
+            "desc": "auto decide por el tipo de puntero; pointer fuerza la fila con desplegable; touch fuerza la fila desplazable."
+          }
+        ]
+      },
+      "eventos": {
+        "table": [
+          {
+            "evento": "<code>iswc-adaptive-mode</code>",
+            "cuando": "El modo efectivo se decide o cambia. <code>detail.mode</code>."
+          }
+        ]
+      },
+      "slots": {
+        "table": [
+          {
+            "slot": "(default)",
+            "desc": "Los enlaces o botones del menú."
+          },
+          {
+            "slot": "<code>mas</code>",
+            "desc": "Lo usa el propio componente; no asignarlo a mano."
+          }
+        ]
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-adaptive-menu label=\"Principal\" more-label=\"Ver más\">",
+          "  <a href=\"#inicio\">Inicio</a>",
+          "  <a href=\"#catalogo\">Catálogo</a>",
+          "  <a href=\"#pedidos\">Pedidos</a>",
+          "  <a href=\"#clientes\">Clientes</a>",
+          "  <a href=\"#facturas\">Facturas</a>",
+          "  <a href=\"#reportes\">Reportes</a>",
+          "  <a href=\"#ajustes\" aria-current=\"page\">Ajustes</a>",
+          "</iswc-adaptive-menu>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs"
+    ]
+  }
+}

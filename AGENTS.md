@@ -13,27 +13,6 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 - **HTML sin comentarios y con JS/CSS inline mínimo** (regla del autor, 22-dic-2026): ningún HTML fuente lleva `<!-- -->`, ni `/* */` en su `<style>`, ni comentarios en su `<script>`; la documentación va en .md o en comentarios del .ts/.scss. Las anclas del build son elementos (`<template data-iswc="…">`), no comentarios; única excepción: `<!-- iswc:precarga:inicio|fin -->`, que lee el construirApp del pin del kit hasta repinear a un kit con `<template data-iswc>`. La lógica o el estilo de peso (más de ~15 líneas) vive en un componente del kit o en su hoja y el HTML queda declarativo. Lo vigila `html-sin-comentarios.test.ts`.
 
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
-<!-- catalogo-ecosistema:inicio -->
-## Catálogo del ecosistema: reutilizar por plugin, nunca redefinir
-
-Antes de crear **cualquier** componente, búscalo en el catálogo de TODO el ecosistema:
-[references/ecosistema.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/references/ecosistema.md). Trae el núcleo `iswc-*`, los plugins del kit (ui-kit, data-kit con los
-diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cdn/plugin.json` (`av-*`, `crm-*`,
-`m2-*`, `coco-*`, `cola-*`…). De cada tag da el repo, el prefijo, el SHA fijado, un resumen, la ficha `.md` y el bloque de carga.
-
-1. **Si ya existe, se reutiliza por el sistema de plugins, con su SHA fijado**: el bloque
-   `<script type="application/json" data-iswc-plugin>{usuario, repo, sha, tipo}</script>` o `iswcLoader.cargarPlugin(...)`.
-   Nunca se copia su código ni se crea un equivalente con otro prefijo (no se crea un `ame-link`, porque ya existe `av-link`).
-2. **Si no cubre el caso nuevo, se adapta en SU repo**: se vuelve genérico y transversal, se publica y las demás apps lo
-   consumen por plugin.
-3. **Crear, cambiar o borrar un componente obliga a actualizar el catálogo.** Lo hace solo el push: `avisar-vps.yml` →
-   `dsh-gh-pull` en el VPS → `agents/scripts/vigilante-plugins.ts` del kit sube el pin al HEAD, actualiza el registro
-   (`agents/scripts/plugins.json`) y regenera el catálogo. Una app nueva con `plugin.json` entra sola en su primer push.
-   A mano, en el kit: `deno task pin-update` y luego `deno task catalogo:ecosistema` (`deno task sync:pins` también lo regenera).
-4. El guardián `agents/tests/gobernanza/catalogo-ecosistema.test.ts` del kit falla si un tag publicado falta en el catálogo
-   o si este trae un SHA viejo. Esta app publica su `plugin.json`: sus tags tienen que estar en el catálogo.
-<!-- catalogo-ecosistema:fin -->
-
 ## Runbooks
 
 - [README](agents/runbooks/README.md) — Los runbooks (el CÓMO)
@@ -70,7 +49,9 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 
 ## Herramientas y scripts
 
+- [README](agents/evidencias/paletas/README.md) — Cada paleta del catálogo publicado (25 del kit + 37 propias) en claro y oscuro, sobre `view/segment-picker`, y las parejas
 - [README](agents/scripts/README.md) — Los scripts (las herramientas)
+- [thumbs](agents/scripts/rendimiento/thumbs.md) — Script de build transversal.
 
 ## Subproyectos
 
@@ -173,10 +154,12 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [fiscal-document-list](src/js/components/iswu/fiscal/fiscal-document-list.md) — tag: iswc-fiscal-document-list
 - [fiscal-document-view](src/js/components/iswu/fiscal/fiscal-document-view.md) — tag: iswc-fiscal-document-view
 - [README](src/js/components/iswu/forms/README.md) — Formularios: campos, selectores, fechas, mascaras y subida de archivos.
+- [angle-dial](src/js/components/iswu/forms/angle-dial.md) — tag: iswc-angle-dial
 - [api-credentials](src/js/components/iswu/forms/api-credentials.md) — tag: iswc-api-credentials
 - [btn-ref](src/js/components/iswu/forms/btn-ref.md) — tag: iswc-btn-ref
 - [checkbox](src/js/components/iswu/forms/checkbox.md) — tag: iswc-checkbox
 - [color-picker](src/js/components/iswu/forms/color-picker.md) — tag: iswc-color-picker
+- [color-range](src/js/components/iswu/forms/color-range.md) — tag: iswc-color-range
 - [combobox](src/js/components/iswu/forms/combobox.md) — tag: iswc-combobox
 - [date-field](src/js/components/iswu/forms/date-field.md) — tag: iswc-date-field
 - [date-input](src/js/components/iswu/forms/date-input.md) — tag: iswc-date-input
@@ -189,8 +172,6 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [discount-control](src/js/components/iswu/forms/discount-control.md) — tag: iswc-discount-control
 - [doc-editor](src/js/components/iswu/forms/doc-editor.md) — tag: iswc-doc-editor
 - [dropzone](src/js/components/iswu/forms/dropzone.md) — tag: iswc-dropzone
-- [angle-dial](src/js/components/iswu/forms/angle-dial.md) — tag: iswc-angle-dial
-- [color-range](src/js/components/iswu/forms/color-range.md) — tag: iswc-color-range
 - [duration-picker](src/js/components/iswu/forms/duration-picker.md) — tag: iswc-duration-picker
 - [file-input](src/js/components/iswu/forms/file-input.md) — tag: iswc-file-input
 - [full-calendar](src/js/components/iswu/forms/full-calendar.md) — tag: iswc-full-calendar
@@ -258,6 +239,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [README](src/js/components/iswu/locales/README.md) — Multi-local: la cadena, sus zonas y sus locales (el selector de local con su jerarquía y el aviso del alcance de los datos).
 - [branch-selector](src/js/components/iswu/locales/branch-selector.md) — tag: iswc-branch-selector
 - [README](src/js/components/iswu/navigation/README.md) — Navegacion: menus, migas, pestañas, paginacion y arboles.
+- [adaptive-menu](src/js/components/iswu/navigation/adaptive-menu.md) — tag: iswc-adaptive-menu
 - [app-nav](src/js/components/iswu/navigation/app-nav.md) — tag: iswc-app-nav
 - [breadcrumb-item](src/js/components/iswu/navigation/breadcrumb-item.md) — tag: iswc-breadcrumb-item
 - [breadcrumb](src/js/components/iswu/navigation/breadcrumb.md) — tag: iswc-breadcrumb
@@ -291,12 +273,14 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [ticket-preview](src/js/components/iswu/ticket/ticket-preview.md) — tag: iswc-ticket-preview
 - [README](src/js/components/iswu/ventas/README.md) — La venta: las órdenes, sus pagos y lo que se puede hacer con una orden ya cobrada.
 - [order-void](src/js/components/iswu/ventas/order-void.md) — tag: iswc-order-void
+- [bundle](src/js/rendimiento/bundle.md) — Módulo transversal de rendimiento sin dependencias externas.
+- [carga-diferida](src/js/rendimiento/carga-diferida.md) — Módulo transversal de rendimiento sin dependencias.
+- [imagen-perezosa](src/js/rendimiento/imagen-perezosa.md) — Módulo transversal de rendimiento sin dependencias.
 - [README](view/estudio/README.md) — Vista autocontenida de la LIB: la página que junta los componentes de medios del plugin para
 
 ## Documentación
 
 - [README](README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
-
 <!-- FIN ÍNDICE GENERADO POR migrar-agents.mjs -->
 
 <!-- INICIO-INDEX-DOCS -->
