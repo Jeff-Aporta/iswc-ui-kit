@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El rendimiento · carga diferida, imagen perezosa y bundle</title>
+<meta name="robots" content="noindex">
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<template data-iswc="precarga:inicio"></template>
+  <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="a095db1a22a16a8ceaa0e77010f886449c66ce33">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-BMYFB22M.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-DVCGMOMG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-E76OLS6O.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-EA7X3LVJ.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-GWWX7Q7F.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-ICCLJIBK.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-II7SFFNL.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-IRBKFLCL.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-KDQWKS4B.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-SCTVKTVS.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-VNNEUB5D.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-WJCOCBZJ.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/app-init.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/position.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-build.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-registry.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader-autoload.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader-plugin-externo.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-perfil.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-3XY53JLS.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-HCKVADZF.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-IGTWFY7Y.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-OCKLAPDV.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-PEWTHFWR.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-S6PPPFPZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WS4V7BI2.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=ennp8h">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=2u0jpr">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=1ajnv3">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=sj41ph">
+<link rel="modulepreload" href="../../dist/cdn/js/rendimiento/bundle.min.mjs?v=zkiox0">
+<link rel="modulepreload" href="../../dist/cdn/js/rendimiento/carga-diferida.min.mjs?v=rfpkrj">
+<link rel="modulepreload" href="../../dist/cdn/js/rendimiento/imagen-perezosa.min.mjs?v=egezhc">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=9ojjdb"></script>
+<template data-iswc="precarga:fin"></template>
+<script type="module">
+  import { porTrozos, ColaDiferida } from '../../dist/cdn/js/rendimiento/carga-diferida.min.mjs?v=rfpkrj';
+  import { atributosImagen, aplicarImagen, srcsetDe } from '../../dist/cdn/js/rendimiento/imagen-perezosa.min.mjs?v=egezhc';
+  import { importarEnReposo } from '../../dist/cdn/js/rendimiento/bundle.min.mjs?v=zkiox0';
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 8000);
+  const registrar = (texto) => {
+    const li = document.createElement('li');
+    li.textContent = texto;
+    document.getElementById('registro').prepend(li);
+  };
+  try {
+    const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-figure');
+    let tareasLargas = 0;
+    let totalLargo = 0;
+    if (typeof PerformanceObserver === 'function') {
+      const observador = new PerformanceObserver((lista) => {
+        for (const tarea of lista.getEntries()) {
+          tareasLargas += 1;
+          totalLargo += tarea.duration;
+        }
+        document.getElementById('tareas').textContent = String(tareasLargas);
+        document.getElementById('duracion').textContent = `${Math.round(totalLargo)} ms`;
+      });
+      observador.observe({ type: 'longtask', buffered: true });
+    }
+    const cola = new ColaDiferida();
+    const tarjetas = Array.from({ length: 200 }, (_v, i) => i);
+    const caja = document.getElementById('tarjetas');
+    const pintar = (indice) => {
+      const article = document.createElement('article');
+      article.className = 'tarjeta';
+      const titulo = document.createElement('h3');
+      titulo.textContent = `Ficha ${indice + 1}`;
+      const texto = document.createElement('p');
+      texto.textContent = `Pintada por trozos, la ${indice + 1} de 200.`;
+      article.append(titulo, texto);
+      caja.append(article);
+    };
+    const t0 = performance.now();
+    await porTrozos(tarjetas, pintar, { presupuesto: 8 });
+    const ms = Math.round(performance.now() - t0);
+    document.getElementById('pintadas').textContent = String(caja.childElementCount);
+    document.getElementById('ms').textContent = `${ms} ms`;
+    registrar(`200 tarjetas pintadas por trozos en ${ms} ms`);
+    const imagenes = document.getElementById('imagenes');
+    const base = '../../src/assets/iconify/mdi/cupcake.svg';
+    for (let i = 0; i < 6; i++) {
+      const img = document.createElement('img');
+      img.alt = `Icono ${i + 1}`;
+      img.width = 48;
+      img.height = 48;
+      aplicarImagen(img, base, { lcp: i === 0, anchos: [] });
+      imagenes.append(img);
+    }
+    document.getElementById('srcset').textContent = srcsetDe('img/foto.webp');
+    registrar('Seis imágenes: la primera es la del LCP (eager, fetchpriority=high)');
+    await cola.agregar(async () => {
+      const modulo = await importarEnReposo(() => import('../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=ennp8h'));
+      document.getElementById('reposo').textContent = modulo ? 'módulo cargado en reposo' : 'módulo vacío';
+      registrar('El módulo de la figura se importó en un rato libre del hilo');
+    }, 'reposo');
+    document.documentElement.dataset.rendimientoReady = '1';
+    listo();
+  } catch (error) {
+    document.getElementById('error').textContent = String(error);
+    listo();
+  } finally {
+    clearTimeout(watchdog);
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5em;
+    display: grid;
+    gap: 1.5em;
+    background: var(--iswc-bg, #0c1118);
+    color: var(--iswc-text, #e2e8f0);
+    font-family: var(--iswc-sans, system-ui, sans-serif);
+  }
+  h1 { font-size: 1.25em; margin: 0; }
+  h2 { font-size: 1em; margin: 0 0 .5em; }
+  h3 { font-size: .875em; margin: 0 0 .25em; }
+  section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+  ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+  #error { color: var(--iswc-danger, #f87171); }
+  .datos { display: flex; flex-wrap: wrap; gap: 1.5em; font-size: .875em; }
+  .datos b { font-size: 1.25em; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: .5em; margin-top: .5em; }
+  .tarjeta { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: .5em; }
+  .tarjeta p { margin: 0; font-size: .75em; opacity: .8; }
+  #imagenes { display: flex; gap: .5em; margin: .5em 0; }
+  code { font-size: .875em; }
+</style>
+  <template data-iswc="pie:estilo:inicio"></template>
+  <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
+  <template data-iswc="pie:estilo:fin"></template>
+</head>
+<body>
+  <header>
+    <h1>El rendimiento: la carga escalonada, la imagen perezosa y el bundle</h1>
+    <p>Tres módulos transversales del kit: el <strong>programador diferido</strong> (el trabajo que no es crítico, después del primer pintado y en ratos libres del hilo), la <strong>imagen perezosa</strong> (la del LCP eager y con prioridad alta; el resto lazy) y las <strong>utilidades de bundle</strong> (precargas y módulos importados en reposo). Esta página pinta 200 tarjetas por trozos y cuenta las tareas largas del navegador.</p>
+  </header>
+
+  <section>
+    <h2>El contador de tareas largas</h2>
+    <div class="datos">
+      <p>Tareas largas: <b id="tareas">0</b></p>
+      <p>Tiempo total: <b id="duracion">0 ms</b></p>
+      <p>Tarjetas pintadas: <b id="pintadas">0</b></p>
+      <p>Pintado en: <b id="ms">0 ms</b></p>
+      <p>En reposo: <b id="reposo">pendiente</b></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Las imágenes (la del LCP, eager; el resto, lazy)</h2>
+    <div id="imagenes"></div>
+    <p>El <code>srcset</code> que calcularía <code>srcsetDe</code> para <code>img/foto.webp</code>:</p>
+    <p><code id="srcset"></code></p>
+    <iswc-figure id="figura" src="../../src/assets/iconify/mdi/cupcake.svg" alt="Icono de la figura" srcset="../../src/assets/iconify/mdi/cupcake.svg 1x" sizes="48px" fetchpriority="high" loading="eager"></iswc-figure>
+  </section>
+
+  <section>
+    <h2>Las 200 tarjetas (pintadas por trozos)</h2>
+    <div id="tarjetas" class="tarjetas"></div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ul id="registro"></ul>
+    <p id="error"></p>
+  </section>
+  <template data-iswc="pie:inicio"></template>
+  <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
+  <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
+  <iswc-theme-toggle scope="root"></iswc-theme-toggle>
+  </footer>
+  <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
+  <template data-iswc="pie:fin"></template>
+</body>
+</html>

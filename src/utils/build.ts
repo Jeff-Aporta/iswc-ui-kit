@@ -164,6 +164,10 @@ const opts = {
     { archivo: 'view/date-range-picker/index.html', kit: [...SHELL_CRITICO], app: ['iswc-date-range-picker', 'iswc-palette-selector', 'iswc-theme-toggle', MODULO_ARRANQUE] },
     // La pagina de prueba de las piezas consolidadas (la paginacion, el progreso y la identidad con sus alias).
     { archivo: 'view/consolidaciones/index.html', kit: [...SHELL_CRITICO], app: ['iswc-pagination', 'iswc-pager', 'iswc-progress-ring', 'iswc-progress-bar', 'iswc-avatar', 'iswc-person', MODULO_ARRANQUE] },
+    // La página de prueba del menú adaptativo (el modo según el tipo de puntero y el desplegable «Más»).
+    { archivo: 'view/adaptive-menu/index.html', kit: VISTA_KIT, app: ['iswc-adaptive-menu', MODULO_ARRANQUE] },
+    // La página de prueba del rendimiento (las 200 tarjetas por trozos, las imágenes perezosas y el import en reposo).
+    { archivo: 'view/rendimiento/index.html', kit: VISTA_KIT, app: ['iswc-figure', 'src/js/rendimiento/carga-diferida.ts', 'src/js/rendimiento/imagen-perezosa.ts', 'src/js/rendimiento/bundle.ts', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo
