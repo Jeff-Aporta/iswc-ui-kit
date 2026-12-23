@@ -12,7 +12,7 @@ await descargarIconos({
   raiz: new URL('../..', import.meta.url),
   // La salida (los SVG) es `src/assets/iconify/`: los assets viven dentro de `src/`.
   salida: 'src/assets',
-  roots: ['index.html', 'src', 'view'],
+  roots: ['index.html', 'src', 'view', 'views'],
   // Ids que el barrido no ve: los pintan los componentes del kit (la galeria y el
   // playground), asi que sin ellos la demo los pide a la API de Iconify (CORS).
   // Ids que el barrido no ve porque los pinta otro repo (las apps y los plugins los piden por su cuenta).
