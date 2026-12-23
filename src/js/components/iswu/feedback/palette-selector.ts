@@ -4,6 +4,7 @@ import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { PALETTE_FAMILIES } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
 import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
+import { clickDeTeclado, debeEnfocarBuscador } from '../../../base/foco-buscador.js';
 import { type Palette, type PaletteCruda, type PaletteSelectorEventos } from './schemas.ts';
 import css from 'iswc:css';
 
@@ -60,6 +61,7 @@ import css from 'iswc:css';
         <span part="label" class="trigger__label"></span>
         <iswc-icon class="trigger__caret" icon="mdi:chevron-down" aria-hidden="true"></iswc-icon>
       </button>
+      <span class="live" part="live" role="status" aria-live="polite" aria-atomic="true"></span>
       <div part="panel" class="panel" hidden>
         <div class="panel__head">
           <input part="search" class="search iswc-focus-ring" type="search" placeholder="Buscar paleta" aria-label="Buscar paleta" autocomplete="off" />
@@ -129,6 +131,7 @@ import css from 'iswc:css';
     #search!: HTMLInputElement;
     #pandaBtn!: HTMLButtonElement;
     #empty!: HTMLElement;
+    #live!: HTMLElement;
     #slotTrigger!: HTMLSlotElement;
     #palettes: Palette[] = [];
     #value = '';
@@ -155,10 +158,12 @@ import css from 'iswc:css';
       this.#pandaBtn = shadow.querySelector<HTMLButtonElement>('.panda')!;
       this.#empty = shadow.querySelector<HTMLElement>('.empty')!;
       this.#slotTrigger = shadow.querySelector<HTMLSlotElement>('slot[name="trigger"]')!;
+      this.#live = shadow.querySelector<HTMLElement>('.live')!;
 
       this.#menu.addEventListener('click', this.#onMenuClick);
       this.#menu.addEventListener('keydown', this.#onMenuKey);
       this.#trigger.addEventListener('click', this.#onTriggerClick);
+      this.#trigger.addEventListener('keydown', this.#onTriggerKey);
       this.#search.addEventListener('input', this.#onSearch);
       this.#search.addEventListener('keydown', this.#onSearchKey);
       this.#pandaBtn.addEventListener('click', this.#onPandaClick);
@@ -546,7 +551,7 @@ import css from 'iswc:css';
       if (notify) emit(this, 'iswc-panda-change', { panda: on, container: target });
     }
 
-    #setOpen(open: boolean): void {
+    #setOpen(open: boolean, conTeclado = false): void {
       this.#panel.hidden = !open;
       this.#trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) {
@@ -557,7 +562,10 @@ import css from 'iswc:css';
         this.#dismiss.attach();
         this.#desplazarActiva();
         const sel = this.#menu.querySelector<HTMLElement>('[aria-selected="true"]');
-        (this.#search.hidden ? sel : this.#search)?.focus?.({ preventScroll: true });
+        // El buscador solo toma el foco con puntero fino o abierto con teclado; en táctil el foco queda en la
+        // opción activa (la lista) y el teclado del celular solo sale si se toca el buscador (`base/foco-buscador.ts`).
+        const aBuscador = !this.#search.hidden && debeEnfocarBuscador(conTeclado);
+        (aBuscador ? this.#search : (sel ?? this.#visibleOptions()[0]))?.focus?.({ preventScroll: true });
       } else {
         removeEventListener('resize', this.#ubicar);
         removeEventListener('scroll', this.#ubicar, true);
@@ -597,7 +605,36 @@ import css from 'iswc:css';
       return [...this.#menu.querySelectorAll<HTMLElement>('[role="option"]')].filter((o) => !o.hidden && !(o.parentElement as HTMLElement).hidden);
     }
 
-    #onTriggerClick = (): void => { this.#setOpen(this.#panel.hidden); };
+    #onTriggerClick = (e: Event): void => { this.#setOpen(this.#panel.hidden, clickDeTeclado(e)); };
+
+    /** Flechas con el panel CERRADO (como un `<select>` nativo): ↓/↑ eligen la paleta siguiente/anterior de la lista
+     *  visible, Home/End la primera/última; sin abrir el panel y sin dar la vuelta en los extremos. */
+    #onTriggerKey = (e: KeyboardEvent): void => {
+      if (!this.#panel.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+      const k = e.key;
+      if (k !== 'ArrowDown' && k !== 'ArrowUp' && k !== 'Home' && k !== 'End') return;
+      e.preventDefault();
+      const opts = this.#visibleOptions();
+      if (!opts.length) return;
+      const vigente = this.#value || this.#scopeTarget().dataset.palette || '';
+      const actual = opts.findIndex((o) => o.dataset.palette === vigente);
+      let i: number;
+      if (k === 'Home') i = 0;
+      else if (k === 'End') i = opts.length - 1;
+      else if (actual < 0) i = k === 'ArrowDown' ? 0 : opts.length - 1;
+      else i = Math.max(0, Math.min(opts.length - 1, actual + (k === 'ArrowDown' ? 1 : -1)));
+      const value = opts[i]!.dataset.palette ?? null;
+      if (!value || value === vigente) return;
+      this.#apply(value);
+      if (this.#onRoot()) guardarAppCfg({ palette: value });
+      this.#anunciar(opts[i]!.querySelector('.option__name')?.textContent || value);
+    };
+
+    /** Anuncia a los lectores de pantalla la paleta elegida con el teclado (región `aria-live="polite"`). */
+    #anunciar(texto: string): void {
+      this.#live.textContent = '';
+      queueMicrotask(() => { this.#live.textContent = texto; });
+    }
 
     #onMenuClick = (e: Event): void => {
       const target = e.target;

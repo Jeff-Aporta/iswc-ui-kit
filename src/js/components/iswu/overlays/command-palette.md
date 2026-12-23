@@ -119,9 +119,9 @@ el.addEventListener('iswc-show', (e) => {
 
 | Método | Uso |
 | --- | --- |
-| `open()` | Método público declarado. |
+| `open(conTeclado?)` | Abre la paleta. Con puntero fino o `conTeclado = true` (el atajo de teclado lo pasa) el buscador toma el foco; en táctil no (el teclado del celular no sale al abrir) y el foco queda en el diálogo, donde ↑/↓ y Enter siguen navegando. Regla única: `src/js/base/foco-buscador.ts`. |
 | `close()` | Método público declarado. |
-| `toggle()` | Método público declarado. |
+| `toggle(conTeclado?)` | Abre o cierra; el atajo `hotkey` la llama con `conTeclado = true`. |
 
 Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en dependencia base.
 

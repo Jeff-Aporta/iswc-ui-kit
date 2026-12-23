@@ -251,9 +251,16 @@ muestras, íconos, interruptor); solo los hairlines usan `1px`. Un
 - Panda inicial: el guardado, si no el atributo `panda` o el `data-panda` del target.
 - Las muestras usan los juegos que realmente pinta el target: papel y texto
   los del tema; el fondo de página, el del tema + Panda (con Panda, el contrario).
-- Teclado: el buscador recibe el foco al abrir; ↓ pasa a la lista, ↑/↓
-  navegan, Enter/Espacio eligen, Escape cierra. Enter en el buscador elige la
-  primera coincidencia.
+- Foco del buscador (regla única del kit, `src/js/base/foco-buscador.ts`): al abrir, el buscador toma el foco SOLO con
+  puntero fino (`matchMedia('(pointer: fine)')`) o si el panel se abrió con el teclado (Enter, Espacio o flecha sobre el
+  trigger). En táctil el foco queda en la opción activa de la lista (las flechas siguen navegando) y el teclado del celular
+  solo sale si la persona toca el buscador. La misma regla (`debeEnfocarBuscador`) la usan todos los paneles del kit con
+  buscador y foco al abrir (`<iswc-command-palette>`).
+- Teclado con el panel abierto: ↓ pasa a la lista, ↑/↓ navegan, Enter/Espacio eligen, Escape cierra. Enter en el buscador
+  elige la primera coincidencia.
+- Teclado con el panel CERRADO (como un `<select>` nativo): con el trigger enfocado, ↓/↑ eligen la paleta siguiente/anterior
+  del orden visible de la lista, la aplican y emiten `iswc-palette-change` sin abrir el panel; en los extremos no dan la
+  vuelta; Home/End van a la primera/última. La elección se anuncia en una región `aria-live="polite"` (`part="live"`).
 - Una paleta ajena al catálogo en el target no se pisa.
 
 ## Dependencias y componentes relacionados

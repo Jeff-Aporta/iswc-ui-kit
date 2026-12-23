@@ -3,6 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
+import { debeEnfocarBuscador } from '../../../base/foco-buscador.js';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { type CommandPaletteEventos } from './schemas.ts';
@@ -131,6 +132,9 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
         this.#search();
       });
       this.#input.addEventListener('keydown', (e) => this.#onKey(e));
+      // Sin foco en el buscador (táctil con teclado físico) las flechas y Enter llegan al diálogo.
+      this.#dialog.tabIndex = -1;
+      this.#dialog.addEventListener('keydown', (e) => { if (e.target === this.#dialog) this.#onKey(e); });
       // <dialog> ya emite `cancel` con Escape (y el UA lo cierra solo):
       // basta sincronizar el estado en vez de interceptar la tecla.
       this.#dialog.addEventListener('cancel', () => this.close());
@@ -176,7 +180,8 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
      *  al orden léxico. `declare`: sin campo de clase, una asignación previa a la mejora del elemento no se pisa. */
     declare ranker?: (query: string, commands: Command[]) => Command[] | Promise<Command[]>;
 
-    open() {
+    /** `conTeclado`: se abrió con el atajo de teclado (el buscador toma el foco aunque el puntero sea táctil). */
+    open(conTeclado = false) {
       if (this.hasAttribute('disabled')) return;
       emit(this, 'iswc-show');
       this.#input.value = '';
@@ -190,7 +195,10 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
       this.setAttribute('open', '');
       this.setAttribute('aria-expanded', 'true');
       this.#input.setAttribute('aria-expanded', 'true');
-      this.#input.focus();
+      // Regla única del kit (`base/foco-buscador.ts`): en táctil el teclado del celular no sale al abrir; el foco
+      // queda en el diálogo (las flechas y Enter siguen navegando) y el buscador lo toma quien lo toca.
+      if (debeEnfocarBuscador(conTeclado === true)) this.#input.focus();
+      else this.#dialog.focus({ preventScroll: true });
       emit(this, 'iswc-after-show');
     }
 
@@ -212,7 +220,7 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
       emit(this, 'iswc-after-hide');
     }
 
-    toggle() { this.#dialog.open ? this.close() : this.open(); }
+    toggle(conTeclado = false) { this.#dialog.open ? this.close() : this.open(conTeclado); }
 
     #readCommands() {
       const script = [...this.children].find(
@@ -237,7 +245,7 @@ type Command = { id: string; title?: string; group?: string; icon?: string; hint
         for (const combo of this.#hotkeyCombos) {
           if (this.#matchesCombo(e, combo)) {
             e.preventDefault();
-            this.toggle();
+            this.toggle(true);
             return;
           }
         }
