@@ -74,6 +74,8 @@ export default definirPruebas([
     nombre: 'W-TV-02 la base de datos del navegador recuerda el cambio',
     categoria: 'what',
     async correr({ expect }) {
+      // El guardado del motor es asincrono (`#guardar` no se espera): se le da un respiro antes de recargar.
+      await pagina!.waitForTimeout(800);
       await pagina!.reload({ waitUntil: 'load' });
       await esperarArbol();
       const estadoTras = await estado();
