@@ -179,7 +179,7 @@ ls src/js/components/iswu/<dominio>/
 - El enlace va en el índice de prueba (`view/index.html`).
 
 **Verifica**: la página se sirve y el componente aparece (`deno task build` inyecta el bloque de precarga
-entre las marcas `<template data-iswc="precarga:inicio"></template>` y `<template data-iswc="precarga:fin"></template>`; NO se edita a mano).
+entre las marcas `<!-- iswc:precarga:inicio -->` y `<!-- iswc:precarga:fin -->`; NO se edita a mano).
 **Si falla**: si el `dist` no está, `deno task build`; si el kit no carga, es la red (Paso 7).
 
 ### Paso 7 — Las pruebas (WHAT) y el gate
@@ -272,7 +272,7 @@ Dos agentes pueden tocar `src/js/kit-tags.ts` (la lista `APP_TAGS` y el mapa `RU
    exactamente las mismas entidades. Si la base del estado la leen desde la página, su motor se abre LA PRIMERA
    VEZ que se lee (después de que el componente ya abrió la suya), no al principio.
 10. **La página de prueba se edita DESPUÉS del build**: el bloque de precarga (el import map, los modulepreload y
-    el registrador) lo escribe `deno task build` entre las marcas `<template data-iswc="precarga:inicio"></template>`; si se edita la
+    el registrador) lo escribe `deno task build` entre las marcas `<!-- iswc:precarga:inicio -->`; si se edita la
     página a mano después, hay que volver a correr el build (si no, el componente no se registra y el
     `whenDefined` se queda esperando: la e2e falla por tiempo de espera, no por el componente).
 

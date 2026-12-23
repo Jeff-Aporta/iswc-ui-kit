@@ -115,7 +115,7 @@ export default definirPruebas([
       const sinPrecarga: string[] = [];
       for (const html of paginas()) {
         const texto = readFileSync(join(RAIZ, html), 'utf8');
-        if (!texto.includes('<template data-iswc="precarga:inicio"></template>')) {
+        if (!texto.includes('<!-- iswc:precarga:inicio -->')) {
           sinMarcas.push(html);
           continue;
         }
