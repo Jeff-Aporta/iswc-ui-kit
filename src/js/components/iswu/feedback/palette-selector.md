@@ -133,6 +133,10 @@ lista solo, sin configurar nada:
   se puede llamar a `registrarPaletas` directo. El selector escucha las altas
   (`escucharPaletas`) y se redibuja; si `<html>` ya apuntaba a una de ellas, la
   sigue. Con `palettes` propio hace falta `con-plugins` para sumarlas.
+- **Variantes y perfil.** Una paleta con `variante: "<base>"` se muestra justo debajo de su base (con `↳`). Al elegir una paleta
+  se aplica su `init` (Panda y perfil de entidades). El botón **Ajustar** abre `<iswc-palette-adjust>`: pestañas Fondo / Tarjetas /
+  Títulos con dial de tono, dial de ángulo, brillo (y saturación) y el trío del color final; vista previa en vivo, guardado por
+  paleta (`iswc:app-cfg`) y «Restablecer a la paleta». Ver [palette-adjust.md](palette-adjust.md).
 - **Configuración única.** El catálogo (kit + plugins), la paleta por defecto y la elección
   guardada viven en un solo singleton (`styles/palette-registry`, estado en `globalThis`),
   compartido por todos los bundles. La elección de una paleta de plugin que aún no se registró
