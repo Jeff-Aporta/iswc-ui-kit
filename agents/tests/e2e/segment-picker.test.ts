@@ -128,8 +128,11 @@ export default definirPruebas([
       expect('la audiencia trae su nombre', ficha.seleccion?.name === 'VIP', `nombre="${ficha.seleccion?.name ?? ''}"`);
       const linea = await texto('#principal', '.criterion');
       expect('el criterio del grupo queda a la vista', linea.includes('Gastaron'), `linea="${linea}"`);
-      await pagina!.waitForTimeout(200);
-      const log = await registro();
+      let log = await registro();
+      for (let i = 0; i < 60 && !(log.some((l) => l.includes('cargado: grupos 3')) && log.some((l) => l.includes('audiencia: grupo'))); i++) {
+        await pagina!.waitForTimeout(250);
+        log = await registro();
+      }
       expect('el registro anota la audiencia', log.some((linea) => linea.includes('audiencia: grupo') && linea.includes('VIP')), `log="${log.join(' | ')}"`);
       expect('el registro anota la carga', log.some((linea) => linea.includes('cargado: grupos 3')), `log="${log.join(' | ')}"`);
     },

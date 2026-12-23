@@ -49,8 +49,10 @@ async function esperarEstado(id: string, estado: string, ms = 20_000): Promise<s
   const fin = Date.now() + ms;
   let actual = '';
   while (Date.now() < fin) {
-    actual = (await estadoDe(id)).estado;
-    if (actual === estado) return actual;
+    const d = await estadoDe(id);
+    actual = d.estado;
+    // El estado «activo» llega antes que el SVG y la caducidad (el generador se carga aparte): se espera a que se pinten.
+    if (actual === estado && (estado !== 'activo' || (d.svg && d.caducidad !== '' || id.startsWith('qr-caja') && d.svg))) return actual;
     await new Promise((r) => setTimeout(r, 150));
   }
   return actual;

@@ -4,7 +4,7 @@ import { IswcReactive, prop, watch } from '@jeff-aporta/iswc-base/core/iswc-reac
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { html, repetir } from '@jeff-aporta/iswc-base/core/plantilla.min.mjs';
 import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
-import { type AccionCarrito, type CartEventos, type LineaCarrito, type TotalesCarrito } from './schemas.ts';
+import { type AccionCarrito, type CartEventos, type ConectorCarrito, type LineaCarrito, type TotalesCarrito } from './schemas.ts';
 import { formatoMoneda } from '../forms/utils/money.js';
 import { calcularTotales, importeDeLinea, normalizarLinea, normalizarLineas, unirLinea } from './utils/carrito.js';
 import css from 'iswc:css';
@@ -132,11 +132,63 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     #motor: Motor | null = null;
 
+    /** El controller de cliente de DER (modo conectado); sin él, el carrito es local. */
+    #conector: ConectorCarrito | null = null;
+
+    /** La baja de la suscripción de tiempo real. */
+    #baja: (() => void) | null = null;
+
+    /** Las líneas tal como las tiene el servidor (para saber qué insertar, cambiar o quitar). */
+    #remotas = new Map<string, string>();
+
+    /** Modo conectado: las líneas viven en el servidor (controller de cliente del carrito de DER) y llegan en tiempo real. */
+    async conectar(conector: ConectorCarrito | null): Promise<void> {
+      this.#baja?.();
+      this.#baja = null;
+      this.#conector = conector;
+      this.#remotas.clear();
+      if (!conector) return;
+      this.#aplicarRemotas(await conector.listar(), 'carga');
+      this.#baja = conector.suscribir?.((lineas) => this.#aplicarRemotas(lineas, 'remota')) ?? null;
+    }
+
+    /** `true` si el carrito está conectado a DER. */
+    get conectado(): boolean {
+      return this.#conector !== null;
+    }
+
+    #aplicarRemotas(lineas: LineaCarrito[], accion: AccionCarrito): void {
+      this.#modelo = normalizarLineas(lineas);
+      this.#desdeBase = true;
+      this.#remotas = new Map(this.#modelo.map((l) => [l.id, JSON.stringify(l)]));
+      this.solicitarRender();
+      this.#emitir(accion);
+    }
+
+    async #sincronizarRemoto(conector: ConectorCarrito): Promise<void> {
+      const ids = new Set(this.#modelo.map((l) => l.id));
+      for (const linea of this.#modelo) {
+        const firma = JSON.stringify(linea);
+        const previa = this.#remotas.get(linea.id);
+        if (previa === firma) continue;
+        if (previa === undefined) await conector.insertar(linea);
+        else await conector.actualizar(linea.id, linea);
+        this.#remotas.set(linea.id, firma);
+      }
+      for (const id of [...this.#remotas.keys()]) {
+        if (ids.has(id)) continue;
+        await conector.eliminar(id);
+        this.#remotas.delete(id);
+      }
+    }
+
     override onConnected(): void {
       void this.#arrancar();
     }
 
     override onDisconnected(): void {
+      this.#baja?.();
+      this.#baja = null;
       this.#motor = null;
     }
 
@@ -412,6 +464,7 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Arranca: lee las líneas de la base de datos y, si no hay, siembra las que llegan en la prop. */
     async #arrancar(): Promise<void> {
+      if (this.#conector) return;
       const motor = await this.#abrirMotor();
       this.#motor = motor;
       if (!motor) {
@@ -462,6 +515,14 @@ type Motor = { abrir(): Promise<void>; listar(plural: string): Promise<Record<st
 
     /** Guarda las líneas del modelo en la base de datos (y borra las que ya no están). */
     async #guardarLineas(): Promise<void> {
+      if (this.#conector) {
+        try {
+          await this.#sincronizarRemoto(this.#conector);
+        } catch {
+          /* el servidor no respondió: el estado sigue en memoria y el siguiente cambio reintenta */
+        }
+        return;
+      }
       const motor = this.#motor;
       if (!motor) return;
       for (const linea of this.#modelo) {
