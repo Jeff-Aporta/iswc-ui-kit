@@ -80,6 +80,8 @@ const PaletteSchema = z.object({
   contrastL: z.string(),
   tint: z.union([z.number(), z.null()]),
   fontTint: z.union([z.number(), z.null()]),
+  /** `value` de la base de la que esta paleta es variante ('' si es base). */
+  variante: z.string(),
 });
 export type Palette = z.infer<typeof PaletteSchema>;
 
@@ -259,3 +261,6 @@ export type IswcToastEl = z.infer<typeof IswcToastElSchema>;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type TooltipEventos = { 'iswc-show': undefined; 'iswc-after-show': undefined; 'iswc-hide': undefined; 'iswc-after-hide': undefined };
+
+/** Eventos de `<iswc-palette-adjust>` (HOW-6): `declare static events` en la clase. */
+export type PaletteAdjustEventos = { 'iswc-adjust-change': { value: string; perfil: Record<string, unknown> }; 'iswc-adjust-reset': { value: string } };

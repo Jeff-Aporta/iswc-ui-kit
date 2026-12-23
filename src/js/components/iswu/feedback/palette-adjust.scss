@@ -1,0 +1,37 @@
+@use 'kit' as *;
+/* iswc-palette-adjust */
+:host { display: block; font: inherit; color: var(--iswc-text); }
+.adjust { display: grid; gap: 0.6em; padding: 0.5em; }
+.tabs { display: flex; gap: 0.25em; }
+.tab {
+  @include reset-boton;
+  padding: 0.3em 0.7em;
+  border-radius: var(--iswc-radius-sm, 0.4em);
+  border: 1px solid var(--iswc-border);
+  cursor: pointer;
+  color: inherit;
+}
+.tab[aria-selected="true"] { background: var(--iswc-brand-soft, var(--iswc-bg-soft)); border-color: var(--iswc-brand, var(--iswc-accent)); }
+.preview {
+  display: grid;
+  place-items: center;
+  min-block-size: 3em;
+  border-radius: var(--iswc-radius-sm, 0.4em);
+  border: 1px solid var(--iswc-border);
+  font-size: 0.85em;
+}
+.hint { margin: 0; font-size: 0.78em; color: var(--iswc-text-soft); }
+.grupo { display: flex; flex-wrap: wrap; gap: 0.75em; align-items: end; }
+.campo { display: grid; gap: 0.2em; font-size: 0.8em; color: var(--iswc-text-soft); }
+.campo iswc-color-range { inline-size: 9em; }
+.to summary { cursor: pointer; font-size: 0.85em; margin-block: 0.4em; }
+.reset {
+  @include reset-boton;
+  justify-self: start;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--iswc-border);
+  border-radius: var(--iswc-radius-sm, 0.4em);
+  cursor: pointer;
+  color: inherit;
+}
+.reset:disabled { opacity: 0.5; cursor: default; }

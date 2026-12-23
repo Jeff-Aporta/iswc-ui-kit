@@ -3,7 +3,7 @@ import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core
 import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { PALETTE_FAMILIES } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
-import { escucharPaletas, paletaDefecto, paletasExternas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
+import { cambiarPaleta, escucharPaletas, paletaDefecto, paletasExternas, perfilDePaleta } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
 import { clickDeTeclado, debeEnfocarBuscador } from '../../../base/foco-buscador.js';
 import { type Palette, type PaletteCruda, type PaletteSelectorEventos } from './schemas.ts';
 import css from 'iswc:css';
@@ -69,7 +69,9 @@ import css from 'iswc:css';
             <span class="panda__track" aria-hidden="true"><span class="panda__thumb"></span></span>
             <span class="panda__label">Panda</span>
           </button>
+          <button type="button" part="adjust-toggle" class="adjust-toggle iswc-focus-ring" aria-expanded="false" title="Ajustar el perfil de la paleta">Ajustar</button>
         </div>
+        <div part="adjust" class="adjust" hidden></div>
         <div part="menu" class="menu" role="listbox" aria-label="Paletas disponibles"></div>
         <p class="empty" hidden>Sin coincidencias</p>
       </div>
@@ -122,7 +124,7 @@ import css from 'iswc:css';
     static override tag = 'iswc-palette-selector';
     declare static events: PaletteSelectorEventos;
     static override css = css;
-    static override deps = ['iswc-icon'];
+    static override deps = ['iswc-icon', 'iswc-palette-adjust'];
     static override observed = OBSERVED;
 
     #trigger!: HTMLButtonElement;
@@ -130,6 +132,8 @@ import css from 'iswc:css';
     #menu!: HTMLElement;
     #search!: HTMLInputElement;
     #pandaBtn!: HTMLButtonElement;
+    #adjustBtn!: HTMLButtonElement;
+    #adjustBox!: HTMLElement;
     #empty!: HTMLElement;
     #live!: HTMLElement;
     #slotTrigger!: HTMLSlotElement;
@@ -156,6 +160,9 @@ import css from 'iswc:css';
       this.#menu = shadow.querySelector<HTMLElement>('.menu')!;
       this.#search = shadow.querySelector<HTMLInputElement>('.search')!;
       this.#pandaBtn = shadow.querySelector<HTMLButtonElement>('.panda')!;
+      this.#adjustBtn = shadow.querySelector<HTMLButtonElement>('.adjust-toggle')!;
+      this.#adjustBox = shadow.querySelector<HTMLElement>('.adjust')!;
+      this.#adjustBtn.addEventListener('click', this.#onAdjustClick);
       this.#empty = shadow.querySelector<HTMLElement>('.empty')!;
       this.#slotTrigger = shadow.querySelector<HTMLSlotElement>('slot[name="trigger"]')!;
       this.#live = shadow.querySelector<HTMLElement>('.live')!;
@@ -261,6 +268,7 @@ import css from 'iswc:css';
         contrastL: str(p.contrastL),
         tint: num(p.tint),
         fontTint: num(p.fontTint),
+        variante: str((p as { variante?: unknown }).variante),
       })).filter((p) => p.value);
     }
 
@@ -446,7 +454,13 @@ import css from 'iswc:css';
           group.setAttribute('aria-labelledby', h.id);
           group.appendChild(h);
         }
-        for (const p of groups.get(key)!) group.appendChild(this.#buildOption(p, current));
+        const lista = groups.get(key)!;
+        // Las variantes van agrupadas bajo su base, con su nombre de variación.
+        const bases = lista.filter((p) => !p.variante || !lista.some((q) => q.value === p.variante));
+        for (const b of bases) {
+          group.appendChild(this.#buildOption(b, current));
+          for (const v of lista.filter((p) => p.variante === b.value)) group.appendChild(this.#buildOption(v, current));
+        }
         frag.appendChild(group);
       });
       this.#menu.replaceChildren(frag);
@@ -460,6 +474,10 @@ import css from 'iswc:css';
       opt.setAttribute('part', 'option');
       opt.tabIndex = -1;
       opt.dataset.palette = p.value;
+      if (p.variante) {
+        opt.dataset.variante = p.variante;
+        opt.classList.add('option--variante');
+      }
       opt.dataset.search = norm(`${p.label} ${p.value} ${p.origin} ${p.mood} ${FAMILY_LABEL.get(p.family) || p.family}`);
       opt.setAttribute('aria-selected', p.value === current.value ? 'true' : 'false');
       paintSeeds(opt, p);
@@ -522,6 +540,7 @@ import css from 'iswc:css';
       this.#applying = true;
       if (target.dataset.palette !== value) target.dataset.palette = value;
       this.#applying = false;
+      cambiarPaleta(value);
       if (palette.css && !this.#loadedCSS.has(palette.css)) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
@@ -597,6 +616,11 @@ import css from 'iswc:css';
       this.#apply(value);
       // Elección del usuario sobre la página: queda en la config de la app.
       if (value && this.#known(value) && this.#onRoot()) guardarAppCfg({ palette: value });
+      const init = value ? perfilDePaleta(value) : undefined;
+      if (init?.panda !== undefined && init.panda !== this.panda) {
+        this.#applyPanda(init.panda);
+        if (this.#onRoot()) guardarAppCfg({ panda: init.panda });
+      }
       this.#setOpen(false);
       this.#trigger.focus();
     }
@@ -674,6 +698,24 @@ import css from 'iswc:css';
       const on = !this.panda;
       this.#applyPanda(on);
       if (this.#onRoot()) guardarAppCfg({ panda: on });
+    };
+
+    /** «Ajustar»: muestra el editor del perfil de la paleta vigente. */
+    #onAdjustClick = (): void => {
+      const abrir = this.#adjustBox.hidden;
+      this.#adjustBox.hidden = !abrir;
+      this.#adjustBtn.setAttribute('aria-expanded', String(abrir));
+      if (!abrir) return;
+      const p = this.#current();
+      let ed = this.#adjustBox.querySelector<HTMLElement>('iswc-palette-adjust');
+      if (!ed) {
+        ed = document.createElement('iswc-palette-adjust');
+        this.#adjustBox.appendChild(ed);
+      }
+      ed.setAttribute('value', p.value);
+      ed.setAttribute('h', String(p.h ?? ''));
+      ed.setAttribute('s', p.s);
+      ed.setAttribute('b', p.b);
     };
 
     #onSlotClick = (e: Event): void => {
