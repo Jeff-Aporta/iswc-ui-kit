@@ -27,11 +27,7 @@ export function variante(nombre: string, ancho: number): string {
 }
 
 /** Trabajo de una variante. */
-export interface Trabajo {
-  origen: string;
-  destino: string;
-  ancho: number;
-}
+export type Trabajo = { origen: string; destino: string; ancho: number };
 
 /** El plan: por cada imagen original (no variante), una entrada por ancho. */
 export function planificar(nombres: string[], anchos: number[] = ANCHOS_DEFECTO): Trabajo[] {

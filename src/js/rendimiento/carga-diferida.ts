@@ -8,16 +8,10 @@
  */
 
 /** Opciones de una tarea diferida. */
-export interface OpcionesReposo {
-  /** Tope de espera (ms): si el hilo nunca queda libre, la tarea corre igual al vencer. */
-  timeout?: number;
-}
+export type OpcionesReposo = { timeout?: number };
 
 type Deadline = { timeRemaining(): number; didTimeout: boolean };
-type ConReposo = typeof globalThis & {
-  requestIdleCallback?: (cb: (d: Deadline) => void, o?: { timeout: number }) => number;
-  scheduler?: { yield?: () => Promise<void> };
-};
+type ConReposo = typeof globalThis & { requestIdleCallback?: (cb: (d: Deadline) => void, o?: { timeout: number }) => number; scheduler?: { yield?: () => Promise<void> } };
 
 const g = globalThis as ConReposo;
 
@@ -80,10 +74,13 @@ export type Prioridad = 'critica' | 'visible' | 'reposo';
 
 /**
  * Cola de carga escalonada. Las tareas `critica` corren al encolarse; las `visible`, tras el primer
- * pintado; las `reposo`, de una en una en ratos libres. `listo()` resuelve cuando la cola se vacía.
+ * pintado; las `reposo`, de una en una en ratos libres. El orden lo fija la cola, no el temporizador de
+ * cada clase: una tarea `visible` encolada antes que una `reposo` corre antes (el drenaje vacía primero
+ * lo visible y solo después lo que espera un rato libre). `listo()` resuelve cuando la cola se vacía.
  */
 export class ColaDiferida {
   #pendientes: Promise<unknown>[] = [];
+  #visibles: Array<() => unknown> = [];
   #reposo: Array<() => unknown> = [];
   #drenando = false;
 
@@ -97,9 +94,9 @@ export class ColaDiferida {
   agregar<T>(fn: () => T | Promise<T>, prioridad: Prioridad = 'reposo'): Promise<T> {
     let p: Promise<T>;
     if (prioridad === 'critica') p = Promise.resolve().then(fn);
-    else if (prioridad === 'visible') p = trasPrimerPintado().then(fn);
     else {
-      p = new Promise<T>((resolver, rechazar) => this.#reposo.push(() => Promise.resolve().then(fn).then(resolver, rechazar)));
+      const cola = prioridad === 'visible' ? this.#visibles : this.#reposo;
+      p = new Promise<T>((resolver, rechazar) => cola.push(() => Promise.resolve().then(fn).then(resolver, rechazar)));
       this.#drenar();
     }
     this.#pendientes.push(p.catch(() => undefined));
@@ -123,8 +120,17 @@ export class ColaDiferida {
     if (this.#drenando) return;
     this.#drenando = true;
     try {
-      while (this.#reposo.length) {
+      while (this.#visibles.length || this.#reposo.length) {
+        if (this.#visibles.length) {
+          await trasPrimerPintado();
+          while (this.#visibles.length) {
+            const tarea = this.#visibles.shift();
+            if (tarea) await tarea();
+          }
+          continue;
+        }
         await enReposo(async () => {}, this.opciones);
+        if (this.#visibles.length) continue;
         const tarea = this.#reposo.shift();
         if (tarea) await tarea();
       }

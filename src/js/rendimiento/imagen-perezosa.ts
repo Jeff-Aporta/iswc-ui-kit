@@ -28,16 +28,7 @@ export function srcsetDe(src: string, anchos: readonly number[] = ANCHOS, format
 }
 
 /** Opciones de `atributosImagen`. */
-export interface OpcionesImagen {
-  /** La imagen es la del LCP (o del primer pantallazo): carga ya y con prioridad alta. */
-  lcp?: boolean;
-  /** `sizes` de la imagen (por defecto, todo el ancho). */
-  sizes?: string;
-  /** Anchos de las variantes; `[]` = sin `srcset` (no hay miniaturas). */
-  anchos?: readonly number[];
-  /** Formato de las variantes. */
-  formato?: string;
-}
+export type OpcionesImagen = { lcp?: boolean; sizes?: string; anchos?: readonly number[]; formato?: string };
 
 /** Atributos de carga de una imagen: `src`, `srcset`, `sizes`, `loading`, `decoding` y `fetchpriority`. */
 export function atributosImagen(src: string, { lcp = false, sizes = '100vw', anchos = ANCHOS, formato = 'webp' }: OpcionesImagen = {}): Record<string, string> {
