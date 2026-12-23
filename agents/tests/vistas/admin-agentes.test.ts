@@ -93,7 +93,9 @@ caso('render en Playwright: sin errores y capturas a 1400 y 480', async () => {
           const pagina = await navegador.newPage({ viewport: { width: ancho, height: alto } });
           // Sin red, el CDN se sirve con el espejo local del kit (el mismo SHA pineado).
           if (espejo) await enrutarCdn(pagina, espejo, base);
-          if (caso.gridCaido) await pagina.route(/iswc-datos[@/]/, (ruta) => ruta.abort());
+          // El plugin que trae el grid se llama `iswc-data-kit` (antes `iswc-datos`): se cortan las peticiones
+          // de los dos nombres, que es lo que hace CAER el grid (si el patrón no encaja, la caída no ocurre).
+          if (caso.gridCaido) await pagina.route(/iswc-(data-kit|datos)[@/]/, (ruta) => ruta.abort());
           const fallos: string[] = [];
           pagina.on('pageerror', (e) => fallos.push('pageerror: ' + e.message));
           pagina.on('console', (m) => {

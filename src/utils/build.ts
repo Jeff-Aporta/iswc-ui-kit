@@ -29,6 +29,19 @@ const URL_DER_NAVEGADOR = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386c
 const raiz = join(import.meta.dirname!, '..', '..');
 const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { version?: string }).version ?? '0.1.0';
 
+// La base del kit (la del import map de `deno.json`): el pin sale de ahí, así que `deno task pin` la mueve sola.
+const baseUrl = ((): string => {
+  const mapa = JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { imports?: Record<string, string> };
+  const base = mapa.imports?.['@jeff-aporta/iswc-base/'];
+  if (!base) throw new Error('build: el import map no trae "@jeff-aporta/iswc-base/"');
+  return base;
+})();
+
+// Las CAPAS 2 del loader del kit (las carga el loader al primer uso: el autoloader que mira el DOM y el que
+// carga plugins). Toda página de la LIB las usa, así que se precargan en el HTML: si no, el navegador las
+// descubre por sorpresa (una cascada) y el cierre va a niveles.
+const CAPAS_2 = ['core/loader-autoload.min.mjs', 'core/loader-plugin-externo.min.mjs'];
+
 // El pie de las páginas: la paleta y el modo. Son los componentes del kit (nada propio) y el build
 // lo inyecta IGUAL en todas las páginas (`view/**`, el playground `view/demo/**` incluido): una sola implementación.
 const PIE_TAGS = ['iswc-palette-selector', 'iswc-theme-toggle'];
@@ -42,6 +55,8 @@ const opts = {
   raiz,
   prefijo: PREFIJO,
   planos: ['src/js/boot.ts'],
+  // Las precargas que el conversor no saca del grafo: las capas 2 del loader (el kit las pide al primer uso).
+  precargas: CAPAS_2.map((m) => `${baseUrl}${m}`),
   tags: Object.fromEntries(Object.entries(mapaRutas()).map(([t, r]) => [t, fuente(r)])),
   html: [
     // La demo del plugin es `view/demo/` (el playground): el shell compartido del kit (iswc-doc-demo + montarGaleria).
