@@ -40,7 +40,7 @@ const baseUrl = ((): string => {
 // Las CAPAS 2 del loader del kit (las carga el loader al primer uso: el autoloader que mira el DOM y el que
 // carga plugins). Toda página de la LIB las usa, así que se precargan en el HTML: si no, el navegador las
 // descubre por sorpresa (una cascada) y el cierre va a niveles.
-const CAPAS_2 = ['core/loader-autoload.min.mjs', 'core/loader-plugin-externo.min.mjs'];
+const CAPAS_2 = ['core/loader-autoload.min.mjs', 'core/loader-plugin-externo.min.mjs', 'styles/palette-perfil.min.mjs'];
 
 // El pie de las páginas: la paleta y el modo. Son los componentes del kit (nada propio) y el build
 // lo inyecta IGUAL en todas las páginas (`view/**`, el playground `view/demo/**` incluido): una sola implementación.
