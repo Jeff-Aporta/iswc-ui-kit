@@ -46,6 +46,7 @@
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-S6PPPFPZ.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WS4V7BI2.mjs">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=ennp8h">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswm/media/theme-img.min.mjs?v=pgbn03">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=2u0jpr">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=1ajnv3">
 <link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=sj41ph">
@@ -72,6 +73,7 @@
   };
   try {
     const L = globalThis.iswcLoader;
+    if (L?.load) await L.load('iswc-theme-img');
     if (L?.load) await L.load('iswc-figure');
     let tareasLargas = 0;
     let totalLargo = 0;
