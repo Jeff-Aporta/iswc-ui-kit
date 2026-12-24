@@ -97,10 +97,11 @@ export default definirPruebas([
           await abrirAjustar(p);
           await p.waitForTimeout(300);
           const r = await p.evaluate(() => {
-            const b = document.querySelector('iswc-palette-selector')!.shadowRoot!.querySelector('.panel')!.getBoundingClientRect();
-            return { x: b.left, y: b.top, dx: innerWidth - b.right, dy: innerHeight - b.bottom, alto: b.height };
+            const raiz = document.querySelector('iswc-palette-selector')!.shadowRoot!;
+            const b = raiz.querySelector('.panel')!.getBoundingClientRect();
+            return { x: b.left, y: b.top, dx: innerWidth - b.right, dy: innerHeight - b.bottom, alto: b.height, ajuste: raiz.querySelector('.adjust')!.getBoundingClientRect().height };
           });
-          expect(`${width}x${height} en ${borde}`, r.alto > 0 && Math.min(r.x, r.y, r.dx, r.dy) >= -0.5, JSON.stringify(r));
+          expect(`${width}x${height} en ${borde}`, r.alto > 0 && Math.min(r.x, r.y, r.dx, r.dy) >= -0.5 && r.ajuste >= 80, JSON.stringify(r));
         }
         await p.context().close();
       }

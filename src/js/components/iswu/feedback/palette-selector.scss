@@ -201,9 +201,8 @@
 }
 .adjust {
   /* Con el panel al tope de su alto, el ajuste y la lista se reparten el sitio y cada uno hace su scroll. */
-  flex: 0 1 auto;
-  min-height: 0;
-  max-height: 60%;
+  flex: 0 0 auto;
+  max-height: min(17em, calc(60dvh - 3em));
   overflow-y: auto;
   overscroll-behavior: contain;
 
