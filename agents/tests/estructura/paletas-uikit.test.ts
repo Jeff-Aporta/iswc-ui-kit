@@ -1,12 +1,13 @@
 // @contexto INDICE.md · agents/specs/foundation/70-pruebas-gate-y-sync.md
 /**
- * paletas-uikit.test.ts — el catálogo propio del plugin (`src/palettes-uikit.json`, prefijo `uikit-`) cumple el contrato
+ * paletas-uikit.test.ts — el catálogo propio del plugin (`src/palettes-uikit.json`, prefijo `iswu-`) cumple el contrato
  * de las paletas (fases 7 y 10 del plan de paletas declarativas):
  *
- *   W-PUK-01  forma válida y 30 paletas base nuevas con prefijo `uikit-`
+ *   W-PUK-01  forma válida y 30 paletas base nuevas con prefijo `iswu-`
  *   W-PUK-02  unicidad: cada base se distingue de las 25 del kit y de las demás (ΔE2000 >= 20 o tono >= 18° con saturación > 25)
  *   W-PUK-03  las variantes apuntan a una base existente con sus mismas semillas; cardenal tiene variantes
  *   W-PUK-04  en claro y oscuro, con y sin Panda: contraste AA del texto y del título, y card más clara que bg
+ *   W-PUK-06  el prefijo de las paletas es el del plugin (`plugin.json → prefijo`): con otro, el kit las rechaza TODAS
  *   W-PUK-05  el catálogo publicado (`src/palettes.json`) trae las 25 del kit y las propias
  */
 import { readFileSync } from 'node:fs';
@@ -19,7 +20,7 @@ const RAIZ = Deno.cwd();
 const leer = (r: string): Pal[] => JSON.parse(readFileSync(join(RAIZ, r), 'utf8'));
 const propias = leer('src/palettes-uikit.json');
 const publicadas = leer('src/palettes.json');
-const kit = publicadas.filter((p) => !p.value.startsWith('uikit-'));
+const kit = publicadas.filter((p) => !p.value.startsWith('iswu-'));
 const bases = propias.filter((p) => !p.variante);
 const variantes = propias.filter((p) => p.variante);
 const rgb = (t: number[]) => [t[0]! / 255, t[1]! / 255, t[2]! / 255];
@@ -29,11 +30,22 @@ const contraste = (a: number[], b: number[]) => (Math.max(lum(a), lum(b)) + 0.05
 
 export default definirPruebas([
   {
-    nombre: 'W-PUK-01 forma valida y 30 bases nuevas con prefijo uikit-',
+    nombre: 'W-PUK-06 el prefijo de las paletas es el del plugin',
     categoria: 'what',
     correr({ expect }) {
-      const forma = propias.every((p) => /^uikit-[a-z][a-z0-9-]*$/.test(p.value) && typeof p.h === 'number' && /%$/.test(p.s) && /%$/.test(p.b));
-      expect('todas tienen value uikit-*, h numerico y s/b en %', forma, 'alguna paleta no cumple la forma');
+      const { prefijo } = JSON.parse(readFileSync(join(RAIZ, 'dist/cdn/plugin.json'), 'utf8')) as { prefijo: string };
+      const enCdn = leer('dist/cdn/palettes.json');
+      const ajenas = [...propias, ...enCdn.filter((p) => !kit.some((k) => k.value === p.value))].filter((p) => !p.value.startsWith(prefijo)).map((p) => p.value);
+      expect(`todas empiezan por ${prefijo}`, ajenas.length === 0, ajenas.join(', '));
+      expect('lo publicado es lo del catalogo', enCdn.length === publicadas.length, `cdn=${enCdn.length} src=${publicadas.length}`);
+    },
+  },
+  {
+    nombre: 'W-PUK-01 forma valida y 30 bases nuevas con prefijo iswu-',
+    categoria: 'what',
+    correr({ expect }) {
+      const forma = propias.every((p) => /^iswu-[a-z][a-z0-9-]*$/.test(p.value) && typeof p.h === 'number' && /%$/.test(p.s) && /%$/.test(p.b));
+      expect('todas tienen value iswu-*, h numerico y s/b en %', forma, 'alguna paleta no cumple la forma');
       expect('hay 30 bases nuevas', bases.length === 30, `bases=${bases.length}`);
       expect('los value no se repiten', new Set(propias.map((p) => p.value)).size === propias.length, 'values repetidos');
     },

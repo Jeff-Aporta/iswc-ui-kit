@@ -12,7 +12,7 @@ await p.waitForTimeout(1500);
 const lista = await p.evaluate(async()=>{
   const r=await import('@jeff-aporta/iswc-base/styles/palette-registry.min.mjs');
   const todas=await (await fetch('/dist/cdn/palettes.json')).json();
-  const sp=['uikit-neon-menta','uikit-noche-indigo','uikit-algodon','uikit-brasa','uikit-ciruela'].map(v=>{const q=todas.find(x=>x.value===v);const {init,variante,...rest}=q;return {...rest,value:'sp-'+v,label:q.label+' (sin perfil)'}});
+  const sp=['iswu-neon-menta','iswu-noche-indigo','iswu-algodon','iswu-brasa','iswu-ciruela'].map(v=>{const q=todas.find(x=>x.value===v);const {init,variante,...rest}=q;return {...rest,value:'sp-'+v,label:q.label+' (sin perfil)'}});
   r.registrarPaletas('captura/uikit',[...todas,...sp]);
   await new Promise(x=>setTimeout(x,500));
   return [...todas.map(x=>x.value),...sp.map(x=>x.value)];

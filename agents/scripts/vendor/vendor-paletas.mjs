@@ -43,7 +43,7 @@ async function paletasDelKit(sha) {
 const sha = pinDelKit();
 const paletas = await paletasDelKit(sha);
 if (!Array.isArray(paletas) || !paletas.length) throw new Error('vendor-paletas: palettes.json del kit vacío');
-// Las paletas PROPIAS del plugin (prefijo `uikit-`, con su `init` y sus variantes) van tras las 25 del kit.
+// Las paletas PROPIAS del plugin (prefijo `iswu-`, con su `init` y sus variantes) van tras las 25 del kit.
 let propias = [];
 try {
   propias = JSON.parse(readFileSync(join(raiz, 'src', 'palettes-uikit.json'), 'utf8'));
