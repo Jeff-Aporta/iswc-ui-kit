@@ -199,6 +199,15 @@
   cursor: pointer;
   color: inherit;
 }
-.adjust[hidden] { display: none; }
+.adjust {
+  /* Con el panel al tope de su alto, el ajuste y la lista se reparten el sitio y cada uno hace su scroll. */
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 60%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &[hidden] { display: none; }
+}
 .option--variante { padding-inline-start: 1.6em; }
 .option--variante .option__name::before { content: "↳ "; color: var(--iswc-text-soft); }

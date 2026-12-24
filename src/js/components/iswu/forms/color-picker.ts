@@ -5,6 +5,7 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type WindowWithEyeDropper, type ColorPickerEventos } from './schemas.ts';
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { seguirPanel } from '../../../base/seguir-panel.js';
 import css from 'iswc:css';
 import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 /**
@@ -345,6 +346,7 @@ import { createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs
       this.#panel.style.width = `${panelW}px`;
       this.#panel.style.maxWidth = `${maxW}px`;
 
+      seguirPanel(this.#panel, this.#onReposition);
       const result = computePosition({
         anchor: this.#trigger,
         popupEl: this.#panel,

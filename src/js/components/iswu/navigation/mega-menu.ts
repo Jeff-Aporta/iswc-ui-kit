@@ -2,6 +2,7 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { seguirPanel } from '../../../base/seguir-panel.js';
 import { type MegaMenuEventos } from './schemas.ts';
 
 /**
@@ -437,6 +438,7 @@ import { type MegaMenuEventos } from './schemas.ts';
       this.#panel.style.maxWidth = `${maxW}px`;
       // El motor del kit coloca el panel: se voltea o se desplaza para quedar COMPLETO dentro de la
       // ventana, con un margen. Nada de matematicas propias aqui.
+      seguirPanel(this.#panel, () => { if (this.isOpen()) this.#positionPanel(); });
       const result = computePosition({
         anchor: this.#trigger,
         popupEl: this.#panel,

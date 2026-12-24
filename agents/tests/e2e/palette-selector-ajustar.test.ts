@@ -6,6 +6,7 @@
 //   W-ADJ-02  el brillo es relativo al tema: el mismo valor aclara en light y oscurece en dark
 //   W-ADJ-03  recargar conserva el ajuste (por paleta) y «Restablecer» lo borra
 //   W-ADJ-04  una variante (con `variante` e `init.panda`) va agrupada bajo su base y al elegirla se aplica Panda
+//   W-ADJ-05  al abrir «Ajustar» el panel crece y se recoloca: sigue entero en la ventana, con el selector en cualquier borde
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
@@ -75,6 +76,36 @@ async function tema(p: Pagina, t: 'light' | 'dark'): Promise<void> {
 }
 
 export default definirPruebas([
+  {
+    nombre: 'W-ADJ-05 el panel sigue entero en la ventana al crecer con «Ajustar»',
+    categoria: 'what',
+    async correr({ expect }) {
+      navegador ??= await lanzarNavegador();
+      for (const [width, height] of [[1280, 620], [390, 700], [320, 480]] as const) {
+        const p = await (await navegador.newContext({ viewport: { width, height } })).newPage();
+        await p.goto(PAGINA, { waitUntil: 'load' });
+        await esperarSelector(p);
+        for (const borde of ['top:4px;left:4px', 'top:4px;right:4px', 'bottom:4px;left:4px', 'bottom:4px;right:4px']) {
+          await p.evaluate((css) => {
+            const s = document.querySelector('iswc-palette-selector') as HTMLElement & { close?(): void };
+            if (!s.shadowRoot!.querySelector<HTMLElement>('.panel')!.hidden) document.body.click();
+            document.body.appendChild(s);
+            s.style.cssText = `position:fixed;${css};z-index:9999`;
+            const caja = s.shadowRoot!.querySelector<HTMLElement>('.adjust')!;
+            if (!caja.hidden) s.shadowRoot!.querySelector<HTMLElement>('.adjust-toggle')!.click();
+          }, borde);
+          await abrirAjustar(p);
+          await p.waitForTimeout(300);
+          const r = await p.evaluate(() => {
+            const b = document.querySelector('iswc-palette-selector')!.shadowRoot!.querySelector('.panel')!.getBoundingClientRect();
+            return { x: b.left, y: b.top, dx: innerWidth - b.right, dy: innerHeight - b.bottom, alto: b.height };
+          });
+          expect(`${width}x${height} en ${borde}`, r.alto > 0 && Math.min(r.x, r.y, r.dx, r.dy) >= -0.5, JSON.stringify(r));
+        }
+        await p.context().close();
+      }
+    },
+  },
   {
     nombre: 'W-ADJ-01 Ajustar muestra el editor y el brillo cambia el fondo de la pagina',
     categoria: 'what',

@@ -3,6 +3,7 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { computePosition, PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { seguirPanel } from '../../../base/seguir-panel.js';
 import './dropdown-item.js';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type DropdownItemEl, type DropdownEventos } from './schemas.ts';
@@ -286,6 +287,7 @@ import css from 'iswc:css';
       const anchor = this.#triggerEl;
       if (!anchor || !this.#dialog.open) return;
 
+      seguirPanel(this.#menu, () => this.#reposition());
       const result = computePosition({
         anchor,
         popupEl: this.#menu,

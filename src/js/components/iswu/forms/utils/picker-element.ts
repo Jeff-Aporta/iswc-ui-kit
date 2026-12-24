@@ -1,6 +1,7 @@
 // @contexto INDICE.md · src/components/forms/README.md
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { seguirPanel } from '../../../../base/seguir-panel.js';
 import { formatDate, formatTime, splitDateTime, todayISO, toTime } from './date-utils.js';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
@@ -451,6 +452,7 @@ export function definePickerInput({
       if (!this.#open || this.variant === 'mobile') return;
       cancelAnimationFrame(this.#raf);
       this.#raf = requestAnimationFrame(() => {
+        seguirPanel(this.#panel, this.#reposition);
         const result = computePosition({
           anchor: this.#base,
           popupEl: this.#panel,
