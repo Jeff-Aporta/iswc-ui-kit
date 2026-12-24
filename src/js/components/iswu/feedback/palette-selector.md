@@ -137,9 +137,11 @@ lista solo, sin configurar nada:
   se aplica su `init` (Panda y perfil de entidades). El botón **Ajustar** abre `<iswc-palette-adjust>`: pestañas Fondo / Tarjetas /
   Títulos con dial de tono, dial de ángulo, brillo (y saturación) y el trío del color final; vista previa en vivo, guardado por
   paleta (`iswc:app-cfg`) y «Restablecer a la paleta». Ver [palette-adjust.md](palette-adjust.md).
-- **Paletas de este plugin.** `src/palettes-uikit.json` aporta 30 paletas base nuevas (`uikit-*`, cada una con su `init`) y 7 variantes
+- **Paletas de este plugin.** `src/palettes-uikit.json` aporta 30 paletas base nuevas (`iswu-*`, cada una con su `init`) y 7 variantes
   (cardenal incluida); `vendor:paletas` las publica junto a las 25 del kit en `dist/cdn/palettes.json`. Una página las pide con
-  `"paletas": ["*"]` o por nombre. `agents/tests/estructura/paletas-uikit.test.ts` vigila su unicidad, el contraste AA y las variantes.
+  `"paletas": ["*"]` o por nombre. El `value` de cada una empieza por el **prefijo del plugin** (`iswu-`, el que declara
+  `plugin.json`): el loader rechaza el archivo entero si alguna no lo cumple. `agents/tests/estructura/paletas-uikit.test.ts`
+  vigila su unicidad, el contraste AA, las variantes y ese prefijo.
 - **Configuración única.** El catálogo (kit + plugins), la paleta por defecto y la elección
   guardada viven en un solo singleton (`styles/palette-registry`, estado en `globalThis`),
   compartido por todos los bundles. La elección de una paleta de plugin que aún no se registró

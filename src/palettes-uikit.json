@@ -1,6 +1,6 @@
 [
   {
-    "value": "uikit-neon-menta",
+    "value": "iswu-neon-menta",
     "label": "Neón menta",
     "family": "verdes",
     "origin": "menta fluorescente",
@@ -22,7 +22,7 @@
     }
   },
   {
-    "value": "uikit-noche-indigo",
+    "value": "iswu-noche-indigo",
     "label": "Noche índigo",
     "family": "azules",
     "origin": "índigo de madrugada",
@@ -48,7 +48,7 @@
     }
   },
   {
-    "value": "uikit-algodon",
+    "value": "iswu-algodon",
     "label": "Rosa algodón",
     "family": "rojos",
     "origin": "algodón de azúcar",
@@ -74,7 +74,7 @@
     }
   },
   {
-    "value": "uikit-cielo-claro",
+    "value": "iswu-cielo-claro",
     "label": "Cielo claro",
     "family": "azules",
     "origin": "cielo de mediodía",
@@ -100,7 +100,7 @@
     }
   },
   {
-    "value": "uikit-bosque-nocturno",
+    "value": "iswu-bosque-nocturno",
     "label": "Bosque nocturno",
     "family": "verdes",
     "origin": "bosque de noche",
@@ -126,7 +126,7 @@
     }
   },
   {
-    "value": "uikit-crema-dorada",
+    "value": "iswu-crema-dorada",
     "label": "Crema dorada",
     "family": "calidos",
     "origin": "crema con miel",
@@ -152,7 +152,7 @@
     }
   },
   {
-    "value": "uikit-niebla-marina",
+    "value": "iswu-niebla-marina",
     "label": "Niebla marina",
     "family": "azules",
     "origin": "neblina de costa",
@@ -178,7 +178,7 @@
     }
   },
   {
-    "value": "uikit-coral-rosado",
+    "value": "iswu-coral-rosado",
     "label": "Coral rosado",
     "family": "rojos",
     "origin": "coral rosado",
@@ -200,7 +200,7 @@
     }
   },
   {
-    "value": "uikit-selva-profunda",
+    "value": "iswu-selva-profunda",
     "label": "Selva profunda",
     "family": "verdes",
     "origin": "selva densa",
@@ -226,7 +226,7 @@
     }
   },
   {
-    "value": "uikit-primavera",
+    "value": "iswu-primavera",
     "label": "Primavera",
     "family": "verdes",
     "origin": "brote de primavera",
@@ -252,7 +252,7 @@
     }
   },
   {
-    "value": "uikit-pistacho",
+    "value": "iswu-pistacho",
     "label": "Pistacho",
     "family": "verdes",
     "origin": "pistacho",
@@ -278,7 +278,7 @@
     }
   },
   {
-    "value": "uikit-salvia-clara",
+    "value": "iswu-salvia-clara",
     "label": "Salvia clara",
     "family": "verdes",
     "origin": "salvia",
@@ -304,7 +304,7 @@
     }
   },
   {
-    "value": "uikit-lavanda-vibrante",
+    "value": "iswu-lavanda-vibrante",
     "label": "Lavanda vibrante",
     "family": "violetas",
     "origin": "lavanda",
@@ -330,7 +330,7 @@
     }
   },
   {
-    "value": "uikit-brasa",
+    "value": "iswu-brasa",
     "label": "Brasa",
     "family": "calidos",
     "origin": "brasa encendida",
@@ -356,7 +356,7 @@
     }
   },
   {
-    "value": "uikit-vino-oscuro",
+    "value": "iswu-vino-oscuro",
     "label": "Vino oscuro",
     "family": "rojos",
     "origin": "vino tinto",
@@ -382,7 +382,7 @@
     }
   },
   {
-    "value": "uikit-malva",
+    "value": "iswu-malva",
     "label": "Malva",
     "family": "violetas",
     "origin": "malva",
@@ -404,7 +404,7 @@
     }
   },
   {
-    "value": "uikit-ciruela",
+    "value": "iswu-ciruela",
     "label": "Ciruela",
     "family": "violetas",
     "origin": "ciruela madura",
@@ -430,7 +430,7 @@
     }
   },
   {
-    "value": "uikit-hielo",
+    "value": "iswu-hielo",
     "label": "Hielo",
     "family": "azules",
     "origin": "hielo glaciar",
@@ -456,7 +456,7 @@
     }
   },
   {
-    "value": "uikit-anil-suave",
+    "value": "iswu-anil-suave",
     "label": "Añil suave",
     "family": "azules",
     "origin": "añil claro",
@@ -478,7 +478,7 @@
     }
   },
   {
-    "value": "uikit-glicina",
+    "value": "iswu-glicina",
     "label": "Glicina",
     "family": "violetas",
     "origin": "glicina",
@@ -500,7 +500,7 @@
     }
   },
   {
-    "value": "uikit-lima-palida",
+    "value": "iswu-lima-palida",
     "label": "Lima pálida",
     "family": "calidos",
     "origin": "lima pálida",
@@ -526,7 +526,7 @@
     }
   },
   {
-    "value": "uikit-medianoche-violeta",
+    "value": "iswu-medianoche-violeta",
     "label": "Medianoche violeta",
     "family": "violetas",
     "origin": "medianoche",
@@ -552,7 +552,7 @@
     }
   },
   {
-    "value": "uikit-berenjena",
+    "value": "iswu-berenjena",
     "label": "Berenjena",
     "family": "violetas",
     "origin": "berenjena",
@@ -578,7 +578,7 @@
     }
   },
   {
-    "value": "uikit-petroleo",
+    "value": "iswu-petroleo",
     "label": "Petróleo",
     "family": "azules",
     "origin": "petróleo",
@@ -604,7 +604,7 @@
     }
   },
   {
-    "value": "uikit-musgo",
+    "value": "iswu-musgo",
     "label": "Musgo",
     "family": "verdes",
     "origin": "musgo",
@@ -630,7 +630,7 @@
     }
   },
   {
-    "value": "uikit-lila-palido",
+    "value": "iswu-lila-palido",
     "label": "Lila pálido",
     "family": "violetas",
     "origin": "lila",
@@ -656,7 +656,7 @@
     }
   },
   {
-    "value": "uikit-salmon",
+    "value": "iswu-salmon",
     "label": "Salmón",
     "family": "calidos",
     "origin": "salmón",
@@ -678,7 +678,7 @@
     }
   },
   {
-    "value": "uikit-brezo",
+    "value": "iswu-brezo",
     "label": "Brezo",
     "family": "violetas",
     "origin": "brezo",
@@ -700,7 +700,7 @@
     }
   },
   {
-    "value": "uikit-abismo",
+    "value": "iswu-abismo",
     "label": "Abismo",
     "family": "azules",
     "origin": "abismo",
@@ -726,7 +726,7 @@
     }
   },
   {
-    "value": "uikit-pino",
+    "value": "iswu-pino",
     "label": "Pino",
     "family": "verdes",
     "origin": "pino",
@@ -752,7 +752,7 @@
     }
   },
   {
-    "value": "uikit-cardenal-noche",
+    "value": "iswu-cardenal-noche",
     "label": "Cardenal noche",
     "family": "rojos",
     "origin": "rojo de marca #e03131",
@@ -777,7 +777,7 @@
     }
   },
   {
-    "value": "uikit-cardenal-brasa",
+    "value": "iswu-cardenal-brasa",
     "label": "Cardenal brasa",
     "family": "rojos",
     "origin": "rojo de marca #e03131",
@@ -800,7 +800,7 @@
     }
   },
   {
-    "value": "uikit-cardenal-seda",
+    "value": "iswu-cardenal-seda",
     "label": "Cardenal seda",
     "family": "rojos",
     "origin": "rojo de marca #e03131",
@@ -822,7 +822,7 @@
     }
   },
   {
-    "value": "uikit-delfin-profundo",
+    "value": "iswu-delfin-profundo",
     "label": "Delfín profundo",
     "family": "azules",
     "origin": "dodgerblue",
@@ -844,7 +844,7 @@
     }
   },
   {
-    "value": "uikit-esmeralda-bosque",
+    "value": "iswu-esmeralda-bosque",
     "label": "Esmeralda bosque",
     "family": "verdes",
     "origin": "green rgb(0,200,0)",
@@ -865,7 +865,7 @@
     }
   },
   {
-    "value": "uikit-amatista-aurora",
+    "value": "iswu-amatista-aurora",
     "label": "Amatista aurora",
     "family": "violetas",
     "origin": "purple rgb(128,0,128)",
@@ -888,7 +888,7 @@
     }
   },
   {
-    "value": "uikit-ambar-atardecer",
+    "value": "iswu-ambar-atardecer",
     "label": "Ámbar atardecer",
     "family": "calidos",
     "origin": "amber rgb(255,191,0)",
