@@ -86,6 +86,9 @@ const opts = {
     { archivo: 'view/select/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
     // La página de prueba de los paneles flotantes (un panel pegado a cada borde de la ventana).
     { archivo: 'view/paneles-viewport/index.html', kit: VISTA_KIT, app: ['iswc-select', MODULO_ARRANQUE] },
+    // La página de prueba de los desplegables en las cuatro esquinas (el desplegable, el selector, el panel
+    // flotante y el globo, con el disparador dentro de una caja con `overflow: hidden`).
+    { archivo: 'view/desplegables-esquinas/index.html', kit: [...VISTA_KIT, 'iswc-popover'], app: ['iswc-button', 'iswc-select', 'iswc-dropdown', 'iswc-tooltip', MODULO_ARRANQUE] },
     // La página de prueba de la credencial (enmascarada, copiada y guardada en la base de datos del navegador).
     { archivo: 'view/api-credentials/index.html', kit: VISTA_KIT, app: ['iswc-api-credentials', MODULO_ARRANQUE] },
     // La página de prueba del plano del salón (las mesas arrastrables, su estado y el filtro por sector).

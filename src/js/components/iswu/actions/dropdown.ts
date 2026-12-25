@@ -2,8 +2,9 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import { computePosition, PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { PLACEMENTS_AUTO, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { seguirPanel } from '../../../base/seguir-panel.js';
+import { placeFloatingPanel } from '../_shared/floating.js';
 import './dropdown-item.js';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type DropdownItemEl, type DropdownEventos } from './schemas.ts';
@@ -288,27 +289,15 @@ import css from 'iswc:css';
       if (!anchor || !this.#dialog.open) return;
 
       seguirPanel(this.#menu, () => this.#reposition());
-      const result = computePosition({
+      // El panel se coloca con el helper COMPARTIDO (el del kit): se voltea, se desplaza y, si no
+      // cabe, el motor deja el hueco disponible en `--iswc-floating-max-block-size`.
+      placeFloatingPanel({
         anchor,
-        popupEl: this.#menu,
+        panel: this.#menu,
         placement: this.placement,
         distance: this.distance,
         skidding: this.skidding,
-        flip: true,
-        shift: true,
-        strategy: 'fixed',
-        boundary: 'viewport',
       });
-      if (!result) return;
-
-      Object.assign(this.#menu.style, {
-        position: 'fixed',
-        top: `${result.top}px`,
-        left: `${result.left}px`,
-        right: 'auto',
-        bottom: 'auto',
-      });
-      this.#menu.dataset.currentPlacement = result.placement;
     }
 
     #doShow(silent?: boolean): void {

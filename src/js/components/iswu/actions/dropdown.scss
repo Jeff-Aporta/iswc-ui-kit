@@ -1,6 +1,7 @@
 @use 'kit' as *;
 @use 'mixins' as *;
 @use 'popover-panel';
+@use 'floating' as f;
 :host {
   @include papel;
   /* inline-flex + indent: participa en <iswc-button-group> joined como un
@@ -30,9 +31,9 @@
   position: fixed;
   z-index: 1;
   min-width: 11em;
-  max-width: min(20em, 90vw);
-  max-height: min(70vh, var(--auto-size-available-height, 70vh));
-  overflow: auto;
+  /* El panel no se sale de la pantalla: el motor deja el hueco que queda en el lado en el que se abre
+     y el menu se recorta a ese hueco (su contenido hace scroll interno). */
+  @include f.panel-flotante(70vh, min(20em, 90vw));
   padding: 0.35em;
   border-radius: var(--iswc-popover-radius, var(--iswc-radius));
   background: var(--iswc-bg-elev);
