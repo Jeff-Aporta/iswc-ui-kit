@@ -9,18 +9,18 @@ import { contraste } from './color.ts';
 import { lanzarNavegador } from './navegador.ts';
 
 const BASE = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
-const PAGINA = new URL('view/segment-picker/index.html', BASE).href;
+const PAGE_URL = new URL('view/segment-picker/index.html', BASE).href;
 
-type Pagina = Awaited<ReturnType<Browser['newPage']>>;
+type Page = Awaited<ReturnType<Browser['newPage']>>;
 let navegador: Browser | null = null;
-let pagina: Pagina | null = null;
+let page: Page | null = null;
 
 export default definirPruebas([
   {
     nombre: 'W-TT-01 con claro y Panda el icono del tema contrasta con el fondo donde está',
     categoria: 'what',
     async correr({ expect }) {
-      const p = pagina!;
+      const p = page!;
       await p.evaluate(() => {
         document.documentElement.dataset.theme = 'light';
         document.documentElement.setAttribute('data-panda', '');
@@ -46,13 +46,13 @@ export default definirPruebas([
   antes: async () => {
     navegador = await lanzarNavegador();
     const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
-    pagina = await contexto.newPage();
-    await pagina.goto(PAGINA, { waitUntil: 'load' });
-    await pagina.waitForFunction(() => !!customElements.get('iswc-theme-toggle'), null, { timeout: 40_000 });
+    page = await contexto.newPage();
+    await page.goto(PAGE_URL, { waitUntil: 'load' });
+    await page.waitForFunction(() => !!customElements.get('iswc-theme-toggle'), null, { timeout: 40_000 });
   },
   despues: async () => {
     await navegador?.close().catch(() => {});
     navegador = null;
-    pagina = null;
+    page = null;
   },
 });
