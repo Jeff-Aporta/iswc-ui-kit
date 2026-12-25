@@ -54,10 +54,10 @@ export function placeFloatingPanel(request: FloatingRequest): string | null {
   const rect = request.anchor.getBoundingClientRect();
   // El lado pedido (con `auto`, el que el motor elige: hacia el centro de la pantalla) y su alineacion:
   // los lados de reserva la respetan, asi el panel no cambia de sitio al volcarse.
-  const pedido = request.placement === 'auto'
+  const asked = request.placement === 'auto'
     ? placementHaciaCentro({ top: rect.top, left: rect.left, width: rect.width, height: rect.height })
     : request.placement;
-  const alinear = pedido.includes('-') ? pedido.split('-')[1]! : 'center';
+  const alinear = asked.includes('-') ? asked.split('-')[1]! : 'center';
   // El ancho del panel (el que tiene ahora): si cabe a los lados del disparador, se puede abrir ahi.
   const ancho = Math.min(request.panel.getBoundingClientRect().width, window.innerWidth - margen * 2);
   const result = computePosition({
