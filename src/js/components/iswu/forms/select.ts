@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/forms/select.md
-import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { seguirPanel } from '../../../base/seguir-panel.js';
+import { placeFloatingPanel } from '../_shared/floating.js';
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import './option.js';
 import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min.mjs';
@@ -724,45 +724,27 @@ type SelectOption = { value: string; label: string; /** Nodos del slot default (
     }
 
     /**
-     * Coloca el listbox con el motor del kit (`computePosition`): el panel se voltea o se desplaza
-     * para quedar COMPLETO dentro de la ventana, con un margen; si es mas alto que la ventana, se
-     * recorta y hace scroll interno. Nada de matematicas propias aqui.
+     * Coloca el listbox con el helper COMPARTIDO del kit (`placeFloatingPanel`): el panel se voltea o
+     * se desplaza para quedar COMPLETO dentro de la ventana, con un margen; si es mas alto que el hueco
+     * que queda, el motor deja ese hueco en `--iswc-floating-max-block-size` y la lista se recorta a
+     * el (su contenido hace scroll interno). Nada de matematicas propias aqui.
      */
     #positionList(): void {
       const em = parseFloat(getComputedStyle(this).fontSize) || 16;
       const margin = 0.5 * em;
       const width = this.#anchoPanel();
       this.#listbox.style.width = `${width}px`;
-      // La altura disponible se mide desde el disparador: es el hueco que queda hacia el borde
-      // de la ventana en el lado en el que el panel se abre.
-      const rect = this.#base.getBoundingClientRect();
       seguirPanel(this.#listbox, this.#onReposition);
-      const result = computePosition({
+      // El tope PROPIO del componente (las filas que se ven) va en su variable: el CSS lo combina
+      // con el hueco que deja el motor y manda el menor de los dos.
+      this.#listbox.style.setProperty('--iswc-select-max-block-size', `${this.#heightCap()}px`);
+      placeFloatingPanel({
         anchor: this.#base,
-        popupEl: this.#listbox,
+        panel: this.#listbox,
         placement: 'bottom-start',
         distance: 0.25 * em,
-        flip: true,
-        shift: true,
-        flipPadding: margin,
-        shiftPadding: margin,
-        strategy: 'fixed',
-        boundary: 'viewport',
+        margin,
       });
-      if (!result) return;
-      // La altura se acota a lo que hay en el lado elegido: el listbox hace scroll interno.
-      const arriba = result.placement.startsWith('top');
-      const disponible = arriba ? rect.top - margin : window.innerHeight - rect.bottom - margin;
-      const maxH = Math.min(this.#heightCap(), Math.max(7.5 * em, disponible));
-      Object.assign(this.#listbox.style, {
-        left: `${result.left}px`,
-        top: `${result.top}px`,
-        right: 'auto',
-        bottom: 'auto',
-        width: `${width}px`,
-        maxHeight: `${maxH}px`,
-      });
-      this.#listbox.dataset.currentPlacement = result.placement;
     }
 
     #syncOpen(): void {

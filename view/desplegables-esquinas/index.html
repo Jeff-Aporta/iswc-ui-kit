@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin" data-esquina="sup-izq" data-componente="desplegable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iswc-dropdown · los desplegables no se salen de la pantalla</title>
+<meta name="robots" content="noindex">
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<template data-iswc="precarga:inicio"></template>
+  <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34">
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="a095db1a22a16a8ceaa0e77010f886449c66ce33">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-BMYFB22M.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-DVCGMOMG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-E76OLS6O.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-EA7X3LVJ.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-GWWX7Q7F.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-ICCLJIBK.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-II7SFFNL.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-IRBKFLCL.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-KDQWKS4B.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-M2NJO2SP.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-SCTVKTVS.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-UCVVQBJ6.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-VNNEUB5D.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-WJCOCBZJ.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-WZGWXM3J.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/app-init.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/attrs.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/dom.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/iswc-element.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/iswc-form-chrome.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/iswc-reactive.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/localize.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/position.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/helpers/floating.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/helpers/popover.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/media/icon.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-build.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-registry.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/lib/zod.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader-autoload.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader-plugin-externo.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-perfil.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AMOPIOKW.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-BVGLIJEM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FRJ5N65N.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-G6FR7P5U.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JJMV7QDU.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-NPAOIT52.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-NQXJEJLU.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-S6PPPFPZ.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-TC5COXT5.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-VYYGSKQB.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-YS3PPRST.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-ZFX7NUPS.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/actions/button.min.mjs">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/actions/dropdown.min.mjs?v=dclpvn">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=dsxqov">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=e3zglr">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/tooltip.min.mjs?v=r11n6j">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/select.min.mjs?v=68ebsm">
+<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=sj41ph">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/is-base.min.css"></noscript>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/palettes.min.css"></noscript>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=xwf9b9"></script>
+<template data-iswc="precarga:fin"></template>
+<script type="module">
+  const L = globalThis.iswcLoader;
+  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
+  const watchdog = setTimeout(listo, 6000);
+  try {
+    const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=sj41ph');
+    await L.cargarDeclarativos();
+    await L.load(...KIT_TAGS, 'iswc-button', 'iswc-select', 'iswc-dropdown', 'iswc-tooltip', 'iswc-popover');
+    await L.observar();
+    document.documentElement.dataset.desplegablesListo = '1';
+  } catch (e) {
+    document.documentElement.dataset.desplegablesError = String(e && e.message ? e.message : e);
+  } finally {
+    clearTimeout(watchdog);
+    listo();
+  }
+</script>
+  <template data-iswc="pie:estilo:inicio"></template>
+  <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=n2tp08">
+  <template data-iswc="pie:estilo:fin"></template>
+</head>
+<body>
+<main class="page">
+  <iswc-heading level="1">Los desplegables no se salen de la pantalla</iswc-heading>
+  <iswc-heading level="3">El disparador pegado a cada esquina de la ventana: el desplegable, el selector, el panel flotante y el globo se voltean o se desplazan para verse COMPLETOS, nunca cortados por el borde.</iswc-heading>
+  <iswc-heading level="3">El disparador vive dentro de una caja con <code>overflow: hidden</code>: el desplegable tampoco puede quedar cortado por ella.</iswc-heading>
+  <iswc-heading level="3">Los paneles con muchas entradas son mas altos que el hueco que hay junto al disparador: entonces se recortan a ese hueco y hacen scroll interno, sin salirse nunca.</iswc-heading>
+</main>
+
+<div class="grupo" id="grupo">
+  <div class="casilla" data-c="desplegable">
+    <iswc-dropdown id="desplegable" placement="auto">
+      <iswc-button slot="trigger" id="ancla-desplegable">Desplegable</iswc-button>
+      <iswc-dropdown-item value="1">Primera accion</iswc-dropdown-item>
+      <iswc-dropdown-item value="2">Segunda accion</iswc-dropdown-item>
+      <iswc-dropdown-item value="3">Tercera accion</iswc-dropdown-item>
+      <iswc-dropdown-item value="4">Cuarta accion</iswc-dropdown-item>
+      <iswc-dropdown-item value="5">Quinta accion</iswc-dropdown-item>
+    </iswc-dropdown>
+  </div>
+
+  <div class="casilla" data-c="desplegable-alto">
+    <iswc-dropdown id="desplegable-alto" placement="auto">
+      <iswc-button slot="trigger" id="ancla-desplegable-alto">Desplegable alto</iswc-button>
+      <iswc-dropdown-item value="1">Entrada 1</iswc-dropdown-item>
+      <iswc-dropdown-item value="2">Entrada 2</iswc-dropdown-item>
+      <iswc-dropdown-item value="3">Entrada 3</iswc-dropdown-item>
+      <iswc-dropdown-item value="4">Entrada 4</iswc-dropdown-item>
+      <iswc-dropdown-item value="5">Entrada 5</iswc-dropdown-item>
+      <iswc-dropdown-item value="6">Entrada 6</iswc-dropdown-item>
+      <iswc-dropdown-item value="7">Entrada 7</iswc-dropdown-item>
+      <iswc-dropdown-item value="8">Entrada 8</iswc-dropdown-item>
+      <iswc-dropdown-item value="9">Entrada 9</iswc-dropdown-item>
+      <iswc-dropdown-item value="10">Entrada 10</iswc-dropdown-item>
+      <iswc-dropdown-item value="11">Entrada 11</iswc-dropdown-item>
+      <iswc-dropdown-item value="12">Entrada 12</iswc-dropdown-item>
+      <iswc-dropdown-item value="13">Entrada 13</iswc-dropdown-item>
+      <iswc-dropdown-item value="14">Entrada 14</iswc-dropdown-item>
+      <iswc-dropdown-item value="15">Entrada 15</iswc-dropdown-item>
+      <iswc-dropdown-item value="16">Entrada 16</iswc-dropdown-item>
+      <iswc-dropdown-item value="17">Entrada 17</iswc-dropdown-item>
+      <iswc-dropdown-item value="18">Entrada 18</iswc-dropdown-item>
+      <iswc-dropdown-item value="19">Entrada 19</iswc-dropdown-item>
+      <iswc-dropdown-item value="20">Entrada 20</iswc-dropdown-item>
+      <iswc-dropdown-item value="21">Entrada 21</iswc-dropdown-item>
+      <iswc-dropdown-item value="22">Entrada 22</iswc-dropdown-item>
+      <iswc-dropdown-item value="23">Entrada 23</iswc-dropdown-item>
+      <iswc-dropdown-item value="24">Entrada 24</iswc-dropdown-item>
+      <iswc-dropdown-item value="25">Entrada 25</iswc-dropdown-item>
+      <iswc-dropdown-item value="26">Entrada 26</iswc-dropdown-item>
+      <iswc-dropdown-item value="27">Entrada 27</iswc-dropdown-item>
+      <iswc-dropdown-item value="28">Entrada 28</iswc-dropdown-item>
+      <iswc-dropdown-item value="29">Entrada 29</iswc-dropdown-item>
+      <iswc-dropdown-item value="30">Entrada 30</iswc-dropdown-item>
+    </iswc-dropdown>
+  </div>
+
+  <div class="casilla" data-c="selector">
+    <iswc-select id="selector" label="Selector">
+      <iswc-option value="a">Opcion A</iswc-option>
+      <iswc-option value="b">Opcion B</iswc-option>
+      <iswc-option value="c">Opcion C</iswc-option>
+      <iswc-option value="d">Opcion D</iswc-option>
+      <iswc-option value="e">Opcion E</iswc-option>
+    </iswc-select>
+  </div>
+
+  <div class="casilla" data-c="selector-alto">
+    <iswc-select id="selector-alto" label="Selector alto">
+      <iswc-option value="o1">Opcion 1</iswc-option>
+      <iswc-option value="o2">Opcion 2</iswc-option>
+      <iswc-option value="o3">Opcion 3</iswc-option>
+      <iswc-option value="o4">Opcion 4</iswc-option>
+      <iswc-option value="o5">Opcion 5</iswc-option>
+      <iswc-option value="o6">Opcion 6</iswc-option>
+      <iswc-option value="o7">Opcion 7</iswc-option>
+      <iswc-option value="o8">Opcion 8</iswc-option>
+      <iswc-option value="o9">Opcion 9</iswc-option>
+      <iswc-option value="o10">Opcion 10</iswc-option>
+      <iswc-option value="o11">Opcion 11</iswc-option>
+      <iswc-option value="o12">Opcion 12</iswc-option>
+      <iswc-option value="o13">Opcion 13</iswc-option>
+      <iswc-option value="o14">Opcion 14</iswc-option>
+      <iswc-option value="o15">Opcion 15</iswc-option>
+      <iswc-option value="o16">Opcion 16</iswc-option>
+      <iswc-option value="o17">Opcion 17</iswc-option>
+      <iswc-option value="o18">Opcion 18</iswc-option>
+      <iswc-option value="o19">Opcion 19</iswc-option>
+      <iswc-option value="o20">Opcion 20</iswc-option>
+      <iswc-option value="o21">Opcion 21</iswc-option>
+      <iswc-option value="o22">Opcion 22</iswc-option>
+      <iswc-option value="o23">Opcion 23</iswc-option>
+      <iswc-option value="o24">Opcion 24</iswc-option>
+      <iswc-option value="o25">Opcion 25</iswc-option>
+      <iswc-option value="o26">Opcion 26</iswc-option>
+      <iswc-option value="o27">Opcion 27</iswc-option>
+      <iswc-option value="o28">Opcion 28</iswc-option>
+      <iswc-option value="o29">Opcion 29</iswc-option>
+      <iswc-option value="o30">Opcion 30</iswc-option>
+    </iswc-select>
+  </div>
+
+  <div class="casilla" data-c="popover">
+    <iswc-button id="ancla-popover">Panel flotante</iswc-button>
+    <iswc-popover id="popover" for="ancla-popover" placement="auto">Contenido del panel flotante</iswc-popover>
+  </div>
+
+  <div class="casilla" data-c="popover-alto">
+    <iswc-button id="ancla-popover-alto">Panel flotante alto</iswc-button>
+    <iswc-popover id="popover-alto" for="ancla-popover-alto" placement="auto">
+      <iswc-heading level="6">Linea 1</iswc-heading>
+      <iswc-heading level="6">Linea 2</iswc-heading>
+      <iswc-heading level="6">Linea 3</iswc-heading>
+      <iswc-heading level="6">Linea 4</iswc-heading>
+      <iswc-heading level="6">Linea 5</iswc-heading>
+      <iswc-heading level="6">Linea 6</iswc-heading>
+      <iswc-heading level="6">Linea 7</iswc-heading>
+      <iswc-heading level="6">Linea 8</iswc-heading>
+      <iswc-heading level="6">Linea 9</iswc-heading>
+      <iswc-heading level="6">Linea 10</iswc-heading>
+      <iswc-heading level="6">Linea 11</iswc-heading>
+      <iswc-heading level="6">Linea 12</iswc-heading>
+      <iswc-heading level="6">Linea 13</iswc-heading>
+      <iswc-heading level="6">Linea 14</iswc-heading>
+      <iswc-heading level="6">Linea 15</iswc-heading>
+      <iswc-heading level="6">Linea 16</iswc-heading>
+      <iswc-heading level="6">Linea 17</iswc-heading>
+      <iswc-heading level="6">Linea 18</iswc-heading>
+      <iswc-heading level="6">Linea 19</iswc-heading>
+      <iswc-heading level="6">Linea 20</iswc-heading>
+      <iswc-heading level="6">Linea 21</iswc-heading>
+      <iswc-heading level="6">Linea 22</iswc-heading>
+      <iswc-heading level="6">Linea 23</iswc-heading>
+      <iswc-heading level="6">Linea 24</iswc-heading>
+      <iswc-heading level="6">Linea 25</iswc-heading>
+      <iswc-heading level="6">Linea 26</iswc-heading>
+      <iswc-heading level="6">Linea 27</iswc-heading>
+      <iswc-heading level="6">Linea 28</iswc-heading>
+      <iswc-heading level="6">Linea 29</iswc-heading>
+      <iswc-heading level="6">Linea 30</iswc-heading>
+      <iswc-heading level="6">Linea 31</iswc-heading>
+      <iswc-heading level="6">Linea 32</iswc-heading>
+      <iswc-heading level="6">Linea 33</iswc-heading>
+      <iswc-heading level="6">Linea 34</iswc-heading>
+      <iswc-heading level="6">Linea 35</iswc-heading>
+      <iswc-heading level="6">Linea 36</iswc-heading>
+      <iswc-heading level="6">Linea 37</iswc-heading>
+      <iswc-heading level="6">Linea 38</iswc-heading>
+      <iswc-heading level="6">Linea 39</iswc-heading>
+      <iswc-heading level="6">Linea 40</iswc-heading>
+      <iswc-heading level="6">Linea 41</iswc-heading>
+      <iswc-heading level="6">Linea 42</iswc-heading>
+      <iswc-heading level="6">Linea 43</iswc-heading>
+      <iswc-heading level="6">Linea 44</iswc-heading>
+      <iswc-heading level="6">Linea 45</iswc-heading>
+      <iswc-heading level="6">Linea 46</iswc-heading>
+      <iswc-heading level="6">Linea 47</iswc-heading>
+      <iswc-heading level="6">Linea 48</iswc-heading>
+      <iswc-heading level="6">Linea 49</iswc-heading>
+      <iswc-heading level="6">Linea 50</iswc-heading>
+      <iswc-heading level="6">Linea 51</iswc-heading>
+      <iswc-heading level="6">Linea 52</iswc-heading>
+      <iswc-heading level="6">Linea 53</iswc-heading>
+      <iswc-heading level="6">Linea 54</iswc-heading>
+      <iswc-heading level="6">Linea 55</iswc-heading>
+      <iswc-heading level="6">Linea 56</iswc-heading>
+      <iswc-heading level="6">Linea 57</iswc-heading>
+      <iswc-heading level="6">Linea 58</iswc-heading>
+      <iswc-heading level="6">Linea 59</iswc-heading>
+      <iswc-heading level="6">Linea 60</iswc-heading>
+      <iswc-heading level="6">Linea 61</iswc-heading>
+      <iswc-heading level="6">Linea 62</iswc-heading>
+      <iswc-heading level="6">Linea 63</iswc-heading>
+      <iswc-heading level="6">Linea 64</iswc-heading>
+      <iswc-heading level="6">Linea 65</iswc-heading>
+      <iswc-heading level="6">Linea 66</iswc-heading>
+      <iswc-heading level="6">Linea 67</iswc-heading>
+      <iswc-heading level="6">Linea 68</iswc-heading>
+      <iswc-heading level="6">Linea 69</iswc-heading>
+      <iswc-heading level="6">Linea 70</iswc-heading>
+      <iswc-heading level="6">Linea 71</iswc-heading>
+      <iswc-heading level="6">Linea 72</iswc-heading>
+      <iswc-heading level="6">Linea 73</iswc-heading>
+      <iswc-heading level="6">Linea 74</iswc-heading>
+      <iswc-heading level="6">Linea 75</iswc-heading>
+      <iswc-heading level="6">Linea 76</iswc-heading>
+      <iswc-heading level="6">Linea 77</iswc-heading>
+      <iswc-heading level="6">Linea 78</iswc-heading>
+      <iswc-heading level="6">Linea 79</iswc-heading>
+      <iswc-heading level="6">Linea 80</iswc-heading>
+      <iswc-heading level="6">Linea 81</iswc-heading>
+      <iswc-heading level="6">Linea 82</iswc-heading>
+      <iswc-heading level="6">Linea 83</iswc-heading>
+      <iswc-heading level="6">Linea 84</iswc-heading>
+      <iswc-heading level="6">Linea 85</iswc-heading>
+      <iswc-heading level="6">Linea 86</iswc-heading>
+      <iswc-heading level="6">Linea 87</iswc-heading>
+      <iswc-heading level="6">Linea 88</iswc-heading>
+      <iswc-heading level="6">Linea 89</iswc-heading>
+      <iswc-heading level="6">Linea 90</iswc-heading>
+      <iswc-heading level="6">Linea 91</iswc-heading>
+      <iswc-heading level="6">Linea 92</iswc-heading>
+      <iswc-heading level="6">Linea 93</iswc-heading>
+      <iswc-heading level="6">Linea 94</iswc-heading>
+      <iswc-heading level="6">Linea 95</iswc-heading>
+      <iswc-heading level="6">Linea 96</iswc-heading>
+      <iswc-heading level="6">Linea 97</iswc-heading>
+      <iswc-heading level="6">Linea 98</iswc-heading>
+      <iswc-heading level="6">Linea 99</iswc-heading>
+      <iswc-heading level="6">Linea 100</iswc-heading>
+      <iswc-heading level="6">Linea 101</iswc-heading>
+      <iswc-heading level="6">Linea 102</iswc-heading>
+      <iswc-heading level="6">Linea 103</iswc-heading>
+      <iswc-heading level="6">Linea 104</iswc-heading>
+      <iswc-heading level="6">Linea 105</iswc-heading>
+      <iswc-heading level="6">Linea 106</iswc-heading>
+      <iswc-heading level="6">Linea 107</iswc-heading>
+      <iswc-heading level="6">Linea 108</iswc-heading>
+      <iswc-heading level="6">Linea 109</iswc-heading>
+      <iswc-heading level="6">Linea 110</iswc-heading>
+      <iswc-heading level="6">Linea 111</iswc-heading>
+      <iswc-heading level="6">Linea 112</iswc-heading>
+      <iswc-heading level="6">Linea 113</iswc-heading>
+      <iswc-heading level="6">Linea 114</iswc-heading>
+      <iswc-heading level="6">Linea 115</iswc-heading>
+      <iswc-heading level="6">Linea 116</iswc-heading>
+      <iswc-heading level="6">Linea 117</iswc-heading>
+      <iswc-heading level="6">Linea 118</iswc-heading>
+      <iswc-heading level="6">Linea 119</iswc-heading>
+      <iswc-heading level="6">Linea 120</iswc-heading>
+    </iswc-popover>
+  </div>
+
+  <div class="casilla" data-c="globo">
+    <iswc-button id="ancla-globo">Globo</iswc-button>
+    <iswc-tooltip id="globo" for="ancla-globo" placement="auto">Texto del globo</iswc-tooltip>
+  </div>
+</div>
+
+<style>
+  body { margin: 0; background: var(--iswc-bg); color: var(--iswc-text); font-family: var(--iswc-sans, system-ui, sans-serif); }
+  .page { display: grid; gap: 1.25rem; max-inline-size: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .grupo { position: fixed; z-index: 1; inline-size: 9rem; block-size: 4rem; overflow: hidden; background: var(--iswc-bg-elev); border: 1px dashed var(--iswc-border); }
+  html[data-esquina="sup-izq"] .grupo { inset-block-start: 0; inset-inline-start: 0; }
+  html[data-esquina="sup-der"] .grupo { inset-block-start: 0; inset-inline-end: 0; }
+  html[data-esquina="inf-izq"] .grupo { inset-block-end: 0; inset-inline-start: 0; }
+  html[data-esquina="inf-der"] .grupo { inset-block-end: 0; inset-inline-end: 0; }
+  html[data-esquina="centro"] .grupo { inset-block-start: calc(50% - 2rem); inset-inline-start: calc(50% - 4.5rem); }
+  .casilla { position: absolute; inset-block-start: 0; inline-size: 100%; display: none; }
+  html[data-esquina="sup-izq"] .casilla, html[data-esquina="inf-izq"] .casilla { inset-inline-start: 0; }
+  html[data-esquina="sup-der"] .casilla, html[data-esquina="inf-der"] .casilla { inset-inline-end: 0; }
+  html[data-esquina="centro"] .casilla { inset-inline-start: 0; }
+  html[data-componente="desplegable"] .casilla[data-c="desplegable"],
+  html[data-componente="desplegable-alto"] .casilla[data-c="desplegable-alto"],
+  html[data-componente="selector"] .casilla[data-c="selector"],
+  html[data-componente="selector-alto"] .casilla[data-c="selector-alto"],
+  html[data-componente="popover"] .casilla[data-c="popover"],
+  html[data-componente="popover-alto"] .casilla[data-c="popover-alto"],
+  html[data-componente="globo"] .casilla[data-c="globo"] { display: block; }
+</style>
+  <template data-iswc="pie:inicio"></template>
+  <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
+  <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
+  <iswc-theme-toggle scope="root"></iswc-theme-toggle>
+  </footer>
+  <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=ur0m34"></script>
+  <template data-iswc="pie:fin"></template>
+</body>
+</html>
