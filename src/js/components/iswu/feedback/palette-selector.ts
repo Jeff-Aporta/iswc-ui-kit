@@ -7,6 +7,9 @@ import { PALETTE_FAMILIES } from '@jeff-aporta/iswc-base/styles/palette-build.mi
 import { cambiarPaleta, escucharPaletas, paletaDefecto, paletasExternas, perfilDePaleta } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
 import { clickDeTeclado, debeEnfocarBuscador } from '../../../base/foco-buscador.js';
 import { type Palette, type PaletteCruda, type PaletteSelectorEventos } from './schemas.ts';
+// El editor de perfil viaja con el selector: quien carga el selector (por CDN, con un solo tag) recibe
+// el editor y sus controles (el dial de ángulo y el rango de color) sin tener que pedirlos aparte.
+import './palette-adjust';
 import css from 'iswc:css';
 
 /**
@@ -53,6 +56,9 @@ import css from 'iswc:css';
 
   const SEARCH_MIN = 8;
 
+  /** Cada selector tiene su propio panel de ajuste (el id del `aria-controls` no se repite en la página). */
+  let SECUENCIA = 0;
+
   const TEMPLATE = document.createElement('template');
   TEMPLATE.innerHTML = /* html */ `
     <div class="root">
@@ -70,7 +76,10 @@ import css from 'iswc:css';
             <span class="panda__track" aria-hidden="true"><span class="panda__thumb"></span></span>
             <span class="panda__label">Panda</span>
           </button>
-          <button type="button" part="adjust-toggle" class="adjust-toggle iswc-focus-ring" aria-expanded="false" title="Ajustar el perfil de la paleta">Ajustar</button>
+          <button type="button" part="adjust-toggle" class="adjust-toggle iswc-focus-ring" aria-expanded="false" aria-label="Ajustar el perfil de la paleta" title="Ajustar el perfil de la paleta" data-iswc-ok="@iswc-ok: el boton de la cabecera del desplegable comparte el estilo del trigger y del interruptor Panda del mismo panel; el iswc-button del kit trae otra forma.">
+            <iswc-icon class="adjust-toggle__icon" icon="mdi:filter-variant" aria-hidden="true"></iswc-icon>
+            Ajustar
+          </button>
         </div>
         <div part="adjust" class="adjust" hidden></div>
         <div part="menu" class="menu" role="listbox" aria-label="Paletas disponibles"></div>
@@ -163,6 +172,8 @@ import css from 'iswc:css';
       this.#pandaBtn = shadow.querySelector<HTMLButtonElement>('.panda')!;
       this.#adjustBtn = shadow.querySelector<HTMLButtonElement>('.adjust-toggle')!;
       this.#adjustBox = shadow.querySelector<HTMLElement>('.adjust')!;
+      this.#adjustBox.id = `iswc-palette-adjust-panel-${++SECUENCIA}`;
+      this.#adjustBtn.setAttribute('aria-controls', this.#adjustBox.id);
       this.#adjustBtn.addEventListener('click', this.#onAdjustClick);
       this.#empty = shadow.querySelector<HTMLElement>('.empty')!;
       this.#slotTrigger = shadow.querySelector<HTMLSlotElement>('slot[name="trigger"]')!;
@@ -313,6 +324,7 @@ import css from 'iswc:css';
           }
           this.#syncPandaSwitch();
           this.#syncSet();
+          this.#syncAdjust();
         }
         const next = target.dataset.palette || '';
         if (!next || next === this.#value || !this.#known(next)) return;
@@ -558,6 +570,7 @@ import css from 'iswc:css';
         window.parent.postMessage({ type: 'iswc-shell-sync', palette: value }, location.origin);
       }
       this.#paintTrigger();
+      this.#syncAdjust();
     }
 
     #applyPanda(on: boolean, notify = true): void {
@@ -709,17 +722,32 @@ import css from 'iswc:css';
       this.#adjustBox.hidden = !abrir;
       this.#adjustBtn.setAttribute('aria-expanded', String(abrir));
       if (!abrir) return;
-      const p = this.#current();
       let ed = this.#adjustBox.querySelector<HTMLElement>('iswc-palette-adjust');
       if (!ed) {
         ed = document.createElement('iswc-palette-adjust');
         this.#adjustBox.appendChild(ed);
       }
+      this.#syncAdjust();
+    };
+
+    /**
+     * El editor refleja la paleta vigente y el tema y el Panda EFECTIVOS (los del target), no los del documento:
+     * con Panda el fondo de página va invertido y el brillo del fondo se mide sobre ese fondo.
+     */
+    #syncAdjust(): void {
+      const ed = this.#adjustBox.querySelector<HTMLElement>('iswc-palette-adjust');
+      if (!ed) return;
+      const p = this.#current();
+      if (!p) return;
       ed.setAttribute('value', p.value);
       ed.setAttribute('h', String(p.h ?? ''));
       ed.setAttribute('s', p.s);
       ed.setAttribute('b', p.b);
-    };
+      const target = this.#scopeTarget();
+      const themed = target.closest('[data-theme]') as HTMLElement | null;
+      ed.setAttribute('tema', (themed?.dataset.theme || 'dark') === 'dark' ? 'dark' : 'light');
+      ed.setAttribute('panda', target.hasAttribute('data-panda') ? 'true' : 'false');
+    }
 
     #onSlotClick = (e: Event): void => {
       const target = e.target;

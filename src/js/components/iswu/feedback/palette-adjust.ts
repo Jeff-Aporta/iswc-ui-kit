@@ -6,6 +6,9 @@ import { type Resultado } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { ajustarPerfil, hayAjuste, perfilDePaleta } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
 import { derivarPerfil } from '@jeff-aporta/iswc-base/styles/palette-perfil.min.mjs';
 import { type PaletteAdjustEventos } from './schemas.ts';
+// Los controles del editor viajan con él: quien carga el editor recibe los dos de regalo (sin pedir tags extra).
+import '../forms/angle-dial';
+import '../forms/color-range';
 import css from 'iswc:css';
 
 /**
@@ -17,8 +20,10 @@ import css from 'iswc:css';
  * Atributos
  *   value     paleta que se ajusta (`value` del catálogo)
  *   h, s, b   semillas de esa paleta (el selector las pasa; sin ellas la vista previa no se calcula)
+ *   tema      tema efectivo (`light`/`dark`); si falta, se lee del documento
+ *   panda     `true`/`false`: si el fondo de página va invertido; si falta, se lee del documento
  *
- * Parts: tabs, tab, panel, preview, dial, range, reset
+ * Parts: adjust, tabs, tab, panel, preview, dial, range, reset
  * Eventos: iswc-adjust-change (cada cambio), iswc-adjust-reset
  */
 (() => {
@@ -37,6 +42,8 @@ import css from 'iswc:css';
     @prop({ vacio: true }) accessor h = '';
     @prop({ vacio: true }) accessor s = '';
     @prop({ vacio: true }) accessor b = '';
+    @prop({ vacio: true }) accessor tema = '';
+    @prop({ vacio: true }) accessor panda = '';
     @prop({ reflect: false }) accessor tab: Entidad = 'bg';
 
     #perfil: Record<string, Campos | boolean | undefined> = {};
@@ -51,7 +58,7 @@ import css from 'iswc:css';
       const c = (this.#perfil[e] as Campos | undefined) ?? {};
       const to = c.to ?? {};
       const conSat = e !== 'title';
-      const oscuro = (this.closest('[data-theme]') ?? document.documentElement).getAttribute('data-theme') === 'dark';
+      const oscuro = this.#oscuro();
       return html`
         <div class="adjust" part="adjust">
           <div class="tabs" part="tabs" role="tablist" aria-label="Qué ajustar">
@@ -62,7 +69,7 @@ import css from 'iswc:css';
             <div class="preview" part="preview" style=${`background:${this.#vistaPrevia(e)};`}><span>${NOMBRE[e]}</span></div>
             <p class="hint">${oscuro ? 'Tema oscuro: un brillo positivo en fondo y tarjetas oscurece.' : 'Tema claro: un brillo positivo en fondo y tarjetas aclara.'}</p>
             ${this.#grupo(e, 'Color', c, conSat, '', (campo, v) => this.#fijar(e, campo, v))}
-            <details class="to">
+            <details class="to" open>
               <summary>Color final del degradado</summary>
               ${this.#grupo(e, 'Final', to, conSat, 'to', (campo, v) => this.#fijar(e, campo, v, true), false)}
             </details>
@@ -90,6 +97,19 @@ import css from 'iswc:css';
         </div>`;
     }
 
+    /** Tema efectivo: el que le pasa el selector; si no, el del documento (el kit vive en dark por defecto). */
+    #oscuro(): boolean {
+      if (this.tema === 'dark' || this.tema === 'light') return this.tema === 'dark';
+      return (document.documentElement.getAttribute('data-theme') ?? 'dark') === 'dark';
+    }
+
+    /** Panda efectivo: el que le pasa el selector; si no, el del documento. */
+    #pandaOn(): boolean {
+      if (this.panda === 'true') return true;
+      if (this.panda === 'false') return false;
+      return document.documentElement.hasAttribute('data-panda');
+    }
+
     #colorMarca(): string {
       return `hsl(${this.h || 210} ${this.s || '60%'} ${this.b || '50%'})`;
     }
@@ -102,9 +122,7 @@ import css from 'iswc:css';
 
     #vistaPrevia(e: Entidad): string {
       if (!this.h) return 'transparent';
-      const oscuro = (this.closest('[data-theme]') ?? document.documentElement).getAttribute('data-theme') === 'dark';
-      const panda = document.documentElement.hasAttribute('data-panda');
-      const d = derivarPerfil({ h: Number(this.h), s: this.s, b: this.b }, this.#perfil as never, oscuro ? 'dark' : 'light', panda);
+      const d = derivarPerfil({ h: Number(this.h), s: this.s, b: this.b }, this.#perfil as never, this.#oscuro() ? 'dark' : 'light', this.#pandaOn());
       const ent = d[e];
       return ent.degradado ? ent.css : `rgb(${ent.inicio.join(',')})`;
     }

@@ -193,12 +193,18 @@
 
 .adjust-toggle {
   @include reset-boton;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   padding: 0.3em 0.7em;
   border: 1px solid var(--iswc-border);
   border-radius: var(--iswc-radius-sm, 0.4em);
   cursor: pointer;
   color: inherit;
+  white-space: nowrap;
 }
+.adjust-toggle__icon { flex: none; width: 1em; height: 1em; opacity: 0.8; }
+.adjust-toggle[aria-expanded="true"] { background: var(--iswc-brand-soft, var(--iswc-bg-soft)); border-color: var(--iswc-brand, var(--iswc-accent)); }
 .adjust {
   /* Con el panel al tope de su alto, el ajuste y la lista se reparten el sitio y cada uno hace su scroll. */
   flex: 0 0 auto;
