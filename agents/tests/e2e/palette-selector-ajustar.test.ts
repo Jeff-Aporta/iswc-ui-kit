@@ -65,6 +65,7 @@ async function brilloPagina(p: Pagina): Promise<number> {
 }
 
 async function abrirAjustar(p: Pagina): Promise<void> {
+  await esperarSelector(p);
   await p.evaluate(() => {
     const s = document.querySelector('iswc-palette-selector') as HTMLElement & { open(): void };
     s.scrollIntoView();
@@ -78,6 +79,8 @@ async function abrirAjustar(p: Pagina): Promise<void> {
 
 /** Fija el brillo del fondo con el teclado del rango (End = +100). */
 async function brilloBg(p: Pagina, tecla: 'End' | 'Home'): Promise<void> {
+  // El editor puede estar cerrado (las pruebas se saltan por cooldown): se abre y se espera.
+  await abrirAjustar(p);
   await p.evaluate(() => {
     const ed = document.querySelector('iswc-palette-selector')!.shadowRoot!.querySelector('iswc-palette-adjust')!;
     const r = ed.shadowRoot!.querySelector('iswc-color-range[data-campo="lum"]') as HTMLElement;
