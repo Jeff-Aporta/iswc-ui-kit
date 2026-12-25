@@ -48,11 +48,11 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/styles/palette-perfil.min.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-AMOPIOKW.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-BVGLIJEM.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-C5JET7WC.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-CBIIEEHO.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-FRJ5N65N.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-G6FR7P5U.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JJMV7QDU.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-JZLNZPUM.mjs">
+<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-NPAOIT52.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-NQXJEJLU.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-S6PPPFPZ.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-TC5COXT5.mjs">
@@ -60,18 +60,18 @@
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-YS3PPRST.mjs">
 <link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-ZFX7NUPS.mjs">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/actions/button.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/actions/dropdown.min.mjs?v=59cqer">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/actions/dropdown.min.mjs?v=dclpvn">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=dsxqov">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=e3zglr">
 <link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/tooltip.min.mjs?v=r11n6j">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/select.min.mjs?v=ysr2kj">
+<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/forms/select.min.mjs?v=68ebsm">
 <link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=sj41ph">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/palettes.min.css"></noscript>
 <script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=1r0aog"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=xwf9b9"></script>
 <template data-iswc="precarga:fin"></template>
 <script type="module">
   const L = globalThis.iswcLoader;
@@ -257,20 +257,16 @@
   .page { display: grid; gap: 1.25rem; max-inline-size: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
   h1 { font-size: 1.35rem; margin: 0; }
   .intro { margin: 0; color: var(--iswc-text-dim); }
-  /* La caja del disparador: `overflow: hidden` (un desplegable no puede quedar cortado por ella) y pegada
-     a la esquina que elige la prueba. El disparador queda en la esquina de la ventana. */
   .grupo { position: fixed; z-index: 1; inline-size: 9rem; block-size: 4rem; overflow: hidden; background: var(--iswc-bg-elev); border: 1px dashed var(--iswc-border); }
   html[data-esquina="sup-izq"] .grupo { inset-block-start: 0; inset-inline-start: 0; }
   html[data-esquina="sup-der"] .grupo { inset-block-start: 0; inset-inline-end: 0; }
   html[data-esquina="inf-izq"] .grupo { inset-block-end: 0; inset-inline-start: 0; }
   html[data-esquina="inf-der"] .grupo { inset-block-end: 0; inset-inline-end: 0; }
-  /* El disparador en el MEDIO: el caso en el que el panel no cabe en ningun lado (aun asi, no se sale). */
   html[data-esquina="centro"] .grupo { inset-block-start: calc(50% - 2rem); inset-inline-start: calc(50% - 4.5rem); }
   .casilla { position: absolute; inset-block-start: 0; inline-size: 100%; display: none; }
   html[data-esquina="sup-izq"] .casilla, html[data-esquina="inf-izq"] .casilla { inset-inline-start: 0; }
   html[data-esquina="sup-der"] .casilla, html[data-esquina="inf-der"] .casilla { inset-inline-end: 0; }
   html[data-esquina="centro"] .casilla { inset-inline-start: 0; }
-  /* Solo se ve el componente que prueba la esquina: su disparador queda en la esquina de la ventana. */
   html[data-componente="desplegable"] .casilla[data-c="desplegable"],
   html[data-componente="desplegable-alto"] .casilla[data-c="desplegable-alto"],
   html[data-componente="selector"] .casilla[data-c="selector"],
