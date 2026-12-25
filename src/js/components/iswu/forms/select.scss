@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'floating' as f;
 :host {
   --iswc-select-border-radius: var(--iswc-radius-sm);
   --iswc-select-border: var(--iswc-control-border);
@@ -168,8 +169,10 @@
     position: fixed;
     z-index: 1;
     box-sizing: border-box;
-    max-block-size: 16em;
-    overflow: auto;
+    /* El panel no se sale de la pantalla: el motor deja el hueco que queda en el lado en el que se
+       abre y la lista se recorta a ese hueco (su contenido hace scroll interno). El tope propio del
+       componente (las filas que se ven) lo pone el componente en `--iswc-select-max-block-size`. */
+    @include f.panel-flotante(var(--iswc-select-max-block-size, 16em), 100%);
     padding: 0.35em;
     background: var(--iswc-bg-elev);
     border: 1px solid var(--iswc-border);

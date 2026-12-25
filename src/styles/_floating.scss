@@ -1,0 +1,17 @@
+// _floating.scss — el CONTRATO de los PANELES FLOTANTES del kit (el desplegable, el selector...):
+// el panel NUNCA se sale de la pantalla.
+//
+// El motor de posicion (el del kit base) deja el hueco que queda en el lado en el que se abre el panel
+// en `--iswc-floating-max-block-size` (y el ancho que cabe en `--iswc-floating-max-inline-size`): el
+// panel se recorta a ese hueco y su contenido hace scroll interno. El tope PROPIO del componente (su
+// `$cap` y su `$ancho`) se combina con el del motor: manda el MENOR de los dos.
+//
+// USO:
+//   @use 'floating' as f;
+//   .menu { @include f.panel-flotante(70vh, min(20em, 90vw)); }
+@mixin panel-flotante($cap: 100%, $ancho: 100%) {
+  max-block-size: min(var(--iswc-floating-max-block-size, #{$cap}), #{$cap});
+  max-inline-size: min(var(--iswc-floating-max-inline-size, #{$ancho}), #{$ancho});
+  overflow: auto;
+  overscroll-behavior: contain;
+}
