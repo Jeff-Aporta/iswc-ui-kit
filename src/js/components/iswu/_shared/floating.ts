@@ -13,7 +13,7 @@ import { computePosition, placementHaciaCentro } from '@jeff-aporta/iswc-base/co
 import type { Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 
 /** Lo que pide el componente para colocar su panel. */
-export interface FloatingRequest {
+export type FloatingRequest = {
   /** El disparador al que se ancla el panel. */
   anchor: Element;
   /** El panel que se coloca (el motor escribe en el su hueco disponible). */
@@ -26,7 +26,7 @@ export interface FloatingRequest {
   skidding?: number;
   /** Margen contra el borde de la ventana, en px (0 = el del motor). */
   margin?: number;
-}
+};
 
 /**
  * Los lados donde el panel cabe de ANCHO. Los de arriba y de abajo siempre valen (el panel usa todo

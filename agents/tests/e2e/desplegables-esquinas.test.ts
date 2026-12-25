@@ -49,13 +49,7 @@ let navegador: Navegador | null = null;
 let pagina: Pagina | null = null;
 
 /** El rect del panel abierto, el de la caja que lo rodea y el tamaño de la ventana (en CSS px). */
-type Medida = {
-  left: number; top: number; right: number; bottom: number;
-  ancho: number; alto: number;
-  vw: number; vh: number;
-  desborda: boolean;
-  recorta: boolean;
-};
+type Medida = { left: number; top: number; right: number; bottom: number; ancho: number; alto: number; vw: number; vh: number; desborda: boolean; recorta: boolean };
 
 /**
  * Mide el panel del componente: el `.menu` del desplegable, el `.listbox` del selector y el `.popup`
