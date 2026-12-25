@@ -62,11 +62,18 @@ nunca se registraron.
    - Verifica: el `sha` del plugin es de 40 hex y el `curl` de ese SHA devuelve el catálogo con las propias.
 
 5. **Comprobar en el navegador** (Playwright, servidor local del `docs/` del consumidor):
-   - el selector lista **55 opciones** (25 del kit + 30 bases; las 7 variantes van agrupadas bajo su base);
+   - el selector lista **62 opciones**: **55 bases** (25 del kit + 30 propias) y **7 variantes** agrupadas bajo su base;
    - al elegir una paleta nueva, `document.documentElement.dataset.palette` es esa paleta y
      `localStorage['iswc:app-cfg']` la guarda;
    - tras recargar, la paleta sigue elegida.
-   - Verifica: los tres puntos, con el script de este runbook (`scripts/paletas-del-plugin-en-el-consumidor/`).
+   - Verifica: los tres puntos, con el script de este runbook
+     (`agents/scripts/verificar-paletas-consumidor.mjs`, que hace las tres comprobaciones y sale en JSON):
+
+     ```
+     deno run -A agents/scripts/verificar-paletas-consumidor.mjs --pin <sha40> --url http://127.0.0.1:<puerto>/index.html
+     ```
+
+     Sin `--url` solo comprueba el catálogo publicado (el `curl` del paso 2).
 
 ## Qué hacer si falla
 
