@@ -4,6 +4,7 @@
 // La página de prueba es `view/paneles-viewport/index.html`.
 //
 //   W-PV-01  el panel pegado a cada borde de la ventana queda entero dentro de ella (390 y 1280 px).
+//   W-PV-05  un globo nunca se ve antes de estar colocado (ni la primera vez).
 //   W-PV-02  un panel más alto que la ventana se recorta y hace scroll interno.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { lanzarNavegador } from './navegador.ts';
@@ -147,6 +148,33 @@ export default definirPruebas([
         await pagina!.keyboard.press('Escape');
         await pagina!.waitForTimeout(150);
       }
+    },
+  },
+  {
+    nombre: 'W-PV-05 el globo solo se ve cuando ya esta en su sitio, tambien la primera vez',
+    categoria: 'what',
+    async correr({ expect }) {
+      await pagina!.setViewportSize({ width: 1280, height: 800 });
+      await pagina!.keyboard.press('Escape');
+      const vistos = await pagina!.evaluate(async () => {
+        const boton = document.querySelector('#con-globo')!.getBoundingClientRect();
+        const host = document.querySelector('#globo')!;
+        const popup = host.shadowRoot!.querySelector('iswc-floating')!.shadowRoot!.querySelector<HTMLElement>('.popup')!;
+        host.setAttribute('open', '');
+        const lejos: string[] = [];
+        let visible = 0;
+        const fin = performance.now() + 1500;
+        while (performance.now() < fin) {
+          await new Promise(requestAnimationFrame);
+          if (popup.hidden || getComputedStyle(popup).visibility !== 'visible') continue;
+          visible++;
+          const r = popup.getBoundingClientRect();
+          if (r.left < boton.right || Math.abs(r.top - boton.top) > 60) lejos.push(`${Math.round(r.left)},${Math.round(r.top)}`);
+        }
+        return { visible, lejos };
+      });
+      expect('el globo llega a verse', vistos.visible > 5, `cuadros=${vistos.visible}`);
+      expect('nunca se ve fuera de su sitio', vistos.lejos.length === 0, vistos.lejos.slice(0, 4).join(' | '));
     },
   },
   {

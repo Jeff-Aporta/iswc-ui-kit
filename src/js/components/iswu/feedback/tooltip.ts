@@ -273,6 +273,8 @@ type PopupRef = HTMLElement & { placement: string; distance: number; skidding: n
         this.removeAttribute('open');
         return;
       }
+      // Sin colocar no se ve (ver tooltip.scss): el motor escribe esta marca cuando ya tiene su sitio.
+      delete this.#popup.dataset['currentPlacement'];
       this.#popup.active = true;
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {

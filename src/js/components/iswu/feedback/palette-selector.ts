@@ -1,5 +1,6 @@
 // @contexto INDICE.md · src/components/feedback/palette-selector.md
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { encajar, seguirPanel } from '../../../base/seguir-panel.js';
 import { guardarAppCfg, leerAppCfg } from '@jeff-aporta/iswc-base/core/app-init.min.mjs';
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { PALETTE_FAMILIES } from '@jeff-aporta/iswc-base/styles/palette-build.min.mjs';
@@ -606,10 +607,12 @@ import css from 'iswc:css';
     #ubicar = (e?: Event): void => {
       // Un scroll DENTRO del desplegable no reposiciona el panel (solo se mueve si se mueve la página).
       if (e?.target instanceof Node && this.#panel.contains(e.target)) return;
+      seguirPanel(this.#panel, () => this.#ubicar());
       const r = computePosition({ anchor: this.#trigger, popupEl: this.#panel, placement: 'auto', distance: 6, flip: true, shift: true, flipPadding: 8, shiftPadding: 8, strategy: 'fixed' });
       if (!r) return;
       Object.assign(this.#panel.style, { top: `${r.top}px`, left: `${r.left}px` });
       this.#panel.dataset.currentPlacement = r.placement;
+      encajar(this.#panel);
     };
 
     #choose(value: string | null): void {

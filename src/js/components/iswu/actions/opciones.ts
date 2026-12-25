@@ -10,6 +10,7 @@ import {
   computePosition,
   createPopupDismiss,
 } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { seguirPanel } from '../../../base/seguir-panel.js';
 import { bloquearScroll } from '../layout/utils/scroll-lock';
 import { type Placement } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type ModoOpciones, type OpcionOpciones, type OpcionesConfirmar, type OpcionesEventos } from './schemas.ts';
@@ -552,6 +553,7 @@ class IswcOpciones extends IswcReactive {
     const ancla = this.#triggerEl;
     const panel = this.#panel;
     if (!ancla || !panel) return;
+    seguirPanel(panel, () => this.#reposicionar());
     const r = computePosition({
       anchor: ancla,
       popupEl: panel,

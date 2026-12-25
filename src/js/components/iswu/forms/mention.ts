@@ -4,6 +4,7 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import './input.js';
 import css from 'iswc:css';
 import { computePosition, createPopupDismiss } from '@jeff-aporta/iswc-base/core/position.min.mjs';
+import { seguirPanel } from '../../../base/seguir-panel.js';
 import { type MentionEventos } from './schemas.ts';
 
 /**
@@ -248,6 +249,7 @@ import { type MentionEventos } from './schemas.ts';
     #positionPopup(): void {
       const box = this.#input.parentElement!;
       const em = parseFloat(getComputedStyle(this).fontSize) || 16;
+      seguirPanel(this.#popup, () => { if (this.isOpen) this.#positionPopup(); });
       const result = computePosition({
         anchor: box,
         popupEl: this.#popup,

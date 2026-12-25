@@ -12,6 +12,9 @@
 
 :host([hidden]) { @include oculto; }
 
+/* Hasta que el motor lo coloca estaria en la esquina de la pantalla: no se ve, pero ya se puede medir. */
+.popup:not([data-current-placement])::part(popup) { visibility: hidden; }
+
 /* La flecha es del floating: se pinta por su part para que siga al globo. */
 .popup { --iswc-floating-arrow-size: var(--iswc-tooltip-arrow-size, 0.375em); &::part(arrow) { border-color: var(--iswc-tooltip-bg); background: var(--iswc-tooltip-bg); } }
 
