@@ -18,3 +18,4 @@ Los **runbooks** describen el CÓMO: los encargos repetibles ya resueltos, con p
 |---|---|
 | [consolidar-componentes.md](consolidar-componentes.md) | Consolidar un grupo de componentes redundantes en UNA entrada pública (una sola implementación) y dejar los nombres viejos como alias (puente). |
 | [componente-nuevo-en-la-lib.md](componente-nuevo-en-la-lib.md) | Crear un componente NUEVO en la LIB: los cuatro archivos, el registro, la página de prueba con DER, la e2e y el dist. |
+| [paletas-del-plugin-en-el-consumidor.md](paletas-del-plugin-en-el-consumidor.md) | Publicar las paletas propias del plugin (las 30 bases con su `init` y sus 7 variantes) para que un consumidor por CDN las vea en su selector: el archivo de ruta fija, el prefijo del plugin, el pin del consumidor y las tres comprobaciones. |

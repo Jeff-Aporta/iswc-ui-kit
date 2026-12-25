@@ -8,6 +8,7 @@
 // `deno task vendor:paletas` (corre dentro de `deno task build`).
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PREFIJO } from '../../../src/js/kit-tags.ts';
 
 const raiz = join(import.meta.dirname, '..', '..', '..');
 const ORIGEN = 'src/styles/palettes.json';
@@ -43,11 +44,20 @@ async function paletasDelKit(sha) {
 const sha = pinDelKit();
 const paletas = await paletasDelKit(sha);
 if (!Array.isArray(paletas) || !paletas.length) throw new Error('vendor-paletas: palettes.json del kit vacío');
-// Las paletas PROPIAS del plugin (prefijo `iswu-`, con su `init` y sus variantes) van tras las 25 del kit.
+// Las paletas PROPIAS del plugin (con su `init` y sus variantes) van tras las 25 del kit.
 let propias = [];
 try {
   propias = JSON.parse(readFileSync(join(raiz, 'src', 'palettes-uikit.json'), 'utf8'));
 } catch { /* sin paletas propias */ }
+// El `value` de cada paleta propia empieza por el PREFIJO del plugin (`plugin.json → prefijo`): el loader
+// rechaza el archivo entero si alguna no lo cumple («la paleta X debe empezar por <prefijo>-»), así que sin
+// este aviso el fallo sale en el navegador, con el selector en blanco.
+const prefijo = `${PREFIJO}-`;
+const delKit = new Set(paletas.map((p) => p.value));
+const ajenas = propias.filter((p) => !String(p.value ?? '').startsWith(prefijo) && !delKit.has(p.value)).map((p) => p.value);
+if (ajenas.length) {
+  throw new Error(`vendor-paletas: las paletas propias ${ajenas.join(', ')} no empiezan por ${prefijo} (el prefijo del plugin)`);
+}
 writeFileSync(join(raiz, 'src', 'palettes.json'), `${JSON.stringify([...paletas, ...propias], null, 2)}\n`);
 // Sin restos del formato viejo (un archivo por paleta).
 rmSync(join(raiz, 'src', 'palettes'), { recursive: true, force: true });
