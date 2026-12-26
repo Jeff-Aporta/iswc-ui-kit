@@ -5,7 +5,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../../js/components/iswu/actions/button.json?v=caa24b5f"
+    "file": "../../js/components/iswu/actions/button.json?v=9debb675"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -13,11 +13,11 @@
   },
   {
     "tag": "iswc-context-menu",
-    "file": "../../js/components/iswu/actions/context-menu.json?v=9e8f8a7f"
+    "file": "../../js/components/iswu/actions/context-menu.json?v=87aa97c7"
   },
   {
     "tag": "iswc-copy-button",
-    "file": "../../js/components/iswu/actions/copy-button.json?v=c80c73d0"
+    "file": "../../js/components/iswu/actions/copy-button.json?v=b798b26f"
   },
   {
     "tag": "iswc-dropdown-item",
@@ -165,7 +165,7 @@
   },
   {
     "tag": "iswc-dropzone",
-    "file": "../../js/components/iswu/forms/dropzone.json?v=91775ce2"
+    "file": "../../js/components/iswu/forms/dropzone.json?v=81ef76a7"
   },
   {
     "tag": "iswc-angle-dial",
@@ -309,7 +309,7 @@
   },
   {
     "tag": "iswc-heading",
-    "file": "../../js/components/iswu/layout/heading.json?v=71afeb3f"
+    "file": "../../js/components/iswu/layout/heading.json?v=bc8e8122"
   },
   {
     "tag": "iswc-app-shell",
@@ -429,11 +429,11 @@
   },
   {
     "tag": "iswc-carousel",
-    "file": "../../js/components/iswu/navigation/carousel.json?v=0630d2b9"
+    "file": "../../js/components/iswu/navigation/carousel.json?v=f15940f8"
   },
   {
     "tag": "iswc-mega-menu",
-    "file": "../../js/components/iswu/navigation/mega-menu.json?v=46acafbc"
+    "file": "../../js/components/iswu/navigation/mega-menu.json?v=04982bf0"
   },
   {
     "tag": "iswc-pager",
@@ -453,7 +453,7 @@
   },
   {
     "tag": "iswc-stepper",
-    "file": "../../js/components/iswu/navigation/stepper.json?v=2d17b0ad"
+    "file": "../../js/components/iswu/navigation/stepper.json?v=db6cfab9"
   },
   {
     "tag": "iswc-tab-group",
@@ -469,7 +469,7 @@
   },
   {
     "tag": "iswc-command-palette",
-    "file": "../../js/components/iswu/overlays/command-palette.json?v=14643fc3"
+    "file": "../../js/components/iswu/overlays/command-palette.json?v=902a34ef"
   },
   {
     "tag": "iswc-json-dialog",
@@ -553,7 +553,7 @@
   },
   {
     "tag": "iswc-avatar",
-    "file": "../../js/components/iswm/media/avatar.json?v=e7d13ee9"
+    "file": "../../js/components/iswm/media/avatar.json?v=80a0d947"
   },
   {
     "tag": "iswc-barcode-scanner",
@@ -561,7 +561,7 @@
   },
   {
     "tag": "iswc-barcode",
-    "file": "../../js/components/iswm/media/barcode.json?v=d82adad5"
+    "file": "../../js/components/iswm/media/barcode.json?v=430953cb"
   },
   {
     "tag": "iswc-figure",
@@ -597,7 +597,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../../js/components/iswm/media/theme-img.json?v=0a157c22"
+    "file": "../../js/components/iswm/media/theme-img.json?v=91d01dee"
   },
   {
     "tag": "iswc-video-playlist",
