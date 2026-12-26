@@ -11,8 +11,10 @@
  *
  * El selector no trae paletas quemadas: en las páginas de la LIB lista las que publica ESTE plugin
  * (`dist/cdn/palettes.json`, las 25 del kit republicadas por `deno task vendor:paletas` desde `src/palettes.json`). Se las pasa como
- * catálogo (`palettes`) a cada selector de la página que no traiga uno propio.
+ * catálogo (`palettes`) a cada selector de la página que no traiga uno propio, y las REGISTRA en el kit: sin su hoja de
+ * semillas, elegir una paleta propia dejaba la página con la de por defecto.
  */
+import { registrarPaletas } from '@jeff-aporta/iswc-base/styles/palette-registry.min.mjs';
 
 const TAGS_PIE = ['iswc-palette-selector', 'iswc-theme-toggle'];
 
@@ -27,16 +29,18 @@ const loader = (): LoaderLike | null => {
 const L = loader();
 
 /** Las paletas que publica este plugin: `palettes.json` junto a `js/` (este módulo es `js/base/pie.min.mjs`). */
-async function paletasDelPlugin(): Promise<unknown[]> {
+async function paletasDelPlugin(): Promise<Parameters<typeof registrarPaletas>[1]> {
   const r = await fetch(new URL('../../palettes.json', import.meta.url));
   if (!r.ok) throw new Error(`palettes.json HTTP ${r.status}`);
-  return (await r.json()) as unknown[];
+  return await r.json();
 }
 
 async function darPaletas(): Promise<void> {
   const selectores = [...document.querySelectorAll('iswc-palette-selector:not([palettes])')];
   if (!selectores.length) return;
-  const lista = JSON.stringify(await paletasDelPlugin());
+  const paletas = await paletasDelPlugin();
+  registrarPaletas('iswc-ui-kit', paletas);
+  const lista = JSON.stringify(paletas);
   for (const el of selectores) el.setAttribute('palettes', lista);
 }
 

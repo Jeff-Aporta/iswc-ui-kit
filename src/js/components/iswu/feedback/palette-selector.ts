@@ -124,7 +124,7 @@ import css from 'iswc:css';
     el.style.setProperty('--sw-s', p.s);
     el.style.setProperty('--sw-b', p.b);
     el.style.setProperty('--sw-ch', String(p.contrastH ?? p.h));
-    el.style.setProperty('--sw-cs', p.contrastS || '80%');
+    el.style.setProperty('--sw-cs', p.contrastS || '38%');
     el.style.setProperty('--sw-cl', p.contrastL || '50%');
     el.style.setProperty('--sw-tint', String(p.tint ?? 1));
     el.style.setProperty('--sw-font-tint', String(p.fontTint ?? (p.tint === 0 ? 0 : 1)));

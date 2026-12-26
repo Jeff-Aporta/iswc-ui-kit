@@ -25,21 +25,25 @@ export default definirPruebas([
         document.documentElement.dataset.theme = 'light';
         document.documentElement.setAttribute('data-panda', '');
       });
-      await p.waitForTimeout(300);
-      const r = await p.evaluate(() => {
-        const tt = document.querySelector('iswc-theme-toggle');
-        const ico = tt?.shadowRoot?.querySelector('iswc-check-icon-button')?.shadowRoot?.querySelector('iswc-icon');
-        // El fondo efectivo: el de la página donde vive el control (el navegador lo resuelve a rgb).
-        const muestra = document.createElement('div');
-        muestra.style.background = 'var(--iswc-bg-page)';
-        document.body.appendChild(muestra);
-        const fondo = getComputedStyle(muestra).backgroundColor;
-        muestra.remove();
-        return { color: ico ? getComputedStyle(ico).color : '', fondo };
+      // Dos sitios con fondos opuestos: el pie, que pinta el suyo, y uno suelto sobre la página invertida.
+      await p.evaluate(() => {
+        const loose = document.createElement('div');
+        loose.id = 'suelto';
+        loose.style.cssText = 'background: var(--iswc-bg-page); color: var(--iswc-text-page)';
+        loose.append(document.createElement('iswc-theme-toggle'));
+        document.body.append(loose);
       });
-      expect('el icono tiene color', !!r.color, 'el icono no tiene color');
-      const ratio = await contraste(p, r.color, r.fondo);
-      expect('el icono contrasta con el fondo efectivo (>= 3:1)', ratio >= 3, `contraste=${ratio.toFixed(2)} icono=${r.color} fondo=${r.fondo}`);
+      await p.waitForTimeout(600);
+      for (const place of ['.iswc-pie', '#suelto']) {
+        const r = await p.evaluate((place) => {
+          const box = document.querySelector(place)!;
+          const ico = box.querySelector('iswc-theme-toggle')?.shadowRoot?.querySelector('iswc-check-icon-button')?.shadowRoot?.querySelector('iswc-icon');
+          return { color: ico ? getComputedStyle(ico).color : '', fondo: getComputedStyle(box).backgroundColor };
+        }, place);
+        expect(`${place}: el icono tiene color`, !!r.color, 'el icono no tiene color');
+        const ratio = await contraste(p, r.color, r.fondo);
+        expect(`${place}: el icono contrasta con el fondo efectivo (>= 3:1)`, ratio >= 3, `contraste=${ratio.toFixed(2)} icono=${r.color} fondo=${r.fondo}`);
+      }
     },
   },
 ], {

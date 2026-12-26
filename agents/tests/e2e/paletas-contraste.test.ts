@@ -33,6 +33,14 @@ async function openPage(palette = PALETTES[0]!, theme = 'light', panda = false):
     root.toggleAttribute('data-panda', panda);
   }, { palette, theme, panda });
   await p.waitForTimeout(800);
+  // Sin esto, una paleta sin registrar se pintaria con la de por defecto y se mediria esa.
+  const painted = await p.evaluate(async (value) => {
+    const catalog = JSON.parse(document.querySelector('.iswc-pie iswc-palette-selector')!.getAttribute('palettes')!) as { value: string; h: number; s: string; b: string }[];
+    const { h, s, b } = catalog.find((entry) => entry.value === value)!;
+    const seeds = ['h', 's', 'b'].map((seed) => getComputedStyle(document.documentElement).getPropertyValue(`--iswc-brand-${seed}`).trim());
+    return { wanted: [String(h), s, b].join(' '), seeds: seeds.join(' ') };
+  }, palette);
+  if (painted.wanted !== painted.seeds) throw new Error(`la pagina no pinta ${palette}: ${JSON.stringify(painted)}`);
   return p;
 }
 
