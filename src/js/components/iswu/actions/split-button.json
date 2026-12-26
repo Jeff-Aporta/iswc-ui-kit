@@ -1,0 +1,127 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-split-button",
+  "category": "actions",
+  "title": "&lt;iswc-split-button&gt;",
+  "titleHtml": false,
+  "description": "Una acción principal y, pegado a ella, el menú con sus variantes. Se lee como un solo botón.",
+  "storageKey": "docs-iswc-split-button",
+  "events": [
+    {
+      "name": "iswc-click",
+      "detail": "{ originalEvent: Event }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-select",
+      "detail": "{ item: DropdownItemEl }",
+      "cancelable": true
+    },
+    {
+      "name": "iswc-show",
+      "detail": "undefined",
+      "cancelable": true
+    },
+    {
+      "name": "iswc-hide",
+      "detail": "undefined",
+      "cancelable": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Una acción principal y, pegado a ella, el menú con sus variantes. Se lee como un solo botón.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-split-button id=\"pg-split-button\" color=\"brand\" variant=\"outlined\" shape=\"pill\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:creation\"></iswc-icon>Mejorar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button>",
+          "target": "#pg-split-button",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:variant",
+              "label": "variant",
+              "options": [
+                "filled",
+                "outlined",
+                "soft",
+                "plain"
+              ],
+              "default": "outlined"
+            },
+            {
+              "control": "select",
+              "prop": "attr:color",
+              "label": "color",
+              "options": [
+                "brand",
+                "success",
+                "warning",
+                "danger",
+                "neutral"
+              ],
+              "default": "brand"
+            },
+            {
+              "control": "select",
+              "prop": "attr:shape",
+              "label": "shape",
+              "options": [
+                "round",
+                "pill",
+                "square"
+              ],
+              "default": "pill"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:disabled",
+              "label": "disabled"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:loading",
+              "label": "loading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variantes",
+      "title": "Variantes",
+      "lede": "Las dos mitades comparten color, forma y tamaño.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-split-button color=\"brand\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:creation\"></iswc-icon>Explicar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button> <iswc-split-button color=\"brand\" variant=\"outlined\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:creation\"></iswc-icon>Mejorar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button> <iswc-split-button color=\"brand\" variant=\"soft\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:creation\"></iswc-icon>Generar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button> <iswc-split-button color=\"danger\" shape=\"pill\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:trash-can-outline\"></iswc-icon>Eliminar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button> <iswc-split-button color=\"brand\" disabled menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:creation\"></iswc-icon>Mejorar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button> <iswc-split-button color=\"brand\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:check\"></iswc-icon>Sin menú</iswc-split-button>"
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "Una acción principal y, pegado a ella, el menú con sus variantes. Se lee como un solo botón."
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-split-button color=\"brand\" variant=\"outlined\" menu-label=\"Cambios más usados\"><iswc-icon slot=\"start\" icon=\"mdi:creation\"></iswc-icon>Mejorar<iswc-dropdown-item slot=\"menu\" value=\"corto\"><iswc-icon slot=\"icon\" icon=\"mdi:arrow-collapse-vertical\"></iswc-icon>Más corto</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"formal\"><iswc-icon slot=\"icon\" icon=\"mdi:tie\"></iswc-icon>Más formal</iswc-dropdown-item><iswc-dropdown-item slot=\"menu\" value=\"amable\"><iswc-icon slot=\"icon\" icon=\"mdi:hand-heart-outline\"></iswc-icon>Más amable</iswc-dropdown-item></iswc-split-button>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "atributos",
+      "eventos",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}
