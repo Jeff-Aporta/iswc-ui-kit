@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"build":"2026-12-25T16:09:00Z","lastbuild":1798214940772,"gitCommit":"f62aa621ef86d44203061f91efb29aadf14ba1ae","gitBranch":"dsh/iswc-overlays-viewport","kit":"a095db1a22a16a8ceaa0e77010f886449c66ce33"}
-=======
-{"build":"2026-12-25T19:18:41Z","lastbuild":1798226321392,"gitCommit":"97bb45edfa539fe8abfa22c3201efa5a0c6af6f7","gitBranch":"dsh/pal-19","kit":"a095db1a22a16a8ceaa0e77010f886449c66ce33"}
->>>>>>> origin/dsh/ctx-base
+{"build":"2026-12-26T08:51:31Z","lastbuild":1798275091251,"inicio":1798275058843,"gitCommit":"32b58d3e69a3b38630d42baf15f6ce05c96be3bb","gitBranch":"relevo/ctx-02","kit":"9b7f6c988e422efb3c0c38a2b68333f1043c4571"}
