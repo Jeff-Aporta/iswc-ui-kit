@@ -133,7 +133,7 @@
 /* info: dato a notar sin implicar éxito ni fallo (p.ej. "Nueva versión"). */
 :host([color="info"]) { @include info-tones; }
 /* error: fallo ("Error al guardar"), distinto de danger (acción destructiva). */
-:host([color="error"]) { @include tones(error); }
+:host([color="error"]) { @include tones(error); --_tone-text: var(--iswc-danger-text); }
 /* text: foreground del tema (--iswc-text). Plain/outlined legibles.
  * Distinto de neutral (#888 muted). Rampa local con color-mix. */
 :host([color="text"]) { @include text-tones; }
