@@ -12,6 +12,7 @@
 //   W-ADJ-08  el color final igual al inicio deja el color plano (imagen `none`)
 //   W-ADJ-09  con panda el fondo de página va invertido y el texto conserva el contraste AA
 //   W-ADJ-10  los controles del editor están definidos (no son etiquetas huérfanas)
+//   W-ADJ-11  el título de la página se ve con el color del perfil (`color="title"`)
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser } from 'playwright';
 import { contraste } from './color.ts';
@@ -361,6 +362,45 @@ export default definirPruebas([
       });
       expect('todos los controles tienen sombra', r.orphans === 0, `huérfanos=${r.orphans} de ${r.total}`);
       expect('todos los controles son deslizadores', r.withSlider === r.total, `con deslizador=${r.withSlider} de ${r.total}`);
+    },
+  },
+  {
+    nombre: 'W-ADJ-11 el título de la página se ve con el color del perfil (color="title")',
+    categoria: 'what',
+    async correr({ expect }) {
+      const p = pagina!;
+      await abrirAjustar(p);
+      await openTab(p, 'title');
+      await resetProfile(p);
+      // El encabezado no lo pide la pagina: se carga su modulo (el que registra el tag).
+      await p.evaluate(async (url) => {
+        await import(url);
+      }, new URL('dist/cdn/js/components/iswu/layout/heading.min.mjs', BASE).href);
+      // Un encabezado con `color="title"` toma el color de TÍTULOS del perfil (`--iswc-title`).
+      const colorDelTitulo = async (): Promise<string> => p.evaluate(() => {
+        let h = document.querySelector('iswc-heading[color="title"]') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+        if (!h) {
+          h = document.createElement('iswc-heading');
+          h.setAttribute('color', 'title');
+          h.textContent = 'Titulo';
+          document.body.appendChild(h);
+        }
+        return getComputedStyle(h.shadowRoot?.querySelector('h1') ?? h).color;
+      });
+      const antes = await colorDelTitulo();
+      await moveControl(p, 'lum', 60);
+      const despues = await colorDelTitulo();
+      expect('el titulo se repinta al mover el brillo de la pestaña Titulos', antes !== despues, `antes=${antes} despues=${despues}`);
+      // El color del encabezado es el del perfil mezclado con el texto (el mix del nivel 1).
+      const elDelPerfil = await p.evaluate(() => {
+        const sonda = document.createElement('div');
+        sonda.style.color = 'color-mix(in srgb, var(--iswc-title), var(--iswc-text) 15%)';
+        document.body.appendChild(sonda);
+        const c = getComputedStyle(sonda).color;
+        sonda.remove();
+        return c;
+      });
+      expect('el encabezado pinta el color del perfil', despues === elDelPerfil, `titulo=${despues} perfil=${elDelPerfil}`);
     },
   },
 ], {
