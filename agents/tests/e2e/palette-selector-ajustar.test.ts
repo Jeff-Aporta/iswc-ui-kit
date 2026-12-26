@@ -377,7 +377,7 @@ export default definirPruebas([
         await import(url);
       }, new URL('dist/cdn/js/components/iswu/layout/heading.min.mjs', BASE).href);
       // Un encabezado con `color="title"` toma el color de TÍTULOS del perfil (`--iswc-title`).
-      const colorDelTitulo = async (): Promise<string> => p.evaluate(() => {
+      const titleColor = async (): Promise<string> => p.evaluate(() => {
         let h = document.querySelector('iswc-heading[color="title"]') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
         if (!h) {
           h = document.createElement('iswc-heading');
@@ -387,10 +387,10 @@ export default definirPruebas([
         }
         return getComputedStyle(h.shadowRoot?.querySelector('h1') ?? h).color;
       });
-      const antes = await colorDelTitulo();
+      const before = await titleColor();
       await moveControl(p, 'lum', 60);
-      const despues = await colorDelTitulo();
-      expect('el titulo se repinta al mover el brillo de la pestaña Titulos', antes !== despues, `antes=${antes} despues=${despues}`);
+      const after = await titleColor();
+      expect('el titulo se repinta al mover el brillo de la pestaña Titulos', before !== after, `antes=${before} despues=${after}`);
       // El color del encabezado es el del perfil mezclado con el texto (el mix del nivel 1).
       const elDelPerfil = await p.evaluate(() => {
         const sonda = document.createElement('div');
@@ -400,7 +400,7 @@ export default definirPruebas([
         sonda.remove();
         return c;
       });
-      expect('el encabezado pinta el color del perfil', despues === elDelPerfil, `titulo=${despues} perfil=${elDelPerfil}`);
+      expect('el encabezado pinta el color del perfil', after === elDelPerfil, `titulo=${after} perfil=${elDelPerfil}`);
     },
   },
 ], {
