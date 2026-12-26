@@ -89,6 +89,7 @@
   padding: 0.375em;
   border: 0.0625em solid var(--iswc-adaptive-menu-menu-border);
   border-radius: var(--iswc-adaptive-menu-radius);
+  @include papel;
   background: var(--iswc-adaptive-menu-menu-bg);
   color: var(--iswc-text, inherit);
   box-shadow: var(--iswc-adaptive-menu-shadow);

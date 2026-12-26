@@ -6,7 +6,6 @@
   @include papel;
   --_texto: var(--iswc-text);
   --_texto-suave: var(--iswc-text-soft);
-  --_marca-suave: var(--iswc-brand-soft);
   --_marca-texto: var(--iswc-brand-text);
   --_peligro-suave: var(--iswc-danger-soft);
   --_peligro-texto: var(--iswc-danger-text);
@@ -20,7 +19,6 @@
   --_texto: var(--iswc-text);
   --_texto-suave: var(--iswc-text-soft);
   --_marca: var(--iswc-color-brand);
-  --_marca-suave: var(--iswc-brand-soft);
   --_marca-texto: var(--iswc-brand-text);
   --_peligro-suave: var(--iswc-danger-soft);
   --_peligro-texto: var(--iswc-danger-text);
@@ -72,7 +70,8 @@
   }
 
   &[aria-pressed='true'] {
-    background: var(--_marca-suave);
+    @include hoja;
+    background: color-mix(in srgb, var(--_marca) 16%, var(--iswc-bg-elev));
     border-color: var(--_marca);
     color: var(--_marca-texto);
   }
@@ -149,7 +148,7 @@
 
 /* El agotado: la tarjeta se apaga y su botón no se puede usar. */
 .item.agotado {
-  opacity: .85;
+  filter: grayscale(.7);
 }
 
 .item-action {

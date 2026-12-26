@@ -9,6 +9,7 @@ Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el 
 > `dist/cdn/<prefijo>Loader.min.mjs`). Sus componentes se declaran en `src/js/kit-tags.ts` (`APP_TAGS` + `RUTAS`).
 
 > **Diseño:** todo cambio visual cumple los lineamientos canónicos del kit: [agents/specs/diseno.md](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/agents/specs/diseno.md) (color solo derivado de la paleta, texto por superficie con `bg2font`, Panda, `prefers-reduced-motion`, `ratio` en imágenes, paletas como plugin, 375 px y OG).
+> **Letra y fondos:** quien pinta un fondo del tema lleva `@include superficie(<fondo>)` o `papel`, también si lo pinta con un nombre propio (`--x: var(--iswc-bg)`); un color propio se escribe con `tinta($color)` y se usa de fondo con `@include relleno($color)`. Lo vigilan `W-SUP-01` (hojas) y `W-CTX-14` (las vistas de `view/`, medidas en el navegador).
 
 - **HTML sin comentarios y con JS/CSS inline mínimo** (regla del autor, 22-dic-2026): ningún HTML fuente lleva `<!-- -->`, ni `/* */` en su `<style>`, ni comentarios en su `<script>`; la documentación va en .md o en comentarios del .ts/.scss. Las anclas del build son elementos (`<template data-iswc="…">`), no comentarios; única excepción: `<!-- iswc:precarga:inicio|fin -->`, que lee el construirApp del pin del kit hasta repinear a un kit con `<template data-iswc>`. La lógica o el estilo de peso (más de ~15 líneas) vive en un componente del kit o en su hoja y el HTML queda declarativo. Lo vigila `html-sin-comentarios.test.ts`.
 

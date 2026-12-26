@@ -11,6 +11,8 @@ const STAGING = join(Deno.cwd(), '.tmp-scss');
 
 /** Reglas sin contexto propio, con su motivo. Una excepción que ya no hace falta también falla. */
 const EXCEPTIONS: Record<string, string> = {
+  'callout.css :host(:is([variant=filled-outlined], :not([variant]))) .callout': 'sin color el papel lo pone el host; con color es un tinte translúcido sobre el sitio',
+  'callout.css :host([variant=accent]) .callout': 'igual que la variante por defecto',
   'palette-selector.css .sw--bg': 'muestra de color de la paleta: no lleva texto',
   'palette-selector.css .sw--paper': 'muestra de color de la paleta: no lleva texto',
 };
@@ -25,6 +27,16 @@ function withoutContext(css: string): string[] {
     .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
 }
 
+/** Los fondos pintados con un nombre propio (`--x: var(--iswc-bg)`) sin contexto en su regla ni en el `:host`: así se escapaban. */
+function aliasWithoutContext(css: string): string[] {
+  const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  const aliases = [...css.matchAll(/(--[\w-]+):\s*var\(--iswc-(?:bg|bg-soft|bg-elev)[,)]/g)].map(([, name]) => name!).filter((name) => name !== '--iswc-surface-bg');
+  if (!aliases.length || rules.some(([, selector, body]) => /:host\s*$/.test(selector!) && body!.includes('--iswc-surface-bg:'))) return [];
+  return rules
+    .filter(([, , body]) => aliases.some((name) => new RegExp(`(^|[;\\s])background(-color)?:\\s*var\\(${name}[,)]`).test(body!)) && !body!.includes('--iswc-surface-bg:'))
+    .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
+}
+
 /** Los radios de esquina escritos a mano: las formas (pildora, circulo, recta) y los tokens no cuentan. */
 const literalRadii = (css: string): string[] =>
   [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:border(?:-[a-z]+)*-radius|--iswc-[a-z-]*radius):\s*([^;}]+)/g)]
@@ -36,7 +48,7 @@ export default definirPruebas([
     nombre: 'W-SUP-01 toda regla que pinta un fondo del tema calcula su letra desde él',
     categoria: 'what',
     correr({ expect }) {
-      const found = sheets().flatMap((name) => withoutContext(readFileSync(join(STAGING, name), 'utf8')).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
+      const found = sheets().flatMap((name) => [withoutContext, aliasWithoutContext].flatMap((find) => find(readFileSync(join(STAGING, name), 'utf8'))).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
       const loose = [...new Set(found)].filter((rule) => !EXCEPTIONS[rule]);
       expect(`hay hojas compiladas (${sheets().length})`, sheets().length > 100);
       expect(`reglas sin @include superficie(<fondo>): ${loose.join(' | ') || 'ninguna'}`, loose.length === 0);
@@ -48,6 +60,8 @@ export default definirPruebas([
     nombre: 'W-SUP-02 el vigía ve una regla sin contexto y acepta la que lo trae',
     categoria: 'what',
     correr({ expect }) {
+      expect('alias sin contexto', aliasWithoutContext(':host { --x: var(--iswc-bg); } .a { background: var(--x); }').join() === '.a');
+      expect('alias con papel en el host', aliasWithoutContext(':host { --iswc-surface-bg: #fff; --x: var(--iswc-bg); } .a { background: var(--x); }').length === 0);
       expect('sin contexto', withoutContext('.a { background: var(--iswc-bg-elev); color: red; }').join() === '.a');
       expect('con contexto', withoutContext('.b { --iswc-surface-bg: var(--iswc-bg-elev); background: var(--iswc-bg-elev); }').length === 0);
     },

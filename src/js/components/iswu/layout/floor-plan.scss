@@ -134,5 +134,5 @@
 .estado {
   font-size: 0.72em;
   line-height: 1.1;
-  color: var(--iswc-text-soft);
+  color: color-mix(in srgb, var(--iswc-control-text) 85%, transparent);
 }

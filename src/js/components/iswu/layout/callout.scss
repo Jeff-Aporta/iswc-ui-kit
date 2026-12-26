@@ -124,6 +124,9 @@
   --iswc-callout-text: var(--iswc-danger-text);
 }
 
+/* Sin color el recuadro es opaco (papel); con color es un tinte translúcido sobre el sitio y conserva la letra de allí. */
+:host(:not([color]):is([variant="filled-outlined"], [variant="accent"], :not([variant]))) { @include papel; }
+
 /* Variantes: filled-outlined (default), filled, outlined, plain, accent.
    El selector une explícito + default con :is(:not([variant])) para
    consolidar y mantener especificidad equivalente. */
@@ -135,10 +138,9 @@
 
 :host([variant="filled"]) .callout {
   @include relleno(var(--iswc-callout-border));
-  --iswc-callout-text: var(--iswc-on-brand);
-  --iswc-callout-accent: var(--iswc-on-brand);
   border: 0;
 }
+:host([variant="filled"]) .icon { color: inherit; }
 
 :host([variant="outlined"]) .callout {
   background: transparent;

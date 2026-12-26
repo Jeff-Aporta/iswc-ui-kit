@@ -8,6 +8,7 @@
 //   W-CTX-10      los pasos anterior y siguiente recorren el catálogo y dicen la paleta puesta
 //   W-CTX-11      un botón cambia de variante después de montado y su color por defecto cambia con ella
 //   W-CTX-13      una paleta retirada que sigue guardada en las preferencias abre con la paleta por defecto, sin error ni 404
+//   W-CTX-14      todas las vistas de `view/` contrastan en claro y en las dos versiones Panda, iconos incluidos
 //   W-CTX-12      todo botón de la página tiene nombre, y el paginador y el anillo enseñan su dato entero
 import { type Browser, type Page } from 'playwright';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
@@ -82,7 +83,10 @@ function audit(p: Page): Promise<{ measured: number; bad: string[] }> {
       const style = getComputedStyle(node);
       const stops = style.backgroundImage.includes('gradient(') ? style.backgroundImage.match(/(?:rgba?|oklch|oklab|color)\([^()]*\)/g) ?? [] : [];
       const back = parent.back.map((base, end) => {
-        const flat = paint(style.backgroundColor, base);
+        // El disco de un día elegido lo pinta un pseudoelemento que cubre la celda entera.
+        const discs = ['::before', '::after'].map((pseudo) => getComputedStyle(node, pseudo))
+          .filter((disc) => disc.content !== 'none' && disc.position === 'absolute' && parseFloat(disc.width) >= node.clientWidth * 0.8 && parseFloat(disc.height) >= node.clientHeight * 0.8);
+        const flat = discs.reduce((at, disc) => paint(disc.backgroundColor, at), paint(style.backgroundColor, base));
         return stops.length ? paint(stops.at(end ? -1 : 0)!, flat) : flat;
       });
       const own = { back, alpha: parent.alpha * Number(style.opacity) };
@@ -207,6 +211,45 @@ export default definirPruebas([
       expect('el paginador llega a la pagina 9', seen.pages.includes('9'));
       expect(`el anillo dice 65% sin cortarse (${JSON.stringify(seen.ring)})`, seen.ring.text === '65%' && !seen.ring.cut);
       expect('el titulo usa la letra de la pagina', seen.fonts[0] === seen.fonts[1]);
+    },
+  },
+  {
+    nombre: 'W-CTX-14 todas las vistas del kit contrastan en claro y en las dos versiones Panda',
+    categoria: 'what',
+    timeoutMs: 420_000,
+    async correr({ expect }) {
+      const root = new URL('../../../view/', import.meta.url);
+      const views = [...Deno.readDirSync(root)].filter((entry) => entry.isDirectory && !['demo', 'estudio', 'rendimiento'].includes(entry.name)).map((entry) => entry.name).sort();
+      const bad: string[] = [];
+      let measured = 0;
+      const visit = async (view: string): Promise<void> => {
+        // Cada vista en su contexto: la base de datos del navegador es de una sola pestaña.
+        const context = await browser!.newContext({ viewport: { width: 1400, height: 1000 }, reducedMotion: 'reduce' });
+        const p = await context.newPage();
+        try {
+          await p.goto(new URL(`../${view}/index.html`, PAGE_URL).href, { waitUntil: 'load' });
+          await p.waitForSelector('html[data-app-ready]', { state: 'attached', timeout: 60_000 });
+          await p.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+          for (const [theme, panda] of [['light', false], ['light', true], ['dark', true]] as const) {
+            await p.evaluate(({ theme, panda }) => {
+              document.documentElement.dataset.theme = theme;
+              document.documentElement.toggleAttribute('data-panda', panda);
+            }, { theme, panda });
+            await p.waitForTimeout(900);
+            const result = await audit(p);
+            measured += result.measured;
+            bad.push(...result.bad.map((line) => `${view} ${theme}${panda ? ' panda' : ''}: ${line}`));
+          }
+        } finally {
+          await context.close();
+        }
+      };
+      const queue = [...views];
+      await Promise.all(Array.from({ length: 4 }, async () => {
+        for (let view = queue.shift(); view; view = queue.shift()) await visit(view);
+      }));
+      expect(`${views.length} vistas y ${measured} textos e iconos`, views.length > 40 && measured > 4000);
+      expect(`0 sin contraste (${bad.length})`, bad.length === 0, bad.slice(0, 15).join(' | '));
     },
   },
   {

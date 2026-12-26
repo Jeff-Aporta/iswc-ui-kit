@@ -2,6 +2,7 @@
 /* iswc-video-playlist */
 @use 'mixins' as *;
 :host {
+  @include papel;
   @include texto-base();
   --iswc-video-playlist-radius: var(--iswc-radius);
   --iswc-video-playlist-bg: var(--iswc-bg-elev);

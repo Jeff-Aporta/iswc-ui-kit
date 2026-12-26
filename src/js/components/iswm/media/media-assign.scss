@@ -84,7 +84,7 @@
 
 .objetivo-marca {
   font-size: .9em;
-  color: var(--_tenue);
+  color: color-mix(in srgb, currentColor 85%, transparent);
 }
 
 .rejilla {

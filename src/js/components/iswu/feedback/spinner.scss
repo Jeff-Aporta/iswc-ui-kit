@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 :host {
   --iswc-spinner-track-width: 0.15em;
   --iswc-spinner-track-color: var(--iswc-control-border);
@@ -59,6 +60,7 @@
   gap: 0.75em;
   width: auto;
   height: auto;
+  @include superficie(var(--iswc-bg));
   background: var(--iswc-spinner-backdrop);
   backdrop-filter: blur(0.125em);
   cursor: progress;

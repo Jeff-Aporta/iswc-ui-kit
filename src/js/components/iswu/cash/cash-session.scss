@@ -72,7 +72,7 @@
 .estado[data-estado='closedZ'] {
   @include hoja;
   background: var(--iswc-control-bg-hover);
-  color: var(--iswc-cash-muted);
+  color: color-mix(in srgb, var(--iswc-control-text) 85%, transparent);
 }
 
 .apertura,
