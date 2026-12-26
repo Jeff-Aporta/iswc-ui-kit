@@ -32,7 +32,7 @@
  */
 import { emit, upgradeProperties, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { IswcReactive, prop } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import { listLanguages, registerLanguage, resolveLanguage, inferLanguage, softFormat, softFormatMode } from '@jeff-aporta/iswc-base/core/code.min.mjs';
 import { formatCode, normalizeFormatConfig, DEFAULT_FORMAT } from './utils/code-format.js';
 import { applyThemeConfig, brandMonoTheme, parseThemeConfig } from './utils/code-theme.js';

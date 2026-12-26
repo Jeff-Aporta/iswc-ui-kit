@@ -148,7 +148,7 @@ deno run -A https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@<sha>/agents/scr
 `<sha>` es el SHA (40 hex) del commit de `iswc-ui-kit` donde se verificó el consumo; se sustituye por el valor real al publicar.
 Nunca se usa `@main` ni `@latest`: un consumo sin SHA fijo puede cambiar de comportamiento sin aviso.
 El pin del kit base (`is-webcomponents`) que usa esta lib es aparte y vive en `deno.json`:
-`https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/`.
+`https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9b7f6c988e422efb3c0c38a2b68333f1043c4571/dist/cdn/`.
 
 ## Verificación y dependencias
 

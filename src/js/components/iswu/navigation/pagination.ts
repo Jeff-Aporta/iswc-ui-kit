@@ -3,7 +3,8 @@ import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-e
 import { IswcReactive } from '@jeff-aporta/iswc-base/core/iswc-reactive.min.mjs';
 import { registrarTerminos } from '@jeff-aporta/iswc-base/core/localize.min.mjs';
 import { crearNodo } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
-import { INTENT, getNumberAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, getNumberAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import { PaginationTextosSchema, type PaginationChangeDetail, type PaginationModo, type PaginationSizeDetail, type PaginationTextos, type PaginationEventos, type PagerDirection, type PagerNavigateDetail } from './schemas.ts';
 import '../forms/select';
 import css from 'iswc:css';

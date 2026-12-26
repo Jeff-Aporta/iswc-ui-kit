@@ -166,7 +166,7 @@
   line-height: 1;
   padding: .2em .5em;
   border: 1px solid var(--iswc-border);
-  border-radius: var(--iswc-radius-sm, .25em);
+  border-radius: var(--iswc-radius-sm);
   background: transparent;
   color: var(--iswc-text);
   cursor: pointer;
@@ -187,7 +187,7 @@
   font-size: .85em;
   padding: .35em .75em;
   border: 1px solid var(--iswc-border);
-  border-radius: var(--iswc-radius-sm, .25em);
+  border-radius: var(--iswc-radius-sm);
   background: transparent;
   color: var(--iswc-text);
   cursor: pointer;

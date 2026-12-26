@@ -70,7 +70,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 
 ## Herramientas y scripts
 
-- [README](agents/evidencias/paletas/README.md) — Cada paleta del catálogo publicado (25 del kit + 37 propias) en claro y oscuro, sobre `view/segment-picker`, y las parejas
+- [README](agents/evidencias/paletas/README.md) — Hoja de contacto del catálogo de paletas en claro y en oscuro.
 - [README](agents/scripts/README.md) — Los scripts (las herramientas)
 - [thumbs](agents/scripts/rendimiento/thumbs.md) — Script de build transversal.
 

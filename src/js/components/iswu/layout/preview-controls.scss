@@ -11,7 +11,7 @@
   line-height: 1.45;
   color: inherit;
 }
-.panel { @include superficie(var(--iswc-bg-elev)); width: 100%; box-sizing: border-box; padding: 0.85em 1em; border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 16%, transparent)); border-radius: var(--iswc-radius, 0.5em); background: var(--iswc-bg-elev, color-mix(in srgb, currentColor 5%, transparent)); }
+.panel { @include superficie(var(--iswc-bg-elev)); width: 100%; box-sizing: border-box; padding: 0.85em 1em; border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 16%, transparent)); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev, color-mix(in srgb, currentColor 5%, transparent)); }
 .titulo { margin: 0 0 0.75em; font-weight: 700; font-size: 0.8em; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.85; }
 .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75em), 1fr)); gap: 0.85em 1.1em; align-items: start; }
 .grupo-titulo { grid-column: 1 / -1; margin: 0.35em 0 0; font-weight: 650; font-size: 0.9em; opacity: 0.9; }
@@ -72,7 +72,7 @@
   padding: 0.7em 0.85em;
   margin: 0;
   border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 18%, transparent));
-  border-radius: var(--iswc-radius, 0.5em);
+  border-radius: var(--iswc-radius);
   background: var(--iswc-bg-elev, color-mix(in srgb, currentColor 5%, transparent));
   box-shadow: 0 0.5em 1.5em -0.4em color-mix(in srgb, currentColor 28%, transparent);
   font-family: var(--iswc-sans, system-ui, sans-serif);

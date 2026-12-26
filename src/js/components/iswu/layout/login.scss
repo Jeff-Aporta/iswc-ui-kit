@@ -5,7 +5,7 @@
   --iswc-login-surface: var(--iswc-surface, var(--iswc-control-bg, oklch(from var(--iswc-color-neutral) 1 0 0)));
   --iswc-login-border: var(--iswc-border, var(--iswc-control-border, oklch(from var(--iswc-color-neutral) 0.8715 0.0123 259.8)));
   --iswc-login-muted: var(--iswc-text-muted, oklch(from var(--iswc-color-neutral) 0.5444 0.035 265.1));
-  --iswc-login-radius: var(--iswc-radius-l, .875em);
+  --iswc-login-radius: var(--iswc-radius);
   --iswc-login-gap: var(--iswc-space-m, 0.75em);
   --iswc-login-pad: calc(var(--iswc-space-l, 1em) * 1.35);
   --iswc-login-accent: var(--iswc-accent, var(--iswc-color-brand, oklch(from var(--iswc-color-neutral) 0.5741 0.2015 262)));
@@ -50,7 +50,7 @@
   gap: 0.35em;
   padding: 0.3em 0.35em;
   border: 1px solid transparent;
-  border-radius: var(--iswc-radius-m, .625em);
+  border-radius: var(--iswc-radius);
 
   &:hover { border-color: var(--iswc-login-border); }
 
@@ -78,7 +78,7 @@
   gap: 0.6em;
   padding: 0.5em 0.6em;
   border: 1px solid var(--iswc-login-border);
-  border-radius: var(--iswc-radius-m, .625em);
+  border-radius: var(--iswc-radius);
 
   &.is-current {
     border-color: var(--iswc-login-accent);

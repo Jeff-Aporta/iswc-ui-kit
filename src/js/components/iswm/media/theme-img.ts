@@ -1,6 +1,7 @@
 // @contexto INDICE.md · src/components/media/theme-img.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { setStringAttr, MEDIA_SHAPE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { MEDIA_SHAPE } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import {
   findThemeContainer,
   readTheme,

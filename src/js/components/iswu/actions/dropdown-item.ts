@@ -1,6 +1,7 @@
 // @contexto INDICE.md · src/components/actions/dropdown-item.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { INTENT, setStringAttr, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { INTENT, withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 
 import { computePosition } from '@jeff-aporta/iswc-base/core/position.min.mjs';
 import { seguirPanel } from '../../../base/seguir-panel.js';

@@ -8,7 +8,7 @@
   @include reset-boton;
   padding: 0.3em 0.7em;
   border: 0;
-  border-radius: var(--iswc-radius-sm, 0.4em);
+  border-radius: var(--iswc-radius-sm);
   cursor: pointer;
   color: inherit;
   transition: background-color 120ms ease;
@@ -22,7 +22,7 @@
   display: grid;
   place-items: center;
   min-block-size: 3em;
-  border-radius: var(--iswc-radius-sm, 0.4em);
+  border-radius: var(--iswc-radius-sm);
   border: 1px solid var(--iswc-border);
   font-size: 0.85em;
 }
@@ -36,7 +36,7 @@
   justify-self: start;
   padding: 0.3em 0.7em;
   border: 0;
-  border-radius: var(--iswc-radius-sm, 0.4em);
+  border-radius: var(--iswc-radius-sm);
   cursor: pointer;
   color: inherit;
   transition: background-color 120ms ease;

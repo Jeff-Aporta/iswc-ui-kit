@@ -79,6 +79,8 @@ for (const [origen, destino] of Object.entries(ARCHIVOS)) {
   }
   if (!texto) texto = await parcialLocal(repo, sha, origen);
   if (!texto) throw new Error(`vendor-scss: no se pudo traer ${url} (sin red y sin checkout local del pin)`);
+  // En la cache los parciales son vecinos: el `@use` relativo del kit pasa al nombre vendorizado.
+  texto = texto.replace(/@use '(?:\.\.\/)+styles\/mixins'/g, "@use 'mixins'");
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, `// @vendor ${sello} ${repo}@${sha} ${origen}\n${texto}`);
 }

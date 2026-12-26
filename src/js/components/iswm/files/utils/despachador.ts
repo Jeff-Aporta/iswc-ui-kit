@@ -8,7 +8,8 @@
  * se cargan bajo demanda y no son componentes publicos del plugin.
  */
 import { emit, IswcElement } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { setOptionalAttr, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setOptionalAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import { pintarEstado, sincronizarAlto } from './file-estado.js';
 import { resolveDispatch } from './mime-map.js';
 

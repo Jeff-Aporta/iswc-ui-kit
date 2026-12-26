@@ -7,6 +7,7 @@
 //   W-CTX-01..09  tres paletas por tres modos (claro, oscuro y claro con Panda): 0 textos por debajo de WCAG AA
 //   W-CTX-10      los pasos anterior y siguiente recorren el catálogo y dicen la paleta puesta
 //   W-CTX-11      un botón cambia de variante después de montado y su color por defecto cambia con ella
+//   W-CTX-13      una paleta retirada que sigue guardada en las preferencias abre con la paleta por defecto, sin error ni 404
 //   W-CTX-12      todo botón de la página tiene nombre, y el paginador y el anillo enseñan su dato entero
 import { type Browser, type Page } from 'playwright';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
@@ -63,17 +64,30 @@ function audit(p: Page): Promise<{ measured: number; bad: string[] }> {
         ...([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && !['SCRIPT', 'STYLE', 'TITLE', 'OPTION'].includes(el.tagName) && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ? [el] : []),
         ...(el.shadowRoot ? readable(el.shadowRoot) : []),
       ]);
-    const ratio = (el: Element, stop: number): number => {
-      const nodes = chain(el);
-      const layers = nodes.flatMap((node) => {
-        const style = getComputedStyle(node);
-        const stops = style.backgroundImage.includes('gradient(') ? style.backgroundImage.match(/(?:rgba?|oklch|oklab|color)\([^()]*\)/g) ?? [] : [];
-        return stops.length ? [stops.at(stop)!, style.backgroundColor] : [style.backgroundColor];
+    // Lo que se ve detras de un elemento es lo de su padre con sus propias capas encima: se guarda por nodo.
+    const memo = new Map<Element, { back: number[][]; alpha: number }>();
+    const behind = (node: Element | null): { back: number[][]; alpha: number } => {
+      if (!node) return { back: [[255, 255, 255], [255, 255, 255]], alpha: 1 };
+      const known = memo.get(node);
+      if (known) return known;
+      const parent = behind(parentOf(node));
+      const style = getComputedStyle(node);
+      const stops = style.backgroundImage.includes('gradient(') ? style.backgroundImage.match(/(?:rgba?|oklch|oklab|color)\([^()]*\)/g) ?? [] : [];
+      const back = parent.back.map((base, end) => {
+        const flat = paint(style.backgroundColor, base);
+        return stops.length ? paint(stops.at(end ? -1 : 0)!, flat) : flat;
       });
-      const back = layers.reverse().reduce((base, color) => paint(color, base), [255, 255, 255]);
-      const alpha = nodes.reduce((value, node) => value * Number(getComputedStyle(node).opacity), 1);
-      const [a, b] = [luminance(paint(getComputedStyle(el).color, back, alpha)), luminance(back)];
-      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      const own = { back, alpha: parent.alpha * Number(style.opacity) };
+      memo.set(node, own);
+      return own;
+    };
+    const ratio = (el: Element): number => {
+      const { back, alpha } = behind(el);
+      const color = getComputedStyle(el).color;
+      return Math.min(...back.map((base) => {
+        const [a, b] = [luminance(paint(color, base, alpha)), luminance(base)];
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      }));
     };
     const all = readable(document).filter((el) => {
       const box = el.getBoundingClientRect();
@@ -83,7 +97,7 @@ function audit(p: Page): Promise<{ measured: number; bad: string[] }> {
       const style = getComputedStyle(el);
       const size = parseFloat(style.fontSize);
       const minimum = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
-      const value = Math.min(ratio(el, 0), ratio(el, -1));
+      const value = ratio(el);
       const host = (el.getRootNode() as ShadowRoot).host?.localName ?? 'página';
       return value < minimum ? [`${host} ${el.localName}.${el.className} «${el.textContent!.trim().slice(0, 24)}» ${value.toFixed(2)}`] : [];
     });
@@ -114,6 +128,7 @@ export default definirPruebas([
   ...contrastTests.map(({ palette, mode, theme, panda }, index) => ({
     nombre: `W-CTX-${String(index + 1).padStart(2, '0')} todo contrasta con ${palette} en ${mode}`,
     categoria: 'what' as const,
+    timeoutMs: 150_000,
     async correr({ expect }: { expect: (what: string, ok: boolean, detail?: string) => void }) {
       const { measured, bad } = await auditAll(await openPage(palette, theme, panda));
       expect(`se miden mas de 700 textos (${measured})`, measured > 700);
@@ -123,6 +138,7 @@ export default definirPruebas([
   {
     nombre: 'W-CTX-10 anterior y siguiente recorren el catalogo y dicen la paleta puesta',
     categoria: 'what',
+    timeoutMs: 90_000,
     async correr({ expect }) {
       const p = await openPage();
       const read = () => p.evaluate(() => ({ palette: document.documentElement.dataset.palette, label: document.getElementById('actual')!.textContent }));
@@ -140,6 +156,7 @@ export default definirPruebas([
   {
     nombre: 'W-CTX-11 cambiar la variante despues de montar cambia el color por defecto',
     categoria: 'what',
+    timeoutMs: 90_000,
     async correr({ expect }) {
       const p = await openPage();
       const seen = await p.evaluate(async () => {
@@ -163,6 +180,7 @@ export default definirPruebas([
   {
     nombre: 'W-CTX-12 todo boton tiene nombre y el paginador y el anillo ensenan su dato entero',
     categoria: 'what',
+    timeoutMs: 90_000,
     async correr({ expect }) {
       const p = await openPage();
       const seen = await p.evaluate(() => {
@@ -181,6 +199,36 @@ export default definirPruebas([
       expect('el paginador llega a la pagina 9', seen.pages.includes('9'));
       expect(`el anillo dice 65% sin cortarse (${JSON.stringify(seen.ring)})`, seen.ring.text === '65%' && !seen.ring.cut);
       expect('el titulo usa la letra de la pagina', seen.fonts[0] === seen.fonts[1]);
+    },
+  },
+  {
+    nombre: 'W-CTX-13 una paleta retirada y guardada cae a la paleta por defecto sin error ni 404',
+    categoria: 'what',
+    timeoutMs: 90_000,
+    async correr({ expect }) {
+      const context = await browser!.newContext();
+      await context.addInitScript(() => localStorage.setItem('iswc:app-cfg', JSON.stringify({ palette: 'iswu-cardenal-brasa', theme: 'light' })));
+      const p = await context.newPage();
+      const problems: string[] = [];
+      p.on('pageerror', (error) => problems.push(error.message));
+      p.on('response', (response) => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
+      try {
+        await p.goto(PAGE_URL, { waitUntil: 'load' });
+        await p.waitForSelector('html[data-app-ready]', { state: 'attached', timeout: 60_000 });
+        await p.waitForTimeout(1500);
+        const seen = await p.evaluate(() => {
+          const seeds = (): string => ['h', 's', 'b'].map((seed) => getComputedStyle(document.documentElement).getPropertyValue(`--iswc-brand-${seed}`).trim()).join(' ');
+          const stored = seeds();
+          const label = document.querySelector('.iswc-pie iswc-palette-selector')!.shadowRoot!.querySelector('.trigger__label')!.textContent;
+          document.documentElement.dataset.palette = 'delfin';
+          return { stored, fallback: seeds(), label };
+        });
+        expect(`se pinta con la paleta por defecto (${seen.stored})`, seen.stored === seen.fallback && seen.stored !== '');
+        expect(`el selector dice una paleta que existe (${seen.label})`, !!seen.label && !seen.label.startsWith('iswu-'));
+        expect('sin errores ni 404', problems.length === 0, problems.join(' | '));
+      } finally {
+        await context.close();
+      }
     },
   },
 ], {

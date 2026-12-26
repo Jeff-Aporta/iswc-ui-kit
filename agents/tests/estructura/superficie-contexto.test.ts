@@ -25,6 +25,12 @@ function withoutContext(css: string): string[] {
     .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
 }
 
+/** Los radios de esquina escritos a mano: las formas (pildora, circulo, recta) y los tokens no cuentan. */
+const literalRadii = (css: string): string[] =>
+  [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:border(?:-[a-z]+)*-radius|--iswc-[a-z-]*radius):\s*([^;}]+)/g)]
+    .map(([, value]) => value!.trim())
+    .filter((value) => [...value.replace(/calc\([^;]*\)/g, '').matchAll(/(?<![\w-])(\d*\.?\d+)(em|rem|px)/g)].some(([, size, unit]) => { const em = Number(size) / (unit === 'px' ? 16 : 1); return em > 0 && em < 0.95; }));
+
 export default definirPruebas([
   {
     nombre: 'W-SUP-01 toda regla que pinta un fondo del tema calcula su letra desde él',
@@ -44,6 +50,15 @@ export default definirPruebas([
     correr({ expect }) {
       expect('sin contexto', withoutContext('.a { background: var(--iswc-bg-elev); color: red; }').join() === '.a');
       expect('con contexto', withoutContext('.b { --iswc-surface-bg: var(--iswc-bg-elev); background: var(--iswc-bg-elev); }').length === 0);
+    },
+  },
+  {
+    nombre: 'W-SUP-03 las esquinas usan el radio del tema, no uno escrito a mano',
+    categoria: 'what',
+    correr({ expect }) {
+      const found = sheets().flatMap((name) => literalRadii(readFileSync(join(STAGING, name), 'utf8')).map((value) => `${name.split(sep).at(-1)} ${value}`));
+      expect(`radios a mano: ${[...new Set(found)].join(' | ') || 'ninguno'}`, found.length === 0);
+      expect('el vigia ve un radio a mano', literalRadii('.a { border-radius: 0.5em; }').length === 1 && literalRadii('.b { border-radius: 999em; }').length === 0);
     },
   },
 ]);

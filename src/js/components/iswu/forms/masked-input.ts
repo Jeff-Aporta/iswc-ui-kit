@@ -4,7 +4,7 @@ import { IswcFormChrome } from '@jeff-aporta/iswc-base/core/iswc-form-chrome.min
 import { type Validez } from '@jeff-aporta/iswc-base/core/schemas.ts';
 import { type MaskedInputEventos } from './schemas.ts';
 import { apply, isComplete } from './utils/input-tokens.js';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import './input.js';
 import css from 'iswc:css';
 

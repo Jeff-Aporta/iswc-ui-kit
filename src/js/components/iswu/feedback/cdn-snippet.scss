@@ -6,7 +6,7 @@
 .cdn {
   @include superficie(var(--iswc-bg));
   --iswc-cdn-snippet-border: var(--iswc-border, color-mix(in srgb, currentColor 14%, transparent));
-  --iswc-cdn-snippet-radius: 0.85em;
+  --iswc-cdn-snippet-radius: var(--iswc-radius);
   --iswc-cdn-snippet-pre-bg: color-mix(in srgb, var(--iswc-bg-elev, var(--iswc-bg)) 88%, transparent);
   --iswc-cdn-snippet-row-bg: color-mix(in srgb, var(--iswc-bg-elev, var(--iswc-bg)) 72%, transparent);
   --iswc-cdn-snippet-text-dim: var(--iswc-text-soft, color-mix(in srgb, currentColor 60%, transparent));
@@ -79,7 +79,7 @@
   }
 }
 
-.cdn__pre { display: block; width: 100%; margin: 0; --iswc-code-min-height: 0; --iswc-code-radius: 0.45em; --iswc-code-bg: var(--iswc-cdn-snippet-pre-bg); border: 1px solid var(--iswc-cdn-snippet-border); border-radius: var(--iswc-radius); overflow: hidden; }
+.cdn__pre { display: block; width: 100%; margin: 0; --iswc-code-min-height: 0; --iswc-code-radius: var(--iswc-radius); --iswc-code-bg: var(--iswc-cdn-snippet-pre-bg); border: 1px solid var(--iswc-cdn-snippet-border); border-radius: var(--iswc-radius); overflow: hidden; }
 
 /* El código dentro de .cdn__pre lo pinta <iswc-code> (motor nativo):
    no hace falta CSS de tokens. */

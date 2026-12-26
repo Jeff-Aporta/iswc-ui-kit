@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/media/figure.md
 import { emitCancelable, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import { type FigureFit, type FigureOpenDetail, type FigureVariant, type FigureEventos } from './schemas.ts';
 import './theme-img.js';
 import css from 'iswc:css';

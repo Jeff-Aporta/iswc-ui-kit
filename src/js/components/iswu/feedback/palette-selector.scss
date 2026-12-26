@@ -67,7 +67,7 @@
   background: var(--iswc-control-bg);
   color: var(--iswc-control-text, var(--iswc-text));
   border: 1px solid var(--iswc-control-border, var(--iswc-border));
-  border-radius: var(--iswc-radius, 0.5em);
+  border-radius: var(--iswc-radius);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -200,7 +200,7 @@
   gap: 0.35em;
   padding: 0.3em 0.7em;
   border: 0;
-  border-radius: var(--iswc-radius-sm, 0.4em);
+  border-radius: var(--iswc-radius-sm);
   cursor: pointer;
   color: inherit;
   white-space: nowrap;

@@ -1,6 +1,6 @@
 // @contexto INDICE.md · src/components/layout/grid-layout.md
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 import { BreakpointHost } from './utils/breakpoint-host.js';
 import css from 'iswc:css';
 

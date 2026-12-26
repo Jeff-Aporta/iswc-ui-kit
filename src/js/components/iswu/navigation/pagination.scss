@@ -78,7 +78,7 @@
   min-width: 0;
   padding: 0.875em 1em;
   border: 1px solid var(--iswc-border);
-  border-radius: var(--iswc-pagination-radius, var(--iswc-pager-radius, 0.75em));
+  border-radius: var(--iswc-pagination-radius, var(--iswc-pager-radius, var(--iswc-radius)));
   background: var(--iswc-bg-soft);
   color: inherit;
   font-weight: 600;

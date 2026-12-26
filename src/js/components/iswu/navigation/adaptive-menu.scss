@@ -2,7 +2,7 @@
   --iswc-adaptive-menu-gap: var(--iswc-space-xs, 0.5em);
   --iswc-adaptive-menu-menu-bg: var(--iswc-bg-elev, oklch(from var(--iswc-color-neutral) 0.21 0.02 255));
   --iswc-adaptive-menu-menu-border: var(--iswc-border, oklch(from var(--iswc-color-neutral) 0.3 0.03 255));
-  --iswc-adaptive-menu-radius: var(--iswc-radius, 0.5em);
+  --iswc-adaptive-menu-radius: var(--iswc-radius);
   --iswc-adaptive-menu-shadow: var(--iswc-shadow, 0 0.75em 2em oklch(from var(--iswc-color-neutral) 0 0 0 / 35%));
   display: block;
   min-inline-size: 0;

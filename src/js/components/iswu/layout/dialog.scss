@@ -119,7 +119,7 @@
   color: var(--iswc-text, CanvasText);
   background: var(--iswc-bg, Canvas);
   border: 1px solid var(--iswc-border, color-mix(in srgb, currentColor 20%, transparent));
-  border-radius: var(--iswc-radius, 0.375em);
+  border-radius: var(--iswc-radius);
 
   &:focus-visible { outline: 2px solid var(--iswc-focus, currentColor); outline-offset: 1px; }
   &[aria-invalid="true"] { border-color: var(--iswc-danger-text, var(--iswc-color-danger, currentColor)); }

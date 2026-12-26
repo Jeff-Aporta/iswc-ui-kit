@@ -3,174 +3,752 @@
     "value": "delfin",
     "label": "Delfín",
     "family": "azules",
-    "origin": "dodgerblue",
-    "mood": "Azul franco y confiable; la paleta por defecto del kit.",
+    "origin": "dodgerblue, desaturado",
+    "mood": "Azul sereno y confiable; la paleta por defecto del kit.",
     "h": 210,
-    "s": "100%",
+    "s": "42%",
     "b": "56%",
-    "tint": 0.8
+    "tint": 0.8,
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "cardenal",
     "label": "Cardenal",
     "family": "rojos",
-    "origin": "rojo de marca #e03131",
-    "mood": "Rojo de marca sobre superficies neutras, sobrio y directo.",
+    "origin": "rojo de marca #e03131, desaturado",
+    "mood": "Rojo empolvado sobre superficies neutras, sobrio y directo.",
     "h": 0,
-    "s": "74%",
-    "b": "54%",
-    "tint": 0
+    "s": "37%",
+    "b": "59%",
+    "tint": 0,
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "iguana",
     "label": "Iguana",
     "family": "verdes",
-    "origin": "yellowgreen",
-    "mood": "Verde lima de campo, superficies muy tintadas.",
+    "origin": "yellowgreen, desaturado",
+    "mood": "Verde lima seco, de campo.",
     "h": 80,
-    "s": "61%",
-    "b": "50%",
-    "tint": 1.2
+    "s": "35%",
+    "b": "46%",
+    "tint": 1.2,
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "rubi",
     "label": "Rubí",
     "family": "rojos",
-    "origin": "red rgb(200,0,0)",
-    "mood": "Rojo intenso y apasionado.",
+    "origin": "red rgb(200,0,0), desaturado",
+    "mood": "Rojo vino, hondo y apagado.",
     "h": 0,
-    "s": "100%",
-    "b": "39%"
+    "s": "42%",
+    "b": "36%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "esmeralda",
     "label": "Esmeralda",
     "family": "verdes",
-    "origin": "green rgb(0,200,0)",
-    "mood": "Verde vivo, fresco y natural.",
+    "origin": "green rgb(0,200,0), desaturado",
+    "mood": "Verde hoja, natural y templado.",
     "h": 120,
-    "s": "100%",
-    "b": "34%"
+    "s": "42%",
+    "b": "35%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "zafiro",
     "label": "Zafiro",
     "family": "azules",
-    "origin": "blue rgb(0,0,200)",
-    "mood": "Azul profundo y elegante.",
+    "origin": "blue rgb(0,0,200), desaturado",
+    "mood": "Azul violáceo, profundo y elegante.",
     "h": 240,
-    "s": "100%",
-    "b": "45%"
+    "s": "42%",
+    "b": "45%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "citrino",
     "label": "Citrino",
     "family": "calidos",
-    "origin": "yellow rgb(200,200,0)",
-    "mood": "Amarillo solar y optimista.",
+    "origin": "yellow rgb(200,200,0), desaturado",
+    "mood": "Amarillo pajizo, claro y seco.",
     "h": 60,
-    "s": "100%",
-    "b": "39%"
+    "s": "42%",
+    "b": "53%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "orquidea",
     "label": "Orquídea",
     "family": "violetas",
-    "origin": "magenta rgb(200,0,200)",
-    "mood": "Magenta floral, creativo y audaz.",
+    "origin": "magenta rgb(200,0,200), desaturado",
+    "mood": "Magenta floral, apagado y con carácter.",
     "h": 300,
-    "s": "100%",
-    "b": "40%"
+    "s": "42%",
+    "b": "40%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "turquesa",
     "label": "Turquesa",
     "family": "azules",
-    "origin": "cyan rgb(0,200,200)",
-    "mood": "Cian tropical y limpio; la de Avatar.",
+    "origin": "cyan rgb(0,200,200), desaturado",
+    "mood": "Cian de mar calmo, limpio; la de Avatar.",
     "h": 180,
-    "s": "100%",
-    "b": "34%"
+    "s": "42%",
+    "b": "45%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "marte",
     "label": "Marte",
     "family": "calidos",
-    "origin": "tomato rgb(219,48,0)",
-    "mood": "Rojo anaranjado, enérgico como el planeta rojo.",
+    "origin": "tomato rgb(219,48,0), desaturado",
+    "mood": "Terracota, como el polvo del planeta rojo.",
     "h": 13,
-    "s": "100%",
-    "b": "43%"
+    "s": "42%",
+    "b": "45%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "granate",
     "label": "Granate",
     "family": "rojos",
-    "origin": "crimson rgb(200,40,80)",
-    "mood": "Carmesí profundo, serio y cálido.",
+    "origin": "crimson rgb(200,40,80), desaturado",
+    "mood": "Carmesí apagado, serio y cálido.",
     "h": 345,
-    "s": "67%",
-    "b": "47%"
+    "s": "36%",
+    "b": "47%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "neptuno",
     "label": "Neptuno",
     "family": "azules",
-    "origin": "skyGreen rgb(15,146,216)",
-    "mood": "Azul cielo marino, sereno.",
-    "h": 201,
-    "s": "87%",
-    "b": "45%"
+    "origin": "skyGreen rgb(15,146,216), desaturado",
+    "mood": "Azul petróleo, sereno.",
+    "h": 202,
+    "s": "40%",
+    "b": "36%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "peridoto",
     "label": "Peridoto",
     "family": "verdes",
-    "origin": "lemonGreen rgb(132,233,16)",
-    "mood": "Verde limón eléctrico y juvenil.",
+    "origin": "lemonGreen rgb(132,233,16), desaturado",
+    "mood": "Verde claro de brote, joven y suave.",
     "h": 88,
-    "s": "87%",
-    "b": "42%"
+    "s": "40%",
+    "b": "70%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "jade",
     "label": "Jade",
     "family": "verdes",
-    "origin": "militaryGreen rgb(26,128,0)",
-    "mood": "Verde bosque, firme y tranquilo.",
+    "origin": "militaryGreen rgb(26,128,0), desaturado",
+    "mood": "Verde bosque, oscuro y firme.",
     "h": 108,
-    "s": "100%",
-    "b": "28%"
+    "s": "42%",
+    "b": "25%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "aguamarina",
     "label": "Aguamarina",
     "family": "azules",
-    "origin": "aquaBlue rgb(30,168,202)",
-    "mood": "Azul agua cristalina.",
+    "origin": "aquaBlue rgb(30,168,202), desaturado",
+    "mood": "Azul agua, velado y fresco.",
     "h": 192,
-    "s": "74%",
-    "b": "42%"
+    "s": "37%",
+    "b": "42%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "amatista",
     "label": "Amatista",
     "family": "violetas",
-    "origin": "purple rgb(128,0,128)",
-    "mood": "Púrpura profundo y místico.",
+    "origin": "purple rgb(128,0,128), desaturado",
+    "mood": "Púrpura oscuro y místico.",
     "h": 300,
-    "s": "100%",
-    "b": "28%"
+    "s": "42%",
+    "b": "26%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "menta",
     "label": "Menta",
     "family": "verdes",
-    "origin": "springGreen rgb(19,200,132)",
-    "mood": "Verde menta, fresco y amable.",
-    "h": 156,
-    "s": "83%",
-    "b": "35%"
+    "origin": "springGreen rgb(19,200,132), desaturado",
+    "mood": "Verde pino con un punto de menta.",
+    "h": 158,
+    "s": "39%",
+    "b": "35%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "luna",
@@ -184,87 +762,359 @@
     "contrastH": 220,
     "contrastS": "18%",
     "contrastL": "52%",
-    "tint": 0.6
+    "tint": 0.6,
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "jupiter",
     "label": "Júpiter",
     "family": "calidos",
-    "origin": "orange rgb(200,128,0)",
-    "mood": "Naranja terroso como las bandas de Júpiter.",
+    "origin": "orange rgb(200,128,0), desaturado",
+    "mood": "Ocre terroso como las bandas de Júpiter.",
     "h": 38,
-    "s": "100%",
-    "b": "38%"
+    "s": "42%",
+    "b": "38%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "flamenco",
     "label": "Flamenco",
     "family": "violetas",
-    "origin": "pink rgb(255,128,200)",
-    "mood": "Rosa vibrante y festivo.",
+    "origin": "pink rgb(255,128,200), desaturado",
+    "mood": "Rosa seco, amable y festivo.",
     "h": 325,
-    "s": "80%",
-    "b": "46%"
+    "s": "38%",
+    "b": "55%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "lapislazuli",
     "label": "Lapislázuli",
     "family": "azules",
-    "origin": "navy rgb(0,52,163)",
-    "mood": "Azul marino noble.",
+    "origin": "navy rgb(0,52,163), desaturado",
+    "mood": "Azul marino, noble y oscuro.",
     "h": 221,
-    "s": "100%",
-    "b": "36%"
+    "s": "42%",
+    "b": "25%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "cobre",
     "label": "Cobre",
     "family": "calidos",
-    "origin": "brown rgb(143,52,0)",
+    "origin": "brown rgb(143,52,0), desaturado",
     "mood": "Marrón cobrizo, artesanal.",
     "h": 22,
-    "s": "100%",
-    "b": "32%"
+    "s": "42%",
+    "b": "31%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "tanzanita",
     "label": "Tanzanita",
     "family": "violetas",
-    "origin": "violet rgb(128,43,200)",
-    "mood": "Violeta azulado, sofisticado.",
+    "origin": "violet rgb(128,43,200), desaturado",
+    "mood": "Violeta suave, sofisticado.",
     "h": 272,
-    "s": "65%",
-    "b": "48%"
+    "s": "35%",
+    "b": "55%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "olivino",
     "label": "Olivino",
     "family": "verdes",
-    "origin": "olive rgb(128,150,0)",
+    "origin": "olive rgb(128,150,0), desaturado",
     "mood": "Verde oliva, mediterráneo y sereno.",
     "h": 68,
-    "s": "100%",
-    "b": "29%"
+    "s": "42%",
+    "b": "30%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "ambar",
     "label": "Ámbar",
     "family": "calidos",
-    "origin": "amber rgb(255,191,0)",
-    "mood": "Ámbar dorado y cálido.",
-    "h": 45,
-    "s": "100%",
-    "b": "45%"
+    "origin": "amber rgb(255,191,0), desaturado",
+    "mood": "Dorado de miel, cálido.",
+    "h": 43,
+    "s": "42%",
+    "b": "51%",
+    "init": {
+      "bg": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "card": {
+        "hue": 0,
+        "lum": 0,
+        "sat": 100,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      },
+      "title": {
+        "hue": 0,
+        "lum": 0,
+        "angle": 180,
+        "to": {
+          "hue": 0,
+          "lum": 0,
+          "sat": 100
+        }
+      }
+    }
   },
   {
     "value": "iswu-neon-menta",
-    "label": "Neón menta",
+    "label": "Menta pálida",
     "family": "verdes",
-    "origin": "menta fluorescente",
-    "mood": "Verde menta eléctrico sobre superficies claras.",
+    "origin": "menta con leche",
+    "mood": "Verde menta pálido sobre superficies claras.",
     "h": 148,
-    "s": "100%",
-    "b": "78%",
+    "s": "42%",
+    "b": "81%",
     "init": {
       "bg": {
         "angle": 200,
@@ -279,66 +1129,14 @@
     }
   },
   {
-    "value": "iswu-noche-indigo",
-    "label": "Noche índigo",
-    "family": "azules",
-    "origin": "índigo de madrugada",
-    "mood": "Azul casi negro, sereno y profundo.",
-    "h": 248,
-    "s": "28%",
-    "b": "14%",
-    "init": {
-      "bg": {
-        "lum": -12,
-        "angle": 160,
-        "to": {
-          "lum": 14,
-          "hue": 21
-        }
-      },
-      "card": {
-        "lum": 6
-      },
-      "title": {
-        "lum": 10
-      }
-    }
-  },
-  {
-    "value": "iswu-algodon",
-    "label": "Rosa algodón",
-    "family": "rojos",
-    "origin": "algodón de azúcar",
-    "mood": "Rosa pálido, suave y cálido.",
-    "h": 8,
-    "s": "40%",
-    "b": "86%",
-    "init": {
-      "bg": {
-        "lum": 8,
-        "angle": 135,
-        "to": {
-          "lum": -6,
-          "hue": 32
-        }
-      },
-      "card": {
-        "sat": 80
-      },
-      "title": {
-        "lum": 18
-      }
-    }
-  },
-  {
     "value": "iswu-cielo-claro",
     "label": "Cielo claro",
     "family": "azules",
     "origin": "cielo de mediodía",
     "mood": "Azul cielo muy luminoso.",
     "h": 220,
-    "s": "85%",
-    "b": "86%",
+    "s": "39%",
+    "b": "82%",
     "init": {
       "bg": {
         "lum": 8,
@@ -363,8 +1161,8 @@
     "origin": "bosque de noche",
     "mood": "Verde grisáceo casi negro.",
     "h": 140,
-    "s": "20%",
-    "b": "14%",
+    "s": "15%",
+    "b": "12%",
     "init": {
       "bg": {
         "lum": -12,
@@ -389,8 +1187,8 @@
     "origin": "crema con miel",
     "mood": "Crema amarilla, cálida y amable.",
     "h": 44,
-    "s": "70%",
-    "b": "86%",
+    "s": "36%",
+    "b": "83%",
     "init": {
       "bg": {
         "lum": 8,
@@ -414,9 +1212,9 @@
     "family": "azules",
     "origin": "neblina de costa",
     "mood": "Cian grisáceo muy suave.",
-    "h": 172,
+    "h": 176,
     "s": "28%",
-    "b": "86%",
+    "b": "90%",
     "init": {
       "bg": {
         "lum": 8,
@@ -439,10 +1237,10 @@
     "label": "Coral rosado",
     "family": "rojos",
     "origin": "coral rosado",
-    "mood": "Rosa coral, jovial y cercano.",
+    "mood": "Rosa coral suave y cercano.",
     "h": 352,
-    "s": "55%",
-    "b": "70%",
+    "s": "33%",
+    "b": "77%",
     "init": {
       "bg": {
         "angle": 200,
@@ -461,10 +1259,10 @@
     "label": "Selva profunda",
     "family": "verdes",
     "origin": "selva densa",
-    "mood": "Verde intenso y oscuro.",
-    "h": 140,
-    "s": "85%",
-    "b": "22%",
+    "mood": "Verde de bosque, denso y oscuro.",
+    "h": 139,
+    "s": "38%",
+    "b": "17%",
     "init": {
       "bg": {
         "lum": -12,
@@ -483,92 +1281,14 @@
     }
   },
   {
-    "value": "iswu-primavera",
-    "label": "Primavera",
-    "family": "verdes",
-    "origin": "brote de primavera",
-    "mood": "Verde fresco y claro.",
-    "h": 128,
-    "s": "85%",
-    "b": "86%",
-    "init": {
-      "bg": {
-        "lum": 8,
-        "angle": 135,
-        "to": {
-          "lum": -6,
-          "hue": 40
-        }
-      },
-      "card": {
-        "sat": 80
-      },
-      "title": {
-        "lum": 18
-      }
-    }
-  },
-  {
-    "value": "iswu-pistacho",
-    "label": "Pistacho",
-    "family": "verdes",
-    "origin": "pistacho",
-    "mood": "Verde lima apagado y claro.",
-    "h": 84,
-    "s": "55%",
-    "b": "86%",
-    "init": {
-      "bg": {
-        "lum": 8,
-        "angle": 135,
-        "to": {
-          "lum": -6,
-          "hue": 24
-        }
-      },
-      "card": {
-        "sat": 80
-      },
-      "title": {
-        "lum": 18
-      }
-    }
-  },
-  {
-    "value": "iswu-salvia-clara",
-    "label": "Salvia clara",
-    "family": "verdes",
-    "origin": "salvia",
-    "mood": "Verde salvia muy suave.",
-    "h": 108,
-    "s": "28%",
-    "b": "86%",
-    "init": {
-      "bg": {
-        "lum": 8,
-        "angle": 135,
-        "to": {
-          "lum": -6,
-          "hue": 28
-        }
-      },
-      "card": {
-        "sat": 80
-      },
-      "title": {
-        "lum": 18
-      }
-    }
-  },
-  {
     "value": "iswu-lavanda-vibrante",
-    "label": "Lavanda vibrante",
+    "label": "Lavanda serena",
     "family": "violetas",
     "origin": "lavanda",
-    "mood": "Violeta claro y vivo.",
+    "mood": "Violeta claro y sereno.",
     "h": 264,
-    "s": "85%",
-    "b": "86%",
+    "s": "39%",
+    "b": "79%",
     "init": {
       "bg": {
         "lum": 8,
@@ -593,7 +1313,7 @@
     "origin": "brasa encendida",
     "mood": "Ámbar sobre fondo casi negro.",
     "h": 40,
-    "s": "100%",
+    "s": "42%",
     "b": "14%",
     "init": {
       "bg": {
@@ -619,8 +1339,8 @@
     "origin": "vino tinto",
     "mood": "Rojo vino muy oscuro.",
     "h": 4,
-    "s": "40%",
-    "b": "14%",
+    "s": "31%",
+    "b": "22%",
     "init": {
       "bg": {
         "lum": -12,
@@ -646,7 +1366,7 @@
     "mood": "Rosa violáceo apagado.",
     "h": 324,
     "s": "28%",
-    "b": "70%",
+    "b": "65%",
     "init": {
       "bg": {
         "angle": 200,
@@ -661,40 +1381,14 @@
     }
   },
   {
-    "value": "iswu-ciruela",
-    "label": "Ciruela",
-    "family": "violetas",
-    "origin": "ciruela madura",
-    "mood": "Magenta oscuro y elegante.",
-    "h": 328,
-    "s": "55%",
-    "b": "22%",
-    "init": {
-      "bg": {
-        "lum": -12,
-        "angle": 160,
-        "to": {
-          "lum": 14,
-          "hue": 21
-        }
-      },
-      "card": {
-        "lum": 6
-      },
-      "title": {
-        "lum": 10
-      }
-    }
-  },
-  {
     "value": "iswu-hielo",
     "label": "Hielo",
     "family": "azules",
     "origin": "hielo glaciar",
-    "mood": "Cian helado y brillante.",
-    "h": 200,
-    "s": "100%",
-    "b": "86%",
+    "mood": "Azul helado y tranquilo.",
+    "h": 198,
+    "s": "42%",
+    "b": "70%",
     "init": {
       "bg": {
         "lum": 8,
@@ -719,8 +1413,8 @@
     "origin": "añil claro",
     "mood": "Azul añil amable.",
     "h": 240,
-    "s": "70%",
-    "b": "78%",
+    "s": "36%",
+    "b": "69%",
     "init": {
       "bg": {
         "angle": 200,
@@ -731,54 +1425,6 @@
       },
       "card": {
         "lum": 4
-      }
-    }
-  },
-  {
-    "value": "iswu-glicina",
-    "label": "Glicina",
-    "family": "violetas",
-    "origin": "glicina",
-    "mood": "Violeta grisáceo medio.",
-    "h": 284,
-    "s": "28%",
-    "b": "62%",
-    "init": {
-      "bg": {
-        "angle": 200,
-        "to": {
-          "hue": 30,
-          "lum": 10
-        }
-      },
-      "card": {
-        "lum": 4
-      }
-    }
-  },
-  {
-    "value": "iswu-lima-palida",
-    "label": "Lima pálida",
-    "family": "calidos",
-    "origin": "lima pálida",
-    "mood": "Amarillo verdoso claro.",
-    "h": 64,
-    "s": "55%",
-    "b": "86%",
-    "init": {
-      "bg": {
-        "lum": 8,
-        "angle": 135,
-        "to": {
-          "lum": -6,
-          "hue": 24
-        }
-      },
-      "card": {
-        "sat": 80
-      },
-      "title": {
-        "lum": 18
       }
     }
   },
@@ -787,10 +1433,10 @@
     "label": "Medianoche violeta",
     "family": "violetas",
     "origin": "medianoche",
-    "mood": "Violeta casi negro.",
+    "mood": "Violeta de noche, apagado.",
     "h": 272,
-    "s": "28%",
-    "b": "14%",
+    "s": "15%",
+    "b": "30%",
     "init": {
       "bg": {
         "lum": -12,
@@ -841,7 +1487,7 @@
     "origin": "petróleo",
     "mood": "Azul verdoso profundo.",
     "h": 200,
-    "s": "70%",
+    "s": "36%",
     "b": "22%",
     "init": {
       "bg": {
@@ -866,9 +1512,9 @@
     "family": "verdes",
     "origin": "musgo",
     "mood": "Verde oliva oscuro.",
-    "h": 72,
-    "s": "70%",
-    "b": "22%",
+    "h": 64,
+    "s": "35%",
+    "b": "20%",
     "init": {
       "bg": {
         "lum": -12,
@@ -894,7 +1540,7 @@
     "mood": "Lila muy claro.",
     "h": 296,
     "s": "28%",
-    "b": "86%",
+    "b": "89%",
     "init": {
       "bg": {
         "lum": 8,
@@ -917,32 +1563,10 @@
     "label": "Salmón",
     "family": "calidos",
     "origin": "salmón",
-    "mood": "Naranja rosado vivo.",
+    "mood": "Naranja rosado apagado.",
     "h": 16,
-    "s": "85%",
-    "b": "70%",
-    "init": {
-      "bg": {
-        "angle": 200,
-        "to": {
-          "hue": 30,
-          "lum": 10
-        }
-      },
-      "card": {
-        "lum": 4
-      }
-    }
-  },
-  {
-    "value": "iswu-brezo",
-    "label": "Brezo",
-    "family": "violetas",
-    "origin": "brezo",
-    "mood": "Violeta rosado medio.",
-    "h": 304,
-    "s": "28%",
-    "b": "62%",
+    "s": "39%",
+    "b": "65%",
     "init": {
       "bg": {
         "angle": 200,
@@ -962,9 +1586,9 @@
     "family": "azules",
     "origin": "abismo",
     "mood": "Azul marino casi negro.",
-    "h": 228,
-    "s": "40%",
-    "b": "14%",
+    "h": 225,
+    "s": "28%",
+    "b": "12%",
     "init": {
       "bg": {
         "lum": -12,
@@ -988,9 +1612,9 @@
     "family": "verdes",
     "origin": "pino",
     "mood": "Verde azulado oscuro.",
-    "h": 164,
-    "s": "85%",
-    "b": "22%",
+    "h": 169,
+    "s": "38%",
+    "b": "26%",
     "init": {
       "bg": {
         "lum": -12,
@@ -1005,165 +1629,6 @@
       },
       "title": {
         "lum": 10
-      }
-    }
-  },
-  {
-    "value": "iswu-cardenal-noche",
-    "label": "Cardenal noche",
-    "family": "rojos",
-    "origin": "rojo de marca #e03131",
-    "mood": "Cardenal con Panda y fondo profundo.",
-    "h": 0,
-    "s": "74%",
-    "b": "54%",
-    "variante": "cardenal",
-    "init": {
-      "panda": true,
-      "bg": {
-        "lum": -10,
-        "angle": 170,
-        "to": {
-          "lum": 12,
-          "hue": -14
-        }
-      },
-      "card": {
-        "lum": 5
-      }
-    }
-  },
-  {
-    "value": "iswu-cardenal-brasa",
-    "label": "Cardenal brasa",
-    "family": "rojos",
-    "origin": "rojo de marca #e03131",
-    "mood": "Cardenal con degradado cálido.",
-    "h": 0,
-    "s": "74%",
-    "b": "54%",
-    "variante": "cardenal",
-    "init": {
-      "bg": {
-        "angle": 210,
-        "to": {
-          "hue": 30,
-          "lum": 8
-        }
-      },
-      "title": {
-        "lum": 15
-      }
-    }
-  },
-  {
-    "value": "iswu-cardenal-seda",
-    "label": "Cardenal seda",
-    "family": "rojos",
-    "origin": "rojo de marca #e03131",
-    "mood": "Cardenal apagado y elegante.",
-    "h": 0,
-    "s": "74%",
-    "b": "54%",
-    "variante": "cardenal",
-    "init": {
-      "bg": {
-        "sat": 55
-      },
-      "card": {
-        "sat": 60
-      },
-      "title": {
-        "hue": -8
-      }
-    }
-  },
-  {
-    "value": "iswu-delfin-profundo",
-    "label": "Delfín profundo",
-    "family": "azules",
-    "origin": "dodgerblue",
-    "mood": "Delfín en abismo con degradado.",
-    "h": 210,
-    "s": "100%",
-    "b": "56%",
-    "variante": "delfin",
-    "init": {
-      "panda": true,
-      "bg": {
-        "lum": -14,
-        "angle": 180,
-        "to": {
-          "hue": -20,
-          "lum": 10
-        }
-      }
-    }
-  },
-  {
-    "value": "iswu-esmeralda-bosque",
-    "label": "Esmeralda bosque",
-    "family": "verdes",
-    "origin": "green rgb(0,200,0)",
-    "mood": "Esmeralda umbría.",
-    "h": 120,
-    "s": "100%",
-    "b": "34%",
-    "variante": "esmeralda",
-    "init": {
-      "bg": {
-        "lum": -8,
-        "sat": 80,
-        "to": {
-          "hue": 25,
-          "lum": 6
-        }
-      }
-    }
-  },
-  {
-    "value": "iswu-amatista-aurora",
-    "label": "Amatista aurora",
-    "family": "violetas",
-    "origin": "purple rgb(128,0,128)",
-    "mood": "Amatista con degradado de aurora.",
-    "h": 300,
-    "s": "100%",
-    "b": "28%",
-    "variante": "amatista",
-    "init": {
-      "bg": {
-        "angle": 150,
-        "to": {
-          "hue": -35,
-          "lum": 8
-        }
-      },
-      "title": {
-        "lum": 12
-      }
-    }
-  },
-  {
-    "value": "iswu-ambar-atardecer",
-    "label": "Ámbar atardecer",
-    "family": "calidos",
-    "origin": "amber rgb(255,191,0)",
-    "mood": "Ámbar con fondo de atardecer.",
-    "h": 45,
-    "s": "100%",
-    "b": "45%",
-    "variante": "ambar",
-    "init": {
-      "bg": {
-        "angle": 190,
-        "to": {
-          "hue": -25,
-          "lum": -6
-        }
-      },
-      "card": {
-        "sat": 85
       }
     }
   }

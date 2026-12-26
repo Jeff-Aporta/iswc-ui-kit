@@ -1,6 +1,7 @@
 // @contexto INDICE.md · src/components/media/video.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
-import { withStyleAttrs, setStringAttr } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { setStringAttr } from '@jeff-aporta/iswc-base/core/attrs-basics.min.mjs';
 
 // El componente vive en esta LIB (no en el núcleo): se pide por su ruta RELATIVA.
 import '../../iswu/actions/check-icon-button';

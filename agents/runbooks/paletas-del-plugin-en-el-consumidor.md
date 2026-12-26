@@ -59,11 +59,11 @@ nunca se registraron.
    publicado: las 25 del kit + las propias).
    - Verifica: `deno task vendor:paletas` (regenera `src/palettes.json`) sin error y sin el aviso «no empiezan por
      el prefijo».
-   - Cuenta: `propias = 30 bases (todas con `init`) + 7 variantes (con `init` y `variante` apuntando a su base)`.
+   - Cuenta: todas con `init`; una variante lleva además `variante` apuntando a su base y un color principal distinto del de ella.
 
 2. **Publicar** → `deno task build` (que corre `vendor:paletas` y copia el archivo a `dist/cdn/palettes.json`).
-   - Verifica: `curl https://cdn.jsdelivr.net/gh/<usuario>/<repo>@<sha>/dist/cdn/palettes.json` → **62 entradas**
-     (25 del kit + 37 propias) y **37 con `init`**.
+   - Verifica: `curl https://cdn.jsdelivr.net/gh/<usuario>/<repo>@<sha>/dist/cdn/palettes.json` → las **25 del kit más las
+     propias** de `src/palettes-uikit.json`, y todas las propias con `init`.
 
 3. **Publicar en `main` y pinear el consumidor**: el SHA que se pinea es el de `main` con el catálogo dentro.
    - Verifica: `git ls-remote origin <repo>` → el SHA existe; el `curl` del paso 2 con ese SHA responde lo mismo.
@@ -72,7 +72,7 @@ nunca se registraron.
    - Verifica: el `sha` del plugin es de 40 hex y el `curl` de ese SHA devuelve el catálogo con las propias.
 
 5. **Comprobar en el navegador** (Playwright, servidor local del `docs/` del consumidor):
-   - el selector lista **62 opciones**: **55 bases** (25 del kit + 30 propias) y **7 variantes** agrupadas bajo su base;
+   - el selector lista **una opción por paleta publicada** (las variantes, agrupadas bajo su base);
    - al elegir una paleta nueva, `document.documentElement.dataset.palette` es esa paleta y
      `localStorage['iswc:app-cfg']` la guarda;
    - tras recargar, la paleta sigue elegida.

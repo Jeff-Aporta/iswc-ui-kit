@@ -418,7 +418,7 @@
 }
 /* Solo ícono + square: cuadrado exacto (el modo solo ícono por defecto es una píldora de 1.6×). */
 :host([padding="square"]) .btn.btn { inline-size: var(--_height); }
-:host([padding="square"]:not([shape])) { --iswc-button-border-radius: var(--iswc-radius-sm, 0.375em); }
+:host([padding="square"]:not([shape])) { --iswc-button-border-radius: var(--iswc-radius-sm); }
 :host([padding="unset"]) .btn {
   padding: var(--iswc-button-padding, 0);
   height: auto;

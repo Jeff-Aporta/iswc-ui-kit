@@ -6,11 +6,11 @@
   --iswc-login-dropdown-width: 17em;
   --iswc-login-dropdown-surface: var(--iswc-surface, var(--iswc-bg-elev, var(--iswc-bg, oklch(from var(--iswc-color-neutral) 1 0 0))));
   --iswc-login-dropdown-border: var(--iswc-border, oklch(from var(--iswc-color-neutral) 0.5965 0 0 / 25%));
-  --iswc-login-dropdown-radius: var(--iswc-radius-l, .75em);
+  --iswc-login-dropdown-radius: var(--iswc-radius);
   --iswc-login-dropdown-shadow: var(--iswc-popover-shadow, var(--iswc-shadow-m, 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 30%)));
   --iswc-session-menu-surface: var(--iswc-surface, var(--iswc-bg-elev, var(--iswc-bg, oklch(from var(--iswc-color-neutral) 1 0 0))));
   --iswc-session-menu-border: var(--iswc-border, oklch(from var(--iswc-color-neutral) 0.5965 0 0 / 25%));
-  --iswc-session-menu-radius: var(--iswc-radius-l, .75em);
+  --iswc-session-menu-radius: var(--iswc-radius);
   --iswc-session-menu-shadow: var(--iswc-popover-shadow, var(--iswc-shadow-m, 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 30%)));
 
   display: inline-flex;
@@ -86,7 +86,7 @@
   resize: vertical;
   margin: 0;
   padding: 0.45em 0.55em;
-  border-radius: var(--iswc-radius-s, .6098em);
+  border-radius: var(--iswc-radius-sm);
   border: 1px solid var(--iswc-control-border, var(--iswc-login-dropdown-border));
   background: var(--iswc-control-bg, transparent);
   color: inherit;
