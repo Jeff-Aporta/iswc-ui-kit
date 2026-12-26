@@ -128,6 +128,13 @@ export type OpcionesConfirmar = { titulo?: string; mensaje?: string; aceptar?: s
  * share-button.schemas.ts — tipos de `<iswc-share-button>`.
  */
 
+/**
+ * split-button — tipos de `<iswc-split-button>`.
+ */
+
+/** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
+export type SplitButtonEventos = { 'iswc-click': { originalEvent: Event }; 'iswc-select': { item: DropdownItemEl }; 'iswc-show': undefined; 'iswc-hide': undefined };
+
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type ShareButtonEventos = { 'iswc-share': { how: 'shared' | 'copied'; url: string; text: string; title: string }; 'iswc-error': undefined };
 

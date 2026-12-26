@@ -125,6 +125,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [fab](src/js/components/iswu/actions/fab.md) — tag: iswc-fab
 - [opcion](src/js/components/iswu/actions/opcion.md) — tag: iswc-opcion
 - [opciones](src/js/components/iswu/actions/opciones.md) — tag: iswc-opciones
+- [split-button](src/js/components/iswu/actions/split-button.md) — tag: iswc-split-button
 - [share-button](src/js/components/iswu/actions/share-button.md) — tag: iswc-share-button
 - [speed-dial-action](src/js/components/iswu/actions/speed-dial-action.md) — tag: iswc-speed-dial-action
 - [speed-dial](src/js/components/iswu/actions/speed-dial.md) — tag: iswc-speed-dial

@@ -9,6 +9,7 @@ Botones y acciones: lo que el usuario pulsa para que pase algo.
 |---|---|---|
 | `iswc-button` | Button | [button.md](button.md) |
 | `iswc-button-group` | Button Group | [button-group.md](button-group.md) |
+| `iswc-split-button` | Split Button | [split-button.md](split-button.md) |
 | `iswc-copy-button` | Copy Button | [copy-button.md](copy-button.md) |
 | `iswc-share-button` | Share Button | [share-button.md](share-button.md) |
 | `iswc-check-icon-button` | Check Icon Button | [check-icon-button.md](check-icon-button.md) |

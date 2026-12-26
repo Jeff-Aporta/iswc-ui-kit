@@ -36,6 +36,10 @@
     "file": "../src/js/components/iswu/actions/opciones.json?v=66fccb9e"
   },
   {
+    "tag": "iswc-split-button",
+    "file": "../src/js/components/iswu/actions/split-button.json"
+  },
+  {
     "tag": "iswc-share-button",
     "file": "../src/js/components/iswu/actions/share-button.json?v=0afb278e"
   },
