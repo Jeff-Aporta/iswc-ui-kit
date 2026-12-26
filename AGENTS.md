@@ -71,6 +71,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 
 ## Herramientas y scripts
 
+- [informe](agents/evidencias/contraste-contexto/informe.md) — Auditoría de contraste por componente, antes y después.
 - [README](agents/evidencias/paletas/README.md) — Hoja de contacto del catálogo de paletas en claro y en oscuro.
 - [README](agents/scripts/README.md) — Los scripts (las herramientas)
 - [thumbs](agents/scripts/rendimiento/thumbs.md) — Script de build transversal.
