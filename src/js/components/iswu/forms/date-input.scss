@@ -35,7 +35,7 @@
     background: transparent;
     color: color-mix(in srgb, currentColor 72%, transparent);
     cursor: pointer;
-    &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
+    &:hover:not(:disabled) { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
     /* El botón del kit trae relleno y fondo de marca: aquí es un ícono discreto dentro del campo. */
     &::part(button) {
       min-width: 0;
@@ -166,7 +166,7 @@
     @include reset-boton;
     font-size: 0.85em;
     cursor: pointer;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     &.primary {
       background: var(--iswc-color-brand-strong);

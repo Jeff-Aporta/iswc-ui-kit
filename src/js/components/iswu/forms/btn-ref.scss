@@ -41,6 +41,7 @@
   }
 
   .base {
+    @include superficie(var(--iswc-btn-ref-bg));
     display: flex;
     align-items: center;
     gap: 0.15em;
@@ -120,7 +121,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     &[aria-selected="true"],
     &[data-active] {
@@ -139,7 +140,7 @@
     border-top: 0.0625em solid var(--iswc-border);
     margin-block-start: 0.25em;
     padding-block-start: 0.55em;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     &[data-active] {
       background: var(--iswc-accent-bg);
@@ -157,7 +158,9 @@
 }
 
 :host([readonly]) {
-  .base { --iswc-btn-ref-text: var(--iswc-text); background: transparent; border-style: dashed; }
+  --iswc-btn-ref-text: var(--iswc-text);
+
+.base { background: transparent; color: var(--iswc-btn-ref-text); border-style: dashed; }
 }
 
 :host([error]) {

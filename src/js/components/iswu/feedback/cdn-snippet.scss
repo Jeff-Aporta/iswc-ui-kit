@@ -47,6 +47,7 @@
 }
 
 .cdn__copy {
+  @include superficie(var(--iswc-control-bg));
   appearance: none;
   display: inline-flex;
   align-items: center;

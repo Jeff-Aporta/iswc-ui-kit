@@ -15,7 +15,7 @@
     "      font: inherit;",
     "      padding: .5rem 1rem;",
     "      background: var(--iswc-accent);",
-    "      color: var(--iswc-on-accent, #fff);",
+    "      color: var(--iswc-on-brand);",
     "      border: 0; border-radius: 999px;",
     "      cursor: pointer;",
     "    }"

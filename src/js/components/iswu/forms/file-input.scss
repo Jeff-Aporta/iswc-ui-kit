@@ -7,6 +7,7 @@
 .hint { font-size: 0.85em; color: var(--iswc-text-soft); &[hidden] { @include oculto; }; }
 
 .dropzone {
+  @include superficie(var(--iswc-control-bg));
   position: relative;
   display: flex;
   align-items: center;
@@ -22,8 +23,9 @@
   box-sizing: border-box;
 
   &:hover {
+    @include superficie(color-mix(in srgb, var(--iswc-color-brand) 14%, var(--iswc-control-bg)));
     border-color: color-mix(in srgb, var(--iswc-color-brand) 45%, var(--iswc-control-border));
-    background: color-mix(in srgb, var(--iswc-color-brand) 30%, transparent);
+    background: color-mix(in srgb, var(--iswc-color-brand) 14%, var(--iswc-control-bg));
   }
 
   &:focus-visible {
@@ -36,7 +38,7 @@
  * (toggled desde ElementInternals). Mantenerlos en formato atributo evita el
  * selector `:state(...)` que esbuild rechaza dentro de nesting de Shadow DOM. */
 :host([data-state-dragging]) {
-.dropzone { border-color: var(--iswc-color-brand); border-style: solid; background: color-mix(in srgb, var(--iswc-color-brand) 30%, transparent); }
+.dropzone { border-color: var(--iswc-color-brand); border-style: solid; background: color-mix(in srgb, var(--iswc-color-brand) 14%, var(--iswc-control-bg)); }
 }
 
 :host([disabled]),

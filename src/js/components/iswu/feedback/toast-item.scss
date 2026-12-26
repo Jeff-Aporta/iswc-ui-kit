@@ -2,7 +2,7 @@
 @use 'mixins' as *;
 
 :host {
-  @include variantes(iswc-toast-item); --_bg: var(--iswc-control-bg); --_border: var(--iswc-control-border); --_text: var(--iswc-control-text); --_accent: var(--iswc-muted); display: block; font-family: var(--iswc-font-family); font-size: inherit; box-sizing: border-box; pointer-events: auto; max-width: min(24em, 100vw - 2em); }
+  @include variantes(iswc-toast-item); --_bg: var(--iswc-control-bg); --_border: var(--iswc-control-border); --_text: var(--iswc-control-text); --_accent: var(--iswc-text-soft); display: block; font-family: var(--iswc-font-family); font-size: inherit; box-sizing: border-box; pointer-events: auto; max-width: min(24em, 100vw - 2em); }
 
 :host(:is([hidden], :not([open]))) {
   @include oculto;
@@ -18,7 +18,7 @@
   --_bg: var(--iswc-control-bg);
   --_border: var(--iswc-control-border);
   --_text: var(--iswc-control-text);
-  --_accent: var(--iswc-muted);
+  --_accent: var(--iswc-text-soft);
 }
 :host([color="text"]) {
   /* Flota sobre la página: el fondo es sólido para que el texto se lea sobre cualquier contenido. */
@@ -45,7 +45,7 @@
 }
 
 /* El TS la oculta sin ícono asignado: la columna solo existe si hay ícono. */
-.icon { display: inline-flex; flex: none; align-items: center; font-size: 1.25em; line-height: 0; margin-top: 0.1em; color: var(--_accent); &[hidden] { display: none; }; }
+.icon { display: inline-flex; flex: none; align-items: center; font-size: 1.25em; line-height: 0; margin-top: 0.1em; color: color-mix(in oklab, var(--_accent) 45%, var(--_text)); &[hidden] { display: none; }; }
 .message { flex: 1; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
 
 /* Un mensaje larguísimo no se come la pantalla; el detalle queda en iswc-after-show. */

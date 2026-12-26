@@ -37,6 +37,7 @@
   user-select: none;
 }
 .item:hover:not(.disabled), .item:focus-visible:not(.disabled) {
+  @include superficie(var(--iswc-dropdown-item-bg-hover));
   background: var(--iswc-dropdown-item-bg-hover);
   outline: none;
 }

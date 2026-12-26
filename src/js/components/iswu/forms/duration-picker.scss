@@ -2,7 +2,7 @@
 /* iswc-duration-picker */
 @use 'mixins' as *;
 :host { display: inline-block; font: inherit; color: var(--iswc-text); --iswc-duration-picker-bg: var(--iswc-control-bg, var(--iswc-bg-soft)); --iswc-duration-picker-border: var(--iswc-control-border, var(--iswc-border)); }
-.root { display: inline-flex; align-items: center; gap: .15em; background: var(--iswc-duration-picker-bg); border: 1px solid var(--iswc-duration-picker-border); border-radius: var(--iswc-radius); padding: .25em .45em; }
+.root { @include superficie(var(--iswc-duration-picker-bg)); display: inline-flex; align-items: center; gap: .15em; background: var(--iswc-duration-picker-bg); border: 1px solid var(--iswc-duration-picker-border); border-radius: var(--iswc-radius); padding: .25em .45em; }
 
 /* Botones arriba/abajo de cada columna: comparten estilo base. */
 :is(.col button, .cell) {

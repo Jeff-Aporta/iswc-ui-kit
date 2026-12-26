@@ -87,11 +87,14 @@
 }
 
 :host([color="neutral"]) {
-  --iswc-callout-accent: var(--iswc-text-muted, var(--iswc-text-dim));
+  --iswc-callout-accent: var(--iswc-text-dim);
   --iswc-callout-bg: var(--iswc-control-bg);
   --iswc-callout-border: var(--iswc-control-border);
-  --iswc-callout-text: var(--iswc-text);
+  --iswc-callout-text: var(--iswc-control-text);
 }
+
+/* El neutro es un fondo de control opaco: la letra y el icono salen de él. */
+:host([color="neutral"]:is([variant="filled-outlined"], [variant="accent"], :not([variant]))) .callout { @include superficie(var(--iswc-control-bg)); }
 
 :host([color="text"]) {
   --iswc-callout-accent: var(--iswc-text);

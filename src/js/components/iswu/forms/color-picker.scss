@@ -45,6 +45,7 @@
   .trigger::part(label) { display: inline-flex; align-items: center; flex: 1 1 auto; min-inline-size: 0; }
 
   .trigger {
+    @include superficie(var(--iswc-picker-bg));
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
@@ -62,7 +63,7 @@
     font: inherit;
     cursor: pointer;
     box-sizing: border-box;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
     &:focus-visible {
       outline: 2px solid var(--iswc-picker-focus);
       outline-offset: 1px;

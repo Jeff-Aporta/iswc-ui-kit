@@ -52,7 +52,7 @@
   border: 1px solid var(--iswc-border);
   border-radius: calc(var(--iswc-radius));
   cursor: pointer;
-  color: var(--iswc-text-muted);
+  color: var(--iswc-text-soft);
 
   &[hidden] { display: none; }
 }
@@ -84,7 +84,7 @@
     background: transparent;
     border: 0;
     font: inherit;
-    color: var(--iswc-text-muted);
+    color: var(--iswc-text-soft);
     cursor: inherit;
     border-radius: calc(var(--iswc-radius));
     transition: color 120ms ease, background 120ms ease;

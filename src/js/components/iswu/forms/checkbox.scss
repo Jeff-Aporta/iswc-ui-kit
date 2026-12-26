@@ -103,7 +103,7 @@
   --iswc-checkbox-bg-hover: transparent;
   --iswc-checkbox-border: transparent;
   --iswc-checkbox-fill: transparent;
-  --iswc-checkbox-mark: var(--iswc-control-border);
+  --iswc-checkbox-mark: var(--iswc-text-dim);
   --iswc-checkbox-on-accent: var(--iswc-checkbox-accent);
 
   .mark { font-size: 1.1em; }
@@ -123,7 +123,12 @@
 }
 
 :host(:is([checked], [indeterminate], :state(checked), :state(indeterminate))) {
-.control { background: var(--iswc-checkbox-fill); border-color: var(--iswc-checkbox-fill); color: var(--iswc-checkbox-on-accent); }
+.control { @include relleno(var(--iswc-checkbox-fill)); border-color: var(--_relleno); }
+}
+
+/* Con icono propio no hay caja: la marca lleva el color. */
+:host([icon]:is([checked], [indeterminate], :state(checked), :state(indeterminate))) {
+.control { background: transparent; border-color: transparent; color: tinta(var(--iswc-checkbox-accent)); }
 }
 
 :host(:focus-visible) {

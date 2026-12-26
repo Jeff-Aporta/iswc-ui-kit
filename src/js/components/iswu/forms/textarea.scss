@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* Shadow DOM: :host:is([attr]) NO matchea. Usar :host([attr]) como regla hermana. */
 :host {
@@ -56,6 +57,7 @@
   }
 
   .base {
+    @include superficie(var(--iswc-textarea-bg));
     display: flex;
     padding: 0.15em 0.35em 0.15em 0.75em;
     background: var(--iswc-textarea-bg);
@@ -87,11 +89,14 @@
 /* ---- appearance ------------------------------------------------------ */
 
 :host([variant="filled"]) {
-.base { background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--_border); border-radius: var(--iswc-textarea-border-radius) var(--iswc-textarea-border-radius) 0 0; }
+.base { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--_border); border-radius: var(--iswc-textarea-border-radius) var(--iswc-textarea-border-radius) 0 0; }
 }
 
 :host([variant="underlined"]) {
-.base { --iswc-textarea-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--_border); border-radius: 0; padding-inline-start: 0; }
+  /* Sin caja: la letra es la del sitio, no la del fondo de control. */
+  --iswc-textarea-text: var(--iswc-text);
+
+.base { background: transparent; border-color: transparent; border-bottom-color: var(--_border); border-radius: 0; padding-inline-start: 0; }
 }
 
 /* ---- estado de error -------------------------------------------------- */
@@ -129,7 +134,9 @@
 }
 
 :host([readonly]) {
-.base { --iswc-textarea-text: var(--iswc-text); background: transparent; border-style: dashed; }
+  --iswc-textarea-text: var(--iswc-text);
+
+.base { background: transparent; color: var(--iswc-textarea-text); border-style: dashed; }
 }
 
 /* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5) = 2.75em; el escritorio no cambia. */

@@ -62,12 +62,11 @@
 .c-st {
   @include reset-boton;
   inline-size: 100%; padding: 0; border: 0; border-radius: var(--iswc-radius-sm); background: transparent;
-  color: var(--iswc-text-dim, inherit); font-size: 0.7em; line-height: 1.1; cursor: pointer; opacity: 0.35;
-  transition: opacity .12s, background-color .12s;
-  &:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+  color: var(--iswc-text-dim, inherit); font-size: 0.7em; line-height: 1.1; cursor: pointer;
+  transition: background-color .12s;
+  &:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
   &:active { background: color-mix(in srgb, currentColor 22%, transparent); }
 }
-.c-rango:hover .c-st, .c-spin:focus-within .c-st { opacity: 0.8; }
 :host([data-inhabilitado]) .c-st, :host([readonly]) .c-st { visibility: hidden; }
 .c-in {
   inline-size: 3.1em; padding: 0.05em 0.1em; border: 1px solid transparent; border-radius: var(--iswc-radius-sm);

@@ -3,7 +3,6 @@
 @use 'popover-panel';
 @use 'floating' as f;
 :host {
-  @include papel;
   /* inline-flex + indent: participa en <iswc-button-group> joined como un
      iswc-button (el trigger hereda --_button-* / --iswc-button-border-radius). */
   display: inline-flex;
@@ -28,6 +27,8 @@
 }
 
 .menu {
+  /* El papel es del menú: el disparador se queda con los colores del sitio en el que está. */
+  @include papel;
   @include superficie(var(--iswc-bg-elev));
   position: fixed;
   z-index: 1;

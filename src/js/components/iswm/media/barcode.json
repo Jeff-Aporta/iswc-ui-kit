@@ -32,7 +32,7 @@
     "    }",
     "    .bc-case dt { color: var(--iswc-text-soft); font-size: 0.75rem; align-self: center; }",
     "    .bc-case dd { margin: 0; }",
-    "    .bc-out { font-family: var(--iswc-mono, ui-monospace, monospace); letter-spacing: 0.04em; color: var(--iswc-accent); }",
+    "    .bc-out { font-family: var(--iswc-mono, ui-monospace, monospace); letter-spacing: 0.04em; color: var(--iswc-brand-text); }",
     "",
     "    .bc-verify {",
     "      margin-top: 1.1rem;",
@@ -44,7 +44,7 @@
     "    .bc-verify h3 { margin: 0 0 0.35rem; font-size: 1.25rem; }",
     "    .bc-verify ol { margin: 0.5rem 0 0.9rem; padding-left: 1.15rem; display: grid; gap: 3px; }",
     "    .bc-verify__actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }",
-    "    .bc-msg { font-size: 0.75rem; color: var(--iswc-accent); }"
+    "    .bc-msg { font-size: 0.75rem; color: var(--iswc-brand-text); }"
   ],
   "storageKey": "docs-iswc-barcode",
   "events": [

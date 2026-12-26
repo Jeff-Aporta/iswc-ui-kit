@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* hidden en un nodo interno debe ganar al display propio del componente. */
 [hidden] { @include oculto; }
@@ -23,7 +24,7 @@
     @include reset-boton;
     text-transform: capitalize;
     cursor: pointer;
-    &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); }
+    &:hover:not(:disabled) { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     &:focus-visible {
       outline: 2px solid var(--iswc-focus, var(--iswc-accent));

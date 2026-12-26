@@ -16,7 +16,7 @@
   &:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
   &:active { background: color-mix(in srgb, currentColor 20%, transparent); }
 }
-.tab[aria-selected="true"] { @include superficie(var(--iswc-bg-soft)); background: var(--iswc-brand-soft, var(--iswc-bg-soft)); }
+.tab[aria-selected="true"] { background: var(--iswc-brand-soft); }
 .preview {
   @include superficie;
   display: grid;

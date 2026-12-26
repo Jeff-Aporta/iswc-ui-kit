@@ -46,6 +46,7 @@
   }
 
   .base {
+    @include superficie(var(--iswc-combobox-bg));
     display: flex;
     align-items: center;
     gap: 0.15em;
@@ -129,7 +130,7 @@
     /* El texto se envuelve: si no cabe en el panel, se lee en varias líneas (nunca con puntos suspensivos). */
     white-space: normal;
     overflow-wrap: anywhere;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     /* La seleccionada se marca con el realce; la que tiene el foco, con un anillo por dentro. */
     &[aria-selected="true"] {
@@ -148,11 +149,14 @@
 }
 
 :host([variant="filled"]) {
-.base { background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--iswc-combobox-border); border-radius: var(--iswc-combobox-border-radius) var(--iswc-combobox-border-radius) 0 0; }
+.base { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--iswc-combobox-border); border-radius: var(--iswc-combobox-border-radius) var(--iswc-combobox-border-radius) 0 0; }
 }
 
 :host([variant="underlined"]) {
-.base { --iswc-combobox-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--iswc-combobox-border); border-radius: 0; padding-inline-start: 0.15em; }
+  /* Sin caja: la letra es la del sitio, no la del fondo de control. */
+  --iswc-combobox-text: var(--iswc-text);
+
+.base { background: transparent; border-color: transparent; border-bottom-color: var(--iswc-combobox-border); border-radius: 0; padding-inline-start: 0.15em; }
 }
 
 :host([error]) {
@@ -171,3 +175,5 @@
 :host(:state(open)) {
 .trigger { svg { transform: rotate(180deg); }; }
 }
+
+::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }

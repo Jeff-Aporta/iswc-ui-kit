@@ -40,6 +40,7 @@
 
   /* Los dos modos (porcentaje o monto) */
   .modos {
+    @include superficie(var(--iswc-control-bg-hover, var(--iswc-tips-bg)));
     display: inline-flex;
     gap: 0.25em;
     padding: 0.15em;
@@ -58,6 +59,7 @@
     cursor: pointer;
 
     &[aria-checked="true"] {
+      @include superficie(var(--iswc-tips-bg));
       background: var(--iswc-tips-bg);
       color: var(--iswc-tips-text);
       box-shadow: var(--iswc-shadow);
@@ -106,6 +108,7 @@
 
   /* El campo (el valor que se escribe) */
   .campo {
+    @include superficie(var(--iswc-tips-bg));
     display: flex;
     align-items: center;
     gap: 0.35em;

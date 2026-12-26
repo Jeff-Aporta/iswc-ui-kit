@@ -58,6 +58,7 @@
 /* ----- Trigger interno (solo si el slot está vacío) -------------------- */
 
 .trigger {
+  @include superficie(var(--iswc-control-bg));
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
@@ -74,7 +75,7 @@
   user-select: none;
   transition: background-color 120ms ease;
 
-  &:hover { background: var(--iswc-control-bg-hover); }
+  &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
   &[hidden] { @include oculto; }
 }
 
@@ -109,6 +110,7 @@
 .panel__head { display: flex; align-items: center; gap: 0.5em; padding: 0.5em; border-block-end: 1px solid var(--iswc-border-soft, var(--iswc-border)); }
 
 .search {
+  @include superficie(var(--iswc-control-bg));
   flex: 1 1 auto;
   min-width: 0;
   height: 2.2em;
@@ -139,7 +141,7 @@
   border-radius: var(--iswc-radius);
   cursor: pointer;
 
-  &:hover { background: var(--iswc-control-bg-hover); }
+  &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
   &[hidden] { display: none; }
 }
 
@@ -168,6 +170,7 @@
 
   &:hover,
   &:focus-visible {
+    @include superficie(var(--iswc-control-bg-hover));
     background: var(--iswc-control-bg-hover);
     outline: none;
   }

@@ -13,7 +13,6 @@
   --iswc-select-panel-max-width: 15.625em;
   /* Realce de la opción seleccionada (sin icono: el icono ocupaba sitio y cortaba el texto). */
   --iswc-select-selected-bg: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
-  --iswc-select-selected-text: var(--iswc-brand-text, var(--iswc-accent, inherit));
   /* Realce de la opción que tiene el foco del teclado (distinto del de la seleccionada). */
   --iswc-select-active-ring: var(--iswc-select-focus);
   display: block;
@@ -54,6 +53,7 @@
   }
 
   .base {
+    @include superficie(var(--iswc-select-bg));
     display: flex;
     align-items: center;
     gap: 0.15em;
@@ -210,7 +210,7 @@
     border-radius: var(--iswc-radius-sm);
     cursor: pointer;
     line-height: 1.3;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     /* Opción activa (teclado o puntero): un anillo por dentro, para que se distinga de la seleccionada. */
     &[data-active] {
@@ -226,7 +226,7 @@
     /* La seleccionada se marca con el realce (fondo y texto), nunca con un icono. */
     &[data-selected] {
       background: var(--iswc-select-selected-bg);
-      color: var(--iswc-select-selected-text);
+      color: var(--iswc-select-selected-text, var(--iswc-brand-text));
       font-weight: 500;
       .option-desc { color: inherit; opacity: 0.75; }
     }
@@ -292,11 +292,14 @@
 /* --- appearance (variants de MUI) ---------------------------------- */
 
 :host([variant="filled"]) {
-.base { background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--iswc-select-border); border-radius: var(--iswc-select-border-radius) var(--iswc-select-border-radius) 0 0; }
+.base { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--iswc-select-border); border-radius: var(--iswc-select-border-radius) var(--iswc-select-border-radius) 0 0; }
 }
 
 :host([variant="underlined"]) {
-.base { --iswc-select-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--iswc-select-border); border-radius: 0; padding-inline: 0.15em; }
+  /* Sin caja: la letra es la del sitio, no la del fondo de control. */
+  --iswc-select-text: var(--iswc-text);
+
+.base { background: transparent; border-color: transparent; border-bottom-color: var(--iswc-select-border); border-radius: 0; padding-inline: 0.15em; }
 }
 
 /* --- error --------------------------------------------------------- */

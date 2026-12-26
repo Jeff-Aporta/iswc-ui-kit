@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 :host {
   display: block;
@@ -58,7 +59,7 @@
   /* Sin hijos conserva su columna: las etiquetas de un mismo nivel quedan alineadas. */
   &[hidden] { display: inline-flex; visibility: hidden; }
   &[aria-expanded="true"] { transform: rotate(90deg); }
-  &:hover { background: var(--iswc-control-bg-hover, oklch(from var(--iswc-color-neutral) 1 0 0 / 8%)); }
+  &:hover { @include superficie(var(--iswc-control-bg-hover, oklch(from var(--iswc-color-neutral) 1 0 0 / 8%))); background: var(--iswc-control-bg-hover, oklch(from var(--iswc-color-neutral) 1 0 0 / 8%)); }
 }
 
 /* Casilla solo con selección múltiple; en single y leaf la fila resaltada ya lo dice. */

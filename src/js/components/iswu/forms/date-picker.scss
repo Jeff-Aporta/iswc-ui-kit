@@ -82,7 +82,7 @@
 
   /* Hover compartido por los selectores del nav y el day cell: misma superficie. */
   :is(.nav-select, .nav-btn, .day) {
-    &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); }
+    &:hover:not(:disabled) { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
   }
 
   /* Anillo de foco de los selectores del nav (los day cells llevan el suyo propio
@@ -151,7 +151,6 @@
      * que el mes en curso siga leyéndose de un vistazo. */
     &[data-outside] {
       color: var(--iswc-text-dim);
-      opacity: 0.65;
     }
 
     &[data-today] {

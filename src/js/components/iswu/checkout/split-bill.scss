@@ -74,6 +74,7 @@
   cursor: pointer;
 
   &[aria-checked="true"] {
+    @include superficie(var(--iswc-control-bg));
     background: var(--iswc-control-bg);
     color: var(--iswc-control-text);
     box-shadow: var(--iswc-shadow);
@@ -94,6 +95,7 @@
 }
 
 .personas-campo {
+  @include superficie(var(--iswc-control-bg));
   inline-size: 4.5em;
   padding: .25em .5em;
   border: .0625em solid var(--_borde);

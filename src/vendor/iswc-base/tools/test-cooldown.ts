@@ -1,4 +1,4 @@
-// @vendor is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts
+// @vendor is-webcomponents@da9530f471bbe8f23c8f067ba598e025a0772323 dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts
 // No editar: se cambia en el kit y se descarga con `deno task vendor:iswc`.
 // @vendor 2026-12-11T00:00:00.000Z Jeff-Aporta/is-webcomponents@main src/vendor-distributions/shared/testing/test-cooldown.ts
 // @doc https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@main/agents/skills/iswc-foundation/references/07-pruebas-y-gate.md

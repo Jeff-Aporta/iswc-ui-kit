@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-session-menu — la sesion en la barra: UNA pieza con dos modos (acceso y menu de sesion).
    Todo en em: escala con el font-size del contexto. */
@@ -56,7 +57,7 @@
   border: 0;
   border-radius: 999em;
   background: transparent;
-  color: color-mix(in srgb, var(--iswc-text, currentColor) 60%, transparent);
+  color: color-mix(in srgb, var(--iswc-text, currentColor) 72%, transparent);
   font: inherit;
   font-size: 0.82em;
   font-weight: 600;
@@ -80,6 +81,7 @@
 .acc-token-label { font-size: 0.82em; font-weight: 600; color: var(--iswc-text-dim, inherit); }
 
 .acc-token-input {
+  @include superficie(var(--iswc-control-bg, transparent));
   inline-size: 100%;
   min-block-size: 4.5em;
   max-block-size: 9em;
@@ -89,7 +91,6 @@
   border-radius: var(--iswc-radius-sm);
   border: 1px solid var(--iswc-control-border, var(--iswc-login-dropdown-border));
   background: var(--iswc-control-bg, transparent);
-  color: inherit;
   font-family: var(--iswc-mono, ui-monospace, monospace);
   font-size: 0.82em;
   line-height: 1.35;

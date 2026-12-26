@@ -13,6 +13,14 @@ const STAGING = join(Deno.cwd(), '.tmp-scss');
 const EXCEPTIONS: Record<string, string> = {
   'callout.css :host(:is([variant=filled-outlined], :not([variant]))) .callout': 'sin color el papel lo pone el host; con color es un tinte translúcido sobre el sitio',
   'callout.css :host([variant=accent]) .callout': 'igual que la variante por defecto',
+  'progress-ring.css .bar-track': 'pista de la barra: no lleva texto',
+  'skeleton.css .indicator': 'hueco de carga: no lleva texto',
+  'skeleton.css :host([effect=sheen]) .indicator, :host(:not([effect])) .indicator': 'hueco de carga: no lleva texto',
+  'skeleton.css :host([effect=pulse]) .indicator': 'hueco de carga: no lleva texto',
+  'skeleton.css :host([effect=none]) .indicator': 'hueco de carga: no lleva texto',
+  'checkbox.css :host(:hover) .control': 'casilla vacía: marcada, su relleno calcula la letra',
+  'switch.css :host .control': 'pista del interruptor: sus rótulos llevan su propio color',
+  'switch.css :host(:hover) .control': 'pista del interruptor: sus rótulos llevan su propio color',
   'palette-selector.css .sw--bg': 'muestra de color de la paleta: no lleva texto',
   'palette-selector.css .sw--paper': 'muestra de color de la paleta: no lleva texto',
 };
@@ -43,6 +51,15 @@ function aliasWithoutContext(css: string): string[] {
     .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
 }
 
+/** El fondo de un control pintado sin decir su letra: ni la calcula de él ni la nombra (así se quedaban en blanco sobre claro los campos de fecha). */
+function controlWithoutText(css: string): string[] {
+  const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  const names = ['--iswc-control-bg', '--iswc-control-bg-hover', ...[...css.matchAll(/(--iswc-[\w-]+):\s*var\(--iswc-control-bg(?:-hover)?[,)]/g)].map(([, name]) => name!)];
+  return rules
+    .filter(([, , body]) => names.some((name) => new RegExp(`(^|[;\\s])background(-color)?:\\s*var\\(${name}[,)]`).test(body!)) && !body!.includes('--iswc-surface-bg:') && !/(^|[;\s])color:/.test(body!))
+    .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
+}
+
 /** Los radios de esquina escritos a mano: las formas (pildora, circulo, recta) y los tokens no cuentan. */
 const literalRadii = (css: string): string[] =>
   [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:border(?:-[a-z]+)*-radius|--iswc-[a-z-]*radius):\s*([^;}]+)/g)]
@@ -54,7 +71,7 @@ export default definirPruebas([
     nombre: 'W-SUP-01 toda regla que pinta un fondo del tema calcula su letra desde él',
     categoria: 'what',
     correr({ expect }) {
-      const found = sheets().flatMap((name) => [withoutContext, aliasWithoutContext, overridden].flatMap((find) => find(readFileSync(join(STAGING, name), 'utf8'))).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
+      const found = sheets().flatMap((name) => [withoutContext, aliasWithoutContext, overridden, controlWithoutText].flatMap((find) => find(readFileSync(join(STAGING, name), 'utf8'))).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
       const loose = [...new Set(found)].filter((rule) => !EXCEPTIONS[rule]);
       expect(`hay hojas compiladas (${sheets().length})`, sheets().length > 100);
       expect(`reglas sin @include superficie(<fondo>): ${loose.join(' | ') || 'ninguna'}`, loose.length === 0);
@@ -68,6 +85,7 @@ export default definirPruebas([
     correr({ expect }) {
       expect('alias sin contexto', aliasWithoutContext(':host { --x: var(--iswc-bg); } .a { background: var(--x); }').join() === '.a');
       expect('alias con papel en el host', aliasWithoutContext(':host { --iswc-surface-bg: #fff; --x: var(--iswc-bg); } .a { background: var(--x); }').length === 0);
+      expect('fondo de control sin letra', controlWithoutText(':host { --iswc-x-bg: var(--iswc-control-bg); } .a { background: var(--iswc-x-bg); } .b { background: var(--iswc-control-bg); color: red; }').join() === '.a');
       expect('contexto anulado', overridden('.a { --iswc-surface-bg: #fff; color: inherit; }').join() === '.a');
       expect('sin contexto', withoutContext('.a { background: var(--iswc-bg-elev); color: red; }').join() === '.a');
       expect('con contexto', withoutContext('.b { --iswc-surface-bg: var(--iswc-bg-elev); background: var(--iswc-bg-elev); }').length === 0);

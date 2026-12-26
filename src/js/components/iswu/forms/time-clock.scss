@@ -32,7 +32,7 @@
     color: var(--iswc-text-dim);
     font: inherit;
     cursor: pointer;
-    &:hover { background: var(--iswc-control-bg-hover); }
+    &:hover { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); }
 
     &[data-active] {
       color: tinta(var(--iswc-accent));
@@ -89,6 +89,7 @@
   }
 
   .clock {
+    @include superficie(var(--iswc-clock-face));
     position: relative;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -146,7 +147,7 @@
   .num {
     &[data-selected] {
       .lbl {
-        color: var(--iswc-on-brand);
+        color: var(--iswc-on-brand-strong);
         font-weight: 600;
       }
     }
@@ -256,7 +257,7 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     cursor: pointer;
-    &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
+    &:hover:not(:disabled) { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
 
     &:focus-visible {
       outline: 2px solid var(--iswc-focus, var(--iswc-accent));

@@ -61,6 +61,7 @@
 }
 
 .filtro-control {
+  @include superficie(var(--iswc-integration-catalog-control-bg));
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--iswc-control-height);

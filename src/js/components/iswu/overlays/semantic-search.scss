@@ -19,12 +19,12 @@
     border: 0.0625em solid var(--iswc-border-soft);
     border-radius: var(--iswc-radius-sm);
     font: 600 0.75em/1.4 var(--iswc-mono);
-    opacity: 0.75;
+    opacity: 0.85;
     white-space: nowrap;
   }
 }
 
-.texto { opacity: 0.8; }
+.texto { opacity: 0.85; }
 
 @media (max-width: 48em) {
   .abrir { min-width: 0; }

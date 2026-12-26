@@ -20,13 +20,13 @@
   --iswc-code-selection: oklch(from var(--iswc-color-neutral) 0.7912 0.0755 188.2 / 28%);
   --iswc-code-selection-match: oklch(from var(--iswc-color-neutral) 0.7912 0.0755 188.2 / 18%);
   --iswc-code-gutter-bg: oklch(from var(--iswc-color-neutral) 0.235 0 0);
-  --iswc-code-gutter-fg: oklch(from var(--iswc-color-neutral) 0.5221 0.0359 227.9);
+  --iswc-code-gutter-fg: oklch(from var(--iswc-color-neutral) 0.68 0.0359 227.9);
   --iswc-code-gutter-border: transparent;
   --iswc-code-active-line: oklch(from var(--iswc-color-neutral) 0 0 0 / 22%);
   --iswc-code-active-gutter: oklch(from var(--iswc-color-neutral) 0 0 0 / 22%);
   --iswc-code-matching-bracket: oklch(from var(--iswc-color-neutral) 0.9285 0.1803 102.5);
   /* El comentario sobre el fondo del codigo necesita 4.5:1: este tono da 5.05. */
-  --iswc-code-comment: oklch(from var(--iswc-color-neutral) 0.6719 0.0738 270.1);
+  --iswc-code-comment: oklch(from var(--iswc-color-neutral) 0.72 0.0738 270.1);
   --iswc-code-keyword: oklch(from var(--iswc-color-neutral) 0.7427 0.1348 311.1);
   --iswc-code-string: oklch(from var(--iswc-color-neutral) 0.8837 0.1236 126.8);
   --iswc-code-number: oklch(from var(--iswc-color-neutral) 0.7486 0.1381 37.5);

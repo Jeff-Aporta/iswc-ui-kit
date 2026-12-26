@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 :host {
   display: inline-block;
   font-size: inherit;
@@ -29,6 +30,7 @@
 .cells { display: flex; gap: var(--iswc-pin-gap); }
 
 .cell {
+  @include superficie(var(--iswc-pin-bg));
   /* Entre 1.25: la celda agranda su font-size y el token se resuelve contra él. */
   inline-size: calc(var(--iswc-pin-cell-size) / 1.25);
   block-size: calc(var(--iswc-pin-cell-size) / 1.25);
@@ -71,3 +73,5 @@
 /* Rótulo y ayuda: los de iswc-input. */
 .label { display: block; margin-block-end: 0.35em; font-size: 0.875em; font-weight: 500; color: var(--iswc-text-soft, inherit); &[hidden] { display: none; } }
 .hint { display: block; margin-block-start: 0.35em; font-size: 0.8em; color: var(--iswc-text-dim, inherit); &[hidden] { display: none; } }
+
+::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }

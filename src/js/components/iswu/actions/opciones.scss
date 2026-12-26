@@ -153,6 +153,7 @@
 }
 
 .opcion:hover:not([disabled]), .opcion:focus-visible:not([disabled]) {
+  @include superficie(var(--iswc-opciones-option-hover));
   background: var(--iswc-opciones-option-hover);
   outline: none;
 }

@@ -27,6 +27,7 @@
 }
 
 ::slotted(*) { flex: 0 0 auto; }
+::slotted(a) { color: inherit; }
 
 /* Táctil: fila desplazable con el dedo, con imán suave y sin barra. */
 :host(:state(touch)) .lista,

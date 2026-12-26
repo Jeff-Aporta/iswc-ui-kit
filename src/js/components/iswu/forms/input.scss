@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* Shadow DOM: :host:is([attr]) NO matchea. Usar :host([attr]) como regla hermana. */
 :host {
@@ -56,6 +57,7 @@
   }
 
   .base {
+    @include superficie(var(--iswc-input-bg));
     display: flex;
     align-items: center;
     gap: 0.15em;
@@ -130,11 +132,14 @@
 /* ---- appearance ------------------------------------------------------ */
 
 :host([variant="filled"]) {
-.base { background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--_border); border-radius: var(--iswc-input-border-radius) var(--iswc-input-border-radius) 0 0; }
+.base { @include superficie(var(--iswc-control-bg-hover)); background: var(--iswc-control-bg-hover); border-color: transparent; border-bottom-color: var(--_border); border-radius: var(--iswc-input-border-radius) var(--iswc-input-border-radius) 0 0; }
 }
 
 :host([variant="underlined"]) {
-.base { background: color-mix(in srgb, var(--iswc-control-bg) 35%, transparent); border-color: transparent; border-bottom: 2px solid var(--_border); border-radius: 0; padding-inline-start: 0.15em; }
+  /* Sin caja: la letra es la del sitio, no la del fondo de control. */
+  --iswc-input-text: var(--iswc-text);
+
+.base { background: transparent; border-color: transparent; border-bottom: 2px solid var(--_border); border-radius: 0; padding-inline-start: 0.15em; }
 }
 
 /* ---- estado de error -------------------------------------------------- */
@@ -240,7 +245,9 @@
 }
 
 :host([readonly]) {
-.base { --iswc-input-text: var(--iswc-text); background: transparent; border-style: dashed; }
+  --iswc-input-text: var(--iswc-text);
+
+.base { background: transparent; color: var(--iswc-input-text); border-style: dashed; }
 }
 
 /* size="sm": control compacto; todo sigue en em. */

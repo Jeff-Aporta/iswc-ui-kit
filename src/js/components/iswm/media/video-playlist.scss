@@ -12,7 +12,7 @@
   /* El acento como COLOR DE TEXTO: el azul de marca es un color de fondo, no de texto
      (2.7:1 sobre el panel claro y 3.6:1 sobre el oscuro). Mezclado con el texto del
      tema da un color legible en los dos temas (>=4.5:1) sobre el fondo teñido. */
-  --iswc-video-playlist-accent-text: color-mix(in srgb, var(--iswc-video-playlist-accent) 55%, var(--iswc-text));
+  --iswc-video-playlist-accent-text: color-mix(in srgb, var(--iswc-video-playlist-accent) 40%, var(--iswc-text));
   --iswc-video-playlist-thumb-bg: color-mix(in srgb, var(--iswc-text) 6%, transparent);
 }
 
@@ -168,6 +168,7 @@
     background: color-mix(in srgb, var(--iswc-video-playlist-accent) 14%, transparent);
 
     .playlist-item-title { color: var(--iswc-video-playlist-accent-text); }
+    .playlist-item-channel { color: var(--iswc-text); }
 
     .playlist-item-index {
       @include relleno(var(--iswc-video-playlist-accent));

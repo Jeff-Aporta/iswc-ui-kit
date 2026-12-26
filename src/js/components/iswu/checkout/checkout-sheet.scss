@@ -88,13 +88,14 @@
 /* Los botones (aplicar, quitar y cobrar). */
 .boton {
   @include reset-boton(.25em .75em, .0625em solid var(--_borde));
+  @include superficie(var(--iswc-control-bg));
   border-radius: var(--iswc-radius-sm);
   background: var(--iswc-control-bg);
-  color: var(--_texto);
   cursor: pointer;
   font-size: .8125em;
 
   &:hover {
+    @include superficie(var(--iswc-control-bg-hover));
     background: var(--iswc-control-bg-hover);
   }
 
@@ -116,7 +117,7 @@
   font-weight: 600;
 
   &:hover {
-    background: var(--_acento);
+    @include relleno(var(--_acento));
     filter: brightness(1.1);
   }
 }

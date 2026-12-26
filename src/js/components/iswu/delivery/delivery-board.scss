@@ -66,6 +66,7 @@
 }
 
 .count {
+  @include superficie(var(--iswc-control-bg));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -107,6 +108,7 @@
 }
 
 .channel {
+  @include superficie(var(--iswc-control-bg));
   padding: 0.05em 0.4em;
   border-radius: 999em;
   background: var(--iswc-control-bg);
@@ -180,6 +182,7 @@
 .accept,
 .dispatch,
 .deliver {
+  @include superficie(var(--iswc-control-bg));
   @include reset-boton;
   padding: 0.35em 0.9em;
   border: 0.0625em solid var(--iswc-delivery-border);

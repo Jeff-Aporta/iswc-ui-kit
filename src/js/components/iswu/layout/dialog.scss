@@ -108,7 +108,7 @@
   margin-block-start: 0.75em;
 }
 
-.verify-label { font-size: 0.875em; color: var(--iswc-text-muted, var(--iswc-text)); }
+.verify-label { font-size: 0.875em; color: var(--iswc-text-soft); }
 
 .verify-input {
   @include superficie(var(--iswc-bg));
@@ -128,7 +128,7 @@
 .verify-help {
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-danger-text, var(--iswc-color-danger, var(--iswc-text-muted)));
+  color: var(--iswc-danger-text, var(--iswc-color-danger, var(--iswc-text-soft)));
 }
 
 .verify-help:empty { display: none; }

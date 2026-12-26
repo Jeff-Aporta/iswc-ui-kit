@@ -25,7 +25,7 @@
     "    /* El acento del \"+N\" va en la parte de iniciales, que si respeta la forma. */",
     "    .stack-more::part(initials) {",
     "      background: var(--iswc-accent);",
-    "      color: var(--iswc-on-accent, #fff);",
+    "      color: var(--iswc-on-brand);",
     "    }",
     "",
     "    .fallback-grid { display: flex; flex-wrap: wrap; gap: 2rem; }",

@@ -112,6 +112,7 @@
   font-size: .875em;
 
   &:hover {
+    @include superficie(var(--iswc-control-bg-hover));
     background: var(--iswc-control-bg-hover);
   }
 
@@ -268,8 +269,8 @@
   font-size: .8125em;
 
   &:hover {
+    @include superficie(var(--iswc-control-bg-hover));
     background: var(--iswc-control-bg-hover);
-    color: var(--_texto);
   }
 
   &:focus-visible {

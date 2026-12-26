@@ -74,20 +74,17 @@
 
 /* Estados heredados del dataset.state en el host */
 :host([data-state="done"]) .dot {
-  background: var(--iswc-stepper-success);
-  color: var(--iswc-stepper-on-accent);
-  border-color: var(--iswc-stepper-success);
+  @include relleno(var(--iswc-stepper-success));
+  border-color: var(--_relleno);
 }
 :host([data-state="active"]) .dot {
-  background: var(--iswc-stepper-accent);
-  color: var(--iswc-stepper-on-accent);
-  border-color: var(--iswc-stepper-accent);
+  @include relleno(var(--iswc-stepper-accent));
+  border-color: var(--_relleno);
   box-shadow: 0 0 0 .25em color-mix(in srgb, var(--iswc-stepper-accent) 20%, transparent);
 }
 :host([data-state="error"]) .dot {
-  background: var(--iswc-stepper-danger);
-  color: var(--iswc-stepper-on-accent);
-  border-color: var(--iswc-stepper-danger);
+  @include relleno(var(--iswc-stepper-danger));
+  border-color: var(--_relleno);
 }
 :host([data-state="disabled"]) .dot { opacity: 0.55; }
 :host([data-state="done"]) .line { background: var(--iswc-stepper-success); }

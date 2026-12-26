@@ -318,7 +318,7 @@ iswc-button:is(.big-play, .iconbtn)::part(button) {
     }
 
     &[aria-checked="true"] {
-      color: var(--iswc-video-accent);
+      color: color-mix(in oklab, var(--iswc-video-accent) 45%, white);
       font-weight: 700;
 
       &::before {

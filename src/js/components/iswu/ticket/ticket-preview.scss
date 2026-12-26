@@ -194,6 +194,7 @@
 }
 
 .imprimir {
+  @include superficie(var(--iswc-control-bg, var(--iswc-ticket-bg)));
   @include reset-boton;
   padding: 0.35em 0.9em;
   border: 0.0625em solid var(--iswc-ticket-border);

@@ -207,7 +207,7 @@
 :host([variant~="ghost"]:not([color])) {
   --_bg: transparent;
   --_border: var(--iswc-control-border);
-  --_text: var(--iswc-control-text);
+  --_text: var(--iswc-text);
   --_bg-hover: var(--iswc-control-bg);
   --_bg-active: var(--iswc-control-bg-hover);
   --_border-hover: var(--iswc-control-border);
@@ -252,8 +252,8 @@
   --_bg-active: color-mix(in srgb, currentColor 20%, transparent);
   --_border: transparent;
   --_border-hover: transparent;
-  --_text: var(--iswc-control-text);
-  --_text-hover: var(--iswc-control-text);
+  --_text: var(--iswc-text);
+  --_text-hover: var(--iswc-text);
 }
 :host([color][variant~="text"]) {
   --_text: var(--_tone-text);
@@ -268,7 +268,7 @@
   --_bg-active: var(--iswc-control-bg-active);
   --_border: transparent;
   --_border-hover: transparent;
-  --_text: var(--iswc-control-text);
+  --_text: var(--iswc-text);
   --_text-hover: var(--iswc-control-text);
 }
 :host([color][variant~="glyph"]),

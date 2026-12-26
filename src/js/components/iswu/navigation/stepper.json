@@ -9,9 +9,9 @@
     ".wizard-card {",
     "      margin-top: 1rem;",
     "      padding: 1.25rem;",
-    "      background: var(--iswc-bg-2, #181b22);",
-    "      border: 1px solid var(--iswc-border, #2a2f3a);",
-    "      border-radius: 0.5rem;",
+    "      background: var(--iswc-bg-elev);",
+    "      border: 1px solid var(--iswc-border);",
+    "      border-radius: var(--iswc-radius);",
     "    }"
   ],
   "storageKey": "docs-iswc-stepper",

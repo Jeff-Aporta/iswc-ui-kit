@@ -2,12 +2,11 @@
 @use 'mixins' as *;
 
 :host {
-  @include papel;
   display: contents;
   --iswc-tooltip-max-width: 17.7778em;
   /* Invertido respecto al tema: contrasta con cualquier superficie, en claro y en oscuro. */
-  --iswc-tooltip-bg: var(--iswc-text);
-  --iswc-tooltip-fg: var(--iswc-bg-elev);
+  --iswc-tooltip-bg: var(--iswc-paper-text, var(--iswc-text));
+  --iswc-tooltip-fg: var(--iswc-paper-bg-elev, var(--iswc-bg-elev));
 }
 
 :host([hidden]) { @include oculto; }
@@ -19,6 +18,8 @@
 .popup { --iswc-floating-arrow-size: var(--iswc-tooltip-arrow-size, 0.375em); &::part(arrow) { border-color: var(--iswc-tooltip-bg); background: var(--iswc-tooltip-bg); } }
 
 .tooltip {
+  /* El globo tiene su propio papel; el disparador conserva los colores del sitio. */
+  @include superficie(var(--iswc-tooltip-bg));
   display: block;
   max-width: var(--iswc-tooltip-max-width);
   padding: 0.4em 0.65em;

@@ -48,13 +48,14 @@
     .remove {
       /* Glifo del tamaño de la línea: el botón de quitar no le da más alto a la etiqueta. */
       --iswc-button-glyph-size: 1.3em;
+      /* El glifo toma la letra de la etiqueta, no la del sitio. */
+      --iswc-text: var(--_text);
+      --iswc-text-soft: var(--_text);
       margin-block: -0.2em;
       margin-inline: 0.05em -0.35em;
       flex: none;
       line-height: 0;
       color: inherit;
-      opacity: 0.7;
-      &:hover { opacity: 1; }
       &[hidden] { @include oculto; }
     }
   }

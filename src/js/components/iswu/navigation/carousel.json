@@ -16,11 +16,11 @@
     "      color: white;",
     "      border-radius: 0.5rem;",
     "    }",
-    "    .slide.s1 { background: linear-gradient(135deg, #3699ff, #1f5aa6); }",
-    "    .slide.s2 { background: linear-gradient(135deg, #f64e60, #b5283a); }",
-    "    .slide.s3 { background: linear-gradient(135deg, #0bb783, #086c4d); }",
-    "    .slide.s4 { background: linear-gradient(135deg, #ffa800, #cc8400); }",
-    "    .slide.s5 { background: linear-gradient(135deg, #8950fc, #5a30a8); }"
+    "    .slide.s1 { background: linear-gradient(135deg, #1d6fc0, #1f5aa6); }",
+    "    .slide.s2 { background: linear-gradient(135deg, #c93545, #b5283a); }",
+    "    .slide.s3 { background: linear-gradient(135deg, #087a57, #086c4d); }",
+    "    .slide.s4 { background: linear-gradient(135deg, #8f5d00, #6b4600); }",
+    "    .slide.s5 { background: linear-gradient(135deg, #7440dd, #5a30a8); }"
   ],
   "storageKey": "docs-iswc-carousel",
   "events": [

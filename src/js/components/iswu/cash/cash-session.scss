@@ -102,6 +102,7 @@
   cursor: pointer;
 
   &:hover {
+    @include superficie(var(--iswc-control-bg-hover));
     background: var(--iswc-control-bg-hover);
   }
 

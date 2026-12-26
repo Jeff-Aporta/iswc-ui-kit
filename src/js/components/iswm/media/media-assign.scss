@@ -69,6 +69,7 @@
 }
 
 .objetivo:hover {
+  @include superficie(var(--iswc-control-bg-hover));
   background: var(--iswc-control-bg-hover);
 }
 
@@ -111,6 +112,7 @@
 }
 
 .imagen:hover {
+  @include superficie(var(--iswc-control-bg-hover));
   background: var(--iswc-control-bg-hover);
 }
 
@@ -177,6 +179,7 @@
 }
 
 .quitar:hover {
+  @include superficie(var(--iswc-control-bg-hover));
   background: var(--iswc-control-bg-hover);
 }
 

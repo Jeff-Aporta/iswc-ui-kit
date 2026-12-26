@@ -15,7 +15,7 @@
   --iswc-switch-thumb: var(--iswc-on-brand);
   --iswc-switch-focus: var(--iswc-focus, var(--iswc-accent));
   --iswc-switch-icon: var(--iswc-control-text);
-  --iswc-switch-icon-checked: var(--iswc-switch-accent);
+  --iswc-switch-icon-checked: color-mix(in oklab, var(--iswc-switch-accent) 45%, #{bg2font(var(--iswc-switch-thumb))});
   --iswc-switch-halo: 0.4em;
   display: inline-flex;
   align-items: center;
@@ -105,13 +105,13 @@
     &.on {
       justify-content: flex-start;
       padding-inline-start: 0.9em;
-      color: var(--iswc-on-brand);
+      color: #{bg2font(var(--iswc-switch-accent))};
     }
 
     &.off {
       justify-content: flex-end;
       padding-inline-end: 0.9em;
-      color: var(--iswc-text-dim);
+      color: var(--iswc-control-text);
       opacity: 1;
     }
 
@@ -194,7 +194,7 @@
 }
 
 :host(:is([checked], :state(checked))) {
-.control { background: var(--iswc-switch-accent); border-color: var(--iswc-switch-accent); }
+.control { @include relleno(var(--iswc-switch-accent)); border-color: var(--_relleno); }
 .thumb { background: var(--iswc-switch-thumb); color: var(--iswc-switch-icon-checked); transform: translate(calc(var(--iswc-switch-width) - var(--iswc-switch-height) + 0.05em), -50%); }
   .track-label.on  { opacity: 1; }
   .track-label.off { opacity: 0; }

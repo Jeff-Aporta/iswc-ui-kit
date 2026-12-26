@@ -70,7 +70,7 @@
     "      font: inherit;",
     "      padding: 0.45em 0.7em;",
     "      border: 1px solid var(--iswc-border);",
-    "      border-radius: 6px;",
+    "      border-radius: var(--iswc-radius-sm);",
     "      background: var(--iswc-bg-elev, transparent);",
     "      color: var(--iswc-text);",
     "      max-width: 280px;",

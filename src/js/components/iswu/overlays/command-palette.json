@@ -33,7 +33,7 @@
     "      color: inherit;",
     "      cursor: pointer;",
     "    }",
-    "    .trigger-btn:hover { border-color: var(--iswc-accent); color: var(--iswc-accent); }"
+    "    .trigger-btn:hover { border-color: var(--iswc-accent); color: var(--iswc-brand-text); }"
   ],
   "storageKey": "docs-iswc-command-palette",
   "hasBehavior": true,
