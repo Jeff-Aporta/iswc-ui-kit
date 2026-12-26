@@ -6,7 +6,6 @@
   --_bg: var(--iswc-brand-soft, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 18%));
   --_border: var(--iswc-accent);
   --_text: var(--iswc-brand-text);
-  --_on: #{bg2font(var(--_border))};
   display: inline-flex;
   max-width: 100%;
   vertical-align: middle;
@@ -105,7 +104,7 @@
 
 /* filled: sólido de marca */
 :host([variant="filled"]) {
-.badge { background: var(--_border); color: var(--_on); }
+.badge { @include relleno(var(--_border)); }
 }
 
 /* outlined: solo borde, sin relleno */
