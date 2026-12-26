@@ -27,6 +27,12 @@ function withoutContext(css: string): string[] {
     .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
 }
 
+/** Reglas que dicen su contexto y luego lo anulan heredando la letra del padre. */
+const overridden = (css: string): string[] =>
+  [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => body!.includes('--iswc-surface-bg:') && [...body!.matchAll(/(?<![\w-])color:\s*([^;]+)/g)].at(-1)?.[1]?.trim() === 'inherit')
+    .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
+
 /** Los fondos pintados con un nombre propio (`--x: var(--iswc-bg)`) sin contexto en su regla ni en el `:host`: así se escapaban. */
 function aliasWithoutContext(css: string): string[] {
   const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
@@ -48,7 +54,7 @@ export default definirPruebas([
     nombre: 'W-SUP-01 toda regla que pinta un fondo del tema calcula su letra desde él',
     categoria: 'what',
     correr({ expect }) {
-      const found = sheets().flatMap((name) => [withoutContext, aliasWithoutContext].flatMap((find) => find(readFileSync(join(STAGING, name), 'utf8'))).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
+      const found = sheets().flatMap((name) => [withoutContext, aliasWithoutContext, overridden].flatMap((find) => find(readFileSync(join(STAGING, name), 'utf8'))).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
       const loose = [...new Set(found)].filter((rule) => !EXCEPTIONS[rule]);
       expect(`hay hojas compiladas (${sheets().length})`, sheets().length > 100);
       expect(`reglas sin @include superficie(<fondo>): ${loose.join(' | ') || 'ninguna'}`, loose.length === 0);
@@ -62,6 +68,7 @@ export default definirPruebas([
     correr({ expect }) {
       expect('alias sin contexto', aliasWithoutContext(':host { --x: var(--iswc-bg); } .a { background: var(--x); }').join() === '.a');
       expect('alias con papel en el host', aliasWithoutContext(':host { --iswc-surface-bg: #fff; --x: var(--iswc-bg); } .a { background: var(--x); }').length === 0);
+      expect('contexto anulado', overridden('.a { --iswc-surface-bg: #fff; color: inherit; }').join() === '.a');
       expect('sin contexto', withoutContext('.a { background: var(--iswc-bg-elev); color: red; }').join() === '.a');
       expect('con contexto', withoutContext('.b { --iswc-surface-bg: var(--iswc-bg-elev); background: var(--iswc-bg-elev); }').length === 0);
     },
