@@ -17,23 +17,46 @@
   const L = globalThis.iswcLoader;
   await L.cargarDeclarativos();
   await L.observar();
-  document.documentElement.setAttribute('data-app-ready', '');
+  const root = document.documentElement;
+  const current = document.getElementById('actual');
+  const catalog = () => JSON.parse(document.querySelector('.iswc-pie iswc-palette-selector')?.getAttribute('palettes') ?? '[]');
+  const showCurrent = () => {
+    current.textContent = catalog().find((palette) => palette.value === root.dataset.palette)?.label ?? root.dataset.palette;
+  };
+  const move = (step) => {
+    const palettes = catalog();
+    if (!palettes.length) return;
+    const index = palettes.findIndex((palette) => palette.value === root.dataset.palette);
+    document.querySelector('.iswc-pie iswc-palette-selector').value = palettes[(index + step + palettes.length) % palettes.length].value;
+  };
+  document.getElementById('anterior').addEventListener('click', () => move(-1));
+  document.getElementById('siguiente').addEventListener('click', () => move(1));
+  new MutationObserver(showCurrent).observe(root, { attributes: true, attributeFilter: ['data-palette'] });
+  new MutationObserver(showCurrent).observe(document.querySelector('.iswc-pie iswc-palette-selector'), { attributes: true, attributeFilter: ['palettes'] });
+  showCurrent();
+  root.setAttribute('data-app-ready', '');
 </script>
 <style>
   body { margin: 0; background: var(--iswc-bg-page); font-family: var(--iswc-font-family); }
   header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: .75em; padding: .6em 1.25em; background: var(--iswc-bg-page); border-block-end: 1px solid var(--iswc-border); }
-  h1 { margin: 0 auto 0 0; font-size: 1.1em; }
+  h1 { margin: 0 auto 0 0; font: 600 1.1em/1.25 var(--iswc-font-family); }
+  h1 output { font-weight: 400; color: var(--iswc-text-soft); }
   main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20em, 100%), 1fr)); gap: 1em; padding: 1.25em; align-items: start; }
   .fila { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; margin-block: .6em; }
   .ancho { grid-column: 1 / -1; }
   iswc-split-panel { height: 9em; }
+  .tabla { overflow-x: auto; }
+  table { inline-size: 100%; border-collapse: collapse; font-size: .875em; }
+  th, td { padding: .5em .6em; text-align: start; border-block-end: 1px solid var(--iswc-border); }
+  th { color: var(--iswc-text-soft); font-weight: 600; }
+  td:last-child, th:last-child { text-align: end; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Comparar paletas</h1>
-  <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
-  <iswc-theme-toggle scope="root" aria-label="Cambiar entre claro y oscuro"></iswc-theme-toggle>
+  <h1>Comparar paletas <output id="actual"></output></h1>
+  <iswc-button id="anterior" variant="outlined">Anterior</iswc-button>
+  <iswc-button id="siguiente" variant="outlined">Siguiente</iswc-button>
   <iswc-prefs-clear scope="cache" aria-label="Restablecer"></iswc-prefs-clear>
 </header>
 <main>
@@ -67,12 +90,36 @@
     <iswc-heading level="3">Navegación</iswc-heading>
     <iswc-breadcrumb><iswc-breadcrumb-item>Inicio</iswc-breadcrumb-item><iswc-breadcrumb-item>Ventas</iswc-breadcrumb-item><iswc-breadcrumb-item>Pedido 128</iswc-breadcrumb-item></iswc-breadcrumb>
     <iswc-tab-group><iswc-tab slot="nav" panel="uno">Resumen</iswc-tab><iswc-tab slot="nav" panel="dos">Detalle</iswc-tab><iswc-tab-panel name="uno">Contenido del resumen.</iswc-tab-panel><iswc-tab-panel name="dos">Contenido del detalle.</iswc-tab-panel></iswc-tab-group>
-    <iswc-pagination total="90" page="3" page-size="10"></iswc-pagination>
+    <iswc-pagination page="3" pages="9"></iswc-pagination>
   </iswc-card>
   <iswc-card>
     <iswc-heading level="3">Menús y paneles</iswc-heading>
     <div class="fila"><iswc-dropdown><iswc-button slot="trigger" variant="outlined">Acciones</iswc-button><iswc-dropdown-item value="ver">Ver</iswc-dropdown-item><iswc-dropdown-item value="editar">Editar</iswc-dropdown-item><iswc-dropdown-item value="borrar">Borrar</iswc-dropdown-item></iswc-dropdown></div>
     <iswc-details summary="Más información" open>Texto dentro de un panel plegable.</iswc-details>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Tabla</iswc-heading>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Pedido</th><th scope="col">Estado</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><td>128</td><td><iswc-badge color="success">Pagado</iswc-badge></td><td>$ 84.000</td></tr>
+        <tr><td>129</td><td><iswc-badge color="warning">Pendiente</iswc-badge></td><td>$ 32.500</td></tr>
+        <tr><td>130</td><td><iswc-badge color="danger">Anulado</iswc-badge></td><td>$ 18.900</td></tr>
+      </tbody>
+    </table></div>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Diálogo</iswc-heading>
+    <iswc-button id="abrir" variant="outlined">Abrir diálogo</iswc-button>
+    <iswc-dialog id="dialogo" for="abrir" label="Confirmar pedido">
+      <p>El pedido 128 sale hoy a las 5:00 p. m.</p>
+      <iswc-button slot="footer" variant="outlined" data-dialog="close">Cancelar</iswc-button>
+      <iswc-button slot="footer" data-dialog="close">Confirmar</iswc-button>
+    </iswc-dialog>
+  </iswc-card>
+  <iswc-card class="ancho">
+    <iswc-heading level="3">Calendario</iswc-heading>
+    <iswc-full-calendar view="month" date="2026-12-15" first-day="1"></iswc-full-calendar>
   </iswc-card>
   <iswc-split-panel class="ancho" position="40"><iswc-card slot="start">Panel izquierdo</iswc-card><iswc-card slot="end">Panel derecho</iswc-card></iswc-split-panel>
   <iswc-code class="ancho" lang="js">// Precio con impuesto

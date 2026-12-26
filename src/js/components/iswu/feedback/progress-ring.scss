@@ -26,7 +26,7 @@
 }
 
 /* Con texto central el anillo crece para que el numero se lea (sin label sigue siendo un icono de 1em). */
-:host(:not([shape='bar']))[label] { width: 2.75em; height: 2.75em; }
+:host(:not([shape='bar']):is([label], [value]):not([indeterminate])) { width: 2.75em; height: 2.75em; }
 
 .ring-wrap { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
 .svg { grid-area: 1 / 1; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
