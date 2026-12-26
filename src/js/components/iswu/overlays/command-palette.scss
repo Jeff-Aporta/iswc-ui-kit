@@ -120,3 +120,5 @@
     font: inherit;
   }
 }
+
+::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }

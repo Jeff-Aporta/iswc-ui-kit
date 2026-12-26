@@ -45,12 +45,12 @@
 }
 
 /* El TS la oculta sin ícono asignado: la columna solo existe si hay ícono. */
-.icon { display: inline-flex; flex: none; align-items: center; font-size: 1.25em; line-height: 0; margin-top: 0.1em; color: color-mix(in oklab, var(--_accent) 45%, var(--_text)); &[hidden] { display: none; }; }
+.icon { display: inline-flex; flex: none; align-items: center; font-size: 1.25em; line-height: 0; margin-top: 0.1em; color: color-mix(in oklab, var(--_accent) 25%, var(--_text)); &[hidden] { display: none; }; }
 .message { flex: 1; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
 
 /* Un mensaje larguísimo no se come la pantalla; el detalle queda en iswc-after-show. */
 .title { display: -webkit-box; overflow: hidden; font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: var(--iswc-toast-lineas, 6); }
-.caption { margin-top: 0.25em; font-size: 0.8em; font-weight: 400; line-height: 1.35; opacity: 0.82; &[hidden] { display: none; }; }
+.caption { margin-top: 0.25em; font-size: 0.8em; font-weight: 400; line-height: 1.35; &[hidden] { display: none; }; }
 
 /* Acciones (Deshacer, Reintentar, Ver…): botones de texto compactos bajo el mensaje, alineados al inicio. */
 .actions { display: flex; flex-wrap: wrap; gap: 0.25em; margin-top: 0.45em; margin-inline-start: -0.5em; &[hidden] { display: none; }; }
@@ -69,7 +69,7 @@
   margin-block: -0.1em;
   margin-inline-end: -0.25em;
   color: inherit;
-  opacity: 0.65;
+  opacity: 0.85;
   line-height: 0;
 
   &:hover { opacity: 1; }
