@@ -123,7 +123,6 @@ No expone.
 | Token | Uso |
 | --- | --- |
 | `--iswc-control-text` | Token leído o definido por componente. |
-| `--iswc-theme-toggle-texto` | Color del icono: el texto de la superficie donde está (`--iswc-text-page`), no el del tema. |
 
 ### Integración con formularios
 

@@ -105,7 +105,7 @@
     /* La caja fija el alto: el padding de bloque desbordaría en densidad compacta. */
     padding: 0;
     outline: none;
-    &::placeholder { color: var(--iswc-text-dim); opacity: 0.9; }
+    &::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }
     &:disabled { cursor: not-allowed; }
 
     /* Ocultar los controles nativos redundantes (search / number / date) */

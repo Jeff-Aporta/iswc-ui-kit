@@ -79,7 +79,7 @@
     padding: 0.5em 0;
     outline: none;
     resize: vertical;
-    &::placeholder { color: var(--iswc-text-dim); opacity: 0.9; }
+    &::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }
     &:disabled { cursor: not-allowed; }
   }
 }

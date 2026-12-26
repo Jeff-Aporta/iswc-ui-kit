@@ -1,11 +1,6 @@
 @use 'kit' as *;
 :host {
-  /* El icono deriva del FONDO EFECTIVO donde está: `--iswc-text-page` es el texto de la superficie
-     que lo rodea (la página, o el papel si está dentro de uno), así que con Panda —que invierte el
-     fondo de página— el icono se aclara con el fondo y nunca queda casi negro sobre fondo oscuro. */
-  --iswc-theme-toggle-texto: var(--iswc-text-page, var(--iswc-text));
-  display: inline-grid; place-items: center; width: 2.5em; aspect-ratio: 1 / 1; color: var(--iswc-theme-toggle-texto); font: inherit; vertical-align: middle; line-height: 0;
+  display: inline-grid; place-items: center; width: 2.5em; aspect-ratio: 1 / 1; color: inherit; font: inherit; vertical-align: middle; line-height: 0;
 }
 :host([hidden]) { @include oculto; }
-/* El botón de dentro pinta el icono: su texto sale del color de la superficie, no del del tema. */
-iswc-check-icon-button { width: 100%; height: 100%; color: inherit; --iswc-control-text: var(--iswc-theme-toggle-texto); }
+iswc-check-icon-button { width: 100%; height: 100%; color: inherit; }

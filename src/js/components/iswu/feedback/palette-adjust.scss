@@ -6,12 +6,16 @@
 .tab {
   @include reset-boton;
   padding: 0.3em 0.7em;
+  border: 0;
   border-radius: var(--iswc-radius-sm, 0.4em);
-  border: 1px solid var(--iswc-border);
   cursor: pointer;
   color: inherit;
+  transition: background-color 120ms ease;
+
+  &:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  &:active { background: color-mix(in srgb, currentColor 20%, transparent); }
 }
-.tab[aria-selected="true"] { background: var(--iswc-brand-soft, var(--iswc-bg-soft)); border-color: var(--iswc-brand, var(--iswc-accent)); }
+.tab[aria-selected="true"] { background: var(--iswc-brand-soft, var(--iswc-bg-soft)); }
 .preview {
   display: grid;
   place-items: center;
@@ -29,9 +33,13 @@
   @include reset-boton;
   justify-self: start;
   padding: 0.3em 0.7em;
-  border: 1px solid var(--iswc-border);
+  border: 0;
   border-radius: var(--iswc-radius-sm, 0.4em);
   cursor: pointer;
   color: inherit;
+  transition: background-color 120ms ease;
+
+  &:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
+  &:active:not(:disabled) { background: color-mix(in srgb, currentColor 20%, transparent); }
 }
 .reset:disabled { opacity: 0.5; cursor: default; }

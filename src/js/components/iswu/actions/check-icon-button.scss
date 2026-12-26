@@ -1,6 +1,6 @@
 @use 'kit' as *;
 @use 'focus-ring';
-:host { display: inline-grid; place-items: center; width: 2.25em; aspect-ratio: 1/1; box-sizing: border-box; color: var(--iswc-control-text, inherit); font: inherit; vertical-align: middle; line-height: 0; cursor: pointer; border-radius: 999em; -webkit-tap-highlight-color: transparent; }
+:host { display: inline-grid; place-items: center; width: 2.25em; aspect-ratio: 1/1; box-sizing: border-box; color: inherit; font: inherit; vertical-align: middle; line-height: 0; cursor: pointer; border-radius: 999em; -webkit-tap-highlight-color: transparent; }
 :host([hidden]) {
   @include oculto;
 }
@@ -38,10 +38,10 @@
   outline: none;
 }
 .btn:hover {
-  background: var(--iswc-control-bg-hover, color-mix(in srgb, currentColor 12%, transparent));
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 .btn:active {
-  background: var(--iswc-control-bg-active, color-mix(in srgb, currentColor 18%, transparent));
+  background: color-mix(in srgb, currentColor 20%, transparent);
 }
 
 .ico { width: 1.15em; height: 1.15em; font-size: 1.15em; pointer-events: none; }
