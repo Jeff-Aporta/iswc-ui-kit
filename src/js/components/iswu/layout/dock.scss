@@ -73,12 +73,11 @@
   &:hover .ico {
     @include superficie(var(--iswc-bg-soft));
     background: color-mix(in srgb, var(--iswc-accent) 22%, var(--iswc-bg-soft));
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
   }
 
   &.active .ico {
-    background: var(--iswc-accent);
-    color: var(--iswc-on-accent);
+    @include relleno(var(--iswc-accent));
     border-color: color-mix(in srgb, var(--iswc-accent) 60%, transparent);
   }
 

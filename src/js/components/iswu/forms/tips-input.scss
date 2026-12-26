@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
   --iswc-tips-border: var(--iswc-control-border);
@@ -35,7 +36,7 @@
     &[hidden] { @include oculto; }
   }
 
-  .error-text { color: var(--iswc-color-danger); }
+  .error-text { color: tinta(var(--iswc-color-danger)); }
 
   /* Los dos modos (porcentaje o monto) */
   .modos {
@@ -53,7 +54,7 @@
     border-radius: calc(var(--iswc-tips-radius) * 0.75);
     font-size: 0.875em;
     font-family: inherit;
-    color: var(--iswc-text-soft, inherit);
+    color: color-mix(in srgb, var(--iswc-control-text) 80%, transparent);
     cursor: pointer;
 
     &[aria-checked="true"] {
@@ -92,7 +93,7 @@
 
     &[aria-pressed="true"] {
       border-color: var(--iswc-tips-accent);
-      color: var(--iswc-tips-accent);
+      color: tinta(var(--iswc-tips-accent));
     }
 
     &:focus-visible {
@@ -134,12 +135,12 @@
     font-variant-numeric: tabular-nums;
     text-align: end;
 
-    &::placeholder { color: var(--iswc-text-dim); }
+    &::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }
     &:disabled { cursor: not-allowed; }
   }
 
   .sufijo {
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-tips-text) 72%, transparent);
     font-size: 0.9em;
     white-space: nowrap;
     user-select: none;

@@ -3,6 +3,7 @@
 
 /* <iswc-media-assign> — la imagen de cada producto: los objetivos, la galería y la vista previa. */
 :host {
+  @include papel;
   --_borde: var(--iswc-border);
   --_fondo: var(--iswc-bg-elev);
   --_texto: var(--iswc-text);

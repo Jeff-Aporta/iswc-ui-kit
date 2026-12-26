@@ -55,7 +55,7 @@
 }
 .info-btn:hover,
 .info-btn:focus-visible { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); outline: none; }
-.info-btn[aria-expanded="true"] { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); color: var(--iswc-color-brand, currentColor); }
+.info-btn[aria-expanded="true"] { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); color: tinta(var(--iswc-color-brand, currentColor)); }
 .info-btn iswc-icon,
 .info-btn .info-btn__icon { inline-size: 1em; block-size: 1em; pointer-events: none; }
 /* Phase W36: popover JSDoc-style con la descripción, tipo, default, valores,

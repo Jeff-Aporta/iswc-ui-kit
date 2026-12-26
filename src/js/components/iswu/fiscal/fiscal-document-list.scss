@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-fiscal-list-bg: var(--iswc-bg);
   --iswc-fiscal-list-surface: var(--iswc-bg-elev);
   --iswc-fiscal-list-text: var(--iswc-text);
@@ -123,7 +125,7 @@
 .folio-boton {
   @include reset-boton;
   padding: 0;
-  color: var(--iswc-fiscal-list-accent);
+  color: tinta(var(--iswc-fiscal-list-accent));
   font-family: inherit;
   font-size: inherit;
   font-weight: 600;

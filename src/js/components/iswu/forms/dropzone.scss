@@ -31,7 +31,7 @@
     background: color-mix(in srgb, var(--iswc-accent) 10%, transparent);
   }
 
-  .ico { font-size: 2em; color: var(--iswc-accent); }
+  .ico { font-size: 2em; color: tinta(var(--iswc-accent)); }
   .title { font-size: 1em; }
   .sub { color: var(--iswc-text-soft); font-size: .85em; }
 }
@@ -59,7 +59,7 @@ progress {
 
 .status { font-size: .7em; color: var(--iswc-text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Color del status según el estado del upload (JS pone la clase en la fila). */
-.status-done    .status { color: var(--iswc-success); }
-.status-uploading .status { color: var(--iswc-accent); }
-.status-error   .status { color: var(--iswc-danger); }
-.del { flex: none; line-height: 0; color: var(--iswc-text-soft); &:hover { color: var(--iswc-danger); }; }
+.status-done    .status { color: tinta(var(--iswc-success)); }
+.status-uploading .status { color: tinta(var(--iswc-accent)); }
+.status-error   .status { color: tinta(var(--iswc-danger)); }
+.del { flex: none; line-height: 0; color: var(--iswc-text-soft); &:hover { color: tinta(var(--iswc-danger)); }; }

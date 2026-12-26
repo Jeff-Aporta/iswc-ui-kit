@@ -38,9 +38,8 @@
   cursor: pointer;
 
   &[aria-pressed='true'] {
-    background: var(--iswc-accent);
+    @include relleno(var(--iswc-accent));
     border-color: var(--iswc-accent);
-    color: var(--iswc-on-brand);
   }
 
   &:focus-visible { @include foco-visible(var(--iswc-focus), 0.125em, 0.0625em); }

@@ -18,13 +18,13 @@
 
   &:hover {
     background: color-mix(in srgb, var(--iswc-accent) 14%, transparent);
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
   }
   &:focus-visible { @include foco-visible(var(--iswc-focus), 2px, 1px); }
   /* Botón de modo fuente activo: mismo "apagado" que `.ql-active` en ISP. */
   &.active {
     background: color-mix(in srgb, var(--iswc-accent) 18%, transparent);
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
     & svg { opacity: .5; }
   }
 }
@@ -49,7 +49,7 @@
   h2 { font-size: 1.25em; }
   h3 { font-size: 1.087em; }
   p  { margin: 0 0 .7065em; }
-  a  { color: var(--iswc-accent); }
+  a  { color: tinta(var(--iswc-accent)); }
   blockquote {
     margin: .5435em 0;
     padding: .3804em .8696em;

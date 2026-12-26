@@ -3,6 +3,7 @@
 
 /* iswc-split-bill: la división de la cuenta (los modos, las personas, el reparto y el resumen). */
 :host {
+  @include papel;
   --_borde: var(--iswc-border);
   --_borde-suave: var(--iswc-border-soft);
   --_fondo: var(--iswc-bg-elev);
@@ -158,7 +159,7 @@
 }
 
 .resumen-pendiente {
-  color: var(--_aviso);
+  color: tinta(var(--_aviso));
 }
 
 /* El botón de completar el reparto. */
@@ -170,7 +171,7 @@
   border-radius: var(--iswc-radius-sm);
   font-size: .875em;
   font-family: inherit;
-  color: var(--_acento);
+  color: tinta(var(--_acento));
   cursor: pointer;
 
   &:focus-visible {

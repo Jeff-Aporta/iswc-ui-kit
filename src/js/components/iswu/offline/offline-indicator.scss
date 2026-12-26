@@ -4,8 +4,10 @@
  * Los tres estados (en linea, caida y forzado) se distinguen por el color del texto y del icono:
  * verde (success), ambar (warning) y rojo (danger). El aviso de riesgo usa el fondo suave del color.
  */
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-offline-color: var(--iswc-text-soft);
   --iswc-offline-bg: var(--iswc-bg-elev);
   --iswc-offline-border: var(--iswc-border);
@@ -30,7 +32,7 @@
   border: 0.0625em solid var(--iswc-offline-border);
   border-radius: var(--_radius);
   background: var(--iswc-offline-bg);
-  color: var(--iswc-offline-color);
+  color: tinta(var(--iswc-offline-color));
   line-height: 1.35;
   box-sizing: border-box;
 }

@@ -46,7 +46,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--iswc-callout-accent);
+  color: tinta(var(--iswc-callout-accent));
   font-size: var(--_icon-size);
   line-height: 1;
   padding-block-start: 0.1em;
@@ -134,8 +134,7 @@
 }
 
 :host([variant="filled"]) .callout {
-  background: var(--iswc-callout-border);
-  color: var(--iswc-on-brand);
+  @include relleno(var(--iswc-callout-border));
   --iswc-callout-text: var(--iswc-on-brand);
   --iswc-callout-accent: var(--iswc-on-brand);
   border: 0;

@@ -1,6 +1,17 @@
 @use 'kit' as *;
 
 /* iswc-catalog-grid: la grilla del catálogo (productos por categoría, con precio y disponibilidad). */
+@use 'mixins' as *;
+@mixin hoja {
+  @include papel;
+  --_texto: var(--iswc-text);
+  --_texto-suave: var(--iswc-text-soft);
+  --_marca-suave: var(--iswc-brand-soft);
+  --_marca-texto: var(--iswc-brand-text);
+  --_peligro-suave: var(--iswc-danger-soft);
+  --_peligro-texto: var(--iswc-danger-text);
+}
+
 :host {
   --iswc-catalog-grid-columns: 13em;
   --_borde: var(--iswc-border);
@@ -81,6 +92,7 @@
   padding: var(--iswc-space-s);
   border: .0625em solid var(--_borde);
   border-radius: var(--iswc-radius);
+  @include hoja;
   background: var(--_fondo);
   block-size: 100%;
   box-sizing: border-box;
@@ -137,14 +149,13 @@
 
 /* El agotado: la tarjeta se apaga y su botón no se puede usar. */
 .item.agotado {
-  opacity: .75;
+  opacity: .85;
 }
 
 .item-action {
   @include reset-boton(.375em .75em, .0625em solid var(--_marca));
   border-radius: var(--iswc-radius-sm);
-  background: var(--_marca);
-  color: var(--iswc-on-brand);
+  @include relleno(var(--_marca));
   cursor: pointer;
   font-size: .875em;
 

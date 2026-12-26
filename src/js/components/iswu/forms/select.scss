@@ -87,7 +87,7 @@
   /* `contents` evita que el hueco del slot vacío genere gap en el trigger */
   .start {
     display: contents;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-select-text) 72%, transparent);
   }
 
   .content {
@@ -107,7 +107,7 @@
     line-height: 1.4;
 
     &.iswc-placeholder {
-      color: var(--iswc-text-dim);
+      color: color-mix(in srgb, var(--iswc-select-text) 72%, transparent);
     }
 
     .display-start {
@@ -134,7 +134,7 @@
 
   .clear {
     flex: none;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-select-text) 72%, transparent);
     line-height: 0;
     &[hidden] { @include oculto; }
   }
@@ -144,7 +144,7 @@
     align-items: center;
     justify-content: center;
     inline-size: 1.5em;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-select-text) 72%, transparent);
     transition: transform 0.15s ease;
   }
 
@@ -296,7 +296,7 @@
 }
 
 :host([variant="underlined"]) {
-.base { background: transparent; border-color: transparent; border-bottom-color: var(--iswc-select-border); border-radius: 0; padding-inline: 0.15em; }
+.base { --iswc-select-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--iswc-select-border); border-radius: 0; padding-inline: 0.15em; }
 }
 
 /* --- error --------------------------------------------------------- */

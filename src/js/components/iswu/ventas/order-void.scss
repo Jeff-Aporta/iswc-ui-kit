@@ -8,6 +8,7 @@
  */
 
 :host {
+  @include papel;
   --iswc-order-void-bg: var(--iswc-bg);
   --iswc-order-void-surface: var(--iswc-bg-elev);
   --iswc-order-void-text: var(--iswc-text);
@@ -98,7 +99,7 @@
 }
 
 .pago[data-pagado] .pago-estado {
-  color: var(--iswc-order-void-success);
+  color: tinta(var(--iswc-order-void-success));
 }
 
 .aviso {
@@ -117,8 +118,7 @@
 .anular {
   @include reset-boton(0.5em 0.9em, 0.0625em solid var(--iswc-order-void-accent));
   align-self: start;
-  background: var(--iswc-order-void-accent);
-  color: var(--iswc-on-brand);
+  @include relleno(var(--iswc-order-void-accent));
   border-radius: var(--iswc-order-void-radius);
   font-weight: 600;
   cursor: pointer;

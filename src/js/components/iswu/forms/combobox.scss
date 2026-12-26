@@ -75,9 +75,9 @@
   /* Mismo glifo, color y caja que el caret de iswc-select: los dos campos se leen iguales. */
   .clear, .trigger {
     flex: none;
-    --iswc-text: var(--iswc-text-dim);
+    --iswc-text: currentColor;
     --iswc-control-height: 1.6em;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-combobox-text) 72%, transparent);
     line-height: 0;
     font-size: 1em;
   }
@@ -152,7 +152,7 @@
 }
 
 :host([variant="underlined"]) {
-.base { background: transparent; border-color: transparent; border-bottom-color: var(--iswc-combobox-border); border-radius: 0; padding-inline-start: 0.15em; }
+.base { --iswc-combobox-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--iswc-combobox-border); border-radius: 0; padding-inline-start: 0.15em; }
 }
 
 :host([error]) {

@@ -1,4 +1,11 @@
 @use 'kit' as *;
+@use 'mixins' as *;
+
+@mixin hoja {
+  @include papel;
+  --iswc-courier-text: var(--iswc-text);
+  --iswc-courier-muted: var(--iswc-text-soft);
+}
 
 :host {
   --iswc-courier-bg: var(--iswc-bg);
@@ -43,6 +50,7 @@
   min-inline-size: 1.5em;
   padding: 0.1em 0.4em;
   border-radius: 999em;
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--iswc-courier-muted);
   font-size: 0.8em;
@@ -68,6 +76,7 @@
   flex-direction: column;
   gap: 0.35em;
   padding: 0.6em;
+  @include hoja;
   background: var(--iswc-courier-bg);
   border: 0.0625em solid var(--iswc-courier-border);
   border-inline-start: 0.25em solid var(--iswc-courier-accent);
@@ -107,6 +116,7 @@
   gap: 0.3em;
   padding: 0.05em 0.4em;
   border-radius: 999em;
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--iswc-courier-text);
   font-size: 0.75em;
@@ -186,6 +196,7 @@
   padding: 0.35em 0.9em;
   border: 0.0625em solid var(--iswc-courier-border);
   border-radius: var(--iswc-courier-radius);
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--iswc-courier-text);
   font-family: inherit;

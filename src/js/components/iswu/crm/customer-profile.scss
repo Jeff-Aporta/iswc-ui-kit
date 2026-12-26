@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-customer-bg: var(--iswc-bg);
   --iswc-customer-surface: var(--iswc-bg-elev);
   --iswc-customer-text: var(--iswc-text);
@@ -133,7 +135,7 @@
 
 .purchase-state {
   font-size: 0.8125em;
-  color: var(--iswc-customer-ko);
+  color: tinta(var(--iswc-customer-ko));
 }
 
 .redemption {

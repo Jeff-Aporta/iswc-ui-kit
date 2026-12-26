@@ -35,7 +35,7 @@
     &:hover { background: var(--iswc-control-bg-hover); }
 
     &[data-active] {
-      color: var(--iswc-accent);
+      color: tinta(var(--iswc-accent));
       font-weight: 600;
     }
   }

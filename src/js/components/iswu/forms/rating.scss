@@ -5,7 +5,7 @@
   --iswc-rating-size: 1.4em;
   --iswc-rating-gap: 0.1em;
   --iswc-rating-color: var(--iswc-accent);
-  --iswc-rating-empty: var(--iswc-control-border);
+  --iswc-rating-empty: color-mix(in oklab, var(--iswc-surface-text, var(--iswc-text)) 55%, transparent);
   --iswc-rating-focus: var(--iswc-focus, var(--iswc-accent));
   display: block;
   font-family: var(--iswc-sans, inherit);
@@ -82,7 +82,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  color: var(--iswc-rating-color);
+  color: tinta(var(--iswc-rating-color));
   clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0);
   transition: clip-path 100ms ease;
 }

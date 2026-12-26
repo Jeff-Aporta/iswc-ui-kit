@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-proof-bg: var(--iswc-bg);
   --iswc-proof-surface: var(--iswc-bg-elev);
   --iswc-proof-text: var(--iswc-text);
@@ -48,9 +50,9 @@
   font-size: 0.875em;
   color: var(--iswc-proof-muted);
 
-  &[data-status='verified'] { color: var(--iswc-proof-ok); }
-  &[data-status='rejected'] { color: var(--iswc-proof-ko); }
-  &[data-status='waiting-photo'] { color: var(--iswc-proof-warn); }
+  &[data-status='verified'] { color: tinta(var(--iswc-proof-ok)); }
+  &[data-status='rejected'] { color: tinta(var(--iswc-proof-ko)); }
+  &[data-status='waiting-photo'] { color: tinta(var(--iswc-proof-warn)); }
 }
 
 :host(:state(verified)) .base {

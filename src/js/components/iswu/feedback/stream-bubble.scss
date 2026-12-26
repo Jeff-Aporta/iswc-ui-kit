@@ -84,9 +84,8 @@
   height: 1.75em;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--iswc-accent);
+  @include relleno(var(--iswc-accent));
   box-shadow: 0 0.125em 0.375em color-mix(in srgb, var(--iswc-accent) 35%, transparent);
-  color: var(--iswc-on-brand);
   font-size: 0.875em;
   font-weight: 700;
 

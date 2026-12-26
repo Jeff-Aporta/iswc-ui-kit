@@ -124,8 +124,7 @@
   position: absolute;
   padding: 0.15em 0.45em;
   border-radius: var(--iswc-radius-sm);
-  background: var(--iswc-slider-fill);
-  color: var(--iswc-on-brand);
+  @include relleno(var(--iswc-slider-fill));
   font-size: 0.75em;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;

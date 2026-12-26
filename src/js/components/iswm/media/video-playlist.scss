@@ -1,5 +1,6 @@
 @use 'kit' as *;
 /* iswc-video-playlist */
+@use 'mixins' as *;
 :host {
   @include texto-base();
   --iswc-video-playlist-radius: var(--iswc-radius);
@@ -116,7 +117,7 @@
   }
 
   &::slotted([aria-pressed="true"]) {
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
   }
 }
 
@@ -168,8 +169,7 @@
     .playlist-item-title { color: var(--iswc-video-playlist-accent-text); }
 
     .playlist-item-index {
-      background: var(--iswc-video-playlist-accent);
-      color: var(--iswc-on-accent);
+      @include relleno(var(--iswc-video-playlist-accent));
       border-radius: 999em;
     }
   }

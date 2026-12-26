@@ -93,7 +93,7 @@
 
   .caret {
     flex: none;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, currentColor 72%, transparent);
     transition: transform 0.15s ease;
   }
 

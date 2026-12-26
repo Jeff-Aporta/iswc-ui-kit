@@ -33,7 +33,7 @@
     border: 0;
     border-radius: var(--iswc-radius-sm);
     background: transparent;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, currentColor 72%, transparent);
     cursor: pointer;
     &:hover:not(:disabled) { background: var(--iswc-control-bg-hover); color: var(--iswc-text, inherit); }
     /* El botón del kit trae relleno y fondo de marca: aquí es un ícono discreto dentro del campo. */

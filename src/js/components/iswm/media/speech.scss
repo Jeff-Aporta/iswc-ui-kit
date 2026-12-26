@@ -1,8 +1,9 @@
 @use 'kit' as *;
 /* <iswc-speech> — barra de botones + salida de transcripción. */
+@use 'mixins' as *;
 
 :host { display: grid; gap: 0.35em; font: inherit; color: inherit; }
-:host([listening]) .listen { color: var(--iswc-color-danger); }
+:host([listening]) .listen { color: tinta(var(--iswc-color-danger)); }
 
 .bar {
   display: flex;

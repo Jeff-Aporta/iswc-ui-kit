@@ -1,4 +1,14 @@
 @use 'kit' as *;
+@use 'mixins' as *;
+
+@mixin hoja {
+  @include papel;
+  --iswc-ticket-item-text: var(--iswc-text);
+  --iswc-ticket-item-muted: var(--iswc-text-soft);
+  --iswc-ticket-item-danger: var(--iswc-danger-text);
+  --iswc-ticket-item-success: var(--iswc-success-text);
+  --iswc-ticket-item-warning: var(--iswc-warning-text);
+}
 
 :host {
   --iswc-ticket-item-bg: var(--iswc-bg-elev);
@@ -22,6 +32,7 @@
   align-items: center;
   gap: 0.5em;
   padding: 0.5em 0.75em;
+  @include hoja;
   background: var(--iswc-ticket-item-bg);
   border: 0.0625em solid var(--iswc-ticket-item-border);
   border-inline-start: 0.25em solid var(--iswc-ticket-item-muted);
@@ -56,6 +67,7 @@
   padding: 0.15em 0.6em;
   border-radius: 999em;
   border: 0.0625em solid var(--iswc-ticket-item-border);
+  @include hoja;
   background: var(--iswc-control-bg);
   font-size: 0.8em;
   font-weight: 600;
@@ -75,6 +87,7 @@
   padding: 0.25em 0.7em;
   border: 0.0625em solid var(--iswc-ticket-item-border);
   border-radius: var(--iswc-ticket-item-radius);
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--iswc-ticket-item-text);
   font-family: inherit;

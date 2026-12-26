@@ -75,7 +75,7 @@
   &.iswc-copied {
     background: color-mix(in srgb, var(--iswc-cdn-snippet-success) 18%, transparent);
     border-color: color-mix(in srgb, var(--iswc-cdn-snippet-success) 55%, transparent);
-    color: var(--iswc-cdn-snippet-success);
+    color: tinta(var(--iswc-cdn-snippet-success));
   }
 }
 
@@ -95,7 +95,7 @@
    Accent warning + borde inline distinto para diferenciarlas de las filas
    de bundles propios. */
 .cdn__row--dep { border-inline-start: 1px solid color-mix(in srgb, var(--iswc-color-warning) 60%, transparent); padding-inline-start: 0.75em; background: color-mix(in srgb, var(--iswc-color-warning) 6%, transparent); }
-.cdn__dep-name { code { color: var(--iswc-color-warning-stronger); }; }
+.cdn__dep-name { code { color: tinta(var(--iswc-color-warning-stronger)); }; }
 .cdn__dep-note { margin: 0.4em 0 0; font-size: 0.78em; line-height: 1.45; color: var(--iswc-cdn-snippet-text-dim); }
 
 /* Skill simple (Paty): enlaces + ojo, sin visor MD. */
@@ -120,11 +120,11 @@
 
 .cdn__skill-item { display: inline-flex; align-items: center; gap: 0.35em; }
 .cdn__skill-sep { color: var(--iswc-cdn-snippet-text-dim, var(--iswc-text-dim)); user-select: none; }
-.cdn__skill-link { color: var(--iswc-accent); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
+.cdn__skill-link { color: tinta(var(--iswc-accent)); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
 .cdn__skill iswc-button[data-ver-md] { flex: none; font-size: 1.1932em; --_height: 2em; min-width: 1.9048em; }
 
 /* Modal del md: el ancho lo da el diálogo (nunca más que la ventana) y el texto se desplaza dentro. */
 .cdn__md-dialog { --width: min(56em, 92vw); }
 .cdn__md { display: block; max-block-size: 68vh; overflow: auto; padding-inline-end: 0.5em; line-height: 1.55; }
 .cdn__md-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75em; inline-size: 100%; }
-.cdn__md-enlace { color: var(--iswc-accent); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
+.cdn__md-enlace { color: tinta(var(--iswc-accent)); text-decoration: none; font-weight: 550; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }

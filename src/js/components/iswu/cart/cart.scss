@@ -1,6 +1,14 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 /* iswc-cart: el carrito (las líneas del pedido, su cantidad, su nota y los totales). */
+@mixin hoja {
+  @include papel;
+  --_texto: var(--iswc-text);
+  --_texto-suave: var(--iswc-text-soft);
+  --_peligro: var(--iswc-danger-text);
+}
+
 :host {
   --_borde: var(--iswc-border);
   --_borde-suave: var(--iswc-border-soft);
@@ -39,6 +47,7 @@
   padding: var(--iswc-space-xs) var(--iswc-space-s);
   border: .0625em solid var(--_borde-suave);
   border-radius: var(--iswc-radius);
+  @include hoja;
   background: var(--_fondo);
   box-sizing: border-box;
 }
@@ -77,6 +86,7 @@
   padding: .125em .25em;
   border: .0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--_texto);
   font: inherit;
@@ -95,6 +105,7 @@
 .boton {
   @include reset-boton(.125em .5em, .0625em solid var(--_borde-suave));
   border-radius: var(--iswc-radius-sm);
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--_texto);
   cursor: pointer;
@@ -159,6 +170,7 @@
   padding: .25em .5em;
   border: .0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--_texto);
   font: inherit;

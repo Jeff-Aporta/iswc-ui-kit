@@ -1,4 +1,11 @@
 @use 'kit' as *;
+@use 'mixins' as *;
+
+@mixin hoja {
+  @include papel;
+  --iswc-cash-text: var(--iswc-text);
+  --iswc-cash-muted: var(--iswc-text-soft);
+}
 
 :host {
   --iswc-cash-bg: var(--iswc-bg);
@@ -51,18 +58,19 @@
   margin-inline-start: auto;
   padding: 0.05em 0.5em;
   border-radius: 999em;
+  @include hoja;
   background: var(--iswc-control-bg);
   font-size: 0.75em;
   font-weight: 600;
 }
 
 .estado[data-estado='open'] {
-  background: var(--iswc-cash-success);
-  color: var(--iswc-bg);
+  @include relleno(var(--iswc-cash-success));
 }
 
 .estado[data-estado='closedX'],
 .estado[data-estado='closedZ'] {
+  @include hoja;
   background: var(--iswc-control-bg-hover);
   color: var(--iswc-cash-muted);
 }
@@ -86,6 +94,7 @@
   padding: 0.4em 0.9em;
   border: 0.0625em solid var(--iswc-cash-border);
   border-radius: var(--iswc-cash-radius);
+  @include hoja;
   background: var(--iswc-control-bg);
   color: var(--iswc-cash-text);
   font-family: inherit;
@@ -108,8 +117,7 @@
 
 .boton-abrir,
 .boton-z {
-  background: var(--iswc-cash-accent);
-  color: var(--iswc-bg);
+  @include relleno(var(--iswc-cash-accent));
 }
 
 .movimientos {
@@ -140,6 +148,7 @@
   gap: 0.5em;
   padding: 0.3em 0.5em;
   border-radius: var(--iswc-cash-radius);
+  @include hoja;
   background: var(--iswc-cash-surface);
   font-size: 0.85em;
 }
@@ -169,6 +178,7 @@
   gap: 0.1em;
   padding: 0.35em 0.5em;
   border-radius: var(--iswc-cash-radius);
+  @include hoja;
   background: var(--iswc-cash-surface);
 }
 
@@ -194,12 +204,12 @@
 }
 
 :host(:state(difference)) .diferencia {
-  color: var(--iswc-cash-danger);
+  color: tinta(var(--iswc-cash-danger));
   font-weight: 600;
 }
 
 :host(:state(balanced)) .diferencia {
-  color: var(--iswc-cash-success);
+  color: tinta(var(--iswc-cash-success));
   font-weight: 600;
 }
 

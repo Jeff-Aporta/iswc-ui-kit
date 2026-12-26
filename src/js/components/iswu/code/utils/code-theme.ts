@@ -145,12 +145,12 @@ export const BUILTIN_THEMES = Object.freeze({
     caret: '#000000',
     selection: 'rgba(0, 120, 215, 0.22)',
     gutterBackground: '#f5f5f5',
-    gutterForeground: '#6b7280',
+    gutterForeground: '#565d69',
     gutterBorder: '#e5e7eb',
     activeLine: 'rgba(0, 0, 0, 0.04)',
     activeGutter: 'rgba(0, 0, 0, 0.04)',
     matchingBracket: '#0000ff',
-    comment: '#6e6e5e',
+    comment: '#5f5f51',
     keyword: '#00009f',
     string: '#007700',
     number: '#116644',
@@ -180,7 +180,7 @@ export const BUILTIN_THEMES = Object.freeze({
     diffFile: '#92400e',
     diffCommit: '#6d28d9',
     diffPath: '#0f766e',
-    diffNote: '#6b7280',
+    diffNote: '#565d69',
   },
 });
 

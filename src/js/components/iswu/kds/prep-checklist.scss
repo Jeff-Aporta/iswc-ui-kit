@@ -1,7 +1,9 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 /* iswc-prep-checklist: el checklist de preparación de un plato (el nombre, el avance y los puntos). */
 :host {
+  @include papel;
   --_borde: var(--iswc-border);
   --_borde-suave: var(--iswc-border-soft);
   --_fondo: var(--iswc-bg-elev);

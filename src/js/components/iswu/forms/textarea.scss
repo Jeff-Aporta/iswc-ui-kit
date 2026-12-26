@@ -91,7 +91,7 @@
 }
 
 :host([variant="underlined"]) {
-.base { background: transparent; border-color: transparent; border-bottom-color: var(--_border); border-radius: 0; padding-inline-start: 0; }
+.base { --iswc-textarea-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--_border); border-radius: 0; padding-inline-start: 0; }
 }
 
 /* ---- estado de error -------------------------------------------------- */
@@ -129,7 +129,7 @@
 }
 
 :host([readonly]) {
-.base { background: transparent; border-style: dashed; }
+.base { --iswc-textarea-text: var(--iswc-text); background: transparent; border-style: dashed; }
 }
 
 /* Táctil: en punteros gruesos el área mínima es 44 px (WCAG 2.5.5) = 2.75em; el escritorio no cambia. */

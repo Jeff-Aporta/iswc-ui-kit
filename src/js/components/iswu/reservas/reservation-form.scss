@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-reservation-form-bg: var(--iswc-bg);
   --iswc-reservation-form-surface: var(--iswc-bg-elev);
   --iswc-reservation-form-text: var(--iswc-text);
@@ -116,8 +118,7 @@ textarea.control {
 }
 
 .guardar {
-  color: var(--iswc-reservation-form-text);
-  background: var(--iswc-accent, var(--iswc-reservation-form-accent));
+  @include relleno(var(--iswc-accent, var(--iswc-reservation-form-accent)));
   border: 0.0625em solid transparent;
 }
 

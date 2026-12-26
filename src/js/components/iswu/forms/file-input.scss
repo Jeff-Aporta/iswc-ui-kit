@@ -57,7 +57,7 @@
   & iswc-icon,
   & ::slotted(iswc-icon) {
     font-size: 1.75em;
-    color: var(--iswc-color-brand);
+    color: tinta(var(--iswc-color-brand));
   }
 }
 
@@ -66,4 +66,4 @@
 .file { @include superficie(var(--iswc-bg-elev)); display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.65em; padding: 0.45em 0.65em; border: 1px solid var(--iswc-control-border); border-radius: var(--iswc-radius-sm); background: var(--iswc-bg-elev); font-size: 0.9em; }
 .file-name { @include truncar; min-width: 0; }
 .file-size { color: var(--iswc-text-soft); font-size: 0.9em; white-space: nowrap; }
-.remove { flex: none; line-height: 0; font-size: 1.1em; opacity: 0.65; color: inherit; &:hover { opacity: 1; color: var(--iswc-color-danger); }; }
+.remove { flex: none; line-height: 0; font-size: 1.1em; opacity: 0.65; color: inherit; &:hover { opacity: 1; color: tinta(var(--iswc-color-danger)); }; }

@@ -78,7 +78,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-input-text) 72%, transparent);
     line-height: 0;
     font-size: 1.1em;
 
@@ -121,7 +121,7 @@
     flex: none;
     font-size: 1.05em;
     line-height: 0;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-input-text) 72%, transparent);
 
     &[hidden] { @include oculto; }
   }
@@ -176,7 +176,7 @@
   --_border: var(--iswc-b-optional, var(--iswc-control-border));
 
   .form-control { position: relative; }
-.base { align-items: flex-end; min-block-size: 3.2em; background: transparent; border-color: transparent; border-bottom-color: var(--_border); border-radius: 0; padding: 0 0.35em; padding-inline-start: 0.75em; }
+.base { align-items: flex-end; min-block-size: 3.2em; --iswc-input-text: var(--iswc-text); background: transparent; border-color: transparent; border-bottom-color: var(--_border); border-radius: 0; padding: 0 0.35em; padding-inline-start: 0.75em; }
   .input { padding-block: 0.95em 0.5em; }
 
   /* La etiqueta sale del flujo: `.base` pasa a ocupar la primera fila. */
@@ -240,7 +240,7 @@
 }
 
 :host([readonly]) {
-.base { background: transparent; border-style: dashed; }
+.base { --iswc-input-text: var(--iswc-text); background: transparent; border-style: dashed; }
 }
 
 /* size="sm": control compacto; todo sigue en em. */

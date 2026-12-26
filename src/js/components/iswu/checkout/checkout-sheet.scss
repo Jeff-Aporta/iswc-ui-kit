@@ -1,7 +1,9 @@
 @use 'kit' as *;
 
 /* iswc-checkout-sheet: la hoja de cobro (la forma de pago, el descuento, la propina y el resumen). */
+@use 'mixins' as *;
 :host {
+  @include papel;
   --_borde: var(--iswc-border);
   --_borde-suave: var(--iswc-border-soft);
   --_fondo: var(--iswc-bg-elev);
@@ -108,9 +110,8 @@
 
 .boton-pagar {
   padding-inline: 1.25em;
-  background: var(--_acento);
+  @include relleno(var(--_acento));
   border-color: transparent;
-  color: var(--iswc-bg);
   font-size: .875em;
   font-weight: 600;
 

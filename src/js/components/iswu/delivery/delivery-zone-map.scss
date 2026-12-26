@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-zone-bg: var(--iswc-bg);
   --iswc-zone-surface: var(--iswc-bg-elev);
   --iswc-zone-text: var(--iswc-text);

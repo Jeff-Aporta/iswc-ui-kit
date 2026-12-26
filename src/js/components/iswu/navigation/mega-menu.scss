@@ -26,7 +26,7 @@ iswc-button.trigger {
 
   &[aria-expanded="true"]::part(button) {
     background: color-mix(in srgb, var(--iswc-accent) 18%, transparent);
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
   }
 }
 
@@ -89,7 +89,7 @@ iswc-button.trigger {
   }
 
   & ::slotted(a:hover) {
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
   }
 
   & ::slotted([slot="feature"]) {

@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-promotion-bg: var(--iswc-bg);
   --iswc-promotion-surface: var(--iswc-bg-elev);
   --iswc-promotion-text: var(--iswc-text);
@@ -228,3 +230,5 @@
     position: static;
   }
 }
+
+::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }

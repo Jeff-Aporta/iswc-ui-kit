@@ -1,4 +1,11 @@
 @use 'kit' as *;
+@use 'mixins' as *;
+
+@mixin hoja {
+  @include papel;
+  --iswc-sync-queue-text: var(--iswc-text);
+  --iswc-sync-queue-muted: var(--iswc-text-soft);
+}
 
 :host {
   --iswc-sync-queue-bg: var(--iswc-bg);
@@ -57,6 +64,7 @@
   align-items: center;
   gap: 0.25em 0.75em;
   padding: 0.5em 0.75em;
+  @include hoja;
   background: var(--iswc-sync-queue-surface);
   border: 0.0625em solid var(--iswc-sync-queue-border);
   border-radius: var(--iswc-sync-queue-radius);
@@ -110,7 +118,7 @@
   grid-area: error;
   margin: 0;
   font-size: 0.8125em;
-  color: var(--iswc-color-danger-text, var(--iswc-color-danger-strong));
+  color: var(--iswc-danger-text);
   overflow-wrap: anywhere;
 }
 

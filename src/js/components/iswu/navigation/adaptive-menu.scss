@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 :host {
   --iswc-adaptive-menu-gap: var(--iswc-space-xs, 0.5em);
   --iswc-adaptive-menu-menu-bg: var(--iswc-bg-elev, oklch(from var(--iswc-color-neutral) 0.21 0.02 255));
@@ -55,7 +56,7 @@
   border-radius: 999em;
   border: 0.0625em solid var(--iswc-adaptive-menu-menu-border);
   background: var(--iswc-adaptive-menu-more-bg, var(--iswc-control-bg, transparent));
-  color: inherit;
+  color: var(--iswc-control-text, inherit);
   font: inherit;
   font-size: 0.8125em;
   font-weight: 600;
@@ -71,9 +72,8 @@
 
 :host(:state(more-active)) .mas-boton,
 :host([data-more-active]) .mas-boton {
-  background: var(--iswc-brand, currentColor);
+  @include relleno(var(--iswc-color-brand));
   border-color: transparent;
-  color: var(--iswc-brand-contrast, inherit);
 }
 
 .menu {

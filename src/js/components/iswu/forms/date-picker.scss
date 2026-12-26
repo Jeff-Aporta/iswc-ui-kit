@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 /* hidden en un nodo interno debe ganar al display propio del componente. */
 [hidden] { @include oculto; }
 
@@ -7,6 +8,7 @@
 }
 
 :host {
+  @include papel;
   --iswc-datepicker-border: var(--iswc-border);
   --iswc-datepicker-bg: var(--iswc-bg-elev);
   --iswc-datepicker-radius: var(--iswc-radius);

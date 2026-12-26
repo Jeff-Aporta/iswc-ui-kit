@@ -3,6 +3,7 @@
 @use 'mixins' as *;
 
 :host {
+  @include papel;
   display: inline-flex;
   font-family: var(--iswc-font-family);
   color: var(--iswc-text);

@@ -2,6 +2,11 @@
 /* <iswc-modifier-picker> — la lista de extras con su precio y su nota, el resumen del importe y el botón de confirmar. */
 @use 'mixins' as *;
 
+@mixin hoja {
+  @include papel;
+  --_texto: var(--iswc-control-text);
+}
+
 :host {
   display: block;
   font-family: var(--iswc-font-family);
@@ -66,7 +71,7 @@
   grid-column: 2 / -1;
   font-size: 0.75em;
   line-height: 1.2;
-  color: var(--iswc-text-soft);
+  color: color-mix(in srgb, currentColor 78%, transparent);
 }
 
 /* La nota del ítem (lo que la persona escribe para ese extra). */
@@ -76,6 +81,7 @@
   padding: 0.3em 0.5em;
   border: 0.0625em solid var(--_borde);
   border-radius: var(--iswc-radius-sm);
+  @include hoja;
   background: var(--iswc-bg-elev);
   color: var(--iswc-text);
   font: inherit;
@@ -93,6 +99,7 @@
   padding: 0.5em 0.7em;
   border: 0.0625em solid var(--iswc-border);
   border-radius: var(--iswc-radius-sm);
+  @include hoja;
   background: var(--iswc-bg-elev);
 }
 
@@ -146,3 +153,5 @@
   font-size: 0.875em;
   color: var(--iswc-text-soft);
 }
+
+::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }

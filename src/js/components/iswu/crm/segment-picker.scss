@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-segment-bg: var(--iswc-bg);
   --iswc-segment-surface: var(--iswc-bg-elev);
   --iswc-segment-text: var(--iswc-text);

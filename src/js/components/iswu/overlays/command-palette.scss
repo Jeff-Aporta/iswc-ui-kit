@@ -38,7 +38,7 @@
   &[aria-selected="true"],
   &.iswc-active {
     background: color-mix(in srgb, var(--iswc-accent) 18%, transparent);
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
 
     & .keys { color: inherit; opacity: .85; }
   }
@@ -50,7 +50,7 @@
     block-size: 1.65em;
     border-radius: var(--iswc-radius-sm);
     background: color-mix(in srgb, var(--iswc-accent) 12%, transparent);
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
     font-size: 1em;
   }
 

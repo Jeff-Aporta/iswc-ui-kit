@@ -70,9 +70,9 @@
   /* Mismo glifo y color que el caret de iswc-select: los dos campos se leen iguales. */
   .trigger {
     flex: none;
-    --iswc-text: var(--iswc-text-dim);
+    --iswc-text: currentColor;
     --iswc-control-height: 1.6em;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, var(--iswc-btn-ref-text) 72%, transparent);
     line-height: 0;
     font-size: 1em;
   }
@@ -157,7 +157,7 @@
 }
 
 :host([readonly]) {
-  .base { background: transparent; border-style: dashed; }
+  .base { --iswc-btn-ref-text: var(--iswc-text); background: transparent; border-style: dashed; }
 }
 
 :host([error]) {
@@ -172,3 +172,5 @@
   .base { @include foco-visible(var(--iswc-btn-ref-focus, var(--iswc-focus)), 0.125em, 0.0625em); }
   .trigger { svg { transform: rotate(180deg); }; }
 }
+
+::placeholder { color: color-mix(in srgb, currentColor 72%, transparent); opacity: 1; }

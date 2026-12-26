@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-reservation-bg: var(--iswc-bg);
   --iswc-reservation-surface: var(--iswc-bg-elev);
   --iswc-reservation-text: var(--iswc-text);
@@ -131,18 +133,18 @@
   color: var(--iswc-reservation-muted);
 
   &[data-estado='confirmada'] {
-    color: var(--iswc-reservation-ok);
+    color: tinta(var(--iswc-reservation-ok));
     border-color: var(--iswc-reservation-ok);
   }
 
   &[data-estado='pendiente'] {
-    color: var(--iswc-reservation-warn);
+    color: tinta(var(--iswc-reservation-warn));
     border-color: var(--iswc-reservation-warn);
   }
 
   &[data-estado='cancelada'],
   &[data-estado='anulada'] {
-    color: var(--iswc-reservation-ko);
+    color: tinta(var(--iswc-reservation-ko));
     border-color: var(--iswc-reservation-ko);
   }
 }

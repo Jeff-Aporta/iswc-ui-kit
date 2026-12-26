@@ -41,7 +41,7 @@
   outline: none;
 }
 .item.disabled { opacity: 0.45; cursor: not-allowed; }
-.item.danger { color: var(--iswc-dropdown-item-danger); }
+.item.danger { color: tinta(var(--iswc-dropdown-item-danger)); }
 .item.danger:hover:not(.disabled), .item.danger:focus-visible:not(.disabled) {
   background: color-mix(in srgb, var(--iswc-dropdown-item-danger) 16%, transparent);
 }

@@ -1,4 +1,5 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 /* hidden en un nodo interno debe ganar al display propio del componente. */
 [hidden] { @include oculto; }
 
@@ -7,6 +8,7 @@
 }
 
 :host {
+  @include papel;
   --iswc-daterange-border: var(--iswc-border);
   --iswc-daterange-bg: var(--iswc-bg-elev);
   /* Ancho de un mes: el del calendario del kit. */

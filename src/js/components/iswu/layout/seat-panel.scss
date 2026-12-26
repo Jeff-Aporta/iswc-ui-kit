@@ -3,6 +3,7 @@
 @use 'mixins' as *;
 
 :host {
+  @include papel;
   display: block;
   font-family: var(--iswc-font-family);
   color: var(--iswc-text);
@@ -60,7 +61,7 @@
 
 .cerrar {
   border-color: var(--iswc-color-danger);
-  color: var(--iswc-color-danger);
+  color: tinta(var(--iswc-color-danger));
 }
 
 /* Los garzones: uno por botón (el que atiende la mesa va marcado). */

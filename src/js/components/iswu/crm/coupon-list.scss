@@ -1,6 +1,8 @@
 @use 'kit' as *;
+@use 'mixins' as *;
 
 :host {
+  @include papel;
   --iswc-coupon-list-bg: var(--iswc-bg);
   --iswc-coupon-list-surface: var(--iswc-bg-elev);
   --iswc-coupon-list-text: var(--iswc-text);
@@ -134,7 +136,7 @@
 .codigo-boton {
   @include reset-boton;
   padding: 0;
-  color: var(--iswc-coupon-list-accent);
+  color: tinta(var(--iswc-coupon-list-accent));
   font-family: inherit;
   font-size: inherit;
   text-align: start;
@@ -161,7 +163,7 @@
 
 .pastilla[data-estado='activo'] {
   border-color: var(--iswc-coupon-list-ok);
-  color: var(--iswc-coupon-list-ok);
+  color: tinta(var(--iswc-coupon-list-ok));
 }
 
 .pastilla[data-estado='vencido'],

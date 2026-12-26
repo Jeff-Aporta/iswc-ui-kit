@@ -1,5 +1,6 @@
 @use 'kit' as *;
 /* iswc-app-nav — filas de pestañas de la barra de una app. */
+@use 'mixins' as *;
 
 :host {
   --iswc-app-nav-tab-color: var(--iswc-text-dim, inherit);
@@ -55,7 +56,7 @@
 }
 
 .row--secondary .tab { min-height: calc(var(--iswc-app-nav-tab-height) * 0.85); }
-.tab--active { color: var(--iswc-app-nav-active); border-bottom-color: var(--iswc-app-nav-active); }
+.tab--active { color: tinta(var(--iswc-app-nav-active)); border-bottom-color: var(--iswc-app-nav-active); }
 
 /* Pantalla estrecha: la fila primaria queda en iconos (el nombre sigue en title/aria). */
 @media (max-width: 40rem) {

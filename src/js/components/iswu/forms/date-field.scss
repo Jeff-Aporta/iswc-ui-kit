@@ -1,6 +1,7 @@
 @use 'kit' as *;
 /* Hoja compartida por iswc-date-field, iswc-time-field e iswc-date-time-field: los
  * tres usan el mismo motor de secciones y deben verse idénticos. */
+@use 'mixins' as *;
 
 [hidden] { @include oculto; }
 
@@ -68,11 +69,11 @@
     /* :focus cubre el caso programático (selection), :focus-visible el del teclado. */
     &:is(:focus, :focus-visible) {
       background: var(--iswc-accent-bg, oklch(from var(--iswc-color-neutral) 0.5928 0.2106 26.5 / 12%));
-      color: var(--iswc-accent);
+      color: tinta(var(--iswc-accent));
     }
 
     &[data-empty] {
-      color: var(--iswc-text-dim);
+      color: color-mix(in srgb, currentColor 72%, transparent);
     }
   }
 
@@ -86,7 +87,7 @@
     margin-inline-start: 0.15em;
     font-size: 0.95em;
     line-height: 0;
-    color: var(--iswc-text-dim);
+    color: color-mix(in srgb, currentColor 72%, transparent);
     &[hidden] { @include oculto; }
   }
 

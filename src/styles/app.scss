@@ -14,7 +14,7 @@ body {
   @include superficie(var(--iswc-bg));
   margin: 0;
   min-height: 100%;
-  background: var(--iswc-bg);
+  background: var(--iswc-bg-page, var(--iswc-bg));
   color: var(--iswc-text);
   font-family: t.$fuente-cuerpo;
 }

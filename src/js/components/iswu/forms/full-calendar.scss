@@ -63,8 +63,7 @@
     font-family: inherit;
     text-align: left;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background: var(--c, var(--iswc-accent));
-    color: oklch(from var(--iswc-color-neutral) 1 0 0);
+    @include relleno(var(--c, var(--iswc-accent)));
     border: 0;
     cursor: pointer;
 
@@ -109,8 +108,7 @@
 
 /* Pastilla de evento: misma forma en month (inline) y week/day (bloque). */
 :is(.ev, .ev-block) {
-  background: var(--c, var(--iswc-accent));
-  color: oklch(from var(--iswc-color-neutral) 1 0 0);
+  @include relleno(var(--c, var(--iswc-accent)));
   border: 0;
   font-family: inherit;
   text-align: left;
@@ -133,7 +131,7 @@
   padding: 0 .15em;
   border-radius: var(--iswc-radius-sm);
   background: var(--iswc-bg-elev);
-  color: var(--c, var(--iswc-accent));
+  color: tinta(var(--c, var(--iswc-accent)));
   font-size: .85em;
   font-weight: 700;
   line-height: 1;
@@ -141,7 +139,7 @@
 }
 
 /* Una reserva anulada no marca la mesa: se ve apagada. */
-.anulada { opacity: .55; text-decoration: line-through; }
+.anulada { filter: grayscale(.8); text-decoration: line-through; }
 
 /* La ficha de la reserva: un panel sobre la rejilla. */
 .ficha {

@@ -24,7 +24,7 @@
   &.iswc-active,
   &:hover {
     background: color-mix(in srgb, var(--iswc-accent) 18%, transparent);
-    color: var(--iswc-accent);
+    color: tinta(var(--iswc-accent));
   }
 
   .t {
