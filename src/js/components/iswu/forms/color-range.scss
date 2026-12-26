@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-color-range */
 :host {
@@ -22,6 +23,7 @@
 :host(:state(readonly)) .range { cursor: default; }
 
 .track {
+  @include superficie(var(--iswc-bg-soft));
   position: absolute;
   inset: 0;
   border-radius: calc(var(--iswc-color-range-height) / 2);
@@ -31,6 +33,7 @@
 }
 
 .thumb {
+  @include superficie(var(--iswc-bg));
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: var(--iswc-color-range-pos);

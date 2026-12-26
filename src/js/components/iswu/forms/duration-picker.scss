@@ -9,7 +9,7 @@
   @include reset-boton;
   line-height: 1;
   padding: 0;
-  border-radius: .25em;
+  border-radius: var(--iswc-radius-sm);
 }
 
 .col { display: grid; grid-template-rows: auto 1fr auto; align-items: stretch; gap: .0625em; button { cursor: pointer; color: var(--iswc-text-soft); font-size: .65em; height: 1.5385em; &:hover { background: color-mix(in srgb, var(--iswc-accent) 18%, transparent); color: var(--iswc-accent); } } }

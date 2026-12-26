@@ -127,6 +127,8 @@ No expone.
 | --- | --- |
 | `--divider-width` | Token leído o definido por componente. |
 | `--divider-hit-area` | Token leído o definido por componente. |
+| `--divider-line` | Grosor de la línea visible, color brand (1px). |
+| `--divider-line-hover` | Grosor con hover, foco o arrastre (3px). |
 | `--min` | Token leído o definido por componente. |
 | `--max` | Token leído o definido por componente. |
 | `--_divider-width` | Token leído o definido por componente. |
@@ -171,6 +173,8 @@ Documentación de cabecera preservada desde fuente:
 > CSS custom properties
 >   --divider-width    5px
 >   --divider-hit-area 12px
+>   --divider-line     1px   grosor de la línea visible
+>   --divider-line-hover 3px  con hover, foco o arrastre
 >   --min              0
 >   --max              100%
 > Eventos

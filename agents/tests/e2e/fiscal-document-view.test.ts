@@ -75,6 +75,13 @@ async function textoDe(selector: string, clase: string): Promise<string> {
 
 /** El QR de un componente (el texto que codifica y si el SVG ya salio). */
 async function qr(selector: string): Promise<{ valor: string; svg: boolean }> {
+  // El generador del QR se carga por CDN (asíncrono): se espera a que el SVG aparezca en vez de
+  // mirar de golpe (la prueba era intermitente según cuánto tardase el CDN).
+  await pagina!.waitForFunction((sel) => {
+    const el = document.querySelector(sel as string) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+    const codigo = el?.shadowRoot?.querySelector('iswc-qrcode') as (HTMLElement & { shadowRoot?: ShadowRoot | null }) | null;
+    return !!codigo?.shadowRoot?.querySelector('svg');
+  }, selector, { timeout: 20_000 }).catch(() => undefined);
   return pagina!.evaluate((sel) => {
     const el = document.querySelector(sel) as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     const codigo = el?.shadowRoot?.querySelector('iswc-qrcode') as (HTMLElement & { shadowRoot?: ShadowRoot | null }) | null;

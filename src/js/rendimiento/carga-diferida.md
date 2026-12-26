@@ -156,7 +156,7 @@ Este repo (`iswc-ui-kit`) se consume siempre con el SHA del commit verificado, n
 
 `<sha>` es el SHA (40 hex) del commit de `iswc-ui-kit` donde se verificó el consumo; se sustituye por el valor real al publicar.
 El pin del kit base (`is-webcomponents`) que usa esta lib es aparte y vive en `deno.json`:
-`https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/dist/cdn/`.
+`https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/dist/cdn/`.
 
 ## Verificación y dependencias
 

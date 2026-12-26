@@ -39,6 +39,7 @@
   cursor: pointer;
 
   &[aria-checked='true'] {
+    @include superficie(var(--iswc-bg-elev));
     border-color: var(--iswc-accent);
     background: color-mix(in srgb, var(--iswc-accent) 14%, var(--iswc-bg-elev));
   }
@@ -71,6 +72,7 @@
 
 /* El resumen: el importe, el descuento y el total. */
 .summary {
+  @include superficie(var(--iswc-bg-elev));
   display: grid;
   gap: 0.15em;
   margin: 0;

@@ -1,8 +1,10 @@
+@use 'mixins' as *;
 @use 'focus-ring';
 
 :host { --iswc-focus-fallback: currentColor; display: block; margin: clamp(1.5em, 3vw, 2.5em) 0 0; font-family: var(--iswc-sans); }
 
 .cdn {
+  @include superficie(var(--iswc-bg));
   --iswc-cdn-snippet-border: var(--iswc-border, color-mix(in srgb, currentColor 14%, transparent));
   --iswc-cdn-snippet-radius: 0.85em;
   --iswc-cdn-snippet-pre-bg: color-mix(in srgb, var(--iswc-bg-elev, var(--iswc-bg)) 88%, transparent);
@@ -23,7 +25,7 @@
 .cdn__head { display: grid; gap: 0.25em; }
 .cdn__title { margin: 0; font-size: 0.78em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--iswc-accent) 50%, var(--iswc-text)); }
 .cdn__list { display: grid; gap: 0.65em; margin: 0; padding: 0; list-style: none; }
-.cdn__row { display: grid; gap: 0.4em; padding: 0.7em 0.85em; border: 1px solid var(--iswc-cdn-snippet-border); border-radius: 0.6em; background: var(--iswc-cdn-snippet-row-bg); min-width: 0; &[hidden] { display: none; }; }
+.cdn__row { display: grid; gap: 0.4em; padding: 0.7em 0.85em; border: 1px solid var(--iswc-cdn-snippet-border); border-radius: var(--iswc-radius); background: var(--iswc-cdn-snippet-row-bg); min-width: 0; &[hidden] { display: none; }; }
 .cdn__row-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; flex-wrap: wrap; }
 
 .cdn__label {
@@ -64,6 +66,7 @@
 
   /* el foco lo pone .iswc-focus-ring (core/focus-ring.scss) */
   &:hover {
+    @include superficie(var(--iswc-bg));
     background: color-mix(in srgb, var(--iswc-accent) 14%, var(--iswc-bg));
     border-color: color-mix(in srgb, var(--iswc-accent) 38%, transparent);
     transform: translateY(-.0801em);
@@ -76,7 +79,7 @@
   }
 }
 
-.cdn__pre { display: block; width: 100%; margin: 0; --iswc-code-min-height: 0; --iswc-code-radius: 0.45em; --iswc-code-bg: var(--iswc-cdn-snippet-pre-bg); border: 1px solid var(--iswc-cdn-snippet-border); border-radius: 0.45em; overflow: hidden; }
+.cdn__pre { display: block; width: 100%; margin: 0; --iswc-code-min-height: 0; --iswc-code-radius: 0.45em; --iswc-code-bg: var(--iswc-cdn-snippet-pre-bg); border: 1px solid var(--iswc-cdn-snippet-border); border-radius: var(--iswc-radius); overflow: hidden; }
 
 /* El código dentro de .cdn__pre lo pinta <iswc-code> (motor nativo):
    no hace falta CSS de tokens. */
@@ -100,6 +103,7 @@
 .cdn__docs-title { margin: 0; font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--iswc-accent) 55%, var(--iswc-text)); }
 
 .cdn__skill {
+  @include superficie(var(--iswc-bg));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -107,7 +111,7 @@
   margin: 0;
   padding: 0.7em 0.85em;
   border: 1px solid var(--iswc-cdn-snippet-border, var(--iswc-border));
-  border-radius: 0.6em;
+  border-radius: var(--iswc-radius);
   background: color-mix(in srgb, var(--iswc-bg-elev, var(--iswc-bg)) 88%, transparent);
   font-size: 0.88em;
 

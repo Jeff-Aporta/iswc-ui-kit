@@ -1,8 +1,9 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-full-calendar */
 :host { @include texto-base(); --_row-h: 4em; }
-.root { position: relative; display: flex; flex-direction: column; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); overflow: hidden; }
-.toolbar { display: flex; align-items: center; gap: .35em; padding: .5em .75em; border-bottom: 1px solid var(--iswc-border-soft); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
+.root { @include superficie(var(--iswc-bg-elev)); position: relative; display: flex; flex-direction: column; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); overflow: hidden; }
+.toolbar { @include superficie(var(--iswc-bg-elev)); display: flex; align-items: center; gap: .35em; padding: .5em .75em; border-bottom: 1px solid var(--iswc-border-soft); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
 
 /* Botones de la barra: <iswc-button>. La apariencia (incluida la del botón de
    vista activo) se pide por atributos `variant`/`color`; pintar fondo o borde
@@ -57,7 +58,7 @@
     display: block;
     width: 100%;
     padding: .0893em .3571em;
-    border-radius: .3571em;
+    border-radius: var(--iswc-radius-sm);
     font-size: .7em;
     font-family: inherit;
     text-align: left;
@@ -82,7 +83,7 @@
     border-right: 1px solid var(--iswc-border-soft);
     font-weight: 500;
   }
-  .axis { background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
+  .axis { @include superficie(var(--iswc-bg-elev)); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
 }
 
 .hours {
@@ -118,10 +119,11 @@
   &:hover { opacity: .85; }
 }
 
-.ev-block { position: absolute; left: .1736em; right: .1736em; border-radius: .5208em; padding: .3472em .5208em; font-size: .72em; display: flex; flex-direction: column; gap: .0868em; overflow: hidden; }
+.ev-block { position: absolute; left: .1736em; right: .1736em; border-radius: var(--iswc-radius); padding: .3472em .5208em; font-size: .72em; display: flex; flex-direction: column; gap: .0868em; overflow: hidden; }
 
 /* La «R» de mesa reservada: la marca que lleva la reserva. */
 .r-mark {
+  @include superficie(var(--iswc-bg-elev));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -129,7 +131,7 @@
   height: 1.1em;
   margin-right: .25em;
   padding: 0 .15em;
-  border-radius: .25em;
+  border-radius: var(--iswc-radius-sm);
   background: var(--iswc-bg-elev);
   color: var(--c, var(--iswc-accent));
   font-size: .85em;
@@ -143,6 +145,7 @@
 
 /* La ficha de la reserva: un panel sobre la rejilla. */
 .ficha {
+  @include superficie(var(--iswc-bg-elev));
   position: absolute;
   inset: 0;
   z-index: 2;

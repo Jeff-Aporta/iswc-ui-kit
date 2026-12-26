@@ -61,7 +61,7 @@
 
   .sec {
     padding-inline: 0.1em;
-    border-radius: 0.2em;
+    border-radius: var(--iswc-radius-sm);
     outline: 0;
     cursor: text;
 

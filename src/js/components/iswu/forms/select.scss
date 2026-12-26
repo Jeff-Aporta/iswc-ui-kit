@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 @use 'floating' as f;
 :host {
@@ -166,6 +167,7 @@
   }
 
   .listbox {
+    @include superficie(var(--iswc-bg-elev));
     position: fixed;
     z-index: 1;
     box-sizing: border-box;

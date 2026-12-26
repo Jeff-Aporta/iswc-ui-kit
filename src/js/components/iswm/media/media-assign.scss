@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 
 /* <iswc-media-assign> — la imagen de cada producto: los objetivos, la galería y la vista previa. */
@@ -123,6 +124,7 @@
 }
 
 .miniatura {
+  @include superficie(var(--iswc-bg-soft));
   display: block;
   inline-size: 100%;
   aspect-ratio: 1;
@@ -144,6 +146,7 @@
 }
 
 .imagen-previa {
+  @include superficie(var(--iswc-bg-soft));
   inline-size: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;

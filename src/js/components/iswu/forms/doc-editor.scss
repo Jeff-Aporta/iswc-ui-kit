@@ -1,7 +1,8 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-doc-editor */
 :host { @include texto-base(); }
-.root { position: relative; border: 1px solid var(--iswc-control-border, var(--iswc-border)); border-radius: var(--iswc-radius-sm); background: var(--iswc-bg-elev); padding: 1em 1.25em; min-height: 14em; }
+.root { @include superficie(var(--iswc-bg-elev)); position: relative; border: 1px solid var(--iswc-control-border, var(--iswc-border)); border-radius: var(--iswc-radius-sm); background: var(--iswc-bg-elev); padding: 1em 1.25em; min-height: 14em; }
 .blocks { display: flex; flex-direction: column; gap: .35em; }
 .blocks[hidden] { display: none; }
 
@@ -14,6 +15,7 @@
 }
 .markdown[hidden] { display: none; }
 .source {
+  @include superficie(var(--iswc-bg));
   inline-size: 100%;
   min-block-size: 12em;
   box-sizing: border-box;
@@ -26,6 +28,7 @@
   padding: .6em .8em;
 }
 .preview {
+  @include superficie(var(--iswc-bg));
   min-inline-size: 0;
   border: 1px solid var(--iswc-border-soft);
   border-radius: var(--iswc-radius-sm);
@@ -34,7 +37,7 @@
   overflow: auto;
 }
 .block {
-  border-radius: .25em;
+  border-radius: var(--iswc-radius-sm);
   padding: .125em .25em;
   transition: background-color 120ms ease;
   &:focus-within { background: color-mix(in srgb, var(--iswc-accent) 6%, transparent); }
@@ -63,7 +66,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background: color-mix(in srgb, var(--iswc-text) 8%, transparent);
     padding: .55em .75em;
-    border-radius: .375em;
+    border-radius: var(--iswc-radius-sm);
     margin: 0;
     outline: 0;
   }
@@ -93,6 +96,7 @@
 .iswc-checked { text-decoration: line-through; color: var(--iswc-text-soft); }
 
 .menu {
+  @include superficie(var(--iswc-bg-elev));
   position: absolute;
   z-index: 50;
   background: var(--iswc-bg-elev);
@@ -110,7 +114,7 @@
     background: transparent;
     color: inherit;
     padding: .4118em .6471em;
-    border-radius: .4412em;
+    border-radius: var(--iswc-radius);
     cursor: pointer;
     font-size: .85em;
 

@@ -17,7 +17,7 @@
     margin-left: auto;
     padding: 0.1em 0.45em;
     border: 0.0625em solid var(--iswc-border-soft);
-    border-radius: 0.35em;
+    border-radius: var(--iswc-radius-sm);
     font: 600 0.75em/1.4 var(--iswc-mono);
     opacity: 0.75;
     white-space: nowrap;

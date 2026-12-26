@@ -14,6 +14,7 @@
 
 /* La caja del panel. */
 .base {
+  @include superficie(var(--iswc-bg-elev));
   display: grid;
   gap: 0.75em;
   box-sizing: border-box;
@@ -85,6 +86,7 @@
   cursor: pointer;
 
   &[aria-pressed='true'] {
+    @include superficie(var(--iswc-bg-elev));
     border-color: var(--iswc-color-brand);
     background: color-mix(in srgb, var(--iswc-color-brand) 16%, var(--iswc-bg-elev));
   }

@@ -16,6 +16,10 @@ Editor del perfil de una paleta: tres pestañas (`bg` fondo, `card` tarjetas, `t
 rango de brillo (y de saturación en fondo y tarjetas) y el mismo trío para el color final (`to`) del degradado, con vista previa
 en vivo y «Restablecer a la paleta». El ajuste se guarda por paleta (`iswc:app-cfg`, `perfil-<value>`) y se aplica al instante.
 
+El módulo trae sus controles: importa `<iswc-angle-dial>` y `<iswc-color-range>`, así que quien carga el editor (o el selector,
+ que lo importa) los recibe sin pedirlos aparte. Es lo que hace que el panel funcione en un consumidor por CDN que declara un
+ solo tag.
+
 Este módulo registra `<iswc-palette-adjust>`.
 
 ## Cuándo usarlo
@@ -46,6 +50,8 @@ import './palette-adjust.js';
 | --- | --- | --- |
 | `value` | string | `value` de la paleta que se ajusta. |
 | `h`, `s`, `b` | string | Semillas de esa paleta (las pasa el selector); sin ellas no hay vista previa. |
+| `tema` | `light` \| `dark` | Tema EFECTIVO (el del target); si falta, se lee del documento. |
+| `panda` | `true` \| `false` | Panda EFECTIVO (el del target); si falta, se lee del documento. |
 | `tab` | `bg` \| `card` \| `title` | Pestaña activa (propiedad). |
 
 ### Eventos
@@ -79,6 +85,8 @@ Usa los tokens `--iswc-*` del tema (`--iswc-border`, `--iswc-text`, `--iswc-bran
 ## Comportamiento
 
 - El brillo (`lum`) es relativo al tema: en light un valor positivo aclara fondo y tarjetas, en dark oscurece (aleja del texto).
+- El tema y el Panda que llegan son los EFECTIVOS (los del target donde vive el selector), no los del documento: con Panda el
+  fondo de página va invertido y el brillo del fondo se mide sobre ese fondo invertido.
 - El perfil se calcula con `derivarPerfil` (núcleo): tarjeta siempre más clara que el fondo y contraste AA.
 - Cada cambio llama a `ajustarPerfil(value, perfil)` del núcleo: se guarda y se aplica; «Restablecer» lo borra.
 

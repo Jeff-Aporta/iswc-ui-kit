@@ -6,6 +6,7 @@
 :host([hidden]) { @include oculto; }
 
 .pill {
+  @include superficie(var(--iswc-bg-elev));
   --_acento: var(--iswc-color-warning);
   --_texto: var(--iswc-warning-text);
   box-sizing: border-box;
@@ -24,12 +25,14 @@
   line-height: 1.2;
 
   &[data-status="done"] {
+    @include superficie(var(--iswc-bg-elev));
     --_acento: var(--iswc-color-success);
     --_texto: var(--iswc-success-text);
     background: color-mix(in srgb, var(--_acento) 12%, var(--iswc-bg-elev));
   }
 
   &[data-status="error"] {
+    @include superficie(var(--iswc-bg-elev));
     --_acento: var(--iswc-color-danger);
     --_texto: var(--iswc-danger-text);
     background: color-mix(in srgb, var(--_acento) 12%, var(--iswc-bg-elev));

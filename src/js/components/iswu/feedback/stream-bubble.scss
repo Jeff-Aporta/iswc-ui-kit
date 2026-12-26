@@ -6,13 +6,14 @@
 :host([hidden]) { @include oculto; }
 
 .bubble {
+  @include superficie(var(--iswc-bg-elev));
   --_sombra: 0 0.125em 0.5em color-mix(in srgb, var(--iswc-text) 8%, transparent);
   position: relative;
   min-height: 3em;
   padding: 0.875em 1em;
   overflow: hidden;
   border: 0.0625em solid var(--iswc-border-soft);
-  border-radius: 0.875em;
+  border-radius: var(--iswc-radius);
   background: var(--iswc-bg-elev);
   box-shadow: var(--_sombra);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -49,6 +50,7 @@
   }
 
   &[data-state="error"] {
+    @include superficie(var(--iswc-bg-elev));
     border-color: var(--iswc-color-danger);
     background: color-mix(in srgb, var(--iswc-color-danger) 5%, var(--iswc-bg-elev));
     box-shadow: 0 0 0 0.0625em color-mix(in srgb, var(--iswc-color-danger) 20%, transparent), var(--_sombra);
@@ -93,6 +95,7 @@
 
 /* Flota: el nombre y la primera línea de texto lo rodean en vez de pasarle por debajo. */
 .estado {
+  @include superficie(var(--iswc-bg));
   float: inline-end;
   margin-inline-start: 0.75em;
   display: inline-flex;
@@ -115,6 +118,7 @@
 .progreso { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375em; margin: 0 0 0.625em; &[hidden] { display: none; }; }
 
 .paso {
+  @include superficie(var(--iswc-bg));
   box-sizing: border-box;
   display: inline-flex;
   max-width: 100%;
@@ -132,6 +136,7 @@
   &:not(.activo) { opacity: 0.55; }
 
   &.activo {
+    @include superficie(var(--iswc-bg));
     border-color: var(--iswc-accent);
     background: color-mix(in srgb, var(--iswc-accent) 12%, var(--iswc-bg));
     box-shadow: 0 0 0 0.1875em color-mix(in srgb, var(--iswc-accent) 14%, transparent);
@@ -159,9 +164,10 @@
   em { font-style: italic; }
 
   code {
+    @include superficie(var(--iswc-bg));
     padding: 0.125em 0.375em;
     border: 0.0625em solid var(--iswc-border-soft);
-    border-radius: 0.25em;
+    border-radius: var(--iswc-radius-sm);
     background: var(--iswc-bg);
     font-family: var(--iswc-mono);
     font-size: 0.9em;

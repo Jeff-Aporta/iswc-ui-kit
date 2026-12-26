@@ -67,6 +67,7 @@
 /* Popover en el top layer: hay que anular el `inset: 0` y el `margin: auto` de
  * la hoja del UA, porque top/left los fija computePosition. */
 .submenu {
+  @include superficie(var(--iswc-bg-elev));
   position: fixed;
   inset: auto;
   z-index: 2;

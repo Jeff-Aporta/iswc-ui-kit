@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 :host {
   --iswc-picker-radius: var(--iswc-radius-sm);
@@ -114,6 +115,7 @@
   }
 
   .panel {
+    @include superficie(var(--iswc-bg-elev));
     position: fixed;
     z-index: 1;
     box-sizing: border-box;
@@ -166,8 +168,8 @@
     box-sizing: border-box;
 
     &::-webkit-color-swatch-wrapper { padding: 0.15em; }
-    &::-webkit-color-swatch { border: 0; border-radius: 0.25em; }
-    &::-moz-color-swatch { border: 0; border-radius: 0.25em; }
+    &::-webkit-color-swatch { border: 0; border-radius: var(--iswc-radius-sm); }
+    &::-moz-color-swatch { border: 0; border-radius: var(--iswc-radius-sm); }
   }
 
   .hex {

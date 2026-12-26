@@ -39,7 +39,7 @@
   cursor: not-allowed;
 }
 
-.row { display: flex; align-items: center; gap: .25em; padding: var(--iswc-tree-row-padding-y) var(--iswc-tree-row-padding-x); border-radius: .375em; transition: background 0.1s; &:hover { background: var(--iswc-tree-row-hover); }; }
+.row { display: flex; align-items: center; gap: .25em; padding: var(--iswc-tree-row-padding-y) var(--iswc-tree-row-padding-x); border-radius: var(--iswc-radius-sm); transition: background 0.1s; &:hover { background: var(--iswc-tree-row-hover); }; }
 
 .expand-toggle {
   font-size: 0.8333em;
@@ -52,7 +52,7 @@
   border: 0;
   cursor: pointer;
   color: inherit;
-  border-radius: .3001em;
+  border-radius: var(--iswc-radius-sm);
   transition: transform 0.15s;
 
   /* Sin hijos conserva su columna: las etiquetas de un mismo nivel quedan alineadas. */

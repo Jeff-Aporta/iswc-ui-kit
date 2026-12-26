@@ -62,6 +62,7 @@
 }
 
 .dialog {
+  @include superficie(var(--iswc-bg));
   position: relative;
   inline-size: min(var(--width, var(--iswc-dialog-width)), 100%);
   max-block-size: min(100%, calc(100dvh - 2 * var(--iswc-dialog-spacing)));
@@ -110,6 +111,7 @@
 .verify-label { font-size: 0.875em; color: var(--iswc-text-muted, var(--iswc-text)); }
 
 .verify-input {
+  @include superficie(var(--iswc-bg));
   inline-size: 100%;
   box-sizing: border-box;
   padding: 0.5em 0.625em;

@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 /* <iswc-preview-controls> — panel de knobs del playground. */
 :host {
   display: block;
@@ -10,7 +11,7 @@
   line-height: 1.45;
   color: inherit;
 }
-.panel { width: 100%; box-sizing: border-box; padding: 0.85em 1em; border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 16%, transparent)); border-radius: var(--iswc-radius, 0.5em); background: var(--iswc-bg-elev, color-mix(in srgb, currentColor 5%, transparent)); }
+.panel { @include superficie(var(--iswc-bg-elev)); width: 100%; box-sizing: border-box; padding: 0.85em 1em; border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 16%, transparent)); border-radius: var(--iswc-radius, 0.5em); background: var(--iswc-bg-elev, color-mix(in srgb, currentColor 5%, transparent)); }
 .titulo { margin: 0 0 0.75em; font-weight: 700; font-size: 0.8em; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.85; }
 .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75em), 1fr)); gap: 0.85em 1.1em; align-items: start; }
 .grupo-titulo { grid-column: 1 / -1; margin: 0.35em 0 0; font-weight: 650; font-size: 0.9em; opacity: 0.9; }
@@ -61,6 +62,7 @@
    ejemplo del atributo. Se monta en el light DOM del fila (no en shadow) para
    poder escapar visualmente del card del panel sin clipping de overflow. */
 .fila__popover {
+  @include superficie(var(--iswc-bg-elev));
   position: absolute;
   inset-inline-start: 0;
   inset-block-start: calc(100% + 0.25em);
@@ -80,15 +82,15 @@
 }
 .fila__popover[hidden] { display: none; }
 .fila__popover .popover__title { margin: 0 0 0.4em; font-size: 0.95em; font-weight: 700; display: flex; align-items: center; gap: 0.4em; flex-wrap: wrap; }
-.fila__popover .popover__title code { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.95em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05em 0.4em; border-radius: 0.25em; }
+.fila__popover .popover__title code { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.95em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05em 0.4em; border-radius: var(--iswc-radius-sm); }
 .fila__popover .popover__type { font-size: 0.78em; font-weight: 500; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.06em; }
 .fila__popover dl { margin: 0; display: grid; grid-template-columns: minmax(4.5em, max-content) 1fr; gap: 0.25em 0.6em; }
 .fila__popover dt { font-weight: 600; font-size: 0.85em; opacity: 0.85; }
 .fila__popover dd { margin: 0; font-size: 0.88em; min-inline-size: 0; }
-.fila__popover dd code { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.95em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05em 0.35em; border-radius: 0.25em; word-break: break-word; }
+.fila__popover dd code { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.95em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05em 0.35em; border-radius: var(--iswc-radius-sm); word-break: break-word; }
 .fila__popover .popover__values { display: flex; flex-wrap: wrap; gap: 0.3em; }
-.fila__popover .popover__values code { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.85em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05em 0.4em; border-radius: 0.25em; }
-.fila__popover .popover__example { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.85em; background: color-mix(in srgb, currentColor 6%, transparent); padding: 0.35em 0.5em; border-radius: 0.3em; white-space: pre-wrap; word-break: break-word; margin: 0; }
+.fila__popover .popover__values code { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.85em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.05em 0.4em; border-radius: var(--iswc-radius-sm); }
+.fila__popover .popover__example { font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.85em; background: color-mix(in srgb, currentColor 6%, transparent); padding: 0.35em 0.5em; border-radius: var(--iswc-radius-sm); white-space: pre-wrap; word-break: break-word; margin: 0; }
 .fila__popover .popover__close {
   appearance: none;
   -webkit-appearance: none;
@@ -100,7 +102,7 @@
   color: inherit;
   cursor: pointer;
   opacity: 0.6;
-  border-radius: 0.25em;
+  border-radius: var(--iswc-radius-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -147,7 +149,7 @@
 }
 .fila input[type="color"],
 .fila input[type="range"],
-.fila textarea { box-sizing: border-box; font: inherit; font-size: 1em; padding: 0 0.5em; border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 16%, transparent)); border-radius: 0.4em; background: transparent; color: inherit; max-inline-size: 100%; }
+.fila textarea { box-sizing: border-box; font: inherit; font-size: 1em; padding: 0 0.5em; border: 0.0625em solid var(--iswc-border, color-mix(in srgb, currentColor 16%, transparent)); border-radius: var(--iswc-radius-sm); background: transparent; color: inherit; max-inline-size: 100%; }
 .fila input[type="color"] { block-size: var(--iswc-control-height, 2.5em); min-block-size: var(--iswc-control-height, 2.5em); padding: 0.2em; }
 .fila input[type="range"] { block-size: var(--iswc-control-height, 2.5em); }
 .fila textarea { min-block-size: 4.2em; resize: vertical; font-family: var(--iswc-mono, ui-monospace, monospace); font-size: 0.9em; padding: 0.5em; }

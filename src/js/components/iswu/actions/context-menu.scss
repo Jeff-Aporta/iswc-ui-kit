@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 @use 'popover-panel';
 /* iswc-context-menu */
@@ -7,6 +8,7 @@
    (ver core/popover-panel.scss): borde, radio y sombra vía los tokens
    --iswc-popover-radius / --iswc-popover-shadow. */
 .panel {
+  @include superficie(var(--iswc-bg-elev));
   border: 1px solid var(--iswc-border);
   border-radius: var(--iswc-popover-radius, var(--iswc-radius));
   background: var(--iswc-bg-elev);

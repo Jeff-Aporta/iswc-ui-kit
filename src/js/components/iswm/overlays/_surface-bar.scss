@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 /* Barra de cabecera / toolbar de una superficie elevada de overlays/.
    Es el bloque que repetían window.css (.header), pdf-viewer.css (.toolbar)
    y command-palette.css (.bar): fila flex, padding compacto, separador
@@ -7,5 +8,5 @@
    en el elemento. Los ajustes propios de cada componente (el cursor grab de
    iswc-window, el gradiente) se añaden encima en su propio CSS. */
 @layer iswc.surface {
-.iswc-surface-bar { display: flex; align-items: center; gap: var(--iswc-surface-bar-gap, 0.5em); padding: var(--iswc-surface-bar-padding, 0.5em 0.75em); border-block-end: 1px solid var(--iswc-border-soft); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
+.iswc-surface-bar { @include superficie(var(--iswc-bg-elev)); display: flex; align-items: center; gap: var(--iswc-surface-bar-gap, 0.5em); padding: var(--iswc-surface-bar-padding, 0.5em 0.75em); border-block-end: 1px solid var(--iswc-border-soft); background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); }
 }

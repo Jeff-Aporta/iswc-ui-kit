@@ -28,11 +28,13 @@
   cursor: pointer;
 
   &[data-estado='ocupada'] {
+    @include superficie(var(--iswc-bg-elev));
     border-color: var(--iswc-color-brand);
     background: color-mix(in srgb, var(--iswc-color-brand) 14%, var(--iswc-bg-elev));
   }
 
   &[data-estado='reservada'] {
+    @include superficie(var(--iswc-bg-elev));
     border-color: var(--iswc-color-warning);
     background: color-mix(in srgb, var(--iswc-color-warning) 14%, var(--iswc-bg-elev));
   }

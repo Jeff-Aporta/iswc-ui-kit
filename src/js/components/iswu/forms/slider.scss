@@ -96,6 +96,7 @@
     clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
   }
   &::after {
+    @include superficie(var(--iswc-bg-elev));
     inset: -.125em -.2em -.06em;
     background: var(--iswc-bg-elev);
     filter: drop-shadow(0 .0625em .1875em oklch(from var(--iswc-color-neutral) 0 0 0 / 25%));

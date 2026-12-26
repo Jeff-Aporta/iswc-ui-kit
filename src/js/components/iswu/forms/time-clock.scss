@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* `hidden` en un nodo interno debe ganar al display propio del componente. */
 [hidden] { @include oculto; }
@@ -16,6 +17,7 @@
   box-sizing: border-box;
 
   .base {
+    @include superficie(var(--iswc-bg-elev));
     background: var(--iswc-bg-elev);
     border: 1px solid var(--iswc-border);
     border-radius: var(--iswc-radius);

@@ -159,6 +159,7 @@
                 "brand",
                 "neutral",
                 "text",
+                "title",
                 "info",
                 "success",
                 "warning",

@@ -154,6 +154,9 @@ Tags del módulo: `<iswc-theme-toggle>`.
 
 Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: ninguno explícito en fuente.
 
+El icono (luna o sol) se pinta con el color del texto de la superficie donde está (`--iswc-text-page`): con Panda el fondo de
+página va invertido y el icono se aclara con él, así que nunca queda casi negro sobre fondo oscuro (contraste ≥ 3:1).
+
 ## Ejemplo avanzado
 
 ```html

@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'utils/surface-bar';
 @use 'popover-panel';
 
@@ -51,6 +52,7 @@
 
 /* La fila flex, el padding y el separador vienen de `.iswc-surface-bar`. */
 .header {
+  @include superficie(var(--iswc-bg-elev));
   --iswc-surface-bar-gap: .35em;
   --iswc-surface-bar-padding: .45em .65em;
   background:
@@ -71,7 +73,7 @@
    ::part(button). Las reglas propias de iswc-button son del tipo
    `:host([variant=…]) .btn` (0,2,0), así que hace falta llegar a esa
    especificidad: `iswc-button.ctrl::part(button)` es (0,2,1) y gana. */
-iswc-button.ctrl { --iswc-button-border-radius: .375em; font-size: .8em; &::part(button) { inline-size: 2.3125em; min-inline-size: 2.3125em; block-size: 2.0625em; padding: 0; } }
+iswc-button.ctrl { --iswc-button-border-radius: var(--iswc-radius-sm); font-size: .8em; &::part(button) { inline-size: 2.3125em; min-inline-size: 2.3125em; block-size: 2.0625em; padding: 0; } }
 
 
 .body { flex: 1 1 auto; padding: 1em; overflow: auto; outline: 0; }

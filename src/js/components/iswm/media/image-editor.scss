@@ -1,7 +1,8 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-image-editor */
 :host { @include texto-base(); }
-.root { display: flex; flex-direction: column; gap: .5em; padding: .5em; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
+.root { @include superficie(var(--iswc-bg-elev)); display: flex; flex-direction: column; gap: .5em; padding: .5em; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
 
 .viewport {
   position: relative;
@@ -32,7 +33,7 @@
   block-size: .75em;
   background: var(--iswc-accent);
   border: 2px solid var(--iswc-bg-elev);
-  border-radius: .125em;
+  border-radius: var(--iswc-radius-sm);
   pointer-events: auto;
 
   &.nw { inset-block-start: -.375em;    inset-inline-start: -.375em;  cursor: nwse-resize; }
@@ -59,6 +60,7 @@
 .toolbar { display: flex; flex-wrap: wrap; gap: .35em; padding-block-start: .25em; }
 
 ::slotted(button) {
+  @include superficie(var(--iswc-bg-soft));
   font: inherit;
   padding: .3659em .7317em;
   border: 1px solid var(--iswc-border);
@@ -70,6 +72,7 @@
 }
 
 ::slotted(button:hover) {
+  @include superficie(var(--iswc-bg-soft));
   background: color-mix(in srgb, var(--iswc-accent) 14%, var(--iswc-bg-soft));
 }
 

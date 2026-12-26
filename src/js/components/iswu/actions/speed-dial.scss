@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 @use 'focus-ring';
 /* iswc-speed-dial */
@@ -68,6 +69,7 @@ iswc-check-icon-button.trigger::part(button) {
 
 /* iswc-speed-dial-action */
 .action {
+  @include superficie(var(--iswc-bg-elev));
   display: inline-flex;
   align-items: center;
   gap: .6098em;
@@ -83,7 +85,7 @@ iswc-check-icon-button.trigger::part(button) {
   box-shadow: 0 .4573em 1.0671em color-mix(in srgb, oklch(from var(--iswc-color-neutral) 0 0 0) 18%, transparent);
 }
 .action .ico { display: inline-grid; place-items: center; width: 1.85em; height: 1.85em; border-radius: 999em; background: color-mix(in srgb, var(--iswc-accent) 14%, transparent); color: var(--iswc-accent); font-size: 1.2195em; }
-.action:hover { background: color-mix(in srgb, var(--iswc-accent) 14%, var(--iswc-bg-elev)); }
+.action:hover { @include superficie(var(--iswc-bg-elev)); background: color-mix(in srgb, var(--iswc-accent) 14%, var(--iswc-bg-elev)); }
 .action.iswc-disabled { @include deshabilitado(.55); }
 .action {
   /* Los 4 colores no son una enum semántica (no cambian fondo del pill,

@@ -1,7 +1,9 @@
+@use 'mixins' as *;
 /* iswc-signature */
 :host { display: inline-block; font: inherit; --_w: 20em; --_h: 8.75em; }
 
 .root {
+  @include superficie(var(--iswc-bg-elev));
   position: relative;
   inline-size: var(--_w);
   block-size: var(--_h);

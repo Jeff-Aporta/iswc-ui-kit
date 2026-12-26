@@ -184,7 +184,7 @@
 .playlist-item-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--iswc-radius-sm); overflow: hidden; background: var(--iswc-video-playlist-thumb-bg); display: grid; place-items: center; }
 .playlist-thumbnail { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
 .playlist-thumbnail-placeholder { inline-size: 100%; block-size: 100%; display: grid; place-items: center; color: var(--iswc-text-soft); font-size: 1.25em; }
-.playlist-item-duration { position: absolute; inset-inline-end: .2206em; inset-block-end: .2206em; padding: 0 .3676em; border-radius: .3676em; background: oklch(from var(--iswc-color-neutral) 0 0 0 / 78%); color: oklch(from var(--iswc-color-neutral) 1 0 0); font-size: .68em; font-variant-numeric: tabular-nums; font-weight: 600; }
+.playlist-item-duration { position: absolute; inset-inline-end: .2206em; inset-block-end: .2206em; padding: 0 .3676em; border-radius: var(--iswc-radius-sm); background: oklch(from var(--iswc-color-neutral) 0 0 0 / 78%); color: oklch(from var(--iswc-color-neutral) 1 0 0); font-size: .68em; font-variant-numeric: tabular-nums; font-weight: 600; }
 .playlist-item-content { min-inline-size: 0; }
 .playlist-item-title { font-weight: 600; font-size: .85em; color: var(--iswc-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .playlist-item-channel { font-size: .72em; color: var(--iswc-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

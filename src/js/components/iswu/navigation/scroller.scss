@@ -30,7 +30,7 @@
   border: 1px solid var(--iswc-scroller-button-border);
   background: var(--iswc-scroller-button-bg);
   color: var(--iswc-scroller-button-text);
-  border-radius: .6002em;
+  border-radius: var(--iswc-radius);
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
 

@@ -6,6 +6,7 @@
 :host([hidden]) { @include oculto; }
 
 .caja {
+  @include superficie(var(--iswc-bg-soft));
   display: grid;
   justify-items: center;
   gap: 0.5em;
@@ -51,6 +52,7 @@
   }
 
   &[data-variante="tarjeta"] {
+    @include superficie(var(--iswc-bg-elev));
     border-style: solid;
     background: var(--iswc-bg-elev);
     box-shadow: var(--iswc-shadow);

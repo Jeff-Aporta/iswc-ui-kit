@@ -23,8 +23,8 @@
           "html": [
             "<div class=\"demo-row\" style=\"align-items:center;gap:1.25rem;flex-wrap:wrap;font-size:3rem\">",
             "            <iswc-theme-img",
-            "              src-dark=\"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/docs/favicon.svg\"",
-            "              src-light=\"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a095db1a22a16a8ceaa0e77010f886449c66ce33/docs/favicon.svg\"",
+            "              src-dark=\"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/docs/favicon.svg\"",
+            "              src-light=\"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/docs/favicon.svg\"",
             "              alt=\"Demo\"",
             "              shape=\"circle\"",
             "            ></iswc-theme-img>",

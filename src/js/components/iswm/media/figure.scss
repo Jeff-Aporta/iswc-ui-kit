@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-figure> — imagen + pie + enlace «abrir en pestaña nueva». */
 
@@ -6,9 +7,10 @@
 .frame { margin: 0; display: grid; gap: .625em; min-width: 0; }
 
 :host(:not([variant='plain'])) .frame {
+  @include superficie(var(--iswc-bg-soft));
   padding: .875em;
   border: 1px solid var(--iswc-border);
-  border-radius: .75em;
+  border-radius: var(--iswc-radius);
   background: var(--iswc-bg-soft);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -19,7 +21,7 @@
   box-shadow: 0 .375em 1.5em -.75em color-mix(in srgb, var(--iswc-color-brand) 60%, transparent);
 }
 
-.link { display: block; color: inherit; border-radius: .375em; }
+.link { display: block; color: inherit; border-radius: var(--iswc-radius-sm); }
 :host([data-linked]) .link { cursor: zoom-in; }
 .link:focus-visible { @include foco-visible(var(--iswc-color-brand), 2px, .25em); }
 .img { display: block; inline-size: 100%; block-size: auto; }
@@ -29,7 +31,7 @@
   inline-size: 100%;
   block-size: auto;
   max-block-size: var(--iswc-figure-max-height, 72vh);
-  border-radius: .375em;
+  border-radius: var(--iswc-radius-sm);
 }
 
 :host([paper]) .img::part(image) {

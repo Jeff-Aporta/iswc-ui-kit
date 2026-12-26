@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-angle-dial */
 :host {
@@ -25,6 +26,7 @@
 :host(:state(readonly)) .dial { cursor: default; }
 
 .track {
+  @include superficie(var(--iswc-bg-soft));
   position: absolute;
   inset: 0;
   border-radius: 50%;

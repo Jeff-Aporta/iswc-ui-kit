@@ -55,4 +55,4 @@
 
 :host([shape="circle"])  .avatar { border-radius: 50%; }
 :host([shape="square"])  .avatar { border-radius: 0; }
-:host([shape="rounded"]) .avatar { border-radius: 0.2em; }
+:host([shape="rounded"]) .avatar { border-radius: var(--iswc-radius-sm); }

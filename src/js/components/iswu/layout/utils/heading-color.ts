@@ -3,7 +3,7 @@
  * heading-color.ts — resolucion de `color` / `mix` / `mix-with` para la tipografia.
  *
  * Orden de resolucion del atributo `color`:
- *   1. Semantico: brand | neutral | info | success | warning | danger
+ *   1. Semantico: brand | neutral | text | title | info | success | warning | danger
  *      → lo resuelve el CSS `:host([color=…])` a tokens `--iswc-*`.
  *   2. `current` → `currentColor` (hereda el color tipografico del contexto,
  *      analogo a los tamaños en `em`).
@@ -19,6 +19,8 @@
 export const SEMANTIC_COLORS = Object.freeze([
   'brand',
   'neutral',
+  'text',
+  'title',
   'info',
   'success',
   'warning',

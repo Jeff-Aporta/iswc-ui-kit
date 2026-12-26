@@ -97,11 +97,13 @@
 }
 
 :host([variant="filled"]) {
+  @include superficie(var(--iswc-bg-elev));
   background: var(--iswc-bg-elev);
   border: 0;
 }
 
 :host([variant="filled-outlined"]) {
+  @include superficie(var(--iswc-bg-elev));
   background: var(--iswc-bg-elev);
   border: 1px solid var(--_border);
 }

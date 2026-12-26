@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 
 /* iswc-btn-ref: campo de referencia con picker (busqueda + eleccion + alta rapida). */
@@ -97,6 +98,7 @@
   }
 
   .listbox {
+    @include superficie(var(--iswc-bg-elev));
     position: fixed;
     z-index: 1;
     box-sizing: border-box;

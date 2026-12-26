@@ -150,7 +150,7 @@ export const BUILTIN_THEMES = Object.freeze({
     activeLine: 'rgba(0, 0, 0, 0.04)',
     activeGutter: 'rgba(0, 0, 0, 0.04)',
     matchingBracket: '#0000ff',
-    comment: '#999988',
+    comment: '#6e6e5e',
     keyword: '#00009f',
     string: '#007700',
     number: '#116644',

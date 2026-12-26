@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-ai-chat-panel> — el panel de pregunta y respuesta: el hilo, el dato y el gráfico que lo respalda. */
 :host { display: block; min-width: 0; font-family: var(--iswc-sans); color: var(--iswc-text); }
@@ -20,6 +21,7 @@
 }
 
 .mensaje {
+  @include superficie(var(--iswc-bg-elev));
   display: grid;
   gap: 0.4em;
   padding: 0.6em 0.8em;
@@ -28,7 +30,7 @@
   background: var(--iswc-bg-elev);
 }
 
-.mensaje[data-rol='persona'] { justify-self: end; max-inline-size: 85%; background: var(--iswc-bg-soft); }
+.mensaje[data-rol='persona'] { @include superficie(var(--iswc-bg-soft)); justify-self: end; max-inline-size: 85%; background: var(--iswc-bg-soft); }
 .frase { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .vacio, .esperando { margin: 0; font-size: 0.875em; color: var(--iswc-text-dim); }
 

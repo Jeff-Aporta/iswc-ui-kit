@@ -64,7 +64,7 @@ import './heading.js';
 | Atributo | Tipo | Notas |
 | --- | --- | --- |
 | `level` | `1`…`6` | Default `1`, reflejado. Un valor inválido se corrige a `1`. |
-| `color` | semántico · `current` · color CSS | Semánticos → tokens. `current` → `currentColor`. Otro string → color CSS tal cual. Default acento vía `--h-clr`. |
+| `color` | semántico · `current` · color CSS | Semánticos (`brand`, `neutral`, `text`, `title`, `info`, `success`, `warning`, `danger`) → tokens. `current` → `currentColor`. Otro string → color CSS tal cual. Default acento vía `--h-clr`. |
 | `mix` | string (`0%`…`100%`) | Override de `--h-mix`. Ausente = default del nivel. |
 | `mix-with` | `text` · `transparent` · `white` · `black` · `current` · CSS | Destino del `color-mix` (default: texto del tema). |
 | `size` | string CSS | Override de `--h-size`. Ausente = default del nivel. |
@@ -127,6 +127,7 @@ No expone custom states.
 | `--h-clr` | Color base del título. |
 | `--h-mix` | Porcentaje de `--iswc-text` mezclado; default según nivel. |
 | `--h-size` | Tamaño en em del nivel. |
+| `--iswc-title` | Color de TÍTULOS del perfil de la paleta (lo escribe el núcleo): lo toma `color="title"`. |
 
 
 ### Integración con formularios
@@ -139,6 +140,11 @@ heredado. No hay atributo `size`.
 
 El color se declara dos veces: primero plano (`var(--h-clr)`) y luego con
 `color-mix`, para que un navegador sin soporte no se quede sin declaración.
+
+`color="title"` es el color de **títulos** del perfil de la paleta
+(`--iswc-title`, el que escribe el núcleo): con el ajuste de la pestaña
+«Títulos» del panel «Ajustar» del selector de paletas, el encabezado se
+repinta con él. Sin perfil aplicado cae al texto del tema.
 
 Cambiar `level` reemplaza únicamente el `<hN>` dentro del shadow root; los
 `<link>` que inyecta `adoptCss` se conservan.

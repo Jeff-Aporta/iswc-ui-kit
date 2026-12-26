@@ -1,0 +1,49 @@
+// @contexto INDICE.md · agents/skills/README.md
+// superficie-contexto.test.ts — quien pinta un fondo del tema calcula su letra desde ESE fondo.
+//
+// Con panda la página va al juego contrario: un panel que solo hereda la letra acaba en blanco sobre blanco. Se mira el
+// CSS compilado, regla por regla: `@include superficie(<fondo>)` (o `papel`) deja `--iswc-surface-bg` en la misma regla.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, sep } from 'node:path';
+import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+
+const STAGING = join(Deno.cwd(), '.tmp-scss');
+
+/** Reglas sin contexto propio, con su motivo. Una excepción que ya no hace falta también falla. */
+const EXCEPTIONS: Record<string, string> = {
+  'palette-selector.css .sw--bg': 'muestra de color de la paleta: no lleva texto',
+  'palette-selector.css .sw--paper': 'muestra de color de la paleta: no lleva texto',
+};
+
+/** Las hojas compiladas. */
+const sheets = (): string[] => readdirSync(STAGING, { recursive: true }).map(String).filter((name) => name.endsWith('.css'));
+
+/** Las reglas de una hoja que pintan un fondo del tema y no dicen su contexto. */
+function withoutContext(css: string): string[] {
+  return [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => /(^|[;\s])background(-color|-image)?:[^;]*var\(--iswc-(bg|bg-soft|bg-elev|code-bg)[,)]/.test(body!) && !body!.includes('--iswc-surface-bg:'))
+    .map(([, selector]) => selector!.split(';').at(-1)!.replace(/\s+/g, ' ').trim());
+}
+
+export default definirPruebas([
+  {
+    nombre: 'W-SUP-01 toda regla que pinta un fondo del tema calcula su letra desde él',
+    categoria: 'what',
+    correr({ expect }) {
+      const found = sheets().flatMap((name) => withoutContext(readFileSync(join(STAGING, name), 'utf8')).map((selector) => `${name.split(sep).at(-1)} ${selector}`));
+      const loose = [...new Set(found)].filter((rule) => !EXCEPTIONS[rule]);
+      expect(`hay hojas compiladas (${sheets().length})`, sheets().length > 100);
+      expect(`reglas sin @include superficie(<fondo>): ${loose.join(' | ') || 'ninguna'}`, loose.length === 0);
+      const unused = Object.keys(EXCEPTIONS).filter((rule) => !found.includes(rule));
+      expect(`excepciones que ya no hacen falta: ${unused.join(' | ') || 'ninguna'}`, unused.length === 0);
+    },
+  },
+  {
+    nombre: 'W-SUP-02 el vigía ve una regla sin contexto y acepta la que lo trae',
+    categoria: 'what',
+    correr({ expect }) {
+      expect('sin contexto', withoutContext('.a { background: var(--iswc-bg-elev); color: red; }').join() === '.a');
+      expect('con contexto', withoutContext('.b { --iswc-surface-bg: var(--iswc-bg-elev); background: var(--iswc-bg-elev); }').length === 0);
+    },
+  },
+]);

@@ -172,6 +172,19 @@
   --_border-hover: transparent;
 }
 
+/* plain sin color, neutral o text: el color de letra del contexto; el hover, ese mismo color con alfa. */
+:host([variant~="plain"]:not([color])),
+:host([variant~="plain"][color="neutral"]),
+:host([variant~="plain"][color="text"]) {
+  --_bg: transparent;
+  --_bg-hover: color-mix(in srgb, currentColor 12%, transparent);
+  --_bg-active: color-mix(in srgb, currentColor 20%, transparent);
+  --_border: transparent;
+  --_border-hover: transparent;
+  --_text: currentColor;
+  --_text-hover: currentColor;
+}
+
 /* ghost: outlined en reposo, filled al hover (unico que cambia --_*-hover).
  * W28: --_bg-hover / --_border-hover / --_text-hover = mismo aspecto que
  * `:host([variant~="filled"]):not(:hover)`. Para cada color X:
@@ -412,8 +425,8 @@
   min-height: 0;
 }
 
-/* Plain y text neutros: el texto es el color de letra del tema (no gris); el gris queda para el hover. */
-:host([color="neutral"]:is([variant~="plain"], [variant~="text"])) {
+/* text neutro: el texto es el color de letra del tema (no gris); el gris queda para el hover. */
+:host([color="neutral"][variant~="text"]) {
   --_text: var(--iswc-text, CanvasText);
   --_text-hover: var(--iswc-text, CanvasText);
 }

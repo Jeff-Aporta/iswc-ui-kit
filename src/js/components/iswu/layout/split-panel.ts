@@ -39,6 +39,8 @@ import css from 'iswc:css';
  * CSS custom properties
  *   --divider-width    5px
  *   --divider-hit-area 12px
+ *   --divider-line     1px   grosor de la línea visible
+ *   --divider-line-hover 3px  con hover, foco o arrastre
  *   --iswc-split-panel-min   0px   (atributo min-size)
  *   --iswc-split-panel-max   100%  (atributo max-size)
  *

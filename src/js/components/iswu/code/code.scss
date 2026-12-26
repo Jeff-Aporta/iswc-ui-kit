@@ -1,10 +1,12 @@
 @charset "UTF-8";
+@use 'mixins' as *;
 @use 'kit' as *;
 /**
  * iswc-code.css — superficie del editor + motor nativo (tokens .tok-*).
  * Los colores salen de --iswc-code-* (code-theme.js / theme-config JSON).
  */
 :host {
+  @include superficie(var(--iswc-code-bg));
   --iswc-code-radius: var(--iswc-radius);
   --iswc-code-border: var(--iswc-border);
   --iswc-code-min-height: 13.7143em;
@@ -98,6 +100,7 @@
 
 /* —— mode=inline: fluye en el texto como un chip de código —— */
 :host(:where([mode=inline], [data-inline])) {
+  @include superficie(var(--iswc-code-bg));
   --iswc-code-min-height: 0;
   --iswc-code-font-size: 0.92em;
   --iswc-code-line-height: 1.35;
@@ -236,7 +239,7 @@
 .editor-host .ic-ln--active { background: var(--iswc-code-active-gutter); }
 
 /* —— External marks (errors / warnings / tooltips) —— */
-.iswc-code-mark { border-radius: .125em; }
+.iswc-code-mark { border-radius: var(--iswc-radius-sm); }
 
 .iswc-code-mark--highlight.iswc-code-mark--error,
 .iswc-code-mark--message.iswc-code-mark--error { background: var(--iswc-code-mark-error); border-block-end: 2px wavy oklch(from var(--iswc-color-neutral) 0.6786 0.2095 24.7); }

@@ -19,7 +19,7 @@
     align-items: center;
     gap: 0.35em;
     padding: 0.4em 0.7em;
-    border-radius: 0.35em;
+    border-radius: var(--iswc-radius-sm);
     background: var(--_bg);
     border: 1px solid var(--_border);
     color: var(--_text);

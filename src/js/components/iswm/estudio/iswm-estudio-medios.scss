@@ -1,7 +1,9 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswm-estudio-medios> — el shell de la vista «estudio»: cabecera + rejilla de tarjetas. */
 
 :host {
+  @include superficie(var(--iswc-bg));
   display: block;
   box-sizing: border-box;
   padding: clamp(1rem, 3vw, 2.5rem);

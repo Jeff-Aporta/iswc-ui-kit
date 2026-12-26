@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-pagination> — UNA pieza de paginación: pista de números, pie de tabla y anterior/siguiente. */
 
@@ -10,7 +11,7 @@
 .base { --_alto: 2.15em; --_hueco: 0.15em; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55em 0.85em; width: 100%; min-width: 0; padding: 0.35em 0; }
 
 .resumen { position: absolute; width: 0.0625em; height: 0.0625em; margin: -0.0625em; padding: 0; overflow: hidden; border: 0; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.tamano { width: auto; min-width: 4.2em; max-width: 6em; font-size: 0.7em; &::part(base) { min-height: 1.75em; padding-inline: 0.55em 0.25em; border-radius: 0.35em; } }
+.tamano { width: auto; min-width: 4.2em; max-width: 6em; font-size: 0.7em; &::part(base) { min-height: 1.75em; padding-inline: 0.55em 0.25em; border-radius: var(--iswc-radius-sm); } }
 .carril { display: flex; flex: 1 1 16em; align-items: center; gap: var(--_hueco); min-width: min(100%, 16em); max-width: 100%; font-size: 1em; }
 
 .flecha,
@@ -70,6 +71,7 @@
 .base { display: grid; grid-template-columns: 1fr 1fr; gap: var(--iswc-pagination-gap, var(--iswc-pager-gap, 0.875em)); }
 
 .side {
+  @include superficie(var(--iswc-bg-soft));
   display: flex;
   flex-direction: column;
   gap: 0.125em;

@@ -15,7 +15,7 @@
   font-size: inherit;
   color: oklch(from var(--iswc-color-neutral) 1 0 0);
   background: oklch(from var(--iswc-color-neutral) 0 0 0);
-  border-radius: 0.5em;
+  border-radius: var(--iswc-radius);
   overflow: hidden;
   aspect-ratio: 16 / 9;
   max-inline-size: 100%;
@@ -105,7 +105,7 @@ slot { display: none; }
   &:hover .tip { opacity: 1; }
 }
 
-.bar { position: relative; inline-size: 100%; block-size: .1875em; border-radius: .125em; background: oklch(from var(--iswc-color-neutral) 1 0 0 / 28%); transition: block-size 120ms ease; overflow: hidden; }
+.bar { position: relative; inline-size: 100%; block-size: .1875em; border-radius: var(--iswc-radius-sm); background: oklch(from var(--iswc-color-neutral) 1 0 0 / 28%); transition: block-size 120ms ease; overflow: hidden; }
 
 :is(.buffered, .played) {
   position: absolute;
@@ -145,7 +145,7 @@ slot { display: none; }
   inset-inline-start: 0;
   transform: translateX(-50%);
   padding: 0.15em 0.45em;
-  border-radius: 0.25em;
+  border-radius: var(--iswc-radius-sm);
   background: oklch(from var(--iswc-color-neutral) 0 0 0 / 82%);
   font-size: 0.72em;
   font-variant-numeric: tabular-nums;
@@ -166,7 +166,7 @@ slot { display: none; }
   block-size: 2.1em;
   padding: 0;
   border: 0;
-  border-radius: 0.3em;
+  border-radius: var(--iswc-radius-sm);
   background: transparent;
   color: oklch(from var(--iswc-color-neutral) 1 0 0);
   font: inherit;
@@ -240,7 +240,7 @@ iswc-button:is(.big-play, .iconbtn)::part(button) {
   /* Pista blanca con relleno según nivel (misma lectura que YouTube) */
   &::-webkit-slider-runnable-track {
     block-size: .2251em;
-    border-radius: .1501em;
+    border-radius: var(--iswc-radius-sm);
     background: linear-gradient(to right,
       oklch(from var(--iswc-color-neutral) 1 0 0) 0 var(--vol), oklch(from var(--iswc-color-neutral) 1 0 0 / 30%) var(--vol) 100%);
   }
@@ -256,11 +256,11 @@ iswc-button:is(.big-play, .iconbtn)::part(button) {
 
   &::-moz-range-track {
     block-size: .2251em;
-    border-radius: .1501em;
+    border-radius: var(--iswc-radius-sm);
     background: oklch(from var(--iswc-color-neutral) 1 0 0 / 30%);
   }
 
-  &::-moz-range-progress { block-size: .2251em; border-radius: .1501em; background: oklch(from var(--iswc-color-neutral) 1 0 0); }
+  &::-moz-range-progress { block-size: .2251em; border-radius: var(--iswc-radius-sm); background: oklch(from var(--iswc-color-neutral) 1 0 0); }
 
   &::-moz-range-thumb {
     inline-size: 0.75em;
@@ -283,7 +283,7 @@ iswc-button:is(.big-play, .iconbtn)::part(button) {
   margin: 0;
   padding: 0.3em;
   list-style: none;
-  border-radius: 0.4em;
+  border-radius: var(--iswc-radius-sm);
   background: oklch(from var(--iswc-color-neutral) 0.2264 0 0 / 96%);
   box-shadow: 0 .5em 1.5em oklch(from var(--iswc-color-neutral) 0 0 0 / 45%);
   backdrop-filter: blur(.5em);
@@ -298,7 +298,7 @@ iswc-button:is(.big-play, .iconbtn)::part(button) {
     inline-size: 100%;
     padding: 0.35em 0.5em;
     border: 0;
-    border-radius: 0.25em;
+    border-radius: var(--iswc-radius-sm);
     background: transparent;
     color: oklch(from var(--iswc-color-neutral) 1 0 0);
     font: inherit;

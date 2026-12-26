@@ -1,8 +1,9 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* iswc-rte */
 :host { @include texto-base(); position: relative; }
-.root { display: flex; flex-direction: column; border: 1px solid var(--iswc-control-border, var(--iswc-border)); border-radius: var(--iswc-radius-sm); background: var(--iswc-bg-elev); overflow: hidden; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .125em; padding: .35em .5em; background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); border-bottom: 1px solid var(--iswc-border-soft); }
+.root { @include superficie(var(--iswc-bg-elev)); display: flex; flex-direction: column; border: 1px solid var(--iswc-control-border, var(--iswc-border)); border-radius: var(--iswc-radius-sm); background: var(--iswc-bg-elev); overflow: hidden; }
+.toolbar { @include superficie(var(--iswc-bg-elev)); display: flex; flex-wrap: wrap; align-items: center; gap: .125em; padding: .35em .5em; background: color-mix(in srgb, var(--iswc-bg-elev) 92%, transparent); border-bottom: 1px solid var(--iswc-border-soft); }
 .btn {
   font: inherit;
   border: 1px solid transparent;
@@ -60,7 +61,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background: color-mix(in srgb, var(--iswc-text) 8%, transparent);
     padding: .0679em .2717em;
-    border-radius: .2717em;
+    border-radius: var(--iswc-radius-sm);
   }
   ul, ol { padding-left: 1.5217em; margin: 0 0 .7065em; }
 

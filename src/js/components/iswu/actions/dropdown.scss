@@ -28,6 +28,7 @@
 }
 
 .menu {
+  @include superficie(var(--iswc-bg-elev));
   position: fixed;
   z-index: 1;
   min-width: 11em;

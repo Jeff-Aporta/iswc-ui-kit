@@ -134,9 +134,12 @@ lista solo, sin configurar nada:
   (`escucharPaletas`) y se redibuja; si `<html>` ya apuntaba a una de ellas, la
   sigue. Con `palettes` propio hace falta `con-plugins` para sumarlas.
 - **Variantes y perfil.** Una paleta con `variante: "<base>"` se muestra justo debajo de su base (con `↳`). Al elegir una paleta
-  se aplica su `init` (Panda y perfil de entidades). El botón **Ajustar** abre `<iswc-palette-adjust>`: pestañas Fondo / Tarjetas /
+  se aplica su `init` (Panda y perfil de entidades). El botón **Ajustar** (con etiqueta visible e ícono, y nombre accesible
+  «Ajustar el perfil de la paleta») abre `<iswc-palette-adjust>`: pestañas Fondo / Tarjetas /
   Títulos con dial de tono, dial de ángulo, brillo (y saturación) y el trío del color final; vista previa en vivo, guardado por
-  paleta (`iswc:app-cfg`) y «Restablecer a la paleta». Ver [palette-adjust.md](palette-adjust.md).
+  paleta (`iswc:app-cfg`) y «Restablecer a la paleta». El editor viaja con el selector (lo importa) y trae sus controles
+  (`<iswc-angle-dial>`, `<iswc-color-range>`): quien carga el selector por CDN con un solo tag los recibe sin pedirlos aparte.
+  Ver [palette-adjust.md](palette-adjust.md).
 - **Paletas de este plugin.** `src/palettes-uikit.json` aporta 30 paletas base nuevas (`iswu-*`, cada una con su `init`) y 7 variantes
   (cardenal incluida); `vendor:paletas` las publica junto a las 25 del kit en `dist/cdn/palettes.json`. Una página las pide con
   `"paletas": ["*"]` o por nombre. El `value` de cada una empieza por el **prefijo del plugin** (`iswu-`, el que declara

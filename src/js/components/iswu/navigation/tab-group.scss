@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 /* <iswc-tab-group>, <iswc-tab>, <iswc-tab-panel>. */
 
 :host { --iswc-tab-group-track-color: var(--iswc-border, oklch(from var(--iswc-color-neutral) 1 0 0 / 20%)); --iswc-tab-group-indicator-color: var(--iswc-color-brand); --iswc-tab-group-track-width: 2px; display: block; font-family: var(--iswc-font-family, inherit); }
@@ -72,7 +73,7 @@
 
   /* El indicador es el <span class="indicator"> del template, no un ::after
      sobre el host: el host queda fuera del alcance del selector aquí. */
-.indicator { display: none; position: absolute; background: var(--iswc-tab-group-indicator-color); border-radius: .125em; }
+.indicator { display: none; position: absolute; background: var(--iswc-tab-group-indicator-color); border-radius: var(--iswc-radius-sm); }
 .tab-start, .tab-end { display: inline-flex; align-items: center; &:empty { display: none; }; }
 
   .tab {
@@ -105,12 +106,13 @@
     opacity: 0.6;
     transition: opacity 120ms ease, background 120ms ease;
 
-    &:hover { opacity: 1; background: var(--iswc-bg-elev, oklch(from var(--iswc-color-neutral) 1 0 0 / 10%)); }
+    &:hover { @include superficie(var(--iswc-bg-elev)); opacity: 1; background: var(--iswc-bg-elev, oklch(from var(--iswc-color-neutral) 1 0 0 / 10%)); }
     &[hidden] { display: none; }
   }
 }
 
 :host(iswc-tab:hover:not([disabled])) .tab {
+  @include superficie(var(--iswc-bg-elev));
   color: var(--iswc-text, inherit);
   background: var(--iswc-bg-elev);
 }

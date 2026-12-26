@@ -31,7 +31,7 @@
   align-items: center;
   gap: .65em;
   padding: .45em .55em;
-  border-radius: .5em;
+  border-radius: var(--iswc-radius);
   cursor: pointer;
   user-select: none;
 
@@ -48,7 +48,7 @@
     place-items: center;
     inline-size: 1.65em;
     block-size: 1.65em;
-    border-radius: .375em;
+    border-radius: var(--iswc-radius-sm);
     background: color-mix(in srgb, var(--iswc-accent) 12%, transparent);
     color: var(--iswc-accent);
     font-size: 1em;
@@ -77,12 +77,13 @@
 
 /* Chip <kbd>: compartido por `.opt` y `.footer`. */
 :is(.opt, .footer) kbd {
+  @include superficie(var(--iswc-bg-elev));
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: .9444em;
   font-weight: 500;
   line-height: 1.2;
   padding: .1765em .5147em;
-  border-radius: .3676em;
+  border-radius: var(--iswc-radius-sm);
   border: 1px solid var(--iswc-border);
   background: color-mix(in srgb, var(--iswc-bg) 70%, var(--iswc-bg-elev));
   color: var(--iswc-text-soft);

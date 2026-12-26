@@ -51,6 +51,9 @@
 :host([color="brand"])   { --iswc-heading-color: var(--iswc-brand-text,   var(--iswc-accent,    var(--iswc-color-brand,   var(--iswc-text)))); }
 :host([color="neutral"]) { --iswc-heading-color: var(--iswc-text-soft,    var(--iswc-text)); }
 :host([color="text"])     { --iswc-heading-color: var(--iswc-text); }
+/* El color de TITULOS del perfil de la paleta (`--iswc-title`, lo que escribe el nucleo): con el
+   ajuste de la pestaña «Titulos» el encabezado se repinta con el. Sin perfil, el texto del tema. */
+:host([color="title"])    { --iswc-heading-color: var(--iswc-title,      var(--iswc-text)); }
 :host([color="info"])    { --iswc-heading-color: var(--iswc-info-text,    var(--iswc-color-info,    var(--iswc-text))); }
 :host([color="success"]) { --iswc-heading-color: var(--iswc-success-text, var(--iswc-color-success, var(--iswc-text))); }
 :host([color="warning"]) { --iswc-heading-color: var(--iswc-warning-text, var(--iswc-color-warning, var(--iswc-text))); }

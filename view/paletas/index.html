@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar paletas · Kit de interfaz ISWC</title>
+<meta name="robots" content="noindex">
+<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<template data-iswc="precarga:inicio"></template>
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/dist/cdn/is-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/dist/cdn/palettes.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@f50d0523c680e52d29be8ceb1c6b2c0a260ff03a/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=ou0m8e"></script>
+<template data-iswc="precarga:fin"></template>
+<script type="module">
+  const L = globalThis.iswcLoader;
+  await L.cargarDeclarativos();
+  await L.observar();
+  document.documentElement.setAttribute('data-app-ready', '');
+</script>
+<style>
+  body { margin: 0; background: var(--iswc-bg-page); font-family: var(--iswc-font-family); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: .75em; padding: .6em 1.25em; background: var(--iswc-bg-page); border-block-end: 1px solid var(--iswc-border); }
+  h1 { margin: 0 auto 0 0; font-size: 1.1em; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20em, 100%), 1fr)); gap: 1em; padding: 1.25em; align-items: start; }
+  .fila { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; margin-block: .6em; }
+  .ancho { grid-column: 1 / -1; }
+  iswc-split-panel { height: 9em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comparar paletas</h1>
+  <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
+  <iswc-theme-toggle scope="root" aria-label="Cambiar entre claro y oscuro"></iswc-theme-toggle>
+  <iswc-prefs-clear scope="cache" aria-label="Restablecer"></iswc-prefs-clear>
+</header>
+<main>
+  <iswc-card>
+    <iswc-heading level="3">Botones</iswc-heading>
+    <div class="fila"><iswc-button>Principal</iswc-button><iswc-button variant="outlined">Borde</iswc-button><iswc-button variant="soft">Suave</iswc-button></div>
+    <div class="fila"><iswc-button variant="ghost">Ghost</iswc-button><iswc-button variant="plain">Plain</iswc-button><iswc-button variant="plain" color="danger">Eliminar</iswc-button><iswc-copy-button value="Texto copiado"></iswc-copy-button></div>
+    <div class="fila"><iswc-button color="success">Guardar</iswc-button><iswc-button color="warning">Pausar</iswc-button><iswc-button color="danger">Borrar</iswc-button><iswc-button color="info">Ayuda</iswc-button></div>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Formulario</iswc-heading>
+    <iswc-input label="Nombre" placeholder="Escribe un nombre"></iswc-input>
+    <iswc-select label="Ciudad" value="bogota"><iswc-option value="bogota">Bogotá</iswc-option><iswc-option value="cali">Cali</iswc-option><iswc-option value="medellin">Medellín</iswc-option></iswc-select>
+    <iswc-textarea label="Nota" placeholder="Escribe una nota"></iswc-textarea>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Selección</iswc-heading>
+    <div class="fila"><iswc-switch checked>Avisos</iswc-switch><iswc-checkbox checked>Recordarme</iswc-checkbox></div>
+    <iswc-radio-group value="mes"><iswc-radio value="mes">Mensual</iswc-radio><iswc-radio value="anio">Anual</iswc-radio></iswc-radio-group>
+    <iswc-slider value="60" label="Volumen"></iswc-slider>
+    <iswc-rating value="4" label="Calificación"></iswc-rating>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Estados</iswc-heading>
+    <div class="fila"><iswc-badge>Nuevo</iswc-badge><iswc-badge color="success">Activo</iswc-badge><iswc-badge color="danger">Vencido</iswc-badge></div>
+    <div class="fila"><iswc-tag>Etiqueta</iswc-tag><iswc-tag color="info">Info</iswc-tag><iswc-tag color="warning">Pendiente</iswc-tag></div>
+    <iswc-callout>Aviso con el color de la paleta.</iswc-callout>
+    <div class="fila"><iswc-progress-ring value="65"></iswc-progress-ring><iswc-spinner></iswc-spinner></div>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Navegación</iswc-heading>
+    <iswc-breadcrumb><iswc-breadcrumb-item>Inicio</iswc-breadcrumb-item><iswc-breadcrumb-item>Ventas</iswc-breadcrumb-item><iswc-breadcrumb-item>Pedido 128</iswc-breadcrumb-item></iswc-breadcrumb>
+    <iswc-tab-group><iswc-tab slot="nav" panel="uno">Resumen</iswc-tab><iswc-tab slot="nav" panel="dos">Detalle</iswc-tab><iswc-tab-panel name="uno">Contenido del resumen.</iswc-tab-panel><iswc-tab-panel name="dos">Contenido del detalle.</iswc-tab-panel></iswc-tab-group>
+    <iswc-pagination total="90" page="3" page-size="10"></iswc-pagination>
+  </iswc-card>
+  <iswc-card>
+    <iswc-heading level="3">Menús y paneles</iswc-heading>
+    <div class="fila"><iswc-dropdown><iswc-button slot="trigger" variant="outlined">Acciones</iswc-button><iswc-dropdown-item value="ver">Ver</iswc-dropdown-item><iswc-dropdown-item value="editar">Editar</iswc-dropdown-item><iswc-dropdown-item value="borrar">Borrar</iswc-dropdown-item></iswc-dropdown></div>
+    <iswc-details summary="Más información" open>Texto dentro de un panel plegable.</iswc-details>
+  </iswc-card>
+  <iswc-split-panel class="ancho" position="40"><iswc-card slot="start">Panel izquierdo</iswc-card><iswc-card slot="end">Panel derecho</iswc-card></iswc-split-panel>
+  <iswc-code class="ancho" lang="js">// Precio con impuesto
+const total = (precio, iva = 0.19) =&gt; precio * (1 + iva);
+console.log("Total:", total(1200));</iswc-code>
+</main>
+</body>
+</html>

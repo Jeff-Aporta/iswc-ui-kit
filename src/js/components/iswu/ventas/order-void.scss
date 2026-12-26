@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 /* <iswc-order-void> — la anulacion de una orden cerrada: la cabecera con la orden, sus pagos, el aviso,
  * el motivo (obligatorio) y el boton de anular.
@@ -50,6 +51,7 @@
 }
 
 .estado {
+  @include superficie(var(--iswc-bg-soft));
   padding: 0.05em 0.5em;
   border-radius: 999em;
   background: var(--iswc-bg-soft);

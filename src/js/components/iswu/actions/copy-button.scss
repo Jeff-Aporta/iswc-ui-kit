@@ -1,6 +1,6 @@
 @use 'kit' as *;
 @use 'focus-ring';
-:host { display: inline-block; position: relative; color: var(--iswc-text-muted, var(--iswc-control-text)); font-family: var(--iswc-sans, inherit); font-size: inherit; vertical-align: middle; }
+:host { display: inline-block; position: relative; color: inherit; font-family: var(--iswc-sans, inherit); font-size: inherit; vertical-align: middle; }
 :host .trigger {
   display: inline-flex;
   align-items: center;
@@ -34,7 +34,7 @@
   @include foco-visible(var(--iswc-focus, var(--iswc-focus-fallback)), 2px, var(--iswc-focus-offset));
 }
 :host .trigger iswc-button.button:hover:not([disabled])::part(button), :host .trigger iswc-button.button:focus-within:not([disabled])::part(button) {
-  background: var(--iswc-control-bg-hover);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 :host .trigger iswc-button.button[disabled]::part(button) {
   opacity: 0.55;

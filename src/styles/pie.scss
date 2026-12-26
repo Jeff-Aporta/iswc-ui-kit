@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 /* pie.scss — el pie de las páginas de la LIB (la paleta y el modo).
  *
  * Es lo único que la LIB pone en el light DOM de TODAS sus páginas: el build inyecta el mismo
@@ -7,6 +8,7 @@
  */
 
 .iswc-pie {
+  @include superficie(var(--iswc-bg-elev));
   display: flex;
   flex-wrap: wrap;
   align-items: center;

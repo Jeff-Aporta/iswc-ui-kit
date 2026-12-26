@@ -209,11 +209,22 @@ import { type ButtonEventos } from './schemas.ts';
       });
     }
 
+    /** Sin `color` del autor: `brand`, salvo en `plain`, que hereda el color de letra de su contexto. */
+    #ownDefaultColor = false;
+    #applyDefaultColor() {
+      const plain = (this.getAttribute('variant') ?? '').split(/\s+/).includes('plain');
+      if (plain && this.#ownDefaultColor) this.removeAttribute('color');
+      else if (!plain && !this.hasAttribute('color')) {
+        ensureDefaultColor(this, DEFAULT_INTENT);
+        this.#ownDefaultColor = true;
+      } else if (this.hasAttribute('color') && !this.#ownDefaultColor) ensureDefaultColor(this, DEFAULT_INTENT);
+    }
+
     override onConnected() {
       // El upgrade de propiedades (el.variant = 'x' antes de connect) ya lo
       // hace ElementBase.connectedCallback() vía upgradeProperties(); no hay
       // que repetirlo aquí.
-      ensureDefaultColor(this, DEFAULT_INTENT);
+      this.#applyDefaultColor();
       this.#syncToneColor();
       this.#syncTag();       // <button> o <a> según href
       this.#syncAttrs();     // propaga atributos al inner
@@ -242,7 +253,11 @@ import { type ButtonEventos } from './schemas.ts';
         this.#updateLoadingState();
       } else if (name === "hue") {
         this.#syncHue();
+      } else if (name === "variant") {
+        if (this.isConnected) this.#applyDefaultColor();
+        this.#syncAttrs();
       } else if (name === "color") {
+        this.#ownDefaultColor = false;
         this.#syncToneColor();
       } else if (name === TABINDEX) {
         // La retirada la hacemos nosotros: el valor reenviado al <button> sigue valiendo.

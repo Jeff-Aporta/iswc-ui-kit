@@ -1,4 +1,5 @@
 @charset "UTF-8";
+@use 'mixins' as *;
 @use 'kit' as *;
 /* Shadow DOM: :host[attr] NO matchea (el host es "featureless").
  * Usar siempre :host([attr]) como reglas hermanas, nunca &[attr] anidado. */
@@ -123,6 +124,7 @@
    * pista se lee hundida en ambos temas sin depender de la elevación. */
 }
 :host([variant=segmented]) .button-group {
+  @include superficie(var(--iswc-bg-soft));
   gap: 0.15em;
   padding: var(--iswc-button-group-pad);
   background: var(--iswc-bg-soft);

@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 
 /* iswc-split-bill: la división de la cuenta (los modos, las personas, el reparto y el resumen). */
@@ -53,6 +54,7 @@
 
 /* Los dos modos (partes iguales o por monto). */
 .modos {
+  @include superficie(var(--iswc-bg));
   display: inline-flex;
   gap: .25em;
   padding: .15em;
@@ -64,7 +66,7 @@
 .modo {
   @include reset-boton;
   padding: .3em .75em;
-  border-radius: calc(var(--iswc-radius-sm) * .75);
+  border-radius: var(--iswc-radius);
   font-size: .875em;
   font-family: inherit;
   color: var(--_texto-suave);
@@ -115,6 +117,7 @@
 }
 
 .parte {
+  @include superficie(var(--iswc-bg));
   display: flex;
   align-items: center;
   justify-content: space-between;

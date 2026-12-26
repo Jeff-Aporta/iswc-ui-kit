@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 /* iswc-mega-menu */
 :host { display: inline-block; font: inherit; color: var(--iswc-text); --iswc-mega-menu-focus: var(--iswc-accent); }
 .root { position: relative; display: inline-block; }
@@ -30,6 +31,7 @@ iswc-button.trigger {
 }
 
 .panel {
+  @include superficie(var(--iswc-bg-elev));
   border: 1px solid var(--iswc-border);
   border-radius: var(--iswc-radius);
   background: var(--iswc-bg-elev);

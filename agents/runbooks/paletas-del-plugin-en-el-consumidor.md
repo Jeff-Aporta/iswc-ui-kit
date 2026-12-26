@@ -8,6 +8,8 @@ disparadores:
   - el consumidor declara paletas wildcard
   - repinear el consumidor tras publicar paletas
   - la paleta elegida no sobrevive a la recarga
+  - el consumidor pide un tag y sus controles internos no llegan
+  - el boton Ajustar del selector de paletas no abre el editor
 ---
 
 # Runbook: las paletas de un plugin en el selector de un consumidor por CDN
@@ -42,6 +44,14 @@ nunca se registraron.
 3. **El consumidor pinea un SHA que publique el archivo**: el bloque `data-iswc-plugin` del consumidor lleva el
    `sha` del plugin. Un SHA anterior a la publicación del catálogo enmascara el fallo (sirve las 25 del kit, que sí
    pueden republicarse tal cual).
+4. **Un tag arrastra su CIERRE**: el archivo que registra un tag se lleva los módulos de los que depende. Si el
+   botón «Ajustar» crea `iswc-palette-adjust`, ese archivo tiene que importar `./palette-adjust`, y el editor tiene
+   que importar sus controles (`../forms/angle-dial`, `../forms/color-range`). Si no, el consumidor ve el editor
+   **vacío** (los `iswc-angle-dial` y `iswc-color-range` no existen: `customElements.get(...)` es `false`) y el botón
+   mide 0×0, sin que haya ningún error en la consola del consumidor.
+
+   > Trampa: el aviso sale en el build del kit («el editor no trae sus controles») y NO en la página. El síntoma
+   > del consumidor es un panel que se abre a medias.
 
 ## Pasos (cada uno con su verificación)
 
@@ -73,7 +83,22 @@ nunca se registraron.
      deno run -A agents/scripts/verificar-paletas-consumidor.mjs --pin <sha40> --url http://127.0.0.1:<puerto>/index.html
      ```
 
-     Sin `--url` solo comprueba el catálogo publicado (el `curl` del paso 2).
+      Sin `--url` solo comprueba el catálogo publicado (el `curl` del paso 2).
+
+6. **Comprobar el panel «Ajustar» de punta a punta** (no basta con que el selector liste paletas):
+   - el botón tiene **etiqueta visible**, **ícono** y **nombre accesible** (`aria-label`);
+   - al abrirlo, el editor existe y **sus controles están definidos** (`customElements.get('iswc-angle-dial')` y
+     `customElements.get('iswc-color-range')` son `true`), no etiquetas huérfanas;
+   - mover un control **repinta** la variable (`--iswc-bg-page`, `--iswc-bg-elev`, `--iswc-title`) en los cuatro casos
+     (claro/oscuro × panda);
+   - el ajuste se guarda en `iswc:app-cfg` (clave `perfil-<paleta>`), **sobrevive a la recarga** y «Restablecer a la
+     paleta» lo borra y devuelve el color de la paleta.
+   - Verifica: el script `agents/scripts/verificar-paletas-consumidor.mjs` (mismo camino de carga que el CDN) o la
+     e2e del propio kit (`agents/tests/e2e/palette-selector-ajustar.test.ts`, W-ADJ-01..10).
+
+   > Si el consumidor todavía no está publicado, el `dist/cdn/` del plugin se sirve como **host alterno** en el
+   > bloque `data-iswc-plugin` (`"host": "http://127.0.0.1:<puerto>/uikit/"`): es el MISMO camino de carga (manifiesto
+   > → entrada → fragmentos) sin depender de la publicación. El `sha` se mantiene (es obligatorio en el esquema).
 
 ## Qué hacer si falla
 
@@ -82,6 +107,7 @@ nunca se registraron.
 | El selector sale vacío (y el aviso en la consola dice «debe empezar por …») | Una paleta propia no lleva el prefijo del plugin | Renombrar el `value` con el prefijo de `plugin.json` y regenerar (`vendor:paletas` avisa antes de publicar) |
 | El selector sale vacío (sin aviso) | El `sha` pineado es anterior al catálogo | Repinear el consumidor al SHA que publica el archivo |
 | El selector lista solo las 25 del kit | El plugin no se pidió (`"paletas": ["*"]` falta) o el loader es anterior al catálogo único | Declarar `"paletas": ["*"]` y subir el loader del kit |
+| El botón «Ajustar» aparece pero el panel sale vacío (sin diales ni rangos) | El tag no arrastra su cierre: falta importar `./palette-adjust` y los controles del editor | Importar el editor en el archivo del selector y sus controles en el del editor; el aviso sale en el build, no en la página |
 | La paleta elegida no sobrevive a la recarga | El kit cargado es anterior a la configuración única (`palette-registry`, `paletas-catalogo`) | Subir el pin del loader a un SHA del kit con el catálogo único |
 | El `curl` del `palettes.json` devuelve 404 | El SHA no tiene `dist/cdn/` (el build no se publicó) | Publicar el `dist` (el sistema lo regenera al publicar) |
 
