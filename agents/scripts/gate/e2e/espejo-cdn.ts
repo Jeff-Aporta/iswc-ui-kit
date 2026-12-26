@@ -114,9 +114,9 @@ export async function prepararEspejo(): Promise<Espejo | null> {
       // El `tar` de Git (el que va en el PATH de Windows) lee `C:\...` como MAQUINA:ruta y falla
       // ("Cannot connect to C: resolve failed"): con `--force-local` la ruta es local. En los sistemas
       // con el `tar` del sistema (sin esa opción) se usa el segundo intento, que es el de siempre.
-      let salida = await new Deno.Command('tar', { args: ['--force-local', '-xf', tar, '-C', dir] }).output();
-      if (!salida.success) salida = await new Deno.Command('tar', { args: ['-xf', tar, '-C', dir] }).output();
-      if (!salida.success) return null;
+      let extract = await new Deno.Command('tar', { args: ['--force-local', '-xf', tar, '-C', dir] }).output();
+      if (!extract.success) extract = await new Deno.Command('tar', { args: ['-xf', tar, '-C', dir] }).output();
+      if (!extract.success) return null;
     }
     if (!existsSync(join(destino, 'dist', 'cdn'))) return null;
     return destino;
