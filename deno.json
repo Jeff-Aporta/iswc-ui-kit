@@ -18,17 +18,17 @@
     "sloppy-imports"
   ],
   "imports": {
-    "@jeff-aporta/iswc-base/previews/_kit/schemas.ts": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/05eda8e3f00f94c94798c449da2f6b82c59a2c6b/src/previews/_kit/schemas.ts",
-    "@jeff-aporta/iswc-base/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/",
+    "@jeff-aporta/iswc-base/previews/_kit/schemas.ts": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/138f216ce3079b78a85dbf301aca584deeebc341/src/previews/_kit/schemas.ts",
+    "@jeff-aporta/iswc-base/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@138f216ce3079b78a85dbf301aca584deeebc341/dist/cdn/",
     "@der/navegador": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js",
     "iswc:css": "./src/utils/iswc-css-vacio.ts",
     "esbuild": "npm:esbuild@0.28.1",
     "zod": "npm:zod@4.4.3",
     "sass": "npm:sass@1.105.1",
     "@std/http/file-server": "jsr:@std/http@1/file-server",
-    "@iswc/ai-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/05eda8e3f00f94c94798c449da2f6b82c59a2c6b/src/ai/schemas.ts",
-    "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/05eda8e3f00f94c94798c449da2f6b82c59a2c6b/src/previews/_kit/schemas.ts",
-    "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/05eda8e3f00f94c94798c449da2f6b82c59a2c6b/src/cdn/schemas.ts",
+    "@iswc/ai-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/138f216ce3079b78a85dbf301aca584deeebc341/src/ai/schemas.ts",
+    "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/138f216ce3079b78a85dbf301aca584deeebc341/src/previews/_kit/schemas.ts",
+    "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/138f216ce3079b78a85dbf301aca584deeebc341/src/cdn/schemas.ts",
     "playwright": "npm:playwright@1.64.1"
   },
   "tasks": {
