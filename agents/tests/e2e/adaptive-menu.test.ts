@@ -7,6 +7,7 @@
 //   W-AM-03  con pantalla táctil: no hay «Más», todos los enlaces en la fila y la fila se desplaza (scrollWidth > clientWidth).
 //   W-AM-04  el cambio en caliente del puntero (ratón -> táctil) cambia el modo (data-modo), saca el desplegable y avisa con `iswc-adaptive-mode`.
 //   W-AM-05  al ensanchar la ventana, los enlaces vuelven a la fila (nadie en el desplegable).
+//   W-AM-07  repartido y sin tocar nada, el menú se queda quieto (no se reparte en cada cuadro).
 //   W-AM-06  `<iswc-figure>` pasa srcset, sizes, fetchpriority y loading a su <img> interna.
 //
 // El puntero se emula por CDP (`Emulation.setEmulatedMedia` con las funciones `hover`, `pointer` y `any-pointer`)
@@ -223,6 +224,28 @@ export default definirPruebas([
       const despues = await estado(pagina);
       expect('todos los enlaces vuelven a la fila', despues.desbordados === 0, `desbordados=${despues.desbordados}`);
       expect('el desplegable «Mas» se esconde', !despues.masVisible, 'el desplegable sigue a la vista');
+      await contexto.close();
+    },
+  },
+  {
+    nombre: 'W-AM-07 con enlaces en «Mas» y sin tocar nada, el menu se queda quieto',
+    categoria: 'what',
+    timeoutMs: 60_000,
+    async correr({ expect }) {
+      const contexto = await navegador!.newContext({ viewport: { width: 900, height: 800 }, hasTouch: false, isMobile: false });
+      const pagina = await abrirMenu(contexto);
+      await pagina.waitForFunction(() => (document.querySelector('iswc-adaptive-menu#menu')?.querySelectorAll('[slot="mas"]').length ?? 0) > 0, null, { timeout: 20_000 });
+      const cambios = await pagina.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((r) => setTimeout(r, 500));
+        let n = 0;
+        const vigia = new MutationObserver((lista) => (n += lista.length));
+        vigia.observe(document.querySelector('iswc-adaptive-menu#menu')!, { subtree: true, attributes: true, childList: true });
+        await new Promise((r) => setTimeout(r, 1000));
+        vigia.disconnect();
+        return n;
+      });
+      expect('los enlaces no cambian solos', cambios === 0, `cambios=${cambios} en 1 s`);
       await contexto.close();
     },
   },

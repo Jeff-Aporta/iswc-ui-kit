@@ -64,6 +64,9 @@ class IswcAdaptiveMenu extends IswcReactive {
   #consultas: MediaQueryList[] = [];
   #ro: ResizeObserver | null = null;
   #raf = 0;
+  /** Los elementos del último reparto: moverlos a «Más» también dispara `slotchange`, y no hay que repartir otra vez por eso. */
+  #repartidos: HTMLElement[] = [];
+  #alCargarFuente = () => this.#programar();
   #alCambiarConsulta = () => this.#decidir();
   #dismiss = createPopupDismiss(this, {
     onEscape: () => this.cerrar(true),
@@ -109,7 +112,12 @@ class IswcAdaptiveMenu extends IswcReactive {
     this.#menu.addEventListener('click', (e) => {
       if ((e.target as Element).closest('a,button,[role="menuitem"]')) this.cerrar(false);
     });
-    this.#r.querySelector('slot:not([name])')!.addEventListener('slotchange', () => this.#programar());
+    this.#r.querySelector('slot:not([name])')!.addEventListener('slotchange', () => {
+      const items = this.items;
+      if (items.length !== this.#repartidos.length || items.some((n, i) => n !== this.#repartidos[i])) this.#programar();
+    });
+    // Al llegar la fuente cambian los anchos: se vuelve a medir una vez.
+    document.fonts?.addEventListener?.('loadingdone', this.#alCargarFuente);
     if (typeof matchMedia === 'function') {
       this.#consultas = [matchMedia(CONSULTAS.fino), matchMedia(CONSULTAS.grueso)];
       this.#consultas.forEach((q) => q.addEventListener('change', this.#alCambiarConsulta));
@@ -125,6 +133,7 @@ class IswcAdaptiveMenu extends IswcReactive {
     this.#consultas.forEach((q) => q.removeEventListener('change', this.#alCambiarConsulta));
     this.#consultas = [];
     this.#ro?.disconnect();
+    document.fonts?.removeEventListener?.('loadingdone', this.#alCargarFuente);
     this.#dismiss.detach();
     cancelAnimationFrame(this.#raf);
   }
@@ -192,6 +201,7 @@ class IswcAdaptiveMenu extends IswcReactive {
   #distribuir(): void {
     if (!this.isConnected) return;
     const items = this.items;
+    this.#repartidos = items;
     for (const it of items) {
       if (it.slot === 'mas') it.removeAttribute('slot');
       if (it.getAttribute('role') === 'menuitem') it.removeAttribute('role');
