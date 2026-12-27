@@ -4,6 +4,7 @@
 //   W-CODE-T-01  con Panda, dentro de un papel, el bloque sigue el tema del papel (en claro y en oscuro)
 //   W-CODE-T-02  una tarjeta con su propio `color-scheme` manda sobre el tema de la página
 //   W-CODE-T-03  al cambiar el modo de la página el bloque se vuelve a pintar
+//   W-CODE-T-04  el código en línea, sin fondo propio, se lee sobre la superficie que tiene debajo
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { type Browser } from 'playwright';
 import { lanzarNavegador } from './navegador.ts';
@@ -57,6 +58,35 @@ export default definirPruebas([
       const light = await backgrounds(page!, 'light', false);
       const dark = await backgrounds(page!, 'dark', false);
       expect('el papel cambia con la pagina', light.paper === light.light && dark.paper === dark.dark, `claro=${light.paper} oscuro=${dark.paper}`);
+    },
+  },
+  {
+    nombre: 'W-CODE-T-04 el codigo en linea se lee sobre la superficie que tiene debajo',
+    categoria: 'what',
+    async correr({ expect }) {
+      for (const theme of ['light', 'dark'] as const) {
+        const ratio = await page!.evaluate(async (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.removeAttribute('data-panda');
+          document.dispatchEvent(new CustomEvent('iswc-theme-change'));
+          document.querySelector('#inline-case')?.remove();
+          document.body.insertAdjacentHTML('beforeend', `<p id="inline-case" data-iswc-surface="paper" style="background: var(--iswc-bg-elev)">hola <iswc-code mode="inline" theme="brand-mono" readonly value="limit">limit</iswc-code></p>`);
+          const box = document.querySelector<HTMLElement>('#inline-case')!;
+          const code = box.querySelector('iswc-code')!;
+          for (let i = 0; i < 100 && !code.shadowRoot?.querySelector('.editor-host')?.textContent?.includes('limit'); i++) await new Promise((r) => setTimeout(r, 50));
+          await new Promise((r) => setTimeout(r, 400));
+          const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+          const luminance = (color: string): number => {
+            canvas.fillStyle = color;
+            canvas.fillRect(0, 0, 1, 1);
+            const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+            return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+          };
+          const [low, high] = [luminance(getComputedStyle(code).color), luminance(getComputedStyle(box).backgroundColor)].sort((x, y) => x - y);
+          return (high! + 0.05) / (low! + 0.05);
+        }, theme);
+        expect(`${theme}: contrasta 4.5:1 o mas`, ratio >= 4.5, ratio.toFixed(2));
+      }
     },
   },
 ], {

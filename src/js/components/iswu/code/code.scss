@@ -118,6 +118,10 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+/* Sin fondo propio no es una superficie: la letra sale de la que tiene debajo (de «transparente» saldría blanca). */
+:host([theme='brand-mono']) {
+  @include superficie(inherit);
+}
 :host(:where([mode=inline], [data-inline])) .root {
   min-block-size: 0;
   block-size: auto;
