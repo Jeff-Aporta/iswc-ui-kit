@@ -24,6 +24,7 @@ import {
   totalCounted,
   totalExpected,
 } from '../../../src/js/components/iswu/cash/utils/cash-count.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -132,7 +133,7 @@ export default definirPruebas([
       expect('usa el campo del catalogo', fuente.includes('iswc-input'), 'no usa el campo del catalogo');
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'cash-count', 'index.html')), 'falta view/cash-count/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('la pagina de prueba esta en el indice', indice.includes('cash-count/'), 'falta el enlace en view/index.html');
     },
   },

@@ -19,6 +19,7 @@ import {
   tonoDeAlcance,
 } from '../../../src/js/components/iswu/locales/utils/branch-selector.ts';
 import { type Local } from '../../../src/js/components/iswu/locales/schemas.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -117,11 +118,11 @@ export default definirPruebas([
       expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_NAVEGADOR }"), 'el import map no declara el alias');
       expect('el SHA esta fijado (40 hex)', /DER@[0-9a-f]{40}\//.test(build), 'el pin de DER no es un SHA de 40 hex');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'branch-selector', 'index.html')), 'no existe view/branch-selector/index.html');
-      const pagina = Deno.readTextFileSync(join(RAIZ, 'view', 'branch-selector', 'index.html'));
+      const pagina = readPage(join(RAIZ, 'view', 'branch-selector', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con el motor de DER');
       expect('la pagina pinta el selector', pagina.includes('iswc-branch-selector'), 'no pinta el selector');
       expect('la pagina enlaza la base de datos', pagina.includes("selector.setAttribute('base', BASE)"), 'no pasa la base de datos');
-      const indice = Deno.readTextFileSync(join(RAIZ, 'view', 'index.html'));
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('el indice enlaza la pagina', indice.includes('branch-selector/'), 'el indice no enlaza la pagina');
       expect('la e2e existe', existsSync(join(RAIZ, 'agents', 'tests', 'e2e', 'branch-selector.test.ts')), 'no existe la e2e');
     },

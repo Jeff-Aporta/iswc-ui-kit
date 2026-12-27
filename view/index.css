@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  padding: 1.5em;
+  background: var(--iswc-bg-page, var(--iswc-bg));
+  color: var(--iswc-text, #e2e8f0);
+  font-family: var(--iswc-sans, system-ui, sans-serif);
+}
+h1 { font-size: 1.25em; margin: 0 0 1em; }
+ul { margin: 0; padding-inline-start: 1.25em; }
+li { margin-block-end: .375em; }
+a { color: var(--iswc-color-brand, #7dd3fc); }

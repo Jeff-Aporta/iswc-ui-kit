@@ -9,6 +9,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 const CARPETA = join(RAIZ, 'src/js/components/iswu/navigation');
@@ -71,7 +72,7 @@ export default definirPruebas([
     correr({ expect }) {
       const ts = leer(join(CARPETA, 'tree-view.ts'));
       const build = leer(join(RAIZ, 'src/utils/build.ts'));
-      const pagina = leer(join(RAIZ, 'view/tree-view/index.html'));
+      const pagina = readPage(join(RAIZ, 'view/tree-view/index.html'));
       expect('el componente pide el motor por el alias del import map', ts.includes("'@der/navegador'"), 'no lo pide por @der/navegador');
       expect('el arrastre es el del arbol (una sola implementacion)', ts.includes("'./tree.js'") && ts.includes('reorderable'), 'no delega el arrastre en el arbol');
       expect('el alias va al CDN con el SHA pinado', /@der\/navegador':\s*URL_DER_NAVEGADOR/.test(build) && /https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/DER@[0-9a-f]{40}\//.test(build), 'el build no lo declara');
@@ -89,7 +90,7 @@ export default definirPruebas([
       expect('view/tree-view/index.html', existsSync(pagina), 'no existe');
       expect('la pagina la construye el build', build.includes("'view/tree-view/index.html'"), 'no esta en el build');
       expect('la pagina esta en el indice de testing', readme.includes('view/tree-view/index.html'), 'no esta en el README');
-      const html = leer(pagina);
+      const html = readPage(pagina);
       expect('la pagina usa el componente', html.includes('<iswc-tree-view'), 'no lo usa');
       expect('la pagina tiene los estados de las mesas', html.includes('data-estado') || html.includes("estado: 'ocupada'"), 'no siembra los estados');
     },

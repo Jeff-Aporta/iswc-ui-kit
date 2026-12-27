@@ -253,7 +253,7 @@ contaminan entre sí, y las líneas que no son `--stat` quedan intactas.
 - `python` lo tokeniza el motor nativo como plaintext (sin descargas).
 - Los marks que intersectan una edición del usuario se descartan; el sistema
   externo debe reaplicar diagnósticos.
-- Sin `theme-config`, el preset sigue `data-theme` del documento
+- Sin `theme-config`, el preset sigue el `color-scheme` calculado del propio elemento (la tarjeta donde está, también con Panda); si no hay uno solo, el `data-theme` del documento
   (`dark` / `light`).
 
 Documento JSON (`iswc-code-doc/v1`):

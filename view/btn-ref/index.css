@@ -1,0 +1,8 @@
+body { margin: 0; background: var(--iswc-bg-page, var(--iswc-bg)); color: var(--iswc-text); font-family: var(--iswc-sans, system-ui, sans-serif); }
+.page { display: grid; gap: 1.25rem; max-inline-size: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: .95rem; margin: 0 0 .5rem; color: var(--iswc-text-soft); }
+.intro { margin: 0; color: var(--iswc-text-dim); }
+section { display: grid; gap: .5rem; padding: 1rem; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
+iswc-btn-ref { inline-size: 100%; }
+.log { margin: 0; padding: .75rem; min-block-size: 6rem; overflow: auto; font-family: ui-monospace, monospace; font-size: .8rem; border: 1px solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-page, var(--iswc-bg)); white-space: pre-wrap; }

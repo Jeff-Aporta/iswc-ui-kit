@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);
@@ -84,12 +85,12 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       expect('la página de prueba existe', existsSync(join(RAIZ, 'view/qrcode/index.html')), 'falta view/qrcode/index.html');
-      const pagina = (await leer('view/qrcode/index.html')) ?? '';
+      const pagina = readPage(join(RAIZ, 'view/qrcode/index.html'));
       expect('la página siembra con el motor de DER', pagina.includes('@der/navegador'), 'la página no usa el motor de DER');
       expect('la página monta el QR por mesa', pagina.includes("modo: 'mesa'"), 'la página no monta el QR por mesa');
       expect('la página monta el QR por caja', pagina.includes("modo: 'caja'"), 'la página no monta el QR por caja');
       expect('la página está en el índice de prueba', existsSync(join(RAIZ, 'view/index.html')), 'falta view/index.html');
-      const indice = (await leer('view/index.html')) ?? '';
+      const indice = readPage(join(RAIZ, 'view/index.html'));
       expect('el índice enlaza la página del QR', indice.includes('qrcode/'), 'el índice no enlaza la página del QR');
       expect('el e2e existe', existsSync(join(RAIZ, 'agents/tests/e2e/qrcode-mesas.test.ts')), 'falta el e2e del QR');
     },

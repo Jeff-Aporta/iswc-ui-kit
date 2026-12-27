@@ -24,6 +24,7 @@ import {
   redemptionsOf,
   sortByDateDesc,
 } from '../../../src/js/components/iswu/crm/utils/customer-profile.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -137,9 +138,9 @@ export default definirPruebas([
       expect('la pieza declara sus entidades', fuente.includes("plural: 'cliente'") && fuente.includes("plural: 'orden'"), 'no declara las entidades');
       expect('los canjes se reusan (una sola entidad, la compartida con la lista de cupones)', fuente.includes('ENTIDAD_CANJES') && fuente.includes("from './utils/cupones.js'"), 'no reusa la entidad de los canjes');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'customer-profile', 'index.html')), 'falta view/customer-profile/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('la pagina de prueba esta en el indice', indice.includes('customer-profile/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'customer-profile', 'index.html'), 'utf8');
+      const pagina = readPage(join(RAIZ, 'view', 'customer-profile', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'cliente'") && pagina.includes("plural: 'orden'") && pagina.includes("plural: 'canje'"), 'no declara las entidades');
     },

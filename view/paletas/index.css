@@ -1,0 +1,13 @@
+body { margin: 0; background: var(--iswc-bg-page); font-family: var(--iswc-font-family); }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: .75em; padding: .6em 1.25em; background: var(--iswc-bg-page); border-block-end: 1px solid var(--iswc-border); }
+h1 { margin: 0 auto 0 0; font: 600 1.1em/1.25 var(--iswc-font-family); }
+h1 output { font-weight: 400; color: var(--iswc-text-soft); }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20em, 100%), 1fr)); gap: 1em; padding: 1.25em; align-items: start; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; margin-block: .6em; }
+.ancho { grid-column: 1 / -1; }
+iswc-split-panel { height: 9em; }
+.tabla { overflow-x: auto; }
+table { inline-size: 100%; border-collapse: collapse; font-size: .875em; }
+th, td { padding: .5em .6em; text-align: start; border-block-end: 1px solid var(--iswc-border); }
+th { color: var(--iswc-text-soft); font-weight: 600; }
+td:last-child, th:last-child { text-align: end; font-variant-numeric: tabular-nums; }

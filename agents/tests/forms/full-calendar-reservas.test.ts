@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);
@@ -76,11 +77,11 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       expect('la página de prueba existe', existsSync(join(RAIZ, 'view/full-calendar/index.html')), 'no existe view/full-calendar/index.html');
-      const pagina = (await leer('view/full-calendar/index.html')) ?? '';
+      const pagina = readPage(join(RAIZ, 'view/full-calendar/index.html'));
       expect('la página siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con el motor de DER');
       expect('la página tiene el calendario', pagina.includes('iswc-full-calendar'), 'no pinta el calendario');
       expect('la página enlaza la base de datos', pagina.includes('base: BASE'), 'no pasa la base de datos');
-      const indice = (await leer('view/index.html')) ?? '';
+      const indice = readPage(join(RAIZ, 'view/index.html'));
       expect('el índice enlaza la página', indice.includes('full-calendar/'), 'el índice no enlaza la página');
       expect('la e2e existe', existsSync(join(RAIZ, 'agents/tests/e2e/full-calendar-reservas.test.ts')), 'no existe la e2e');
     },

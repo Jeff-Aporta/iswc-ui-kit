@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);
@@ -88,12 +89,12 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       expect('la página de prueba existe', existsSync(join(RAIZ, 'view/ai-tool/index.html')), 'no existe view/ai-tool/index.html');
-      const pagina = (await leer('view/ai-tool/index.html')) ?? '';
+      const pagina = readPage(join(RAIZ, 'view/ai-tool/index.html'));
       expect('la página siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con el motor de DER');
       expect('la página pinta el botón de IA', pagina.includes('iswc-ai-tool'), 'no pinta el componente');
       expect('la página siembra la conversación', pagina.includes("clave: 'principal'"), 'no siembra la conversación');
       expect('la página responde a la pregunta', pagina.includes("'iswc-ai-pregunta'"), 'no escucha la pregunta');
-      const indice = (await leer('view/index.html')) ?? '';
+      const indice = readPage(join(RAIZ, 'view/index.html'));
       expect('el índice enlaza la página', indice.includes('ai-tool/'), 'el índice no enlaza la página');
       expect('la e2e existe', existsSync(join(RAIZ, 'agents/tests/e2e/ai-tool-panel.test.ts')), 'no existe la e2e');
     },

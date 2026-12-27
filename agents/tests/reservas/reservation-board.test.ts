@@ -21,6 +21,7 @@ import {
   turnosPresentes,
 } from '../../../src/js/components/iswu/reservas/utils/reservation-board.ts';
 import { type Reserva } from '../../../src/js/components/iswu/forms/schemas.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -115,11 +116,11 @@ export default definirPruebas([
       expect('el import map declara el alias', build.includes("importMap: { '@der/navegador': URL_DER_NAVEGADOR }"), 'el import map no declara el alias');
       expect('el SHA esta fijado (40 hex)', /DER@[0-9a-f]{40}\//.test(build), 'el pin de DER no es un SHA de 40 hex');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'reservation-board', 'index.html')), 'no existe view/reservation-board/index.html');
-      const pagina = Deno.readTextFileSync(join(RAIZ, 'view', 'reservation-board', 'index.html'));
+      const pagina = readPage(join(RAIZ, 'view', 'reservation-board', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con el motor de DER');
       expect('la pagina pinta la agenda', pagina.includes('iswc-reservation-board'), 'no pinta la agenda');
       expect('la pagina enlaza la base de datos', pagina.includes("agenda.setAttribute('base', BASE)"), 'no pasa la base de datos');
-      const indice = Deno.readTextFileSync(join(RAIZ, 'view', 'index.html'));
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('el indice enlaza la pagina', indice.includes('reservation-board/'), 'el indice no enlaza la pagina');
       expect('la e2e existe', existsSync(join(RAIZ, 'agents', 'tests', 'e2e', 'reservation-board.test.ts')), 'no existe la e2e');
     },

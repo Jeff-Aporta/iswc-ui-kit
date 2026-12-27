@@ -30,6 +30,7 @@ import {
   usosDe,
 } from '../../../src/js/components/iswu/crm/utils/coupon-list.ts';
 import { ENTIDAD_CANJES, ENTIDAD_CUPONES } from '../../../src/js/components/iswu/crm/utils/cupones.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -202,9 +203,9 @@ export default definirPruebas([
       expect('las entidades del canje son las del modulo compartido', ENTIDAD_CANJES.plural === 'canje', `plural="${ENTIDAD_CANJES.plural}"`);
       expect('la entidad del cupon declara la vigencia y los usos', 'vigencia_desde' in ENTIDAD_CUPONES.schema.columns && 'max_usos' in ENTIDAD_CUPONES.schema.columns, 'faltan columnas');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'coupon-list', 'index.html')), 'falta view/coupon-list/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('la pagina de prueba esta en el indice', indice.includes('coupon-list/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'coupon-list', 'index.html'), 'utf8');
+      const pagina = readPage(join(RAIZ, 'view', 'coupon-list', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'cupon'") && pagina.includes("plural: 'canje'"), 'no declara las entidades');
       expect('la pagina siembra y lee en la misma base', pagina.includes("const BASE = 'iswc-demo-crm'") && pagina.includes('base="iswc-demo-crm"'), 'la pagina siembra y lee en bases distintas');

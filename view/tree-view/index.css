@@ -1,0 +1,5 @@
+body { background: var(--iswc-bg-page, var(--iswc-bg)); font-family: system-ui, sans-serif; margin: 0 auto; padding: 1.5em; max-inline-size: 60em; }
+h1 { font-size: 1.25em; }
+h2 { font-size: 1em; margin-block-start: 1.5em; }
+.nota { opacity: 0.75; font-size: 0.875em; }
+.registro { font-family: ui-monospace, monospace; font-size: 0.875em; opacity: 0.85; }

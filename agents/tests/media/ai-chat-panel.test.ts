@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -95,13 +96,13 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'ai-chat-panel', 'index.html')), 'no existe view/ai-chat-panel/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'ai-chat-panel', 'index.html'), 'utf8');
+      const pagina = readPage(join(RAIZ, 'view', 'ai-chat-panel', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con el motor de DER');
       expect('la pagina pinta el panel', pagina.includes('iswc-ai-chat-panel'), 'no pinta el componente');
       expect('la pagina siembra la conversacion', pagina.includes("clave: 'principal'"), 'no siembra la conversacion');
       expect('la pagina escucha la pregunta', pagina.includes("'iswc-ai-chat-question'"), 'no escucha la pregunta');
       expect('la pagina responde con el dato y la serie', pagina.includes('responder(') && pagina.includes('series'), 'no responde');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('el indice enlaza la pagina', indice.includes('ai-chat-panel/'), 'el indice no enlaza la pagina');
       expect('la e2e existe', existsSync(join(RAIZ, 'agents', 'tests', 'e2e', 'ai-chat-panel.test.ts')), 'no existe la e2e');
     },

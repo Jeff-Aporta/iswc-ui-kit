@@ -5,142 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prueba de iswc-tree-view · Kit de interfaz ISWC</title>
 <meta name="robots" content="noindex">
-<script src="../../dist/cdn/boot.js?v=ww0618"></script>
+<script src="../../dist/cdn/boot.js?v=zgkjb0"></script>
 <template data-iswc="precarga:inicio"></template>
-  <link rel="modulepreload" href="../../dist/cdn/js/base/pie.min.mjs?v=g1x73w">
-<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
-<meta name="iswc-precargado" content="89d097f1f3a326c3be5185c4f0fea00ad486df90">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-52BBUJO2.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-6I3EKH4F.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-7FKORVLD.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-ABB7QZ5I.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-AIJ24B4A.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-CLM3HEAJ.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-DAC5XCPL.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-DVCGMOMG.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-E76OLS6O.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-EEXMTPDR.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-II7SFFNL.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-MS6DEBT3.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-SCTVKTVS.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-SOU5K36Z.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-TEYX6QNK.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-UVJ5Q3TC.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-VNNEUB5D.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/_chunks/chunk-ZDW54QUG.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/app-init.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/attrs-basics.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/attrs.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/dom.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/iswc-element.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/iswc-form-chrome.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/iswc-form-control.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/iswc-reactive.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/localize.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/plantilla.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/position.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/media/icon.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/styles/palette-build.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/styles/palette-perfil.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/styles/palette-registry.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/lib/zod.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader-autoload.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader-plugin-externo.min.mjs">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/styles/palette-perfil.min.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-4JUNFSKH.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-BVGLIJEM.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-CYYX7IZE.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-DPVQTTMA.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-EIMQVMR5.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-GHZXRHJP.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-S6PPPFPZ.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-TDSQ7SNR.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WA2GDLCA.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WEPYUHUR.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-WOPP4JTD.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-YM7ZXRH4.mjs">
-<link rel="modulepreload" href="../../dist/cdn/_chunks/chunk-Z65JM6SL.mjs">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/palette-selector.min.mjs?v=n66eeg">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/feedback/theme-toggle.min.mjs?v=vpodu2">
-<link rel="modulepreload" href="../../dist/cdn/js/components/iswu/navigation/tree-view.min.mjs?v=h0n24o">
-<link rel="modulepreload" href="../../dist/cdn/js/kit-tags.min.mjs?v=cax90g">
-<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/is-base.min.css"></noscript>
-<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/palettes.min.css"></noscript>
-<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs"></script>
-<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=7xahjb"></script>
+<script type="importmap">{"imports":{"@jeff-aporta/iswc-base/":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/","zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/lib/zod.min.mjs","@der/navegador":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js"}}</script>
+<meta name="iswc-precargado" content="05eda8e3f00f94c94798c449da2f6b82c59a2c6b">
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="../../dist/cdn/iswuLoader.min.mjs?v=io6xf6"></script>
 <template data-iswc="precarga:fin"></template>
-<script type="module">
-  const L = globalThis.iswcLoader;
-  const listo = () => document.documentElement.setAttribute('data-app-ready', '');
-  const watchdog = setTimeout(listo, 6000);
-  try {
-    const { crearMotorNavegador } = await import('@der/navegador');
-    const ENTIDADES = [{
-      plural: 'nodos',
-      singular: 'nodo',
-      schema: {
-        columns: {
-          id: { type: 'string', pk: true, length: 40 },
-          etiqueta: { type: 'string', length: 80 },
-          tipo: { type: 'string', length: 20 },
-          padre: { type: 'string', length: 40 },
-          orden: { type: 'int' },
-          estado: { type: 'string', length: 20 },
-        },
-      },
-    }];
-    const SEMILLA = [
-      { id: 'terraza', etiqueta: 'Terraza', tipo: 'sector', padre: null, orden: 0, estado: null },
-      { id: 'm1', etiqueta: 'Mesa 1', tipo: 'mesa', padre: 'terraza', orden: 0, estado: 'ocupada' },
-      { id: 'm2', etiqueta: 'Mesa 2', tipo: 'mesa', padre: 'terraza', orden: 1, estado: 'libre' },
-      { id: 'barra', etiqueta: 'Barra', tipo: 'sector', padre: null, orden: 1, estado: null },
-      { id: 'm4', etiqueta: 'Mesa 4', tipo: 'mesa', padre: 'barra', orden: 0, estado: 'libre' },
-      { id: 'balcon', etiqueta: 'Balcón', tipo: 'sector', padre: null, orden: 2, estado: null },
-      { id: 'salon', etiqueta: 'Salón', tipo: 'sector', padre: null, orden: 3, estado: null },
-      { id: 'm6', etiqueta: 'Mesa 6', tipo: 'mesa', padre: 'salon', orden: 0, estado: 'reservada' },
-    ];
-    const motor = crearMotorNavegador({ base: 'prueba-tree-view', entidades: ENTIDADES });
-    await motor.abrir();
-    const filas = await motor.listar('nodos');
-    if (!filas.length) for (const fila of SEMILLA) await motor.insertar('nodos', fila);
-    const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=cax90g');
-    await L.cargarDeclarativos();
-    await L.load(...KIT_TAGS, 'iswc-tree-view');
-    await L.observar();
-    const registro = document.getElementById('registro');
-    const anotar = (texto) => {
-      if (!registro) return;
-      registro.textContent = texto;
-    };
-    const arbol = document.getElementById('arbol');
-    arbol?.addEventListener('iswc-tree-view-move', (e) => {
-      const d = e.detail ?? {};
-      anotar(`movida: ${d.etiqueta} · ${d.from ?? 'raíz'} → ${d.to || 'raíz'} · estado: ${d.estado ?? 'sin estado'}`);
-    });
-    arbol?.addEventListener('iswc-tree-view-state', (e) => {
-      const d = e.detail ?? {};
-      anotar(`estado: ${d.etiqueta} · ${d.anterior ?? 'sin estado'} → ${d.estado ?? 'sin estado'}`);
-    });
-    window.__arbolListo = true;
-  } catch (error) {
-    console.error('[prueba tree-view]', error);
-  } finally {
-    clearTimeout(watchdog);
-    listo();
-  }</script>
-<style>
-  body { background: var(--iswc-bg-page, var(--iswc-bg)); font-family: system-ui, sans-serif; margin: 0 auto; padding: 1.5em; max-inline-size: 60em; }
-  h1 { font-size: 1.25em; }
-  h2 { font-size: 1em; margin-block-start: 1.5em; }
-  .nota { opacity: 0.75; font-size: 0.875em; }
-  .registro { font-family: ui-monospace, monospace; font-size: 0.875em; opacity: 0.85; }
-</style>
-  <template data-iswc="pie:estilo:inicio"></template>
-  <link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=35wcyw">
-  <template data-iswc="pie:estilo:fin"></template>
+<script type="module" src="./index.js?v=57deon"></script>
+<link rel="stylesheet" href="./index.css?v=4inftv">
+<link rel="stylesheet" href="../../dist/cdn/styles/pie.css?v=35wcyw">
 </head>
 <body>
   <h1>iswc-tree-view · arrastre de mesa entre sectores y estado por mesa</h1>
@@ -152,12 +26,7 @@
   <h2>Salón</h2>
   <iswc-tree-view id="arbol" base="prueba-tree-view" selection="single"></iswc-tree-view>
   <p class="registro" id="registro">—</p>
-  <template data-iswc="pie:inicio"></template>
-  <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">
-  <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>
-  <iswc-theme-toggle scope="root"></iswc-theme-toggle>
-  </footer>
-  <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=g1x73w"></script>
-  <template data-iswc="pie:fin"></template>
+  <iswu-page-footer class="iswc-pie"></iswu-page-footer>
+  <script type="module" src="../../dist/cdn/js/base/pie.min.mjs?v=v0coip"></script>
 </body>
 </html>

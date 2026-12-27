@@ -27,6 +27,7 @@ import {
   totalPagos,
 } from '../../../src/js/components/iswu/ventas/utils/order-void.ts';
 import { COLUMNAS_ANULACION, ENTIDADES_ANULACION } from '../../../src/js/components/iswu/ventas/utils/order-void-der.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -130,11 +131,11 @@ export default definirPruebas([
     correr({ expect }) {
       const pagina = join(RAIZ, 'view', 'order-void', 'index.html');
       expect('la pagina de prueba existe', existsSync(pagina), 'falta');
-      const html = Deno.readTextFileSync(pagina);
+      const html = readPage(pagina);
       expect('la pagina siembra la base con el motor de DER', html.includes('crearMotorNavegador'), 'no siembra');
       expect('la pagina declara las MISMAS entidades que el componente', html.includes("plural: 'anulacion_orden'"), 'declara otras entidades');
       expect('la pagina marca el listo', html.includes('orderVoidReady'), 'no marca el listo');
-      const indice = Deno.readTextFileSync(join(RAIZ, 'view', 'index.html'));
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('la pagina esta en el indice de prueba', indice.includes('order-void/'), 'no esta en el indice');
     },
   },

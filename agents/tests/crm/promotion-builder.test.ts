@@ -26,6 +26,7 @@ import {
   stepsReady,
   summaryOf,
 } from '../../../src/js/components/iswu/crm/utils/promotion-builder.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -164,9 +165,9 @@ export default definirPruebas([
       expect('la pieza REUSA el selector de audiencia del catalogo', fuente.includes("'iswc-segment-picker'"), 'no usa el iswc-segment-picker');
       expect('la pieza REUSA el campo de importe del catalogo', fuente.includes("'iswc-money-input'"), 'no usa el iswc-money-input');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'promotion-builder', 'index.html')), 'falta view/promotion-builder/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('la pagina de prueba esta en el indice', indice.includes('promotion-builder/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'promotion-builder', 'index.html'), 'utf8');
+      const pagina = readPage(join(RAIZ, 'view', 'promotion-builder', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'grupo_cliente'") && pagina.includes("plural: 'segmento'") && pagina.includes("plural: 'promocion'"), 'no declara las entidades');
     },

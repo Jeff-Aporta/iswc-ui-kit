@@ -9,12 +9,13 @@
 //   W-OPT-01  la LIB se construye con el conversor del kit (pineado por SHA de 40 hex), no con el suyo.
 //   W-OPT-02  el contrato de rendimiento del kit se cumple en lo publicado (0 incumplimientos).
 //   W-OPT-03  toda referencia al kit es por CDN con SHA de 40 hex (nada mutable: ni `@main`, ni `@latest`).
-//   W-OPT-04  cada página de la LIB lleva el bloque de precarga del kit (el cierre, sin cascadas).
+//   W-OPT-04  cada página de la LIB lleva el bloque del kit y su cierre va precargado desde `boot.js` (sin cascadas).
 //   W-OPT-05  una sola implementación: la LIB no tiene copia local de los helpers del kit.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { resumenContrato, verificarContratoRendimiento } from '@jeff-aporta/iswc-base/build/contrato-rendimiento.ts';
+import { leerPrecarga } from '@jeff-aporta/iswc-base/build/precarga-boot.ts';
 import { APP_TAGS } from '../../../src/js/kit-tags.ts';
 
 const RAIZ = Deno.cwd();
@@ -113,13 +114,15 @@ export default definirPruebas([
     correr({ expect }) {
       const sinMarcas: string[] = [];
       const sinPrecarga: string[] = [];
+      // El cierre de cada página vive en `boot.js`, no en su HTML.
+      const preload = leerPrecarga(readFileSync(join(RAIZ, 'dist', 'cdn', 'boot.js'), 'utf8'));
       for (const html of paginas()) {
         const texto = readFileSync(join(RAIZ, html), 'utf8');
         if (!texto.includes('<template data-iswc="precarga:inicio"></template>')) {
           sinMarcas.push(html);
           continue;
         }
-        if (!texto.includes('rel="modulepreload"')) sinPrecarga.push(html);
+        if (!/<script src="[^"]*dist\/cdn\/boot\.js/.test(texto) || !preload[html]?.modulos.length) sinPrecarga.push(html);
       }
       expect('ninguna página se queda sin el bloque de precarga', sinMarcas.length === 0, sinMarcas.slice(0, 5).join(' | '));
       expect('ninguna página se queda sin precargar el cierre', sinPrecarga.length === 0, sinPrecarga.slice(0, 5).join(' | '));

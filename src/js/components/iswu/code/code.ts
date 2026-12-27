@@ -120,7 +120,7 @@ class IswcCode extends IswcReactive {
   #booting: boolean = false;
   #markBound: boolean = false;
   #currentTip: string | null = null;
-  #onThemeChange: () => void = () => this.#syncThemeFromPage();
+  #onThemeChange: () => void = () => this.#syncTheme();
   #hideTipTimer: number = 0;
 
   constructor() {
@@ -151,10 +151,10 @@ class IswcCode extends IswcReactive {
       this.removeAttribute('lang');
     }
     upgradeProperties(this, PROP_UPGRADE);
-    this.#syncThemeFromPage();
+    this.#syncTheme();
     this.#syncLayoutDom();
     this.#syncAriaOnHost();
-    if (this.#themeConfig) applyThemeConfig(this, this.#themeConfig, this.#pageTheme());
+    if (this.#themeConfig) applyThemeConfig(this, this.#themeConfig, this.#surfaceTheme());
     document.addEventListener('iswc-theme-change', this.#onThemeChange);
     document.addEventListener('iswc-panda-change', this.#onThemeChange);
     if (!this.#booting) void this.#bootstrap();
@@ -197,7 +197,7 @@ class IswcCode extends IswcReactive {
         break;
       case 'theme-config':
         this.#themeConfig = parseThemeConfig(value);
-        applyThemeConfig(this, this.#themeConfig, this.#pageTheme());
+        applyThemeConfig(this, this.#themeConfig, this.#surfaceTheme());
         break;
       case 'theme':
         this.#applyNamedTheme(value);
@@ -300,7 +300,7 @@ class IswcCode extends IswcReactive {
   }
   set themeConfig(v: unknown) {
     this.#themeConfig = parseThemeConfig(v);
-    applyThemeConfig(this, this.#themeConfig, this.#pageTheme());
+    applyThemeConfig(this, this.#themeConfig, this.#surfaceTheme());
     if (this.#themeConfig) this.setAttribute('theme-config', JSON.stringify(this.#themeConfig));
     else this.removeAttribute('theme-config');
   }
@@ -397,19 +397,21 @@ class IswcCode extends IswcReactive {
 
   // —— private ——
 
-  #pageTheme(): 'light' | 'dark' {
-    const html = document.documentElement;
-    // Superficie efectiva: data-panda invierte el tema.
-    return (html.getAttribute('data-theme') === 'light') !== html.hasAttribute('data-panda') ? 'light' : 'dark';
+  /** El juego de la superficie donde está el bloque: su `color-scheme` calculado. Sin uno solo, el del documento. */
+  #surfaceTheme(): 'light' | 'dark' {
+    const scheme = getComputedStyle(this).colorScheme;
+    const light = /\blight\b/.test(scheme);
+    if (light !== /\bdark\b/.test(scheme)) return light ? 'light' : 'dark';
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
-  #syncThemeFromPage(): void {
+  #syncTheme(): void {
     if (this.#themeConfig) {
-      applyThemeConfig(this, this.#themeConfig, this.#pageTheme());
+      applyThemeConfig(this, this.#themeConfig, this.#surfaceTheme());
       return;
     }
     if (this.#applyNamedTheme(this.getAttribute('theme'))) return;
-    applyThemeConfig(this, null, this.#pageTheme());
+    applyThemeConfig(this, null, this.#surfaceTheme());
   }
 
   /** Presets cortos (`brand-mono`) sin volcar JSON en el DOM. */
@@ -418,7 +420,7 @@ class IswcCode extends IswcReactive {
     const id = String(name || '').trim().toLowerCase();
     if (id === 'brand-mono') {
       this.#themeConfig = brandMonoTheme();
-      applyThemeConfig(this, this.#themeConfig, this.#pageTheme());
+      applyThemeConfig(this, this.#themeConfig, this.#surfaceTheme());
       return true;
     }
     return false;
@@ -456,7 +458,7 @@ class IswcCode extends IswcReactive {
           if (doc.format) this.#formatConfig = normalizeFormatConfig(doc.format);
           if (doc.theme) {
             this.#themeConfig = doc.theme as CodeThemeConfig;
-            applyThemeConfig(this, this.#themeConfig, this.#pageTheme());
+            applyThemeConfig(this, this.#themeConfig, this.#surfaceTheme());
           }
           this.#pendingValue = doc.value;
           this.#marks = (doc.marks || [])
@@ -472,7 +474,7 @@ class IswcCode extends IswcReactive {
       const themeAttr = parseThemeConfig(this.getAttribute('theme-config'));
       if (themeAttr) {
         this.#themeConfig = themeAttr;
-        applyThemeConfig(this, themeAttr, this.#pageTheme());
+        applyThemeConfig(this, themeAttr, this.#surfaceTheme());
       } else {
         this.#applyNamedTheme(this.getAttribute('theme'));
       }

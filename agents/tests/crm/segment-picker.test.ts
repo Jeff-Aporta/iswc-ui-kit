@@ -24,6 +24,7 @@ import {
   normalizeSegments,
   selectionOf,
 } from '../../../src/js/components/iswu/crm/utils/segment-picker.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 
@@ -128,9 +129,9 @@ export default definirPruebas([
       expect('el motor de DER se pide por el alias del import map', fuente.includes("'@der/navegador'"), 'no pide el motor por el alias');
       expect('la pieza declara sus entidades', fuente.includes("plural: 'grupo_cliente'") && fuente.includes("plural: 'segmento'"), 'no declara las entidades');
       expect('la pagina de prueba existe', existsSync(join(RAIZ, 'view', 'segment-picker', 'index.html')), 'falta view/segment-picker/index.html');
-      const indice = readFileSync(join(RAIZ, 'view', 'index.html'), 'utf8');
+      const indice = readPage(join(RAIZ, 'view', 'index.html'));
       expect('la pagina de prueba esta en el indice', indice.includes('segment-picker/'), 'falta el enlace en view/index.html');
-      const pagina = readFileSync(join(RAIZ, 'view', 'segment-picker', 'index.html'), 'utf8');
+      const pagina = readPage(join(RAIZ, 'view', 'segment-picker', 'index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra los datos');
       expect('la pagina declara las mismas entidades', pagina.includes("plural: 'grupo_cliente'") && pagina.includes("plural: 'segmento'"), 'no declara las entidades');
     },

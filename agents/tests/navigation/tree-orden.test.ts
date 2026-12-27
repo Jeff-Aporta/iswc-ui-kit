@@ -10,6 +10,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 const leer = (ruta: string): Promise<string | null> => Deno.readTextFile(join(RAIZ, ruta)).catch(() => null);
@@ -69,11 +70,11 @@ export default definirPruebas([
     categoria: 'what',
     async correr({ expect }) {
       expect('la página de prueba existe', existsSync(join(RAIZ, 'view/tree/index.html')), 'falta view/tree/index.html');
-      const pagina = (await leer('view/tree/index.html')) ?? '';
+      const pagina = readPage(join(RAIZ, 'view/tree/index.html'));
       expect('la página siembra con el motor de DER', pagina.includes('@der/navegador'), 'la página no usa el motor de DER');
       expect('la página monta el árbol guardado', pagina.includes('store-key'), 'la página no monta el árbol con store-key');
       expect('la página está en el índice de prueba', existsSync(join(RAIZ, 'view/index.html')), 'falta view/index.html');
-      const indice = (await leer('view/index.html')) ?? '';
+      const indice = readPage(join(RAIZ, 'view/index.html'));
       expect('el índice enlaza la página del árbol', indice.includes('tree/'), 'el índice no enlaza la página del árbol');
       expect('el e2e existe', existsSync(join(RAIZ, 'agents/tests/e2e/tree-orden.test.ts')), 'falta el e2e del árbol');
     },

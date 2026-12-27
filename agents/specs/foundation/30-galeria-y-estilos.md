@@ -20,6 +20,9 @@ al pin (`deno task vendor:scss`).
   los paneles están compactados. Un enlace conserva el estado.
 - [W-GAL-03] La galería es el playground `view/demo/index.html` (dentro de `view/`, nunca en la raíz); la raíz `index.html` redirige allí conservando `?s=` y el ancla.
 - [W-GAL-04] Cada componente de la LIB tiene su ficha `iswc-preview/v1` en `view/demo/manifest.json` (con `?v=`).
+- [W-HC-02] Una página HTML del repo cabe en 40 líneas y no lleva `<style>`: el marcado largo va en `index.vista.js`, los
+  datos y el arranque en `index.js` y los estilos en `index.css`, a su lado. Las excepciones, con su motivo, en
+  `agents/tests/estructura/html-corto.test.ts`.
 - [W-EST-01] Los colores de la LIB salen de tokens `--iswc-*`; nunca hex literales.
 - [W-EST-02] La fuente se define en `:root` (`--iswc-font-sans`), nunca dentro de `[data-palette="…"]`.
 

@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  padding: 1.5em;
+  display: grid;
+  gap: 1.5em;
+  background: var(--iswc-bg-page, var(--iswc-bg));
+  color: var(--iswc-text, #e2e8f0);
+  font-family: var(--iswc-sans, system-ui, sans-serif);
+}
+h1 { font-size: 1.25em; margin: 0; }
+h2 { font-size: 1em; margin: 0 0 .5em; }
+section { border: .0625em solid var(--iswc-border, rgba(255,255,255,.12)); border-radius: .5em; padding: 1em; }
+.fila { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: start; }
+ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+#error { color: var(--iswc-danger-text); }

@@ -10,8 +10,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/build/asset-url.ts';
-import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/build/hash.ts';
+import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/build/asset-url.ts';
+import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/build/hash.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // El CDN va DIRECTO: el proxy del entorno (HTTP_PROXY) no puede tunelizar el CDN del kit y el
@@ -19,7 +19,7 @@ import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, 
 // que el runner de e2e.
 if (!Deno.env.get('no_proxy')?.includes('*')) Deno.env.set('no_proxy', '*');
 if (!Deno.env.get('NO_PROXY')?.includes('*')) Deno.env.set('NO_PROXY', '*');
-const { construirApp, vigilarApp } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/build/construir-app.ts');
+const { construirApp, vigilarApp } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/build/construir-app.ts');
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
 const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.ts`;
@@ -51,11 +51,8 @@ const CAPAS_2 = ['core/loader-autoload.min.mjs', 'core/loader-plugin-externo.min
 // El pie de las páginas: la paleta y el modo. Son los componentes del kit (nada propio) y el build
 // lo inyecta IGUAL en todas las páginas (`view/**`, el playground `view/demo/**` incluido): una sola implementación.
 const PIE_TAGS = ['iswc-palette-selector', 'iswc-theme-toggle'];
-// Las marcas del bloque inyectado (con el comentario entero: el build las sustituye exactas).
-const MARCA_PIE_ESTILO = '<template data-iswc="pie:estilo:inicio"></template>';
-const MARCA_PIE_ESTILO_FIN = '<template data-iswc="pie:estilo:fin"></template>';
-const MARCA_PIE = '<template data-iswc="pie:inicio"></template>';
-const MARCA_PIE_FIN = '<template data-iswc="pie:fin"></template>';
+/** El modulo que define la etiqueta del pie. */
+const MODULO_PIE = 'src/js/base/pie.ts';
 
 const opts = {
   raiz,
@@ -192,7 +189,7 @@ const opts = {
 };
 
 // Cada página precarga también los dos controles del pie (la paleta y el modo).
-const opciones = { ...opts, html: opts.html.map((p) => ({ ...p, app: [...p.app, ...PIE_TAGS] })) };
+const opciones = { ...opts, html: opts.html.map((p) => ({ ...p, app: [...p.app, ...PIE_TAGS, MODULO_PIE] })) };
 
 /** Los sellos (`?v=`) que el build puso a los ficheros publicados (`dist/cdn/asset-hashes.json`). */
 function sellos(): Record<string, string> {
@@ -213,52 +210,20 @@ function sello(rel: string): string {
 }
 
 /**
- * Sustituye el bloque entre dos marcas (o lo inserta antes del ancla si no está). El bloque va con
- * la MISMA sangría que tenía (el build del kit reindenta el HTML: si no, la sangría crece sola).
- */
-function bloqueEntre(html: string, inicio: string, fin: string, nuevo: string, ancla: string): string {
-  const a = html.indexOf(inicio);
-  const b = html.indexOf(fin);
-  if (a !== -1 && b !== -1 && b > a) {
-    const linea = html.lastIndexOf('\n', a) + 1;
-    const finLinea = html.indexOf('\n', b + fin.length);
-    const sangria = /^[ \t]*/.exec(html.slice(linea, a))?.[0] ?? '  ';
-    const bloque = nuevo.split('\n').map((l) => (l.trim() ? sangria + l.trim() : l)).join('\n');
-    return html.slice(0, linea) + bloque + (finLinea === -1 ? '' : html.slice(finLinea));
-  }
-  const i = html.indexOf(ancla);
-  if (i === -1) return `${html}\n${nuevo}\n`;
-  return `${html.slice(0, i)}${nuevo}\n${html.slice(i)}`;
-}
-
-/**
- * El pie de las páginas: un `<footer>` con el selector de paleta y el interruptor de modo (los
- * componentes del kit) en TODAS las páginas de la LIB. El marcado es UNO: lo pone el build, no se
- * escribe a mano en cada página (si naciera una vista nueva, su pie viene puesto).
+ * El pie de las páginas: `<iswu-page-footer>` (la paleta y el modo) en TODAS las páginas de la LIB. Lo pone el build:
+ * si naciera una vista nueva, su pie viene puesto. La etiqueta y sus controles viven en `src/js/base/pie.ts`.
  */
 function pieEnPaginas(paginas: string[]): void {
   for (const pagina of paginas) {
     const ruta = join(raiz, pagina);
     if (!existsSync(ruta)) continue;
-    const sub = '../'.repeat(pagina.split('/').length - 1) || './';
-    const estilo = [
-      `  ${MARCA_PIE_ESTILO}`,
-      `  <link rel="stylesheet" href="${sub}dist/cdn/styles/pie.css${sello('styles/pie.css')}">`,
-      `  ${MARCA_PIE_ESTILO_FIN}`,
-    ].join('\n');
-    const pie = [
-      `  ${MARCA_PIE}`,
-      '  <footer class="iswc-pie" data-iswc-pie aria-label="Paleta y modo de la página">',
-      '    <iswc-palette-selector scope="root" aria-label="Elegir paleta"></iswc-palette-selector>',
-      '    <iswc-theme-toggle scope="root"></iswc-theme-toggle>',
-      '  </footer>',
-      `  <script type="module" src="${sub}dist/cdn/js/base/pie.min.mjs${sello('js/base/pie.min.mjs')}"></script>`,
-      `  ${MARCA_PIE_FIN}`,
-    ].join('\n');
     const html = readFileSync(ruta, 'utf8');
-    const conEstilo = bloqueEntre(html, MARCA_PIE_ESTILO, MARCA_PIE_ESTILO_FIN, estilo, '</head>');
-    const conPie = bloqueEntre(conEstilo, MARCA_PIE, MARCA_PIE_FIN, pie, '</body>');
-    if (conPie !== html) writeFileSync(ruta, conPie);
+    const cdn = `${'../'.repeat(pagina.split('/').length - 1) || './'}dist/cdn/`;
+    const hoja = `<link rel="stylesheet" href="${cdn}styles/pie.css${sello('styles/pie.css')}">\n`;
+    const pie = `  <iswu-page-footer class="iswc-pie"></iswu-page-footer>\n  <script type="module" src="${cdn}js/base/pie.min.mjs${sello('js/base/pie.min.mjs')}"></script>\n`;
+    const limpio = html.replace(/[ \t]*<link[^>]*styles\/pie\.css[^>]*>\n/, '').replace(/[ \t]*<iswu-page-footer[^>]*><\/iswu-page-footer>\n/, '').replace(/[ \t]*<script[^>]*js\/base\/pie\.min\.mjs[^>]*><\/script>\n/, '');
+    const nuevo = limpio.replace('</head>', `${hoja}</head>`).replace('</body>', `${pie}</body>`);
+    if (nuevo !== html) writeFileSync(ruta, nuevo);
   }
 }
 
@@ -356,23 +321,6 @@ function zodPorUrlAbsoluta(): void {
  * la misma fuente que usa el loader.
  */
 function limpiarPrecargasYSellar(): void {
-  const MARCA_INICIO = '<template data-iswc="precarga:inicio"></template>';
-  const MARCA_FIN = '<template data-iswc="precarga:fin"></template>';
-  /** Los modulos que la pagina carga con `<script>` FUERA del bloque de precarga llegan tarde (un nivel de red de
-   *  mas): se precargan desde el bloque. El bloque lo escribe el conversor del kit; aqui solo se le anaden las
-   *  precargas que faltan (el pie de las paginas, por ejemplo). */
-  function precargarTarde(html: string): string {
-    const i = html.indexOf(MARCA_INICIO);
-    const j = html.indexOf(MARCA_FIN);
-    if (i < 0 || j <= i) return html;
-    const bloque = html.slice(i, j);
-    const fuera = html.slice(0, i) + html.slice(j);
-    const scripts = [...fuera.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map((m) => m[1] ?? '');
-    const nuevos = scripts.filter((src) => src && !bloque.includes(src));
-    if (!nuevos.length) return html;
-    const lineas = nuevos.map((src) => `  <link rel="modulepreload" href="${src}">`).join('\n');
-    return `${html.slice(0, i + MARCA_INICIO.length)}\n${lineas}${html.slice(i + MARCA_INICIO.length)}`;
-  }
   const hashes = JSON.parse(readFileSync(join(raiz, 'dist', 'cdn', 'asset-hashes.json'), 'utf8')) as {
     files?: Record<string, string>;
   };
@@ -390,8 +338,7 @@ function limpiarPrecargasYSellar(): void {
       return '';
     });
     // 2. sella (`?v=`) lo que quede apuntando a lo publicado y sin sello.
-    const conPreload = precargarTarde(sinPrecargas);
-    const sellado = conPreload.replace(/(\s(?:href|src)\s*=\s*["'])([^"']+)(["'])/g, (todo, antesUrl: string, url: string, cierre: string) => {
+    const sellado = sinPrecargas.replace(/(\s(?:href|src)\s*=\s*["'])([^"']+)(["'])/g, (todo, antesUrl: string, url: string, cierre: string) => {
       if (!url.includes('dist/cdn/') || url.includes('?')) return todo;
       const hash = lookupHash(archivos, url);
       if (!hash) return todo;
@@ -431,7 +378,7 @@ function baseDeIconos(): void {
     if (datos.hashes) datos.hashes[nombre] = hash;
     writeFileSync(plugin, `${JSON.stringify(datos)}\n`);
   }
-  // El `?v=` del registrador en las páginas: la huella nueva, para que el navegador pida el registrador corregido.
+  // El `?v=` del registrador en las páginas y sus guiones: la huella nueva, para que el navegador pida el registrador corregido.
   const sello = new RegExp(`(${nombre.replace(/\./g, '\\.')}\\?v=)[0-9a-z]+`, 'g');
   const paginas: string[] = [];
   const recorrer = (dir: string): void => {
@@ -439,7 +386,7 @@ function baseDeIconos(): void {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
       if (e.isDirectory()) recorrer(p);
-      else if (e.name.endsWith('.html')) paginas.push(p);
+      else if (/\.(html|js)$/.test(e.name)) paginas.push(p);
     }
   };
   recorrer(join(raiz, 'view'));

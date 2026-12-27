@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { APP_TAGS, RUTAS } from '../../../src/js/kit-tags.ts';
+import { readPage } from '../read-page.ts';
 
 const RAIZ = Deno.cwd();
 const BASE = join(RAIZ, 'src', 'js', 'components', 'iswu', 'forms');
@@ -74,7 +75,7 @@ export default definirPruebas([
       const alias = denoJson().imports?.['@der/navegador'] ?? '';
       expect('deno.json declara el alias @der/navegador', !!alias, 'falta el alias');
       expect('el alias va por CDN con SHA de 40 hex', /cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/DER@[0-9a-f]{40}\//.test(alias), `alias: ${alias}`);
-      const pagina = leer('view/btn-ref/index.html');
+      const pagina = readPage(join(RAIZ, 'view/btn-ref/index.html'));
       expect('la pagina siembra con el motor de DER', pagina.includes("import('@der/navegador')"), 'no siembra con DER');
     },
   },
@@ -83,10 +84,10 @@ export default definirPruebas([
     categoria: 'what',
     correr({ expect }) {
       expect('la pagina existe', existsSync(join(RAIZ, 'view', 'btn-ref', 'index.html')), 'falta view/btn-ref/index.html');
-      const pagina = leer('view/btn-ref/index.html');
+      const pagina = readPage(join(RAIZ, 'view/btn-ref/index.html'));
       expect('la pagina trae el componente', pagina.includes('<iswc-btn-ref'), 'no lo usa');
       expect('la pagina siembra datos', pagina.includes('motor.insertar'), 'no siembra datos');
-      expect('la pagina esta enlazada en el indice de prueba', leer('view/index.html').includes('btn-ref/'), 'view/index.html no la enlaza');
+      expect('la pagina esta enlazada en el indice de prueba', readPage(join(RAIZ, 'view/index.html')).includes('btn-ref/'), 'view/index.html no la enlaza');
       expect('el README la lista', leer('README.md').includes('view/btn-ref/'), 'README.md no la enlaza');
     },
   },
