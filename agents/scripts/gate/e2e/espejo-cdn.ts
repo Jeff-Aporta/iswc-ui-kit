@@ -102,7 +102,7 @@ export async function prepararEspejo(): Promise<Espejo | null> {
   Deno.mkdirSync(join(dir, 'tmp'), { recursive: true });
   const extraer = async (repo: string, sha: string, prefijo: string, rutas: string[]): Promise<string | null> => {
     const destino = join(dir, prefijo);
-    if (!existsSync(join(destino, 'dist', 'cdn')) && rutas.includes('dist/cdn')) {
+    if (!existsSync(join(destino, 'dist', 'cdn'))) {
       const tar = join(dir, 'tmp', `${prefijo}.tar`);
       const archivar = await new Deno.Command('git', {
         args: ['-C', repo, 'archive', '--format=tar', `--prefix=${prefijo}/`, sha, ...rutas],
@@ -129,7 +129,8 @@ export async function prepararEspejo(): Promise<Espejo | null> {
   for (let vuelta = 0; vuelta < 4; vuelta++) {
     for (const sha of [...shasKit]) {
       if (!repoConSha(CANDIDATOS_KIT, sha)) continue;
-      const destino = await extraer(kitRepo, sha, `kit-${sha}`, ['dist/cdn']);
+      // Todo lo publicado: los demos piden tambien `dist/scripts` y `dist/assets`.
+      const destino = await extraer(kitRepo, sha, `kit-dist-${sha}`, ['dist']);
       if (!destino) continue;
       if (!bases.some((b) => b.repo === 'is-webcomponents' && b.sha === sha)) {
         bases.push({ owner: 'Jeff-Aporta', repo: 'is-webcomponents', sha, dir: destino });
@@ -207,7 +208,7 @@ export function ficheroDelEspejo(espejo: Espejo, ruta: string): string | null {
     if (!resto.startsWith(prefijo)) continue;
     const dentro = resto.slice(prefijo.length);
     const fichero = join(base.dir, dentro);
-    if (existsSync(fichero) && statSync(fichero).isFile) return fichero;
+    if (existsSync(fichero) && statSync(fichero).isFile()) return fichero;
   }
   return null;
 }
@@ -289,8 +290,9 @@ export function servirParaLasPruebas(espejo: Espejo | null, raiz: string): (req:
       // Todo fichero de texto de la app (el HTML y los modulos construidos) lleva URLs del CDN:
       // se reescriben al espejo local (si no, el navegador sale a internet).
       try {
-        const archivo = join(raizReal, decodeURIComponent(url.pathname));
-        if (existsSync(archivo) && statSync(archivo).isFile && /\.(html|mjs|js|css|json)$/.test(archivo)) {
+        // Una carpeta es su `index.html`: sin esto saldria sin reescribir y la pagina cargaria dos nucleos.
+        const archivo = join(raizReal, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
+        if (existsSync(archivo) && /\.(html|mjs|js|css|json)$/.test(archivo)) {
           const texto = reescribirCdn(await Deno.readTextFile(archivo));
           const cabeceras = { 'content-type': tipoDe(archivo), 'access-control-allow-origin': '*' };
           return new Response(texto, { headers: cabeceras });
