@@ -1,7 +1,7 @@
 // @contexto INDICE.md · agents/specs/foundation/20-componentes-y-vistas.md
-import { porTrozos, ColaDiferida } from '../../dist/cdn/js/rendimiento/carga-diferida.min.mjs?v=rfpkrj';
-import { atributosImagen, aplicarImagen, srcsetDe } from '../../dist/cdn/js/rendimiento/imagen-perezosa.min.mjs?v=egezhc';
-import { importarEnReposo } from '../../dist/cdn/js/rendimiento/bundle.min.mjs?v=zkiox0';
+import { porTrozos, ColaDiferida } from '../../dist/cdn/js/rendimiento/carga-diferida.min.mjs?v=6uaogm';
+import { atributosImagen, aplicarImagen, srcsetDe } from '../../dist/cdn/js/rendimiento/imagen-perezosa.min.mjs?v=5vxafs';
+import { importarEnReposo } from '../../dist/cdn/js/rendimiento/bundle.min.mjs?v=6mtjhw';
 const listo = () => document.documentElement.setAttribute('data-app-ready', '');
 const watchdog = setTimeout(listo, 8000);
 const registrar = (texto) => {
@@ -58,7 +58,7 @@ try {
   document.getElementById('srcset').textContent = srcsetDe('img/foto.webp');
   registrar('Seis imágenes: la primera es la del LCP (eager, fetchpriority=high)');
   await cola.agregar(async () => {
-    const modulo = await importarEnReposo(() => import('../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=yyuxc2'));
+    const modulo = await importarEnReposo(() => import('../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=ejdlcu'));
     document.getElementById('reposo').textContent = modulo ? 'módulo cargado en reposo' : 'módulo vacío';
     registrar('El módulo de la figura se importó en un rato libre del hilo');
   }, 'reposo');

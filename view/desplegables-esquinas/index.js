@@ -3,7 +3,7 @@ const L = globalThis.iswcLoader;
 const listo = () => document.documentElement.setAttribute('data-app-ready', '');
 const watchdog = setTimeout(listo, 6000);
 try {
-  const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=cax90g');
+  const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=p32riw');
   await L.cargarDeclarativos();
   await L.load(...KIT_TAGS, 'iswc-button', 'iswc-select', 'iswc-dropdown', 'iswc-tooltip', 'iswc-popover');
   await L.observar();
