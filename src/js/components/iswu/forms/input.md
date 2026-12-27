@@ -69,6 +69,9 @@ import './input.js';
 | `error` | boolean | Fuente define default/restricción. |
 | `error-text` | string/según contrato | Fuente define default/restricción. |
 | `show-count` | boolean | Fuente define default/restricción. |
+| `draft` | string | Clave del borrador. Vacío (por defecto) no guarda nada. |
+| `draft-area` | `session` / `local` | Dónde vive. Default `session`: se va con la pestaña. |
+| `draft-ttl` | número (minutos) | Cuánto dura desde la última tecla. Default 1440 (un día). |
 | `prefix` | string/según contrato | Fuente define default/restricción. |
 | `suffix` | string/según contrato | Fuente define default/restricción. |
 | `label-placement` | `top` / `start` / `float` | Default `top`. `float` = etiqueta flotante estilo ISP. |
@@ -258,6 +261,19 @@ Documentación de cabecera preservada desde fuente:
 >
 > Web OTP: si `autocomplete` es `one-time-code` u `otp`, `navigator.credentials.get({ otp })`
 > rellena `value` y emite `iswc-otp`. El SMS debe incluir el origen (HTTPS).
+
+### Borrador
+
+Para los formularios que se cierran sin querer. Apagado por defecto: lo pide quien usa el campo, con una clave propia.
+
+```html
+<iswc-input draft="pedido:42:nota" draft-ttl="60"></iswc-input>
+```
+
+- Se guarda en cada cambio del usuario y vuelve al montar el campo (avisa con `iswc-draft-restore`).
+- Si el campo sigue montado y el formulario se vuelve a abrir: `campo.restoreDraft()`; dice si había algo.
+- Al aplicar o enviar: `campo.clearDraft()`. Vaciar el campo o reiniciar el formulario también lo borra.
+- Una contraseña no se guarda nunca.
 
 ## Dependencias y componentes relacionados
 
