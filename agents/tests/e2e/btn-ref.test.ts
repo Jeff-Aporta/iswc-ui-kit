@@ -59,7 +59,7 @@ export default definirPruebas([
     async correr({ expect }) {
       const pag = pagina!;
       await pag.locator('#br input').fill('Cliente Nuevo');
-      await esperarResultados(pag, 'br');
+      await pag.locator('#br .create').first().waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
       const hayAlta = await pag.locator('#br .create').count();
       expect('ofrece el alta rapida', hayAlta > 0, 'no aparecio la fila de alta rapida');
       await pag.locator('#br .create').first().click();
@@ -82,6 +82,30 @@ export default definirPruebas([
       await pag.waitForTimeout(300);
       const abierto = await pag.locator('#br-lectura').getAttribute('aria-expanded');
       expect('el de solo lectura no abre', abierto !== 'true', `aria-expanded=${String(abierto)}`);
+    },
+  },
+  {
+    nombre: 'W-BTN-E2E-04 una busqueda anterior que termina tarde no pisa a la ultima',
+    categoria: 'what',
+    timeoutMs: 90000,
+    async correr({ expect }) {
+      const pag = pagina!;
+      await pag.locator('#br').evaluate((el) => {
+        const campo = el as HTMLElement & { motor: unknown; value: string; open: boolean };
+        campo.open = false;
+        let pedidas = 0;
+        campo.motor = {
+          // La primera (la que se pide al abrir) tarda y falla; las demas contestan enseguida.
+          consultar: () => pedidas++ ? Promise.resolve([]) : new Promise((_ok, falla) => setTimeout(() => falla(new Error('tarde')), 1200)),
+          obtener: () => Promise.resolve(null),
+        };
+        campo.value = '';
+      });
+      await pag.locator('#br input').blur();
+      await pag.locator('#br input').fill('Cliente Tardio');
+      await pag.locator('#br .create').first().waitFor({ state: 'attached', timeout: 15000 });
+      await pag.waitForTimeout(1500);
+      expect('sigue ofreciendo el alta', await pag.locator('#br .create').count() === 1, (await pag.locator('#br .create').allTextContents()).join(' | ') || 'la busqueda vieja borro la fila');
     },
   },
 ], {

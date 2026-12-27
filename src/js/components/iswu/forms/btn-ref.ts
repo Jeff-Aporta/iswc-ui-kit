@@ -105,6 +105,8 @@ import type {
     #activeIndex = -1;
     #query = '';
     #buscando = false;
+    /** El turno de la ultima busqueda pedida. */
+    #turno = 0;
     #error = '';
     #timer = 0;
     #creando = false;
@@ -339,8 +341,10 @@ import type {
 
     /** Busca por texto en la entidad y pinta los resultados. */
     async #buscar(texto: string): Promise<void> {
+      const turno = ++this.#turno;
       const entidad = this.#entidad();
       const motor = await this.#motor();
+      if (turno !== this.#turno) return;
       if (!entidad || !motor) {
         this.#resultados = [];
         this.#error = this.t('sinFuente');
@@ -355,13 +359,18 @@ import type {
       const where = limpio && columnas.length
         ? { $or: columnas.map((columna) => ({ [columna]: { contains: limpio } })) }
         : undefined;
+      let filas: BtnRefRegistro[] = [];
+      let error = '';
       try {
-        const filas = await motor.consultar(entidad, { where, pageSize: 20 });
-        this.#resultados = Array.isArray(filas) ? filas : [];
+        const leidas = await motor.consultar(entidad, { where, pageSize: 20 });
+        if (Array.isArray(leidas)) filas = leidas;
       } catch {
-        this.#resultados = [];
-        this.#error = this.t('errorBusqueda');
+        error = this.t('errorBusqueda');
       }
+      // Solo pinta la ultima busqueda: una anterior que termina tarde no pisa lo que se esta viendo.
+      if (turno !== this.#turno) return;
+      this.#resultados = filas;
+      this.#error = error;
       this.#buscando = false;
       this.#activeIndex = this.#resultados.length ? 0 : -1;
       this.#render();
