@@ -61,6 +61,7 @@ Los nodos se declaran como hijos (`<iswc-tree-item>`) y la pieza los pinta dentr
 | `nodos` | `Nodo[]` (lectura) | — | Los nodos del modelo en memoria. |
 | `estadoDe(id)` | método | — | El estado de un nodo (`null` si no tiene). |
 | `setEstado(id, estado)` | método | — | Cambia el estado de un nodo y lo guarda. |
+| `whenSaved()` | método | — | Promesa que se cumple cuando la jerarquía y los estados ya están escritos en la base. |
 
 ### Atributos de los nodos (`<iswc-tree-item>`)
 

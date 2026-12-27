@@ -39,6 +39,11 @@ function estado(): Promise<Record<string, { padre: string | null; estado: string
   });
 }
 
+/** Espera a que el componente diga que ya escribio todo en la base (nunca un tiempo fijo: con la maquina cargada se queda corto). */
+async function waitUntilSaved(): Promise<void> {
+  await pagina!.evaluate(() => (document.querySelector('iswc-tree-view') as HTMLElement & { whenSaved(): Promise<void> }).whenSaved());
+}
+
 /** Espera a que el arbol este pintado. */
 async function esperarArbol(): Promise<void> {
   await pagina!.waitForFunction(() => document.documentElement.hasAttribute('data-app-ready'), null, { timeout: 20_000 });
@@ -74,7 +79,7 @@ export default definirPruebas([
     nombre: 'W-TV-02 la base de datos del navegador recuerda el cambio',
     categoria: 'what',
     async correr({ expect }) {
-      await pagina!.waitForTimeout(500);
+      await waitUntilSaved();
       await pagina!.reload({ waitUntil: 'load' });
       await esperarArbol();
       // El arbol nace del HTML del autor y el motor pinta lo guardado un poco despues: se espera a que lo guardado llegue.
@@ -94,8 +99,8 @@ export default definirPruebas([
     pagina = await contexto.newPage();
     await pagina.goto(PAGINA, { waitUntil: 'load' });
     await esperarArbol();
-    // El motor guarda el arbol del autor tras pintarlo: se espera a que termine antes de arrastrar (si no, ese guardado pisa el arrastre).
-    await pagina.waitForTimeout(2500);
+    // El motor guarda el arbol del autor al arrancar: se espera a que termine antes de arrastrar.
+    await waitUntilSaved();
   },
   despues: async () => {
     await navegador?.close().catch(() => {});

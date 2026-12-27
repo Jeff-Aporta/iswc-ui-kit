@@ -35,6 +35,9 @@ import { type TreeViewEventos } from './schemas.ts';
  *   iswc-tree-view-move   detail: { id, etiqueta, from, to, estado } — el nodo cambió de rama.
  *   iswc-tree-view-state  detail: { id, etiqueta, estado, anterior } — cambió el estado del nodo.
  *
+ * Métodos
+ *   whenSaved()  se cumple cuando la jerarquía y los estados ya están escritos en la base.
+ *
  * CSS Parts
  *   iswc-tree-view: ::part(base) ::part(tree)
  */
@@ -94,6 +97,8 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
     #etiquetas = new Map<string, string>();
     /** El padre de cada nodo (para saber de dónde a dónde se movió). */
     #padres = new Map<string, string | null>();
+    /** Lo que falta por escribir en la base (el arranque y los movimientos se guardan en segundo plano). */
+    #pendingSave: Promise<unknown> = Promise.resolve();
 
     constructor() {
       super();
@@ -105,7 +110,7 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
 
     override onConnected(): void {
       this.#arbol.setAttribute('selection', this.selection);
-      void this.#arrancar();
+      this.#track(this.#arrancar());
     }
 
     override onDisconnected(): void {
@@ -128,6 +133,20 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
       return this.#filas.get(id)?.estado ?? null;
     }
 
+    /** Se cumple cuando todo lo cambiado hasta ahora ya está escrito en la base (antes de recargar o de salir). */
+    async whenSaved(): Promise<void> {
+      let current: Promise<unknown>;
+      do {
+        current = this.#pendingSave;
+        await current;
+      } while (current !== this.#pendingSave);
+    }
+
+    /** Apunta un guardado en curso: `whenSaved` lo espera. */
+    #track(task: Promise<unknown>): void {
+      this.#pendingSave = Promise.allSettled([this.#pendingSave, task]);
+    }
+
     /** Cambia el estado de un nodo y lo guarda (viaja con el nodo cuando se mueve). */
     async setEstado(id: string, estado: string | null): Promise<void> {
       const fila = this.#filas.get(id);
@@ -137,7 +156,9 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
       fila.estado = estado;
       const item = this.#itemDe(id);
       if (item) this.#pintarEstado(item, estado);
-      await this.#guardar(fila);
+      const saving = this.#guardar(fila);
+      this.#track(saving);
+      await saving;
       emit(this, 'iswc-tree-view-state', { id, etiqueta: fila.etiqueta, estado, anterior });
     }
 
@@ -305,7 +326,7 @@ type Nodo = { id: string; etiqueta: string; tipo: string; padre: string | null; 
         if (!fila) continue;
         fila.padre = nodo.padre;
         fila.orden = nodo.orden;
-        void this.#guardar(fila);
+        this.#track(this.#guardar(fila));
       }
       for (const movido of movidos) {
         const fila = this.#filas.get(movido.id);
