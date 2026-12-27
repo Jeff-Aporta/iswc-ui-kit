@@ -122,7 +122,7 @@ export default definirPruebas([
           sinMarcas.push(html);
           continue;
         }
-        if (!/<script src="[^"]*dist\/cdn\/boot\.js/.test(texto) || !preload[html.replaceAll('\', '/')]?.modulos.length) sinPrecarga.push(html);
+        if (!/<script src="[^"]*dist\/cdn\/boot\.js/.test(texto) || !preload[html.replaceAll('\\', '/')]?.modulos.length) sinPrecarga.push(html);
       }
       expect('ninguna página se queda sin el bloque de precarga', sinMarcas.length === 0, sinMarcas.slice(0, 5).join(' | '));
       expect('ninguna página se queda sin precargar el cierre', sinPrecarga.length === 0, sinPrecarga.slice(0, 5).join(' | '));
