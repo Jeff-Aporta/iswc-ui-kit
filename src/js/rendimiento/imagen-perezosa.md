@@ -111,7 +111,7 @@ observarPerezosas(document, { margen: '200px' });
 - Marca como LCP una sola imagen por pantalla: si marcas varias, el navegador no sabe cuál priorizar y ninguna lo es.
 - No inventes anchos: usa `ANCHOS` (160, 320, 640) para que las variantes existan en disco.
 - La convención de nombres es el contrato entre este módulo y el generador: `foto.webp` → `foto-320.webp`.
-- Si cambias la convención, cambia a la vez `nombreVariante` en este módulo y `variante` en [`agents/scripts/rendimiento/thumbs.ts`](../../agents/scripts/rendimiento/thumbs.ts), o el `srcset` apuntará a archivos que no existen.
+- Si cambias la convención, cambia a la vez `nombreVariante` en este módulo y `variante` en `agents/scripts/rendimiento/thumbs.ts`, o el `srcset` apuntará a archivos que no existen.
 - `anchos: []` desactiva el `srcset`: úsalo cuando no hay miniaturas en disco y solo hay la original.
 - `sizes` debe describir el ancho real de la imagen en pantalla; sin `sizes` el navegador asume `100vw` y puede descargar la variante equivocada.
 - No amplíes la original: si el ancho pedido es mayor que la imagen, `ffmpeg` recorta el ancho a `min(iw, ancho)` y no deforma ni agranda.
@@ -136,6 +136,6 @@ El pin del kit base (`is-webcomponents`) que usa esta lib es aparte y vive en `d
 ## Verificación y dependencias
 
 - No depende de ningún otro módulo del kit: es código plano del navegador.
-- Comparte la convención de nombres de variantes con [`agents/scripts/rendimiento/thumbs.ts`](../../agents/scripts/rendimiento/thumbs.ts), que genera los archivos que este `srcset` referencia.
+- Comparte la convención de nombres de variantes con `agents/scripts/rendimiento/thumbs.ts`, que genera los archivos que este `srcset` referencia.
 - Se verifica comprobando que cada URL del `srcset` responde 200 y que la imagen del LCP pide su recurso antes que las demás.
 - Los enlaces internos de esta espina: [carga-diferida.md](carga-diferida.md) y [bundle.md](bundle.md).

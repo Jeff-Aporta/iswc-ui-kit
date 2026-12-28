@@ -40,7 +40,7 @@ import './date-input.js';
 
 ## API
 
-Wrapper de factory: hereda contrato completo de [`definePickerInput`](./utils/picker-element.js) y compone field/paneles importados. Cabecera de fuente enumera atributos, eventos y métodos efectivos; tablas siguientes muestran solo declaraciones locales.
+Wrapper de factory: hereda contrato completo de [`definePickerInput`](utils/picker-element.ts) y compone field/paneles importados. Cabecera de fuente enumera atributos, eventos y métodos efectivos; tablas siguientes muestran solo declaraciones locales.
 
 ### Atributos y propiedades
 
@@ -127,10 +127,8 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/picker-element.js`](./utils/picker-element.js)
-- [`./date-time-field.js`](./date-time-field.js)
-- [`./date-picker.js`](./date-picker.js)
-- [`./digital-clock.js`](./digital-clock.js)
+- [`../_shared/picker-element.js`](utils/picker-element.ts)
+- [`./date-picker.js`](date-picker.ts)
 
 Tags del módulo: `<iswc-date-time-input>`.
 
@@ -162,7 +160,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: ninguno expl
 
 ## Fuentes
 
-- [JavaScript](./date-time-input.ts)
-- [CSS](./date-time-input.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./date-time-input.json)

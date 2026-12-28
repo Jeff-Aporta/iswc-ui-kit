@@ -151,9 +151,7 @@ Cambiar `level` reemplaza únicamente el `<hN>` dentro del shadow root; los
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/element-base.js`](../_shared/element-base.js)
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`text.md`](text.md)
+- `text.md`
 
 Tags del módulo: `<iswc-heading>`.
 
@@ -187,7 +185,7 @@ tamaño.
 
 - [JavaScript](./heading.ts)
 - [CSS](./heading.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./heading.json)
 
 ## Variantes

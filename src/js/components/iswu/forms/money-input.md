@@ -162,7 +162,7 @@ El campo es form-associated: entra en el `FormData` con su `name` y entrega el i
 
 - [`<iswc-input>`](./input.md) — el campo de texto que sostiene este componente.
 - [`<iswc-select>`](./select.md) — para elegir la moneda.
-- [`<iswc-data-grid>`](../data-grid.md) — para listas de precios y totales.
+- `<iswc-data-grid>` (plugin de datos del kit) — para listas de precios y totales.
 
 ## Accesibilidad
 

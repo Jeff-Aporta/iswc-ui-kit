@@ -166,7 +166,7 @@ import './kds-board.js';
 - `<iswc-ticket-preview>` — el papel de la comanda (lo que ve el comensal).
 - `<iswc-tag>` — la etiqueta del canal de la comanda.
 - `<iswc-empty-state>` — el aviso de cocina sin comandas.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

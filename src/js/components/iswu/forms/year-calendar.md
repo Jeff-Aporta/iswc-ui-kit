@@ -146,7 +146,6 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-year-calendar>`.
 
@@ -180,5 +179,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-checke
 
 - [JavaScript](./year-calendar.ts)
 - [CSS](./year-calendar.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./year-calendar.json)

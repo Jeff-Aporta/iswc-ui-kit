@@ -171,7 +171,7 @@ El componente NO es un control de formulario: el conteo se guarda en la base de 
 - `<iswc-input>` — el campo de la justificación (se reusa).
 - `iswc-money-input` — el campo de importe del catálogo (para el dinero que no se cuenta por denominación).
 - `<iswc-status-pill>` — la pastilla de estado (cuadra / hay diferencia / cerrado).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -40,7 +40,7 @@ import './time-field.js';
 
 ## API
 
-Wrapper de factory: hereda contrato completo de [`defineDateField`](./utils/date-field-element.js). Cabecera de fuente enumera atributos, slots y eventos efectivos; tablas siguientes muestran solo declaraciones locales del wrapper.
+Wrapper de factory: hereda contrato completo de [`defineDateField`](utils/date-field-element.ts). Cabecera de fuente enumera atributos, slots y eventos efectivos; tablas siguientes muestran solo declaraciones locales del wrapper.
 
 ### Atributos y propiedades
 
@@ -89,7 +89,7 @@ No expone.
 
 ### Custom states
 
-Hereda de la factory [`defineDateField`](./utils/date-field-element.js), que aplica los siguientes states en el host:
+Hereda de la factory [`defineDateField`](utils/date-field-element.ts), que aplica los siguientes states en el host:
 
 | Estado | Uso |
 | --- | --- |
@@ -128,7 +128,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/date-field-element.js`](./utils/date-field-element.js)
+- [`../_shared/date-field-element.js`](utils/date-field-element.ts)
 
 Tags del módulo: `<iswc-time-field>`.
 
@@ -162,5 +162,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: ninguno expl
 
 - [JavaScript](./time-field.ts)
 - [CSS](./time-field.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./time-field.json)

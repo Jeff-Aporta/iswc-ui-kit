@@ -163,11 +163,10 @@ DocumentaciÃ³n de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/position.js`](../../core/position.js)
-- [`./dropdown-item.js`](./dropdown-item.js)
-- [`../layout/divider.js`](../layout/divider.js)
-- [`../_shared/popup-dismiss.js`](../../core/position.js) â€” ciclo de escucha
+- [`../_shared/position.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/position.ts)
+- [`./dropdown-item.js`](dropdown-item.ts)
+- [`../layout/divider.js`](../layout/divider.ts)
+- [`../_shared/popup-dismiss.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/position.ts) â€” ciclo de escucha
   mientras el panel esta abierto (teclado, scroll), compartido con `iswc-context-menu`.
 
 Tags del mÃ³dulo: `<iswc-dropdown>`.
@@ -206,6 +205,5 @@ Preservar semÃ¡ntica, foco, teclado, labels y ARIA. ARIA detectado: `aria-hasp
 ## Fuentes
 
 - [JavaScript](./dropdown.ts)
-- [CSS](./dropdown.css)
-- [Ãndice de categorÃ­a](../../agents/specs/componentes.md)
+- [Ãndice de categorÃ­a](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./dropdown.json)

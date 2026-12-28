@@ -277,10 +277,8 @@ Para los formularios que se cierran sin querer. Apagado por defecto: lo pide qui
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/form-associated.js`](../../core/form-associated.js)
-- [`../_shared/web-otp.js`](./utils/input-tokens.js)
-- [`../media/icon.js`](../media/icon.js)
+- [`../_shared/web-otp.js`](utils/input-tokens.ts)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 
 Tags del módulo: `<iswc-input>`.
 
@@ -318,7 +316,7 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-descri
 
 - [JavaScript](./input.ts)
 - [CSS](./input.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./input.json)
 
 ## Tamaño

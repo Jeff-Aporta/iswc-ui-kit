@@ -16,7 +16,7 @@ Una herramienta de IA que corre en el navegador con `runonweb`, elegida por prop
 
 Con `panel`, el componente es el **botón de IA**: abre el panel de conversación y cada respuesta trae su gráfico (la serie de la respuesta, pintada en SVG con el motor de gráficas del kit).
 
-La UI es opcional: toda la lógica vive en `lib/ai/` y cualquier componente la usa sin este tag. Guía: [`src/ai/ai.md`](../../ai/ai.md).
+La UI es opcional: toda la lógica vive en `lib/ai/` y cualquier componente la usa sin este tag. Guía: [`src/ai/ai.md`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/ai/ai.md).
 
 ## Cuándo usarlo
 
@@ -210,4 +210,4 @@ El panel de conversación (la app contesta con su serie):
 
 ## Fuentes
 
-- [ai-tool.ts](./ai-tool.ts) · [ai-tool.scss](./ai-tool.scss) · [ai-tool.json](./ai-tool.json) · [ai.md](../../ai/ai.md)
+- [ai-tool.ts](./ai-tool.ts) · [ai-tool.scss](./ai-tool.scss) · [ai-tool.json](./ai-tool.json) · [ai.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/ai/ai.md)

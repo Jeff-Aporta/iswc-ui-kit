@@ -192,7 +192,6 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-button-group>`.
 
@@ -226,5 +225,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-presse
 
 - [JavaScript](./button-group.ts)
 - [CSS](./button-group.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./button-group.json)

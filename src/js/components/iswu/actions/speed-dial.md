@@ -211,12 +211,9 @@ reparto por layout nativo.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
-- [`../_shared/misc-utils.js`](../../core/dom.js)
-- [`../_shared/popup-dismiss.js`](../../core/position.js)
-- [`./check-icon-button.js`](./check-icon-button.js) — el trigger es un
+- [`../_shared/misc-utils.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/dom.ts)
+- [`../_shared/popup-dismiss.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/position.ts)
+- [`./check-icon-button.js`](check-icon-button.ts) — el trigger es un
   `<iswc-check-icon-button>` que alterna entre `icon` y `open-icon`.
 
 Tags del módulo: `<iswc-speed-dial>`, `<iswc-speed-dial-action>`.
@@ -260,5 +257,5 @@ acción (se rellena desde `label` o el texto del item).
 
 - [JavaScript](./speed-dial.ts)
 - [CSS](./speed-dial.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./speed-dial.json)

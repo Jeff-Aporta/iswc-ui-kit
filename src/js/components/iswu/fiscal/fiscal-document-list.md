@@ -168,7 +168,7 @@ import './fiscal-document-list.js';
 - `<iswc-fiscal-document-view>` — el documento suelto (al que lleva el evento de selección).
 - `<iswc-command-palette>` — la búsqueda rápida por folio.
 - `<iswc-data-grid>` — el listado tabular genérico con exportación.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -206,7 +206,6 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-tab-group>`, `<iswc-tab>`, `<iswc-tab-panel>`.
 
@@ -242,7 +241,7 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./tab-group.ts)
 - [CSS](./tab-group.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./tab-group.json)
 
 ## Estado en la URL (`state`, `history`)

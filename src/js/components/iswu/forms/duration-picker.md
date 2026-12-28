@@ -156,11 +156,7 @@ en un formulario, reflejar `value` en un campo oculto desde `iswc-change`.
 
 ## Dependencias y componentes relacionados
 
-- [`../actions/button.js`](../actions/button.js) — botones de incremento.
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
-- [`../_shared/element-base.js`](../_shared/element-base.js)
+- [`../actions/button.js`](../actions/button.ts) — botones de incremento.
 
 Tags del módulo: `<iswc-duration-picker>`.
 
@@ -205,5 +201,5 @@ separadores `:` son `aria-hidden`.
 
 - [JavaScript](./duration-picker.ts)
 - [CSS](./duration-picker.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./duration-picker.json)

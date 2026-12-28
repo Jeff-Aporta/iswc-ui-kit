@@ -209,8 +209,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/modal-base.js`](./utils/modal-base.js) — clase base con el ciclo
+- [`../_shared/modal-base.js`](utils/modal-base.ts) — clase base con el ciclo
   completo del modal (focus-trap, `Escape`, backdrop light-dismiss, restore de foco,
   `data-*="close"`, eventos). Aquí sólo queda el chrome y las animaciones.
 
@@ -254,5 +253,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `role="dialo
 
 - [JavaScript](./drawer.ts)
 - [CSS](./drawer.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./drawer.json)

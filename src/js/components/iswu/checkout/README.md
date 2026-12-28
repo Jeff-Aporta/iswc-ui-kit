@@ -25,5 +25,5 @@ Cobro: la hoja de cobro (la forma de pago, el descuento, la propina y el resumen
 
 ## Documentos relacionados
 
-- [INDICE.md](../../../../INDICE.md) — el indice de todos los documentos del kit.
-- [agents/specs/constitution.md](../../../../agents/specs/constitution.md) — lo que no se negocia.
+- [INDICE.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/AGENTS.md) — el indice de todos los documentos del kit.
+- [agents/specs/constitution.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/constitution.md) — lo que no se negocia.

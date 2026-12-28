@@ -151,4 +151,4 @@ chip.addEventListener('iswc-table-chip-select', (e) => abrirFicha(e.detail.id));
 
 ## Fuentes
 
-- [Skill del kit](../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).

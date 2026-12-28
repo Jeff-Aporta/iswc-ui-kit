@@ -189,7 +189,7 @@ La pieza no es un control de formulario: entrega la promoción con el evento `is
 - `<iswc-money-input>` — el campo de importe del catálogo (el monto del beneficio y el consumo mínimo).
 - `<iswc-discount-control>` — aplica una promoción a una cuenta.
 - `<iswc-coupon-list>` — los cupones de una promoción.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

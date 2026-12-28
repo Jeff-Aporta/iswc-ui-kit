@@ -227,7 +227,6 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-tree>`, `<iswc-tree-item>`.
 
@@ -289,5 +288,5 @@ La página de prueba del componente está en [`view/tree/index.html`](../../../.
 
 - [JavaScript](./tree.ts)
 - [CSS](./tree.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./tree.json)

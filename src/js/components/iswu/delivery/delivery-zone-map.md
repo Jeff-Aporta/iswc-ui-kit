@@ -142,7 +142,7 @@ import './delivery-zone-map.js';
 - `<iswc-delivery-board>` — la bandeja de delivery (los pedidos por estado).
 - `<iswc-floor-plan>` — el plano del salón (los elementos que se mueven).
 - `<iswc-empty-state>` — el aviso de mapa vacío.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

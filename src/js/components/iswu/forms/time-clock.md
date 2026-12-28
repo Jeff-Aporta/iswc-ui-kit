@@ -187,8 +187,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/date-utils.js`](./utils/date-utils.js)
+- [`../_shared/date-utils.js`](utils/date-utils.ts)
 
 Tags del módulo: `<iswc-time-clock>`, `<iswc-digital-clock>` (alias con `mode="digital"`).
 
@@ -222,5 +221,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./time-clock.ts)
 - [CSS](./time-clock.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./time-clock.json)

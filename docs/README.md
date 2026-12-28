@@ -17,7 +17,6 @@ Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `cre
 
 | Sección | Qué contiene |
 |---|---|
-| [010-General](010-General/) | 0 documento(s) |
 | [999-Adjuntos](999-Adjuntos/) | 0 documento(s) |
 
 ## Documentos
@@ -33,5 +32,5 @@ Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `cre
 
 | Documento | Para qué sirve |
 |---|---|
-| [CLAUDE.md](../CLAUDE.md) | Contrato completo en [`AGENTS.md`](AGENTS.md). Estándar común de las LIBs ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/dist/… |
+| [CLAUDE.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/AGENTS.md) | Contrato completo en [`AGENTS.md`](../AGENTS.md). Estándar común de las LIBs ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/dist/… |
 | [README.md](../README.md) | Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc. |

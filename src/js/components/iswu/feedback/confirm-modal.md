@@ -176,8 +176,8 @@ cuando el texto escrito es el que hay que escribir.
 
 ## Dependencias y componentes relacionados
 
-- [`../layout/dialog.js`](../layout/dialog.js) — la implementación (una sola).
-- [`../actions/button.js`](../actions/button.js)
+- [`../layout/dialog.js`](../layout/dialog.ts) — la implementación (una sola).
+- [`../actions/button.js`](../actions/button.ts)
 
 Tags del módulo: `<iswc-confirm-modal>`.
 
@@ -220,5 +220,5 @@ cerrar. Escape siempre cancela.
 
 - [JavaScript](./confirm-modal.ts)
 - [CSS](./confirm-modal.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./confirm-modal.json)

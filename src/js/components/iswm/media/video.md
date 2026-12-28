@@ -196,9 +196,8 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../actions/check-icon-button.js`](../actions/check-icon-button.js)
-- [`./icon.js`](./icon.js)
+- [`../actions/check-icon-button.js`](../../iswu/actions/check-icon-button.ts)
+- [`./icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/demos/media/Icon/icon.js)
 
 Tags del módulo: `<iswc-video>`.
 
@@ -236,5 +235,5 @@ src="video.mp4"
 
 - [JavaScript](./video.ts)
 - [CSS](./video.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./video.json)

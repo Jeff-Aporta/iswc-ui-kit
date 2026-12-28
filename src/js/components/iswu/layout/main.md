@@ -139,7 +139,7 @@ Detalle de la restauración:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/prefs.js`](../../core/prefs.js)
+- [`../_shared/prefs.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/prefs.ts)
 
 Tags del módulo: `<iswc-main>`.
 
@@ -175,5 +175,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: ninguno expl
 
 - [JavaScript](./main.ts)
 - [CSS](./main.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./main.json)

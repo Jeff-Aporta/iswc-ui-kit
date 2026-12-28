@@ -185,8 +185,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/prefs.js`](../../core/prefs.js)
+- [`../_shared/prefs.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/prefs.ts)
 
 Tags del módulo: `<iswc-split-panel>`.
 
@@ -222,5 +221,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-valuen
 
 - [JavaScript](./split-panel.ts)
 - [CSS](./split-panel.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./split-panel.json)

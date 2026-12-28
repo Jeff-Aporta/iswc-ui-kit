@@ -151,9 +151,8 @@ panel: la navegación la decide quien integra.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../actions/button.js`](../actions/button.js)
-- [`../media/icon.js`](../media/icon.js)
+- [`../actions/button.js`](../actions/button.ts)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 
 Tags del módulo: `<iswc-mega-menu>`.
 
@@ -201,4 +200,4 @@ operable por teclado a través del trigger.
 
 - [JavaScript](./mega-menu.ts)
 - [CSS](./mega-menu.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)

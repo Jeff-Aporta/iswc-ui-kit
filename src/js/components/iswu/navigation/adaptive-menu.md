@@ -148,7 +148,7 @@ No declara integración form-associated propia en este módulo.
 
 - `<iswc-scroller>`: desplazamiento horizontal con botones, cuando el elemento adaptativo no basta.
 - `<iswc-dropdown>`: acciones en desplegable, cuando el contenido no es navegación.
-- Skill del kit: [`../iswc-base/SKILL.md`](../iswc-base/SKILL.md)
+- Skill del kit: [`../iswc-base/SKILL.md`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md)
 
 Tags del módulo: `<iswc-adaptive-menu>`.
 
@@ -204,5 +204,5 @@ menu.addEventListener('iswc-adaptive-mode', (e) => {
 - [JavaScript](./adaptive-menu.ts)
 - [CSS](./adaptive-menu.scss)
 - [Tipos](./schemas.ts)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./adaptive-menu.json)

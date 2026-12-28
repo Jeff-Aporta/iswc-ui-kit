@@ -169,7 +169,7 @@ El componente NO es un control de formulario: las reservas se leen de la base de
 - `<iswc-full-calendar>` — el calendario completo (esta agenda es la lista de un día).
 - `<iswc-reservation-form>` — el alta y la edición de una reserva.
 - `<iswc-table-chip>` — la mesa con la «R» de reservada.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

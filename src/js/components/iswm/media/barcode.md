@@ -132,8 +132,7 @@ calcula si falta.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/svg-chart-engine.js`](../../core/svg-chart-engine.js)
+- [`../_shared/svg-chart-engine.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/svg-chart-engine.ts)
 
 Tags del módulo: `<iswc-barcode>`.
 
@@ -173,4 +172,4 @@ teclado, labels y ARIA.
 
 - [JavaScript](./barcode.ts)
 - [CSS](./barcode.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)

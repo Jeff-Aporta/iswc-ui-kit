@@ -175,9 +175,9 @@ En una confirmación, `iswc-elegir` llega con `value` `aceptar` o `cancelar`.
 ## Dependencias y componentes relacionados
 
 - [`./opciones.scss`](./opciones.scss) — los estilos del panel y de sus opciones.
-- [`../layout/dialog.js`](../layout/dialog.js) — el modal equivalente cuando el contenido es libre.
-- [`../layout/drawer.js`](../layout/drawer.js) — el cajón equivalente cuando el contenido es una lista larga.
-- [`./dropdown.js`](./dropdown.js) — el menú anclado cuando solo hay opciones y no hace falta adaptación.
+- [`../layout/dialog.js`](../layout/dialog.ts) — el modal equivalente cuando el contenido es libre.
+- [`../layout/drawer.js`](../layout/drawer.ts) — el cajón equivalente cuando el contenido es una lista larga.
+- [`./dropdown.js`](dropdown.ts) — el menú anclado cuando solo hay opciones y no hace falta adaptación.
 
 ## Accesibilidad
 

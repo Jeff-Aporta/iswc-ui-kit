@@ -148,8 +148,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/date-utils.js`](./utils/date-utils.js)
+- [`../_shared/date-utils.js`](utils/date-utils.ts)
 
 Tags del módulo: `<iswc-month-calendar>`.
 
@@ -183,5 +182,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-checke
 
 - [JavaScript](./month-calendar.ts)
 - [CSS](./month-calendar.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./month-calendar.json)

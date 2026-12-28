@@ -142,7 +142,7 @@ import './proof-of-delivery.js';
 - `<iswc-file-input>` — el campo de la foto (se reusa).
 - `<iswc-delivery-board>` — la bandeja de pedidos: con el evento `iswc-proof-verified` mueve el pedido a «entregado».
 - `<iswc-status-pill>` — la pastilla de estado.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -163,7 +163,7 @@ El componente NO es un control de formulario: la ficha se lee de la base de dato
 - `<iswc-btn-ref>` — el buscador de clientes (para elegir a quién se abre la ficha).
 - `<iswc-money-input>` — el campo de importe del catálogo (para los importes sueltos).
 - `<iswc-person>` — la persona con su avatar (para el nombre y su detalle).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -160,7 +160,7 @@ import './shift-prices.js';
 - `<iswc-discount-control>` — los descuentos y las promociones que aplican a un importe.
 - `<iswc-money-input>` — el campo de importe (la moneda y los decimales).
 - `<iswc-checkout-sheet>` — la hoja de cobro (donde se aplica el precio).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

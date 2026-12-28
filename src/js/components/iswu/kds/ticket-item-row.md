@@ -143,7 +143,7 @@ import './ticket-item-row.js';
 - `<iswc-kds-board>` — el tablero de la cocina (esta línea es una de las suyas).
 - `<iswc-ticket-preview>` — el papel de la comanda (lo que ve el comensal).
 - `<iswc-tag>` — la etiqueta de un estado genérico.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

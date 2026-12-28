@@ -121,7 +121,6 @@ Al detener genera Object URL y enlace de descarga. Revoca al desmontar.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 
 ## Accesibilidad

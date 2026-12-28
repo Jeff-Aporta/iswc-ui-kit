@@ -199,10 +199,7 @@ No es form-associated: es una vista de agenda, no un campo.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
-- [`../_shared/dom-utils.js`](../../core/dom.js)
+- [`../_shared/dom-utils.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/dom.ts)
 
 Tags del módulo: `<iswc-full-calendar>`.
 
@@ -256,5 +253,5 @@ devuelve el foco a la pastilla que la abrió.
 
 - [JavaScript](./full-calendar.ts)
 - [CSS](./full-calendar.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./full-calendar.json)

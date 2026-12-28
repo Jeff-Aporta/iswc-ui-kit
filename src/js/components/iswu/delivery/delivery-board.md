@@ -166,7 +166,7 @@ import './delivery-board.js';
 - `<iswc-ticket-preview>` — el papel de la comanda.
 - `<iswc-tag>` — la etiqueta del canal (la pastilla del canal es la misma idea).
 - `<iswc-empty-state>` — el aviso de bandeja vacía.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

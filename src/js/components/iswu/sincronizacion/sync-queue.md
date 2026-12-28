@@ -139,7 +139,7 @@ import './sync-queue.js';
 - `<iswc-button>` — el botón de reintentar.
 - `<iswc-empty-state>` — el aviso de que no hay nada pendiente.
 - `<iswc-trace-log>` (kit de datos) — la bitácora de lo que ya se envió: la cola es su contraparte (lo que falta).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

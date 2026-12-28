@@ -261,9 +261,6 @@ light DOM (el convenio del núcleo):
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
 
 Tags del módulo: `<iswc-doc-editor>` y su alias `<iswc-md-editor>`.
 
@@ -360,5 +357,5 @@ Si la accesibilidad del editor es un requisito duro del proyecto, añade
 
 - [JavaScript](./doc-editor.ts)
 - [CSS](./doc-editor.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./doc-editor.json)

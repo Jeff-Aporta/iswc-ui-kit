@@ -166,9 +166,8 @@ DocumentaciÃ³n de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/position.js`](../../core/position.js)
-- [`../media/icon.js`](../media/icon.js)
+- [`../_shared/position.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/position.ts)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 
 Tags del mÃ³dulo: `<iswc-dropdown-item>`.
 
@@ -206,6 +205,5 @@ Preservar semÃ¡ntica, foco, teclado, labels y ARIA. ARIA detectado: `aria-hidd
 ## Fuentes
 
 - [JavaScript](./dropdown-item.ts)
-- [CSS](./dropdown-item.css)
-- [Ãndice de categorÃ­a](../../agents/specs/componentes.md)
+- [Ãndice de categorÃ­a](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./dropdown-item.json)

@@ -170,9 +170,8 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../media/icon.js`](../media/icon.js)
-- [`../helpers/format-bytes.js`](../helpers/format-bytes.js)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
+- [`../helpers/format-bytes.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/helpers/format-bytes.ts)
 
 Tags del módulo: `<iswc-file-input>`.
 
@@ -213,5 +212,5 @@ name="attachments"
 
 - [JavaScript](./file-input.ts)
 - [CSS](./file-input.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./file-input.json)

@@ -155,8 +155,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`./icon.js`](./icon.js)
+- [`./icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/demos/media/Icon/icon.js)
 
 Tags del módulo: `<iswc-avatar>`.
 
@@ -192,5 +191,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./avatar.ts)
 - [CSS](./avatar.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./avatar.json)

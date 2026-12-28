@@ -163,9 +163,9 @@ No declara integración form-associated propia en este módulo.
 
 ## Dependencias y componentes relacionados
 
-- [`../iswu/forms/tenant-selector.ts`](../iswu/forms/tenant-selector.ts): el selector del cliente
+- [`../iswu/forms/tenant-selector.ts`](../../iswu/forms/tenant-selector.ts): el selector del cliente
   activo (la jerarquía de clientes y su alcance de datos).
-- [`../iswu/navigation/tree.ts`](../iswu/navigation/tree.ts): la jerarquía de la carta.
+- [`../iswu/navigation/tree.ts`](../../iswu/navigation/tree.ts): la jerarquía de la carta.
 - [`./figure.ts`](./figure.ts) y [`./theme-img.ts`](./theme-img.ts): la imagen con su pie.
 
 ## Accesibilidad

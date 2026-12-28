@@ -160,8 +160,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../media/icon.js`](../media/icon.js)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 
 Tags del módulo: `<iswc-window>`.
 
@@ -227,5 +226,5 @@ Preservar semántica, foco, teclado, labels y ARIA. Listeners globales solo en
 
 - [JavaScript](./window.ts)
 - [CSS](./window.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./window.json)

@@ -173,7 +173,6 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-scrollspy>`.
 
@@ -207,4 +206,4 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-curren
 
 - [JavaScript](./scrollspy.ts)
 - [CSS](./scrollspy.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)

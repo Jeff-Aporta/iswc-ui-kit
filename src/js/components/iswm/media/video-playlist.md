@@ -188,9 +188,8 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`./video.js`](./video.js)
-- [`./icon.js`](./icon.js)
+- [`./video.js`](video.ts)
+- [`./icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/demos/media/Icon/icon.js)
 
 Tags del módulo: `<iswc-video-playlist>`.
 
@@ -224,5 +223,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./video-playlist.ts)
 - [CSS](./video-playlist.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./video-playlist.json)

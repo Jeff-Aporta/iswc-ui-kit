@@ -167,7 +167,6 @@ No declara integración form-associated propia en este módulo.
 - Motor de DER (navegador): `https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@7f340386ca8403af57b48c5a9724cfc3f61a5b4f/src/02-controllers/navegador/navegador.js` (alias `@der/navegador`).
 - Generador de QR (Kazuhiko Arase, MIT), por CDN con la versión fijada:
   `https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm` (respaldo: `https://esm.sh/qrcode-generator@1.4.4`).
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-qrcode>`.
 
@@ -228,4 +227,4 @@ await document.querySelector('iswc-qrcode').revocar();
 
 - [JavaScript](./qrcode.ts)
 - [CSS](./qrcode.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)

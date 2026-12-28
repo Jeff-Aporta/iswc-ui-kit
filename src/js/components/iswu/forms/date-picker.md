@@ -219,11 +219,10 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/date-utils.js`](./utils/date-utils.js)
-- [`../actions/dropdown.js`](../actions/dropdown.js)
-- [`./month-calendar.js`](./month-calendar.js)
-- [`./year-calendar.js`](./year-calendar.js)
+- [`../_shared/date-utils.js`](utils/date-utils.ts)
+- [`../actions/dropdown.js`](../actions/dropdown.ts)
+- [`./month-calendar.js`](month-calendar.ts)
+- [`./year-calendar.js`](year-calendar.ts)
 
 Tags del módulo: `<iswc-date-picker>`.
 
@@ -259,5 +258,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./date-picker.ts)
 - [CSS](./date-picker.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./date-picker.json)

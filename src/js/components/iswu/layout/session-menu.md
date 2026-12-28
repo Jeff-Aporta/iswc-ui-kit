@@ -23,7 +23,7 @@ El acceso compacto que antes era `iswc-login-dropdown` es el **alias** de este t
 `login` fijado): una sola implementación.
 
 No conoce ningún backend: no hace fetch, no guarda credenciales ni tokens. Emite `iswc-login-submit` y
-`iswc-logout` y la app decide. Contrato WHAT: [`agents/specs/app-shell/spec.md`](../../../agents/specs/app-shell/spec.md).
+`iswc-logout` y la app decide. Contrato WHAT: [`agents/specs/app-shell/spec.md`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/app-shell/spec.md).
 
 ## Cuándo usarlo
 
@@ -222,4 +222,4 @@ retira del registro el 12-dic-2027).
 ## Fuentes
 
 - `src/components/layout/session-menu.ts`, `session-menu.scss`.
-- Spec: [`agents/specs/app-shell/spec.md`](../../../agents/specs/app-shell/spec.md).
+- Spec: [`agents/specs/app-shell/spec.md`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/app-shell/spec.md).

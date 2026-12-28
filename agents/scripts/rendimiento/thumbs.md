@@ -11,7 +11,7 @@ Este script genera, por cada imagen de una carpeta, sus variantes WebP de 160, 3
 Existe por dos razones:
 
 - Ahorrar bytes en la entrega: el navegador descarga la variante que necesita, no la original.
-- Dar contenido al `srcset` de [`src/js/rendimiento/imagen-perezosa.ts`](../../src/js/rendimiento/imagen-perezosa.md), que nombra las variantes exactamente igual que este script las escribe.
+- Dar contenido al `srcset` de [`src/js/rendimiento/imagen-perezosa.ts`](../../../src/js/rendimiento/imagen-perezosa.md), que nombra las variantes exactamente igual que este script las escribe.
 
 Características:
 
@@ -121,7 +121,7 @@ deno run -A agents/scripts/rendimiento/thumbs.ts img/p --forzar
 
 ## Reglas para LLM
 
-- La convención de nombres es un contrato: `nombreVariante` en [`imagen-perezosa.ts`](../../src/js/rendimiento/imagen-perezosa.md) y `variante` aquí deben producir el mismo nombre.
+- La convención de nombres es un contrato: `nombreVariante` en [`imagen-perezosa.ts`](../../../src/js/rendimiento/imagen-perezosa.md) y `variante` aquí deben producir el mismo nombre.
 - Si cambias un lado, cambia el otro: si no, el `srcset` apunta a archivos que no existen.
 - No amplíes la original: el `scale='min(iw,ancho)'` ya lo garantiza; no lo sustituyas por `scale=ancho`.
 - Usa los anchos por defecto salvo razón justificada: los `srcset` del kit asumen 160, 320 y 640.
@@ -153,7 +153,7 @@ El pin del kit base (`is-webcomponents`) que usa esta lib es aparte y vive en `d
 ## Verificación y dependencias
 
 - Depende de `ffmpeg` en el PATH: es el único requisito externo.
-- Comparte la convención de nombres de las variantes con [`src/js/rendimiento/imagen-perezosa.ts`](../../src/js/rendimiento/imagen-perezosa.md), que genera el `srcset` que referencia estos archivos.
+- Comparte la convención de nombres de las variantes con [`src/js/rendimiento/imagen-perezosa.ts`](../../../src/js/rendimiento/imagen-perezosa.md), que genera el `srcset` que referencia estos archivos.
 - No depende de ningún módulo del kit: el script es autónomo y se puede ejecutar en cualquier repo.
 - Se verifica con `--comprobar`: salida 0 si están todas las variantes, 1 si falta alguna.
-- Los enlaces internos de esta espina: [`../../src/js/rendimiento/imagen-perezosa.md`](../../src/js/rendimiento/imagen-perezosa.md).
+- Los enlaces internos de esta espina: [`../../src/js/rendimiento/imagen-perezosa.md`](../../../src/js/rendimiento/imagen-perezosa.md).

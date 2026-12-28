@@ -200,9 +200,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`./radio.js`](./radio.js)
-- [`../_shared/form-associated.js`](../../core/form-associated.js)
+- [`./radio.js`](radio.ts)
 
 Tags del módulo: `<iswc-radio-group>`.
 
@@ -239,5 +237,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-label`
 
 - [JavaScript](./radio-group.ts)
 - [CSS](./radio-group.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./radio-group.json)

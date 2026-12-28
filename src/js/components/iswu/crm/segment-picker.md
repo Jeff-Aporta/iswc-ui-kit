@@ -168,7 +168,7 @@ Es un control de formulario (`IswcFormControl`): con `name` entrega al `FormData
 - `<iswc-customer-profile>` — la ficha del cliente (la persona que entra en un grupo o en un segmento).
 - `<iswc-promotion-builder>` — el asistente que usa este selector en su paso de audiencia.
 - `<iswc-radio-group>` — el grupo de radios genérico (este componente usa radios nativos dentro de su shadow).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -190,12 +190,8 @@ campo espejo.
 
 ## Dependencias y componentes relacionados
 
-- [`./masks-tokens.js`](./utils/input-tokens.js) — tokenizado y `apply()` / `isComplete()`.
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
-- [`../_shared/form-associated.js`](../../core/form-associated.js)
-- [`../_shared/reflect.js`](../../core/attrs.js)
+- `./masks-tokens.js` — tokenizado y `apply()` / `isComplete()`.
+- [`../_shared/reflect.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/attrs.ts)
 
 Tags del módulo: `<iswc-masked-input>`.
 
@@ -242,5 +238,5 @@ asociada al componente.
 
 - [JavaScript](./masked-input.ts)
 - [CSS](./masked-input.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./masked-input.json)

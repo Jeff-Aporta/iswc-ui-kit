@@ -210,9 +210,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../media/icon.js`](../media/icon.js)
-- [`../_shared/form-associated.js`](../../core/form-associated.js)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 
 Tags del módulo: `<iswc-switch>`.
 
@@ -247,5 +245,5 @@ color="warning" checked>Tema claro</iswc-switch>
 
 - [JavaScript](./switch.ts)
 - [CSS](./switch.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./switch.json)

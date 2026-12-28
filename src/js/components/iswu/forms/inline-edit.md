@@ -204,12 +204,8 @@ valor a mano.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
-- [`../_shared/dom-utils.js`](../../core/dom.js)
-- [`../_shared/form-associated.js`](../../core/form-associated.js)
-- [`../_shared/reflect.js`](../../core/attrs.js)
+- [`../_shared/dom-utils.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/dom.ts)
+- [`../_shared/reflect.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/attrs.ts)
 
 Tags del módulo: `<iswc-inline-edit>`.
 
@@ -257,5 +253,5 @@ accesible propio.
 
 - [JavaScript](./inline-edit.ts)
 - [CSS](./inline-edit.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./inline-edit.json)

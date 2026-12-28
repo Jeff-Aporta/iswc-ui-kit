@@ -23,5 +23,5 @@ Carrito: las lineas del pedido, sus cantidades, la nota por item y los totales (
 
 ## Documentos relacionados
 
-- [INDICE.md](../../../../INDICE.md) — el indice de todos los documentos del kit.
-- [agents/specs/constitution.md](../../../../agents/specs/constitution.md) — lo que no se negocia.
+- [INDICE.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/AGENTS.md) — el indice de todos los documentos del kit.
+- [agents/specs/constitution.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/constitution.md) — lo que no se negocia.

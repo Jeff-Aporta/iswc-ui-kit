@@ -155,8 +155,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`./button.js`](./button.js) — el fab se apoya en `<iswc-button>` para la
+- `./button.js` — el fab se apoya en `<iswc-button>` para la
   apariencia, el color y el modo enlace.
 
 Tags del módulo: `<iswc-fab>`.
@@ -191,5 +190,5 @@ Preservar semántica, foco, teclado, labels y ARIA. El rol lo aporta el `<button
 
 - [JavaScript](./fab.ts)
 - [CSS](./fab.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./fab.json)

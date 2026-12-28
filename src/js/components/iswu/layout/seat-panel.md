@@ -172,4 +172,4 @@ panel.addEventListener('iswc-seat-panel-close', (e) => cobrar(e.detail.total));
 
 ## Fuentes
 
-- [Skill del kit](../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).

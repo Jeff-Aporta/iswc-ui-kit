@@ -145,8 +145,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../actions/check-icon-button.js`](../actions/check-icon-button.js)
+- [`../actions/check-icon-button.js`](../actions/check-icon-button.ts)
 
 Tags del módulo: `<iswc-theme-toggle>`.
 
@@ -189,5 +188,5 @@ página va invertido y el icono se aclara con él, así que nunca queda casi neg
 
 - [JavaScript](./theme-toggle.ts)
 - [CSS](./theme-toggle.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./theme-toggle.json)

@@ -158,7 +158,7 @@ import './reservation-form.js';
 - `<iswc-full-calendar>` — la agenda de reservas (la misma tabla `reservas`).
 - `<iswc-table-chip>` — la pastilla de la mesa (con la «R» de la reservada).
 - `<iswc-floor-plan>` — el plano del salón.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

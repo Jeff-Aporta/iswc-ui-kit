@@ -225,11 +225,8 @@ await fetch('/api/soportes', { method: 'POST', body: form });
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/define.js`](../_shared/define.js)
-- [`../_shared/emit.js`](../_shared/emit.js)
-- [`../_shared/dom-utils.js`](../../core/dom.js)
-- [`../media/icon.js`](../media/icon.js) — importado por el módulo, no hace
+- [`../_shared/dom-utils.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/dom.ts)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts) — importado por el módulo, no hace
   falta importarlo aparte.
 
 Tags del módulo: `<iswc-dropzone>`.
@@ -320,5 +317,5 @@ Tags del módulo: `<iswc-dropzone>`.
 
 - [JavaScript](./dropzone.ts)
 - [CSS](./dropzone.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./dropzone.json)

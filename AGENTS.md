@@ -40,6 +40,8 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [README](agents/runbooks/README.md) — Los runbooks (el CÓMO)
 - [componente-nuevo-en-la-lib](agents/runbooks/componente-nuevo-en-la-lib.md) — Crear un componente NUEVO en una LIB del kit ISWC (iswc-ui-kit): los cuatro archivos, el registro en la LIB, la pagina de prueba con el motor de DER, la e2e y el dist. Usar cuando el plan de crafting pida un componente que aun no existe (Ola 1 del plan de crafting, inventario de administerlo-eats) o cuando haya que añadir un componente a la LIB sin duplicar lo que ya hay.
 - [consolidar-componentes](agents/runbooks/consolidar-componentes.md) — Consolidar un grupo de componentes redundantes de una LIB ISWC en UNA entrada publica (una sola implementacion) y dejar los nombres viejos como alias (puente). Usar cuando el plan del ecosistema pida "una entrada" para una funcion (elegir fecha, elegir hora, una tabla, un boton), o cuando haya tags duplicados que comparten motor.
+- [paletas-del-plugin-en-el-consumidor](agents/runbooks/paletas-del-plugin-en-el-consumidor.md) — Cuándo: un plugin publica sus paletas y el consumidor por CDN tiene que verlas en su selector.
+- [red-directa-en-los-gates](agents/runbooks/red-directa-en-los-gates.md) — Cuándo: un gate se cae con «unsuccessful tunnel» porque el proxy del nodo no llega al CDN ni a GitHub.
 
 ## Especificaciones
 
@@ -301,6 +303,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [carga-diferida](src/js/rendimiento/carga-diferida.md) — Módulo transversal de rendimiento sin dependencias.
 - [imagen-perezosa](src/js/rendimiento/imagen-perezosa.md) — Módulo transversal de rendimiento sin dependencias.
 - [README](view/estudio/README.md) — Vista autocontenida de la LIB: la página que junta los componentes de medios del plugin para
+- [README](view/desplegables-esquinas/README.md) — Vista autocontenida que comprueba que los desplegables no se salen de la pantalla en las cuatro esquinas.
 
 ## Documentación
 
@@ -318,7 +321,6 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 
 | Documento | Para qué sirve |
 |---|---|
-| [CLAUDE.md](CLAUDE.md) | Contrato completo en [`AGENTS.md`](AGENTS.md). Estándar común de las LIBs ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/95ee962f8a8d2458b98b741fb5ff024eec22e5a8/dist/… |
 | [README.md](README.md) | Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que las apps iswc. |
 
 ### `docs/` (documentación)
@@ -335,15 +337,15 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 | [agents/runbooks/README.md](agents/runbooks/README.md) | Los **runbooks** describen el CÓMO: los encargos repetibles ya resueltos, con pasos numerados, verificación por paso y qué hacer si falla. |
 | [agents/runbooks/consolidar-componentes.md](agents/runbooks/consolidar-componentes.md) | Consolidar un grupo de componentes redundantes en UNA entrada pública (una sola implementación) y dejar los nombres viejos como alias (puente). |
 | [agents/scripts/README.md](agents/scripts/README.md) | Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayuda`, salida JSON y códigos 0/1/2. |
-| [agents/specs/FOUNDATION.md](agents/specs/FOUNDATION.md) | 1. **Fuente única**: `agents/specs/foundation/*.md`. El estándar de cómo se escriben: [`especificar-what.md`](especificar-what.md). 2. **Prioridad**: `[W-*]` primero; `[HW-*]` como guía con liberta… |
-| [agents/specs/README.md](agents/specs/README.md) | **Normativo**: [`FOUNDATION.md`](FOUNDATION.md), [`W2H.md`](W2H.md) y [`foundation/`](foundation/README.md). Si algo en otra parte contradice a `foundation/`, gana `foundation/`. |
+| [agents/specs/FOUNDATION.md](agents/specs/FOUNDATION.md) | 1. **Fuente única**: `agents/specs/foundation/*.md`. El estándar de cómo se escriben: [`especificar-what.md`](agents/specs/especificar-what.md). 2. **Prioridad**: `[W-*]` primero; `[HW-*]` como guía con liberta… |
+| [agents/specs/README.md](agents/specs/README.md) | **Normativo**: [`FOUNDATION.md`](agents/specs/FOUNDATION.md), [`W2H.md`](agents/specs/W2H.md) y [`foundation/`](agents/specs/foundation/README.md). Si algo en otra parte contradice a `foundation/`, gana `foundation/`. |
 | [agents/specs/W2H.md](agents/specs/W2H.md) | Antes de cerrar cualquier cambio observable: lo que el usuario ve o puede hacer, un estado, un mensaje, un componente o vista nuevos (o su API pública: tag, atributos, props, eventos), una llamada… |
 | [agents/specs/especificar-what.md](agents/specs/especificar-what.md) | Copia sembrada por `create-iswc-app` desde el kit (`iswc-base/agents/skills/iswc-foundation`). Todas las apps ISWC especifican y prueban igual, para que cualquier agente, en cualquier sesión, siga… |
 | [agents/specs/foundation/10-plataforma.md](agents/specs/foundation/10-plataforma.md) | Interfaz ISWC es una aplicación estática (HTML + módulos ES servidos tal cual, sin framework) construida con el kit iswc-base (`iswc-*`) y componentes propios `iswu-*`. |
 | [agents/specs/foundation/20-componentes-y-vistas.md](agents/specs/foundation/20-componentes-y-vistas.md) | La app es una única página hecha de piezas con nombre propio (`<iswu-…>`) sobre el kit iswc-base. Cada pieza muestra una parte concreta, recibe datos (atributos o `props`) y avisa hacia arriba con… |
 | [agents/specs/foundation/30-galeria-y-estilos.md](agents/specs/foundation/30-galeria-y-estilos.md) | La galería de una LIB (plugin) es su demo: una ficha por componente (`iswc-preview/v1`), el catálogo en la barra lateral y el estado en la URL (`?s=`). La LIB no reimplementa la galería: usa la del… |
 | [agents/specs/foundation/70-pruebas-gate-y-sync.md](agents/specs/foundation/70-pruebas-gate-y-sync.md) | Ningún cambio llega al entregable sin la batería COMPLETA en verde. Las pruebas son la especificación ejecutable: si `src/` y `view/` se reconstruyen, el catálogo de la sección 6 dice qué debe segu… |
-| [agents/specs/foundation/README.md](agents/specs/foundation/README.md) | Desde estas specs se reconstruye la app ([`../FOUNDATION.md`](../FOUNDATION.md)); se mantienen con [`../W2H.md`](../W2H.md). Prioridad: WHAT > HOW WEAK > HOW STRONG. Reglas de redacción: [`_BRIEF.m… |
+| [agents/specs/foundation/README.md](agents/specs/foundation/README.md) | Desde estas specs se reconstruye la app ([`../FOUNDATION.md`](agents/specs/FOUNDATION.md)); se mantienen con [`../W2H.md`](agents/specs/W2H.md). Prioridad: WHAT > HOW WEAK > HOW STRONG. Reglas de redacción: [`_BRIEF.m… |
 | [agents/specs/foundation/_BRIEF.md](agents/specs/foundation/_BRIEF.md) | Objetivo: specs AUTOSUFICIENTES. Si `src/` y `view/` se borran, agentes HOW «ciegos» deben poder reconstruir la app SOLO con estas specs (con patrones nuevos si quieren), cumpliendo todo lo exigido… |
 | [agents/specs/iswc/README.md](agents/specs/iswc/README.md) | Copias sembradas por `create-iswc-app` desde el kit (`iswc-base/agents/skills/iswc-foundation`). Son el estándar común de TODAS las apps ISWC: si una regla cambia, cambia en el kit y se vuelve a se… |
 | [agents/specs/iswc/actualizar-pin.md](agents/specs/iswc/actualizar-pin.md) | Los pines son **fijos**: un único SHA de 40 hex ya publicado, igual en todo HTML/TS. Nunca `@main`, `@latest`, SHA corto, GitHub Pages ni ramas en raw. El kit no escribe en la app: la app se actual… |
@@ -352,7 +354,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 | [agents/specs/iswc/nuevo-componente.md](agents/specs/iswc/nuevo-componente.md) | Referencia viva: `<iswu-hola>` (`view/hola/components/`). Copia su forma. |
 | [agents/specs/iswc/kit/PROMPT.md](agents/specs/iswc/kit/PROMPT.md) | title: ISWC (Instrucciones para LLM) tags: [iswc-base, skills] aliases: [PROMPT, prompt] |
 | [agents/specs/iswc/kit/SKILL.md](agents/specs/iswc/kit/SKILL.md) | name: iswc-base description: Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / p… |
-| [agents/specs/iswc/kit/catalog.md](agents/specs/iswc/kit/catalog.md) | Fuente viva: regenerar con `node scripts/sondas/sync-skill-catalog.mjs`. Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools/runtime.md). |
+| [agents/specs/iswc/kit/catalog.md](agents/specs/iswc/kit/catalog.md) | Fuente viva: regenerar con `node scripts/sondas/sync-skill-catalog.mjs`. Skill general: [SKILL.md](agents/specs/iswc/kit/SKILL.md) · Runtime sin tag: [tools/runtime.md](agents/specs/iswc/kit/tools/runtime.md). |
 | [agents/specs/iswc/kit/reference.md](agents/specs/iswc/kit/reference.md) | title: Intención → componente is- tags: [iswc-base, skills] aliases: [reference] |
 | [agents/specs/iswc/kit/tools/build.md](agents/specs/iswc/kit/tools/build.md) | title: /iswc-base:build tags: [iswc-base, skills] aliases: [build] |
 | [agents/specs/iswc/kit/tools/local.md](agents/specs/iswc/kit/tools/local.md) | title: /iswc-base:local tags: [iswc-base, skills] aliases: [local] |

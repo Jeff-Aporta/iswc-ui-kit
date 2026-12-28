@@ -121,7 +121,6 @@ Recognition continua con interim. Synthesis via `speechSynthesis.speak`.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 
 ## Accesibilidad

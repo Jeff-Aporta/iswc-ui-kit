@@ -281,11 +281,11 @@ muestras, íconos, interruptor); solo los hairlines usan `1px`. Un
 
 ## Dependencias y componentes relacionados
 
-- [`../../core/iswc-element.ts`](../../core/iswc-element.ts)
-- [`../../core/position.ts`](../../core/position.ts)
-- [`../../core/app-init.ts`](../../core/app-init.ts)
-- [`../../styles/palette-build.ts`](../../styles/palette-build.ts)
-- [`../media/icon.ts`](../media/icon.ts)
+- [`../../core/iswc-element.ts`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/iswc-element.ts)
+- [`../../core/position.ts`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/position.ts)
+- [`../../core/app-init.ts`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/app-init.ts)
+- [`../../styles/palette-build.ts`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/styles/palette-build.ts)
+- [`../media/icon.ts`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 - `<iswc-theme-toggle>` (tema claro/oscuro).
 
 Tags del módulo: `<iswc-palette-selector>`.
@@ -330,6 +330,6 @@ claro/oscuro/Panda (contrato `palettes-contrast`).
 
 - [JavaScript](./palette-selector.ts)
 - [CSS](./palette-selector.scss)
-- [Paletas](../../styles/palettes.json)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Paletas](../../../../palettes.json)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./palette-selector.json)

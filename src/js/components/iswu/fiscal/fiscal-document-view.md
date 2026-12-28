@@ -170,7 +170,7 @@ import './fiscal-document-view.js';
 - `<iswc-qrcode>` — el QR del documento (el texto es el XML o el CUFE).
 - `<iswc-ticket-preview>` — la vista imprimible de la comanda (de donde sale el documento).
 - `<iswc-money-input>` — el campo de importe (la moneda y los decimales).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -151,7 +151,6 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-breadcrumb-item>`.
 
@@ -189,5 +188,5 @@ Inicio
 
 - [JavaScript](./breadcrumb-item.ts)
 - [CSS](./breadcrumb-item.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./breadcrumb-item.json)

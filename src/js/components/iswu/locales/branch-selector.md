@@ -148,7 +148,7 @@ El componente NO es un control de formulario: los locales se leen de la base de 
 
 - `<iswc-tenant-selector>` — el selector del cliente de la app (este elige el local dentro de la cadena).
 - `<iswc-callout>` — el aviso de alcance en versión destacada.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

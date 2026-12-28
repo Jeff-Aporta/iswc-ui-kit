@@ -153,7 +153,7 @@ import './integration-catalog.js';
 - `<iswc-card>` — la tarjeta de la ficha de cada integración.
 - `<iswc-tag>` — la pastilla de un estado suelta (aquí la pastilla la pinta el propio catálogo).
 - `<iswc-empty-state>` — el aviso de que no hay nada (la pieza la pinta en su shadow).
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

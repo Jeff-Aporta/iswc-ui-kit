@@ -186,10 +186,9 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../media/icon.js`](../media/icon.js)
-- [`../feedback/tooltip.js`](../feedback/tooltip.js)
-- [`./button.js`](./button.js) — la superficie clicable es un `<iswc-button variant="text">`.
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
+- [`../feedback/tooltip.js`](../feedback/tooltip.ts)
+- `./button.js` — la superficie clicable es un `<iswc-button variant="text">`.
 
 Tags del módulo: `<iswc-copy-button>`.
 
@@ -226,5 +225,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-live`,
 
 - [JavaScript](./copy-button.ts)
 - [CSS](./copy-button.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./copy-button.json)

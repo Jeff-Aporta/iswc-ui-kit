@@ -247,8 +247,6 @@ Para los formularios que se cierran sin querer. Apagado por defecto: lo pide qui
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../_shared/form-associated.js`](../../core/form-associated.js)
 
 Tags del módulo: `<iswc-textarea>`.
 
@@ -286,5 +284,5 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-descri
 
 - [JavaScript](./textarea.ts)
 - [CSS](./textarea.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./textarea.json)

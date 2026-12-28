@@ -288,13 +288,13 @@ Documento JSON (`iswc-code-doc/v1`):
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/code-highlight.ts`](../../core/code-highlight.ts) — motor nativo de resaltado (tokens)
-- [`../_shared/code-langs.js`](../../core/code.js)
-- [`../_shared/code-format.js`](./utils/code-format.js)
-- [`../_shared/code-theme.js`](./utils/code-theme.js)
-- [`../_shared/code-model.js`](./utils/code-model.js)
-- [`../_shared/highlight-code.js`](../../core/code.js)
-- [`../feedback/tooltip.js`](../feedback/tooltip.js) — tooltips de marks
+- [`../_shared/code-highlight.ts`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/core/code-highlight.ts) — motor nativo de resaltado (tokens)
+- [`../_shared/code-langs.js`](code.ts)
+- [`../_shared/code-format.js`](utils/code-format.ts)
+- [`../_shared/code-theme.js`](utils/code-theme.ts)
+- [`../_shared/code-model.js`](utils/code-model.ts)
+- [`../_shared/highlight-code.js`](code.ts)
+- [`../feedback/tooltip.js`](../feedback/tooltip.ts) — tooltips de marks
 
 Tags del módulo: `<iswc-code>`.
 
@@ -354,5 +354,5 @@ Con `readonly` no hay caret ni línea activa; se puede seleccionar y copiar.
 
 - [JavaScript](code.md)
 - [CSS](./code.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./code.json)

@@ -185,7 +185,7 @@ import './coupon-list.js';
 - `<iswc-promotion-builder>` — el asistente de creación de una promoción (la que genera los cupones).
 - `<iswc-customer-profile>` — la ficha del cliente con sus canjes.
 - `<iswc-discount-control>` — el descuento de una línea de la cuenta.
-- [Skill del kit](../../../../../../agents/skills/iswc-base/SKILL.md).
+- [Skill del kit](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md).
 
 ## Accesibilidad
 

@@ -143,7 +143,6 @@ conserva la relación.
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 
 Tags del módulo: `<iswc-image-editor>`.
 
@@ -193,4 +192,4 @@ Los botones de la toolbar los aporta quien integra: usar `<iswc-button>` con
 
 - [JavaScript](./image-editor.ts)
 - [CSS](./image-editor.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)

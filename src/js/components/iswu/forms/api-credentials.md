@@ -160,10 +160,10 @@ credencial es un secreto: no la pongas en una URL ni en un `data-*`.
 
 ## Dependencias y componentes relacionados
 
-- [`./input.js`](./input.js) — el campo de dentro.
-- [`../actions/copy-button.js`](../actions/copy-button.js) — la copia (y su aviso de fallo).
-- [`../actions/button.js`](../actions/button.js) — los botones de ver y de guardar.
-- [`../../../../../../agents/skills/iswc-base/SKILL.md`](../../../../../../agents/skills/iswc-base/SKILL.md) — la skill del kit.
+- [`./input.js`](input.ts) — el campo de dentro.
+- [`../actions/copy-button.js`](../actions/copy-button.ts) — la copia (y su aviso de fallo).
+- [`../actions/button.js`](../actions/button.ts) — los botones de ver y de guardar.
+- [`../../../../../../agents/skills/iswc-base/SKILL.md`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/SKILL.md) — la skill del kit.
 
 Tags del módulo: `<iswc-api-credentials>`.
 

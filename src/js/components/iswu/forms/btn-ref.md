@@ -200,7 +200,6 @@ Participa mediante ElementInternals/helpers form-associated: respeta `name`, `va
 ## Dependencias y componentes relacionados
 
 - [`./btn-ref.ts`](./btn-ref.ts) — el módulo.
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
 - Motor de datos: DER de navegador (`@der/navegador`, CDN pineado por SHA).
 
 Tags del módulo: `<iswc-btn-ref>`.

@@ -154,8 +154,7 @@ Documentación de cabecera preservada desde fuente:
 
 ## Dependencias y componentes relacionados
 
-- [`../_shared/adopt-css.js`](../_shared/adopt-css.js)
-- [`../media/icon.js`](../media/icon.js)
+- [`../media/icon.js`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/src/components/media/icon.ts)
 - La superficie pintada es un `<span>` decorativo (dentro de un control interactivo no puede haber nada enfocable: axe `nested-interactive`). El control accesible es el host (`role=button`, `tabindex`, teclado).
   el control accesible sigue siendo el host.
 
@@ -192,5 +191,5 @@ label="Silenciar" checked-label="Activar sonido"></iswc-check-icon-button>
 
 - [JavaScript](./check-icon-button.ts)
 - [CSS](./check-icon-button.scss)
-- [Índice de categoría](../../../agents/specs/componentes.md)
+- [Índice de categoría](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/specs/componentes.md)
 - [Preview](./check-icon-button.json)

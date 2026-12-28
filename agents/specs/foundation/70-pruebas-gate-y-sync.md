@@ -33,7 +33,7 @@ ejecutable: si `src/` y `view/` se reconstruyen, el catálogo de la sección 6 d
 
 - [W-GATE-04] Un archivo de pruebas que no carga o no exporta su lista es rojo; un id repetido aborta antes de correr nada.
 - [W-GATE-05] El gate acepta `--trigger`: si sale rojo escribe el contexto del agente (`.tmp/trigger-tests.md`: app, repo, rama y SHA, los rojos con su salida, los specs y tests implicados, los últimos commits y el diff desde el último verde) y llama a `dsh-trigger <repo> --origen test-all --huella tests-<app>-<sha8>`; si sale verde marca el último verde (`.tmp/ultimo-verde.json`). Sin `--trigger` el gate se comporta igual que antes.
-- [W-GATE-06] El agente que recibe el contexto hace **triaje de refactor** antes de corregir: más del 40 % de rojos **y** (renombres o movidos de módulos públicos **o** más de 30 archivos de `src/` tocados) = refactor masivo → protocolo de borrado; si no, corregir el código o el test sin bajar la cobertura. El protocolo vive en [`../TRIAJE-REFACTOR.md`](../TRIAJE-REFACTOR.md).
+- [W-GATE-06] El agente que recibe el contexto hace **triaje de refactor** antes de corregir: más del 40 % de rojos **y** (renombres o movidos de módulos públicos **o** más de 30 archivos de `src/` tocados) = refactor masivo → protocolo de borrado; si no, corregir el código o el test sin bajar la cobertura. El protocolo vive en [`../TRIAJE-REFACTOR.md`](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-foundation/TRIAJE-REFACTOR.md).
 
 ## 6. Pruebas (WHAT / HOW WEAK)
 
