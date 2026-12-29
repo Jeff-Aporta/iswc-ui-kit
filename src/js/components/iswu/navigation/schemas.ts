@@ -156,15 +156,6 @@ export type ShortcutScope = 'me' | 'company';
 /** Cuántos accesos salen en la barra y cuántos se van a «Más». */
 export type ShortcutFit = { shown: number; more: boolean };
 
-export type ShortcutBarEventos = {
-  'iswc-shortcut-open': { key: string; href: string };
-  'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope };
-  'iswc-shortcut-layout': { mode: 'side' | 'bottom'; shown: string[]; hidden: string[] };
-};
+export type ShortcutBarEventos = { 'iswc-shortcut-open': { key: string; href: string }; 'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }; 'iswc-shortcut-layout': { mode: 'side' | 'bottom'; shown: string[]; hidden: string[] } };
 
-export type ShortcutEditorEventos = {
-  'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope };
-  'iswc-pin-reset': { scope: ShortcutScope };
-  'iswc-scope-change': { scope: ShortcutScope };
-  'iswc-editor-close': Record<string, never>;
-};
+export type ShortcutEditorEventos = { 'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }; 'iswc-pin-reset': { scope: ShortcutScope }; 'iswc-scope-change': { scope: ShortcutScope }; 'iswc-editor-close': Record<string, never> };

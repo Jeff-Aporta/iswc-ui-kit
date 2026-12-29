@@ -12,8 +12,8 @@ section { display: flex; flex-direction: column; gap: 1em; }
 .scope input { inline-size: 1.25em; block-size: 1.25em; accent-color: var(--iswc-brand); }
 .scope input:focus-visible { @include foco-visible(var(--iswc-focus), .125em, .0625em); }
 
-.zone { box-sizing: border-box; padding: 1em; border: .0625em solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
-.zone.free { background: var(--iswc-bg-soft); }
+.zone { @include superficie(var(--iswc-bg-elev)); box-sizing: border-box; padding: 1em; border: .0625em solid var(--iswc-border); border-radius: var(--iswc-radius); background: var(--iswc-bg-elev); }
+.zone.free { @include superficie(var(--iswc-bg-soft)); background: var(--iswc-bg-soft); }
 .zone[data-target] { outline: .125em dashed var(--iswc-focus); outline-offset: .1875em; }
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: .75em; }
 .head small { color: var(--iswc-text-soft); }

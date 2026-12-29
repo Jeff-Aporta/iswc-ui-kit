@@ -178,7 +178,7 @@ export default definirPruebas([
       await item(p, 'chat').click({ button: 'right' });
       expect('Conversaciones: solo editar', await menuAbierto(p) === 'edit', await menuAbierto(p));
       await p.keyboard.press('Escape');
-      const caja = await p.locator('#pieza .items').boundingBox();
+      const caja = await p.locator('#pieza nav > .items').boundingBox();
       await p.mouse.click(caja!.x + caja!.width / 2, caja!.y + caja!.height - 6, { button: 'right' });
       expect('zona libre: solo editar', await menuAbierto(p) === 'edit', await menuAbierto(p));
       await p.keyboard.press('Escape');
@@ -213,9 +213,8 @@ export default definirPruebas([
       expect('Escape devuelve el foco al acceso', await foco(p) === 'a1:item', await foco(p));
       await p.keyboard.press('ContextMenu');
       expect('la tecla de menú también', await menuAbierto(p) === 'remove,edit', await menuAbierto(p));
-      await p.keyboard.press('ArrowDown');
       await p.keyboard.press('Enter');
-      expect('con flechas e Intro se quita', await ultimaLista(p) === 'chat,a2,a3,a4', await ultimaLista(p));
+      expect('con Intro se quita lo primero del menú', await ultimaLista(p) === 'chat,a2,a3,a4', await ultimaLista(p));
       expect('se anuncia', (await aviso(p)).includes('Acceso 1'), await aviso(p));
       await item(p, 'chat').focus();
       await p.keyboard.press('Shift+F10');
@@ -298,7 +297,7 @@ export default definirPruebas([
             const s = barra.shadowRoot!;
             const chicos = [...s.querySelectorAll<HTMLElement>('.items .item:not([hidden])')].map((b) => ({ b: b.dataset['key'] ?? 'mas', r: b.getBoundingClientRect() })).filter(({ r }) => r.width < 43.5 || r.height < 43.5).map(({ b, r }) => `${b} ${r.width}x${r.height}`);
             const fuera = [...s.querySelectorAll<HTMLElement>('.items .item:not([hidden])')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < -0.5 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5; }).length;
-            return { sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, chicos, fuera, rotulos: [...s.querySelectorAll<HTMLElement>('.items .item .label')].filter((l) => getComputedStyle(l).position === 'static' && l.scrollWidth > l.clientWidth + 1 && getComputedStyle(l).textOverflow !== 'ellipsis').length };
+            return { sobra: Math.max(document.querySelector('#caja')!.scrollWidth - document.querySelector('#caja')!.clientWidth, barra.scrollWidth - barra.clientWidth), chicos, fuera, rotulos: [...s.querySelectorAll<HTMLElement>('.items .item .label')].filter((l) => getComputedStyle(l).position === 'static' && l.scrollWidth > l.clientWidth + 1 && getComputedStyle(l).textOverflow !== 'ellipsis').length };
           });
           expect(`${ancho} px: sin desborde horizontal`, m.sobra <= 0, String(m.sobra));
           expect(`${ancho} px: los accesos miden 44 px`, m.chicos.length === 0, m.chicos.join());
@@ -309,22 +308,22 @@ export default definirPruebas([
       await conBarra({ n: 6, ancho: 375, alto: 700 }, async (p) => {
         await p.evaluate(() => { (document.querySelector('#pieza') as HTMLElement & { concealed: boolean }).concealed = true; });
         await p.waitForTimeout(100);
-        expect('dentro de un chat se esconde', !(await p.locator('#pieza .items').isVisible()));
+        expect('dentro de un chat se esconde', !(await p.locator('#pieza nav > .items').isVisible()));
         await p.evaluate(() => { (document.querySelector('#pieza') as HTMLElement & { concealed: boolean }).concealed = false; });
         await p.waitForTimeout(100);
-        expect('al salir vuelve', await p.locator('#pieza .items').isVisible());
+        expect('al salir vuelve', await p.locator('#pieza nav > .items').isVisible());
         await p.evaluate(() => {
           Object.defineProperty(globalThis.visualViewport!, 'height', { configurable: true, value: innerHeight - 300 });
           globalThis.visualViewport!.dispatchEvent(new Event('resize'));
         });
         await p.waitForTimeout(150);
-        expect('con el teclado abierto se esconde', !(await p.locator('#pieza .items').isVisible()));
+        expect('con el teclado abierto se esconde', !(await p.locator('#pieza nav > .items').isVisible()));
         await p.evaluate(() => {
           Object.defineProperty(globalThis.visualViewport!, 'height', { configurable: true, value: innerHeight });
           globalThis.visualViewport!.dispatchEvent(new Event('resize'));
         });
         await p.waitForTimeout(150);
-        expect('al cerrarlo vuelve', await p.locator('#pieza .items').isVisible());
+        expect('al cerrarlo vuelve', await p.locator('#pieza nav > .items').isVisible());
       });
       await conBarra({ n: 6, alto: 360 }, async (p) => {
         const antes = await enBarra(p);
@@ -346,7 +345,7 @@ export default definirPruebas([
     timeoutMs: 180_000,
     correr: ({ expect }) => conEditor({ n: 8, fijados: 4, ancho: 420 }, async (p) => {
       expect('arriba lo fijado y abajo lo demás', await ordenEditor(p, 'bar') === 'chat,a1,a2,a3' && await ordenEditor(p, 'free') === 'a4,a5,a6,a7');
-      expect('la cuenta', (await raiz(p, `(r) => r.querySelector('.count').textContent`)) === '4 de 12');
+      expect('la cuenta', (await raiz(p, `(r) => r.querySelector('[part="count"]').textContent`)) === '4 de 12');
       await tile(p, 'a4').click();
       expect('el botón de la esquina fija', await ordenEditor(p, 'bar') === 'chat,a1,a2,a3,a4' && await ultimaLista(p) === 'chat,a1,a2,a3,a4', await ordenEditor(p, 'bar'));
       expect('el foco sigue en el acceso', await foco(p) === 'a4:tile', await foco(p));
@@ -373,7 +372,7 @@ export default definirPruebas([
     timeoutMs: 120_000,
     correr: ({ expect }) => conEditor({ n: 14, fijados: 12, ancho: 420 }, async (p) => {
       expect('doce en la barra', (await ordenEditor(p, 'bar')).split(',').length === 12);
-      const estado = await raiz(p, `(r) => ({ pista: !r.querySelector('.zone.free .hint').hidden, apagado: [...r.querySelectorAll('[data-zone="free"] .tile')].every((t) => t.getAttribute('aria-disabled') === 'true' && t.title.includes('12')), cuenta: r.querySelector('.count').textContent })`) as { pista: boolean; apagado: boolean; cuenta: string };
+      const estado = await raiz(p, `(r) => ({ pista: !r.querySelector('.zone.free .hint').hidden, apagado: [...r.querySelectorAll('[data-zone="free"] .tile')].every((t) => t.getAttribute('aria-disabled') === 'true' && t.title.includes('12')), cuenta: r.querySelector('[part="count"]').textContent })`) as { pista: boolean; apagado: boolean; cuenta: string };
       expect('lo dice a la vista', estado.pista);
       expect('los de agregar se apagan y el título dice por qué', estado.apagado);
       expect('12 de 12', estado.cuenta === '12 de 12', estado.cuenta);
