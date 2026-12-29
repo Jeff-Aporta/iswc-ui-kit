@@ -126,7 +126,12 @@
 }
 
 /* ── 2. Color → roles de tono (unica capa que conoce nombres) ─────────── */
-:host([color="brand"]) { @include brand-tones; }
+:host([color="brand"]) {
+  @include brand-tones;
+  /* El relleno de la marca puede traer TEXTURA (un degradado): lo escribe la app; sin el, el color solido de siempre. */
+  --_tone-fill: var(--iswc-brand-fill);
+  --_tone-fill-hover: var(--iswc-brand-fill-hover, var(--iswc-brand-fill));
+}
 :host([color="success"]) { @include tones(success); }
 :host([color="warning"]) { @include tones(warning); }
 :host([color="danger"]) { @include tones(danger); }
@@ -143,9 +148,9 @@
 /* ── 3. Appearance → consume roles (no conoce nombres de color) ─────────
    filled = default (sin variant) o variant="filled". */
 :host(:is([color]:not([variant]), [color][variant=""], [color][variant="compact"], [color][variant~="filled"])) {
-  --_bg: var(--_tone-strong);
-  --_bg-hover: var(--_tone-stronger);
-  --_bg-active: var(--_tone-strongest, var(--_tone-stronger));
+  --_bg: var(--_tone-fill, var(--_tone-strong));
+  --_bg-hover: var(--_tone-fill-hover, var(--_tone-stronger));
+  --_bg-active: var(--_tone-fill-hover, var(--_tone-strongest, var(--_tone-stronger)));
   --_border: var(--_tone-strong);
   --_text: var(--_tone-on);
   --_text-hover: var(--_tone-on);

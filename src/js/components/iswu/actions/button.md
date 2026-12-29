@@ -157,6 +157,8 @@ Propiedades públicas aparecen en tabla anterior; APIs heredadas se verifican en
 | Token | Uso |
 | --- | --- |
 | `--iswc-accent` | Token leído o definido por componente. |
+| `--iswc-brand-fill` | Relleno del botón lleno con `color="brand"`: admite un degradado (la textura de la marca). Sin él, el color sólido de la marca. |
+| `--iswc-brand-fill-hover` | El mismo relleno con el puntero encima. Default: `--iswc-brand-fill`. |
 | `--iswc-button-glyph-size` | Lado de `variant="glyph"`. Default `2em`. |
 | `--iswc-button-row-padding` | Relleno de `variant="row"`. Default `0.5em 0.75em`. |
 | `--iswc-button-row-gap` | Separación entre hijos de `variant="row"`. Default `0.75em`. |
