@@ -1,6 +1,6 @@
 ---
 name: red-directa-en-los-gates
-description: "Que los gates de un repo ISWC (build, pruebas de salud, e2e y el gate de reportes del CRM) no se caigan por el proxy del entorno: el proxy del nodo no puede tunelizar el CDN de jsdelivr ni GitHub, y el fallo aparece como «unsuccessful tunnel» (error 598 en las pruebas) o «CONNECT tunnel failed, response 403». Usar cuando un gate sale en rojo por red (no por codigo) en cualquier repo del kit, del CRM o de otra app ISWC."
+description: "Distinguir si un gate ISWC está en rojo por la red (el proxy del entorno corta el CDN o GitHub) o por el código, y qué hacer en cada caso sin esquivar el proxy ni aflojar pruebas."
 disparadores:
   - "unsuccessful tunnel"
   - "CONNECT tunnel failed"
@@ -9,79 +9,48 @@ disparadores:
   - las pruebas que consultan el CDN fallan
 ---
 
-# Runbook: los gates con red directa (el proxy del nodo no tuneliza el CDN ni GitHub)
+# Runbook: ¿el gate está rojo por la red o por el código?
 
-> Qué resuelve: que un gate ISWC en rojo por RED (no por código) se arregle. En el VPS hay un proxy de entorno
-> (`HTTPS_PROXY=http://127.0.0.1:<puerto>`) que **no puede tunelizar** el CDN de jsdelivr ni GitHub: el `CONNECT`
-> se corta con `403`. Todo lo que baja de la red (el conversor del kit, las paletas del kit al pin, las precargas
-> vivas, `git fetch`, `gh pr list`) se cae con «unsuccessful tunnel» o «CONNECT tunnel failed, response 403».
+Los gates bajan cosas del CDN y de GitHub (el conversor, las paletas del pin, las precargas, `git fetch`). Si el entorno tiene un
+proxy que no permite esos dominios, fallan con «unsuccessful tunnel» o «CONNECT tunnel failed, response 403» aunque el código esté bien.
 
-Encargo `iswc-overlays-viewport` (25-dic-2026, reparación): el gate del kit se caía en `W-PAL-03` (las paletas del
-kit al pin) y el del CRM en `W-PRC-01` (las precargas vivas) y en el paso `deno task test:reportes` (`git fetch`).
-El código estaba bien; la red del nodo no.
+## Rutas
 
-## Rutas (por equipo)
+`<BAUL>` es la carpeta de trabajo del PC (la carpeta `VPS` del disco `D:`).
 
-| Qué | PC | VPS |
-|---|---|---|
-| El kit (el conversor y los runners) | `D:/VPS/transversales/iswc-full/base/iswc-ui-kit` | `/root/work/transversales/iswc-full/base/iswc-ui-kit` |
-| El CRM (front y el gate de reportes) | `D:/VPS/projs/crm` | `/root/work/projs/crm` |
-| El perfil (los runbooks) | `D:/VPS/transversales/dsh-full/agents/dsh-perfiles` | el repo de perfiles del VPS |
-| El verificador de red (diagnóstico) | — | `curl -o /dev/null -w '%{http_code}' <url>` (con el proxy del entorno) |
+| PC | VPS |
+| --- | --- |
+| `<BAUL>/transversales/iswc-full/base/iswc-ui-kit` | `/root/work/transversales/iswc-full/base/iswc-ui-kit` |
 
-## La regla (lo que no se rompe)
+Vale para cualquier repo ISWC: los pasos se corren en el que falla.
 
-1. **El que baja algo del CDN o de GitHub sale a red directa**: `no_proxy` / `NO_PROXY` con el host, NO con el proxy.
-   El valor `*` vale para los runners que lanzan hijos (los hijos heredan la variable).
-2. **El que habla con GitHub (git fetch, gh pr list)**: `no_proxy=github.com,api.github.com,*.github.com`.
-3. **NO se desactivan pruebas ni el cooldown** por esto: el arreglo es de red, no de test.
+## Pasos
 
-## Pasos (con verificación)
+1. Ejecuta: busca en el registro del gate `unsuccessful tunnel`, `CONNECT tunnel failed` o `598`
+   - Verifica: sale alguno, y la dirección es del CDN o de GitHub.
+   - Si falla: si no sale, el rojo es de código o de pin: este runbook no aplica.
+2. Ejecuta: `curl -s -o /dev/null -w "%{http_code}\n" <la dirección que falló>`
+   - Verifica: `200`: la red pasa ahora, sigue en el paso 4.
+   - Si falla: `404`: el pin no existe, es del código. `000` o `403`: paso 3.
+3. Ejecuta: `env | grep -i proxy | sed "s#//.*@#//***@#"`
+   - Verifica: sabes si hay un proxy, sin enseñar sus claves.
+   - Si falla: con proxy: no lo esquives, PARA y pide al autor que permita el dominio. Sin proxy: es la red del equipo, espera y repite una vez.
+4. Ejecuta: `deno task test:all` (en el VPS, `turno-pesado deno task test:all`; en el PC, en el turno compartido)
+   - Verifica: `build`, `check`, `pin`, `test:health` y `test:e2e` en PASS, `peor exit = 0` y 0 saltadas.
+   - Si falla: arregla el primer rojo y repite. No aflojes ni saltes pruebas; el enfriamiento de las verdes no se desactiva.
 
-1. **Verificar que el fallo es de red y no de código**: repetir la llamada suelta.
-   `deno eval "const r = await fetch('<url del CDN>'); console.log(r.status)"` con el proxy sale `200` (el proxy a
-   veces deja pasar) pero el fallo es intermitente: la prueba que lo ve falla con `598` (su propio código de error)
-   o con «unsuccessful tunnel».
-   - Verifica: el error menciona `unsuccessful tunnel` o `CONNECT tunnel failed`, y la URL es del CDN/GitHub.
-2. **Kit — el conversor** (`src/utils/build.ts`): el import del conversor es una URL; para que la descarga no pase
-   por el proxy se importa de forma dinámica, DESPUÉS de poner `no_proxy`:
-   ```ts
-   if (!Deno.env.get('no_proxy')?.includes('*')) Deno.env.set('no_proxy', '*');
-   if (!Deno.env.get('NO_PROXY')?.includes('*')) Deno.env.set('NO_PROXY', '*');
-   const { construirApp, vigilarApp } = await import('https://cdn.jsdelivr.net/gh/.../construir-app.ts');
-   ```
-   - Verifica: `deno task build` termina en verde y escribe `dist/cdn/deps.json`.
-   - Si falla: el pin del kit (`deno.json` → `@jeff-aporta/iswc-base/`) no existe en jsdelivr → NO es red: es pin.
-3. **Kit — el runner de salud** (`agents/scripts/gate/test-health.mjs`): mismo `no_proxy=*` al principio (los hijos
-   heredan la variable). El runner de e2e (`agents/scripts/gate/e2e/run.ts`) YA lo hacía.
-   - Verifica: `deno task test:health --solo=<la prueba que caia>` en verde.
-4. **CRM — el front** (`front-crm/src/utils/build.ts`): igual que el paso 2. Y `front-crm/scripts/gate/test-health.mjs`:
-   mismo `no_proxy=*`.
-   - Verifica: `cd front-crm && deno task check && deno task test` en verde.
-5. **CRM — el gate de reportes** (`agents/scripts/reportes-verde.ts`): el `git fetch` y el `gh pr list` salen con
-   `no_proxy=github.com,api.github.com,*.github.com` en el `env` del `Deno.Command`.
-   - Verifica: `deno task test:reportes` sale 0 y dice «VERDE pulls».
-   - Si falla: el rojo es de estado del repo («faltan N commits de origin/main»), no de red: eso NO es de este runbook.
-6. **Gate completo** (una vez, al final): el gate declarado de cada repo (`.dsh-agentes.json`), con el cooldown ACTIVO.
-   - Verifica: el resumen del gate en verde y `saltadas=0`.
+## Lo que no se hace
 
-## Qué hacer si falla
+- Quitar el proxy, vaciar sus variables ni empujar por otra salida: la lista de dominios la decide el autor.
+- Saltar, aislar o aflojar pruebas, ni desactivar su enfriamiento: el arreglo es de red.
+- Confirmar `dist/`: lo regenera el sistema al publicar.
 
-- **El proxy deja pasar la URL suelta pero el gate sigue rojo**: el fallo NO era de red → es código o pin. Volver al
-  punto 1 con el mensaje exacto del detector.
-- **`deno task build` se queda sin `deps.json`**: el conversor bajó a medias → repetir; si persiste, el pin del kit
-  no existe (pin, no red).
-- **El gate del CRM pide `git pull`**: el repo está atrasado con `origin/main`, no es red. Que lo arregle el agente
-  del CRM, no este runbook.
+## Informe
 
-## Lo que NO se toca
-
-- Las pruebas: no se saltan, no se aislan ni se aflojan (el rojo era de red, y el arreglo es de red).
-- El cooldown: sigue activo (para forzar una suite, su mecanismo: `until -1`).
-- `dist/`: lo regenera el sistema al publicar; el agente no lo commitea.
-
-## Informe (formato fijo)
-
-- CAUSA: red (proxy del nodo) o código (el detector y su mensaje exacto).
-- ARREGLO: qué fichero y qué línea (el `no_proxy` de cada punto).
-- VERIFICACIÓN: el gate del repo en verde, `saltadas=0`, y el SHA del commit en cada repo tocado.
+```
+RUNBOOK: red-directa-en-los-gates
+NODO: <PC|VPS>
+PASOS: <n ok>/4
+RESULTADO: <OK|FALLO>
+DETALLE: <red|código|pin> · <dominio> · <gate>
+```
