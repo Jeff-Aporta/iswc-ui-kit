@@ -39,10 +39,23 @@ const reporte = { pin, repo, prefijo, url: url || null, catalogo: null, selector
 
 // 1. El catálogo publicado en ese SHA (ruta fija: dist/cdn/palettes.json, junto a plugin.json).
 const cdn = `https://cdn.jsdelivr.net/gh/${repo}@${pin}/dist/cdn/palettes.json`;
+
+/** Las paletas del kit (también llevan `init`) en el pin que declara el `deno.json` del plugin en ese SHA. */
+async function kitPalettes() {
+  const config = await fetch(`https://cdn.jsdelivr.net/gh/${repo}@${pin}/deno.json`);
+  if (!config.ok) throw new Error(`deno.json del plugin: HTTP ${config.status}`);
+  const kit = /is-webcomponents@([0-9a-f]{40})\//.exec(await config.text())?.[1];
+  if (!kit) throw new Error('el deno.json del plugin no fija el kit a un SHA');
+  const res = await fetch(`https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${kit}/src/styles/palettes.json`);
+  if (!res.ok) throw new Error(`paletas del kit: HTTP ${res.status}`);
+  return new Set((await res.json()).map((p) => p.value));
+}
+
 try {
   const res = await fetch(cdn);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const lista = await res.json();
+  const delKit = await kitPalettes();
   const propias = lista.filter((p) => typeof p.value === 'string' && p.value.startsWith(prefijo));
   reporte.catalogo = {
     url: cdn,
@@ -51,9 +64,9 @@ try {
     bases: lista.filter((p) => !p.variante).length,
     variantes: lista.filter((p) => p.variante).length,
     propias: propias.length,
-    sinPrefijo: lista.filter((p) => p.init && !String(p.value).startsWith(prefijo)).map((p) => p.value),
+    sinPrefijo: lista.filter((p) => !delKit.has(p.value) && !String(p.value).startsWith(prefijo)).map((p) => p.value),
   };
-  if (reporte.catalogo.sinPrefijo.length) reporte.errores.push(`paletas con init y prefijo ajeno al plugin: ${reporte.catalogo.sinPrefijo.join(', ')}`);
+  if (reporte.catalogo.sinPrefijo.length) reporte.errores.push(`paletas que no son del kit ni llevan el prefijo del plugin: ${reporte.catalogo.sinPrefijo.join(', ')}`);
   if (!reporte.catalogo.conInit) reporte.errores.push('el catálogo publicado no trae ninguna paleta con `init`');
 } catch (e) {
   reporte.errores.push(`no se pudo leer el catálogo publicado: ${e instanceof Error ? e.message : String(e)}`);
