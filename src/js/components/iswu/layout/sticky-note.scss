@@ -22,12 +22,12 @@
   box-sizing: border-box;
   min-block-size: 7em;
   padding: .75em;
-  border-radius: .2em .2em .9em .2em;
+  border-radius: var(--iswc-radius-sm) var(--iswc-radius-sm) calc(var(--iswc-radius) * 4) var(--iswc-radius-sm);
   box-shadow: 0 .2em .5em oklch(from var(--iswc-color-neutral) 0 0 0 / 14%);
 }
 
 .text { margin: 0; flex: 1 1 auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; text-align: start; }
-.read { @include reset-boton(0, 0); min-block-size: 2.75em; display: flex; align-items: flex-start; cursor: text; border-radius: .2em; }
+.read { @include reset-boton(0, 0); min-block-size: 2.75em; display: flex; align-items: flex-start; cursor: text; border-radius: var(--iswc-radius-sm); }
 
 textarea {
   @include reset-boton(0, 0);
@@ -61,7 +61,7 @@ textarea {
 }
 .swatch[aria-pressed='true']::before { outline: .125em solid var(--iswc-surface-text); outline-offset: .125em; }
 
-.tool { @include reset-boton(0 .6em, 0); min-block-size: 2.75em; min-inline-size: 2.75em; font-weight: 600; cursor: pointer; border-radius: .4em; }
+.tool { @include reset-boton(0 .6em, 0); min-block-size: 2.75em; min-inline-size: 2.75em; font-weight: 600; cursor: pointer; border-radius: var(--iswc-radius); }
 .tool:hover { text-decoration: underline; }
 .tool[hidden] { @include oculto; }
 .retry { align-self: start; margin-inline-start: -.6em; }

@@ -332,11 +332,4 @@ export type StickyNoteChanges = { text?: string; color?: StickyColor; pinned?: b
 export type StickyNoteEventos = { 'iswc-note-change': StickyNoteChanges; 'iswc-note-remove': undefined; 'iswc-note-retry': undefined; 'iswc-note-edit': { editing: boolean } };
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
-export type StickyBoardEventos = {
-  'iswc-board-add': { id: string; text: string; color: StickyColor; pinned: boolean };
-  'iswc-board-change': { id: string; changes: StickyNoteChanges };
-  'iswc-board-order': { id: string; ids: string[] };
-  'iswc-board-remove': { id: string };
-  'iswc-board-restore': { id: string };
-  'iswc-board-retry': { id: string; note: StickyNoteData; isNew: boolean };
-};
+export type StickyBoardEventos = { 'iswc-board-add': { id: string; text: string; color: StickyColor; pinned: boolean }; 'iswc-board-change': { id: string; changes: StickyNoteChanges }; 'iswc-board-order': { id: string; ids: string[] }; 'iswc-board-remove': { id: string }; 'iswc-board-restore': { id: string }; 'iswc-board-retry': { id: string; note: StickyNoteData; isNew: boolean } };
