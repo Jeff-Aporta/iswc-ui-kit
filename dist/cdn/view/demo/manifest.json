@@ -344,6 +344,14 @@
     "file": "../../js/components/iswu/layout/seat-panel.json?v=dcf98aa4"
   },
   {
+    "tag": "iswc-sticky-note",
+    "file": "../../js/components/iswu/layout/sticky-note.json?v=f51cf355"
+  },
+  {
+    "tag": "iswc-sticky-board",
+    "file": "../../js/components/iswu/layout/sticky-board.json?v=a47429fb"
+  },
+  {
     "tag": "iswc-grid-layout",
     "file": "../../js/components/iswu/layout/grid-layout.json?v=56305817"
   },

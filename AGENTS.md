@@ -261,6 +261,8 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [seat-panel](src/js/components/iswu/layout/seat-panel.md) — tag: iswc-seat-panel
 - [session-menu](src/js/components/iswu/layout/session-menu.md) — tag: iswc-session-menu
 - [split-panel](src/js/components/iswu/layout/split-panel.md) — tag: iswc-split-panel
+- [sticky-board](src/js/components/iswu/layout/sticky-board.md) — tag: iswc-sticky-board
+- [sticky-note](src/js/components/iswu/layout/sticky-note.md) — tag: iswc-sticky-note
 - [table-chip](src/js/components/iswu/layout/table-chip.md) — tag: iswc-table-chip
 - [README](src/js/components/iswu/locales/README.md) — Multi-local: la cadena, sus zonas y sus locales (el selector de local con su jerarquía y el aviso del alcance de los datos).
 - [branch-selector](src/js/components/iswu/locales/branch-selector.md) — tag: iswc-branch-selector

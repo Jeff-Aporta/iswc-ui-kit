@@ -1,0 +1,108 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-sticky-note",
+  "category": "layout",
+  "title": "&lt;iswc-sticky-note&gt;",
+  "titleHtml": false,
+  "description": "Una nota adhesiva: papel de color, texto, autor y cuándo. Se edita en el sitio.",
+  "storageKey": "docs-iswc-sticky-note",
+  "events": [
+    {
+      "name": "iswc-note-change",
+      "detail": "{ text?: string; color?: StickyColor; pinned?: boolean }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-note-remove",
+      "detail": "undefined",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-note-retry",
+      "detail": "undefined",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-note-edit",
+      "detail": "{ editing: boolean }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Una nota adhesiva: papel de color, texto, autor y cuándo. Se edita en el sitio.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-sticky-note id=\"pg-sticky-note\" text=\"Prefiere que le escriban en la tarde.\" color=\"azul\" author=\"Julián\" when=\"2026-12-27T15:00:00Z\"></iswc-sticky-note>",
+          "target": "#pg-sticky-note",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:color",
+              "label": "color",
+              "options": [
+                "amarillo",
+                "azul",
+                "verde",
+                "rosa"
+              ],
+              "default": "azul"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:pinned",
+              "label": "pinned"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:readonly",
+              "label": "readonly"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:saving",
+              "label": "saving"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "lede": "Fijada, solo lectura, guardando y con un error que se puede reintentar.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-sticky-note text=\"Alérgico al maní. Confirmar siempre.\" author=\"Tatiana\" pinned></iswc-sticky-note> <iswc-sticky-note text=\"Solo se lee.\" color=\"verde\" author=\"Julián\" readonly></iswc-sticky-note> <iswc-sticky-note text=\"Pidió cotización para 40 personas.\" color=\"azul\" saving></iswc-sticky-note> <iswc-sticky-note text=\"Llamar el lunes.\" color=\"rosa\" error=\"No se guardó. Revisa la conexión.\"></iswc-sticky-note>"
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "Una nota adhesiva: papel de color, texto, autor y cuándo. Se edita en el sitio."
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-sticky-note id=\"pg-sticky-note\" text=\"Prefiere que le escriban en la tarde.\" color=\"azul\" author=\"Julián\" when=\"2026-12-27T15:00:00Z\"></iswc-sticky-note>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "atributos",
+      "eventos",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

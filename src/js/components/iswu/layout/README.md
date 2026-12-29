@@ -8,6 +8,8 @@ Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 | Tag | Título | Documento |
 |---|---|---|
 | `iswc-split-panel` | Panel dividido | [split-panel.md](split-panel.md) |
+| `iswc-sticky-board` | Tablero de notas | [sticky-board.md](sticky-board.md) |
+| `iswc-sticky-note` | Nota adhesiva | [sticky-note.md](sticky-note.md) |
 | `iswc-main` | Main | [main.md](main.md) |
 | `iswc-card` | Card | [card.md](card.md) |
 | `iswc-flex-layout` | Flex Layout | [flex-layout.md](flex-layout.md) |

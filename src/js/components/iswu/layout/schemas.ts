@@ -301,3 +301,42 @@ export type MesaChip = { id: string; numero: string; capacidad: number; comensal
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase. */
 export type TableChipEventos = { 'iswc-table-chip-select': { id: string; numero: string; capacidad: number; comensales: number; sector: string; estado: EstadoMesa; }; };
+
+/**
+ * sticky-note y sticky-board — tipos de `<iswc-sticky-note>` y `<iswc-sticky-board>`.
+ */
+
+/** Los colores del catálogo: la clave viaja en los datos; el tono lo pone el tema. */
+const StickyColorSchema = z.enum(['amarillo', 'azul', 'verde', 'rosa']);
+export const STICKY_COLORS = StickyColorSchema.options;
+export type StickyColor = z.infer<typeof StickyColorSchema>;
+
+/** Una nota tal como la recibe el tablero. Lo que no encaja cae a su valor por defecto. */
+export const StickyNoteDataSchema = z.object({
+  id: z.union([z.string().min(1), z.number()]).transform(String),
+  text: z.string().catch(''),
+  color: StickyColorSchema.catch('amarillo'),
+  pinned: z.boolean().catch(false),
+  author: z.string().catch(''),
+  when: z.string().catch(''),
+  readonly: z.boolean().catch(false),
+  saving: z.boolean().catch(false),
+  error: z.string().catch(''),
+});
+export type StickyNoteData = z.infer<typeof StickyNoteDataSchema>;
+
+/** Lo que una persona cambia en una nota. */
+export type StickyNoteChanges = { text?: string; color?: StickyColor; pinned?: boolean };
+
+/** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
+export type StickyNoteEventos = { 'iswc-note-change': StickyNoteChanges; 'iswc-note-remove': undefined; 'iswc-note-retry': undefined; 'iswc-note-edit': { editing: boolean } };
+
+/** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
+export type StickyBoardEventos = {
+  'iswc-board-add': { id: string; text: string; color: StickyColor; pinned: boolean };
+  'iswc-board-change': { id: string; changes: StickyNoteChanges };
+  'iswc-board-order': { id: string; ids: string[] };
+  'iswc-board-remove': { id: string };
+  'iswc-board-restore': { id: string };
+  'iswc-board-retry': { id: string; note: StickyNoteData; isNew: boolean };
+};

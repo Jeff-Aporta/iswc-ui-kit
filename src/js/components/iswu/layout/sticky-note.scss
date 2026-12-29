@@ -1,0 +1,71 @@
+@charset "UTF-8";
+@use 'kit' as *;
+@use 'mixins' as *;
+
+:host { display: block; min-inline-size: 0; font-family: var(--iswc-font-family); font-size: inherit; }
+:host([hidden]) { @include oculto; }
+
+/* El aviso del tema es ámbar: el amarillo es ese tono, girado y más claro. */
+/* Cada color es una familia del tema mezclada con el fondo donde está la nota: sirve en claro, oscuro y panda. */
+[data-color='amarillo'] { --_ink: var(--iswc-sticky-yellow, oklch(from var(--iswc-color-warning) calc(l + .1) c calc(h + 25))); }
+[data-color='azul'] { --_ink: var(--iswc-sticky-blue, var(--iswc-color-info)); }
+[data-color='verde'] { --_ink: var(--iswc-sticky-green, var(--iswc-color-success)); }
+[data-color='rosa'] { --_ink: var(--iswc-sticky-pink, var(--iswc-color-danger)); }
+
+.paper {
+  --_page: var(--iswc-bg);
+  @include superficie(color-mix(in oklab, var(--_ink) 26%, var(--_page)));
+  background: var(--iswc-surface-bg);
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+  box-sizing: border-box;
+  min-block-size: 7em;
+  padding: .75em;
+  border-radius: .2em .2em .9em .2em;
+  box-shadow: 0 .2em .5em oklch(from var(--iswc-color-neutral) 0 0 0 / 14%);
+}
+
+.text { margin: 0; flex: 1 1 auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; text-align: start; }
+.read { @include reset-boton(0, 0); min-block-size: 2.75em; display: flex; align-items: flex-start; cursor: text; border-radius: .2em; }
+
+textarea {
+  @include reset-boton(0, 0);
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 4.5em;
+  field-sizing: content;
+  max-block-size: 16em;
+  resize: none;
+  line-height: 1.5;
+  outline: 0;
+}
+/* El campo no lleva marco propio: el foco se ve en el papel entero. */
+.paper:has(textarea:focus-visible) { @include foco-visible(var(--iswc-surface-text), .125em, .125em); }
+
+.foot { display: flex; align-items: center; justify-content: space-between; gap: .5em; min-inline-size: 0; }
+.meta { font-size: .8125em; color: var(--iswc-text-soft); overflow-wrap: anywhere; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; margin: 0 -.375em -.375em; }
+.colors { display: flex; margin-inline-end: auto; }
+.swatch { @include reset-boton(0, 0); inline-size: 2.75em; block-size: 2.75em; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
+.swatch::before {
+  content: '';
+  inline-size: 1.75em;
+  block-size: 1.75em;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--_ink) 55%, var(--_page));
+  border: .0625em solid var(--iswc-text-dim);
+  box-sizing: border-box;
+}
+.swatch[aria-pressed='true']::before { outline: .125em solid var(--iswc-surface-text); outline-offset: .125em; }
+
+.tool { @include reset-boton(0 .6em, 0); min-block-size: 2.75em; min-inline-size: 2.75em; font-weight: 600; cursor: pointer; border-radius: .4em; }
+.tool:hover { text-decoration: underline; }
+.tool[hidden] { @include oculto; }
+.retry { align-self: start; margin-inline-start: -.6em; }
+button:focus-visible { @include foco-visible(var(--iswc-surface-text), .125em, .0625em); }
+
+.status { font-size: .8125em; font-weight: 600; }
+.status:empty { position: absolute; }

@@ -1,0 +1,108 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-sticky-board",
+  "category": "layout",
+  "title": "&lt;iswc-sticky-board&gt;",
+  "titleHtml": false,
+  "description": "Un tablero de notas adhesivas: agregar, ordenar, borrar y deshacer.",
+  "storageKey": "docs-iswc-sticky-board",
+  "events": [
+    {
+      "name": "iswc-board-add",
+      "detail": "{ id: string; text: string; color: StickyColor; pinned: boolean }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-board-change",
+      "detail": "{ id: string; changes: StickyNoteChanges }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-board-order",
+      "detail": "{ id: string; ids: string[] }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-board-remove",
+      "detail": "{ id: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-board-restore",
+      "detail": "{ id: string }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-board-retry",
+      "detail": "{ id: string; note: StickyNoteData; isNew: boolean }",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Un tablero de notas adhesivas: agregar, ordenar, borrar y deshacer.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-sticky-board id=\"pg-sticky-board\" notes='[{\"id\":\"1\",\"text\":\"Alérgico al maní. Confirmar siempre.\",\"color\":\"amarillo\",\"pinned\":true,\"author\":\"Tatiana\"},{\"id\":\"2\",\"text\":\"Prefiere que le escriban en la tarde.\",\"color\":\"azul\",\"author\":\"Julián\",\"when\":\"2026-12-27T15:00:00Z\"},{\"id\":\"3\",\"text\":\"Pidió cotización para 40 personas.\",\"color\":\"verde\",\"author\":\"Tatiana\",\"when\":\"2026-12-20T15:00:00Z\"}]'></iswc-sticky-board>",
+          "target": "#pg-sticky-board",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:new-color",
+              "label": "new-color",
+              "options": [
+                "amarillo",
+                "azul",
+                "verde",
+                "rosa"
+              ],
+              "default": "amarillo"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:readonly",
+              "label": "readonly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vacio",
+      "title": "Sin notas",
+      "lede": "Sin notas lo dice y deja agregar la primera.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-sticky-board></iswc-sticky-board>"
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "Un tablero de notas adhesivas: agregar, ordenar, borrar y deshacer."
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-sticky-board id=\"pg-sticky-board\" notes='[{\"id\":\"1\",\"text\":\"Alérgico al maní. Confirmar siempre.\",\"color\":\"amarillo\",\"pinned\":true,\"author\":\"Tatiana\"},{\"id\":\"2\",\"text\":\"Prefiere que le escriban en la tarde.\",\"color\":\"azul\",\"author\":\"Julián\",\"when\":\"2026-12-27T15:00:00Z\"},{\"id\":\"3\",\"text\":\"Pidió cotización para 40 personas.\",\"color\":\"verde\",\"author\":\"Tatiana\",\"when\":\"2026-12-20T15:00:00Z\"}]'></iswc-sticky-board>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "atributos",
+      "eventos",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}
