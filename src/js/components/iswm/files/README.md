@@ -9,6 +9,7 @@ Archivos: ver y editar ficheros de texto, CSV, DOCX, PPTX y PDF.
 |---|---|---|
 | `iswc-file-view` | File View | [file-view.md](file-view.md) |
 | `iswc-file-edit` | File Edit | [file-edit.md](file-edit.md) |
+| `iswc-file-explorer` | File Explorer | [file-explorer.md](file-explorer.md) |
 <!-- /generado:componentes -->
 
 ## El editor de texto (grupo 16)

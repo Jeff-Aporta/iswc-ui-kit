@@ -644,6 +644,10 @@
     "file": "../../js/components/iswm/files/file-edit.json?v=ac139839"
   },
   {
+    "tag": "iswc-file-explorer",
+    "file": "../../js/components/iswm/files/file-explorer.json?v=cfc85ee4"
+  },
+  {
     "tag": "iswc-file-view",
     "file": "../../js/components/iswm/files/file-view.json?v=faa75263"
   },

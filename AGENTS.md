@@ -94,6 +94,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [csv-view](src/js/components/iswm/files/csv-view.md) — tag: iswc-csv-view
 - [docx-view](src/js/components/iswm/files/docx-view.md) — tag: iswc-docx-view
 - [file-edit](src/js/components/iswm/files/file-edit.md) — tag: iswc-file-edit
+- [file-explorer](src/js/components/iswm/files/file-explorer.md) — tag: iswc-file-explorer
 - [file-view](src/js/components/iswm/files/file-view.md) — tag: iswc-file-view
 - [pptx-view](src/js/components/iswm/files/pptx-view.md) — tag: iswc-pptx-view
 - [txt-edit](src/js/components/iswm/files/txt-edit.md) — tag: iswc-txt-edit

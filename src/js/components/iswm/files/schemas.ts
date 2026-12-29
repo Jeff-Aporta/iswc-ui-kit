@@ -125,3 +125,24 @@ export type TxtEditEventos = TextEditorEventos;
 
 /** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
 export type TxtViewEventos = { 'iswc-load': { bytes: number }; 'iswc-error': { reason: string } };
+
+/**
+ * file-explorer.ts — los tipos de `<iswc-file-explorer>`.
+ */
+
+/** Las clases de archivo que distingue el explorador. */
+export const FILE_KINDS = ['image', 'sticker', 'audio', 'video', 'document'] as const;
+export type ExplorerKind = (typeof FILE_KINDS)[number];
+/** Cómo se ordena la lista (la ordena quien trae los datos). */
+export const FILE_SORTS = ['newest', 'oldest', 'largest'] as const;
+export type FileSort = (typeof FILE_SORTS)[number];
+export const FILE_LAYOUTS = ['grid', 'list'] as const;
+export type FileLayout = (typeof FILE_LAYOUTS)[number];
+
+/** Uno de los tamaños de una imagen. */
+export type ExplorerSize = { name: string; /** La extensión con que quedó: al optimizar puede cambiar. */ format: string; width: number; height: number; bytes: number; url: string };
+/** Un archivo del explorador; una imagen con varios tamaños es UNO. */
+export type ExplorerFile = { id: string; name: string; mime: string; kind: ExplorerKind; /** Con todos sus tamaños. */ bytes: number; date: string; url: string; thumb: string; /** De quién es, si hace falta decirlo. */ owner: string; /** Lo que conviene saber de él: «Se borra el 3 de febrero». */ note: string; removable: boolean; sizes: ExplorerSize[] };
+
+/** Eventos del componente (HOW-6): `declare static events` en la clase; los documenta scripts/sondas/eventos.ts. */
+export type FileExplorerEventos = { 'iswc-files-more': undefined; 'iswc-files-query': { text: string; kind: ExplorerKind | ''; sort: FileSort }; 'iswc-files-select': { id: string }; 'iswc-files-open': { id: string; url: string }; 'iswc-files-remove': { id: string } };
