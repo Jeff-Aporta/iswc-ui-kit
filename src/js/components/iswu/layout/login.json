@@ -129,11 +129,15 @@
     {
       "id": "multi",
       "title": "Modo multi-cuenta",
-      "lede": "Selector de cuentas con avatar, añadir y quitar. La cuenta activa se marca con selected.",
+      "lede": "Cada cuenta dice lo que tiene sin leer y si su sesión venció. A una sesión viva se cambia sin clave; a la vencida se le pide.",
       "blocks": [
         {
           "kind": "demo",
-          "html": "<iswc-login id=\"loginMulti\" mode=\"multi\" heading=\"Tus cuentas\" subtitle=\"Elige una cuenta o añade otra\" providers=\"[{&quot;id&quot;:&quot;acme&quot;,&quot;name&quot;:&quot;Acme&quot;},{&quot;id&quot;:&quot;beta&quot;,&quot;name&quot;:&quot;Beta&quot;}]\" selected=\"ana\" show-password allow-logout-all></iswc-login>"
+          "html": "<iswc-login id=\"loginMulti\" mode=\"multi\" heading=\"Tus cuentas\" subtitle=\"Elige una cuenta o añade otra\" providers=\"[{&quot;id&quot;:&quot;acme&quot;,&quot;name&quot;:&quot;Acme&quot;},{&quot;id&quot;:&quot;beta&quot;,&quot;name&quot;:&quot;Beta&quot;}]\" selected=\"jeff\" accounts=\"[{&quot;id&quot;:&quot;jeff&quot;,&quot;name&quot;:&quot;Jeff&quot;,&quot;email&quot;:&quot;Administrador&quot;,&quot;state&quot;:&quot;active&quot;},{&quot;id&quot;:&quot;ana&quot;,&quot;name&quot;:&quot;Ana&quot;,&quot;email&quot;:&quot;Asesora&quot;,&quot;state&quot;:&quot;active&quot;,&quot;badge&quot;:3},{&quot;id&quot;:&quot;mario&quot;,&quot;name&quot;:&quot;Mario&quot;,&quot;email&quot;:&quot;Mesero&quot;,&quot;state&quot;:&quot;expired&quot;}]\" show-password allow-logout-all></iswc-login>"
+        },
+        {
+          "kind": "demo",
+          "html": "<iswc-session-menu mode=\"session\" name=\"Jeff\" subtitle=\"Administrador\"><iswc-login mode=\"multi\" compact selected=\"jeff\" accounts=\"[{&quot;id&quot;:&quot;jeff&quot;,&quot;name&quot;:&quot;Jeff&quot;,&quot;email&quot;:&quot;Administrador&quot;,&quot;state&quot;:&quot;active&quot;},{&quot;id&quot;:&quot;ana&quot;,&quot;name&quot;:&quot;Ana&quot;,&quot;email&quot;:&quot;Asesora&quot;,&quot;state&quot;:&quot;active&quot;,&quot;badge&quot;:3},{&quot;id&quot;:&quot;mario&quot;,&quot;name&quot;:&quot;Mario&quot;,&quot;email&quot;:&quot;Mesero&quot;,&quot;state&quot;:&quot;expired&quot;}]\"></iswc-login></iswc-session-menu>"
         }
       ]
     }

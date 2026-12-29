@@ -81,6 +81,7 @@ import './login.js';
 | `mode` | `single` \| `multi` | Default `single`. En `multi` aparece el selector de cuentas. |
 | `provider` | string | Nombre del proveedor por defecto. |
 | `providers` | JSON | `[{ id, name }]`; si hay más de uno se muestra `<iswc-select>`. |
+| `accounts` | JSON | Las cuentas, igual que la propiedad `accounts`. |
 | `heading` | string | Título del panel. |
 | `subtitle` | string | Texto secundario. |
 | `selected` | string | Id de la cuenta activa (reflejado). |
@@ -99,7 +100,7 @@ import './login.js';
 
 | Propiedad | Acceso | Notas |
 | --- | --- | --- |
-| `accounts` | lectura/escritura | `LoginAccount[]` = `{ id, name?, email?, avatar?, provider?, lastUsed? }`. |
+| `accounts` | lectura/escritura | `LoginAccount[]` = `{ id, name?, email?, avatar?, provider?, lastUsed?, badge?, state? }`. `badge` es lo que tiene sin leer (más de 99 sale «99+»). `state` es `active` o `expired`. |
 | `sessions` | lectura/escritura | `LoginSession[]` = `{ id, ip?, device?, os?, browser?, lastAccess?, current? }`. |
 | `selected` | lectura/escritura | Atajo de `selected`. |
 | `remember` | lectura/escritura | Atajo del atributo. |
@@ -170,9 +171,25 @@ import './login.js';
 
 `data-mode="single|multi"` y `data-busy="true|false"` en el host.
 
+## Comportamiento de las cuentas
+
+- Con `state: "active"` en la cuenta elegida no se muestra el formulario: cambiar a una sesión viva no pide clave.
+- Con `state: "expired"` la fila dice «La sesión venció. Entra de nuevo» y, al elegirla, pide la clave solo a esa.
+- Sin `state`, la cuenta elegida muestra siempre su clave.
+- Para agregar otra cuenta, vacía `selected`: vuelve la entrada en blanco.
+- Al cambiar `accounts` (llega un aviso) el foco se queda en la fila donde estaba.
+
+En el menú de la persona va dentro de [`<iswc-session-menu>`](session-menu.md), con `compact`:
+
+```html
+<iswc-session-menu mode="session" name="Jeff">
+  <iswc-login mode="multi" compact allow-add-account></iswc-login>
+</iswc-session-menu>
+```
+
 ## Accesibilidad
 
 - La cabecera usa `h2`; el panel respeta el orden de tabulación natural.
-- Las filas de cuenta son `role="button"` con `tabindex="0"` y foco visible.
+- Cada cuenta es un botón de 44 px de alto (Enter y Espacio la eligen); la activa lleva `aria-current`. Lo que tiene sin leer se oye completo («3 sin leer») y «Quitar» dice a quién.
 - Los errores viajan en `<iswc-callout>` (role status del propio componente) y además en `error-text` de cada `<iswc-input>`.
 - Los diálogos usan `<iswc-dialog>` (focus-trap, Escape y restauración de foco nativos del kit).

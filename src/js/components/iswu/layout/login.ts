@@ -18,6 +18,7 @@ import css from 'iswc:css';
  *   mode              single (default) | multi
  *   provider          nombre del proveedor por defecto (default "Cuenta")
  *   providers         JSON [{ id, name }] -> selector visible si hay >1
+ *   accounts          JSON de cuentas (lo mismo que la propiedad)
  *   heading           título (default "Iniciar sesión")
  *   subtitle          texto bajo el título
  *   selected          id de la cuenta activa (reflected)
@@ -35,7 +36,7 @@ import css from 'iswc:css';
  *   password-toggle   boolean — botón para mostrar/ocultar la contraseña
  *
  * Propiedades
- *   accounts   LoginAccount[]  { id, name?, email?, avatar?, provider?, lastUsed? }
+ *   accounts   LoginAccount[]  { id, name?, email?, avatar?, provider?, lastUsed?, badge?, state? }
  *   sessions   LoginSession[]  { id, ip?, device?, os?, browser?, lastAccess?, current? }
  *   selected   string
  *   remember   boolean
@@ -136,12 +137,12 @@ class IswcLogin extends IswcElement {
   static override tag = 'iswc-login';
   declare static events: LoginEventos;
   static override css = css;
-  static override deps = ['iswc-button', 'iswc-avatar', 'iswc-callout'];
+  static override deps = ['iswc-button', 'iswc-avatar', 'iswc-callout', 'iswc-icon'];
   static override observed = [
       'mode', 'provider', 'providers', 'heading', 'subtitle', 'selected',
       'remember', 'busy', 'disabled', 'error', 'notice',
       'allow-add-account', 'allow-logout-all', 'show-sessions', 'show-password',
-      'compact', 'password-toggle',
+      'compact', 'password-toggle', 'accounts',
     ];
 
   #accounts: LoginAccount[] = [];
@@ -226,10 +227,15 @@ class IswcLogin extends IswcElement {
   /** Los atributos que el parser trae puestos se aplican aquí (ElementBase silencia el ACC previo). */
   override onConnected(): void {
     upgradeProperties(this, ['accounts', 'sessions']);
+    if (!this.#accounts.length) this.#accounts = this.#json('accounts') as LoginAccount[];
     this.#render();
   }
 
   override onAttributeChanged(name: string): void {
+    if (name === 'accounts') {
+      this.accounts = this.#json('accounts') as LoginAccount[];
+      return;
+    }
     this.#render();
     if (name === 'remember') this.#emit('iswc-remember-change', { remember: this.remember });
   }
@@ -405,6 +411,8 @@ class IswcLogin extends IswcElement {
     this.#accountsPanel.hidden = !multi;
     this.#btnAdd.hidden = !multi;
     if (multi) this.#renderAccounts(account);
+    // Una sesión viva no pide clave: el formulario sale al agregar o si la elegida venció.
+    this.#form.hidden = multi && account?.state === 'active';
 
     if (multi && account) {
       this.#username.value = account.name || account.email || '';
@@ -434,23 +442,31 @@ class IswcLogin extends IswcElement {
       this.#accountsList.innerHTML = '<li class="accounts-empty">Sin cuentas guardadas. Inicia sesión para añadir una.</li>';
       return;
     }
+    // La lista se vuelve a pintar con cada aviso: quien está en una fila se queda en ella.
+    const focused = this.shadowRoot!.activeElement as HTMLElement | null;
+    const focusedId = focused?.closest<HTMLElement>('.account')?.dataset['id'];
+    const focusedAction = focused?.dataset['action'];
     this.#accountsList.innerHTML = this.#accounts.map((a) => {
       const active = account?.id === a.id;
       const initials = this.#initials(a.name || a.email || a.id);
       const label = a.name || a.email || a.id;
-      const sub = a.email && a.name ? a.email : (a.provider ?? '');
+      const expired = a.state === 'expired';
+      const sub = expired ? 'La sesión venció. Entra de nuevo' : a.email && a.name ? a.email : (a.provider ?? '');
+      const unread = Math.max(0, Math.floor(Number(a.badge) || 0));
       return (
-        '<li class="account' + (active ? ' is-active' : '') + '" data-id="' + this.#esc(a.id) + '">' +
-          '<span class="account-select" role="button" tabindex="0" data-action="select">' +
+        '<li class="account' + (active ? ' is-active' : '') + (expired ? ' is-expired' : '') + '" data-id="' + this.#esc(a.id) + '">' +
+          '<button type="button" class="account-select" data-action="select"' + (active ? ' aria-current="true"' : '') + '>' +
             '<iswc-avatar initials="' + this.#esc(initials) + '"' +
               (a.avatar ? ' image="' + this.#esc(a.avatar) + '"' : '') + '></iswc-avatar>' +
             '<span class="account-text">' +
               '<span class="account-name">' + this.#esc(label) + '</span>' +
               (sub ? '<span class="account-sub">' + this.#esc(sub) + '</span>' : '') +
             '</span>' +
+            (unread ? '<span class="account-badge">' + (unread > 99 ? '99+' : unread) + '<span class="sr"> sin leer</span></span>' : '') +
             (active ? '<span class="account-active">Activa</span>' : '') +
-          '</span>' +
-          '<iswc-button size="sm" variant="plain" color="danger" data-action="remove">Quitar</iswc-button>' +
+          '</button>' +
+          '<iswc-button size="sm" variant="plain" color="danger" data-action="remove" aria-label="Quitar ' + this.#esc(label) + '">' +
+            (this.hasAttribute('compact') ? '<iswc-icon icon="mdi:close" aria-hidden="true"></iswc-icon>' : 'Quitar') + '</iswc-button>' +
         '</li>'
       );
     }).join('');
@@ -461,14 +477,16 @@ class IswcLogin extends IswcElement {
       row.querySelector('[data-action="select"]')?.addEventListener('click', () => {
         this.selected = id;
         this.#emit('iswc-account-select', { account: account2 });
-        this.#render();
-        this.#password?.focus?.();
+        if (!this.#form.hidden) this.#password?.focus?.();
       });
       row.querySelector('[data-action="remove"]')?.addEventListener('click', (event) => {
         event.stopPropagation();
         this.#emit('iswc-remove-account', { account: account2 });
       });
     });
+    if (!focusedId || !focusedAction) return;
+    const row = [...this.#accountsList.querySelectorAll<HTMLElement>('.account')].find((r) => r.dataset['id'] === focusedId);
+    row?.querySelector<HTMLElement>(`[data-action="${focusedAction}"]`)?.focus();
   }
 
   #renderSessions(): void {
@@ -507,20 +525,25 @@ class IswcLogin extends IswcElement {
     });
   }
 
+  /** La lista que trae un atributo en JSON; si no es una lista, vacía. */
+  #json(name: string): unknown[] {
+    try {
+      const parsed: unknown = JSON.parse(this.getAttribute(name) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
   #providers(): { id: string; name: string }[] {
-    const raw = this.getAttribute('providers');
-    if (raw) {
-      try {
-        const parsed: unknown = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) {
-          return parsed
-            .map((p: unknown) => {
-              const item = (p ?? {}) as { id?: unknown; name?: unknown };
-              return { id: String(item.id ?? item.name ?? ''), name: String(item.name ?? item.id ?? '') };
-            })
-            .filter((p) => p.id);
-        }
-      } catch { /* ignora JSON inválido */ }
+    const parsed = this.#json('providers');
+    if (parsed.length) {
+      return parsed
+        .map((p: unknown) => {
+          const item = (p ?? {}) as { id?: unknown; name?: unknown };
+          return { id: String(item.id ?? item.name ?? ''), name: String(item.name ?? item.id ?? '') };
+        })
+        .filter((p) => p.id);
     }
     return [{ id: this.getAttribute('provider') || 'cuenta', name: this.getAttribute('provider') || 'Cuenta' }];
   }

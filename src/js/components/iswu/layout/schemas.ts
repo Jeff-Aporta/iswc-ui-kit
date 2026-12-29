@@ -94,6 +94,10 @@ const LoginAccountSchema = z.object({
   avatar: z.string().optional(),
   provider: z.string().optional(),
   lastUsed: z.string().optional(),
+  /** Lo que tiene sin leer. */
+  badge: z.number().optional(),
+  /** Con la sesión viva no se pide clave; vencida, sí. Sin decirlo, se pide siempre. */
+  state: z.enum(['active', 'expired']).optional(),
 });
 export type LoginAccount = z.infer<typeof LoginAccountSchema>;
 

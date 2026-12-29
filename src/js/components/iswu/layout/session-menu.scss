@@ -130,3 +130,5 @@
 .ses-profile { display: flex; flex-direction: column; gap: 0.15em; padding: 0.45em 0.7em 0.55em; }
 .ses-profile-name { font-size: 0.95em; font-weight: 650; line-height: 1.2; }
 .ses-profile-subtitle { font-size: 0.8em; font-weight: 600; line-height: 1.2; color: var(--iswc-text-dim, inherit); }
+/* Las cuentas, entre el perfil y la salida. */
+::slotted(iswc-login) { padding: .2em .35em .4em; margin-block-end: .35em; border-block-end: 1px solid var(--iswc-session-menu-border); }

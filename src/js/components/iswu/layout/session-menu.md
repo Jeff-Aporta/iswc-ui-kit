@@ -109,7 +109,7 @@ Iconos locales (sin api.iconify.design): ver `app-shell.md` → «Iconos sin dep
 
 | Slot | Contenido |
 | --- | --- |
-| (default) | `<iswc-dropdown-item>` propios, entre el perfil y "Cerrar sesión". Solo en el modo `session`. |
+| (default) | `<iswc-dropdown-item>` propios, y `<iswc-login mode="multi" compact>` para cambiar de cuenta, entre el perfil y "Cerrar sesión". Solo en el modo `session`. |
 | `extra` | Segunda pestaña del acceso (solo en el modo `login`). Sin él no hay pestañas. |
 
 ### Eventos
@@ -216,7 +216,7 @@ retira del registro el 12-dic-2027).
 
 - El tag no lee tokens ni JWT: la app pone `logged`, `name` y `subtitle`.
 - Un solo tag con dos modos: no crees un segundo componente para el acceso.
-- Items extra = `<iswc-dropdown-item>` en el slot; nada de HTML suelto.
+- Items extra = `<iswc-dropdown-item>` en el slot, y [`<iswc-login mode="multi" compact>`](login.md) para las cuentas; nada de HTML suelto.
 - No acoples roles, "ver como" ni permisos de un backend: van como items propios.
 
 ## Fuentes

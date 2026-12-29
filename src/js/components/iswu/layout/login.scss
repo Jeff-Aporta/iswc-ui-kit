@@ -60,11 +60,30 @@
   }
 }
 
-.account-select { display: flex; align-items: center; gap: 0.6em; flex: 1 1 auto; min-inline-size: 0; cursor: pointer; border-radius: inherit; outline: none; &:focus-visible { box-shadow: 0 0 0 .125em var(--iswc-login-accent); } iswc-avatar { font-size: 2em; flex: 0 0 auto; }; }
-.account-text { display: flex; flex-direction: column; min-inline-size: 0; }
+.account-select {
+  @include reset-boton(0, 0);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 2.75em;
+  text-align: start;
+  cursor: pointer;
+  border-radius: inherit;
+
+  &:focus-visible { @include foco-visible(var(--iswc-focus), .125em, 0); }
+  iswc-avatar { font-size: 2em; flex: 0 0 auto; }
+}
+.account-text { display: flex; flex-direction: column; flex: 1 1 auto; min-inline-size: 0; }
 .account-name { font-size: 0.9em; font-weight: 550; @include truncar; }
 .account-sub { font-size: 0.76em; color: var(--iswc-login-muted); @include truncar; }
-.account-active { margin-inline-start: auto; padding: .1471em .6618em; border-radius: 999em; font-size: 0.68em; @include relleno(var(--iswc-login-accent)); }
+/* Lo que tiene sin leer: el texto completo se oye, el número se ve. */
+.account-badge { flex: none; min-inline-size: 1.8em; padding: .1em .5em; border-radius: 999em; font-size: 0.75em; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; @include relleno(var(--iswc-login-accent)); }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.is-expired iswc-avatar { filter: grayscale(1); opacity: .6; }
+.is-expired .account-sub { color: var(--iswc-danger-text); white-space: normal; }
+.account-active { flex: none; margin-inline-start: auto; padding: .1471em .6618em; border-radius: 999em; font-size: 0.68em; @include relleno(var(--iswc-login-accent)); }
 .dialog-body { display: flex; flex-direction: column; gap: 0.7em; min-inline-size: min(78vw, 22em); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5em; padding-top: 0.2em; }
 .hint { margin: 0; font-size: 0.76em; color: var(--iswc-login-muted); }
@@ -100,7 +119,8 @@
 }
 
 /* `hidden` manda sobre el display de .accounts (en modo single no hay panel de cuentas). */
-.accounts[hidden] { display: none; }
+.accounts[hidden],
+.form[hidden] { @include oculto; }
 
 /* compact: incrustado en otro contenedor (dropdown, card). Sin marco ni cabecera ni pie. */
 :host([compact]) {
@@ -124,7 +144,7 @@
   --iswc-login-gap: 0.45em;
 }
 
-:host([compact]) .form {
+:host([compact]) .form:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
