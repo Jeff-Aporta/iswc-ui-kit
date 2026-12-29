@@ -1,5 +1,5 @@
 // @contexto INDICE.md · agents/specs/foundation/20-componentes-y-vistas.md
-const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@183966f3ea3fd7150d8a12d733562f9866600c7a/dist/cdn/';
+const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@d585fbcb9103f34f49925b5c9793a7364c03d58e/dist/cdn/';
 const { iswcLoader: L } = await import(kit + 'core/loader.min.mjs');
 await import('../../dist/cdn/iswuLoader.min.mjs?v=5vdfzk');
 await import(kit + 'preview/doc-demo-host.min.mjs');
