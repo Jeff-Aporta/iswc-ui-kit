@@ -1,0 +1,170 @@
+@charset "UTF-8";
+@use 'kit' as *;
+@use 'mixins' as *;
+
+:host {
+  --iswc-shortcut-bar-position: fixed;
+  --iswc-shortcut-bar-width: 3.5em;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--iswc-shortcut-bar-width);
+  block-size: 100%;
+  min-block-size: 0;
+  font-family: var(--iswc-font-family);
+  font-size: inherit;
+  color: var(--iswc-text);
+}
+:host([hidden]), [hidden] { @include oculto; }
+:host(:state(concealed)) { @include oculto; }
+:host([data-concealed]) { @include oculto; }
+
+nav {
+  @include superficie(var(--iswc-bg-elev));
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 0;
+  padding-block: .625em;
+  background: var(--iswc-bg-elev);
+  border-inline-end: .0625em solid var(--iswc-border);
+}
+
+.items {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: .375em;
+  inline-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.footer { display: flex; flex: none; flex-direction: column; align-items: center; gap: .375em; padding-block-start: .375em; }
+
+.item {
+  @include reset-boton(0, 0);
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 2.75em;
+  block-size: 2.75em;
+  border-radius: var(--iswc-radius);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  &:hover { background: color-mix(in oklab, var(--iswc-text) 8%, transparent); }
+  &:focus-visible { @include foco-visible(var(--iswc-focus), .125em, .0625em); }
+  iswc-icon { font-size: 1.3em; }
+}
+.item[aria-current='page'] {
+  @include superficie(color-mix(in oklab, var(--iswc-brand) 18%, var(--iswc-bg-elev)));
+  background: var(--iswc-surface-bg);
+  color: var(--iswc-brand-text);
+}
+
+.label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.badge {
+  @include superficie(var(--iswc-color-danger));
+  position: absolute;
+  inset-block-start: .1875em;
+  inset-inline-end: .1875em;
+  box-sizing: border-box;
+  min-inline-size: 1.125em;
+  block-size: 1.125em;
+  padding-inline: .25em;
+  border-radius: 999em;
+  background: var(--iswc-surface-bg);
+  font-size: .6875em;
+  font-weight: 700;
+  line-height: 1.125em;
+  text-align: center;
+  &.dot { min-inline-size: .625em; block-size: .625em; padding: 0; inset-block-start: .3125em; inset-inline-end: .3125em; }
+}
+
+.menu::part(panel) { min-inline-size: 15.5em; padding: .375em; }
+.menu .item {
+  display: flex;
+  gap: .75em;
+  align-items: center;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 2.75em;
+  padding-inline: .75em;
+  border-radius: var(--iswc-radius-sm);
+  text-align: start;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.5em), 1fr)); gap: .625em; }
+.tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .375em;
+  inline-size: auto;
+  block-size: auto;
+  min-block-size: 5.5em;
+  padding: .625em .25em;
+  border: .0625em solid var(--iswc-border);
+  border-radius: var(--iswc-radius);
+  font-size: .8125em;
+  line-height: 1.2;
+  text-align: center;
+  .label { position: static; inline-size: auto; block-size: auto; clip-path: none; overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+}
+.edit-button {
+  @include reset-boton(0 1em, .0625em solid var(--iswc-border));
+  inline-size: 100%;
+  min-block-size: 2.75em;
+  margin-block-start: .875em;
+  border-radius: var(--iswc-radius);
+  font-weight: 600;
+  cursor: pointer;
+  &:focus-visible { @include foco-visible(var(--iswc-focus), .125em, .0625em); }
+}
+
+.notice { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* El teléfono: la barra pasa abajo, con el nombre bajo cada icono y respetando el área segura. */
+:host([data-layout='bottom']) {
+  position: var(--iswc-shortcut-bar-position);
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--iswc-z-shortcut-bar, 20);
+  inline-size: 100%;
+  block-size: auto;
+}
+:host([data-layout='bottom']) nav {
+  flex-direction: row;
+  padding: .375em .25em calc(.375em + env(safe-area-inset-bottom, 0px));
+  border-inline-end: 0;
+  border-block-start: .0625em solid var(--iswc-border);
+}
+:host([data-layout='bottom']) .items { flex-direction: row; align-items: stretch; gap: 0; }
+:host([data-layout='bottom']) .footer { display: none; }
+:host([data-layout='bottom']) .item {
+  flex: 1 1 0;
+  grid-template-rows: auto auto;
+  gap: .125em;
+  min-inline-size: 0;
+  inline-size: auto;
+  block-size: 3.25em;
+  padding-inline: .125em;
+  font-size: .6875em;
+  .label { position: static; inline-size: 100%; block-size: auto; clip-path: none; @include truncar(1); }
+  iswc-icon { font-size: 1.9em; }
+  .badge { inset-inline-end: calc(50% - 1.6em); font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item { transition: background-color .12s; }
+}

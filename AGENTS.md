@@ -279,6 +279,8 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [scroller](src/js/components/iswu/navigation/scroller.md) — tag: iswc-scroller
 - [stepper-step](src/js/components/iswu/navigation/stepper-step.md) — tag: iswc-stepper-step
 - [stepper](src/js/components/iswu/navigation/stepper.md) — tag: iswc-stepper
+- [shortcut-bar](src/js/components/iswu/navigation/shortcut-bar.md) — tag: iswc-shortcut-bar
+- [shortcut-editor](src/js/components/iswu/navigation/shortcut-editor.md) — tag: iswc-shortcut-editor
 - [tab-group](src/js/components/iswu/navigation/tab-group.md) — tag: iswc-tab-group
 - [tab-panel](src/js/components/iswu/navigation/tab-panel.md) — tag: iswc-tab-panel
 - [tab](src/js/components/iswu/navigation/tab.md) — tag: iswc-tab

@@ -11,6 +11,8 @@ Navegacion: menus, migas, pestañas, paginacion y arboles.
 | `iswc-breadcrumb` | Breadcrumb | [breadcrumb.md](breadcrumb.md) |
 | `iswc-breadcrumb-item` | Breadcrumb Item | [breadcrumb-item.md](breadcrumb-item.md) |
 | `iswc-app-nav` | App Nav | [app-nav.md](app-nav.md) |
+| `iswc-shortcut-bar` | Barra de accesos | [shortcut-bar.md](shortcut-bar.md) |
+| `iswc-shortcut-editor` | Editor de accesos | [shortcut-editor.md](shortcut-editor.md) |
 | `iswc-tab-group` | Tab Group | [tab-group.md](tab-group.md) |
 | `iswc-tab` | Tab | [tab.md](tab.md) |
 | `iswc-tab-panel` | Tab Panel | [tab-panel.md](tab-panel.md) |
