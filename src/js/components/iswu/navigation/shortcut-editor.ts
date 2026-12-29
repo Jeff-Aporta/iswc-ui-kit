@@ -103,6 +103,8 @@ const HOLD_SLOP = 10;
     #before: string[] | null = null;
     #stopDrag: (() => void) | null = null;
     #dragged = false;
+    /** El dedo ya sostuvo lo suficiente: desde aquí mueve el acceso y no desplaza la página. */
+    #armed = false;
 
     override onDisconnected(): void {
       this.#stopDrag?.();
@@ -196,7 +198,7 @@ const HOLD_SLOP = 10;
       const corner = locked ? 'lock-outline' : pinned ? 'minus' : 'plus';
       return html`<li class="cell" part="cell" data-cell=${item.key} ?data-locked=${locked} ?data-target=${this.targetKey === item.key} ?data-full=${full}>
         <button type="button" class="tile" part="tile" data-key=${item.key} aria-label=${label} aria-disabled=${locked || full ? 'true' : null} title=${full ? this.t('edFull', this.max) : item.title}
-          @click=${() => this.#onTile(item.key)} @keydown=${(e: KeyboardEvent) => this.#onKey(item.key, e)} @pointerdown=${(e: PointerEvent) => this.#onGrab(item.key, e)} @contextmenu=${(e: Event) => e.preventDefault()}>
+          @click=${() => this.#onTile(item.key)} @keydown=${(e: KeyboardEvent) => this.#onKey(item.key, e)} @pointerdown=${(e: PointerEvent) => this.#onGrab(item.key, e)} @touchmove=${this.#onTouchMove} @contextmenu=${(e: Event) => e.preventDefault()}>
           <iswc-icon icon=${this.#icon(item.icon)} aria-hidden="true"></iswc-icon>
           <span class="name" part="name">${item.title}</span>
           <span class="corner" part="corner" aria-hidden="true"><iswc-icon icon=${`mdi:${corner}`}></iswc-icon></span>
@@ -272,6 +274,11 @@ const HOLD_SLOP = 10;
       order[Math.min(order.length - 1, Math.max(0, to))]?.focus();
     }
 
+    /** Va puesto siempre: si se añade con el dedo ya apoyado, el navegador puede ignorarlo y desplazar la página. */
+    #onTouchMove = (e: TouchEvent): void => {
+      if (this.#armed && e.cancelable) e.preventDefault();
+    };
+
     /** Qué hay bajo el puntero: un acceso o una zona. */
     #at(x: number, y: number, self: string): { key: string; zone: string } {
       let key = '';
@@ -296,14 +303,13 @@ const HOLD_SLOP = 10;
       if (!cell) return;
       const touch = e.pointerType !== 'mouse';
       const [x, y, pointer] = [e.clientX, e.clientY, e.pointerId];
-      let armed = !touch;
+      this.#armed = !touch;
       let moving = false;
       let hold: ReturnType<typeof setTimeout> | 0 = 0;
-      const stopScroll = (ev: TouchEvent): void => { if (armed) ev.preventDefault(); };
       const onMove = (ev: PointerEvent): void => {
         if (ev.pointerId !== pointer) return;
         const far = Math.hypot(ev.clientX - x, ev.clientY - y);
-        if (!armed) {
+        if (!this.#armed) {
           if (far > HOLD_SLOP) stop();
           return;
         }
@@ -322,7 +328,7 @@ const HOLD_SLOP = 10;
         globalThis.removeEventListener('pointerup', onUp);
         globalThis.removeEventListener('pointercancel', stop);
         globalThis.removeEventListener('keydown', onEscape, true);
-        globalThis.removeEventListener('touchmove', stopScroll);
+        this.#armed = false;
         cell.removeAttribute('data-dragging');
         cell.style.translate = '';
         this.targetKey = '';
@@ -342,13 +348,12 @@ const HOLD_SLOP = 10;
         ev.stopPropagation();
         stop();
       };
-      if (touch) hold = setTimeout(() => { armed = true; }, HOLD_MS);
+      if (touch) hold = setTimeout(() => { this.#armed = true; }, HOLD_MS);
       this.#stopDrag = stop;
       globalThis.addEventListener('pointermove', onMove);
       globalThis.addEventListener('pointerup', onUp);
       globalThis.addEventListener('pointercancel', stop);
       globalThis.addEventListener('keydown', onEscape, true);
-      globalThis.addEventListener('touchmove', stopScroll, { passive: false });
     }
 
     #drop(key: string, over: { key: string; zone: string }): void {

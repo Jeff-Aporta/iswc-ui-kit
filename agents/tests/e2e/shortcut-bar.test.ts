@@ -377,7 +377,8 @@ export default definirPruebas([
       expect('los de agregar se apagan y el título dice por qué', estado.apagado);
       expect('12 de 12', estado.cuenta === '12 de 12', estado.cuenta);
       const van = (await avisos(p)).length;
-      await tile(p, 'a12').click();
+      // Está apagado: se toca igual, para ver que no hace nada (sin `force` se espera a que se encienda).
+      await tile(p, 'a12').click({ force: true });
       await arrastrar(p, '#pieza .tile[data-key="a13"]', '#pieza .tile[data-key="a2"]');
       expect('no entra ninguno más y no avisa', (await ordenEditor(p, 'bar')).split(',').length === 12 && (await avisos(p)).length === van, await ordenEditor(p, 'bar'));
       await tile(p, 'a11').click();
@@ -398,9 +399,12 @@ export default definirPruebas([
       await dedo(p, 'touchEnd');
       await p.waitForTimeout(200);
       expect('moverse sin sostener no arrastra', await ordenEditor(p, 'bar') === 'chat,a1,a2,a3', await ordenEditor(p, 'bar'));
-      await dedo(p, 'touchStart', x0, y0);
+      // Ese gesto desplaza la página: los accesos ya no están donde estaban.
+      const [x2, y2] = await centro(p, '#pieza .tile[data-key="a6"]');
+      const [x3, y3] = await centro(p, '#pieza .tile[data-key="a1"]');
+      await dedo(p, 'touchStart', x2, y2);
       await p.waitForTimeout(450);
-      for (let paso = 1; paso <= 8; paso++) await dedo(p, 'touchMove', x0 + ((x1 - x0) * paso) / 8, y0 + ((y1 - y0) * paso) / 8);
+      for (let paso = 1; paso <= 8; paso++) await dedo(p, 'touchMove', x2 + ((x3 - x2) * paso) / 8, y2 + ((y3 - y2) * paso) / 8);
       await dedo(p, 'touchEnd');
       await p.waitForTimeout(200);
       expect('sostener y arrastrar lo pone en su puesto', await ordenEditor(p, 'bar') === 'chat,a6,a1,a2,a3', await ordenEditor(p, 'bar'));
