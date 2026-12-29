@@ -41,9 +41,6 @@ export type Caracteristica = z.infer<typeof CaracteristicaSchema>;
 export const PasoInicioSchema = z.object({ comando: z.string().min(1), para: z.string().min(1) });
 export type PasoInicio = z.infer<typeof PasoInicioSchema>;
 
-/** Base (`componente.ts`): atributos e hijos del helper `el()`. */
-export type Atributos = Record<string, unknown>;
-export type Hijos = Array<Node | string | null | undefined> | Node | string | null | undefined;
 
 /**
  * demo.schemas.ts — playground `iswc-preview/v1` de cada componente (`<tag>.json`) y el índice de la

@@ -7,11 +7,10 @@
  * Guía: skills/iswc-foundation/references/02-deno-y-build.md del kit.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@183966f3ea3fd7150d8a12d733562f9866600c7a/dist/cdn/build/asset-url.ts';
-import { hashPorRuta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@183966f3ea3fd7150d8a12d733562f9866600c7a/dist/cdn/build/hash.ts';
+import { lookupHash, withAssetHash } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@2fae7145c455c94b549b3373989e2caafb15ba5f/dist/cdn/build/asset-url.ts';
+import { baseDeIconos, sellarManifiesto, zodPorUrlAbsoluta } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@2fae7145c455c94b549b3373989e2caafb15ba5f/dist/cdn/build/plugin-lib.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
 
 // El CDN va DIRECTO: el proxy del entorno (HTTP_PROXY) no puede tunelizar el CDN del kit y el
@@ -19,7 +18,7 @@ import { APP_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, TAGS_ALIAS, tagsArranque, 
 // que el runner de e2e.
 if (!Deno.env.get('no_proxy')?.includes('*')) Deno.env.set('no_proxy', '*');
 if (!Deno.env.get('NO_PROXY')?.includes('*')) Deno.env.set('NO_PROXY', '*');
-const { construirApp, vigilarApp } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@183966f3ea3fd7150d8a12d733562f9866600c7a/dist/cdn/build/construir-app.ts');
+const { construirApp, vigilarApp } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@2fae7145c455c94b549b3373989e2caafb15ba5f/dist/cdn/build/construir-app.ts');
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
 const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.ts`;
@@ -261,56 +260,6 @@ function recursos(): void {
 }
 
 /**
- * Convención del kit «con `?v=` si el origen es mutable»: cada `file` de `view/demo/manifest.json` lleva el hash corto de su
- * contenido, así un JSON de vista cambiado nunca se sirve desde la caché del navegador.
- */
-function sellarManifiesto(): void {
-  const ruta = join(raiz, 'view/demo/manifest.json');
-  if (!existsSync(ruta)) return;
-  const lista = JSON.parse(readFileSync(ruta, 'utf8')) as { tag: string; file: string }[];
-  for (const item of lista) {
-    const limpio = item.file.replace(/\?v=.*$/, '');
-    const destino = join(raiz, 'view/demo', limpio);
-    if (!existsSync(destino)) continue;
-    const hash = createHash('sha1').update(readFileSync(destino)).digest('hex').slice(0, 8);
-    item.file = `${limpio}?v=${hash}`;
-  }
-  writeFileSync(ruta, JSON.stringify(lista, null, 2) + '\n');
-}
-
-/**
- * `zod` por URL absoluta en los modulos construidos: el navegador NO resuelve el specifier desnudo `zod` (lo resuelve
- * el import map de la pagina que carga el modulo). Se apunta al MISMO archivo del kit que usa el import map.
- */
-function zodPorUrlAbsoluta(): void {
-  const cfg = JSON.parse(readFileSync(join(raiz, 'deno.json'), 'utf8')) as { imports: Record<string, string> };
-  const kit = cfg.imports['@jeff-aporta/iswc-base/'];
-  if (!kit) throw new Error('build: deno.json no mapea @jeff-aporta/iswc-base/');
-  const url = `${kit}lib/zod.min.mjs`;
-  const modulosDe = (dir: string): string[] => {
-    const out: string[] = [];
-    const caminar = (d: string): void => {
-      for (const e of readdirSync(d, { withFileTypes: true })) {
-        const p = join(d, e.name);
-        if (e.isDirectory()) caminar(p);
-        else if (e.name.endsWith('.mjs')) out.push(p);
-      }
-    };
-    if (existsSync(dir)) caminar(dir);
-    return out;
-  };
-  let n = 0;
-  for (const modulo of modulosDe(join(raiz, 'dist/cdn'))) {
-    const antes = readFileSync(modulo, 'utf8');
-    const despues = antes.replace(/(\bfrom|\bimport)(["'])zod\2/g, `$1$2${url}$2`);
-    if (despues === antes) continue;
-    writeFileSync(modulo, despues);
-    n++;
-  }
-  if (n) console.log(`[build] zod por URL absoluta en ${n} modulos (${url})`);
-}
-
-/**
  * Las hojas del plugin: el CSS de cada componente va INCRUSTADO en su modulo (el mecanismo del kit: `import css from
  * 'iswc:css'`), asi que la precarga del `.css` hermano que escribe el conversor del kit son peticiones que NADIE
  * usa (y en origen mutable se sirven sin sello `?v=`). Se quitan. Y toda referencia que quede a lo publicado se sella
@@ -351,55 +300,6 @@ function limpiarPrecargasYSellar(): void {
 }
 
 /**
- * La base de los íconos: el kit la escribe como `assets/iconify/` (la raíz del repo), pero los assets de esta LIB
- * viven en `src/assets/`. Se corrige la base en el registrador ya construido y se vuelve a sellar su hash (`?v=`),
- * para que ni las páginas ni `asset-hashes.json` se queden con la huella del registrador anterior.
- */
-function baseDeIconos(): void {
-  const nombre = `${PREFIJO}Loader.min.mjs`;
-  const archivo = join(raiz, 'dist/cdn', nombre);
-  if (!existsSync(archivo)) return;
-  const texto = readFileSync(archivo, 'utf8');
-  const salida = texto.replaceAll('assets/iconify/', 'src/assets/iconify/');
-  if (salida === texto) return;
-  writeFileSync(archivo, salida);
-  const hash = hashPorRuta(nombre, salida);
-  // El mapa de sellados: la huella del registrador cambia con la base de los íconos.
-  const mapa = join(raiz, 'dist/cdn', 'asset-hashes.json');
-  if (existsSync(mapa)) {
-    const datos = JSON.parse(readFileSync(mapa, 'utf8')) as { files?: Record<string, string> };
-    if (datos.files) datos.files[nombre] = hash;
-    writeFileSync(mapa, JSON.stringify(datos));
-  }
-  // El manifiesto del plugin: su `hashes` nombra el registrador (el que carga el gateway).
-  const plugin = join(raiz, 'dist/cdn', 'plugin.json');
-  if (existsSync(plugin)) {
-    const datos = JSON.parse(readFileSync(plugin, 'utf8')) as { hashes?: Record<string, string> };
-    if (datos.hashes) datos.hashes[nombre] = hash;
-    writeFileSync(plugin, `${JSON.stringify(datos)}\n`);
-  }
-  // El `?v=` del registrador en las páginas y sus guiones: la huella nueva, para que el navegador pida el registrador corregido.
-  const sello = new RegExp(`(${nombre.replace(/\./g, '\\.')}\\?v=)[0-9a-z]+`, 'g');
-  const paginas: string[] = [];
-  const recorrer = (dir: string): void => {
-    if (!existsSync(dir)) return;
-    for (const e of readdirSync(dir, { withFileTypes: true })) {
-      const p = join(dir, e.name);
-      if (e.isDirectory()) recorrer(p);
-      else if (/\.(html|js)$/.test(e.name)) paginas.push(p);
-    }
-  };
-  recorrer(join(raiz, 'view'));
-  for (const pagina of paginas) {
-    const textoPagina = readFileSync(pagina, 'utf8');
-    const salidaPagina = textoPagina.replace(sello, `$1${hash}`);
-    if (salidaPagina === textoPagina) continue;
-    writeFileSync(pagina, salidaPagina);
-  }
-  console.log('[build] la base de los iconos apunta a src/assets/iconify/');
-}
-
-/**
  * Alias de los registradores de los plugins absorbidos: `<prefijoViejo>Loader.min.mjs` importa el loader único
  * (`iswuLoader.min.mjs`), que registra TODOS los tags (los de ui, medios y views), para que quien conserve el
  * nombre del loader viejo siga resolviendo sus tags.
@@ -433,13 +333,13 @@ function aliasDeTags(): void {
   }
 }
 
-sellarManifiesto();
+sellarManifiesto(raiz);
 await construirApp(opciones);
 recursos();
 aliasLoaders();
 aliasDeTags();
-zodPorUrlAbsoluta();
-baseDeIconos();
+zodPorUrlAbsoluta(raiz);
+baseDeIconos(raiz, PREFIJO);
 pieEnPaginas(opciones.html.map((p) => p.archivo));
 limpiarPrecargasYSellar();
 if (Deno.args.includes('--watch')) {
@@ -448,8 +348,8 @@ if (Deno.args.includes('--watch')) {
     recursos();
     aliasLoaders();
     aliasDeTags();
-    zodPorUrlAbsoluta();
-    baseDeIconos();
+    zodPorUrlAbsoluta(raiz);
+    baseDeIconos(raiz, PREFIJO);
     pieEnPaginas(opciones.html.map((p) => p.archivo));
     limpiarPrecargasYSellar();
     return r;

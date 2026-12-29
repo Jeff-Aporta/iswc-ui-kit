@@ -36,7 +36,7 @@ iswc-ui-kit/
 │   │   ├── iswc.ts             ← pin canónico del kit
 │   │   ├── kit-tags.ts         ← REGISTRO ÚNICO de tags (kit, app, vistas) + RUTAS
 │   │   ├── boot.ts             ← tema antes del primer pintado (script plano)
-│   │   ├── base/               ← componente.ts, zod.ts, props-registro.ts
+│   │   ├── base/               ← zod.ts, props-registro.ts (la clase base viene del núcleo)
 │   │   ├── consts/schemas/     ← *.schemas.ts (Zod; los tipos salen de aquí)
 │   │   └── components/{iswu,iswm}/ ← componentes del plugin (por dominio)
 │   ├── styles/                 ← _tokens.scss, _mixins.scss, app.scss

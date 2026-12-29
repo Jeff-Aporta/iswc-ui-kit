@@ -1,7 +1,8 @@
 // @contexto INDICE.md · skills/iswc-foundation/SKILL.md
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../base/componente.js';
+import { Componente, html } from '@jeff-aporta/iswc-base/core/componente.min.mjs';
+import '../../../base/props-registro.js';
 import { type IswmEstudioMediosProps } from '../../../consts/schemas.ts';
 import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
 
@@ -22,14 +23,14 @@ import { ETIQUETAS, FIGURA, PERSONA, QR } from './muestras.js';
  * Eventos: ninguno (la vista es de lectura).
  */
 class IswmEstudioMedios extends Componente<IswmEstudioMediosProps> {
-  static tag = 'iswm-estudio-medios';
-  static css = css;
-  static observed = ['titulo'];
+  static override tag = 'iswm-estudio-medios';
+  static override css = css;
+  static override observed = ['titulo'];
   /**
    * Los hijos que la vista pinta: los del kit y los del propio plugin (el registrador del plugin
    * los deja conocidos en el loader, así que `ensure` los trae).
    */
-  static deps = [
+  static override deps = [
     'iswc-card',
     'iswc-tag',
     'iswc-icon',

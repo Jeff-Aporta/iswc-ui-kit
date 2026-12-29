@@ -3,25 +3,13 @@
  * props-registro.ts — qué claves de `.props` reconoce cada tag. Lo que no está aquí se avisa.
  *
  * Al crear un componente con `props`: su schema va en `consts/schemas.ts` y se
- * registra AQUÍ con una línea. Todo setter de `props` pasa por `revisarProps`.
+ * registra AQUÍ con una línea. Quien avisa es `Componente`, del núcleo; el módulo del componente importa este.
  */
-import { avisarPropsNoIdentificadas, clavesDe, instalarVigilanciaAtributos } from './zod.js';
+import { instalarVigilanciaAtributos, registrarClaves } from '@jeff-aporta/iswc-base/core/componente.min.mjs';
 import { IswmEstudioMediosPropsSchema, IswuAppPropsSchema, IswuHolaPropsSchema } from '../consts/schemas.ts';
-
-const MAPA = new Map<string, ReadonlySet<string>>();
-
-export function registrarClaves(tag: string, esquema: { shape: object }): void {
-  MAPA.set(tag, clavesDe(esquema));
-}
 
 registrarClaves('iswu-app', IswuAppPropsSchema);
 registrarClaves('iswu-hola', IswuHolaPropsSchema);
 registrarClaves('iswm-estudio-medios', IswmEstudioMediosPropsSchema);
 
-export function revisarProps(tag: string, valor: unknown): void {
-  if (!valor || typeof valor !== 'object') return;
-  const claves = MAPA.get(tag);
-  if (claves) avisarPropsNoIdentificadas(tag, claves, valor);
-}
-
-if (typeof document !== 'undefined') instalarVigilanciaAtributos('iswu');
+instalarVigilanciaAtributos('iswu');
