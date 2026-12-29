@@ -334,7 +334,8 @@ const HOLD_SLOP = 10;
         this.targetKey = '';
         this.targetZone = '';
         this.#stopDrag = null;
-        setTimeout(() => { this.#dragged = false; }, 300);
+        // El click que cierra el arrastre llega en el mismo turno: solo ese se ignora, no el toque siguiente.
+        setTimeout(() => { this.#dragged = false; }, 0);
       };
       const onUp = (ev: PointerEvent): void => {
         if (ev.pointerId !== pointer) return;

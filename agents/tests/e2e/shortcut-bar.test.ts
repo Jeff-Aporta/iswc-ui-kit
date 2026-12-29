@@ -138,6 +138,20 @@ async function arrastrar(p: Pagina, de: string, a: string): Promise<void> {
   await p.mouse.up();
 }
 
+/** Espera a que la página deje de deslizarse: mientras se mueve, el navegador no deja frenar el gesto siguiente. */
+const quieta = (p: Pagina): Promise<void> => p.evaluate(() => new Promise<void>((listo) => {
+  const parar = (): void => {
+    removeEventListener('scroll', otra, true);
+    listo();
+  };
+  let reloj = setTimeout(parar, 400);
+  function otra(): void {
+    clearTimeout(reloj);
+    reloj = setTimeout(parar, 400);
+  }
+  addEventListener('scroll', otra, true);
+}));
+
 export default definirPruebas([
   {
     nombre: 'W-NAV-01 la barra lateral con 1, 5, 6, 12 y 30 accesos',
@@ -399,7 +413,8 @@ export default definirPruebas([
       await dedo(p, 'touchEnd');
       await p.waitForTimeout(200);
       expect('moverse sin sostener no arrastra', await ordenEditor(p, 'bar') === 'chat,a1,a2,a3', await ordenEditor(p, 'bar'));
-      // Ese gesto desplaza la página: los accesos ya no están donde estaban.
+      // Ese gesto desplaza la página: se espera a que pare y se vuelve a medir.
+      await quieta(p);
       const [x2, y2] = await centro(p, '#pieza .tile[data-key="a6"]');
       const [x3, y3] = await centro(p, '#pieza .tile[data-key="a1"]');
       await dedo(p, 'touchStart', x2, y2);
