@@ -1,0 +1,97 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-shortcut-editor",
+  "category": "navigation",
+  "title": "&lt;iswc-shortcut-editor&gt;",
+  "titleHtml": false,
+  "description": "Dos zonas, «En la barra» y «Sin fijar», para elegir y ordenar los accesos: se arrastra, se toca el botón de la esquina o se mueve con el teclado.",
+  "storageKey": "docs-iswc-shortcut-editor",
+  "events": [
+    {
+      "name": "iswc-pin-change",
+      "detail": "{ pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-pin-reset",
+      "detail": "{ scope: ShortcutScope }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-scope-change",
+      "detail": "{ scope: ShortcutScope }",
+      "cancelable": false
+    },
+    {
+      "name": "iswc-editor-close",
+      "detail": "Record<string, never>",
+      "cancelable": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Arrastra, toca la esquina o usa Alt y las flechas. Los cambios se guardan solos y se pueden deshacer.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-shortcut-editor id=\"pg-shortcut-editor\" items='[{\"key\":\"chat\",\"title\":\"Conversaciones\",\"icon\":\"forum-outline\",\"description\":\"La bandeja de todos los canales\",\"badge\":3},{\"key\":\"tickets\",\"title\":\"Tiquetes\",\"icon\":\"ticket-outline\",\"description\":\"Mesas, pedidos y solicitudes\"},{\"key\":\"panel\",\"title\":\"Panel\",\"icon\":\"poll\",\"description\":\"Cifras y resúmenes\"},{\"key\":\"contactos\",\"title\":\"Contactos\",\"icon\":\"account-box-outline\",\"description\":\"Clientes, notas y cifras\"},{\"key\":\"pagos\",\"title\":\"Pagos\",\"icon\":\"credit-card-outline\",\"description\":\"Cobros y transacciones\"},{\"key\":\"admin\",\"title\":\"Administrar empresas\",\"icon\":\"domain\",\"description\":\"Datos, equipo y ajustes\"},{\"key\":\"cal\",\"title\":\"Calificaciones\",\"icon\":\"star-outline\",\"description\":\"Lo que opinan los clientes\"},{\"key\":\"res\",\"title\":\"Resúmenes\",\"icon\":\"text-box-outline\",\"description\":\"Lo que pasó cada día\"},{\"key\":\"err\",\"title\":\"Errores\",\"icon\":\"bug-outline\",\"description\":\"Fallos y salud del sistema\"}]' pinned='[\"chat\",\"tickets\",\"panel\",\"pagos\",\"admin\"]' locked='[\"chat\"]' show-reset></iswc-shortcut-editor>",
+          "target": "#pg-shortcut-editor",
+          "controls": [
+            {
+              "control": "boolean",
+              "prop": "attr:can-company",
+              "label": "can-company"
+            },
+            {
+              "control": "boolean",
+              "prop": "attr:show-reset",
+              "label": "show-reset"
+            },
+            {
+              "control": "number",
+              "prop": "attr:max",
+              "label": "max",
+              "default": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tope",
+      "title": "Con la barra llena",
+      "lede": "Con el tope alcanzado los botones de agregar se apagan y lo dice.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-shortcut-editor items='[{\"key\":\"chat\",\"title\":\"Conversaciones\",\"icon\":\"forum-outline\",\"description\":\"La bandeja de todos los canales\",\"badge\":3},{\"key\":\"tickets\",\"title\":\"Tiquetes\",\"icon\":\"ticket-outline\",\"description\":\"Mesas, pedidos y solicitudes\"},{\"key\":\"panel\",\"title\":\"Panel\",\"icon\":\"poll\",\"description\":\"Cifras y resúmenes\"},{\"key\":\"contactos\",\"title\":\"Contactos\",\"icon\":\"account-box-outline\",\"description\":\"Clientes, notas y cifras\"},{\"key\":\"pagos\",\"title\":\"Pagos\",\"icon\":\"credit-card-outline\",\"description\":\"Cobros y transacciones\"},{\"key\":\"admin\",\"title\":\"Administrar empresas\",\"icon\":\"domain\",\"description\":\"Datos, equipo y ajustes\"},{\"key\":\"cal\",\"title\":\"Calificaciones\",\"icon\":\"star-outline\",\"description\":\"Lo que opinan los clientes\"},{\"key\":\"res\",\"title\":\"Resúmenes\",\"icon\":\"text-box-outline\",\"description\":\"Lo que pasó cada día\"},{\"key\":\"err\",\"title\":\"Errores\",\"icon\":\"bug-outline\",\"description\":\"Fallos y salud del sistema\"}]' pinned='[\"chat\",\"tickets\",\"panel\"]' locked='[\"chat\"]' max=\"3\"></iswc-shortcut-editor>"
+        }
+      ]
+    }
+  ],
+  "ficha": {
+    "sections": {
+      "anatomia": {
+        "content": "Dos zonas, «En la barra» y «Sin fijar», para elegir y ordenar los accesos: se arrastra, se toca el botón de la esquina o se mueve con el teclado."
+      },
+      "ejemplos": {
+        "content": [
+          "```html",
+          "<iswc-shortcut-editor items='[{\"key\":\"chat\",\"title\":\"Conversaciones\",\"icon\":\"forum-outline\"},{\"key\":\"panel\",\"title\":\"Panel\",\"icon\":\"poll\"}]' pinned='[\"chat\"]' locked='[\"chat\"]'></iswc-shortcut-editor>",
+          "```"
+        ]
+      }
+    },
+    "exclude": [
+      "apiJs",
+      "atributos",
+      "eventos",
+      "parts",
+      "props",
+      "slots",
+      "states"
+    ]
+  }
+}

@@ -131,3 +131,31 @@ export type TreeEventos = { 'iswc-tree-toggle': { item: HTMLElement; expanded: b
 /** Modo efectivo de `<iswc-adaptive-menu>`: `pointer` (ratón sin pantalla táctil) o `touch`. */
 export type AdaptiveMenuModo = 'pointer' | 'touch';
 export type AdaptiveMenuEventos = { 'iswc-adaptive-mode': { mode: AdaptiveMenuModo } };
+
+/**
+ * shortcut-bar.schemas.ts — tipos de `<iswc-shortcut-bar>` y `<iswc-shortcut-editor>`.
+ */
+
+/** Un acceso que se puede fijar en la barra. Solo `key` es obligatorio. */
+export const ShortcutItemSchema = z.object({
+  key: z.string().min(1),
+  title: z.string().catch(''),
+  icon: z.string().catch(''),
+  description: z.string().catch(''),
+  badge: z.union([z.string(), z.number(), z.boolean()]).catch(false),
+  href: z.string().catch(''),
+});
+export type ShortcutItem = z.infer<typeof ShortcutItemSchema>;
+
+/** Qué provocó un cambio de la lista fijada. */
+export type ShortcutAction = 'add' | 'remove' | 'move' | 'undo';
+
+/** A quién le vale lo que se edita: a quien edita o a toda la empresa. */
+export type ShortcutScope = 'me' | 'company';
+
+/** Cuántos accesos salen en la barra y cuántos se van a «Más». */
+export type ShortcutFit = { shown: number; more: boolean };
+
+export type ShortcutBarEventos = { 'iswc-shortcut-open': { key: string; href: string }; 'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }; 'iswc-shortcut-layout': { mode: 'side' | 'bottom'; shown: string[]; hidden: string[] } };
+
+export type ShortcutEditorEventos = { 'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }; 'iswc-pin-reset': { scope: ShortcutScope }; 'iswc-scope-change': { scope: ShortcutScope }; 'iswc-editor-close': Record<string, never> };

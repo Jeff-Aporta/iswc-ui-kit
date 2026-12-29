@@ -472,6 +472,14 @@
     "file": "../../src/js/components/iswu/navigation/tab-group.json?v=230f4de7"
   },
   {
+    "tag": "iswc-shortcut-bar",
+    "file": "../../src/js/components/iswu/navigation/shortcut-bar.json?v=2a968d50"
+  },
+  {
+    "tag": "iswc-shortcut-editor",
+    "file": "../../src/js/components/iswu/navigation/shortcut-editor.json?v=f749c695"
+  },
+  {
     "tag": "iswc-tree",
     "file": "../../src/js/components/iswu/navigation/tree.json?v=b2bad41b"
   },
