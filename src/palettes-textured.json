@@ -1,0 +1,33 @@
+{
+  "textures": {
+    "metalizada": {
+      "id": "metalizada", "name": "Metalizada",
+      "surface": { "kind": "lineal", "angle": 112, "stops": [{ "at": 0, "light": 0.95 }, { "at": 24, "light": 1.26, "chroma": 0.72 }, { "at": 42, "light": 1.02 }, { "at": 60, "light": 1.18, "chroma": 0.8 }, { "at": 82, "light": 0.93, "chroma": 1.04 }, { "at": 100, "light": 1.1 }] },
+      "text": { "angle": 105, "stops": [{ "at": 0, "tone": -0.26 }, { "at": 20, "tone": 0.24 }, { "at": 38, "tone": 0 }, { "at": 56, "tone": 0.24 }, { "at": 78, "tone": -0.26 }, { "at": 100, "tone": 0 }] }
+    },
+    "cepillada": {
+      "id": "cepillada", "name": "Cepillada",
+      "surface": { "kind": "lineal", "angle": 100, "stops": [{ "at": 0, "light": 0.96 }, { "at": 35, "light": 1.18, "chroma": 0.7 }, { "at": 70, "light": 1 }, { "at": 100, "light": 1.12, "chroma": 0.8 }] },
+      "pattern": { "kind": "lineas", "size": 3, "strength": 0.16, "angle": 90 },
+      "text": { "angle": 100, "stops": [{ "at": 0, "tone": -0.2 }, { "at": 45, "tone": 0.22 }, { "at": 100, "tone": -0.1 }] }
+    },
+    "tornasol": {
+      "id": "tornasol", "name": "Tornasol",
+      "surface": { "kind": "lineal", "angle": 125, "stops": [{ "at": 0, "light": 1.05, "hue": -32 }, { "at": 50, "light": 1.12 }, { "at": 100, "light": 1, "hue": 38 }] },
+      "text": { "angle": 100, "stops": [{ "at": 0, "tone": 0, "hue": -28 }, { "at": 100, "tone": 0, "hue": 32 }] }
+    }
+  },
+  "palettes": [
+    { "value": "iswu-metal-bronce", "label": "Bronce", "family": "Metalizadas", "origin": "bronce pulido", "mood": "Bronce elegante, con destellos suaves.", "h": 39, "s": "44%", "b": "50%", "tint": 0.35, "fontTint": 0.3, "texture": "metalizada" },
+    { "value": "iswu-metal-oro", "label": "Oro", "family": "Metalizadas", "origin": "oro de 18 quilates", "mood": "Dorado cálido y luminoso.", "h": 45, "s": "68%", "b": "52%", "tint": 0.3, "fontTint": 0.25, "texture": "metalizada" },
+    { "value": "iswu-metal-oro-rosa", "label": "Oro rosa", "family": "Metalizadas", "origin": "oro rosado", "mood": "Rosado cálido y delicado.", "h": 12, "s": "46%", "b": "66%", "tint": 0.35, "fontTint": 0.3, "texture": "metalizada" },
+    { "value": "iswu-metal-cobre", "label": "Cobre", "family": "Metalizadas", "origin": "cobre pulido", "mood": "Naranja rojizo y profundo.", "h": 20, "s": "58%", "b": "50%", "tint": 0.35, "fontTint": 0.3, "texture": "metalizada" },
+    { "value": "iswu-metal-plata", "label": "Plata", "family": "Metalizadas", "origin": "plata pulida", "mood": "Gris claro y limpio.", "h": 215, "s": "10%", "b": "68%", "tint": 0.25, "fontTint": 0.2, "texture": "metalizada" },
+    { "value": "iswu-metal-acero", "label": "Acero", "family": "Metalizadas", "origin": "acero cepillado", "mood": "Gris azulado, sobrio y firme.", "h": 208, "s": "20%", "b": "50%", "tint": 0.4, "fontTint": 0.3, "texture": "cepillada" },
+    { "value": "iswu-metal-esmeralda", "label": "Esmeralda", "family": "Metalizadas", "origin": "esmeralda tallada", "mood": "Verde hondo con brillo.", "h": 158, "s": "50%", "b": "38%", "tint": 0.35, "fontTint": 0.3, "texture": "metalizada" },
+    { "value": "iswu-metal-zafiro", "label": "Zafiro", "family": "Metalizadas", "origin": "zafiro tallado", "mood": "Azul intenso con brillo.", "h": 222, "s": "58%", "b": "48%", "tint": 0.35, "fontTint": 0.3, "texture": "metalizada" },
+    { "value": "iswu-metal-rubi", "label": "Rubí", "family": "Metalizadas", "origin": "rubí tallado", "mood": "Rojo intenso con brillo.", "h": 349, "s": "60%", "b": "46%", "tint": 0.3, "fontTint": 0.25, "texture": "metalizada" },
+    { "value": "iswu-metal-amatista", "label": "Amatista", "family": "Metalizadas", "origin": "amatista tallada", "mood": "Violeta sereno con brillo.", "h": 274, "s": "42%", "b": "54%", "tint": 0.35, "fontTint": 0.3, "texture": "metalizada" },
+    { "value": "iswu-metal-nacar", "label": "Nácar", "family": "Metalizadas", "origin": "concha de nácar", "mood": "Cambia de tono con la luz.", "h": 188, "s": "40%", "b": "58%", "tint": 0.3, "fontTint": 0.25, "texture": "tornasol" }
+  ]
+}
