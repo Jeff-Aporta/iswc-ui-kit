@@ -1,7 +1,7 @@
 // @contexto INDICE.md · agents/specs/foundation/20-componentes-y-vistas.md
-const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@2fae7145c455c94b549b3373989e2caafb15ba5f/dist/cdn/';
+const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@82faba05fdc69e35cc2bd6a63f8ce401b22c81c3/dist/cdn/';
 const { iswcLoader: L } = await import(kit + 'core/loader.min.mjs');
-await import('../../dist/cdn/iswuLoader.min.mjs?v=4d379k');
+await import('../../dist/cdn/iswuLoader.min.mjs?v=2nt1ga');
 await import(kit + 'preview/doc-demo-host.min.mjs');
 const manifest = new URL('manifest.json', location.href);
 fetch(manifest).then((r) => r.json()).then((m) => L.load(...m.map((x) => x.tag))).catch((e) => console.warn('iswu:', e));

@@ -8,6 +8,10 @@
     "h": 210,
     "s": "42%",
     "b": "56%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "tint": 0.8,
     "init": {
       "bg": {
@@ -53,6 +57,10 @@
     "h": 0,
     "s": "37%",
     "b": "59%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "tint": 0,
     "init": {
       "bg": {
@@ -98,6 +106,10 @@
     "h": 80,
     "s": "35%",
     "b": "46%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "tint": 1.2,
     "init": {
       "bg": {
@@ -143,6 +155,10 @@
     "h": 0,
     "s": "42%",
     "b": "36%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 11
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -187,6 +203,10 @@
     "h": 120,
     "s": "42%",
     "b": "35%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -231,6 +251,10 @@
     "h": 240,
     "s": "42%",
     "b": "45%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 11
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -275,6 +299,10 @@
     "h": 60,
     "s": "42%",
     "b": "53%",
+    "brightness": {
+      "darker": 11,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -319,6 +347,10 @@
     "h": 300,
     "s": "42%",
     "b": "40%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -363,6 +395,10 @@
     "h": 180,
     "s": "42%",
     "b": "45%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -407,6 +443,10 @@
     "h": 13,
     "s": "42%",
     "b": "45%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -451,6 +491,10 @@
     "h": 345,
     "s": "36%",
     "b": "47%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -495,6 +539,10 @@
     "h": 202,
     "s": "40%",
     "b": "36%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -539,6 +587,10 @@
     "h": 88,
     "s": "40%",
     "b": "70%",
+    "brightness": {
+      "darker": 18,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -583,6 +635,10 @@
     "h": 108,
     "s": "42%",
     "b": "25%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -627,6 +683,10 @@
     "h": 192,
     "s": "37%",
     "b": "42%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -671,6 +731,10 @@
     "h": 300,
     "s": "42%",
     "b": "26%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 17
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -715,6 +779,10 @@
     "h": 158,
     "s": "39%",
     "b": "35%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -759,6 +827,10 @@
     "h": 220,
     "s": "6%",
     "b": "46%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "contrastH": 220,
     "contrastS": "18%",
     "contrastL": "52%",
@@ -807,6 +879,10 @@
     "h": 38,
     "s": "42%",
     "b": "38%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -851,6 +927,10 @@
     "h": 325,
     "s": "38%",
     "b": "55%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -895,6 +975,10 @@
     "h": 221,
     "s": "42%",
     "b": "25%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 19
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -939,6 +1023,10 @@
     "h": 22,
     "s": "42%",
     "b": "31%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 11
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -983,6 +1071,10 @@
     "h": 272,
     "s": "35%",
     "b": "55%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -1027,6 +1119,10 @@
     "h": 68,
     "s": "42%",
     "b": "30%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
@@ -1071,6 +1167,10 @@
     "h": 43,
     "s": "42%",
     "b": "51%",
+    "brightness": {
+      "darker": 10,
+      "lighter": 10
+    },
     "init": {
       "bg": {
         "hue": 0,
