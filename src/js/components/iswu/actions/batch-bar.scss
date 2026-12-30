@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'kit' as *;
 
 :host {
@@ -17,7 +18,7 @@
 }
 
 .base {
-  @include superficie(--iswc-bg-elev);
+  @include superficie(var(--iswc-batch-bar-bg));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
