@@ -40,7 +40,7 @@
 .acc-trigger-text { font-weight: 600; }
 
 @media (max-width: 52rem) {
-  .acc-trigger-text { display: none; }
+  .acc-trigger-text { display: var(--iswc-session-menu-label-display, none); }
 }
 
 .acc-panel { @include columna-flex(.4em); }

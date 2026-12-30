@@ -172,6 +172,7 @@ credenciales del envío anterior más `choice`.
 | `--iswc-login-dropdown-radius`, `--iswc-login-dropdown-shadow` | radio y sombra del panel de acceso |
 | `--iswc-session-menu-surface`, `--iswc-session-menu-border` | superficie y borde del menú |
 | `--iswc-session-menu-radius`, `--iswc-session-menu-shadow` | radio y sombra |
+| `--iswc-session-menu-label-display` | en pantalla angosta el botón de acceso queda en su icono; `inline` deja también el texto (una portada, donde es la acción principal) |
 
 ## Comportamiento
 
