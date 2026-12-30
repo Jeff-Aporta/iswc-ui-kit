@@ -172,3 +172,18 @@ const NativeShareDataSchema = z.object({
   files: z.array(z.custom<File>(() => true)).optional(),
 });
 export type NativeShareData = z.infer<typeof NativeShareDataSchema>;
+
+/**
+ * batch-bar.schemas.ts — tipos de `<iswc-batch-bar>`.
+ */
+export const BatchActionSchema = z.object({
+  id: z.string().min(1),
+  titulo: z.string().min(1),
+  icono: z.string().default(''),
+  minimo: z.number().int().min(0).optional(),
+  maximo: z.number().int().min(1).optional(),
+});
+
+export type BatchButton = { id: string; titulo: string; icono: string; apagada: boolean };
+
+export type BatchBarEventos = { 'iswc-batch-action': { id: string }; 'iswc-batch-release': void };

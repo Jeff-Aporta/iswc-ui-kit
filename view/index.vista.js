@@ -19,6 +19,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `
   <li><a href="modifier-picker/"><code>&lt;iswc-modifier-picker&gt;</code></a> — los extras de un producto: el mínimo y el máximo, la nota por ítem y el precio que suma al producto.</li>
   <li><a href="discount-control/"><code>&lt;iswc-discount-control&gt;</code></a> — los descuentos y las promociones que aplican a un importe: la lista, aplicar uno y calcular el descuento y el total.</li>
   <li><a href="floor-plan/"><code>&lt;iswc-floor-plan&gt;</code></a> — el plano del salón: las mesas se arrastran, cada una tiene su estado y su sector, y el plano filtra por sector.</li>
+  <li><a href="batch-bar/"><code>&lt;iswc-batch-bar&gt;</code></a> — la barra de lo elegido en una lista: cuántos, las acciones y soltar.</li>
   <li><a href="table-chip/"><code>&lt;iswc-table-chip&gt;</code></a> — la pastilla de una mesa: el número, la capacidad, el sector y el estado, con la «R» de la reservada.</li>
   <li><a href="seat-panel/"><code>&lt;iswc-seat-panel&gt;</code></a> — el panel de una mesa: la abre y la cierra, le asigna el garzón y lista los comensales con su cuenta.</li>
   <li><a href="catalog-grid/"><code>&lt;iswc-catalog-grid&gt;</code></a> — el catálogo por categorías: el precio, la disponibilidad, el filtro por texto y la marca del agotado.</li>

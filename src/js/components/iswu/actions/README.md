@@ -7,6 +7,7 @@ Botones y acciones: lo que el usuario pulsa para que pase algo.
 <!-- generado:componentes -->
 | Tag | Título | Documento |
 |---|---|---|
+| `iswc-batch-bar` | Barra de lote | [batch-bar.md](batch-bar.md) |
 | `iswc-button` | Button | [button.md](button.md) |
 | `iswc-button-group` | Button Group | [button-group.md](button-group.md) |
 | `iswc-split-button` | Split Button | [split-button.md](split-button.md) |

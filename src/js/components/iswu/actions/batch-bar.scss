@@ -1,0 +1,68 @@
+@use 'kit' as *;
+
+:host {
+  --iswc-batch-bar-bg: var(--iswc-bg-elev);
+  --iswc-batch-bar-border: var(--iswc-control-border);
+  --iswc-batch-bar-radius: var(--iswc-radius-sm);
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  font-family: var(--iswc-sans, inherit);
+}
+
+:host([hidden]),
+:host(:state(empty)),
+:host([data-empty]) {
+  display: none;
+}
+
+.base {
+  @include superficie(--iswc-bg-elev);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  padding: 0.5em 0.75em;
+  border: 0.0625em solid var(--iswc-batch-bar-border);
+  border-radius: var(--iswc-batch-bar-radius);
+}
+
+.cuantos {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.acciones {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5em;
+  min-inline-size: 0;
+}
+
+iswc-icon[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .cuantos { flex: 1 1 auto; }
+  .soltar { order: 1; }
+  .acciones {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .base { animation: entrar 0.18s ease-out; }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) scale(0.98);
+  }
+}

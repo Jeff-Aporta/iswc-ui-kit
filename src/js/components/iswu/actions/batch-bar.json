@@ -1,0 +1,32 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-batch-bar",
+  "category": "actions",
+  "title": "&lt;iswc-batch-bar&gt;",
+  "titleHtml": false,
+  "description": "La barra de lo elegido en una lista: cuántos, acciones y soltar.",
+  "storageKey": "docs-iswc-batch-bar",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Cuántos hay elegidos, las acciones sobre ellos y soltar. Una acción con mínimo o máximo se apaga fuera de su rango.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-batch-bar id=\"lote\" count=\"3\" actions='[{\"id\":\"mover\",\"titulo\":\"Mover\",\"icono\":\"mdi:folder-move-outline\"},{\"id\":\"abrir\",\"titulo\":\"Abrir\",\"icono\":\"mdi:open-in-new\",\"maximo\":1},{\"id\":\"borrar\",\"titulo\":\"Borrar\",\"icono\":\"mdi:delete-outline\"}]'></iswc-batch-bar>"
+          ],
+          "target": "#lote",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:count",
+              "label": "count"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  padding: 1em;
+  display: grid;
+  gap: 1em;
+  background: var(--iswc-bg-page, var(--iswc-bg));
+  color: var(--iswc-text);
+  font-family: var(--iswc-sans, system-ui, sans-serif);
+}
+h1 { font-size: 1.25em; margin: 0; }
+h2 { font-size: 1em; margin: 0 0 .5em; }
+section { min-inline-size: 0; border: .0625em solid var(--iswc-control-border); border-radius: .5em; padding: 1em; }
+ul { margin: 0; padding-inline-start: 1.25em; font-size: .875em; }
+#error { color: var(--iswc-danger-text); }

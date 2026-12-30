@@ -159,6 +159,8 @@ const opts = {
     // La página de prueba del indicador de conexión (los tres estados y el aviso del riesgo de perder información).
     { archivo: 'view/offline-indicator/index.html', kit: VISTA_KIT, app: ['iswc-offline-indicator', MODULO_ARRANQUE] },
     // La página de prueba de la cola de sincronización (el orden de salida y el reintento).
+    // La página de prueba de la barra de lote (cuántos, las acciones con su rango y soltar).
+    { archivo: 'view/batch-bar/index.html', kit: VISTA_KIT, app: ['iswc-batch-bar', MODULO_ARRANQUE] },
     { archivo: 'view/sync-queue/index.html', kit: VISTA_KIT, app: ['iswc-sync-queue', MODULO_ARRANQUE] },
     // La pagina de prueba de la anulacion de orden (el motivo obligatorio, el aviso y el reinicio de los pagos).
     { archivo: 'view/order-void/index.html', kit: VISTA_KIT, app: ['iswc-order-void', MODULO_ARRANQUE] },
