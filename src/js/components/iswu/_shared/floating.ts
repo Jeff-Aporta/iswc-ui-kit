@@ -36,11 +36,27 @@ export type FloatingRequest = {
  * centro) y el panel se sale por el borde: el hueco de al lado es el que manda.
  */
 function ladosViables(anchor: Element, ancho: number, margen: number, alinear: string): Placement[] {
-  const lados: Placement[] = [`top-${alinear}` as Placement, `bottom-${alinear}` as Placement];
+  const lado = (nombre: string): Placement => (alinear ? `${nombre}-${alinear}` : nombre) as Placement;
+  const lados: Placement[] = [lado('top'), lado('bottom')];
   const r = anchor.getBoundingClientRect();
-  if (r.left - margen >= ancho) lados.push(`left-${alinear}` as Placement);
-  if (window.innerWidth - margen - r.right >= ancho) lados.push(`right-${alinear}` as Placement);
+  if (r.left - margen >= ancho) lados.push(lado('left'));
+  if (window.innerWidth - margen - r.right >= ancho) lados.push(lado('right'));
   return lados;
+}
+
+/**
+ * ¿Cabe ENTERO en el lado pedido? Entonces se abre ahi. El motor, a igualdad, prefiere el lado con mas hueco, y a los
+ * lados siempre hay mas (la ventana de alto): un panel pedido «abajo» acababa tapando lo que tenia a la izquierda.
+ */
+function cabeDondeSePide(panel: HTMLElement, rect: DOMRect, lado: string, distancia: number, margen: number): boolean {
+  // Un panel ya recortado mide menos de lo que ocupa: que decida el motor, que lo mide entero.
+  if (panel.style.getPropertyValue('--iswc-floating-max-block-size')) return false;
+  const { width, height } = panel.getBoundingClientRect();
+  const aire = Math.max(margen, 8);
+  if (lado === 'bottom') return window.innerHeight - rect.bottom - distancia - aire >= height;
+  if (lado === 'top') return rect.top - distancia - aire >= height;
+  if (lado === 'left') return rect.left - distancia - aire >= width;
+  return window.innerWidth - rect.right - distancia - aire >= width;
 }
 
 /**
@@ -57,7 +73,7 @@ export function placeFloatingPanel(request: FloatingRequest): string | null {
   const asked = request.placement === 'auto'
     ? placementHaciaCentro({ top: rect.top, left: rect.left, width: rect.width, height: rect.height })
     : request.placement;
-  const alinear = asked.includes('-') ? asked.split('-')[1]! : 'center';
+  const alinear = asked.includes('-') ? asked.split('-')[1]! : '';
   // El ancho del panel (el que tiene ahora): si cabe a los lados del disparador, se puede abrir ahi.
   const ancho = Math.min(request.panel.getBoundingClientRect().width, window.innerWidth - margen * 2);
   const result = computePosition({
@@ -66,7 +82,7 @@ export function placeFloatingPanel(request: FloatingRequest): string | null {
     placement: request.placement,
     distance: request.distance ?? 0,
     skidding: request.skidding ?? 0,
-    flip: true,
+    flip: request.placement === 'auto' || !cabeDondeSePide(request.panel, rect, asked.split('-')[0]!, request.distance ?? 0, margen),
     shift: true,
     flipFallbackPlacements: ladosViables(request.anchor, ancho, margen, alinear).join(' '),
     flipPadding: margen,

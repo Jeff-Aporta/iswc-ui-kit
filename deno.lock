@@ -576,7 +576,7 @@
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@d585fbcb9103f34f49925b5c9793a7364c03d58e/dist/cdn/lib/zod.min.mjs": "5a4c87ca0eecc7f60706ec08bd9a27350ad3d7f0746073311bf147c7555d25b0",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@d585fbcb9103f34f49925b5c9793a7364c03d58e/dist/cdn/styles/palette-registry.min.mjs": "fadd3962fef39405c01d9af7b54b38bee3fb2b3805cdd55eb9e621865879edd2",
     "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/870bfc7e31f90961d2ece91dd598ff2e6cc4be28/src/ai/schemas/ai.schemas.ts": "287c8de1068c7f08dfb42b87b1d2d0228ea67962e54ab6a3d0239a613bd26e63",
-    "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs": "d64901f87a7082b73553a6dcd82a9107ba2dcde1fcf821d23512193a8a3f7b54"
+    "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs": "44d22ff9f1bfe7615cd612c67e66ca66dbfffabd9f80e491c4e43fd6cd5133ff"
   },
   "workspace": {
     "dependencies": [

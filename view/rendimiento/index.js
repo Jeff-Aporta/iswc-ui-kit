@@ -58,7 +58,7 @@ try {
   document.getElementById('srcset').textContent = srcsetDe('img/foto.webp');
   registrar('Seis imágenes: la primera es la del LCP (eager, fetchpriority=high)');
   await cola.agregar(async () => {
-    const modulo = await importarEnReposo(() => import('../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=yfger9'));
+    const modulo = await importarEnReposo(() => import('../../dist/cdn/js/components/iswm/media/figure.min.mjs?v=lzpzk7'));
     document.getElementById('reposo').textContent = modulo ? 'módulo cargado en reposo' : 'módulo vacío';
     registrar('El módulo de la figura se importó en un rato libre del hilo');
   }, 'reposo');
