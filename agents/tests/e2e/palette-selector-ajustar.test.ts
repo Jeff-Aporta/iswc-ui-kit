@@ -281,8 +281,8 @@ export default definirPruebas([
           await openTab(p, ent);
           await resetProfile(p);
           const v = VARIABLES[ent];
-          // Tono, brillo y saturación cambian el COLOR de la entidad.
-          for (const [campo, valor] of [['hue', 35], ['lum', 45], ...(ent === 'title' ? [] : [['sat', 0] as [string, number]])] as Array<[string, number]>) {
+          // Tono, brillo y saturación cambian el COLOR de la entidad. El brillo va al final: en blanco o negro, la saturación no cambia nada.
+          for (const [campo, valor] of [['hue', 35], ...(ent === 'title' ? [] : [['sat', 0] as [string, number]]), ['lum', -30]] as Array<[string, number]>) {
             const before = await variable(p, v.color);
             await moveControl(p, campo, valor);
             const after = await variable(p, v.color);
