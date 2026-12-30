@@ -125,7 +125,7 @@
 .header-actions { display: flex; align-items: center; gap: 0.25em; flex: 0 0 auto; &:empty { display: none; }; }
 /* Mismo botón de cierre que iswc-dialog (tamaño y realce), para que las capas se sientan de una familia. */
 /* El aro va por dentro: el botón mide más que la cabecera compacta y por fuera el borde lo cortaba. */
-.close-btn::part(button):focus-visible { outline-offset: -4px; }
+.close-btn::part(button):focus-visible { outline-offset: -5px; }
 .close-btn { flex: 0 0 auto; font-size: 1em; line-height: 0; color: var(--iswc-text-soft); &:hover { color: var(--iswc-text); }; iswc-icon { font-size: 1.25em; color: inherit; }; }
 
 /* Con movimiento reducido el deslizamiento y el velo siguen, pero breves: nunca a cero, para que la entrada y la salida se vean. */

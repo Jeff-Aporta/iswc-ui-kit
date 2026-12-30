@@ -144,7 +144,7 @@
 
 .header-actions { display: flex; align-items: center; gap: 0.25em; flex: 0 0 auto; margin-inline-start: auto; }
 /* El aro va por dentro: el botón mide más que la cabecera compacta y por fuera el borde lo cortaba. */
-.close-btn::part(button):focus-visible { outline-offset: -4px; }
+.close-btn::part(button):focus-visible { outline-offset: -5px; }
 .close-btn { flex: 0 0 auto; margin-inline-start: auto; font-size: 1em; line-height: 0; opacity: 0.72; color: var(--iswc-text); &:hover { opacity: 1; } iswc-icon { font-size: 1.25em; color: inherit; }; }
 .body.iswc-only { padding: var(--iswc-dialog-spacing); }
 
