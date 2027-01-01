@@ -104,7 +104,10 @@ section { display: flex; flex: 1; flex-direction: column; gap: 1em; }
   font-weight: 600;
   text-align: start;
   cursor: pointer;
-  &:hover { background: var(--iswc-bg-soft); }
+  &:hover {
+    @include superficie(var(--iswc-bg-soft));
+    background: var(--iswc-bg-soft);
+  }
   &:focus-visible { @include foco-visible(var(--iswc-focus), .125em, .0625em); }
 }
 /* Los textos de los dos botones quedan alineados con los bordes del contenido. */
