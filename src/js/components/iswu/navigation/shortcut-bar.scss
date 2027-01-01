@@ -132,6 +132,13 @@ nav {
   &:focus-visible { @include foco-visible(var(--iswc-focus), .125em, .0625em); }
 }
 
+/* El editor llena el cajón: su pie queda abajo, de borde a borde, aunque la lista sea corta. */
+.editor {
+  --iswc-drawer-spacing: 1em;
+  &::part(body) { display: flex; flex-direction: column; padding-block-end: 0; }
+  iswc-shortcut-editor { --iswc-shortcut-editor-bleed: 1em; flex: 1 0 auto; }
+}
+
 .notice { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* El teléfono: la barra pasa abajo, con el nombre bajo cada icono y respetando el área segura. */
