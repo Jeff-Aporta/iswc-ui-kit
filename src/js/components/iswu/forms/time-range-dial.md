@@ -17,10 +17,11 @@ Horarios de trabajo, ventanas de mantenimiento, turnos, «no molestar». Para UN
 | --- | --- | --- |
 | `start`, `end` | 21:00, 06:00 | Extremos `HH:MM` (iguales = 24 h). |
 | `step` | 15 | Minutos de cada salto (arrastre y teclado). |
+| `min-minutes`, `max-minutes` | — | Duración permitida. La manija se frena en el límite; un valor de fuera queda inválido (`rangeUnderflow`, `rangeOverflow`). |
 | `label` | — | Rótulo del centro (visible desde 10em). |
 | `disabled`, `readonly` | — | Bloquean la edición. |
 
-Propiedades: `value` (`"HH:MM-HH:MM"`), `minutes` (duración), y las de los atributos.
+Propiedades: `value` (`"HH:MM-HH:MM"`), `minutes` (duración), `minMinutes`, `maxMinutes`, y las de los atributos.
 Eventos: `iswc-input` `{ start, end, minutes }` al arrastrar; `iswc-change` igual al soltar o con teclado.
 Parts: `base`, `face`, `track`, `range`, `handle`, `handle-start`, `handle-end`, `center`, `tooltip`.
 Variables: `--iswc-dial-size` (3em), `--iswc-dial-range` (color del arco).

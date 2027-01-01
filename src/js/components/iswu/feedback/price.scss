@@ -1,0 +1,13 @@
+@use 'kit' as *;
+/* <iswc-price> — un precio y, pequeño, su equivalente. El tamaño lo pone el font-size de quien lo usa. */
+@use 'mixins' as *;
+
+:host { @include papel; display: inline-block; color: var(--iswc-text); font-family: var(--iswc-font-family); }
+
+.base { display: grid; gap: .25em; }
+.main { line-height: 1.1; }
+.amount { font-size: var(--iswc-price-size, 2.25em); font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.tail { font-weight: 500; }
+.alt { color: var(--iswc-text-muted); font-size: .875em; font-variant-numeric: tabular-nums; }
+
+:host([hidden]), [hidden] { @include oculto; }

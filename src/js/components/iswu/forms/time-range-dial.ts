@@ -1,6 +1,7 @@
 // @contexto INDICE.md · src/components/forms/time-range-dial.md
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DEFAULT_INTENT, INTENT } from '@jeff-aporta/iswc-base/core/attrs.min.mjs';
+import { clampRange, readLimits } from './utils/time-range.js';
 import css from 'iswc:css';
 
 /**
@@ -13,7 +14,7 @@ import css from 'iswc:css';
  * font-size del contexto; marcas, rótulos y texto central se adaptan al tamaño (container queries).
  *
  * Atributos: start, end (HH:MM) · step (minutos, def. 15) · label · color (brand|info|success|warning|danger|neutral)
- *            name · required · disabled · readonly
+ *            name · required · disabled · readonly · min-minutes, max-minutes (duración permitida)
  * Control de FORMULARIO estándar (form-associated): entra en FormData con su `name` como "HH:MM-HH:MM", respeta
  * `required` (vacío = sin start/end), `disabled` (también por <fieldset disabled>), reset del form y
  * checkValidity/reportValidity/setCustomValidity. Propiedades: value ("HH:MM-HH:MM"), valueAsObject
@@ -75,7 +76,7 @@ import css from 'iswc:css';
   class IswcTimeRangeDial extends IswcElement {
     static override tag = 'iswc-time-range-dial';
     static override css = css;
-    static override observed = ['start', 'end', 'step', 'label', 'disabled', 'readonly', 'required', 'name', 'color'];
+    static override observed = ['start', 'end', 'step', 'label', 'disabled', 'readonly', 'required', 'name', 'color', 'min-minutes', 'max-minutes'];
     static formAssociated = true;
     #int: ElementInternals | null = null;
     #fsDisabled = false;
@@ -124,9 +125,11 @@ import css from 'iswc:css';
           if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) { this.#render(); return; }
           const v = Number(m[1]) * 60 + Number(m[2]);
           const antes = this.value;
-          if (cls === '.c-in-start') this.setAttribute('start', aHora(v));
-          else this.setAttribute('end', aHora(v));
-          inp.value = aHora(v);
+          const inicio = cls === '.c-in-start';
+          const [ns, ne] = clampRange(inicio ? v : this.#s(), inicio ? this.#e() : v, inicio ? 'start' : 'end', this.#limites());
+          if (inicio) this.setAttribute('start', aHora(ns));
+          else this.setAttribute('end', aHora(ne));
+          inp.value = aHora(inicio ? ns : ne);
           if (this.value !== antes) emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
         };
         inp.addEventListener('change', confirmar);
@@ -183,6 +186,12 @@ import css from 'iswc:css';
     set step(v: number) { this.setAttribute('step', String(v)); }
     /** Duración de la franja en minutos (inicio = fin se toma como 24 h). */
     get minutes(): number { return tramo(this.#s(), this.#e()) || DIA; }
+    /** Duración mínima de la franja, en minutos (0 = sin mínimo). */
+    get minMinutes(): number { return this.#limites().min; }
+    set minMinutes(v: number) { this.setAttribute('min-minutes', String(v)); }
+    /** Duración máxima de la franja, en minutos (1440 = el día entero). */
+    get maxMinutes(): number { return this.#limites().max; }
+    set maxMinutes(v: number) { this.setAttribute('max-minutes', String(v)); }
     get valueAsObject(): { start: string; end: string; minutes: number } | null {
       return this.#vacio() ? null : { start: this.start, end: this.end, minutes: this.minutes };
     }
@@ -214,10 +223,13 @@ import css from 'iswc:css';
       if (!i) return;
       try {
         i.setFormValue(this.#vacio() ? null : this.value);
-        const ancla = this.#hs as unknown as HTMLElement;
+        // El ancla tiene que ser HTML: con la manija (SVG) el navegador lanza y la validez nunca se aplicaba.
+        const ancla = this.shadowRoot!.querySelector<HTMLInputElement>('.c-in-start')!;
         if (this.#inhabilitado()) i.setValidity({});
         else if (this.#mensajePropio) i.setValidity({ customError: true }, this.#mensajePropio, ancla);
         else if (this.required && this.#vacio()) i.setValidity({ valueMissing: true }, 'Elige una franja', ancla);
+        else if (!this.#vacio() && this.minutes < this.minMinutes) i.setValidity({ rangeUnderflow: true }, `La franja dura como mínimo ${durTxt(this.minMinutes)}`, ancla);
+        else if (!this.#vacio() && this.minutes > this.maxMinutes) i.setValidity({ rangeOverflow: true }, `La franja dura como máximo ${durTxt(this.maxMinutes)}`, ancla);
         else i.setValidity({});
       } catch { /* motor sin form-associated */ }
     }
@@ -228,6 +240,7 @@ import css from 'iswc:css';
     set readonly(v: boolean) { this.toggleAttribute('readonly', !!v); }
 
     /* ── Interno ── */
+    #limites(): { min: number; max: number } { return readLimits(this.getAttribute('min-minutes'), this.getAttribute('max-minutes')); }
     #s(): number { return aMin(this.getAttribute('start'), 21 * 60); }
     #e(): number { return aMin(this.getAttribute('end'), 6 * 60); }
 
@@ -328,15 +341,17 @@ import css from 'iswc:css';
       const s = this.#s();
       const e = this.#e();
       const v = this.#redondear((campo === 'start' ? s : e) + d + DIA);
-      if (campo === 'start') this.#poner(v, e, 'iswc-input');
-      else this.#poner(s, v, 'iswc-input');
+      if (campo === 'start') this.#poner(v, e, 'iswc-input', 'start');
+      else this.#poner(s, v, 'iswc-input', 'end');
       emit(this, 'iswc-change', { start: this.start, end: this.end, minutes: this.minutes });
     }
     #redondear(m: number): number { const st = this.step; return ((Math.round(m / st) * st) % DIA + DIA) % DIA; }
 
-    #poner(s: number, e: number, evento: 'iswc-input' | 'iswc-change'): void {
-      const ns = aHora(s);
-      const ne = aHora(e);
+    /** Escribe la franja y avisa. Con `movido`, ese extremo se frena en la duración permitida. */
+    #poner(s: number, e: number, evento: 'iswc-input' | 'iswc-change', movido?: 'start' | 'end'): void {
+      const [ps, pe] = movido ? clampRange(s, e, movido, this.#limites()) : [s, e];
+      const ns = aHora(ps);
+      const ne = aHora(pe);
       if (ns !== this.getAttribute('start')) this.setAttribute('start', ns);
       if (ne !== this.getAttribute('end')) this.setAttribute('end', ne);
       emit(this, evento, { start: ns, end: ne, minutes: this.minutes });
@@ -367,8 +382,8 @@ import css from 'iswc:css';
         this.#poner(a.s0 + d, a.e0 + d, 'iswc-input');
       } else {
         const v = this.#redondear(m);
-        if (a.h === 'start') this.#poner(v, this.#e(), 'iswc-input');
-        else this.#poner(this.#s(), v, 'iswc-input');
+        if (a.h === 'start') this.#poner(v, this.#e(), 'iswc-input', 'start');
+        else this.#poner(this.#s(), v, 'iswc-input', 'end');
       }
     };
 
@@ -394,8 +409,8 @@ import css from 'iswc:css';
       ev.preventDefault();
       ev.stopPropagation();
       const v = this.#redondear(mapa[ev.key]!);
-      if (h === 'start') this.#poner(v, this.#e(), 'iswc-change');
-      else this.#poner(this.#s(), v, 'iswc-change');
+      if (h === 'start') this.#poner(v, this.#e(), 'iswc-change', 'start');
+      else this.#poner(this.#s(), v, 'iswc-change', 'end');
       this.#mostrarTip(h);
     };
   }

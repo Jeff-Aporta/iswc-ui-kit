@@ -493,7 +493,7 @@ export default definirPruebas([
     timeoutMs: 180_000,
     correr: async ({ expect }) => {
       for (const [ancho, modo] of [[900, 'side'], [375, 'bottom']] as const) {
-        await conBarra({ n: 8, fijados: 4, ancho, alto: 700, tacto: modo === 'bottom' }, async (p) => {
+        await conBarra({ n: 8, fijados: 4, ancho, alto: 700, tacto: modo === 'bottom', atributos: 'show-reset' }, async (p) => {
           await item(p, 'a1').click({ button: 'right' });
           await p.locator('#pieza .menu .item[data-value="edit"]').click();
           await p.waitForTimeout(500);
@@ -501,6 +501,9 @@ export default definirPruebas([
           expect(`${modo}: el editor abre`, cajon[0] && cajon[1]);
           if (modo === 'bottom') expect('en el teléfono ocupa la pantalla', cajon[2] >= ancho - 1, String(cajon[2]));
           else expect('en escritorio es un cajón a la derecha', cajon[2] < ancho / 2 && cajon[3] > ancho / 2, `${cajon[2]} ${cajon[3]}`);
+          const pie = await raiz(p, `(r) => { const d = r.querySelector('.editor'); const e = d.querySelector('iswc-shortcut-editor').shadowRoot; const caja = (s) => e.querySelector(s).getBoundingClientRect(); const c = d.shadowRoot.querySelector('.drawer').getBoundingClientRect(); const [f, v, l] = [caja('.foot'), caja('.reset'), caja('.done')]; return [Math.abs(c.bottom - f.bottom), Math.abs(c.width - f.width), Math.abs(v.top - l.top), l.left - v.right]; }`) as [number, number, number, number];
+          expect(`${modo}: el pie queda pegado abajo, de borde a borde`, pie[0] <= 2 && pie[1] <= 24, pie.join());
+          expect(`${modo}: volver a los de la empresa y Listo, en una misma línea sin pisarse`, pie[2] <= 1 && pie[3] >= 0, pie.join());
           await p.locator('#pieza iswc-shortcut-editor .tile[data-key="a5"]').click();
           const a = await ultimo(p);
           expect(`${modo}: el aviso del editor sale por la barra`, a?.tipo === 'iswc-pin-change' && (a.detail['pinned'] as string[]).join() === 'chat,a1,a2,a3,a5', JSON.stringify(a));

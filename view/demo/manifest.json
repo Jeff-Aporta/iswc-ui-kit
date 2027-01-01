@@ -9,7 +9,7 @@
   },
   {
     "tag": "iswc-button",
-    "file": "../../src/js/components/iswu/actions/button.json?v=76bbd616"
+    "file": "../../src/js/components/iswu/actions/button.json?v=ba4f4f25"
   },
   {
     "tag": "iswc-check-icon-button",
@@ -110,6 +110,14 @@
   {
     "tag": "iswc-status-pill",
     "file": "../../src/js/components/iswu/feedback/status-pill.json?v=af73f483"
+  },
+  {
+    "tag": "iswc-price",
+    "file": "../../src/js/components/iswu/feedback/price.json?v=fd11952d"
+  },
+  {
+    "tag": "iswc-balance-bars",
+    "file": "../../src/js/components/iswu/feedback/balance-bars.json?v=94213d1c"
   },
   {
     "tag": "iswc-stream-bubble",
@@ -293,7 +301,7 @@
   },
   {
     "tag": "iswc-time-range-dial",
-    "file": "../../src/js/components/iswu/forms/time-range-dial.json?v=666af7d3"
+    "file": "../../src/js/components/iswu/forms/time-range-dial.json?v=6e27a23a"
   },
   {
     "tag": "iswc-year-calendar",
@@ -621,7 +629,7 @@
   },
   {
     "tag": "iswc-theme-img",
-    "file": "../../src/js/components/iswm/media/theme-img.json?v=04b22392"
+    "file": "../../src/js/components/iswm/media/theme-img.json?v=b65ed4ec"
   },
   {
     "tag": "iswc-video-playlist",

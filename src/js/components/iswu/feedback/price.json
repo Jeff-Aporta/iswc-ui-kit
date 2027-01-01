@@ -1,0 +1,62 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-price",
+  "category": "feedback",
+  "title": "&lt;iswc-price&gt;",
+  "titleHtml": false,
+  "description": "Un precio en su moneda y, pequeño, lo que equivale en otra.",
+  "storageKey": "docs-iswc-price",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "El equivalente llega calculado: la pieza no convierte.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-price id=\"pg-price\" amount=\"30\" currency=\"USD\" suffix=\"al mes\" alt-amount=\"119700\" alt-currency=\"COP\" alt-suffix=\"hoy\"></iswc-price>"
+          ],
+          "target": "#pg-price",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:amount",
+              "label": "amount"
+            },
+            {
+              "control": "text",
+              "prop": "attr:currency",
+              "label": "currency"
+            },
+            {
+              "control": "text",
+              "prop": "attr:suffix",
+              "label": "suffix"
+            },
+            {
+              "control": "text",
+              "prop": "attr:alt-amount",
+              "label": "alt-amount"
+            },
+            {
+              "control": "text",
+              "prop": "attr:alt-currency",
+              "label": "alt-currency"
+            },
+            {
+              "control": "text",
+              "prop": "attr:alt-suffix",
+              "label": "alt-suffix"
+            },
+            {
+              "control": "text",
+              "prop": "attr:zero-label",
+              "label": "zero-label"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

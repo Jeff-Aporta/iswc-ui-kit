@@ -20,7 +20,7 @@ const MUESTRAS = [
   { id: 'c4', nombre: 'Jorge Arias', ciudad: 'Bogotá' },
 ];
 try {
-  const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=tqqtc4');
+  const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=d52ihu');
   await L.cargarDeclarativos();
   await L.load(...KIT_TAGS, 'iswc-btn-ref');
   await L.observar();

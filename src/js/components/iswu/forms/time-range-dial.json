@@ -31,6 +31,17 @@
           "html": "<div class=\"row\"><iswc-time-range-dial start=\"21:00\" end=\"06:00\"></iswc-time-range-dial><iswc-time-range-dial style=\"--iswc-dial-size:8em\" start=\"09:00\" end=\"18:00\"></iswc-time-range-dial><iswc-time-range-dial style=\"--iswc-dial-size:16em\" label=\"Auto VPS\" start=\"21:00\" end=\"06:00\"></iswc-time-range-dial></div>"
         }
       ]
+    },
+    {
+      "id": "s1",
+      "title": "Duración permitida",
+      "lede": "Entre 8 y 14 horas: la manija se frena en el límite.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iswc-time-range-dial style=\"--iswc-dial-size:16em\" label=\"Atención\" start=\"08:00\" end=\"18:00\" step=\"30\" min-minutes=\"480\" max-minutes=\"840\"></iswc-time-range-dial>"
+        }
+      ]
     }
   ],
   "ficha": {

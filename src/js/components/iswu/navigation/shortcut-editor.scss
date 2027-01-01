@@ -2,10 +2,10 @@
 @use 'kit' as *;
 @use 'mixins' as *;
 
-:host { display: block; min-inline-size: 0; font-family: var(--iswc-font-family); font-size: inherit; color: var(--iswc-text); }
+:host { display: flex; flex-direction: column; min-inline-size: 0; font-family: var(--iswc-font-family); font-size: inherit; color: var(--iswc-text); }
 :host([hidden]), [hidden] { @include oculto; }
 
-section { display: flex; flex-direction: column; gap: 1em; }
+section { display: flex; flex: 1; flex-direction: column; gap: 1em; }
 
 .scope { display: flex; flex-wrap: wrap; gap: .25em 1em; }
 .scope label { display: inline-flex; align-items: center; gap: .5em; min-block-size: 2.75em; cursor: pointer; }
@@ -74,17 +74,52 @@ section { display: flex; flex-direction: column; gap: 1em; }
 .cell[data-locked] .corner { background: transparent; color: inherit; }
 .cell[data-full] .tile { @include no-permitido(.55); }
 
-.foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75em; }
-.foot .hint { flex: 1 1 100%; margin: 0; }
+/* El pie: pegado abajo mientras la lista se desplaza. Arriba, que se guarda solo y «Deshacer»; abajo, volver a lo de la empresa y «Listo». */
+.foot {
+  @include superficie(var(--iswc-bg));
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-rows: minmax(2.75em, auto);
+  align-items: center;
+  column-gap: 1em;
+  margin-block-start: auto;
+  margin-inline: calc(-1 * var(--iswc-shortcut-editor-bleed, 0em));
+  padding: .25em var(--iswc-shortcut-editor-bleed, 0em) .75em;
+  border-block-start: .0625em solid var(--iswc-border);
+  background: var(--iswc-bg);
+}
+.foot .hint { grid-area: 1 / 1; margin: 0; }
+.foot .undo { grid-area: 1 / 2; }
+.foot .reset { grid-area: 2 / 1; justify-self: start; }
+.foot .done { grid-area: 2 / 2; justify-self: end; }
 .foot button {
-  @include reset-boton(0 1em, .0625em solid var(--iswc-border));
+  @include reset-boton(0 .5em, .0625em solid transparent);
   min-block-size: 2.75em;
   border-radius: var(--iswc-radius);
+  background: transparent;
+  color: var(--iswc-brand-text);
   font-weight: 600;
+  text-align: start;
   cursor: pointer;
+  &:hover {
+    @include superficie(var(--iswc-bg-soft));
+    background: var(--iswc-bg-soft);
+  }
   &:focus-visible { @include foco-visible(var(--iswc-focus), .125em, .0625em); }
 }
-.undo button { color: var(--iswc-brand-text); }
-.done { margin-inline-start: auto; }
+/* Los textos de los dos botones quedan alineados con los bordes del contenido. */
+.foot .undo button { margin-inline-end: -.5em; }
+.foot .reset { margin-inline-start: -.5em; }
+.foot .done {
+  @include superficie(var(--iswc-brand));
+  min-inline-size: 6.5em;
+  background: var(--iswc-brand);
+  color: var(--iswc-surface-text, var(--iswc-on-brand));
+  text-align: center;
+  &:hover { background: color-mix(in oklab, var(--iswc-brand) 88%, var(--iswc-text)); }
+}
 
 .notice { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
