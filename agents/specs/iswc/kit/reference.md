@@ -1,4 +1,4 @@
-<!-- Copia de agents/skills/iswc-base/reference.md del kit Jeff-Aporta/is-webcomponents@138f216ce3079b78a85dbf301aca584deeebc341. No editar: se refresca con `deno task vendor:iswc`. -->
+<!-- Copia de agents/skills/iswc-base/reference.md del kit Jeff-Aporta/is-webcomponents@e19a025c38a3934cdf2019fd8e84362990812789. No editar: se refresca con `deno task vendor:iswc`. -->
 ---
 title: Intención → componente is-
 tags: [iswc-base, skills]
