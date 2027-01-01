@@ -21,6 +21,8 @@ Respuesta: avisos, estados vacios, progreso y confirmaciones.
 | `iswc-popconfirm` | Popconfirm | [popconfirm.md](popconfirm.md) |
 | `iswc-confirm-modal` | Confirm Modal | [confirm-modal.md](confirm-modal.md) |
 | `iswc-stream-bubble` | Stream Bubble | [stream-bubble.md](stream-bubble.md) |
+| `iswc-price` | Price | [price.md](price.md) |
+| `iswc-balance-bars` | Balance Bars | [balance-bars.md](balance-bars.md) |
 | `iswc-status-pill` | Status Pill | [status-pill.md](status-pill.md) |
 | `iswc-empty-state` | Empty State | [empty-state.md](empty-state.md) |
 | `iswc-palette-adjust` | Palette Adjust | [palette-adjust.md](palette-adjust.md) |

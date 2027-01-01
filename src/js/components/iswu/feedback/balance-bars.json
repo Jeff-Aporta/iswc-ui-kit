@@ -1,0 +1,47 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-balance-bars",
+  "category": "feedback",
+  "title": "&lt;iswc-balance-bars&gt;",
+  "titleHtml": false,
+  "description": "Saldos a los dos lados del cero.",
+  "storageKey": "docs-iswc-balance-bars",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Lo negativo a la izquierda y lo positivo a la derecha, con la misma escala.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-balance-bars id=\"pg-balance\" label=\"Saldos\" negative-label=\"Recibió de más\" positive-label=\"Le deben\" current=\"norte\" items='[{\"key\":\"norte\",\"label\":\"Norte\",\"value\":99700},{\"key\":\"cafetal\",\"label\":\"Cafetal\",\"value\":0},{\"key\":\"matriz\",\"label\":\"Matriz\",\"value\":-39850},{\"key\":\"costa\",\"label\":\"Costa\",\"value\":-59850}]'></iswc-balance-bars>"
+          ],
+          "target": "#pg-balance",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "attr:current",
+              "label": "current"
+            },
+            {
+              "control": "text",
+              "prop": "attr:negative-label",
+              "label": "negative-label"
+            },
+            {
+              "control": "text",
+              "prop": "attr:positive-label",
+              "label": "positive-label"
+            },
+            {
+              "control": "text",
+              "prop": "attr:label",
+              "label": "label"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

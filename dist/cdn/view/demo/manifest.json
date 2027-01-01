@@ -108,6 +108,14 @@
     "file": "../../js/components/iswu/feedback/status-pill.json?v=af73f483"
   },
   {
+    "tag": "iswc-price",
+    "file": "../../js/components/iswu/feedback/price.json?v=fd11952d"
+  },
+  {
+    "tag": "iswc-balance-bars",
+    "file": "../../js/components/iswu/feedback/balance-bars.json?v=94213d1c"
+  },
+  {
     "tag": "iswc-stream-bubble",
     "file": "../../js/components/iswu/feedback/stream-bubble.json?v=ffbe2aec"
   },
@@ -289,7 +297,7 @@
   },
   {
     "tag": "iswc-time-range-dial",
-    "file": "../../js/components/iswu/forms/time-range-dial.json?v=666af7d3"
+    "file": "../../js/components/iswu/forms/time-range-dial.json?v=6e27a23a"
   },
   {
     "tag": "iswc-year-calendar",

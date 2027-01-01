@@ -264,3 +264,14 @@ export type TooltipEventos = { 'iswc-show': undefined; 'iswc-after-show': undefi
 
 /** Eventos de `<iswc-palette-adjust>` (HOW-6): `declare static events` en la clase. */
 export type PaletteAdjustEventos = { 'iswc-adjust-change': { value: string; perfil: Record<string, unknown> }; 'iswc-adjust-reset': { value: string } };
+
+/**
+ * balance-bars — una fila de `<iswc-balance-bars>`.
+ */
+export const BalanceItemSchema = z.object({
+  key: z.string().min(1),
+  label: z.string().default(''),
+  /** El saldo: a la izquierda del cero si es negativo. */
+  value: z.number().finite(),
+});
+export type BalanceItem = z.infer<typeof BalanceItemSchema>;

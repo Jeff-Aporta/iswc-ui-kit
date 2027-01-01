@@ -171,6 +171,8 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [skeleton](src/js/components/iswu/feedback/skeleton.md) — tag: iswc-skeleton
 - [spinner](src/js/components/iswu/feedback/spinner.md) — tag: iswc-spinner
 - [status-pill](src/js/components/iswu/feedback/status-pill.md) — tag: iswc-status-pill
+- [price](src/js/components/iswu/feedback/price.md) — tag: iswc-price
+- [balance-bars](src/js/components/iswu/feedback/balance-bars.md) — tag: iswc-balance-bars
 - [stream-bubble](src/js/components/iswu/feedback/stream-bubble.md) — tag: iswc-stream-bubble
 - [tag](src/js/components/iswu/feedback/tag.md) — tag: iswc-tag
 - [theme-toggle](src/js/components/iswu/feedback/theme-toggle.md) — tag: iswc-theme-toggle
