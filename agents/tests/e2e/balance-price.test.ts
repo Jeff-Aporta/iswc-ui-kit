@@ -34,7 +34,9 @@ async function conPiezas(ancho: number, tema: string, correr: (p: Pagina) => Pro
       await new Promise((r) => setTimeout(r, 600));
     }, { html: PIEZAS, tema });
     await correr(p);
-  } finally { await navegador.close(); }
+  } finally {
+    await navegador.close();
+  }
 }
 
 export default definirPruebas([
@@ -64,7 +66,8 @@ export default definirPruebas([
         const leer = (): Promise<string> => p.evaluate(async () => { await new Promise((r) => setTimeout(r, 120)); const b = document.querySelector('iswc-price')!.shadowRoot!.querySelector('.base') as HTMLElement; return !b.checkVisibility() ? '' : b.innerText.replace(/\s+/g, ' ').trim(); });
         const poner = (n: string, v: string): Promise<void> => p.evaluate(([n, v]) => document.querySelector('iswc-price')!.setAttribute(n!, v!), [n, v]);
         expect('completo', await leer() === '30 USD al mes ≈ 119.700 COP hoy', await leer());
-        await poner('zero-label', 'Gratis'); await poner('amount', '0');
+        await poner('zero-label', 'Gratis');
+        await poner('amount', '0');
         expect('en cero dice Gratis', await leer() === 'Gratis al mes', await leer());
         await poner('amount', '');
         expect('sin importe no dice nada', await leer() === '', await leer());
@@ -84,7 +87,8 @@ export default definirPruebas([
         for (let i = 0; i < 12; i++) await p.keyboard.press('ArrowLeft');
         expect('hacia abajo se frena en 8 h', await valor() === '08:00-16:00', await valor());
         const campo = p.locator('iswc-time-range-dial .c-in-end');
-        await campo.fill('09:00'); await campo.press('Enter');
+        await campo.fill('09:00');
+        await campo.press('Enter');
         expect('escribirlo tampoco lo salta', await valor() === '08:00-16:00', await valor());
         const validez = await p.evaluate(() => { const d = document.querySelector('iswc-time-range-dial') as HTMLElement & { checkValidity(): boolean }; d.setAttribute('end', '10:00'); const corto = d.checkValidity(); d.setAttribute('end', '18:00'); return [corto, d.checkValidity()]; });
         expect('un valor de fuera queda inválido y uno bueno no', validez.join() === 'false,true', validez.join());

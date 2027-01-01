@@ -48,8 +48,18 @@
     color: inherit;
     cursor: pointer;
 
-    &.out { background: color-mix(in srgb, var(--iswc-text) 4%, transparent); color: var(--iswc-text-soft); }
-    &.today { background: color-mix(in srgb, var(--iswc-accent) 14%, transparent); }
+    &.out {
+      $fondo: color-mix(in srgb, var(--iswc-text) 4%, var(--iswc-bg-elev));
+      @include superficie($fondo);
+      background: $fondo;
+      color: var(--iswc-text-soft);
+    }
+    &.today {
+      $fondo: color-mix(in srgb, var(--iswc-accent) 14%, var(--iswc-bg-elev));
+      @include superficie($fondo);
+      background: $fondo;
+      color: var(--iswc-text);
+    }
     .num { font-weight: 600; font-size: .78em; }
   }
   .events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .0625em; }

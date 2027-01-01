@@ -46,7 +46,7 @@ ul { display: grid; gap: .25em; margin: 0; padding: 0; list-style: none; }
   position: absolute;
   inset-block: .1875em;
   inline-size: calc(var(--_w) - .1875em);
-  border-radius: .3125em;
+  border-radius: var(--iswc-radius-sm);
   transition: inline-size .35s ease;
 }
 [data-side='positive'] .bar { inset-inline-start: calc(50% + .125em); background: var(--iswc-color-success); }

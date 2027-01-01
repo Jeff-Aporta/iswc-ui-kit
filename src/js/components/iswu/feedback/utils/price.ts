@@ -5,7 +5,9 @@
 function decimalsOf(currency: string, locale: string): number | null {
   try {
     return new Intl.NumberFormat(locale, { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 /** El número, con decimales solo si los trae. Las monedas que no son de Intl (USDT) admiten hasta `decimals`. */
