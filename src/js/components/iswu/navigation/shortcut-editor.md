@@ -89,10 +89,16 @@ No tiene.
 
 | Part | Uso |
 | --- | --- |
-| `base`, `scope`, `foot` | El editor, el selector de para quién y el pie. |
+| `base`, `scope`, `foot` | El editor, el selector de para quién y el pie, que se queda abajo mientras la lista se desplaza. |
 | `zone-bar`, `zone-free`, `grid-bar`, `grid-free`, `count` | Las dos zonas, sus rejillas y la cuenta. |
 | `cell`, `tile`, `name`, `corner` | Cada puesto, su acceso, su nombre y su botón de la esquina. |
 | `hint`, `empty`, `undo`, `reset`, `done` | Los avisos y los botones. |
+
+### CSS custom properties
+
+| Propiedad | Uso |
+| --- | --- |
+| `--iswc-shortcut-editor-bleed` | Cuánto sale el pie por cada lado para llegar al borde de su contenedor; por defecto `0em`. |
 
 ### Custom states
 

@@ -1,7 +1,7 @@
 // @contexto INDICE.md · agents/skills/README.md
 // run-test-all.mjs — bateria completa (`deno task test:all`; la usa tambien el gate del sync).
 //
-// Pasos, todos con el cooldown del kit (x600: un verde reciente no se repite, un rojo corre siempre):
+// Pasos, todos con el cooldown del kit (x1440: un verde reciente no se repite, un rojo corre siempre):
 //   1. build       - `deno task build`. Cooldown por tiempo Y huella de sus entradas: si cambio
 //                    src/, view/, deno.json o el build de estilos, corre aunque este en cooldown.
 //   2. check       - typecheck (`deno task check`). Mismo criterio de huella.
@@ -10,7 +10,7 @@
 //   5. test:e2e    - tests/e2e en navegador (Playwright); cooldown por prueba.
 //
 // Por defecto corre TODO y sale con el peor exit (todos los rojos de una vez); `--halt` corta en el
-// primer rojo. `TEST_COOLDOWN=0` o `--sin-cooldown` corren todo (diagnostico; el sync nunca los usa).
+// primer rojo. `TEST_COOLDOWN=0` y `--sin-cooldown` paran la corrida.
 //
 // `--trigger` (plan maestro «PLAN-TRIGGERS-AGENTES» §3.3): si el gate sale rojo, escribe el
 // contexto del agente en `.tmp/trigger-tests.md` y llama a
