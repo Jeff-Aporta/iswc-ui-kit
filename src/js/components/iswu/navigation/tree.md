@@ -241,6 +241,9 @@ Preservar semántica, foco, teclado, labels y ARIA. ARIA detectado: `aria-hidden
 
 - La casilla decorativa (`aria-hidden`) queda con `tabindex="-1"`: el `iswc-checkbox` se sincroniza solo y vuelve a dejar `tabindex="0"`.
 
+Con `selection="multiple"`, Ctrl/⌘+clic, Mayús+clic (el tramo a la vista, sin lo plegado), mantener pulsado, el clic derecho y
+Ctrl+A son los de toda lista del kit (`core/seleccion`). Un clic normal marca o desmarca el ítem, y un clic fuera no suelta nada.
+
 ## Ejemplo avanzado
 
 ```html

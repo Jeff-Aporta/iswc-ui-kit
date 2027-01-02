@@ -6,6 +6,8 @@ import '../forms/checkbox';
 import css from 'iswc:css';
 import { type TreeEventos } from './schemas.ts';
 import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSlots, itemsDe } from './utils/tree-orden.js';
+import { idPorNodo, seleccion } from '@jeff-aporta/iswc-base/core/seleccion.min.mjs';
+import { menuSeleccion } from '@jeff-aporta/iswc-base/core/seleccion-menu.min.mjs';
 
 /**
  * <iswc-tree> + <iswc-tree-item> — Web Components (vanilla, zero dependencies).
@@ -99,6 +101,10 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
 
     #syncObserver: MutationObserver | null = null;
 
+    #sel: ReturnType<typeof seleccion> | null = null;
+    #idDe = idPorNodo();
+    #menuDe = menuSeleccion(this.shadowRoot!);
+
     /** El item que se está arrastrando (o moviendo con el teclado). */
     #dragItem: HTMLElement | null = null;
 
@@ -129,6 +135,7 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
 
     override onConnected() {
       if (!this.hasAttribute('selection')) this.setAttribute('selection', 'single');
+      this.#armarSeleccion();
       this.#syncRoots();
       // Re-sincronizar atributos ARIA cuando el subtree cambie (hijos añadidos
       // por JS o templates que se hidratan tras el connect).
@@ -140,6 +147,8 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
     }
 
     override onDisconnected() {
+      this.#sel?.desconectar();
+      this.#sel = null;
       this.#syncObserver?.disconnect();
       this.#syncObserver = null;
     }
@@ -147,6 +156,7 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
     override onAttributeChanged(name: string, oldVal: string | null, newVal: string | null) {
       if (name === 'selection') {
         if (newVal && !VALID_SELECTION.includes(newVal)) this.setAttribute('selection', 'single');
+        if (this.isConnected) this.#armarSeleccion();
         this.#syncRoots();
       }
       if (name === 'expanded') {
@@ -486,8 +496,43 @@ import { aplicarOrden, guardarOrden, idDe, leerOrden, ordenActual, sincronizarSl
       }
       const item = e.target.closest('iswc-tree-item');
       if (!(item instanceof HTMLElement) || item.hasAttribute('disabled')) return;
+      // Con teclas lo resuelve la utilidad común; sobre la casilla, es un clic normal.
+      const conTecla = e.ctrlKey || e.metaKey || e.shiftKey;
+      if (conTecla && this.#sel && !e.composedPath().some((n) => (n as Element).classList?.contains('checkbox'))) return;
       this.#select(item);
     };
+
+    /** Con varios elegibles, sumar, tramos, mantener pulsado, clic derecho y teclado son los de toda lista. */
+    #armarSeleccion(): void {
+      this.#sel?.desconectar();
+      this.#sel = null;
+      if (this.selection !== 'multiple') return;
+      const control = new AbortController();
+      const elegidos = (): string[] => this.#selectedItems().map(this.#idDe);
+      // Antes que los gestos de la utilidad: parten de lo que está marcado ahora.
+      for (const tipo of ['pointerdown', 'click', 'contextmenu', 'keydown']) {
+        this.addEventListener(tipo, () => sel.fijar(elegidos()), { capture: true, signal: control.signal });
+      }
+      const sel = seleccion(this, {
+        controlada: true,
+        teclado: true,
+        clic: 'libre',
+        items: () => this.#allItems(),
+        recorrido: () => this.#visibleItems().map(this.#idDe),
+        idDe: this.#idDe,
+        menu: this.#menuDe,
+        alCambiar: (ids) => {
+          const si = new Set(ids);
+          const cambiados = this.#allItems().filter((it) => !it.hasAttribute('disabled') && it.hasAttribute('selected') !== si.has(this.#idDe(it)));
+          for (const it of cambiados) it.toggleAttribute('selected', si.has(this.#idDe(it)));
+          const item = cambiados.at(-1);
+          if (!item) return;
+          this.#syncRoots();
+          emit(this, 'iswc-tree-select', { item, selected: item.hasAttribute('selected'), selectedItems: this.#selectedItems() });
+        },
+      });
+      this.#sel = { ...sel, desconectar: () => { control.abort(); sel.desconectar(); } };
+    }
 
     #onKeyDown = (e: KeyboardEvent) => {
       if (!(e.target instanceof Element)) return;
