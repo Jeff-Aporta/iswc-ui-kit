@@ -4,6 +4,10 @@
     "file": "../../js/components/iswu/actions/button-group.json?v=03001744"
   },
   {
+    "tag": "iswc-batch-bar",
+    "file": "../../js/components/iswu/actions/batch-bar.json?v=a46b803d"
+  },
+  {
     "tag": "iswc-button",
     "file": "../../js/components/iswu/actions/button.json?v=ba4f4f25"
   },

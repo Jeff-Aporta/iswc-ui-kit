@@ -91,7 +91,7 @@ import './batch-bar.js';
 
 ## Comportamiento
 
-No guarda la selección ni la suelta por sí sola: avisa con `iswc-batch-release` y la lista decide. A 480 px o menos las acciones bajan
+No guarda la selección ni la suelta por sí sola: avisa con `iswc-batch-release` y la lista decide. Si no caben, las acciones se reparten en varias filas sin empujar el botón de soltar. A 480 px o menos bajan
 a una segunda línea. La entrada se anima solo sin `prefers-reduced-motion`.
 
 ## Dependencias y componentes relacionados

@@ -1,11 +1,11 @@
 // @contexto INDICE.md · agents/skills/README.md
-// batch-bar.test.ts — e2e de `<iswc-batch-bar>` sobre `view/batch-bar/index.html`, con capturas a 1320 y 375 px, clara y
+// batch-bar.test.ts — e2e de `<iswc-batch-bar>` sobre `view/batch-bar/index.html`, con capturas a 1320, 768 y 375 px, clara y
 // oscura, en `.tmp/capturas/batch-bar-<ancho>-<modo>.png`.
 //
 //   W-BB-E1  dice cuántos hay y apaga la acción que no aplica.
 //   W-BB-E2  elegir una acción avisa cuál.
 //   W-BB-E3  el teclado recorre los botones y Escape suelta; sin nada elegido la barra no se ve.
-//   W-BB-E4  a 1320 y 375 px, clara y oscura, nada se sale ni se recorta; con movimiento reducido no se anima.
+//   W-BB-E4  a 1320, 768 y 375 px, clara y oscura, nada se sale ni se recorta y soltar sigue junto al conteo; con movimiento reducido no se anima.
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { chromium } from 'playwright';
 
@@ -80,12 +80,12 @@ export default definirPruebas([
     },
   },
   {
-    nombre: 'W-BB-E4 la barra cabe a 1320 y 375 px, clara y oscura, y respeta el movimiento reducido',
+    nombre: 'W-BB-E4 la barra cabe a 1320, 768 y 375 px, clara y oscura, y respeta el movimiento reducido',
     categoria: 'what',
     async correr({ expect }) {
       await Deno.mkdir('.tmp/capturas', { recursive: true });
       await pagina!.emulateMedia({ reducedMotion: 'reduce' });
-      for (const ancho of [1320, 375]) {
+      for (const ancho of [1320, 768, 375]) {
         await pagina!.setViewportSize({ width: ancho, height: 720 });
         await abrir();
         for (const modo of ['light', 'dark']) {
@@ -98,9 +98,15 @@ export default definirPruebas([
               const c = b.getBoundingClientRect();
               return c.left < marco.left - 1 || c.right > marco.right + 1;
             }).length;
-            return { fuera, desborde: document.documentElement.scrollWidth - innerWidth, animacion: getComputedStyle(base).animationName };
+            const centro = (e: Element) => { const c = e.getBoundingClientRect(); return c.top + c.height / 2; };
+            const sueltas = Array.from(document.querySelectorAll('iswc-batch-bar')).filter((h) => {
+              const sombra = h.shadowRoot!;
+              return Math.abs(centro(sombra.querySelector('.soltar')!) - centro(sombra.querySelector('.cuantos')!)) > 2;
+            }).map((h) => h.id).join();
+            return { fuera, sueltas, desborde: document.documentElement.scrollWidth - innerWidth, animacion: getComputedStyle(base).animationName };
           });
           expect(`${ancho} ${modo}: ningún botón se sale`, r.fuera === 0, `fuera=${r.fuera}`);
+          expect(`${ancho} ${modo}: soltar no queda solo en otra línea`, r.sueltas === '', `barras=${r.sueltas}`);
           expect(`${ancho} ${modo}: la página no se desborda`, r.desborde <= 0, `desborde=${r.desborde}`);
           expect(`${ancho} ${modo}: sin animación`, r.animacion === 'none', r.animacion);
           await pagina!.screenshot({ path: `.tmp/capturas/batch-bar-${ancho}-${modo}.png`, fullPage: true });
