@@ -56,6 +56,7 @@ nav {
   block-size: 2.75em;
   border-radius: var(--iswc-radius);
   color: inherit;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   -webkit-touch-callout: none;
@@ -98,10 +99,16 @@ nav {
   align-items: center;
   inline-size: 100%;
   block-size: auto;
-  min-block-size: 2.75em;
+  min-block-size: 2.25em;
   padding-inline: .75em;
   border-radius: var(--iswc-radius-sm);
   text-align: start;
+
+  @media (pointer: coarse) { min-block-size: 2.75em; }
+}
+.menu .edit {
+  color: color-mix(in oklab, var(--iswc-brand) 70%, var(--iswc-text));
+  iswc-icon { color: var(--iswc-brand); }
 }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.5em), 1fr)); gap: .625em; }
@@ -134,8 +141,7 @@ nav {
 
 /* El editor llena el cajón: su pie queda abajo, de borde a borde, aunque la lista sea corta. */
 .editor {
-  --iswc-drawer-spacing: 1em;
-  &::part(body) { display: flex; flex-direction: column; padding-block-end: 0; }
+  &::part(body) { display: flex; flex-direction: column; padding: 1em 1em 0; }
   iswc-shortcut-editor { --iswc-shortcut-editor-bleed: 1em; flex: 1 0 auto; }
 }
 

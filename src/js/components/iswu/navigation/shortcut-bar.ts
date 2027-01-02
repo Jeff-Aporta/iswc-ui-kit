@@ -17,6 +17,7 @@ registrarTerminos('es', {
   barMoreLabel: 'Más accesos',
   barRemove: 'Quitar de la barra',
   barEdit: 'Editar accesos directos',
+  barEditShort: 'Editar',
   barNotice: 'con avisos',
   barRemoved: (title: string) => `${title} quitado de la barra`,
   barMoreNotice: 'hay accesos con avisos',
@@ -27,6 +28,7 @@ registrarTerminos('en', {
   barMoreLabel: 'More shortcuts',
   barRemove: 'Remove from the bar',
   barEdit: 'Edit shortcuts',
+  barEditShort: 'Edit',
   barNotice: 'with notices',
   barRemoved: (title: string) => `${title} removed from the bar`,
   barMoreNotice: 'some shortcuts have notices',
@@ -204,15 +206,17 @@ const SIDE_PITCH = 2.75 + 0.375;
 
     #menuBody(): Resultado | null {
       const { rest, unpinned } = this.#view();
-      const editLabel = this.t('barEdit');
-      const edit = this.readOnly ? null : html`<button type="button" class="item" role="menuitem" data-value="edit"><iswc-icon icon="mdi:pencil-outline" aria-hidden="true"></iswc-icon>${editLabel}</button>`;
+      const editLabel = this.t('barEditShort');
+      const edit = this.readOnly ? null : html`<button type="button" class="item edit" role="menuitem" aria-label=${this.t('barEdit')} data-value="edit"><iswc-icon icon="mdi:pencil-outline" aria-hidden="true"></iswc-icon>${editLabel}</button>`;
+      // Editar no es un acceso: va aparte, debajo de una raya y con el color de la marca.
+      const rule = edit ? html`<hr>` : null;
       if (this.menuKind === 'more') {
         const list = [...rest, ...unpinned].map((i) => html`<button type="button" class="item" role="menuitem" data-value=${`open:${i.key}`}><iswc-icon icon=${this.#icon(i.icon)} aria-hidden="true"></iswc-icon>${i.title}</button>`);
-        return html`${list}${edit}`;
+        return html`${list}${list.length ? rule : null}${edit}`;
       }
       const removable = this.menuKind === 'item' && !this.readOnly && !readKeys(this.locked).includes(this.menuKey);
       const remove = removable ? html`<button type="button" class="item" role="menuitem" data-value="remove"><iswc-icon icon="mdi:pin-off-outline" aria-hidden="true"></iswc-icon>${this.t('barRemove')}</button>` : null;
-      return html`${remove}${edit}`;
+      return html`${remove}${remove ? rule : null}${edit}`;
     }
 
     override render(): Resultado {
@@ -232,7 +236,7 @@ const SIDE_PITCH = 2.75 + 0.375;
       <iswc-context-menu class="menu" part="menu" @iswc-select=${this.#onSelect}>${this.#menuBody()}</iswc-context-menu>
       <iswc-drawer class="sheet" part="sheet" placement="bottom" label=${this.t('barMoreLabel')} ?open=${this.moreOpen && bottom} @iswc-hide=${() => { this.moreOpen = false; }}>
         <div class="grid" part="grid">${repetir(rest, (i) => i.key, (i) => this.#entry(i, true))}</div>
-        <button type="button" class="edit-button" part="edit" ?hidden=${this.readOnly} @click=${this.edit}>${this.t('barEdit')}</button>
+        <button type="button" class="edit-button" part="edit" ?hidden=${this.readOnly} aria-label=${this.t('barEdit')} @click=${this.edit}>${this.t('barEditShort')}</button>
       </iswc-drawer>
       <iswc-drawer class="editor" part="editor" placement="end" size=${bottom ? '100vw' : '26em'} label=${this.t('barEdit')} ?open=${this.editing} @iswc-hide=${() => { this.editing = false; }}>
         ${this.editing ? html`<iswc-shortcut-editor .items=${this.items} .pinned=${this.pinned} .locked=${this.locked} .max=${this.max} ?can-company=${this.canCompany} ?show-reset=${this.showReset} @iswc-pin-change=${this.#onEditorChange} @iswc-editor-close=${this.closeEditor}></iswc-shortcut-editor>` : null}

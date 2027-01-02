@@ -4,7 +4,7 @@
 //   W-BPE-01  los saldos: cada barra sale de su lado, con la misma escala, y el lector oye el sentido.
 //   W-BPE-02  el precio: escribe importe, moneda y equivalente; sin importe no dice nada.
 //   W-BPE-03  la franja: con teclado y escribiendo, la duración no sale de su límite; un valor de fuera queda inválido.
-//   W-BPE-04  a 320 px y en claro y oscuro: nada se sale y la letra contrasta (>= 4,5:1).
+//   W-BPE-04 y 05  a 320 px, en claro (04) y en oscuro (05): nada se sale y la letra contrasta (>= 4,5:1).
 import { definirPruebas } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { contraste } from './color.ts';
 import { lanzarNavegador } from './navegador.ts';
@@ -95,12 +95,12 @@ export default definirPruebas([
       });
     },
   },
-  {
-    nombre: 'W-BPE-04 a 320 px, en claro y oscuro, nada se sale y la letra contrasta',
-    categoria: 'what',
-    async correr({ expect }) {
-      for (const tema of ['light', 'dark']) {
-        await conPiezas(320, tema, async (p) => {
+  // Una prueba por tema: cada una abre su navegador y los dos no caben en el plazo de una sola.
+  ...[['W-BPE-04', 'light', 'claro'], ['W-BPE-05', 'dark', 'oscuro']].map(([id, tema, nombreTema]) => ({
+    nombre: `${id} a 320 px, en ${nombreTema}, nada se sale y la letra contrasta`,
+    categoria: 'what' as const,
+    async correr({ expect }: { expect: (que: string, ok: boolean, detalle?: string) => void }) {
+        await conPiezas(320, tema!, async (p) => {
           const r = await p.evaluate(() => {
             const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
             const rgb = (v: string): string => { c.clearRect(0, 0, 1, 1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]}, ${d[1]}, ${d[2]})`; };
@@ -116,7 +116,6 @@ export default definirPruebas([
           const dir = Deno.env.get('BPE_CAPTURAS');
           if (dir) await p.screenshot({ path: `${dir}/bpe-${tema}.png` });
         });
-      }
     },
-  },
+  })),
 ]);
