@@ -45,8 +45,8 @@ type Control = HTMLElement & { value?: string; checked?: boolean };
     /** Lo elegido. Ponerlo no avisa: sirve para entrar con algo ya puesto. */
     @prop({ type: 'json', reflect: false }) accessor value: ListQueryValue = EMPTY_QUERY;
     /** Cuántos resultados hay en total; con más de una página sale la paginación. */
-    @prop({ type: 'number' }) accessor total = 0;
-    @prop({ type: 'number' }) accessor pageSize = 30;
+    @prop({ type: 'num' }) accessor total = 0;
+    @prop({ type: 'num' }) accessor pageSize = 30;
     /** Sin buscador: para consultas que no buscan por texto. */
     @prop({ type: 'bool' }) accessor noSearch = false;
     /** El rótulo del buscador. */
