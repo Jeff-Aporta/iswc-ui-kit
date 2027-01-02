@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  padding: 1em;
+  display: grid;
+  gap: 1em;
+  background: var(--iswc-bg-page, var(--iswc-bg));
+  color: var(--iswc-text);
+  font-family: var(--iswc-sans, system-ui, sans-serif);
+}
+h1 { font-size: 1.25em; margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: 1em; margin: 0 0 .5em; }
+section { border: .0625em solid var(--iswc-border); border-radius: .5em; padding: 1em; min-width: 0; }
+p { margin: .5em 0 0; font-size: .875em; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+.pista { position: relative; block-size: .75em; border: .0625em solid var(--iswc-border); border-radius: 1em; background: var(--iswc-bg-elev); overflow: hidden; }
+.punto { position: absolute; inset-block: 0; inline-size: .75em; border-radius: 1em; background: var(--iswc-color-brand); animation: ida 2s ease-in-out infinite alternate; }
+@keyframes ida { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - .75em); } }
+html[data-motion='lite'] .punto { animation: none; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion='full']) .punto { animation: none; } }
+#error { color: var(--iswc-danger-text); }

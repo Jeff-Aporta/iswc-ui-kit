@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"build":"2027-01-02T06:25:58Z","lastbuild":1798871158910,"inicio":1798871115295,"gitCommit":"27f0b1e87f6c669937022f1b500b61b278dd1c18","gitBranch":"relevo/cld-sel-nucleo","kit":"e19a025c38a3934cdf2019fd8e84362990812789"}
+=======
+{"build":"2027-01-02T08:16:22Z","lastbuild":1798877782188,"inicio":1798877769393,"gitCommit":"116d5dde1358143cdd704c160c05151829474cb4","gitBranch":"relevo/kit-animaciones-tarjeta","kit":"e19a025c38a3934cdf2019fd8e84362990812789"}
+>>>>>>> relevo/kit-animaciones-tarjeta

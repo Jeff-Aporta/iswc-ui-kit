@@ -1,0 +1,51 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-node-card",
+  "category": "feedback",
+  "title": "&lt;iswc-node-card&gt;",
+  "titleHtml": false,
+  "description": "El estado de un equipo desde un JSON.",
+  "storageKey": "docs-iswc-node-card",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Solo recibe datos: lo que no viene no se pinta.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": [
+            "<iswc-node-card id=\"pg-node\" node='{\"v\":1,\"id\":\"norte\",\"name\":\"Taller norte\",\"icon\":\"mdi:server\",\"role\":\"Cola de tareas\",\"status\":\"up\",\"active\":{\"value\":3,\"limit\":4,\"label\":\"obreros ocupados\"},\"counters\":[{\"id\":\"q\",\"label\":\"en cola\",\"value\":12},{\"id\":\"d\",\"label\":\"hechas\",\"value\":86,\"of\":140}],\"machine\":{\"cores\":8,\"cpu\":41,\"ram\":{\"used\":9663676416,\"total\":17179869184},\"disk\":{\"free\":32212254720,\"total\":429496729600}},\"notes\":[{\"text\":\"Pendiente de reiniciar\",\"tone\":\"warn\"}]}'></iswc-node-card>"
+          ],
+          "target": "#pg-node",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "attr:mode",
+              "label": "mode",
+              "options": [
+                "normal",
+                "compact"
+              ]
+            },
+            {
+              "control": "number",
+              "prop": "attr:cpu-limit",
+              "label": "cpu-limit"
+            },
+            {
+              "control": "number",
+              "prop": "attr:ram-limit",
+              "label": "ram-limit"
+            },
+            {
+              "control": "number",
+              "prop": "attr:disk-limit",
+              "label": "disk-limit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

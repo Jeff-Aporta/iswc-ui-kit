@@ -275,3 +275,18 @@ export const BalanceItemSchema = z.object({
   value: z.number().finite(),
 });
 export type BalanceItem = z.infer<typeof BalanceItemSchema>;
+
+/**
+ * node-card — `iswc-node-state/v1` ya leído (lo que `<iswc-node-card>` puede pintar).
+ */
+export type NodeStatus = 'up' | 'stale' | 'down' | 'paused';
+export type NodeActive = { value: number; limit?: number; label: string };
+export type NodeCounter = { id: string; label: string; value: number; of?: number; hint?: string };
+/** `ram` y `disk` en bytes; `cpu` es ocupación de 0 a 100. */
+export type NodeMachine = { cores?: number; cpu?: number; ram?: { used: number; total: number }; disk?: { free: number; total: number } };
+export type NodeNote = { text: string; tone: 'info' | 'warn' | 'bad'; hint?: string };
+export type NodeMeter = { id: 'cpu' | 'ram' | 'disk'; label: string; text: string; pct: number; high: boolean };
+export type NodeView = { id: string; name: string; icon: string; role: string; status: NodeStatus; reason: string; at: number | null; active?: NodeActive; counters: NodeCounter[]; machine?: NodeMachine; notes: NodeNote[]; };
+
+/** Eventos de `<iswc-motion-toggle>` (HOW-6): `declare static events` en la clase. */
+export type MotionToggleEventos = { 'iswc-motion-change': { mode: 'auto' | 'full' | 'lite'; lite: boolean } };

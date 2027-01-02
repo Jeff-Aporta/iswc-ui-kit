@@ -1,0 +1,95 @@
+@use 'kit' as *;
+/* <iswc-node-card> — un equipo: quién es, qué hace ahora, sus cifras y sus tres barras. */
+@use 'mixins' as *;
+
+:host {
+  @include papel;
+  display: block;
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--iswc-text);
+  font-family: var(--iswc-font-family);
+}
+
+h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.base {
+  @include superficie(var(--iswc-bg-elev));
+  display: grid;
+  gap: .75em;
+  align-content: start;
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: .875em 1em;
+  border: .0625em solid var(--iswc-border);
+  border-radius: var(--iswc-radius);
+  background: var(--iswc-bg-elev);
+  overflow-wrap: anywhere;
+}
+
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: .75em; }
+.who { min-width: 0; }
+h3 { display: flex; align-items: center; gap: .4em; font-size: 1em; font-weight: 700; line-height: 1.3; }
+h3 iswc-icon { flex: none; --iswc-icon-size: 1.15em; }
+.role, .caption, .status { color: var(--iswc-text-dim); font-size: .8125em; }
+.active { flex: none; max-inline-size: 55%; text-align: end; line-height: 1.1; }
+.figure { display: block; font-size: 1.75em; font-variant-numeric: tabular-nums; }
+.figure small { color: var(--iswc-text-dim); font-size: .65em; font-weight: 500; }
+
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; }
+.status b { color: var(--iswc-text); font-weight: 600; }
+.dot { inline-size: .55em; block-size: .55em; border-radius: 50%; background: var(--iswc-color-success); }
+[data-status='stale'] .dot { background: var(--iswc-color-warning); }
+[data-status='down'] .dot { background: var(--iswc-color-danger); }
+[data-status='paused'] .dot { background: var(--iswc-text-dim); }
+.reason { font-size: .8125em; font-weight: 600; }
+[data-status='stale'] .reason { color: var(--iswc-warning-text); }
+[data-status='down'] .reason { color: var(--iswc-danger-text); }
+
+.counters { display: flex; flex-wrap: wrap; gap: .125em 1em; color: var(--iswc-text-dim); font-size: .875em; }
+.counters b { color: var(--iswc-text); font-variant-numeric: tabular-nums; }
+
+.meters { display: grid; gap: .625em; }
+.meter {
+  display: grid;
+  grid-template-columns: minmax(2.75em, auto) minmax(0, 1fr) auto;
+  gap: .25em .5em;
+  color: var(--iswc-text-dim);
+  font-size: .8125em;
+  font-variant-numeric: tabular-nums;
+}
+.pct { color: var(--iswc-text); font-weight: 600; white-space: nowrap; }
+.track { grid-column: 1 / -1; block-size: .3125em; border-radius: 1em; background: color-mix(in oklab, var(--iswc-text) 14%, transparent); overflow: hidden; }
+.fill { display: block; inline-size: var(--_p); block-size: 100%; border-radius: 1em; background: color-mix(in oklab, var(--iswc-text) 52%, transparent); }
+.meter[data-high] .pct { color: var(--iswc-warning-text); }
+.meter[data-high] .fill { background: var(--iswc-color-warning); }
+
+.notes { display: grid; gap: .25em; font-size: .8125em; }
+.notes li { display: flex; gap: .4em; align-items: flex-start; color: var(--iswc-text-dim); }
+.notes iswc-icon { flex: none; --iswc-icon-size: 1.1em; margin-block-start: .1em; }
+.notes li[data-tone='warn'] { color: var(--iswc-warning-text); }
+.notes li[data-tone='bad'] { color: var(--iswc-danger-text); }
+
+/* Dato viejo o caído: la tarjeta se apaga (sin bajar el contraste de la letra) y las barras pierden el color. */
+:host(:state(off)) .base { border-style: dashed; }
+:host(:state(off)) :is(.figure, .figure small, .counters b, .pct) { color: var(--iswc-text-dim); }
+:host(:state(off)) .meter .fill { background: color-mix(in oklab, var(--iswc-text) 24%, transparent); }
+
+/* Compacta: una línea que se parte si no cabe. Lo que se esconde de la vista lo sigue leyendo el lector. */
+:host([mode='compact']) {
+  .base { display: flex; flex-wrap: wrap; align-items: center; gap: .375em 1.25em; padding-block: .5em; }
+  header { align-items: center; gap: .75em; }
+  .role { display: none; }
+  .active { display: flex; align-items: baseline; gap: .35em; max-inline-size: none; }
+  .figure { font-size: 1.15em; }
+  .meters { display: flex; flex-wrap: wrap; gap: .25em 1em; }
+  .meter { grid-template-columns: auto auto; gap: .2em .35em; }
+  .figures { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .track { block-size: .1875em; }
+  .notes li[data-tone='info'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+.solo-lector { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:host([hidden]), [hidden], :host(:state(empty)) { @include oculto; }
