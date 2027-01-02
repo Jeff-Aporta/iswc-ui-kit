@@ -188,6 +188,8 @@ export default definirPruebas([
     correr: ({ expect }) => conBarra({ n: 5, fijados: 4 }, async (p) => {
       await item(p, 'a1').click({ button: 'right' });
       expect('un acceso suelto: quitar y editar', await menuAbierto(p) === 'remove,edit', await menuAbierto(p));
+      const aparte = await raiz(p, `(r) => { const e = r.querySelector('.menu .item[data-value="edit"]'); const o = r.querySelector('.menu .item[data-value="remove"]'); return [e.previousElementSibling?.tagName, e.textContent.trim(), getComputedStyle(e).color !== getComputedStyle(o).color]; }`) as [string, string, boolean];
+      expect('editar va aparte: una raya encima, su nombre corto y el color de la marca', aparte[0] === 'HR' && aparte[1] === 'Editar' && aparte[2], aparte.join());
       await p.keyboard.press('Escape');
       await item(p, 'chat').click({ button: 'right' });
       expect('Conversaciones: solo editar', await menuAbierto(p) === 'edit', await menuAbierto(p));

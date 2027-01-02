@@ -121,8 +121,8 @@ import './shortcut-bar.js';
 ## Comportamiento
 
 - Lateral: los accesos arriba y el pie abajo. «Más» sale si hay algo sin fijar o lo fijado no cabe a lo alto; la barra no se desplaza. Necesita altura: su host mide el 100 % de su contenedor.
-- Inferior: los cuatro primeros y «Más», que abre un cajón inferior con el resto y «Editar accesos directos». Si todo cabe en `bottom-slots`, salen todos y «Más» no aparece. Respeta el área segura y se esconde con el teclado abierto o con `concealed`.
-- Clic derecho en un acceso: «Quitar de la barra» y «Editar accesos directos»; en un fijo, solo editar. Clic derecho en una zona libre: «Editar accesos directos».
+- Inferior: los cuatro primeros y «Más», que abre un cajón inferior con el resto y «Editar». Si todo cabe en `bottom-slots`, salen todos y «Más» no aparece. Respeta el área segura y se esconde con el teclado abierto o con `concealed`.
+- Clic derecho en un acceso: «Quitar de la barra» y, debajo de una raya y con el color de la marca, «Editar»; en un fijo o en una zona libre, solo «Editar». En «Más» también va aparte: no es un acceso.
 - Toque sostenido (500 ms; se cancela si el dedo se mueve más de 10 px): el mismo menú, sin disparar el enlace ni el menú del navegador.
 - Teclado: la tecla de menú o `Mayús+F10` abren el menú del acceso enfocado; las flechas, `Inicio` y `Fin` pasean por la barra.
 - Quitar un acceso lo anuncia y no cierra la pantalla abierta. Un acceso con aviso en «Más» marca a «Más».
@@ -136,7 +136,7 @@ import './shortcut-bar.js';
 ## Accesibilidad
 
 - Es una `nav` con nombre. Cada acceso es un `button` o un `a` con su nombre y, si tiene aviso, lo dice; el de la pantalla abierta lleva `aria-current="page"`.
-- Todo lo del ratón y del dedo se puede hacer con teclado: menú, quitar, editar y «Más». Los toques miden 44 px o más y el foco se ve.
+- Todo lo del ratón y del dedo se puede hacer con teclado: menú, quitar, editar y «Más». Con el dedo, los toques miden 44 px o más; con el ratón el menú es compacto y el foco se ve.
 - Quitar un acceso se anuncia por una región `status`. Respeta `prefers-reduced-motion`.
 
 ## Ejemplo avanzado
