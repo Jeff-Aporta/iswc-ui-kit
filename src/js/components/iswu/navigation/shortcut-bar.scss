@@ -56,6 +56,7 @@ nav {
   block-size: 2.75em;
   border-radius: var(--iswc-radius);
   color: inherit;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   -webkit-touch-callout: none;
@@ -105,7 +106,10 @@ nav {
 
   @media (pointer: coarse) { min-block-size: 2.75em; }
 }
-.menu .edit { color: var(--iswc-brand-text); }
+.menu .edit {
+  color: color-mix(in oklab, var(--iswc-brand) 70%, var(--iswc-text));
+  iswc-icon { color: var(--iswc-brand); }
+}
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.5em), 1fr)); gap: .625em; }
 .tile {
