@@ -159,3 +159,14 @@ export type ShortcutFit = { shown: number; more: boolean };
 export type ShortcutBarEventos = { 'iswc-shortcut-open': { key: string; href: string }; 'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }; 'iswc-shortcut-layout': { mode: 'side' | 'bottom'; shown: string[]; hidden: string[] } };
 
 export type ShortcutEditorEventos = { 'iswc-pin-change': { pinned: string[]; key: string; action: ShortcutAction; scope: ShortcutScope }; 'iswc-pin-reset': { scope: ShortcutScope }; 'iswc-scope-change': { scope: ShortcutScope }; 'iswc-editor-close': Record<string, never> };
+
+/** Un filtro que ofrece `<iswc-list-query>`. */
+export type ListQueryField = { id: string; label: string; kind: 'select' | 'range' | 'text'; options?: { value: string; label: string }[] };
+/** Un orden que se ofrece; `up` y `down` dicen cada sentido con palabras. */
+export type ListQuerySort = { id: string; label: string; up: string; down: string };
+/** Lo puesto en un filtro; apagado conserva su valor. `to` es el final de un rango. */
+export type ListQueryFilter = { active: boolean; value: string; to: string };
+/** Lo elegido: el texto, los filtros por su id, el orden (con `-` delante, al revés; vacío, el de siempre) y la página. */
+export type ListQueryValue = { q: string; filters: Record<string, ListQueryFilter>; sort: string; page: number };
+/** Eventos de `<iswc-list-query>` (HOW-6): `declare static events` en la clase. */
+export type ListQueryEvents = { 'iswc-list-query-change': ListQueryValue };

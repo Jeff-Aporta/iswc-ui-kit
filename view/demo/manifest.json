@@ -73,7 +73,7 @@
   },
   {
     "tag": "iswc-node-card",
-    "file": "../../src/js/components/iswu/feedback/node-card.json?v=4ccbadb4"
+    "file": "../../src/js/components/iswu/feedback/node-card.json?v=947d0493"
   },
   {
     "tag": "iswc-empty-state",
@@ -470,6 +470,10 @@
   {
     "tag": "iswc-pager",
     "file": "../../src/js/components/iswu/navigation/pager.json?v=6b998471"
+  },
+  {
+    "tag": "iswc-list-query",
+    "file": "../../src/js/components/iswu/navigation/list-query.json?v=ee274762"
   },
   {
     "tag": "iswc-pagination",

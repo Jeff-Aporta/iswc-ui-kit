@@ -23,6 +23,7 @@ Navegacion: menus, migas, pestañas, paginacion y arboles.
 | `iswc-tree-item` | Tree Item | [tree-item.md](tree-item.md) |
 | `iswc-stepper` | Stepper | [stepper.md](stepper.md) |
 | `iswc-stepper-step` | Stepper Step | [stepper-step.md](stepper-step.md) |
+| `iswc-list-query` | List Query | [list-query.md](list-query.md) |
 | `iswc-pagination` | Pagination | [pagination.md](pagination.md) |
 | `iswc-mega-menu` | Mega Menu | [mega-menu.md](mega-menu.md) |
 <!-- /generado:componentes -->

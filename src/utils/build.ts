@@ -177,6 +177,8 @@ const opts = {
     { archivo: 'view/adaptive-menu/index.html', kit: VISTA_KIT, app: ['iswc-adaptive-menu', MODULO_ARRANQUE] },
     // La página de prueba del rendimiento (las 200 tarjetas por trozos, las imágenes perezosas y el import en reposo).
     { archivo: 'view/rendimiento/index.html', kit: VISTA_KIT, app: ['iswc-figure', 'iswc-theme-img', 'src/js/rendimiento/carga-diferida.ts', 'src/js/rendimiento/imagen-perezosa.ts', 'src/js/rendimiento/bundle.ts', MODULO_ARRANQUE] },
+    // La página de prueba de la consulta de una lista (buscar, filtrar, ordenar y pasar de página).
+    { archivo: 'view/list-query/index.html', kit: VISTA_KIT, app: ['iswc-list-query', 'iswc-theme-toggle', MODULO_ARRANQUE] },
     // La página de prueba del optimizador de animaciones (los tres modos, la barra y la limpieza).
     { archivo: 'view/motion-toggle/index.html', kit: VISTA_KIT, app: ['iswc-motion-toggle', 'iswc-prefs-clear', 'iswc-theme-toggle', MODULO_ARRANQUE] },
     // La página de prueba de la tarjeta de un equipo (normal, compacta, los cuatro estados y sus barras).

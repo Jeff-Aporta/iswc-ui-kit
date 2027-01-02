@@ -280,6 +280,7 @@ diagramas `iswd-*`, docs-kit) y los componentes de cada app que publica `dist/cd
 - [carousel](src/js/components/iswu/navigation/carousel.md) — tag: iswc-carousel
 - [mega-menu](src/js/components/iswu/navigation/mega-menu.md) — tag: iswc-mega-menu
 - [pager](src/js/components/iswu/navigation/pager.md) — tag: iswc-pager
+- [list-query](src/js/components/iswu/navigation/list-query.md) — tag: iswc-list-query
 - [pagination](src/js/components/iswu/navigation/pagination.md) — tag: iswc-pagination
 - [scroller](src/js/components/iswu/navigation/scroller.md) — tag: iswc-scroller
 - [stepper-step](src/js/components/iswu/navigation/stepper-step.md) — tag: iswc-stepper-step

@@ -1,0 +1,24 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-list-query",
+  "category": "navigation",
+  "title": "&lt;iswc-list-query&gt;",
+  "titleHtml": false,
+  "description": "Buscar, filtrar, ordenar y paginar cualquier lista que salga de una consulta.",
+  "storageKey": "docs-iswc-list-query",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "La lista va dentro. Con cada cambio, el evento dice qué pedir.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": ["<iswc-list-query id=\"pg-query\" total=\"95\" fields='[{\"id\":\"category\",\"label\":\"Categoría\",\"kind\":\"select\",\"options\":[{\"value\":\"a\",\"label\":\"Hamburguesas\"},{\"value\":\"b\",\"label\":\"Bebidas\"}]},{\"id\":\"price\",\"label\":\"Precio\",\"kind\":\"range\"}]' sorts='[{\"id\":\"price\",\"label\":\"Precio\",\"up\":\"de menor a mayor\",\"down\":\"de mayor a menor\"}]'>", "  <p>Aquí va la lista.</p>", "</iswc-list-query>"],
+          "target": "#pg-query",
+          "controls": [{ "control": "boolean", "prop": "attr:no-search", "label": "no-search" }, { "control": "text", "prop": "attr:label", "label": "label", "default": "" }]
+        }
+      ]
+    }
+  ]
+}
