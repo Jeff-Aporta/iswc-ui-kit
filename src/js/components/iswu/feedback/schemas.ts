@@ -275,3 +275,6 @@ export const BalanceItemSchema = z.object({
   value: z.number().finite(),
 });
 export type BalanceItem = z.infer<typeof BalanceItemSchema>;
+
+/** Eventos de `<iswc-motion-toggle>` (HOW-6): `declare static events` en la clase. */
+export type MotionToggleEventos = { 'iswc-motion-change': { mode: 'auto' | 'full' | 'lite'; lite: boolean } };

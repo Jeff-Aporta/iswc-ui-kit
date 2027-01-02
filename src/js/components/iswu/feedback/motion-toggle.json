@@ -1,0 +1,24 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "iswc-motion-toggle",
+  "category": "feedback",
+  "title": "&lt;iswc-motion-toggle&gt;",
+  "titleHtml": false,
+  "description": "Animaciones automáticas, completas o ligeras.",
+  "storageKey": "docs-iswc-motion-toggle",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Uso",
+      "lede": "Un botón de barra que marca html[data-motion] y recuerda la elección.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": ["<iswc-motion-toggle id=\"pg-motion\"></iswc-motion-toggle>"],
+          "target": "#pg-motion",
+          "controls": [{ "control": "boolean", "prop": "attr:compact", "label": "compact" }]
+        }
+      ]
+    }
+  ]
+}
