@@ -1,4 +1,4 @@
-// @vendor is-webcomponents@e19a025c38a3934cdf2019fd8e84362990812789 dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts
+// @vendor is-webcomponents@14927953a864d44766bf4fea515043bdf9c05c34 dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts
 // No editar: se cambia en el kit y se descarga con `deno task vendor:iswc`.
 // @vendor 2026-12-11T00:00:00.000Z Jeff-Aporta/is-webcomponents@main src/vendor-distributions/shared/testing/test-cooldown.ts
 // @doc https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@main/agents/skills/iswc-foundation/references/07-pruebas-y-gate.md
@@ -12,9 +12,9 @@
 // 13 ms -> 18.720 ms (casi inmediato). Solo el verde actualiza el cooldown: un
 // test en rojo guarda `until: -1` (queda auditado que falló y no aplica
 // cooldown) y corre siempre hasta que pase. Calibración WT-2026-10-07 (Jeff): antes era
-// 30 min por hora (x0,5); x60 (2026-10-07), x360, x600 (WT-2026-10-08) y x1440 (Jeff 2026-10-12: un dia por minuto; los lentos
+// 30 min por hora (x0,5); x60 (2026-10-07), x360, x1440 (WT-2026-10-08) y x1440 (Jeff 2026-10-12: un dia por minuto; los lentos
 // retrasaban los sync y el CI/CD): un verde es senal de que en un buen rato no hace falta repetirlo;
-// si un test cambio y hay que probarlo ya, se pone su `until` en -1 a mano.
+// no hay forma de soltar una prueba en pausa: espera a que venza.
 //
 // Transversal (Node y Deno): depende de `node:fs`/`node:path`/`node:process`
 // y del MÓDULO COMPARTIDO `deno-utils` (la escritura atómica vive allí, una sola

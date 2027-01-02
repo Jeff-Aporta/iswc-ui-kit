@@ -32,7 +32,7 @@ try {
   await motor.abrir();
   const filas = await motor.listar('nodos');
   if (!filas.length) for (const fila of SEMILLA) await motor.insertar('nodos', fila);
-  const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=1e7tku');
+  const { KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.min.mjs?v=n64imt');
   await L.cargarDeclarativos();
   await L.load(...KIT_TAGS, 'iswc-tree-view');
   await L.observar();
