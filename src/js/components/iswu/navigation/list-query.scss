@@ -17,7 +17,7 @@ iswc-tab-group { inline-size: 100%; min-width: 0; }
 .order {
   padding: 0.5em 0.75em;
   border: 1px solid var(--iswc-border-soft);
-  border-radius: 0.6em;
+  border-radius: var(--iswc-radius-sm);
   background: none;
   color: inherit;
   font: inherit;

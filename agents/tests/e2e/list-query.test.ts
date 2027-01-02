@@ -46,7 +46,7 @@ export default definirPruebas([
         await p.locator('#query iswc-tab').nth(1).click();
         await p.locator('#query [data-sort="-price"]').click();
         expect('de mayor a menor', await shows(p, 'Hamburguesa 23', 10));
-        eq('el botón dice cuántos', (await p.locator('#query .count').textContent())?.trim(), '2');
+        eq('el botón dice cuántos', (await p.locator('#query iswc-badge.count').textContent())?.trim(), '2');
         await p.locator('#query [data-clear]').click();
         expect('quitarlo todo conserva lo buscado', await shows(p, 'Hamburguesa 1', 12));
         eq('y vacía el campo', await p.locator('#query [data-filter=price] input').first().inputValue(), '');
