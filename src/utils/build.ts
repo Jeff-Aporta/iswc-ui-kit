@@ -177,6 +177,8 @@ const opts = {
     { archivo: 'view/rendimiento/index.html', kit: VISTA_KIT, app: ['iswc-figure', 'iswc-theme-img', 'src/js/rendimiento/carga-diferida.ts', 'src/js/rendimiento/imagen-perezosa.ts', 'src/js/rendimiento/bundle.ts', MODULO_ARRANQUE] },
     // La página de prueba del optimizador de animaciones (los tres modos, la barra y la limpieza).
     { archivo: 'view/motion-toggle/index.html', kit: VISTA_KIT, app: ['iswc-motion-toggle', 'iswc-prefs-clear', 'iswc-theme-toggle', MODULO_ARRANQUE] },
+    // La página de prueba de la tarjeta de un equipo (normal, compacta, los cuatro estados y sus barras).
+    { archivo: 'view/node-card/index.html', kit: VISTA_KIT, app: ['iswc-node-card', 'iswc-theme-toggle', MODULO_ARRANQUE] },
     { archivo: 'view/index.html', kit: [], app: [MODULO_ARRANQUE] },
   ],
   // El motor de DER (la base de datos del navegador) se pide por CDN con el SHA pinado: el módulo

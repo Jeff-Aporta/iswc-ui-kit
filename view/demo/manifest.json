@@ -68,6 +68,10 @@
     "file": "../../src/js/components/iswu/feedback/motion-toggle.json?v=b56c8265"
   },
   {
+    "tag": "iswc-node-card",
+    "file": "../../src/js/components/iswu/feedback/node-card.json?v=4ccbadb4"
+  },
+  {
     "tag": "iswc-empty-state",
     "file": "../../src/js/components/iswu/feedback/empty-state.json?v=1f1da699"
   },

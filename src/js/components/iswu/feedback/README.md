@@ -24,6 +24,7 @@ Respuesta: avisos, estados vacios, progreso y confirmaciones.
 | `iswc-price` | Price | [price.md](price.md) |
 | `iswc-balance-bars` | Balance Bars | [balance-bars.md](balance-bars.md) |
 | `iswc-motion-toggle` | Motion Toggle | [motion-toggle.md](motion-toggle.md) |
+| `iswc-node-card` | Node Card | [node-card.md](node-card.md) |
 | `iswc-status-pill` | Status Pill | [status-pill.md](status-pill.md) |
 | `iswc-empty-state` | Empty State | [empty-state.md](empty-state.md) |
 | `iswc-palette-adjust` | Palette Adjust | [palette-adjust.md](palette-adjust.md) |

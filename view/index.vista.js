@@ -44,6 +44,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `
   <li><a href="reservation-form/"><code>&lt;iswc-reservation-form&gt;</code></a> — el formulario de la reserva: el alta y la edición con la fecha, la hora, la mesa, el turno y el cliente.</li>
   <li><a href="coupon-list/"><code>&lt;iswc-coupon-list&gt;</code></a> — la lista de cupones: la vigencia, el estado, los usos y el historial de canje de cada uno.</li>
   <li><a href="sync-queue/"><code>&lt;iswc-sync-queue&gt;</code></a> — la cola de lo pendiente de sincronizar: el orden de salida y el reintento de lo que falló.</li>
+  <li><a href="node-card/"><code>&lt;iswc-node-card&gt;</code></a> — el estado de un equipo desde un JSON: normal y compacta, viejo, caído y en pausa.</li>
   <li><a href="motion-toggle/"><code>&lt;iswc-motion-toggle&gt;</code></a> — animaciones automáticas, completas o ligeras: el modo, la medida y la limpieza.</li>
   <li><a href="integration-catalog/"><code>&lt;iswc-integration-catalog&gt;</code></a> — el catálogo de integraciones: el filtro por país, por categoría y por estado, con la ficha de cada una.</li>
   <li><a href="api-credentials/"><code>&lt;iswc-api-credentials&gt;</code></a> — la credencial de una integración: la enmascara, la copia y la guarda en la base de datos del navegador (y avisa si la copia falla).</li>
